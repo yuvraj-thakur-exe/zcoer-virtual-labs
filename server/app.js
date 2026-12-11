@@ -43,17 +43,45 @@ function createApp() {
     next();
   });
 
-  // ---------- College ZPRN & Password Authentication Routes ----------
+  function isFacultyOrTeacher(u) {
+    return Boolean(u && (u.role === 'admin' || ((u.role === 'faculty' || u.role === 'teacher') && u.approvalStatus === 'approved')));
+  }
+
+  // ---------- College ZPRN, Student Self-Login & Teacher Approval Routes ----------
   app.post('/api/auth/login', writeLimiter, (req, res) => {
-    const { zprn, password } = req.body || {};
+    const { zprn, password, mode, fullName, department, division } = req.body || {};
     if (!zprn || !password) {
       return res.status(400).json({ ok: false, error: 'ZPRN No. and college password are required.' });
+    }
+    if (mode === 'student') {
+      const r = localDb.loginOrActivateStudent({ zprn, password, fullName, department, division });
+      if (!r.ok) return res.status(r.status || 401).json({ ok: false, error: r.error });
+      return res.json(r);
     }
     const authResult = localDb.authenticateZprn(zprn, password);
     if (!authResult) {
       return res.status(401).json({ ok: false, error: 'Invalid ZPRN Number or Password.' });
     }
+    if (authResult.blocked) {
+      return res.status(403).json({ ok: false, approvalStatus: authResult.approvalStatus, error: authResult.error });
+    }
+    if (mode === 'teacher' && authResult.user.role !== 'teacher' && authResult.user.role !== 'faculty') {
+      return res.status(403).json({ ok: false, error: 'Use Student Sign In for student ZPRN accounts.' });
+    }
     return res.json({ ok: true, ...authResult });
+  });
+
+  app.post('/api/auth/teacher/register', writeLimiter, (req, res) => {
+    try {
+      const acct = localDb.registerTeacher(req.body || {});
+      return res.status(201).json({
+        ok: true,
+        account: acct,
+        message: 'Teacher registration submitted! Confirm approval at /index.html/zeal before signing in.'
+      });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
   });
 
   app.get('/api/auth/me', (req, res) => {
@@ -83,15 +111,15 @@ function createApp() {
   });
 
   app.get('/api/auth/roster', (req, res) => {
-    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
-      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Faculty/Teacher login required.' });
     }
     return res.json({ ok: true, accounts: localDb.listZprnRoster() });
   });
 
   app.post('/api/auth/roster', writeLimiter, (req, res) => {
-    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
-      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Faculty/Teacher login required.' });
     }
     try {
       const acct = localDb.upsertZprnAccount(req.body || {});
@@ -102,8 +130,8 @@ function createApp() {
   });
 
   app.post('/api/auth/roster/bulk', writeLimiter, (req, res) => {
-    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
-      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Faculty/Teacher login required.' });
     }
     try {
       const body = req.body || {};
@@ -117,8 +145,8 @@ function createApp() {
   });
 
   app.delete('/api/auth/roster/:zprn', writeLimiter, (req, res) => {
-    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
-      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Faculty/Teacher login required.' });
     }
     const target = String(req.params.zprn || '').trim().toUpperCase();
     if (target === req.zprnUser.zprn) {
@@ -127,6 +155,112 @@ function createApp() {
     try {
       const deleted = localDb.deleteZprnAccount(target);
       return res.json({ ok: true, deleted, zprn: target });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  // ---------- ZCOER Admin Approval (/zeal & /index.html/zeal) + Lab Lecture Presenty APIs ----------
+  app.post('/api/admin/login', writeLimiter, (req, res) => {
+    const { adminId, passcode } = req.body || {};
+    if (!passcode) return res.status(400).json({ ok: false, error: 'Admin Passcode is required.' });
+    const authRes = localDb.authenticateAdmin(adminId || 'ZCOER-ADMIN', passcode);
+    if (!authRes) return res.status(401).json({ ok: false, error: 'Invalid Admin ID or Passcode.' });
+    return res.json({ ok: true, ...authRes });
+  });
+
+  app.get('/api/admin/overview', (req, res) => {
+    if (!req.zprnUser || req.zprnUser.role !== 'admin') {
+      return res.status(403).json({ ok: false, error: 'ZCOER Admin login required.' });
+    }
+    return res.json({ ok: true, ...localDb.getAdminOverview() });
+  });
+
+  app.post('/api/admin/teachers/:zprn/status', writeLimiter, (req, res) => {
+    if (!req.zprnUser || req.zprnUser.role !== 'admin') {
+      return res.status(403).json({ ok: false, error: 'ZCOER Admin login required.' });
+    }
+    try {
+      const status = String((req.body && req.body.status) || 'approved').toLowerCase();
+      const updated = localDb.setTeacherApprovalStatus(req.params.zprn, status);
+      return res.json({ ok: true, updated, zprn: String(req.params.zprn).toUpperCase(), status });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/change-passcode', writeLimiter, (req, res) => {
+    if (!req.zprnUser || req.zprnUser.role !== 'admin') {
+      return res.status(403).json({ ok: false, error: 'ZCOER Admin login required.' });
+    }
+    try {
+      const { oldPasscode, newPasscode } = req.body || {};
+      const ok = localDb.changeAdminPasscode(req.zprnUser.zprn, oldPasscode, newPasscode);
+      if (!ok) return res.status(400).json({ ok: false, error: 'Current Admin Passcode is incorrect.' });
+      return res.json({ ok: true, message: 'Admin passcode updated cleanly.' });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.get('/api/lectures', (req, res) => {
+    if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Sign in required.' });
+    const lectures = localDb.listLabLectures({ department: req.query.department || null });
+    const myPresenty = {};
+    if (req.zprnUser.role === 'student') {
+      lectures.forEach((l) => {
+        const rep = localDb.getLecturePresentyReport(l.id);
+        const match = rep && rep.rows.find((r) => r.zprn === req.zprnUser.zprn);
+        if (match) myPresenty[l.id] = match.status;
+      });
+    }
+    return res.json({ ok: true, lectures, myPresenty });
+  });
+
+  app.post('/api/lectures', writeLimiter, (req, res) => {
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
+    }
+    try {
+      const body = req.body || {};
+      const lecture = localDb.createLabLecture({
+        ...body,
+        teacherZprn: req.zprnUser.zprn,
+        teacherName: req.zprnUser.fullName
+      });
+      return res.status(201).json({ ok: true, lecture });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.get('/api/lectures/:id/report', (req, res) => {
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
+    }
+    const report = localDb.getLecturePresentyReport(req.params.id);
+    if (!report) return res.status(404).json({ ok: false, error: 'Lecture session not found.' });
+    return res.json({ ok: true, ...report });
+  });
+
+  app.post('/api/lectures/:id/presenty', writeLimiter, (req, res) => {
+    if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Sign in required.' });
+    try {
+      const body = req.body || {};
+      const isTeacher = isFacultyOrTeacher(req.zprnUser);
+      const studentZprn = isTeacher && body.studentZprn ? body.studentZprn : req.zprnUser.zprn;
+      const result = localDb.markStudentPresenty({
+        lectureId: req.params.id,
+        studentZprn,
+        studentName: isTeacher && body.studentName ? body.studentName : req.zprnUser.fullName,
+        department: isTeacher && body.department ? body.department : req.zprnUser.department,
+        division: isTeacher && body.division ? body.division : req.zprnUser.division,
+        status: isTeacher ? (body.status || 'Present') : 'Present',
+        experimentsCompleted: body.experimentsCompleted || 0,
+        observationsLogged: body.observationsLogged || 0,
+        markedVia: isTeacher ? (body.markedVia || 'Teacher Register') : (body.markedVia || 'Student Check-In')
+      });
+      return res.json({ ok: true, record: result });
     } catch (err) {
       return res.status(400).json({ ok: false, error: err.message });
     }
@@ -393,7 +527,10 @@ function createApp() {
     '/': 'index.html',
     '/labs': 'labs.html',
     '/lab': 'lab.html',
-    '/login': 'login.html'
+    '/login': 'login.html',
+    '/zeal': 'zeal.html',
+    '/zeal.html': 'zeal.html',
+    '/index.html/zeal': 'zeal.html'
   };
 
   Object.entries(pageMap).forEach(([route, file]) => {

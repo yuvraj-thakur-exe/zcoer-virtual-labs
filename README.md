@@ -62,13 +62,8 @@ On Windows, double-click **`Start-ZCOER-Virtual-Labs.bat`** to start cleanly any
   14. 2x2 Matrix Transformations, Determinant & Eigenvalues
   15. Arrhenius Chemical Kinetics & Henderson-Hasselbalch Buffer Equilibrium
   16. Michaelis-Menten Enzyme Kinetics & Microbial Logistic Growth
-- **College ZPRN Authentication & Per-Student Isolation (`/login`)**:
-  - Students log in using college-issued **ZPRN Number & Password** (salted `scrypt` hashes in local `node:sqlite` + offline vault support).
-  - Starter accounts pre-seeded automatically:
-    - Students: `ZPRN2024CS001`, `ZPRN2024EC002`, `ZPRN2024EE003`, `ZPRN2024ME004` (password: `Zcoer@2024`)
-    - Faculty Issuer: `FAC-ZCOER-01` (password: `Zeal@Faculty1`)
-  - Bulk import college student ZPRN rosters from CSV (`zprn,fullName,department,division,role,password`):
-    ```bash
-    npm run import:zprn -- path/to/students.csv
-    ```
+- **Self-Service Student ZPRN Login, Gated Teacher Portal & Admin Confirmation (`/login`, `/zeal`, `/index.html/zeal`)**:
+  - **Direct Student ZPRN Sign-In**: Any student signs in directly using their College ZPRN Number & Password (`ZPRN2024CS001`..`ME004` pre-seeded with `Zcoer@2024`, or any new College ZPRN activates automatically on first login — no manual student creation needed).
+  - **Teacher Registration & Admin Confirmation (`/index.html/zeal`)**: Faculty/Teachers register on `/login` (`Register Teacher`) and wait for confirmation from Admin at **`https://zcoer-virtual-labs.web.app/index.html/zeal`** (`ZCOER-ADMIN` / `ZealAdmin@2026`, configurable via `ZCOER_ADMIN_PASS`).
+  - **Lab Lecture & Student Presenty Reports**: Approved teachers conduct Lab Lectures, review student attendance (`Present`/`Absent` + completed experiments/readings), toggle roll call, and export printable HTML/PDF & CSV Attendance Reports.
 - **Observation Tables, Bookmarks & HTML/PDF Reports**: Streamlined Phase-3 practical workbench (quiz-free) with per-ZPRN progress isolation and JSON PC backup/restore inside the Lab Report Export tab.

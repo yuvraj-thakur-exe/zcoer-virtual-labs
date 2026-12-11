@@ -353,6 +353,7 @@
             simCleanup = fn(mainEl.querySelector('#simMount'), (row) => {
               const updated = ZCOER.storage.addObservation(exp.id, row);
               if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+              if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
               renderSidebar();
               const sp = mainEl.querySelector('#viewObsBtn span');
               if (sp) sp.textContent = `Observations (${updated.length})`;
@@ -494,6 +495,7 @@
 
     completeBtn.addEventListener('click', () => {
       const st = ZCOER.storage.toggleCompleted(current.exp.id);
+      if (st && ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(current.exp.id);
       updateCompleteBtn();
       showToast(st ? 'Marked completed' : 'Status cleared');
     });

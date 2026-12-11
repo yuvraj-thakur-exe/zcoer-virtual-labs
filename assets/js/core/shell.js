@@ -124,6 +124,8 @@
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
               <li><a href="labs.html?source=native">17 Interactive Simulators</a></li>
               <li><a href="labs.html?source=local-repo">16 Local MoE Repos</a></li>
+              <li><a href="login.html">Student ZPRN &amp; Teacher Login</a></li>
+              <li><a href="/index.html/zeal">Admin Confirmation (/zeal)</a></li>
             </ul>
           </div>
           <div>

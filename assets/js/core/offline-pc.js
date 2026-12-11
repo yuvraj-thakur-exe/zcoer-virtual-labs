@@ -6,7 +6,7 @@
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
-  const CACHE_NAME = 'zcoer-vlabs-pc-v15';
+  const CACHE_NAME = 'zcoer-vlabs-pc-v17';
   const PACK_KEY = 'zcoer_pc_pack_version';
   const IDB_NAME = 'zcoer_vlabs_pc_db';
   const IDB_STORE = 'lab_packs';

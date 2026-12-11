@@ -22,6 +22,7 @@ const ROOT_PUBLIC_FILES = [
   'labs.html',
   'lab.html',
   'login.html',
+  'zeal.html',
   '404.html',
   'favicon.ico',
   'sw.js',

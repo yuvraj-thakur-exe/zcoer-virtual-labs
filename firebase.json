@@ -15,7 +15,10 @@
     "rewrites": [
       { "source": "/labs", "destination": "/labs.html" },
       { "source": "/lab", "destination": "/lab.html" },
-      { "source": "/login", "destination": "/login.html" }
+      { "source": "/login", "destination": "/login.html" },
+      { "source": "/zeal", "destination": "/zeal.html" },
+      { "source": "/index.html/zeal", "destination": "/zeal.html" },
+      { "source": "/index.html/zeal/**", "destination": "/zeal.html" }
     ],
     "headers": [
       {

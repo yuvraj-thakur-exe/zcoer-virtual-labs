@@ -165,6 +165,79 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    },
+
+    downloadLecturePresentyHtml: function (lecture, rows, summary) {
+      const trs = (rows || []).map((r, i) => `<tr>
+        <td>${i + 1}</td>
+        <td style="font-family:monospace; font-weight:700;">${esc(r.zprn)}</td>
+        <td>${esc(r.studentName)}</td>
+        <td>${esc(r.department)}</td>
+        <td>${esc(r.division)}</td>
+        <td>${esc(r.experimentsCompleted)}</td>
+        <td>${esc(r.observationsLogged)}</td>
+        <td>${esc(r.markedVia)}</td>
+        <td style="font-weight:700; color:${r.status === 'Present' ? '#059669' : '#e11d48'};">${esc(r.status)}</td>
+      </tr>`).join('');
+
+      const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><title>ZCOER Lab Lecture Presenty Report - ${esc(lecture.title)}</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 34px; line-height: 1.5; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #2541b2; padding-bottom: 12px; margin-bottom: 16px; }
+  .inst { font-size: 12.5px; font-weight: 700; color: #2541b2; text-transform: uppercase; letter-spacing: 0.05em; }
+  .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 16px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
+  th { background: #f1f5f9; font-size: 11.5px; text-transform: uppercase; }
+  .sign { margin-top: 42px; display: flex; justify-content: space-between; font-size: 12.5px; color: #475569; }
+  .sign div { border-top: 1px dashed #94a3b8; padding-top: 5px; width: 240px; text-align: center; }
+  @media print { body { margin: 16mm; } }
+</style></head><body>
+  <div class="header">
+    <div>
+      <div class="inst">Zeal College of Engineering &amp; Research (ZCOER), Pune &mdash; Virtual Labs</div>
+      <h1 style="font-size:20px; margin:4px 0;">Lab Lecture &amp; Student Presenty Report</h1>
+      <div style="font-size:13.5px; font-weight:600;">${esc(lecture.title)}</div>
+    </div>
+    <div style="text-align:right; font-size:12.5px;">
+      <div><strong>Date:</strong> ${esc(lecture.lectureDate)}</div>
+      <div><strong>Time:</strong> ${esc(lecture.timeSlot)}</div>
+      <div><strong>Attendance:</strong> ${summary.presentCount}/${summary.totalStudents} (${summary.attendancePct}%)</div>
+    </div>
+  </div>
+  <div class="meta-grid">
+    <div><strong>Faculty:</strong> ${esc(lecture.teacherName)} (${esc(lecture.teacherZprn)})</div>
+    <div><strong>Department:</strong> ${esc(lecture.department)}</div>
+    <div><strong>Division / Batch:</strong> ${esc(lecture.division)}</div>
+    <div><strong>Present Students:</strong> ${summary.presentCount}</div>
+    <div><strong>Absent Students:</strong> ${summary.absentCount}</div>
+    <div><strong>Generated At:</strong> ${esc(new Date().toLocaleString())}</div>
+  </div>
+  <table>
+    <thead><tr><th>Sr</th><th>ZPRN No.</th><th>Student Name</th><th>Department</th><th>Division</th><th>Completed Labs</th><th>Readings</th><th>Marked Via</th><th>Presenty</th></tr></thead>
+    <tbody>${trs}</tbody>
+  </table>
+  <div class="sign"><div>Faculty In-Charge (${esc(lecture.teacherName)})</div><div>HOD / ZCOER Academic Coordinator</div></div>
+</body></html>`;
+
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url;
+      a.download = `ZCOER-Presenty-Report-${lecture.lectureDate}-${lecture.id}.html`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    },
+
+    downloadLecturePresentyCsv: function (lecture, rows) {
+      const headers = ['ZPRN', 'StudentName', 'Department', 'Division', 'CompletedLabs', 'ObservationsLogged', 'MarkedVia', 'PresentyStatus', 'MarkedAt'];
+      const lines = [headers.join(',')].concat(
+        (rows || []).map((r) => [r.zprn, r.studentName, r.department, r.division, r.experimentsCompleted, r.observationsLogged, r.markedVia, r.status, r.markedAt]
+          .map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
+      );
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url;
+      a.download = `ZCOER-Presenty-${lecture.lectureDate}-${lecture.id}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     }
   };
 })(window);

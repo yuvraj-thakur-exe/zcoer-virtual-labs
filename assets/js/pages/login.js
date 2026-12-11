@@ -1,5 +1,5 @@
 /**
- * ZCOER Virtual Labs — College ZPRN Login, Password Manager & Faculty Roster Issuer
+ * ZCOER Virtual Labs — College ZPRN Self-Login, Gated Teacher Portal & Lab Lecture Presenty
  */
 (function (global) {
   'use strict';
@@ -10,126 +10,543 @@
     ZCOER.shell.init('login');
     const esc = ZCOER.escapeHtml;
     const host = document.getElementById('loginViewHost');
-    const nextUrl = new URLSearchParams(global.location.search).get('next') || '/';
+    const nextUrl = new URLSearchParams(global.location.search).get('next') || '';
+    let authTab = 'student';
 
     function renderLoggedOut() {
       host.innerHTML = `
-        <div class="grid-2" style="gap:24px; align-items:stretch;">
-          <section class="card" style="padding:28px;">
-            <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+        <div class="card" style="padding:26px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+            <div style="display:flex; align-items:center; gap:12px;">
               <img src="assets/images/zes-logo.png" alt="Zeal Education Society Crest" style="width:48px; height:48px; object-fit:contain; border-radius:10px; background:#fff; padding:3px; border:1px solid var(--border);" />
               <div>
-                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary);">ZCOER Student &amp; Faculty Access</div>
-                <h1 style="font-size:22px; font-weight:800;">Sign In with ZPRN No.</h1>
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary);">ZCOER Institutional Access</div>
+                <h1 style="font-size:22px; font-weight:800;">Student ZPRN &amp; Teacher Portal</h1>
               </div>
             </div>
-            <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">
-              Use the <strong>ZPRN Number</strong> and <strong>Password</strong> issued by Zeal College of Engineering &amp; Research to save isolated lab observations and auto-fill practical reports.
-            </p>
-            <form id="zprnLoginForm" style="display:flex; flex-direction:column; gap:14px;">
-              <div>
-                <label for="loginZprn" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">College ZPRN Number</label>
-                <input id="loginZprn" class="input mono" type="text" required placeholder="e.g. ZPRN2024CS001" autocomplete="username" />
-              </div>
-              <div>
-                <label for="loginPass" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Password Given by College</label>
-                <div style="position:relative; display:flex; align-items:center;">
-                  <input id="loginPass" class="input" type="password" required placeholder="Enter college password" autocomplete="current-password" style="padding-right:42px;" />
-                  <button id="togglePassEye" type="button" class="icon-btn" style="position:absolute; right:4px; width:30px; height:30px; border:none; background:transparent;" aria-label="Show password">
-                    ${ZCOER.icon('eye', 16)}
-                  </button>
-                </div>
-              </div>
-              <div id="loginErrBox" style="display:none; padding:10px 12px; border-radius:var(--r-sm); background:var(--danger-soft); color:var(--danger); font-size:13px; font-weight:600;"></div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
-                <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="flex:1;">${ZCOER.icon('key', 15)} Sign In to Virtual Labs</button>
-                <a href="index.html" class="btn btn-secondary">Guest Preview</a>
-              </div>
-            </form>
-          </section>
+            <div class="filter-pills" role="tablist" aria-label="Account Mode">
+              <button type="button" class="filter-pill ${authTab === 'student' ? 'active' : ''}" data-atab="student">Student Sign In</button>
+              <button type="button" class="filter-pill ${authTab === 'teacher' ? 'active' : ''}" data-atab="teacher">Teacher Login</button>
+              <button type="button" class="filter-pill ${authTab === 'register-teacher' ? 'active' : ''}" data-atab="register-teacher">Register Teacher</button>
+            </div>
+          </div>
 
-          <aside class="card" style="padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-            <div>
-              <span class="badge badge-primary" style="margin-bottom:10px;">ZPRN PC-First Authentication</span>
-              <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">Starter College Accounts (Ready Offline)</h2>
-              <p style="font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:14px;">
-                Select any sample college-issued ZPRN credential below to test student or faculty lab workflows, or sign in with credentials imported by your department.
-              </p>
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                ${[
-                  ['ZPRN2024CS001', 'Zcoer@2024', 'Student · Computer Engineering (Aarav Sharma)'],
-                  ['ZPRN2024EC002', 'Zcoer@2024', 'Student · E&TC Engineering (Diya Deshmukh)'],
-                  ['ZPRN2024EE003', 'Zcoer@2024', 'Student · Electrical Engineering (Rohan Kulkarni)'],
-                  ['ZPRN2024ME004', 'Zcoer@2024', 'Student · Mechanical Engineering (Sneha Patil)'],
-                  ['FAC-ZCOER-01', 'Zeal@Faculty1', 'Faculty Coordinator (Issue Student ZPRNs)']
-                ].map(([z, p, lbl]) => `
-                  <button type="button" class="exp-row quick-fill-btn" data-z="${z}" data-p="${p}" style="background:var(--bg-subtle); border:1px solid var(--border); text-align:left; cursor:pointer; width:100%;">
-                    <div>
-                      <div class="mono" style="font-size:13px; font-weight:700; color:var(--primary);">${z}</div>
-                      <div style="font-size:12px; color:var(--muted);">${lbl}</div>
+          <div class="grid-2" style="gap:24px; align-items:start;">
+            <section>
+              ${authTab === 'student' ? `
+                <h2 style="font-size:18px; font-weight:800; margin-bottom:6px;">Direct Student Sign In (ZPRN No.)</h2>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+                  Enter any valid College <strong>ZPRN Number &amp; Password</strong>. Returning students sign straight in; first-time ZPRNs activate automatically without waiting for faculty.
+                </p>
+                <form id="zprnStudentForm" style="display:flex; flex-direction:column; gap:12px;">
+                  <div>
+                    <label for="loginZprn" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">College ZPRN Number</label>
+                    <input id="loginZprn" class="input mono" type="text" required placeholder="e.g. ZPRN2025CS104" autocomplete="username" />
+                  </div>
+                  <div>
+                    <label for="loginPass" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Password (min 6 chars for new ZPRN)</label>
+                    <div style="position:relative; display:flex; align-items:center;">
+                      <input id="loginPass" class="input" type="password" required minlength="6" placeholder="Enter your password" autocomplete="current-password" style="padding-right:42px;" />
+                      <button id="togglePassEye" type="button" class="icon-btn" style="position:absolute; right:4px; width:30px; height:30px; border:none; background:transparent;" aria-label="Show password">
+                        ${ZCOER.icon('eye', 16)}
+                      </button>
                     </div>
-                    <span class="badge" style="white-space:nowrap; flex-shrink:0;">Fill Credentials</span>
+                  </div>
+                  <div class="grid-3" style="gap:8px;">
+                    <div>
+                      <label for="stuName" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">Full Name (first-time)</label>
+                      <input id="stuName" class="input" type="text" placeholder="Student Name" />
+                    </div>
+                    <div>
+                      <label for="stuDept" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">Department</label>
+                      <input id="stuDept" class="input" type="text" value="Computer Engineering" />
+                    </div>
+                    <div>
+                      <label for="stuDiv" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">Batch / Div</label>
+                      <input id="stuDiv" class="input" type="text" value="SE-A / B1" />
+                    </div>
+                  </div>
+                  <div id="loginErrBox" style="display:none; padding:10px 12px; border-radius:var(--r-sm); background:var(--danger-soft); color:var(--danger); font-size:13px; font-weight:600;"></div>
+                  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+                    <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="flex:1;">${ZCOER.icon('key', 15)} Sign In with ZPRN</button>
+                    <a href="index.html" class="btn btn-secondary">Guest Preview</a>
+                  </div>
+                </form>
+              ` : authTab === 'teacher' ? `
+                <h2 style="font-size:18px; font-weight:800; margin-bottom:6px;">Approved Teacher / Faculty Login</h2>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+                  Sign in with your confirmed Faculty ID to schedule <strong>Lab Lectures</strong>, take roll-call <strong>Presenty</strong>, and export attendance sheets.
+                </p>
+                <form id="teacherLoginForm" style="display:flex; flex-direction:column; gap:12px;">
+                  <div>
+                    <label for="tLoginId" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Teacher / Faculty ID</label>
+                    <input id="tLoginId" class="input mono" type="text" required placeholder="e.g. TCH-ZCOER-101 or FAC-ZCOER-01" autocomplete="username" />
+                  </div>
+                  <div>
+                    <label for="tLoginPass" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Faculty Password</label>
+                    <div style="position:relative; display:flex; align-items:center;">
+                      <input id="tLoginPass" class="input" type="password" required placeholder="Enter teacher password" autocomplete="current-password" style="padding-right:42px;" />
+                      <button id="toggleTPassEye" type="button" class="icon-btn" style="position:absolute; right:4px; width:30px; height:30px; border:none; background:transparent;" aria-label="Show teacher password">
+                        ${ZCOER.icon('eye', 16)}
+                      </button>
+                    </div>
+                  </div>
+                  <div id="tLoginErrBox" style="display:none; padding:10px 12px; border-radius:var(--r-sm); background:var(--danger-soft); color:var(--danger); font-size:13px; font-weight:600;"></div>
+                  <button id="tLoginSubmitBtn" type="submit" class="btn btn-primary">${ZCOER.icon('users', 15)} Sign In to Faculty Console</button>
+                  <div style="font-size:12px; color:var(--muted);">
+                    Pending confirmation? Admin approves requests at <a href="/index.html/zeal" style="color:var(--primary); font-weight:600;">/index.html/zeal</a>.
+                  </div>
+                </form>
+              ` : `
+                <h2 style="font-size:18px; font-weight:800; margin-bottom:6px;">New Teacher Registration (Admin Approved)</h2>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+                  Register your Faculty ID. Once confirmed on <strong class="mono">/index.html/zeal</strong>, your Lab Lecture &amp; Presenty portal activates immediately.
+                </p>
+                <form id="teacherRegForm" style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="grid-2" style="gap:8px;">
+                    <div>
+                      <label for="trId" style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Teacher ID</label>
+                      <input id="trId" class="input mono" type="text" required autocomplete="username" placeholder="e.g. TCH-ZCOER-101" />
+                    </div>
+                    <div>
+                      <label for="trName" style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Full Name</label>
+                      <input id="trName" class="input" type="text" required placeholder="Prof. Full Name" />
+                    </div>
+                  </div>
+                  <div class="grid-2" style="gap:8px;">
+                    <div>
+                      <label for="trEmail" style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">College Email</label>
+                      <input id="trEmail" class="input" type="email" placeholder="name@zcoer.in" />
+                    </div>
+                    <div>
+                      <label for="trDept" style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Department</label>
+                      <input id="trDept" class="input" type="text" required value="Computer Engineering" />
+                    </div>
+                  </div>
+                  <div class="grid-2" style="gap:8px;">
+                    <div>
+                      <label for="trSubj" style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Lab Subject(s)</label>
+                      <input id="trSubj" class="input" type="text" placeholder="e.g. DSA, Circuits" />
+                    </div>
+                    <div>
+                      <label for="trPass" style="display:block; font-size:12px; font-weight:600; margin-bottom:3px;">Choose Password</label>
+                      <input id="trPass" class="input" type="password" required minlength="6" autocomplete="new-password" placeholder="Min 6 chars" />
+                    </div>
+                  </div>
+                  <div id="trStatusBox" style="display:none; padding:10px 12px; border-radius:var(--r-sm); font-size:13px; font-weight:600;"></div>
+                  <button type="submit" class="btn btn-primary">${ZCOER.icon('plus', 15)} Submit Teacher Request</button>
+                </form>
+              `}
+            </section>
+
+            <aside class="card" style="padding:20px; background:var(--bg-subtle); display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <span class="badge badge-primary" style="margin-bottom:8px;">Quick Access &amp; Demo Credentials</span>
+                <h2 style="font-size:16px; font-weight:800;">Starter College Accounts</h2>
+                <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">
+                  Click any sample Student ZPRN or Approved Coordinator below to fill login inputs quickly, or type any new ZPRN directly.
+                </p>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                ${[
+                  ['ZPRN2024CS001', 'Zcoer@2024', 'student', 'Student · Computer Engineering (Aarav Sharma)'],
+                  ['ZPRN2024EC002', 'Zcoer@2024', 'student', 'Student · E&TC Engineering (Diya Deshmukh)'],
+                  ['ZPRN2024EE003', 'Zcoer@2024', 'student', 'Student · Electrical Engineering (Rohan Kulkarni)'],
+                  ['FAC-ZCOER-01', 'Zeal@Faculty1', 'teacher', 'Approved Coordinator · Lab Lecture & Presenty']
+                ].map(([z, p, mode, lbl]) => `
+                  <button type="button" class="exp-row quick-fill-btn" data-z="${z}" data-p="${p}" data-mode="${mode}" style="background:var(--surface); border:1px solid var(--border); text-align:left; cursor:pointer; width:100%;">
+                    <div>
+                      <div class="mono" style="font-size:12.5px; font-weight:700; color:var(--primary);">${z}</div>
+                      <div style="font-size:11.5px; color:var(--muted);">${lbl}</div>
+                    </div>
+                    <span class="badge" style="white-space:nowrap; flex-shrink:0;">Fill Login</span>
                   </button>
                 `).join('')}
               </div>
-            </div>
-            <div style="font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:10px;">
-              Faculty can add full batch ZPRN rosters via <code>scripts/import-zprn.js</code> or after signing in as <strong>FAC-ZCOER-01</strong>.
-            </div>
-          </aside>
+              <div style="font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span>HOD / Admin confirms teachers:</span>
+                <a href="/index.html/zeal" class="btn btn-secondary btn-sm">Open /zeal Admin</a>
+              </div>
+            </aside>
+          </div>
         </div>
       `;
 
-      const zInput = document.getElementById('loginZprn');
-      const pInput = document.getElementById('loginPass');
-      const eyeBtn = document.getElementById('togglePassEye');
-      const errBox = document.getElementById('loginErrBox');
-
-      eyeBtn.addEventListener('click', () => {
-        const show = pInput.type === 'password';
-        pInput.type = show ? 'text' : 'password';
-        eyeBtn.innerHTML = ZCOER.icon(show ? 'eyeOff' : 'eye', 16);
+      host.querySelectorAll('[data-atab]').forEach((b) => {
+        b.addEventListener('click', () => { authTab = b.getAttribute('data-atab'); renderLoggedOut(); });
       });
 
       host.querySelectorAll('.quick-fill-btn').forEach((b) => {
         b.addEventListener('click', () => {
-          zInput.value = b.getAttribute('data-z');
-          pInput.value = b.getAttribute('data-p');
-          zInput.focus();
+          const mode = b.getAttribute('data-mode');
+          if (authTab !== mode) { authTab = mode; renderLoggedOut(); }
+          if (mode === 'student') {
+            document.getElementById('loginZprn').value = b.getAttribute('data-z');
+            document.getElementById('loginPass').value = b.getAttribute('data-p');
+            document.getElementById('loginZprn').focus();
+          } else {
+            document.getElementById('tLoginId').value = b.getAttribute('data-z');
+            document.getElementById('tLoginPass').value = b.getAttribute('data-p');
+            document.getElementById('tLoginId').focus();
+          }
         });
       });
 
-      document.getElementById('zprnLoginForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        errBox.style.display = 'none';
-        const btn = document.getElementById('loginSubmitBtn');
-        btn.disabled = true;
-        const res = await ZCOER.auth.login(zInput.value, pInput.value);
-        btn.disabled = false;
-        if (!res.ok) {
-          errBox.textContent = res.error || 'Login failed.';
-          errBox.style.display = 'block';
-          return;
-        }
-        if (nextUrl && nextUrl !== 'login.html') global.location.href = nextUrl;
-        else render();
-      });
+      const eyeBtn = document.getElementById('togglePassEye');
+      if (eyeBtn) {
+        const pInput = document.getElementById('loginPass');
+        eyeBtn.addEventListener('click', () => {
+          const show = pInput.type === 'password';
+          pInput.type = show ? 'text' : 'password';
+          eyeBtn.innerHTML = ZCOER.icon(show ? 'eyeOff' : 'eye', 16);
+        });
+      }
+
+      const tEyeBtn = document.getElementById('toggleTPassEye');
+      if (tEyeBtn) {
+        const tpInput = document.getElementById('tLoginPass');
+        tEyeBtn.addEventListener('click', () => {
+          const show = tpInput.type === 'password';
+          tpInput.type = show ? 'text' : 'password';
+          tEyeBtn.innerHTML = ZCOER.icon(show ? 'eyeOff' : 'eye', 16);
+        });
+      }
+
+      const sForm = document.getElementById('zprnStudentForm');
+      if (sForm) {
+        sForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById('loginErrBox');
+          errBox.style.display = 'none';
+          const btn = document.getElementById('loginSubmitBtn');
+          btn.disabled = true;
+          const res = await ZCOER.auth.login(document.getElementById('loginZprn').value, document.getElementById('loginPass').value, {
+            mode: 'student',
+            fullName: document.getElementById('stuName').value.trim(),
+            department: document.getElementById('stuDept').value.trim(),
+            division: document.getElementById('stuDiv').value.trim()
+          });
+          btn.disabled = false;
+          if (!res.ok) {
+            errBox.textContent = res.error || 'Login failed.';
+            errBox.style.display = 'block';
+            return;
+          }
+          if (nextUrl) global.location.href = nextUrl;
+          else render();
+        });
+      }
+
+      const tForm = document.getElementById('teacherLoginForm');
+      if (tForm) {
+        tForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById('tLoginErrBox');
+          errBox.style.display = 'none';
+          const res = await ZCOER.auth.login(document.getElementById('tLoginId').value, document.getElementById('tLoginPass').value, { mode: 'teacher' });
+          if (!res.ok) {
+            errBox.textContent = res.error || 'Teacher login failed.';
+            errBox.style.display = 'block';
+            return;
+          }
+          if (nextUrl) global.location.href = nextUrl;
+          else render();
+        });
+      }
+
+      const trForm = document.getElementById('teacherRegForm');
+      if (trForm) {
+        trForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const box = document.getElementById('trStatusBox');
+          const res = await ZCOER.auth.registerTeacher({
+            zprn: document.getElementById('trId').value,
+            fullName: document.getElementById('trName').value,
+            email: document.getElementById('trEmail').value,
+            department: document.getElementById('trDept').value,
+            subjects: document.getElementById('trSubj').value,
+            password: document.getElementById('trPass').value
+          });
+          box.style.display = 'block';
+          if (res.ok) {
+            box.style.background = 'var(--success-soft)';
+            box.style.color = 'var(--success)';
+            box.innerHTML = `${esc(res.message)} <a href="/index.html/zeal" style="text-decoration:underline; margin-left:4px;">Confirm at /zeal</a>`;
+            e.target.reset();
+          } else {
+            box.style.background = 'var(--danger-soft)';
+            box.style.color = 'var(--danger)';
+            box.textContent = res.error || 'Could not register teacher.';
+          }
+        });
+      }
     }
 
-    async function renderLoggedIn(user) {
+    async function renderTeacherWorkspace(user) {
+      const lecListRes = await ZCOER.lectures.list();
+      const lectures = lecListRes.lectures || [];
+      let selectedLectureId = lectures.length ? lectures[0].id : null;
+      let rosterQuery = '';
+
+      const exps = Object.values(ZCOER.experiments || {});
+
+      host.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <section class="card" style="padding:26px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--border);">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="disc-icon" style="width:54px; height:54px;">${ZCOER.icon('users', 26)}</div>
+                <div>
+                  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <span class="badge badge-primary mono">${esc(user.zprn)}</span>
+                    <span class="badge badge-success">${user.role === 'admin' ? 'Admin' : 'Approved Faculty / Teacher'}</span>
+                  </div>
+                  <h1 style="font-size:21px; font-weight:800; margin-top:4px;">${esc(user.fullName)}</h1>
+                  <div style="font-size:13px; color:var(--muted);">${esc(user.department)} ${user.subjects ? `&middot; ${esc(user.subjects)}` : ''}</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="labs.html" class="btn btn-secondary btn-sm">Explore Labs</a>
+                <a href="/index.html/zeal" class="btn btn-secondary btn-sm">Admin Portal</a>
+                <button id="authLogoutBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('logOut', 14)} Sign Out</button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:20px; margin-top:18px; align-items:start;">
+              <section class="card" style="padding:18px; background:var(--bg-subtle);">
+                <h2 style="font-size:16px; font-weight:700; margin-bottom:10px;">Conduct New Lab Lecture Session</h2>
+                <form id="createLecForm" style="display:flex; flex-direction:column; gap:9px;">
+                  <div>
+                    <label for="lecTitle" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Lab Lecture / Topic Name</label>
+                    <input id="lecTitle" class="input" type="text" required placeholder="e.g. KCL & KVL Circuit Analysis Lab" />
+                  </div>
+                  <div class="grid-2" style="gap:8px;">
+                    <div>
+                      <label for="lecDept" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Department</label>
+                      <input id="lecDept" class="input" type="text" required value="${esc(user.department || 'Computer Engineering')}" />
+                    </div>
+                    <div>
+                      <label for="lecDiv" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Batch / Division</label>
+                      <input id="lecDiv" class="input" type="text" required value="SE-A / B1" />
+                    </div>
+                  </div>
+                  <div class="grid-2" style="gap:8px;">
+                    <div>
+                      <label for="lecDate" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Date</label>
+                      <input id="lecDate" class="input" type="date" required value="${new Date().toISOString().slice(0, 10)}" />
+                    </div>
+                    <div>
+                      <label for="lecSlot" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Time Slot</label>
+                      <input id="lecSlot" class="input" type="text" required value="10:30 AM - 12:30 PM" />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="lecExp" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Linked Practical Simulation</label>
+                    <select id="lecExp" class="select">
+                      <option value="">General Lab Session</option>
+                      ${exps.map((e) => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">${ZCOER.icon('plus', 14)} Start Lab Lecture Session</button>
+                  <div id="lecStatusMsg" style="display:none; font-size:12.5px; font-weight:600;"></div>
+                </form>
+              </section>
+
+              <section class="card" style="padding:18px; background:var(--bg-subtle);">
+                <h2 style="font-size:16px; font-weight:700; margin-bottom:10px;">Account Security &amp; Session Note</h2>
+                <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px; line-height:1.5;">
+                  Students sign in on their own using their College ZPRN &amp; Password — no manual student registration required. Any lab work or check-in syncs into the Presenty sheet below.
+                </p>
+                <form id="changePassForm" style="display:flex; flex-direction:column; gap:9px;">
+                  <label for="cpUserGhost" style="display:none;">ZPRN</label>
+                  <input id="cpUserGhost" type="text" autocomplete="username" value="${esc(user.zprn)}" style="display:none;" aria-hidden="true" tabindex="-1" />
+                  <div>
+                    <label for="cpOld" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Current Password</label>
+                    <input id="cpOld" class="input" type="password" required autocomplete="current-password" placeholder="Current Password" />
+                  </div>
+                  <div>
+                    <label for="cpNew" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">New Password</label>
+                    <input id="cpNew" class="input" type="password" required minlength="6" autocomplete="new-password" placeholder="New Password (min 6 chars)" />
+                  </div>
+                  <button type="submit" class="btn btn-secondary btn-sm">Update Teacher Password</button>
+                  <div id="cpStatus" style="display:none; font-size:12.5px; font-weight:600;"></div>
+                </form>
+              </section>
+            </div>
+          </section>
+
+          <section id="presentyReportSection" class="card" style="padding:26px;"></section>
+        </div>
+      `;
+
+      async function renderPresentyPanel() {
+        const repBox = document.getElementById('presentyReportSection');
+        if (!repBox) return;
+        const freshList = (await ZCOER.lectures.list()).lectures || [];
+        if (!selectedLectureId && freshList.length) selectedLectureId = freshList[0].id;
+
+        if (!freshList.length) {
+          repBox.innerHTML = '<div style="text-align:center; padding:24px; color:var(--muted);">Create your first Lab Lecture session above to view Student Presenty Reports.</div>';
+          return;
+        }
+        const rep = await ZCOER.lectures.getReport(selectedLectureId);
+        if (!rep || !rep.ok) return;
+
+        const q = rosterQuery.trim().toLowerCase();
+        const rows = (rep.rows || []).filter((r) =>
+          !q || r.zprn.toLowerCase().includes(q) || r.studentName.toLowerCase().includes(q) || r.department.toLowerCase().includes(q)
+        );
+        const sum = rep.summary || { totalStudents: rows.length, presentCount: 0, absentCount: 0, attendancePct: 0 };
+
+        repBox.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            <div>
+              <span class="badge badge-primary">Lab Lecture Presenty Report</span>
+              <h2 style="font-size:19px; font-weight:800; margin-top:4px;">${esc(rep.lecture.title)}</h2>
+              <div style="font-size:12.5px; color:var(--muted);">${esc(rep.lecture.lectureDate)} &middot; ${esc(rep.lecture.timeSlot)} &middot; ${esc(rep.lecture.department)} (${esc(rep.lecture.division)}) &middot; Code: <strong class="mono">${esc(rep.lecture.attendanceCode)}</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="expPresHtmlBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('printer', 14)} Presenty Report (.html)</button>
+              <button id="expPresCsvBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Attendance CSV</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="gap:10px; margin-bottom:16px;">
+            <div class="kpi-box"><div class="kpi-label">Total Students</div><div class="kpi-val tnum">${sum.totalStudents}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Present</div><div class="kpi-val tnum" style="color:var(--success);">${sum.presentCount}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Absent</div><div class="kpi-val tnum" style="color:var(--danger);">${sum.absentCount}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Attendance Rate</div><div class="kpi-val tnum">${sum.attendancePct}%</div></div>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label for="lecSelectBox" style="font-size:12.5px; font-weight:600; color:var(--muted);">Select Lab Lecture:</label>
+              <select id="lecSelectBox" class="select" style="width:auto; min-width:250px;">
+                ${freshList.map((l) => `<option value="${l.id}" ${Number(l.id) === Number(selectedLectureId) ? 'selected' : ''}>${esc(l.lectureDate)} — ${esc(l.title)} (${l.presentCount || 0} P)</option>`).join('')}
+              </select>
+            </div>
+            <input id="presSearchInput" class="input" style="max-width:230px; padding:7px 10px; font-size:13px;" type="search" value="${esc(rosterQuery)}" placeholder="Filter ZPRN / Student..." aria-label="Filter presenty register" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>ZPRN No.</th><th>Student Name</th><th>Department &amp; Batch</th><th>Labs Done</th><th>Logs</th><th>Via</th><th>Presenty</th><th>Mark</th></tr></thead>
+              <tbody>
+                ${rows.map((r, i) => `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td class="mono" style="font-weight:700;">${esc(r.zprn)}</td>
+                    <td>${esc(r.studentName)}</td>
+                    <td style="font-size:12.5px;">${esc(r.department)} &middot; ${esc(r.division)}</td>
+                    <td class="mono">${r.experimentsCompleted || 0}</td>
+                    <td class="mono">${r.observationsLogged || 0}</td>
+                    <td style="font-size:12px; color:var(--muted);">${esc(r.markedVia)}</td>
+                    <td><span class="badge ${r.status === 'Present' ? 'badge-success' : ''}" style="${r.status === 'Absent' ? 'background:var(--danger-soft); color:var(--danger);' : ''}">${esc(r.status)}</span></td>
+                    <td>
+                      <button type="button" class="btn btn-secondary btn-sm toggle-pres-btn"
+                        data-stu="${esc(r.zprn)}" data-name="${esc(r.studentName)}" data-dept="${esc(r.department)}" data-div="${esc(r.division)}"
+                        data-next="${r.status === 'Present' ? 'Absent' : 'Present'}">
+                        Mark ${r.status === 'Present' ? 'Absent' : 'Present'}
+                      </button>
+                    </td>
+                  </tr>
+                `).join('') || '<tr><td colspan="9" style="text-align:center; color:var(--muted);">No student records match filter.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        document.getElementById('lecSelectBox').addEventListener('change', (e) => {
+          selectedLectureId = Number(e.target.value);
+          renderPresentyPanel();
+        });
+        const sInp = document.getElementById('presSearchInput');
+        if (sInp) {
+          sInp.addEventListener('input', (e) => {
+            rosterQuery = e.target.value;
+            const pos = e.target.selectionStart;
+            renderPresentyPanel().then(() => {
+              const next = document.getElementById('presSearchInput');
+              if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+            });
+          });
+        }
+        document.getElementById('expPresHtmlBtn').addEventListener('click', () => {
+          ZCOER.report.downloadLecturePresentyHtml(rep.lecture, rep.rows, rep.summary);
+        });
+        document.getElementById('expPresCsvBtn').addEventListener('click', () => {
+          ZCOER.report.downloadLecturePresentyCsv(rep.lecture, rep.rows);
+        });
+        repBox.querySelectorAll('.toggle-pres-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            await ZCOER.lectures.markPresenty(selectedLectureId, {
+              studentZprn: btn.getAttribute('data-stu'),
+              studentName: btn.getAttribute('data-name'),
+              department: btn.getAttribute('data-dept'),
+              division: btn.getAttribute('data-div'),
+              status: btn.getAttribute('data-next'),
+              markedVia: 'Teacher Register'
+            });
+            await renderPresentyPanel();
+          });
+        });
+      }
+
+      document.getElementById('authLogoutBtn').addEventListener('click', async () => { await ZCOER.auth.logout(); render(); });
+      document.getElementById('createLecForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('lecStatusMsg');
+        const res = await ZCOER.lectures.create({
+          title: document.getElementById('lecTitle').value,
+          department: document.getElementById('lecDept').value,
+          division: document.getElementById('lecDiv').value,
+          lectureDate: document.getElementById('lecDate').value,
+          timeSlot: document.getElementById('lecSlot').value,
+          experimentId: document.getElementById('lecExp').value
+        });
+        msg.style.display = 'block';
+        if (res.ok && res.lecture) {
+          selectedLectureId = res.lecture.id;
+          msg.style.color = 'var(--success)';
+          msg.textContent = `Started Lab Lecture #${res.lecture.id} (Code: ${res.lecture.attendanceCode}).`;
+          e.target.reset();
+          await renderPresentyPanel();
+        } else {
+          msg.style.color = 'var(--danger)';
+          msg.textContent = res.error || 'Failed to create lecture.';
+        }
+      });
+
+      document.getElementById('changePassForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const st = document.getElementById('cpStatus');
+        const res = await ZCOER.auth.changePassword(document.getElementById('cpOld').value, document.getElementById('cpNew').value);
+        st.style.display = 'block';
+        st.style.color = res.ok ? 'var(--success)' : 'var(--danger)';
+        st.textContent = res.ok ? res.message : res.error;
+        if (res.ok) e.target.reset();
+      });
+
+      await renderPresentyPanel();
+    }
+
+    async function renderStudentWorkspace(user) {
       const done = ZCOER.storage ? ZCOER.storage.getCompletedCount() : 0;
       const obsCount = ZCOER.storage ? ZCOER.storage.getTotalObservationCount() : 0;
-      const isFaculty = user.role === 'faculty';
+      const lecRes = await ZCOER.lectures.list();
+      const lectures = lecRes.lectures || [];
+      const myPresenty = lecRes.myPresenty || {};
 
       host.innerHTML = `
         <div class="card" style="padding:28px;">
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-bottom:18px; border-bottom:1px solid var(--border);">
             <div style="display:flex; align-items:center; gap:14px;">
-              <div class="disc-icon" style="width:56px; height:56px;">${ZCOER.icon(isFaculty ? 'users' : 'user', 26)}</div>
+              <div class="disc-icon" style="width:56px; height:56px;">${ZCOER.icon('user', 26)}</div>
               <div>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                   <span class="badge badge-primary mono">${esc(user.zprn)}</span>
-                  <span class="badge badge-success">${esc(isFaculty ? 'Faculty Coordinator' : 'Verified ZPRN Student')}</span>
+                  <span class="badge badge-success">Verified ZPRN Student</span>
                 </div>
                 <h1 style="font-size:22px; font-weight:800; margin-top:4px;">${esc(user.fullName)}</h1>
                 <div style="font-size:13px; color:var(--muted);">${esc(user.department)} &middot; ${esc(user.division)}</div>
@@ -147,6 +564,31 @@
             <div class="kpi-box"><div class="kpi-label">Active ZPRN</div><div class="kpi-val mono tnum" style="font-size:18px;">${esc(user.zprn)}</div></div>
             <div class="kpi-box"><div class="kpi-label">Completed Simulators</div><div class="kpi-val tnum" style="font-size:18px;">${done} / 17</div></div>
             <div class="kpi-box"><div class="kpi-label">Saved Readings</div><div class="kpi-val tnum" style="font-size:18px;">${obsCount} rows</div></div>
+          </div>
+
+          <div class="card" style="padding:18px; background:var(--bg-subtle); margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h2 style="font-size:16px; font-weight:700;">Lab Lecture Presenty (Attendance Check-In)</h2>
+              <span class="badge badge-primary">${lectures.length} Active Session${lectures.length === 1 ? '' : 's'}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${lectures.slice(0, 5).map((l) => {
+                const st = myPresenty[l.id] || 'Absent';
+                const isPres = st === 'Present';
+                return `
+                  <div class="exp-row" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:10px 12px;">
+                    <div>
+                      <div style="font-size:14px; font-weight:700;">${esc(l.title)}</div>
+                      <div style="font-size:12px; color:var(--muted);">${esc(l.lectureDate)} &middot; ${esc(l.timeSlot)} &middot; ${esc(l.teacherName)} (${esc(l.division)})</div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                      <span class="badge ${isPres ? 'badge-success' : ''}" style="${!isPres ? 'background:var(--bg-subtle);' : ''}">${isPres ? 'Present Recorded' : 'Not Checked In'}</span>
+                      ${!isPres ? `<button type="button" class="btn btn-primary btn-sm stu-checkin-btn" data-lec-id="${l.id}">${ZCOER.icon('check', 13)} Mark Present</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('') || '<div style="font-size:13px; color:var(--muted);">No scheduled lab lectures right now.</div>'}
+            </div>
           </div>
 
           <div class="grid-2" style="gap:20px; align-items:start;">
@@ -168,73 +610,32 @@
               </form>
             </section>
 
-            ${isFaculty ? `
-              <section class="card" style="padding:18px; background:var(--bg-subtle);">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                  <h2 style="font-size:16px; font-weight:700;">Issue / Update Student ZPRN Account</h2>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button id="dlSampleCsvBtn" type="button" class="btn btn-ghost btn-sm">${ZCOER.icon('download', 13)} Sample CSV</button>
-                    <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                      ${ZCOER.icon('upload', 13)} <span>Bulk CSV Import</span>
-                      <input id="rosterCsvFile" type="file" accept=".csv,text/csv" aria-label="Import ZPRN roster CSV file" style="display:none;" />
-                    </label>
-                  </div>
-                </div>
-                <form id="issueZprnForm" style="display:flex; flex-direction:column; gap:9px;">
-                  <div class="grid-2" style="gap:8px;">
-                    <div>
-                      <label for="isZprn" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Student ZPRN No.</label>
-                      <input id="isZprn" class="input mono" type="text" required placeholder="e.g. ZPRN2025CS101" />
-                    </div>
-                    <div>
-                      <label for="isPass" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Issued Password</label>
-                      <input id="isPass" class="input" type="text" required placeholder="Issued Password" value="Zcoer@2025" />
-                    </div>
-                  </div>
-                  <div>
-                    <label for="isName" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Student Full Name</label>
-                    <input id="isName" class="input" type="text" required placeholder="Student Full Name" />
-                  </div>
-                  <div class="grid-2" style="gap:8px;">
-                    <div>
-                      <label for="isDept" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Department</label>
-                      <input id="isDept" class="input" type="text" required placeholder="Department" value="Computer Engineering" />
-                    </div>
-                    <div>
-                      <label for="isDiv" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Division / Batch</label>
-                      <input id="isDiv" class="input" type="text" required placeholder="Division / Batch" value="SE-A / B1" />
-                    </div>
-                  </div>
-                  <button type="submit" class="btn btn-success btn-sm">${ZCOER.isStaticHosting && ZCOER.isStaticHosting() ? 'Save to PC ZPRN Vault' : 'Save to ZCOER SQLite Roster'}</button>
-                  <div id="isStatus" style="display:none; font-size:12.5px; font-weight:600;"></div>
-                </form>
-              </section>
-            ` : `
-              <section class="card" style="padding:18px; background:var(--bg-subtle);">
-                <h2 style="font-size:16px; font-weight:700; margin-bottom:8px;">Practical Portfolio &amp; Report Sync</h2>
-                <p style="font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:10px;">
-                  ZPRN <strong>${esc(user.zprn)}</strong> (${esc(user.fullName)}) links automatically to exported reports, backed by <strong>${ZCOER.isStaticHosting && ZCOER.isStaticHosting() ? 'Firebase Static CDN + PC Vault' : 'Local PC SQLite + PC Vault'}</strong>.
-                </p>
-                <div id="studentBranchProgress" style="display:flex; flex-direction:column; gap:7px;"></div>
-              </section>
-            `}
+            <section class="card" style="padding:18px; background:var(--bg-subtle);">
+              <h2 style="font-size:16px; font-weight:700; margin-bottom:8px;">Practical Portfolio &amp; Report Sync</h2>
+              <p style="font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:10px;">
+                ZPRN <strong>${esc(user.zprn)}</strong> (${esc(user.fullName)}) links automatically to exported reports, backed by <strong>${ZCOER.isStaticHosting && ZCOER.isStaticHosting() ? 'Firebase Static CDN + PC Vault' : 'Local PC SQLite + PC Vault'}</strong>.
+              </p>
+              <div id="studentBranchProgress" style="display:flex; flex-direction:column; gap:7px;"></div>
+            </section>
           </div>
-
-          ${isFaculty ? `<div id="facultyRosterBox" style="margin-top:20px;"></div>` : ''}
         </div>
       `;
 
-      document.getElementById('authLogoutBtn').addEventListener('click', async () => {
-        await ZCOER.auth.logout();
-        render();
-      });
-
+      document.getElementById('authLogoutBtn').addEventListener('click', async () => { await ZCOER.auth.logout(); render(); });
       const dlPortBtn = document.getElementById('dlPortfolioBtn');
       if (dlPortBtn && ZCOER.report && ZCOER.storage) {
         dlPortBtn.addEventListener('click', () => {
           ZCOER.report.downloadPortfolioHtml(ZCOER.experiments || {}, ZCOER.storage.getState());
         });
       }
+
+      host.querySelectorAll('.stu-checkin-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          await ZCOER.lectures.markPresenty(btn.getAttribute('data-lec-id'), { status: 'Present', markedVia: 'Student Check-In' });
+          await renderStudentWorkspace(user);
+        });
+      });
 
       const branchHost = document.getElementById('studentBranchProgress');
       if (branchHost && ZCOER.experiments && ZCOER.storage) {
@@ -266,130 +667,15 @@
         st.textContent = res.ok ? res.message : res.error;
         if (res.ok) e.target.reset();
       });
-
-      if (isFaculty) {
-        let rosterCache = [];
-        let rosterQuery = '';
-
-        function renderRosterTable() {
-          const rBox = document.getElementById('facultyRosterBox');
-          if (!rBox) return;
-          const q = rosterQuery.trim().toLowerCase();
-          const filtered = rosterCache.filter((a) =>
-            !q || a.zprn.toLowerCase().includes(q) || a.fullName.toLowerCase().includes(q) || a.department.toLowerCase().includes(q)
-          );
-          rBox.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-              <h3 style="font-size:15px; font-weight:700;">Active ZPRN Accounts (${filtered.length} / ${rosterCache.length})</h3>
-              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                <input id="rosterSearchInput" class="input" style="max-width:220px; padding:6px 10px; font-size:13px;" type="search" value="${esc(rosterQuery)}" placeholder="Filter ZPRN / Name..." aria-label="Filter ZPRN roster" />
-                <button id="exportRosterCsvBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 13)} Export CSV</button>
-              </div>
-            </div>
-            <div class="table-wrap"><table class="data-table"><thead><tr><th>ZPRN No.</th><th>Full Name</th><th>Department</th><th>Division</th><th>Role</th><th>Action</th></tr></thead>
-            <tbody>${filtered.map((a) => `<tr>
-              <td class="mono" style="font-weight:700;">${esc(a.zprn)}</td>
-              <td>${esc(a.fullName)}</td>
-              <td>${esc(a.department)}</td>
-              <td>${esc(a.division)}</td>
-              <td><span class="badge ${a.role === 'faculty' ? 'badge-primary' : ''}">${esc(a.role)}</span></td>
-              <td>${a.zprn === user.zprn || a.zprn === 'FAC-ZCOER-01'
-                ? '<span style="font-size:12px; color:var(--muted);">Protected</span>'
-                : `<button type="button" class="btn btn-ghost btn-sm del-zprn-btn" data-del-z="${esc(a.zprn)}" style="color:var(--danger);">${ZCOER.icon('trash', 13)} Remove</button>`}</td>
-            </tr>`).join('')}</tbody></table></div>
-          `;
-          const sInp = document.getElementById('rosterSearchInput');
-          if (sInp) {
-            sInp.addEventListener('input', (e) => {
-              rosterQuery = e.target.value;
-              const pos = e.target.selectionStart;
-              renderRosterTable();
-              const nextInp = document.getElementById('rosterSearchInput');
-              if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
-            });
-          }
-          const expBtn = document.getElementById('exportRosterCsvBtn');
-          if (expBtn) {
-            expBtn.addEventListener('click', () => {
-              const rows = ['zprn,fullName,department,division,role'].concat(
-                rosterCache.map((a) => [a.zprn, a.fullName, a.department, a.division, a.role].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','))
-              );
-              const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
-              const u = URL.createObjectURL(blob);
-              const a = document.createElement('a');
-              a.href = u; a.download = 'ZCOER-ZPRN-Roster.csv';
-              document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
-            });
-          }
-          rBox.querySelectorAll('.del-zprn-btn').forEach((btn) => {
-            btn.addEventListener('click', async () => {
-              const targetZ = btn.getAttribute('data-del-z');
-              const res = await ZCOER.auth.deleteRosterAccount(targetZ);
-              if (res.ok) await loadRoster();
-            });
-          });
-        }
-
-        async function loadRoster() {
-          const res = await ZCOER.auth.listRoster();
-          if (!res.ok) return;
-          rosterCache = res.accounts || [];
-          renderRosterTable();
-        }
-        loadRoster();
-
-        const csvInput = document.getElementById('rosterCsvFile');
-        const sampleCsvBtn = document.getElementById('dlSampleCsvBtn');
-        if (sampleCsvBtn) {
-          sampleCsvBtn.addEventListener('click', () => {
-            const sample = 'zprn,fullName,department,division,role,password\nZPRN2025CS101,Student One,Computer Engineering,SE-A / B1,student,Zcoer@2025\nZPRN2025EC102,Student Two,E&TC Engineering,SE-B / B2,student,Zcoer@2025\n';
-            const blob = new Blob([sample], { type: 'text/csv;charset=utf-8' });
-            const u = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = u; a.download = 'ZCOER-Sample-ZPRN-Roster.csv';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
-          });
-        }
-        if (csvInput) {
-          csvInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async () => {
-              const st = document.getElementById('isStatus');
-              const res = await ZCOER.auth.bulkImportRosterCsv(String(reader.result || ''));
-              st.style.display = 'block';
-              st.style.color = res.ok ? 'var(--success)' : 'var(--danger)';
-              st.textContent = res.ok ? `Imported/updated ${res.count} ZPRN accounts from CSV.` : (res.error || 'CSV import failed.');
-              if (res.ok) loadRoster();
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-          });
-        }
-
-        document.getElementById('issueZprnForm').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const st = document.getElementById('isStatus');
-          const res = await ZCOER.auth.upsertStudentAccount({
-            zprn: document.getElementById('isZprn').value,
-            password: document.getElementById('isPass').value,
-            fullName: document.getElementById('isName').value,
-            department: document.getElementById('isDept').value,
-            division: document.getElementById('isDiv').value,
-            role: 'student'
-          });
-          st.style.display = 'block';
-          st.style.color = res.ok ? 'var(--success)' : 'var(--danger)';
-          st.textContent = res.ok ? `Issued account for ${res.account.zprn}.` : res.error;
-          if (res.ok) { loadRoster(); document.getElementById('isZprn').value = ''; document.getElementById('isName').value = ''; }
-        });
-      }
     }
 
     function render() {
       const user = ZCOER.auth ? ZCOER.auth.getUser() : null;
-      if (user) renderLoggedIn(user);
-      else renderLoggedOut();
+      if (!user) return renderLoggedOut();
+      if (user.role === 'teacher' || user.role === 'faculty' || user.role === 'admin') {
+        return renderTeacherWorkspace(user);
+      }
+      return renderStudentWorkspace(user);
     }
 
     render();
