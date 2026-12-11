@@ -6,6 +6,7 @@ data/*.db-wal
 data/local-store.json
 coverage/
 dist/
+.firebase/
 firebase-debug.log
 .DS_Store
 Thumbs.db
