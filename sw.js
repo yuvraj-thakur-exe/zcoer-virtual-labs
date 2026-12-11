@@ -1,0 +1,107 @@
+/**
+ * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
+ */
+const CACHE_NAME = 'zcoer-vlabs-pc-v6';
+const CORE_PRECACHE = [
+  '/',
+  '/index.html',
+  '/labs',
+  '/labs.html',
+  '/lab',
+  '/lab.html',
+  '/lab-descriptor.json',
+  '/assets/css/app.css',
+  '/assets/css/workbench.css',
+  '/assets/images/zes-logo.png',
+  '/assets/images/vlabs-logo.png',
+  '/assets/images/vlabs-moe-logo.jpg',
+  '/assets/vendor/jquery.min.js',
+  '/assets/vendor/plotly.min.js',
+  '/assets/vendor/bootstrap5.min.css',
+  '/assets/vendor/bootstrap3.min.css',
+  '/assets/vendor/bootstrap3.min.js',
+  '/assets/vendor/katex.min.css',
+  '/assets/vendor/fontawesome.min.css',
+  '/assets/vendor/driver.min.css',
+  '/assets/vendor/driver.min.js',
+  '/assets/js/core/theme.js',
+  '/assets/js/core/icons.js',
+  '/assets/js/core/canvas.js',
+  '/assets/js/core/storage.js',
+  '/assets/js/core/cloud-sync.js',
+  '/assets/js/core/offline-pc.js',
+  '/assets/js/core/shell.js',
+  '/assets/js/core/report-export.js',
+  '/assets/js/data/curriculum.js',
+  '/assets/js/data/experiments.js',
+  '/assets/js/data/vlab-catalog.js',
+  '/assets/js/pages/home.js',
+  '/assets/js/pages/labs.js',
+  '/assets/js/pages/lab.js',
+  '/assets/js/simulations/sim-sorting.js',
+  '/assets/js/simulations/sim-bst-graph.js',
+  '/assets/js/simulations/sim-logic-gates.js',
+  '/assets/js/simulations/sim-diode-opamp.js',
+  '/assets/js/simulations/sim-ohms-rc.js',
+  '/assets/js/simulations/sim-dc-motor.js',
+  '/assets/js/simulations/sim-cantilever.js',
+  '/assets/js/simulations/sim-ml-regression.js',
+  '/assets/js/simulations/sim-robot-arm.js',
+  '/assets/js/simulations/sim-pumps-fluid.js',
+  '/assets/js/simulations/sim-optics-wave.js',
+  '/assets/js/simulations/sim-linear-algebra.js',
+  '/assets/js/simulations/sim-kinetics-thermo.js',
+  '/assets/js/simulations/sim-signal-dsp.js',
+  '/assets/js/simulations/sim-crypto-arch.js',
+  '/assets/js/simulations/sim-biotech-kinetics.js'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(CORE_PRECACHE.map((url) => cache.add(url)))
+    ).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/labs') && !url.pathname.startsWith('/api/repos')) {
+    return;
+  }
+
+  event.respondWith(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const cached = await cache.match(req, { ignoreSearch: url.pathname.endsWith('.html') || !url.pathname.includes('.') });
+      if (cached) return cached;
+      try {
+        const networkResp = await fetch(req);
+        if (networkResp && networkResp.ok) {
+          cache.put(req, networkResp.clone());
+        }
+        return networkResp;
+      } catch (err) {
+        if (req.mode === 'navigate') {
+          const fallback = await cache.match('/index.html');
+          if (fallback) return fallback;
+        }
+        throw err;
+      }
+    })
+  );
+});

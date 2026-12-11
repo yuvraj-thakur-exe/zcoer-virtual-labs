@@ -1,0 +1,240 @@
+/* ==========================================================================
+   ZCOER Virtual Labs — Glassmorphic Experiment Studio & Simulation Bench
+   ========================================================================== */
+
+.ws-layout {
+  display: grid;
+  grid-template-columns: 274px minmax(0, 1fr);
+  gap: 22px;
+  padding: 24px 0 52px;
+  align-items: start;
+}
+
+.ws-sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 18px);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm), var(--glass-highlight);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ws-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  text-align: left;
+  transition: all 180ms var(--ease-spring);
+}
+
+.ws-nav-item:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+  transform: translateX(2px);
+}
+.ws-nav-item.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.ws-nav-left { display: inline-flex; align-items: center; gap: 9px; }
+
+.ws-main {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 26px;
+  min-height: 640px;
+  box-shadow: var(--shadow-md), var(--glass-highlight);
+  animation: fadeUp 260ms var(--ease-spring);
+}
+
+.ws-prose h2 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.ws-prose h3 { font-size: 16px; font-weight: 600; margin: 18px 0 8px; }
+.ws-prose p, .ws-prose li { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; margin-bottom: 8px; }
+.ws-prose ul, .ws-prose ol { padding-left: 20px; margin-bottom: 12px; }
+
+/* Simulation Bench Grid */
+.sim-shell {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sim-controls {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px;
+  box-shadow: var(--shadow-xs), var(--glass-highlight);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sim-group { display: flex; flex-direction: column; gap: 6px; }
+.sim-label-row {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+
+.sim-pill {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px; font-weight: 600;
+  padding: 2px 8px; border-radius: 6px;
+  background: var(--primary-soft); color: var(--primary);
+}
+
+input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+.sim-stage { display: flex; flex-direction: column; gap: 14px; }
+
+.sim-telemetry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+}
+
+.tel-cell {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  box-shadow: var(--glass-highlight);
+  transition: transform 160ms var(--ease-spring), border-color 160ms ease-out;
+}
+.tel-cell:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+
+.tel-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.tel-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 2px;
+}
+
+.sim-card {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px;
+  box-shadow: var(--shadow-xs), var(--glass-highlight);
+}
+
+.sim-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+}
+
+.sim-canvas {
+  width: 100%;
+  display: block;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+}
+
+/* Sorting Bars + Code Trace */
+.sort-stage {
+  height: 270px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 18px 12px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.sort-bar {
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--primary) 72%, var(--accent)));
+  transition: height 130ms var(--ease-spring), background-color 120ms ease-out;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 4px; font-family: var(--font-mono); font-size: 11px;
+  font-weight: 600; color: #ffffff; min-width: 14px;
+}
+
+.sort-bar.comparing { background: var(--warning); }
+.sort-bar.swapping { background: var(--danger); }
+.sort-bar.sorted { background: var(--success); }
+
+.trace-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+.trace-line {
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--ink-2);
+  white-space: pre;
+}
+.trace-line.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  border-left: 3px solid var(--primary);
+}
+
+/* Logic Switches & Highlighted Truth Table */
+.logic-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--glass-bg);
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 700;
+  cursor: pointer; transition: all 160ms var(--ease-spring);
+}
+.logic-toggle:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.logic-toggle.is-high { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+
+.tt-row-active { background: var(--primary-soft); font-weight: 700; }
+
+/* Embedded Cloned MoE Repository Frame */
+.repo-iframe-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+.repo-sim-iframe {
+  width: 100%; height: 620px; border: none; display: block; background: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .ws-layout { grid-template-columns: 1fr; }
+  .ws-sidebar { position: static; }
+  .sim-shell { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .ws-main { padding: 16px; }
+}

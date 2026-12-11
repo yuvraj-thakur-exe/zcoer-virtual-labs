@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18353a">
+  <title>Moment Distribution Method: Non-Sway Frame</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="simulation-wrap" id="simulationWrap">
+    <main class="simulation" id="simulation" aria-label="Moment distribution method frame simulation">
+      <header class="topbar"><span class="brand-mark" aria-hidden="true">MD</span><h1>Moment Distribution Method</h1><span class="experiment-name"></span></header>
+      <section class="stage active" id="stage0">
+        <div class="welcome">
+          <div class="welcome-copy"><p class="eyebrow">FRAME ANALYSIS SIMULATION</p><h2>Balance the frame.<br>Follow each moment.</h2><p>Analyze the fixed-base, symmetric non-sway portal frame under a uniformly distributed beam load. Use symmetry-modified stiffness to balance joint moments, then find support reactions and force diagrams.</p><button class="button primary" data-start>Start experiment <span aria-hidden="true">→</span></button></div>
+          <figure class="frame-preview"><img src="assets/non-sway-frame.png" alt="Fixed-base portal frame: 5 metre columns with 2I inertia, a 4 metre beam with I inertia, and a 20 kilonewton per metre distributed load"><figcaption>Frame and loading from the supplied experiment</figcaption></figure>
+        </div>
+      </section>
+      <section class="stage" id="stage1" aria-labelledby="heading1">
+        <header class="step-head"><span class="step-number">01</span><div><h2 id="heading1">Inspect the frame</h2><p>Bring the frame into the workspace. The joints are rigid; both column bases are fixed.</p></div></header>
+        <div class="stage-content bring-stage"><button class="button primary bring-button" id="bringFrame">Bring frame <span aria-hidden="true">↓</span></button><figure id="frameFigure" class="frame-figure is-hidden"><img src="assets/non-sway-frame.png" alt="Frame diagram with 20 kilonewton per metre load over beam BC"><figcaption><span><b>AB</b> left column · 5 m · 2I</span><span><b>BC</b> loaded beam · 4 m · I</span><span><b>CD</b> right column · 5 m · 2I</span><span><b>A, D</b> fixed supports · no sidesway</span></figcaption><div class="rotation-map"><strong>Joint rotation directions</strong><span class="rotation-arrow clockwise">↻ <b>θ<sub>B</sub> &lt; 0</b> clockwise</span><span class="rotation-arrow anticlockwise">↺ <b>θ<sub>C</sub> &gt; 0</b> anticlockwise</span><span class="rotation-note">The frame is symmetric, so the two joint rotations are equal in magnitude and opposite in sign. Horizontal translation is restrained.</span></div></figure></div>
+        <footer class="stage-footer"><span class="footer-note">Positive end moment: anticlockwise</span><button class="button next-button is-hidden" data-next="2">Continue to frame data <span>→</span></button></footer>
+      </section>
+      <section class="stage" id="stage2" aria-labelledby="heading2">
+        <header class="step-head"><span class="step-number">02</span><div><h2 id="heading2">Confirm frame data</h2><p>Enter the geometry, load, and relative member inertias shown in the frame diagram.</p></div></header>
+        <div class="stage-content">
+          <div class="data-layout"><figure class="data-figure"><img src="assets/non-sway-frame.png" alt="Frame data reference"><figcaption>All dimensions in metres; load in kN/m.<br><br><strong>NOTE: </strong>Dont forget to note down important values before proceeding to the next step.</figcaption></figure><div class="entry-panel"><div class="field-grid">
+            <label>Beam load, w <span>kN/m</span><input data-field="w" inputmode="decimal" autocomplete="off"></label>
+            <label>Beam length, L<sub>BC</sub> <span>m</span><input data-field="Lbc" inputmode="decimal" autocomplete="off"></label>
+            <label>Column AB length, L<sub>AB</sub> <span>m</span><input data-field="Lab" inputmode="decimal" autocomplete="off"></label>
+            <label>Column CD length, L<sub>CD</sub> <span>m</span><input data-field="Lcd" inputmode="decimal" autocomplete="off"></label>
+            <label>Column inertia ratio, I<sub>c</sub>/I <span>relative</span><input data-field="Ic" inputmode="decimal" autocomplete="off"></label>
+            <label>Beam inertia ratio, I<sub>b</sub>/I <span>relative</span><input data-field="Ib" inputmode="decimal" autocomplete="off"></label>
+          </div><div class="formula-note"><b>Model:</b> prismatic members, rigid joints, fixed bases, no lateral translation (sway).</div></div></div>
+          <output class="feedback" data-feedback="data" aria-live="polite"></output>
+        </div>
+        <footer class="stage-footer"><span class="footer-note">Use positive values; up to 2 decimal places.</span><button class="button calculate-button" data-calculate="data">Submit frame data</button><button class="button next-button is-hidden" data-next="3">Continue to fixed-end moments <span>→</span></button></footer>
+      </section>
+      <section class="stage" id="stage3" aria-labelledby="heading3">
+        <header class="step-head"><span class="step-number">03</span><div><h2 id="heading3">Calculate fixed-end moments</h2><p>Assume all member ends are fixed. The columns have no applied member load.</p></div></header>
+        <div class="stage-content">
+          <div class="equation-band"><div><b>Beam BC under full-span UDL</b><span>M<sup>F</sup><sub>BC</sub> = +wL<sub>BC</sub><sup>2</sup>/12</span><span>M<sup>F</sup><sub>CB</sub> = −wL<sub>BC</sub><sup>2</sup>/12</span></div><div><b>Unloaded columns</b><span>M<sup>F</sup><sub>AB</sub> = M<sup>F</sup><sub>BA</sub> = 0</span><span>M<sup>F</sup><sub>CD</sub> = M<sup>F</sup><sub>DC</sub> = 0</span></div></div>
+          <div class="end-moment-figure"><span class="figure-title">Fixed-end moment map · anticlockwise positive</span><svg class="fem-map" viewBox="0 0 640 250" role="img" aria-label="Portal frame with anticlockwise positive fixed-end moment at B and clockwise negative fixed-end moment at C"><defs><marker id="femArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#176d68"/></marker><marker id="femArrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b95032"/></marker><marker id="loadArrow" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0 0 L6 0 L3 6 Z" fill="#6d7d7c"/></marker></defs><g fill="none" stroke="#526c70" stroke-width="7" stroke-linecap="square"><path d="M120 205 V72 H520 V205"/></g><g stroke="#526c70" stroke-width="2"><path d="M96 207h48 M104 214h32 M112 221h16 M496 207h48 M504 214h32 M512 221h16"/></g><g stroke="#839391" stroke-width="1.5" marker-end="url(#loadArrow)"><path d="M170 35v24 M240 35v24 M310 35v24 M380 35v24 M450 35v24"/><path d="M170 34h280"/></g><g fill="none" stroke="#176d68" stroke-width="3" marker-end="url(#femArrow)"><path d="M130 79 A40 40 0 1 1 107 109"/></g><g fill="none" stroke="#b95032" stroke-width="3" marker-end="url(#femArrowRed)"><path d=""/></g><g fill="#24383c" font-family="Arial,sans-serif"><text x="120" y="64" text-anchor="middle" font-size="14" font-weight="700">B</text><text x="520" y="64" text-anchor="middle" font-size="14" font-weight="700">C</text><text x="120" y="240" text-anchor="middle" font-size="13">A</text><text x="520" y="240" text-anchor="middle" font-size="13">D</text><text x="320" y="25" text-anchor="middle" font-size="12">UDL, w downward</text><text x="188" y="107" font-size="12" font-weight="700" fill="#176d68">↺  M<tspan baseline-shift="sub" font-size="9">BC</tspan><tspan baseline-shift="super" font-size="8">F</tspan> = +wL²/12</text><text x="343" y="107" font-size="12" font-weight="700" fill="#b95032">M<tspan baseline-shift="sub" font-size="9">CB</tspan><tspan baseline-shift="super" font-size="8">F</tspan> = −wL²/12  ↻</text><text x="85" y="144" text-anchor="end" font-size="11">M<tspan baseline-shift="super" font-size="8">F</tspan><tspan baseline-shift="sub" font-size="8">AB</tspan> = 0</text><text x="555" y="144" font-size="11">M<tspan baseline-shift="super" font-size="8">F</tspan><tspan baseline-shift="sub" font-size="8">CD</tspan> = 0</text><text x="85" y="179" text-anchor="end" font-size="11">M<tspan baseline-shift="super" font-size="8">F</tspan><tspan baseline-shift="sub" font-size="8">BA</tspan> = 0</text><text x="555" y="179" font-size="11">M<tspan baseline-shift="super" font-size="8">F</tspan><tspan baseline-shift="sub" font-size="8">DC</tspan> = 0</text></g></svg><p>Positive fixed-end action at B is anticlockwise; the matching action at C is clockwise and negative. Both column fixed-end moments are zero for this beam-only UDL.</p></div>
+          <div class="rotation-equations"><b>Symmetry relation used by modified stiffness</b><span>θ<sub>A</sub> = θ<sub>D</sub> = 0; lateral translation Δ = 0.</span><span>Symmetric geometry and loading give θ<sub>C</sub> = −θ<sub>B</sub>.</span><span>Beam at B: (4EI/L)θ<sub>B</sub> + (2EI/L)θ<sub>C</sub> = (2EI/L)θ<sub>B</sub>.</span><strong>ΣK′ = 2.10EI; θ<sub>B</sub> = −26.67/2.10EI = −12.70/EI and θ<sub>C</sub> = +12.70/EI.</strong><small>This symmetry reduction is valid for the displayed symmetric non-sway frame and loading.</small></div>
+          <div class="fields-six" data-fields="fem">
+            <label>M<sup>F</sup><sub>AB</sub><span>kN·m</span><input data-field="femAB" inputmode="decimal"></label><label>M<sup>F</sup><sub>BA</sub><span>kN·m</span><input data-field="femBA" inputmode="decimal"></label><label>M<sup>F</sup><sub>BC</sub><span>kN·m</span><input data-field="femBC" inputmode="decimal"></label><label>M<sup>F</sup><sub>CB</sub><span>kN·m</span><input data-field="femCB" inputmode="decimal"></label><label>M<sup>F</sup><sub>CD</sub><span>kN·m</span><input data-field="femCD" inputmode="decimal"></label><label>M<sup>F</sup><sub>DC</sub><span>kN·m</span><input data-field="femDC" inputmode="decimal"></label>
+          </div><output class="feedback" data-feedback="fem" aria-live="polite"></output>
+        </div>
+        <footer class="stage-footer"><span class="footer-note">Anticlockwise is positive.</span><button class="button calculate-button" data-calculate="fem">Calculate FEMs</button><button class="button next-button is-hidden" data-next="4">Continue to stiffness <span>→</span></button></footer>
+      </section>
+      <section class="stage" id="stage4" aria-labelledby="heading4">
+        <header class="step-head"><span class="step-number">04</span><div><h2 id="heading4">Find modified stiffness and distribution factors</h2><p>Use symmetry to modify the beam stiffness, then divide each branch stiffness by its joint total.</p></div></header>
+        <div class="stage-content">
+          <div class="formula-note stiffness-note"><b>Modified stiffness:</b> columns have fixed far ends, K<sub>c</sub> = 4EI<sub>c</sub>/L. For beam BC, θ<sub>C</sub> = −θ<sub>B</sub>, so K′<sub>BC</sub> = (4−2)EI<sub>b</sub>/L = 2EI<sub>b</sub>/L. The common E factor cancels in the DFs.</div>
+          <table class="grid-table stiffness-table"><thead><tr><th>Joint</th><th>Member</th><th>Modified branch stiffness (EI)</th><th>Joint total, ΣK (EI)</th><th>Distribution Factor (DF = k/Σk)</th></tr></thead><tbody>
+            <tr><th rowspan="2">B</th><td>BA</td><td data-calc="kBA">—</td><td rowspan="2" data-calc="sumB">—</td><td><label class="table-input"><span class="sr-only">Distribution factor BA</span><input data-field="dfBA" inputmode="decimal"></label></td></tr>
+            <tr><td>BC</td><td data-calc="kBC">—</td><td><label class="table-input"><span class="sr-only">Distribution factor BC</span><input data-field="dfBC" inputmode="decimal"></label></td></tr>
+            <tr><th rowspan="2">C</th><td>CB</td><td data-calc="kCB">—</td><td rowspan="2" data-calc="sumC">—</td><td><label class="table-input"><span class="sr-only">Distribution factor CB</span><input data-field="dfCB" inputmode="decimal"></label></td></tr>
+            <tr><td>CD</td><td data-calc="kCD">—</td><td><label class="table-input"><span class="sr-only">Distribution factor CD</span><input data-field="dfCD" inputmode="decimal"></label></td></tr>
+          </tbody></table>
+          <p class="table-caption">For this symmetric frame, B and C have the same modified factors: K<sub>column</sub> = 1.60EI, K′<sub>beam</sub> = 0.50EI, ΣK = 2.10EI. Hence DF<sub>column</sub> = 0.7619 and DF′<sub>beam</sub> = 0.2381. Each joint's factors sum to 1.</p><output class="feedback" data-feedback="df" aria-live="polite"></output>
+        </div>
+        <footer class="stage-footer"><span class="footer-note">Enter each factor to 2 decimals.</span><button class="button calculate-button" data-calculate="df">Calculate factors</button><button class="button next-button is-hidden" data-next="5">Continue to distribution <span>→</span></button></footer>
+      </section>
+      <section class="stage" id="stage5" aria-labelledby="heading5">
+        <header class="step-head"><span class="step-number">05</span><div><h2 id="heading5">Balance using modified stiffness</h2><p>Apply the symmetry-modified factors at B and C; carry half of each column-end moment to its fixed support.</p></div></header>
+        <div class="stage-content distribution-content">
+          <p class="ledger-guide"><b>End notation:</b> AB/BA are the column ends at A/B; BC/CB are the beam ends at B/C; CD/DC are the column ends at C/D. The modified beam stiffness incorporates the opposite joint rotation, so no separate beam carry-over cycle is needed. Each fixed-ended column has COF = 0.5.</p>
+          <div class="joint-balance-map"><div><b>Joint B</b><span>Unbalanced: M<sup>F</sup><sub>BA</sub> + M<sup>F</sup><sub>BC</sub></span><span>Balance: −ΣM × DF<sub>BA</sub> and −ΣM × DF′<sub>BC</sub></span><span>Column carry-over to A = ½D<sub>BA</sub></span></div><div><b>Joint C</b><span>Unbalanced: M<sup>F</sup><sub>CB</sub> + M<sup>F</sup><sub>CD</sub></span><span>Balance: −ΣM × DF′<sub>CB</sub> and −ΣM × DF<sub>CD</sub></span><span>Column carry-over to D = ½D<sub>CD</sub></span></div></div>
+          <div class="first-round"><b>Modified balance</b><span>Enter the balancing moment allocated to each member end. The table summarizes the direct, symmetry-reduced balance at both joints.</span>
+            <div class="first-inputs"><label>At B · D<sub>BA</sub><input data-field="firstBA" inputmode="decimal"></label><label>At B · D<sub>BC</sub><input data-field="firstBC" inputmode="decimal"></label><label>At C · D<sub>CB</sub><input data-field="firstCB" inputmode="decimal"></label><label>At C · D<sub>CD</sub><input data-field="firstCD" inputmode="decimal"></label></div>
+          </div>
+          <div class="table-scroll"><table class="grid-table distribution-table"><thead><tr><th>Pass</th><th>Joint</th><th>Unbalanced ΣM<br>(kN·m)</th><th>Column balance<br>(kN·m)</th><th>Modified beam balance<br>(kN·m)</th><th>Carry-over to fixed base<br>(kN·m)</th></tr></thead><tbody id="distributionRows"><tr><td colspan="6" class="empty-ledger">Enter both joint balances to reveal the modified-stiffness results.</td></tr></tbody></table></div>
+          <output class="feedback" data-feedback="distribution" aria-live="polite"></output>
+        </div>
+        <footer class="stage-footer"><span class="footer-note">Symmetry handles beam-end coupling; column COF = 0.5.</span><button class="button calculate-button" data-calculate="distribution">Check joint balances</button><button class="button next-button is-hidden" data-next="6">Continue to final moments <span>→</span></button></footer>
+      </section>
+      <section class="stage" id="stage6" aria-labelledby="heading6">
+        <header class="step-head"><span class="step-number">06</span><div><h2 id="heading6">Verify final end moments</h2><p>Sum the fixed-end moment, all distributions, and carry-overs at each member end.</p></div></header>
+        <div class="stage-content">
+          <div class="formula-note">M<sub>end,final</sub> = M<sub>end,F</sub> + Σ(distributed moments at end) + Σ(carry-over moments to end)</div>
+          <div class="fields-six final-fields"><label>M<sub>AB</sub><span>kN·m</span><input data-field="finalAB" inputmode="decimal"></label><label>M<sub>BA</sub><span>kN·m</span><input data-field="finalBA" inputmode="decimal"></label><label>M<sub>BC</sub><span>kN·m</span><input data-field="finalBC" inputmode="decimal"></label><label>M<sub>CB</sub><span>kN·m</span><input data-field="finalCB" inputmode="decimal"></label><label>M<sub>CD</sub><span>kN·m</span><input data-field="finalCD" inputmode="decimal"></label><label>M<sub>DC</sub><span>kN·m</span><input data-field="finalDC" inputmode="decimal"></label></div>
+          <div class="result-ledger" id="finalWork" hidden></div><output class="feedback" data-feedback="final" aria-live="polite"></output>
+        </div>
+        <footer class="stage-footer"><span class="footer-note">The algebraic moment sum is zero at joints B and C.</span><button class="button calculate-button" data-calculate="final">Check final moments</button><button class="button next-button is-hidden" data-next="7">Continue to reactions <span>→</span></button></footer>
+      </section>
+      <section class="stage" id="stage7" aria-labelledby="heading7">
+        <header class="step-head"><span class="step-number">07</span><div><h2 id="heading7">Calculate support reactions</h2><p>Resolve the symmetric beam load and the column shears from the final end moments.</p></div></header>
+        <div class="stage-content">
+          <div class="reaction-equations"><p><b>Vertical:</b> V<sub>A</sub> = V<sub>D</sub> = wL<sub>BC</sub>/2</p><p><b>Horizontal magnitude:</b> H = (|M<sub>AB</sub>| + |M<sub>BA</sub>|)/L<sub>AB</sub> = (|M<sub>CD</sub>| + |M<sub>DC</sub>|)/L<sub>CD</sub>. The support horizontal reactions act in opposite directions.</p></div>
+          <div class="reaction-fields"><label>Vertical at A, V<sub>A</sub><span>kN upward</span><input data-field="reactionA" inputmode="decimal"></label><label>Vertical at D, V<sub>D</sub><span>kN upward</span><input data-field="reactionD" inputmode="decimal"></label><label>Horizontal magnitude, |H|<span>kN</span><input data-field="reactionH" inputmode="decimal"></label></div>
+          <output class="feedback" data-feedback="reactions" aria-live="polite"></output>
+        </div>
+        <footer class="stage-footer"><span class="footer-note">Check global horizontal and vertical equilibrium.</span><button class="button calculate-button" data-calculate="reactions">Calculate reactions</button><button class="button next-button is-hidden" data-next="8">View completed frame <span>→</span></button></footer>
+      </section>
+      <section class="stage" id="stage8" aria-labelledby="heading8">
+        <header class="step-head"><span class="step-number">08</span><div><h2 id="heading8">Analysis complete</h2><p>Final member-end moments and support reactions for the non-sway frame.</p></div></header>
+        <div class="stage-content completion-content"><div class="diagram-tabs" role="tablist" aria-label="Frame force diagrams"><button class="diagram-tab selected" type="button" role="tab" aria-selected="true" data-diagram="sfd">Shear force diagram (SFD)</button><button class="diagram-tab" type="button" role="tab" aria-selected="false" data-diagram="bmd">Bending moment diagram (BMD)</button></div><figure class="frame-diagram" id="frameDiagram"><figcaption id="diagramCaption">SFD · Sign convention and internal member shear are shown on each member.</figcaption><div id="diagramCanvas"></div></figure><div class="completion-note" id="completionSummary"></div></div>
+        <footer class="stage-footer"><span class="footer-note">Moment distribution converged at both joints.</span><button class="button secondary" data-restart>Restart experiment</button></footer>
+      </section>
+      <nav class="progress-nav" aria-label="Experiment progress"><span id="progressLabel">Welcome</span><div class="progress-track"><span id="progressFill"></span></div><span id="progressCount">Start</span></nav>
+    </main>
+  </div>
+  <script src="script.js"></script>
+<script src="../assets/js/iframeResize.js"></script>
+        
+        </body>
+</html>

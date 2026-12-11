@@ -1,0 +1,428 @@
+/**
+ * ZCOER Virtual Labs — 306 Labs & 2,770 Experiments Directory (labs.html)
+ * Renders lazily-populated lab accordions across all 11 National Broad Areas + Bookmarks
+ */
+(function (global) {
+  'use strict';
+
+  const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
+
+  document.addEventListener('DOMContentLoaded', function () {
+    ZCOER.shell.init('labs');
+    const esc = ZCOER.escapeHtml;
+
+    const params = new URLSearchParams(global.location.search);
+    let activeDisc = params.get('disc') || 'all';
+    let activeDept = params.get('dept') || '';
+    if (activeDept) {
+      const deptObj = (ZCOER.departments || []).find((d) => d.id === activeDept);
+      if (deptObj && deptObj.broadId) activeDisc = deptObj.broadId;
+    }
+
+    let activeSource = params.get('source') || (activeDept ? 'native' : 'vlab');
+    if (activeSource === 'iitb') activeSource = 'vlab';
+    let activeInst = 'all';
+    let activeLayout = 'cards';
+    let searchTerm = params.get('q') || '';
+
+    const deptPills = document.getElementById('deptPills');
+    const instSelect = document.getElementById('instFilterSelect');
+    const searchInput = document.getElementById('labsSearchInput');
+    const countBadge = document.getElementById('labsCountBadge');
+    const outputHost = document.getElementById('labsOutputHost');
+    const heading = document.getElementById('labsHeading');
+    const liveRow = document.getElementById('liveGithubRow');
+    const liveInput = document.getElementById('liveGithubInput');
+    const layoutWrap = document.getElementById('layoutSwitchWrap');
+
+    if (searchTerm && searchInput) searchInput.value = searchTerm;
+
+    const nativeCount = Object.keys(ZCOER.experiments || {}).length;
+    const repoCount = (ZCOER.upstreamExperiments || []).length;
+    const vlabStats = ZCOER.vlabStats || { labCount: 306, experimentCount: 2770 };
+
+    function updateTabLabels() {
+      const bmCount = ZCOER.storage ? ZCOER.storage.getBookmarks().length : 0;
+      document.querySelectorAll('[data-src]').forEach((btn) => {
+        const s = btn.getAttribute('data-src');
+        if (s === 'vlab') btn.textContent = `All ${vlabStats.labCount} Labs (${vlabStats.experimentCount.toLocaleString()})`;
+        else if (s === 'native') btn.textContent = `Interactive Benches (${nativeCount})`;
+        else if (s === 'local-repo') btn.textContent = `Cloned MoE Repos (${repoCount})`;
+        else if (s === 'bookmarks') btn.textContent = `Bookmarked (${bmCount})`;
+      });
+    }
+
+    function renderFilterPills() {
+      if (activeSource === 'vlab') {
+        const discs = [{ id: 'all', label: `All 11 Disciplines (${vlabStats.labCount})` }].concat(
+          (ZCOER.vlabCatalog || []).map((d) => ({ id: d.id, label: `${d.short} (${d.labCount} · ${d.expCount})` }))
+        );
+        deptPills.innerHTML = discs
+          .map((p) => `<button type="button" class="filter-pill ${activeDisc === p.id ? 'active' : ''}" data-disc="${esc(p.id)}">${esc(p.label)}</button>`)
+          .join('');
+        deptPills.querySelectorAll('[data-disc]').forEach((b) => {
+          b.addEventListener('click', () => { activeDisc = b.getAttribute('data-disc'); renderFilterPills(); render(); });
+        });
+      } else if (activeSource === 'native' || activeSource === 'local-repo') {
+        const curDept = activeDept || 'all';
+        const pills = [{ id: 'all', short: 'All Branches' }].concat(ZCOER.departments.map((d) => ({ id: d.id, short: d.short })));
+        deptPills.innerHTML = pills
+          .map((p) => `<button type="button" class="filter-pill ${curDept === p.id ? 'active' : ''}" data-dept="${esc(p.id)}">${esc(p.short)}</button>`)
+          .join('');
+        deptPills.querySelectorAll('[data-dept]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const v = b.getAttribute('data-dept');
+            activeDept = v === 'all' ? '' : v;
+            renderFilterPills();
+            render();
+          });
+        });
+      } else {
+        deptPills.innerHTML = '';
+      }
+    }
+
+    // Builds experiment rows HTML lazily for a given lab object
+    function buildLabBodyHtml(disc, lab, matchingExps) {
+      return `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+          <span style="font-size:12.5px; color:var(--muted);">Launch any experiment inside ZCOER interactive workbench (auto-cached on PC) or view nodal portal.</span>
+          <div style="display:flex; gap:8px;">
+            <a href="lab.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
+            <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Nodal Site ${ZCOER.icon('externalLink', 13)}</a>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          ${matchingExps.map((ex, idx) => {
+            const simObj = ZCOER.experiments[ex.simId];
+            const wbHref = `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refUrl=${encodeURIComponent(ex.url)}`;
+            const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
+            return `
+              <div class="exp-row">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:13.5px; font-weight:600; color:var(--ink);">
+                    <span class="mono" style="color:var(--muted); margin-right:6px;">${idx + 1}.</span>${esc(ex.name)}
+                  </div>
+                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+                    Sim Workbench: <span style="color:var(--primary); font-weight:600;">${esc(simObj ? simObj.title : ex.simId)}</span>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; flex-shrink:0; align-items:center;">
+                  <button type="button" class="icon-btn pin-exp-btn" style="width:32px; height:32px; color:${pinned ? 'var(--primary)' : 'var(--muted)'};"
+                    data-pin-id="${esc(ex.id)}" data-pin-title="${esc(ex.name)}" data-pin-sub="${esc(lab.name + ' · ' + lab.pic)}" data-pin-href="${esc(wbHref)}" title="Bookmark experiment">
+                    ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 14)}
+                  </button>
+                  ${ex.localRepo ? `<a href="lab.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Local MoE</a>` : ''}
+                  <a href="${wbHref}" class="btn btn-primary btn-sm">Run Sim ${ZCOER.icon('arrowRight', 13)}</a>
+                  <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Official Virtual Labs Page">${ZCOER.icon('externalLink', 13)}</a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function wirePinButtons(containerEl) {
+      containerEl.querySelectorAll('.pin-exp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = {
+            id: btn.getAttribute('data-pin-id'),
+            title: btn.getAttribute('data-pin-title'),
+            subtitle: btn.getAttribute('data-pin-sub'),
+            href: btn.getAttribute('data-pin-href')
+          };
+          const nowPinned = ZCOER.storage.toggleBookmark(item);
+          btn.style.color = nowPinned ? 'var(--primary)' : 'var(--muted)';
+          btn.innerHTML = ZCOER.icon(nowPinned ? 'bookmarkFilled' : 'bookmark', 14);
+          updateTabLabels();
+        });
+      });
+    }
+
+    const labRegistry = new Map();
+
+    function renderVlabDirectory() {
+      const q = searchTerm.trim().toLowerCase();
+      const instQ = activeInst === 'all' ? '' : activeInst.toLowerCase();
+      const catalog = (ZCOER.vlabCatalog || []).filter((d) => activeDisc === 'all' || d.id === activeDisc);
+
+      labRegistry.clear();
+      let totalMatchedLabs = 0;
+      let totalMatchedExps = 0;
+
+      const sectionsHtml = catalog.map((disc) => {
+        const labCards = disc.labs.map((lab) => {
+          if (instQ && !lab.pic.toLowerCase().includes(instQ)) return '';
+          const labMatches = !q || lab.name.toLowerCase().includes(q) || lab.pic.toLowerCase().includes(q);
+          const matchingExps = lab.experiments.filter((ex) => labMatches || ex.name.toLowerCase().includes(q));
+          if (!matchingExps.length) return '';
+
+          totalMatchedLabs++;
+          totalMatchedExps += matchingExps.length;
+
+          const startOpen = Boolean(q) && totalMatchedLabs <= 6;
+          labRegistry.set(lab.id, { disc, lab, matchingExps, rendered: startOpen });
+
+          return `
+            <article class="card lab-accordion ${startOpen ? 'open' : ''}" data-lab-id="${esc(lab.id)}">
+              <button type="button" class="lab-acc-head" aria-expanded="${startOpen ? 'true' : 'false'}">
+                <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                  <span class="lab-acc-chev">${ZCOER.icon('chevronRight', 18)}</span>
+                  <div style="min-width:0;">
+                    <div style="font-size:15px; font-weight:700; color:var(--ink);">${esc(lab.name)}</div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+                      Coordinator: <strong>${esc(lab.pic)}</strong> &middot; ${matchingExps.length} of ${lab.experiments.length} experiments
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                  <span class="badge badge-primary tnum">${matchingExps.length} Exps</span>
+                  <span class="badge">${esc(disc.short)}</span>
+                </div>
+              </button>
+              <div class="lab-acc-body">${startOpen ? buildLabBodyHtml(disc, lab, matchingExps) : ''}</div>
+            </article>
+          `;
+        }).filter(Boolean);
+
+        if (!labCards.length) return '';
+        return `
+          <section style="margin-bottom:26px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="badge badge-primary">${ZCOER.icon(disc.icon, 14)} ${esc(disc.name)}</span>
+                <span style="font-size:13px; color:var(--muted);">${labCards.length} labs shown</span>
+              </div>
+              <a href="${esc(disc.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Discipline Reference ${ZCOER.icon('externalLink', 13)}</a>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${labCards.join('')}
+            </div>
+          </section>
+        `;
+      }).filter(Boolean).join('');
+
+      const discTitleObj = (ZCOER.vlabCatalog || []).find((d) => d.id === activeDisc);
+      heading.textContent = discTitleObj ? `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)` : `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`;
+      countBadge.textContent = `${totalMatchedLabs} labs · ${totalMatchedExps.toLocaleString()} experiments`;
+
+      if (!sectionsHtml) {
+        outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">No labs or experiments match the active search/institute filter.</div>';
+        return;
+      }
+
+      outputHost.innerHTML = sectionsHtml;
+      wirePinButtons(outputHost);
+
+      outputHost.querySelectorAll('.lab-acc-head').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.lab-accordion');
+          const labId = card.getAttribute('data-lab-id');
+          const rec = labRegistry.get(labId);
+          if (rec && !rec.rendered) {
+            const bodyEl = card.querySelector('.lab-acc-body');
+            bodyEl.innerHTML = buildLabBodyHtml(rec.disc, rec.lab, rec.matchingExps);
+            wirePinButtons(bodyEl);
+            rec.rendered = true;
+          }
+          const open = card.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+    }
+
+    function renderBookmarks() {
+      const bms = ZCOER.storage ? ZCOER.storage.getBookmarks() : [];
+      heading.textContent = 'Bookmarked Virtual Experiments';
+      countBadge.textContent = `${bms.length} bookmarked`;
+      if (!bms.length) {
+        outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">No bookmarked experiments yet. Click any Bookmark icon inside the directory or Lab Workbench to pin labs for quick access.</div>';
+        return;
+      }
+      outputHost.innerHTML = `<div class="grid-3 reveal-stagger">${bms.map((b) => `
+        <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <div>
+            <span class="badge badge-primary">${ZCOER.icon('bookmarkFilled', 12)} Pinned</span>
+            <h3 style="font-size:15.5px; font-weight:700; margin:10px 0 4px;">${esc(b.title)}</h3>
+            <p style="font-size:12.5px; color:var(--muted);">${esc(b.subtitle || '')}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
+            <button type="button" class="btn btn-ghost btn-sm rm-bm-btn" data-bm-id="${esc(b.id)}">Remove</button>
+            <a href="${esc(b.href || 'lab.html')}" class="btn btn-primary btn-sm">Launch ${ZCOER.icon('arrowRight', 13)}</a>
+          </div>
+        </article>
+      `).join('')}</div>`;
+      outputHost.querySelectorAll('.rm-bm-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ZCOER.storage.toggleBookmark({ id: btn.getAttribute('data-bm-id') });
+          updateTabLabels();
+          renderBookmarks();
+        });
+      });
+    }
+
+    function buildFlatRows() {
+      const rows = [];
+      Object.values(ZCOER.experiments).forEach((e) => {
+        rows.push({
+          deptId: e.deptId,
+          discipline: e.department,
+          lab: e.labName,
+          title: e.title,
+          aim: e.aim,
+          sourceLabel: 'ZCOER Interactive Bench',
+          sourceType: 'native',
+          href: `lab.html?exp=${encodeURIComponent(e.id)}`
+        });
+      });
+      (ZCOER.upstreamExperiments || []).forEach((u) => {
+        const d = ZCOER.departments.find((x) => x.id === u.deptId);
+        rows.push({
+          deptId: u.deptId,
+          discipline: d ? d.name : u.deptId.toUpperCase(),
+          lab: u.repo,
+          title: u.title,
+          aim: u.aim,
+          sourceLabel: `${u.institute} (Local MoE)`,
+          sourceType: 'local-repo',
+          href: `lab.html?repo=${encodeURIComponent(u.repo)}`
+        });
+      });
+      return rows;
+    }
+
+    function filterFlatRows() {
+      const q = searchTerm.trim().toLowerCase();
+      return buildFlatRows().filter((r) => {
+        const matchDept = !activeDept || r.deptId === activeDept ||
+          (activeDept === 'it' && r.deptId === 'comp') ||
+          (activeDept === 'aiml' && r.deptId === 'aids') ||
+          (activeDept === 'ece' && r.deptId === 'entc') ||
+          (activeDept === 'civil' && r.deptId === 'mech' && r.sourceType === 'native');
+        const matchSrc = r.sourceType === activeSource;
+        const matchQ = !q || r.discipline.toLowerCase().includes(q) || r.lab.toLowerCase().includes(q) || r.title.toLowerCase().includes(q) || r.sourceLabel.toLowerCase().includes(q);
+        return matchDept && matchSrc && matchQ;
+      });
+    }
+
+    async function runLiveGithubSearch() {
+      const q = (liveInput.value || 'ph3-exp').trim();
+      countBadge.textContent = 'Querying GitHub...';
+      outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">Searching github.com/virtual-labs...</div>';
+      try {
+        const resp = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(`org:virtual-labs ${q}`)}&sort=stars&order=desc&per_page=18`);
+        const data = await resp.json();
+        const items = data.items || [];
+        countBadge.textContent = `${items.length} GitHub results`;
+        outputHost.innerHTML = `<div class="grid-3 reveal-stagger">${items.map((r) => `
+          <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <span class="badge">${esc(r.language || 'HTML/JS')}</span>
+                <span class="badge badge-primary">${r.stargazers_count} stars</span>
+              </div>
+              <h3 class="mono" style="font-size:15px; font-weight:700; margin:10px 0 6px;">${esc(r.name)}</h3>
+              <p style="font-size:13px; color:var(--muted);">${esc(r.description || 'MoE Virtual Labs public repo')}</p>
+            </div>
+            <div style="display:flex; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
+              <a href="${esc(r.html_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+              ${r.has_pages ? `<a href="https://virtual-labs.github.io/${encodeURIComponent(r.name)}/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Sim</a>` : ''}
+            </div>
+          </article>
+        `).join('')}</div>`;
+      } catch (e) {
+        countBadge.textContent = 'Offline — switched to local catalog';
+        activeSource = 'vlab';
+        render();
+      }
+    }
+
+    function render() {
+      updateTabLabels();
+      liveRow.style.display = activeSource === 'github-live' ? 'flex' : 'none';
+      if (instSelect) instSelect.style.display = activeSource === 'vlab' ? 'inline-block' : 'none';
+      if (layoutWrap) layoutWrap.style.display = (activeSource === 'native' || activeSource === 'local-repo') ? 'flex' : 'none';
+
+      if (activeSource === 'github-live') { runLiveGithubSearch(); return; }
+      if (activeSource === 'vlab') { renderVlabDirectory(); return; }
+      if (activeSource === 'bookmarks') { renderBookmarks(); return; }
+
+      const dObj = ZCOER.departments.find((d) => d.id === activeDept);
+      heading.textContent = dObj ? `${dObj.name} — Virtual Labs` : (activeSource === 'native' ? `ZCOER Interactive Benches (${nativeCount})` : `Cloned MoE Repositories (${repoCount})`);
+
+      const rows = filterFlatRows();
+      countBadge.textContent = `${rows.length} experiment${rows.length === 1 ? '' : 's'}`;
+
+      if (!rows.length) {
+        outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">No experiments match the active filters.</div>';
+        return;
+      }
+
+      if (activeLayout === 'table') {
+        outputHost.innerHTML = `
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div class="table-wrap" style="border:none; border-radius:0;">
+              <table class="data-table">
+                <thead><tr><th>Discipline</th><th>Lab / Repo</th><th>Experiment</th><th>Source / Institute</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${rows.map((r) => `
+                    <tr>
+                      <td style="font-weight:600; color:var(--ink);">${esc(r.discipline)}</td>
+                      <td class="mono" style="font-size:12.5px;">${esc(r.lab)}</td>
+                      <td style="font-weight:600; color:var(--ink);">${esc(r.title)}</td>
+                      <td><span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span></td>
+                      <td><a href="${esc(r.href)}" class="btn btn-primary btn-sm">Open ${ZCOER.icon('arrowRight', 13)}</a></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        outputHost.innerHTML = `<div class="grid-3 reveal-stagger">${rows.map((r) => `
+          <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span>
+              <h3 style="font-size:16px; font-weight:700; margin:10px 0 6px;">${esc(r.title)}</h3>
+              <p style="font-size:13px; color:var(--muted);">${esc(r.aim)}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
+              <span style="font-size:12px; color:var(--muted);">${esc(r.discipline)}</span>
+              <a href="${esc(r.href)}" class="btn btn-primary btn-sm">Open ${ZCOER.icon('arrowRight', 13)}</a>
+            </div>
+          </article>
+        `).join('')}</div>`;
+      }
+    }
+
+    document.querySelectorAll('[data-src]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-src') === activeSource);
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-src]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSource = btn.getAttribute('data-src');
+        renderFilterPills();
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-layout]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-layout]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeLayout = btn.getAttribute('data-layout');
+        render();
+      });
+    });
+
+    if (instSelect) instSelect.addEventListener('change', (e) => { activeInst = e.target.value; render(); });
+    searchInput.addEventListener('input', (e) => { searchTerm = e.target.value; render(); });
+    document.getElementById('liveGithubBtn').addEventListener('click', runLiveGithubSearch);
+    liveInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runLiveGithubSearch(); });
+
+    renderFilterPills();
+    render();
+  });
+})(window);

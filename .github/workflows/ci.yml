@@ -1,0 +1,38 @@
+name: ZCOER Virtual Labs CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --omit=dev
+
+      - name: Verify JS syntax across core, server, simulations, pages
+        run: |
+          for f in server/*.js server/services/*.js assets/js/core/*.js assets/js/data/*.js assets/js/pages/*.js assets/js/simulations/*.js scripts/*.js sw.js; do
+            node --check "$f"
+          done
+
+      - name: Validate lab-descriptor.json against ph3-lab-mgmt schema
+        run: npm run validate:descriptor
+
+      - name: Run offline setup and bundle check
+        run: npm run setup
+
+      - name: Run backend API & route integration tests
+        run: npm test

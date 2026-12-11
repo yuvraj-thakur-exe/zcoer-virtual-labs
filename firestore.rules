@@ -1,0 +1,32 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read-only lab catalog metadata
+    match /labs/{labId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Student profiles scoped strictly to authenticated owner
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Lab observations scoped by owner_uid field
+    match /observations/{obsId} {
+      allow read, update, delete: if request.auth != null
+        && request.auth.uid == resource.data.owner_uid;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.owner_uid;
+    }
+
+    // Nodal center requests & bug reports
+    match /bug_reports/{reportId} {
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.owner_uid;
+      allow read: if request.auth != null
+        && request.auth.uid == resource.data.owner_uid;
+    }
+  }
+}

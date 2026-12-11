@@ -1,0 +1,147 @@
+/**
+ * Automated Integration Tests for ZCOER Virtual Labs Full-Stack API & /developer Portal
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const { createApp } = require('../server/app');
+const cache = require('../server/services/redis');
+
+let server;
+let baseUrl;
+
+test.before(async () => {
+  const app = createApp();
+  await new Promise((resolve) => {
+    server = http.createServer(app);
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      baseUrl = `http://127.0.0.1:${addr.port}`;
+      resolve();
+    });
+  });
+});
+
+test.after(async () => {
+  await cache.close();
+  await new Promise((resolve) => server.close(resolve));
+});
+
+test('GET /api/health reports PC-first SQLite, 5-phase service layers and cloned repos', async () => {
+  const res = await fetch(`${baseUrl}/api/health`);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.status, 'ok');
+  assert.equal(body.pcFirstMode, true);
+  assert.equal(body.services.localSqlite.mode, 'pc-sqlite-active');
+  assert.ok(body.services.redis);
+  assert.ok(body.services.supabase);
+  assert.ok(body.services.firebase);
+  assert.equal(body.repos.platformCount, 7);
+  assert.equal(body.repos.experimentCount, 17);
+});
+
+test('GET /api/offline/manifest, /api/pc/backup, and /api/sim-telemetry support complete PC mode', async () => {
+  const manRes = await fetch(`${baseUrl}/api/offline/manifest`);
+  assert.equal(manRes.status, 200);
+  const manifest = await manRes.json();
+  assert.ok(manifest.fileCount > 50, `Expected >50 files in manifest, got ${manifest.fileCount}`);
+  assert.ok(manifest.files.includes('/index.html'));
+  assert.ok(manifest.files.some((f) => f.startsWith('/repos/experiments/')));
+
+  const bkRes = await fetch(`${baseUrl}/api/pc/backup`);
+  assert.equal(bkRes.status, 200);
+  const bk = await bkRes.json();
+  assert.equal(bk.app, 'zcoer-virtual-labs');
+  assert.ok(Array.isArray(bk.observations));
+
+  const telRes = await fetch(`${baseUrl}/api/sim-telemetry`, { method: 'PUT' });
+  assert.equal(telRes.status, 200);
+});
+
+test('GET /api/labs populates Redis cache on first request and hits on second', async () => {
+  await fetch(`${baseUrl}/api/developer/cache/flush`, { method: 'POST' });
+
+  const r1 = await fetch(`${baseUrl}/api/labs`);
+  assert.equal(r1.status, 200);
+  assert.equal(r1.headers.get('x-cache'), 'MISS');
+
+  const r2 = await fetch(`${baseUrl}/api/labs`);
+  assert.equal(r2.status, 200);
+  assert.equal(r2.headers.get('x-cache'), 'HIT');
+});
+
+test('POST /api/developer/validate-descriptor uses official ph3-lab-mgmt schema', async () => {
+  const labsRes = await fetch(`${baseUrl}/api/labs`);
+  const { descriptor } = await labsRes.json();
+
+  const validRes = await fetch(`${baseUrl}/api/developer/validate-descriptor`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(descriptor)
+  });
+  const validBody = await validRes.json();
+  assert.equal(validBody.valid, true);
+
+  const invalidRes = await fetch(`${baseUrl}/api/developer/validate-descriptor`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lab: 'Incomplete' })
+  });
+  const invalidBody = await invalidRes.json();
+  assert.equal(invalidBody.valid, false);
+  assert.ok(invalidBody.errors.length > 0);
+});
+
+test('GET /api/developer/repo-tree and /repo-file prevent path traversal and read real repos', async () => {
+  const treeRes = await fetch(`${baseUrl}/api/developer/repo-tree?group=platform&repo=ph3-exp-template`);
+  assert.equal(treeRes.status, 200);
+  const tree = await treeRes.json();
+  assert.ok(tree.entries.some((e) => e.path === 'README.md'));
+
+  const fileRes = await fetch(`${baseUrl}/api/developer/repo-file?group=platform&repo=ph3-exp-template&path=README.md`);
+  assert.equal(fileRes.status, 200);
+  const fileBody = await fileRes.json();
+  assert.ok(fileBody.content.length > 0);
+
+  const traversalRes = await fetch(`${baseUrl}/api/developer/repo-file?group=platform&repo=ph3-exp-template&path=../../package.json`);
+  assert.equal(traversalRes.status, 403);
+});
+
+test('POST /api/observations and /api/telemetry/launch persist and track activity', async () => {
+  const obsRes = await fetch(`${baseUrl}/api/observations`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      expId: 'sorting-algo',
+      studentName: 'Test Student',
+      prn: 'ZCOER-001',
+      payload: { Algorithm: 'MERGE', ArraySize: 16 }
+    })
+  });
+  assert.equal(obsRes.status, 201);
+
+  const launchRes = await fetch(`${baseUrl}/api/telemetry/launch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ expId: 'sorting-algo', label: 'Sorting' })
+  });
+  assert.equal(launchRes.status, 200);
+  const launchData = await launchRes.json();
+  assert.ok(launchData.launches >= 1);
+});
+
+test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and block /server', async () => {
+  for (const route of ['/', '/labs', '/lab']) {
+    const res = await fetch(`${baseUrl}${route}`);
+    assert.equal(res.status, 200, `Expected 200 for ${route}`);
+    const text = await res.text();
+    assert.ok(text.includes('<!DOCTYPE html>'));
+  }
+
+  const devRes = await fetch(`${baseUrl}/developer`, { redirect: 'manual' });
+  assert.equal(devRes.status, 301);
+
+  const blocked = await fetch(`${baseUrl}/server/config.js`);
+  assert.equal(blocked.status, 403);
+});

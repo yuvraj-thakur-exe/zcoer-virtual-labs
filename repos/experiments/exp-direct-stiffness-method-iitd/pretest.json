@@ -1,0 +1,64 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Which of the following is necessary for calculating distribution factors in the Moment Distribution Method?",
+      "answers": {
+        "a": "Bending moment",
+        "b": "Stiffness of the members",
+        "c": "Axial force",
+        "d": "Shear force"
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which factor remains constant throughout the moment distribution process?",
+      "answers": {
+        "a": "Bending moment",
+        "b": "Carry-over factor",
+        "c": "Load intensity",
+        "d": "Distribution factor"
+      },
+      
+      "correctAnswer": "d",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In the Moment Distribution Method, how is the unbalanced moment at a joint treated?",
+      "answers": {
+        "a": "It is ignored",
+        "b": "It is applied to adjacent join",
+        "c": "It is distributed among the members connected to the joint",
+        "d": "It is removed by changing loads"
+      },
+      
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In the experiment's sign convention, which rotation or moment is positive?",
+      "answers": {
+        "a": "Clockwise",
+        "b": "Anticlockwise",
+        "c": "Upward",
+        "d": "Toward the left support"
+      },
+      
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": " For a prismatic member with both ends fixed, what is its rotational stiffness at one end?",
+      "answers": {
+        "a": "EI/L",
+        "b": "3EI/L",
+        "c": "4EI/L",
+        "d": "12EI/L"
+      },
+      
+      "correctAnswer": "c",
+      "difficulty": "advance"
+    }
+  ]
+}

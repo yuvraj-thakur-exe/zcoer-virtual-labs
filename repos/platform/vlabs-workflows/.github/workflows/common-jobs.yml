@@ -1,0 +1,47 @@
+name: common-jobs
+
+jobs:
+  workflow_authorization:
+    name: workflow_authorization
+    runs-on: ubuntu-latest
+    steps:
+       - name: check user permission
+         uses: 74th/workflow-permission-action@1.0.0
+         with:
+           users: vikramk20
+           
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    needs: workflow_authorization
+    steps:
+      - name: echo
+        run: echo Hello, ${{ inputs.username }}
+      - name: Test Secrets
+        run: |
+          echo Hello, "$ORG"
+          if [ "$ORG" == "ORG" ]
+          then
+            echo "aaa"
+          fi
+        env:
+          ORG: ${{ secrets.ORG_TEST }}
+
+  workflow_approval:
+    name: workflow_approval
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+       - uses: trstringer/manual-approval@v1
+         with:
+           secret: ${{ github.token }}
+           approvers: vikramk20 
+
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    needs: workflow_approval
+    steps:
+       - name: Deploy
+         run: echo Hello, ${{ inputs.username }}
+  

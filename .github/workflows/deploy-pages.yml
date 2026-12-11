@@ -1,0 +1,43 @@
+name: Validate and Deploy ZCOER Virtual Labs
+
+on:
+  push:
+    branches:
+      - main
+      - testing
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON Descriptor & Required Files
+        run: |
+          python3 -c "import json; json.load(open('lab-descriptor.json'))"
+          test -f index.html
+          test -f labs.html
+          test -f lab.html
+          test -f assets/js/data/vlab-catalog.js
+          test -f sw.js
+          test -f scripts/install.ps1
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4

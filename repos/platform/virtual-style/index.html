@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Style Test</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title">Testing Bulma</h1>
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Input Text</div>
+        <div class="column">
+          <div class="control">
+            <input
+              class="input is-primary"
+              type="text"
+              placeholder="Enter text"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Checkbox</div>
+        <div class="column center-content">
+          <div class="control">
+            <label class="v-checkbox">
+              <input type="checkbox" class="v-checkbox-input-large" />
+              Male
+            </label>
+          </div>
+        </div>
+        <div class="column center-content">
+          <div class="control">
+            <label class="v-checkbox">
+              <input type="checkbox" class="v-checkbox-input" />
+              Female
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Radio</div>
+        <div class="column center-content">
+          <div class="control">
+            <label class="v-radio">
+              <input type="radio" class="v-radio-input-large" name="answer" />
+              Yes
+            </label>
+          </div>
+        </div>
+        <div class="column center-content">
+          <div class="control">
+            <label class="v-radio">
+              <input type="radio" class="v-radio-input" name="answer" />
+              No
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Range Slider</div>
+        <div class="column">
+          <input type="range" class="v-slider-full" />
+        </div>
+      </div>
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Dropdown</div>
+        <div class="column center-content">
+          <div class="v-select">
+            <select>
+              <option>India</option>
+              <option>Japan</option>
+              <option>Australia</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Button</div>
+        <div class="column center-content">
+          <button class="v-button">Primary</button>
+          <button disabled class="v-button">Disabled</button>
+        </div>
+      </div>
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Image</div>
+        <div class="column center-content">
+          <figure class="image is-128x128">
+            <img
+              src="https://i.ibb.co/k5MhXst/4354122.jpg"
+              class="is-rounded"
+            />
+          </figure>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-one-quarter">Text</div>
+        <div class="column">
+          <div class="content">
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima,
+              aliquam at deserunt cum <a href="#">architecto quos</a> fuga dicta
+              est impedit quia, sunt tempora odit in voluptas animi temporibus
+              laboriosam officia facere necessitatibus dolore non quae
+              repudiandae facilis quam. Saepe animi tenetur, provident ea
+              doloribus distinctio adipisci praesentium commodi sint amet fugit!
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-one-quarter">Table</div>
+        <div class="column">
+          <div class="v-table-wrap">
+            <table class="table is-bordered is-fullwidth v-table-primary">
+              <thead>
+                <tr>
+                  <th>Heading 1</th>
+                  <th><abbr title="something">Heading 2</abbr></th>
+                  <th>Heading 3</th>
+                  <th>Heading 4</th>
+                  <th>Heading 5</th>
+                </tr>
+              </thead>
+              <tfoot>
+                <tr>
+                  <th>Footer 1</th>
+                  <th>Footer 2</th>
+                  <th>Footer 3</th>
+                  <th>Footer 4</th>
+                  <th>Footer 5</th>
+                </tr>
+              </tfoot>
+              <tbody>
+                <tr>
+                  <th>1</th>
+                  <td>Stuff</td>
+                  <td>More stuff</td>
+                  <td>Lorem ipsum</td>
+                  <td>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Laborum, ut.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-one-quarter">Tabs</div>
+        <div class="column">
+          <div class="v-tabs">
+            <ul>
+              <li class="is-active">
+                <a>
+                  <span>Tab 1</span>
+                </a>
+              </li>
+              <li>
+                <a>
+                  <span>Tab 2</span>
+                </a>
+              </li>
+              <li>
+                <a>
+                  <span>Tab 3</span>
+                </a>
+              </li>
+              <li>
+                <a>
+                  <span>Tab 4</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-one-quarter">Instruction Container</div>
+        <div class="column">
+          <div class="v-instruction-container">
+            <div class="v-instruction-title">Instructions</div>
+            <div class="v-instruction-text">
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+              Voluptatum blanditiis, dolorum fuga, sapiente nulla magni qui
+              corporis hic quis voluptatibus libero debitis maiores voluptate,
+              accusamus nobis. Neque in voluptas fugiat sequi veritatis tenetur,
+              minus, iste ducimus facilis suscipit praesentium harum.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-one-quarter">
+          Collpsible Instruction Container
+        </div>
+        <div class="column">
+          <div class="v-collapsible-instruction-container">
+            <div class="v-collapsible">Instructions</div>
+            <div class="v-content">
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+              Voluptatum blanditiis, dolorum fuga, sapiente nulla magni qui
+              corporis hic quis voluptatibus libero debitis maiores voluptate,
+              accusamus nobis. Neque in voluptas fugiat sequi veritatis tenetur,
+              minus, iste ducimus facilis suscipit praesentium harum.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-one-quarter">Data List Container</div>
+        <div class="column">
+          <div class="v-datalist-container">
+            <div class="v-datalist-title">Title</div>
+            <div class="v-datalist-row">Weighing Machine</div>
+            <div class="v-datalist-row v-bold">Mass of container = 10g</div>
+            <a href="#" class="v-datalist-row">Weighing Machine</a>
+            <a href="#" class="v-datalist-row v-bold">Weighing Machine</a>
+            <div class="v-datalist-row">
+              <div class="v-table-wrap">
+                <table class="table is-bordered is-fullwidth">
+                  <thead>
+                    <tr>
+                      <th>Heading 1</th>
+                      <th><abbr title="something">Heading 2</abbr></th>
+                      <th>Heading 3</th>
+                      <th>Heading 4</th>
+                      <th>Heading 5</th>
+                    </tr>
+                  </thead>
+                  <tfoot>
+                    <tr>
+                      <th>Footer 1</th>
+                      <th>Footer 2</th>
+                      <th>Footer 3</th>
+                      <th>Footer 4</th>
+                      <th>Footer 5</th>
+                    </tr>
+                  </tfoot>
+                  <tbody>
+                    <tr>
+                      <th>1</th>
+                      <td>Stuff</td>
+                      <td>More stuff</td>
+                      <td>Lorem ipsum</td>
+                      <td>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Laborum, ut.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-one-quarter">Canvas</div>
+        <div class="column">
+          <canvas class="v-canvas-container"></canvas>
+        </div>
+      </div>
+
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Floating Icon Panel</div>
+        <div class="column">
+          <div class="v-icon-panel">
+            <!-- Panel Header -->
+            <div class="v-icon-panel-trigger">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                class="v-icon-panel-icon"
+              />
+              <p class="v-icon-panel-title">Toolkit</p>
+            </div>
+
+            <!-- Panel Body -->
+            <div class="v-icon-panel-body">
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">
+                  Beaksnsnsnssnnsnser sdsdklsd sdlkslkdkls ds
+                </p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Floating Icon Panel</div>
+        <div class="column">
+          <div class="v-icon-panel v-responsive">
+            <!-- Panel Header -->
+            <div class="v-icon-panel-trigger">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                class="v-icon-panel-icon"
+              />
+              <p class="v-icon-panel-title">Toolkit</p>
+            </div>
+
+            <!-- Panel Body -->
+            <div class="v-icon-panel-body">
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">
+                  Beaksnsnsnssnnsnser sdsdklsd sdlkslkdkls ds
+                </p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+
+              <div class="v-icon-panel-item">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+                  class="v-icon-panel-icon"
+                />
+                <p class="v-icon-panel-title">Beaker</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Details Container</div>
+        <div class="column">
+          <div class="v-details-container">
+            <div class="v-detail-title">Title</div>
+            <div class="v-detail-row">
+              <div class="v-detail-block">
+                Canvas
+                <canvas
+                  style="width: 100%; max-width: 700px; height: 100%"
+                ></canvas>
+                Canvas
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered is-mobile">
+        <div class="column is-one-quarter">Chip</div>
+        <div class="column">
+          <div class="v-chip active">Butadiene</div>
+          <div class="v-chip">Butane</div>
+        </div>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>

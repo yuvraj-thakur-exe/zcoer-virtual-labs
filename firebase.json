@@ -1,0 +1,35 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "server/**",
+      "supabase/**",
+      "tests/**",
+      "data/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "rewrites": [
+      { "source": "/labs", "destination": "/labs.html" },
+      { "source": "/lab", "destination": "/lab.html" },
+      { "source": "/developer", "destination": "/developer.html" }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "auth": {
+    "authorizedDomains": ["localhost"],
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "ZCOER Virtual Labs",
+        "supportEmail": "zcoer@zealeducation.com"
+      }
+    }
+  }
+}

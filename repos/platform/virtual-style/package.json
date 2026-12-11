@@ -1,0 +1,30 @@
+{
+  "name": "virtual-style",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "rimraf css && npm run build-sass && npm run build-autoprefix && npm run build-cleancss",
+    "build-sass": "node-sass --output-style expanded src/style.scss ./css/style.css",
+    "build-autoprefix": "postcss --use autoprefixer --map --output ./css/style.css ./css/style.css",
+    "build-cleancss": "cleancss -o ./css/style.min.css ./css/style.css",
+    "css-watch": "npm run build -- --watch",
+    "start": "npm run css-watch"
+  },
+  "files": [
+    "css"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bulma": "^0.9.2"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.2.5",
+    "clean-css-cli": "^5.3.0",
+    "node-sass": "^6.0.0",
+    "postcss": "^8.3.0",
+    "postcss-cli": "^8.3.1",
+    "rimraf": "^3.0.2"
+  }
+}

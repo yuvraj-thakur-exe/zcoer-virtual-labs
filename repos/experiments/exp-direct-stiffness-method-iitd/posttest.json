@@ -1,0 +1,77 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What is the first step in the Moment Distribution Method?",
+      "answers": {
+        "a": "Calculate shear force",
+        "b": "Compute fixed-end moments",
+        "c": "Find reactions",
+        "d": "Calculate deflections"
+      },
+      
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "The process of moment distribution is repeated until",
+      "answers": {
+        "a": "All moments are positive",
+        "b": "All moments become zero",
+        "c": "The moments at each joint are balanced",
+        "d": "The deflections are minimized"
+      },
+      
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In which case will the carry-over factor be zero?",
+      "answers": {
+        "a": "Hinged joints",
+        "b": "Fixed joints",
+        "c": "Continuous beams",
+        "d": "Cantilever beams"
+      },
+      
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "For a member carrying a full-span uniformly distributed load w, what is the magnitude of each fixed-end moment?",
+      "answers": {
+        "a": "wL/2",
+        "b": "wL²/8",
+        "c": "wL²/10",
+        "d": "wL²/12"
+      },
+      
+      "correctAnswer": "d",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "How is a member's distribution factor at a joint calculated?",
+      "answers": {
+        "a": "Member stiffness divided by the sum of stiffnesses at that joint",
+        "b": "Sum of joint stiffnesses divided by member length",
+        "c": "Fixed-end moment divided by member stiffness",
+        "d": "Carry-over moment divided by total load"
+      },
+      
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A 4 m beam carries a uniform load of 20 kN/m. What is the magnitude of its fixed-end moment at either end?",
+      "answers": {
+        "a": "13.33 kN·m",
+        "b": "20.00 kN·m",
+        "c": "26.67 kN·m",
+        "d": "40.00 kN·m"
+      },
+      
+      "correctAnswer": "c",
+      "difficulty": "advance"
+    }
+  ]
+}

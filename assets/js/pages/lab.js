@@ -1,0 +1,489 @@
+/**
+ * ZCOER Virtual Labs — Phase-3 Studio Workbench Controller (lab.html)
+ * Strictly quiz-free; supports Native HiDPI Simulators & Cloned MoE Repos.
+ */
+(function (global) {
+  'use strict';
+
+  const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
+
+  const SECTIONS = [
+    { id: 'simulation', label: 'Interactive Simulation', icon: 'sliders' },
+    { id: 'aim', label: 'Aim & Objectives', icon: 'target' },
+    { id: 'theory', label: 'Theory & Equations', icon: 'bookOpen' },
+    { id: 'procedure', label: 'Procedure & Observation Log', icon: 'listChecks' },
+    { id: 'report', label: 'Lab Report Export', icon: 'fileText' },
+    { id: 'references', label: 'References & Upstream', icon: 'gitBranch' }
+  ];
+
+  const SIM_PRESETS = {
+    sorting: (t) => {
+      if (t.includes('merge')) return { algo: 'merge' };
+      if (t.includes('quick')) return { algo: 'quick' };
+      if (t.includes('insert')) return { algo: 'insertion' };
+      if (t.includes('select')) return { algo: 'selection' };
+      return { algo: 'bubble' };
+    },
+    bstGraph: (t) => {
+      if (t.includes('bfs') || t.includes('breadth')) return { mode: 'graph', graphAlgo: 'bfs' };
+      if (t.includes('dfs') || t.includes('depth')) return { mode: 'graph', graphAlgo: 'dfs' };
+      if (t.includes('tree') || t.includes('bst') || t.includes('traversal')) return { mode: 'bst' };
+      return { mode: 'graph', graphAlgo: 'dijkstra' };
+    },
+    logicGates: (t) => {
+      if (t.includes('mux') || t.includes('multiplex')) return { gate: 'MUX_4TO1' };
+      if (t.includes('half adder')) return { gate: 'HALF_ADDER' };
+      if (t.includes('xor')) return { gate: 'XOR' };
+      if (t.includes('nand')) return { gate: 'NAND' };
+      if (t.includes('nor')) return { gate: 'NOR' };
+      if (t.includes('not') || t.includes('invert')) return { gate: 'NOT' };
+      if (t.includes('and')) return { gate: 'AND' };
+      return { gate: 'FULL_ADDER' };
+    },
+    diodeOpamp: (t) => {
+      if (t.includes('op-amp') || t.includes('op amp') || t.includes('amplifier') || t.includes('comparator') || t.includes('oscillator') || t.includes('log')) {
+        return { mode: 'opamp', opTopo: t.includes('non-inv') ? 'noninv' : 'inverting' };
+      }
+      return { mode: 'diode', diodeType: t.includes('germanium') ? 'ge' : 'si' };
+    },
+    ohmsRc: (t) => {
+      if (t.includes('ohm')) return { mode: 'ohms-dc' };
+      if (t.includes('discharg')) return { mode: 'rc-discharge' };
+      if (t.includes('charg') || t.includes('rc ')) return { mode: 'rc-charge' };
+      return { mode: 'rlc-series' };
+    },
+    cantilever: (t) => ({ support: t.includes('simply') ? 'simply' : 'cantilever' }),
+    robotArm: (t) => ({ mode: (t.includes('four bar') || t.includes('4 bar') || t.includes('grashof') || t.includes('linkage')) ? 'fourbar' : 'arm2dof' }),
+    opticsWave: (t) => ({ mode: (t.includes('fourier') || t.includes('harmonic') || t.includes('wave')) && !t.includes('slit') ? 'fourier' : 'slit' }),
+    linearAlgebra: (t) => {
+      if (t.includes('rotat')) return { preset: 'rot45' };
+      if (t.includes('shear')) return { preset: 'shear' };
+      if (t.includes('reflect')) return { preset: 'reflect' };
+      return { preset: 'scale' };
+    },
+    kineticsThermo: (t) => ({ mode: (t.includes('buffer') || t.includes('ph ') || t.includes('acid') || t.includes('titrat')) ? 'buffer' : 'kinetics' }),
+    signalDsp: (t) => ({ mode: (t.includes('am ') || t.includes('fm ') || t.includes('bpsk') || t.includes('modulat') || t.includes('5g')) ? 'mod' : 'control' }),
+    cryptoArch: (t) => ({ mode: (t.includes('ieee') || t.includes('float') || t.includes('binary') || t.includes('integer') || t.includes('architecture')) ? 'ieee' : 'rsa' }),
+    biotechKinetics: (t) => ({ mode: (t.includes('growth') || t.includes('bacter') || t.includes('microb') || t.includes('population')) ? 'growth' : 'enzyme' })
+  };
+
+  function resolveTailoredExp(baseExp, refMeta) {
+    const title = refMeta.title || '';
+    const lab = refMeta.lab || '';
+    const pic = refMeta.pic || 'Virtual Labs';
+    const text = `${lab} ${title}`.toLowerCase();
+    const fn = SIM_PRESETS[baseExp.simModule];
+    const preset = fn ? fn(text) : {};
+    if (!title && !lab) return { exp: baseExp, preset };
+
+    const displayTitle = title || `${lab} — Interactive Practical`;
+    return {
+      preset,
+      exp: {
+        ...baseExp,
+        id: refMeta.title ? `${baseExp.id}__${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 42)}` : baseExp.id,
+        title: displayTitle,
+        labName: lab ? `${lab} (${pic})` : baseExp.labName,
+        aim: `To verify and model "${displayTitle}" offline under ${lab || baseExp.labName} (${pic}) using pre-configured analytical simulation parameters.`,
+        procedure: [
+          `Review the governing principles for "${displayTitle}" (${pic}).`,
+          'Operate the pre-configured interactive instrument controls below and vary primary physical or algorithmic parameters across 3+ trials.',
+          'Click Log inside the simulator after each trial and export your completed Observation Table & Lab Report.'
+        ],
+        references: [
+          `${pic} — ${lab || 'Virtual Labs Consortium Module'}.`,
+          ...baseExp.references
+        ]
+      }
+    };
+  }
+
+  function buildRepoExp(u) {
+    const dept = (ZCOER.departments || []).find((d) => d.id === u.deptId);
+    return {
+      id: u.repo,
+      isLocalRepo: true,
+      localSimPath: u.localSimPath,
+      repoUrl: u.repoUrl,
+      institute: u.institute,
+      title: u.title,
+      deptId: u.deptId,
+      department: dept ? dept.name : u.deptId.toUpperCase(),
+      labName: `MoE Virtual Labs (${u.institute})`,
+      duration: 'Self-paced',
+      aim: u.aim,
+      theory: `
+        <h3>MoE Virtual Labs Consortium Experiment</h3>
+        <p>Cloned locally from <strong>github.com/virtual-labs/${u.repo}</strong> (${u.institute}) and served straight from your PC.</p>
+        <div class="formula-box">Local Entry: ${u.localSimPath}<br/>Upstream: ${u.repoUrl}</div>
+      `,
+      procedure: [
+        'Run the experiment apparatus inside the Interactive Simulation tab.',
+        'Use the Observation Recorder below the simulation to log measured inputs and results.',
+        'Export your formatted HTML or PDF Lab Report for submission.'
+      ],
+      references: [
+        `Upstream GitHub Repository: ${u.repoUrl}`,
+        'Ministry of Education Virtual Labs Consortium (NMEICT).'
+      ],
+      contributors: [
+        { name: u.institute, role: 'Simulation Author', institute: u.institute },
+        { name: 'ZCOER Virtual Labs', role: 'Local PC Integration', institute: 'ZCOER Pune' }
+      ]
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    ZCOER.shell.init('lab');
+    const esc = ZCOER.escapeHtml;
+
+    const params = new URLSearchParams(global.location.search);
+    const nativeExps = Object.values(ZCOER.experiments);
+    const repoMap = {};
+    (ZCOER.upstreamExperiments || []).forEach((u) => { repoMap[u.repo] = buildRepoExp(u); });
+
+    function resolveInitial() {
+      const r = params.get('repo'), e = params.get('exp');
+      if (r && repoMap[r]) return { key: `repo:${r}`, exp: repoMap[r] };
+      if (e && ZCOER.experiments[e]) return { key: `exp:${e}`, exp: ZCOER.experiments[e] };
+      return { key: `exp:${nativeExps[0].id}`, exp: nativeExps[0] };
+    }
+
+    const rawResolved = resolveInitial();
+    const initResolved = rawResolved.exp.isLocalRepo
+      ? { key: rawResolved.key, exp: rawResolved.exp, preset: {} }
+      : { key: rawResolved.key, ...resolveTailoredExp(rawResolved.exp, refMeta) };
+    let current = initResolved;
+    let activeSection = params.get('tab') || 'simulation';
+    if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'simulation';
+    let simCleanup = null;
+
+    const refMeta = {
+      title: params.get('refTitle') || '',
+      lab: params.get('refLab') || '',
+      pic: params.get('refPic') || '',
+      url: params.get('refUrl') || ''
+    };
+
+    const expSwitcher = document.getElementById('wsExpSelect');
+    const navList = document.getElementById('wsNavList');
+    const mainEl = document.getElementById('wsMain');
+    const titleEl = document.getElementById('wsExpTitle');
+    const metaEl = document.getElementById('wsExpMeta');
+    const bookmarkBtn = document.getElementById('wsBookmarkBtn');
+    const completeBtn = document.getElementById('wsCompleteBtn');
+    const toastEl = document.getElementById('wsToast');
+
+    function updateBookmarkBtn() {
+      if (!bookmarkBtn || !ZCOER.storage) return;
+      const bmId = refMeta.title ? `ref:${refMeta.title}` : current.exp.id;
+      const pinned = ZCOER.storage.isBookmarked(bmId);
+      bookmarkBtn.className = pinned ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      bookmarkBtn.innerHTML = pinned ? `${ZCOER.icon('bookmarkFilled', 14)} Bookmarked` : `${ZCOER.icon('bookmark', 14)} Bookmark`;
+    }
+
+    function recordVisit() {
+      if (!ZCOER.storage) return;
+      const isRepo = current.exp.isLocalRepo;
+      const title = refMeta.title || current.exp.title;
+      const subtitle = refMeta.lab ? `${refMeta.lab} (${refMeta.pic || 'VLab'})` : current.exp.department;
+      ZCOER.storage.recordRecent({
+        id: isRepo ? `repo:${current.exp.id}` : `exp:${current.exp.id}`,
+        title,
+        subtitle,
+        href: global.location.pathname + global.location.search
+      });
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = 'inline-flex';
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => { toastEl.style.display = 'none'; }, 2600);
+    }
+
+    function formatCol(k) {
+      return String(k || '').replace(/_/g, ' ').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
+    }
+
+    function renderObsTable(observations) {
+      if (!observations.length) {
+        return '<div class="card" style="padding:18px; text-align:center; color:var(--muted); font-size:13px;">No observations recorded yet. Click Log inside the simulation to save rows here.</div>';
+      }
+      const cols = Object.keys(observations[0]);
+      return `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th>${cols.map((c) => `<th>${esc(formatCol(c))}</th>`).join('')}</tr></thead>
+            <tbody>${observations.map((r, i) => `<tr><td>${i + 1}</td>${cols.map((c) => `<td class="mono">${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function populateSwitcher() {
+      const nOpts = nativeExps.map((e) => `<option value="exp:${esc(e.id)}" ${current.key === `exp:${e.id}` ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
+      const rOpts = Object.values(repoMap).map((r) => `<option value="repo:${esc(r.id)}" ${current.key === `repo:${r.id}` ? 'selected' : ''}>[${esc(r.institute)}] ${esc(r.title)}</option>`).join('');
+      expSwitcher.innerHTML = `<optgroup label="ZCOER Interactive Benches (${nativeExps.length})">${nOpts}</optgroup><optgroup label="Local Cloned MoE Repos (${Object.keys(repoMap).length})">${rOpts}</optgroup>`;
+    }
+
+    function updateCompleteBtn() {
+      const done = ZCOER.storage.isCompleted(current.exp.id);
+      completeBtn.className = done ? 'btn btn-success btn-sm' : 'btn btn-secondary btn-sm';
+      completeBtn.innerHTML = done ? `${ZCOER.icon('checkCircle', 15)} Completed` : `${ZCOER.icon('check', 15)} Mark Completed`;
+    }
+
+    function renderSidebar() {
+      const obsLen = ZCOER.storage.getObservations(current.exp.id).length;
+      navList.innerHTML = SECTIONS.map((s) => `
+        <button type="button" class="ws-nav-item ${activeSection === s.id ? 'active' : ''}" data-sec="${s.id}">
+          <span class="ws-nav-left">${ZCOER.icon(s.icon, 16)}<span>${esc(s.label)}</span></span>
+          ${s.id === 'procedure' && obsLen ? `<span class="badge badge-primary">${obsLen}</span>` : ''}
+        </button>
+      `).join('');
+      navList.querySelectorAll('[data-sec]').forEach((b) => {
+        b.addEventListener('click', () => { activeSection = b.getAttribute('data-sec'); renderSidebar(); renderSection(); });
+      });
+    }
+
+    function renderSection() {
+      if (simCleanup) { try { simCleanup(); } catch (e) {} simCleanup = null; }
+      const exp = current.exp;
+      titleEl.textContent = exp.title;
+      metaEl.textContent = `${exp.department} · ${exp.labName} · ${exp.duration}`;
+      updateBookmarkBtn();
+      updateCompleteBtn();
+
+      const observations = ZCOER.storage.getObservations(exp.id);
+
+      if (activeSection === 'aim') {
+        mainEl.innerHTML = `<div class="ws-prose">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Aim</span>
+          <h2>Experiment Aim</h2>
+          <p style="font-size:15.5px; color:var(--ink);">${esc(exp.aim)}</p>
+          <div style="margin-top:18px; display:flex; gap:10px;">
+            <button id="jTheory" type="button" class="btn btn-primary btn-sm">Theory &amp; Equations ${ZCOER.icon('arrowRight', 14)}</button>
+            <button id="jSim" type="button" class="btn btn-secondary btn-sm">Open Simulation</button>
+          </div>
+        </div>`;
+        mainEl.querySelector('#jTheory').addEventListener('click', () => { activeSection = 'theory'; renderSidebar(); renderSection(); });
+        mainEl.querySelector('#jSim').addEventListener('click', () => { activeSection = 'simulation'; renderSidebar(); renderSection(); });
+      } else if (activeSection === 'theory') {
+        mainEl.innerHTML = `<div class="ws-prose">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Theory</span>
+          <h2>Theoretical Background &amp; Governing Equations</h2>
+          ${exp.theory}
+          <div style="margin-top:20px;"><button id="jSimT" type="button" class="btn btn-primary btn-sm">Launch Simulation ${ZCOER.icon('arrowRight', 14)}</button></div>
+        </div>`;
+        mainEl.querySelector('#jSimT').addEventListener('click', () => { activeSection = 'simulation'; renderSidebar(); renderSection(); });
+      } else if (activeSection === 'simulation') {
+        if (exp.isLocalRepo) {
+          mainEl.innerHTML = `
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+              <div>
+                <span class="badge badge-accent" style="margin-bottom:6px;">Local Cloned MoE Repository &middot; ${esc(exp.institute)}</span>
+                <p style="font-size:13px; color:var(--muted); max-width:700px;">${esc(exp.aim)}</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Fullscreen ${ZCOER.icon('externalLink', 13)}</a>
+                <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Source ${ZCOER.icon('externalLink', 13)}</a>
+              </div>
+            </div>
+            <div class="repo-iframe-wrap"><iframe src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="lazy"></iframe></div>
+            <div class="card" style="padding:14px; margin-top:14px; background:var(--bg);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:13.5px;">Observation Recorder (${observations.length} saved)</strong>
+                <button id="viewObsJ" type="button" class="btn btn-ghost btn-sm">View Table</button>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="mObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Parameter" />
+                <input id="mObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Measured Output" />
+                <button id="mObsAdd" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Row</button>
+              </div>
+            </div>
+          `;
+          mainEl.querySelector('#viewObsJ').addEventListener('click', () => { activeSection = 'procedure'; renderSidebar(); renderSection(); });
+          mainEl.querySelector('#mObsAdd').addEventListener('click', () => {
+            const p = mainEl.querySelector('#mObsParam').value.trim(), v = mainEl.querySelector('#mObsVal').value.trim();
+            if (!p && !v) return;
+            const row = { Parameter: p || '-', ObservedValue: v || '-' };
+            const updated = ZCOER.storage.addObservation(exp.id, row);
+            if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+            showToast(`Observation #${updated.length} saved`);
+            renderSidebar(); renderSection();
+          });
+        } else {
+          const refBanner = (refMeta.title || refMeta.lab) ? `
+            <div class="card" style="padding:12px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:3px solid var(--primary);">
+              <div>
+                <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Auto-Tuned Offline Lab &middot; ${esc(refMeta.pic || 'Virtual Labs')}</div>
+                <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(refMeta.title || refMeta.lab)}</div>
+                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}</div>` : ''}
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span class="badge badge-success"><span class="dot"></span> Running on PC</span>
+                ${refMeta.url ? `<a href="${esc(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Official Portal ${ZCOER.icon('externalLink', 13)}</a>` : ''}
+              </div>
+            </div>
+          ` : '';
+          mainEl.innerHTML = `
+            ${refBanner}
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+              <div>
+                <span class="badge badge-accent" style="margin-bottom:6px;">HiDPI Interactive Bench (Offline Ready)</span>
+                <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
+              </div>
+              <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
+            </div>
+            <div id="simMount"></div>
+          `;
+          mainEl.querySelector('#viewObsBtn').addEventListener('click', () => { activeSection = 'procedure'; renderSidebar(); renderSection(); });
+          const fn = ZCOER.simulations[exp.simModule];
+          if (typeof fn === 'function') {
+            simCleanup = fn(mainEl.querySelector('#simMount'), (row) => {
+              const updated = ZCOER.storage.addObservation(exp.id, row);
+              if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+              renderSidebar();
+              const sp = mainEl.querySelector('#viewObsBtn span');
+              if (sp) sp.textContent = `Observations (${updated.length})`;
+              showToast(`Observation #${updated.length} saved on PC`);
+            }, current.preset || {});
+          }
+        }
+      } else if (activeSection === 'procedure') {
+        mainEl.innerHTML = `<div class="ws-prose">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Procedure</span>
+          <h2>Step-by-Step Procedure</h2>
+          <ol>${exp.procedure.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <h3 style="margin:0;">Observation Table (${observations.length} rows)</h3>
+              <div style="display:flex; gap:8px;">
+                <button id="expCsv" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('download', 14)} Export CSV</button>
+                <button id="clrObs" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('trash', 14)} Clear</button>
+              </div>
+            </div>
+            ${renderObsTable(observations)}
+          </div>
+        </div>`;
+        mainEl.querySelector('#expCsv').addEventListener('click', () => ZCOER.report.downloadCsvObservations(exp.id, ZCOER.storage.getObservations(exp.id)));
+        mainEl.querySelector('#clrObs').addEventListener('click', () => { ZCOER.storage.clearObservations(exp.id); renderSidebar(); renderSection(); showToast('Cleared'); });
+      } else if (activeSection === 'report') {
+        const st = ZCOER.storage.getState(), note = ZCOER.storage.getNote(exp.id);
+        mainEl.innerHTML = `<div class="ws-prose">
+          <span class="badge badge-success" style="margin-bottom:10px;">ZCOER Practical Submission</span>
+          <h2>Lab Report Generator</h2>
+          <div class="grid-2" style="gap:12px; margin:14px 0;">
+            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
+            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">PRN / Roll No.</label><input id="repPrn" class="input" type="text" value="${esc(st.profile.prn)}" placeholder="PRN / Roll No" /></div>
+            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="repDept" class="input" type="text" value="${esc(st.profile.department || exp.department)}" /></div>
+            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. Div A / Batch A2" /></div>
+          </div>
+          <div style="margin-bottom:14px;"><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Conclusion</label><textarea id="repNote" class="textarea" rows="3" placeholder="Write your experimental inference...">${esc(note)}</textarea></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center;">
+            <button id="dlRepBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('download', 14)} Download HTML Report</button>
+            <button id="prRepBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('printer', 14)} Print / Save PDF</button>
+            <button id="pcBackupExportBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup PC Records (.json)</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;"><span>Restore Backup</span><input id="pcBackupImportInput" type="file" accept="application/json" style="display:none;" /></label>
+          </div>
+          <h3>Observation Table Preview (${observations.length} rows)</h3>
+          ${renderObsTable(observations)}
+        </div>`;
+        const saveProf = () => {
+          const p = ZCOER.storage.setProfile({
+            name: mainEl.querySelector('#repName').value,
+            prn: mainEl.querySelector('#repPrn').value,
+            department: mainEl.querySelector('#repDept').value,
+            division: mainEl.querySelector('#repDiv').value
+          });
+          const nv = mainEl.querySelector('#repNote').value;
+          ZCOER.storage.setNote(exp.id, nv);
+          return { p, nv };
+        };
+        mainEl.querySelector('#dlRepBtn').addEventListener('click', () => { const { p, nv } = saveProf(); ZCOER.report.downloadHtmlReport(exp, p, ZCOER.storage.getObservations(exp.id), nv); showToast('Report downloaded'); });
+        mainEl.querySelector('#prRepBtn').addEventListener('click', () => { saveProf(); global.print(); });
+        const bkExp = mainEl.querySelector('#pcBackupExportBtn');
+        const bkImp = mainEl.querySelector('#pcBackupImportInput');
+        if (bkExp && ZCOER.offlinePc) bkExp.addEventListener('click', () => { ZCOER.offlinePc.exportBackup(); showToast('PC backup exported'); });
+        if (bkImp && ZCOER.offlinePc) bkImp.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) ZCOER.offlinePc.restoreBackup(f, (_ok, msg) => showToast(msg));
+        });
+      } else if (activeSection === 'references') {
+        const related = (ZCOER.upstreamExperiments || []).filter((u) => u.deptId === exp.deptId);
+        mainEl.innerHTML = `<div class="ws-prose">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: References</span>
+          <h2>References &amp; Contributors</h2>
+          <ul>${exp.references.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+          <div class="table-wrap" style="margin:14px 0 20px;">
+            <table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Institute</th></tr></thead>
+            <tbody>${exp.contributors.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.role)}</td><td>${esc(c.institute)}</td></tr>`).join('')}</tbody></table>
+          </div>
+          <h3>Related Local MoE Virtual Labs Experiments</h3>
+          <div class="grid-2" style="gap:12px; margin-bottom:20px;">
+            ${related.map((u) => `<div class="card" style="padding:14px;">
+              <div style="font-size:14px; font-weight:700;">${esc(u.title)}</div>
+              <div class="mono" style="font-size:12px; color:var(--muted); margin:4px 0 10px;">${esc(u.institute)} &middot; ${esc(u.repo)}</div>
+              <div style="display:flex; gap:8px;">
+                <a href="lab.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Local</a>
+                <a href="${esc(u.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+              </div>
+            </div>`).join('')}
+          </div>
+          <div class="card" style="padding:16px; background:var(--bg);">
+            <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">${ZCOER.icon('bug', 16)} Report Simulation Issue</h3>
+            <textarea id="bugMsg" class="textarea" rows="3" placeholder="Describe any issue..."></textarea>
+            <button id="bugBtn" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;">Save Feedback</button>
+          </div>
+        </div>`;
+        mainEl.querySelector('#bugBtn').addEventListener('click', () => {
+          const m = mainEl.querySelector('#bugMsg').value.trim();
+          if (!m) return;
+          const entry = { expId: exp.id, message: m, viewport: `${global.innerWidth}x${global.innerHeight}` };
+          ZCOER.storage.addFeedback(entry);
+          if (ZCOER.cloud) ZCOER.cloud.submitBugReport(entry);
+          mainEl.querySelector('#bugMsg').value = '';
+          showToast('Feedback saved on PC');
+        });
+      }
+    }
+
+    expSwitcher.addEventListener('change', (e) => {
+      const val = e.target.value;
+      const u = new URL(global.location.href);
+      ['exp', 'repo', 'refTitle', 'refLab', 'refPic', 'refUrl'].forEach((k) => u.searchParams.delete(k));
+      refMeta.title = ''; refMeta.lab = ''; refMeta.pic = ''; refMeta.url = '';
+      if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
+      else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
+      global.history.replaceState({}, '', u.toString());
+      renderSidebar(); renderSection(); recordVisit();
+      if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
+    });
+
+    if (bookmarkBtn) {
+      bookmarkBtn.addEventListener('click', () => {
+        const bmId = refMeta.title ? `ref:${refMeta.title}` : current.exp.id;
+        const pinned = ZCOER.storage.toggleBookmark({
+          id: bmId,
+          title: refMeta.title || current.exp.title,
+          subtitle: refMeta.lab ? `${refMeta.lab} (${refMeta.pic || 'VLab'})` : current.exp.department,
+          href: global.location.pathname + global.location.search
+        });
+        updateBookmarkBtn();
+        showToast(pinned ? 'Bookmarked' : 'Bookmark removed');
+      });
+    }
+
+    completeBtn.addEventListener('click', () => {
+      const st = ZCOER.storage.toggleCompleted(current.exp.id);
+      updateCompleteBtn();
+      showToast(st ? 'Marked completed' : 'Status cleared');
+    });
+
+    populateSwitcher();
+    renderSidebar();
+    renderSection();
+    recordVisit();
+    if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
+  });
+})(window);

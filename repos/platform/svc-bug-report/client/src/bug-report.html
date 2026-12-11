@@ -1,0 +1,124 @@
+<style>
+  #exampleModal {
+    display: none;
+  }
+
+  .d-flex {
+    flex-grow: 1;
+  }
+
+  /* #bug-report-button {
+    
+  } */
+</style>
+<!-- Button trigger modal -->
+<button
+  id="bug-report-button"
+  type="button"
+  class="btn btn-primary"
+  data-bs-toggle="modal"
+  data-bs-target="#exampleModal"
+>
+  Report a Bug
+</button>
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="exampleModal"
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="d-flex bd-highlight">
+          <div class="p-2 bd-highlight">
+            <img
+              class="border rounded-3"
+              style="min-width: 60px; width: 60%; height: auto"
+              src="data:image/gif;base64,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"
+            />
+          </div>
+          <div class="p-2 flex-grow-1 bd-highlight align-self-center mx-auto">
+            <h3
+              class="modal-title"
+              style="color: #2c99ce"
+              id="exampleModalLabel"
+            >
+              Bug Report
+            </h3>
+          </div>
+
+          <div class="p-2 bd-highlight float-right">
+            <button
+              id="close_x_button"
+              type="button"
+              class="btn-close close-modal"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h3 id="custom-issues">Please select the Issues</h3>
+        <div class="container">
+          <div id="checkboxes-question" class="row"></div>
+        </div>
+        <div
+          id="description"
+          class="form-group"
+          style="margin-bottom: 10px; margin-top: 10px"
+        >
+          <label for="tf_description">Please describe your issue</label>
+          <textarea
+            class="form-control"
+            id="tf_description"
+            rows="3"
+            placeholder="Enter description here"
+          ></textarea>
+        </div>
+        <div
+          id="email"
+          class="form-group"
+          style="margin-bottom: 10px; margin-top: 10px"
+        >
+          <label for="tf_email">Please enter your email (Optional)</label>
+          <input
+            type="email"
+            class="form-control"
+            id="tf_email"
+            placeholder="Enter email here for communication"
+          />
+        </div>
+        <hr class="mt-2 mb-3" />
+        <div id="ss-div" class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            value=""
+            id="ss-checkbox"
+          />
+          <label class="form-check-label" for="ss-checkbox">
+            Include Screenshot
+          </label>
+        </div>
+        <div id="image-container"></div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary close-modal"
+          data-bs-dismiss="modal"
+          id="close-button"
+        >
+          Close
+        </button>
+        <button type="button" class="btn btn-primary" id="submit">
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

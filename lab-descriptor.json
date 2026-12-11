@@ -1,0 +1,159 @@
+{
+  "lab": "ZCOER Virtual Laboratories Portal",
+  "lab_display_name": "ZCOER Virtual Labs — Zeal College of Engineering & Research, Pune",
+  "broadArea": {
+    "name": "Computer Science and Engineering",
+    "link": "https://www.vlab.co.in/",
+    "code": "CSE"
+  },
+  "phase": 3,
+  "collegeName": "COEP",
+  "baseUrl": "zcoer-virtual-labs.github.io",
+  "introduction": "ZCOER Virtual Labs provides remote-ready, interactive simulation laboratories across Electronics & Communications, Computer Science & Engineering, Electrical Engineering, and Mechanical Engineering at Zeal College of Engineering & Research, Narhe, Pune.",
+  "objective": "Enable hands-on conceptual verification, real-time observation logging, and practical report generation across 56 IITB Virtual Labs disciplines aligned with SPPU and MoE Phase-3 standards.",
+  "targetAudience": {
+    "UG": [
+      "Computer Science & Engineering / IT / AI&DS / AI&ML",
+      "Electronics & Communications / E&TC / E&CE",
+      "Electrical Engineering & Machines",
+      "Mechanical, Robotics & Civil Engineering"
+    ],
+    "PG": ["M.Tech Engineering Programs"]
+  },
+  "courseAlignment": {
+    "description": "Mapped onto Savitribai Phule Pune University (SPPU) and Autonomous ZCOER engineering curricula.",
+    "universities": [
+      "Savitribai Phule Pune University (SPPU)",
+      "Zeal College of Engineering & Research (Autonomous)"
+    ]
+  },
+  "experiment-sections": [
+    {
+      "sect-name": "Computer, IT & AI Laboratories",
+      "experiments": [
+        {
+          "name": "Comparative Analysis of Sorting Algorithms",
+          "short-name": "sorting-algo",
+          "repo": "https://github.com/virtual-labs/exp-linked-lists-iiith",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "Linear Regression via Batch Gradient Descent",
+          "short-name": "linear-regression-ml",
+          "repo": "https://github.com/virtual-labs/exp-transformers-vision-dei",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "BST Traversals & Dijkstra Shortest-Path Graph Lab",
+          "short-name": "bst-graph",
+          "repo": "https://github.com/virtual-labs/exp-linked-lists-iiith",
+          "tag": "v1.0.0",
+          "deploy": true
+        }
+      ]
+    },
+    {
+      "sect-name": "Electronics, Electrical & Robotics Laboratories",
+      "experiments": [
+        {
+          "name": "Verification of Basic, Universal & Combinational Logic Gates",
+          "short-name": "logic-gates",
+          "repo": "https://github.com/virtual-labs/exp-truth-table-gates-iitr",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "PN Junction Diode V-I Curve & Op-Amp Gain Simulator",
+          "short-name": "diode-opamp",
+          "repo": "https://github.com/virtual-labs/exp-eight-bit-digital-comparator-iitb",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "Ohm's Law, RC Transient & Series RLC Resonance",
+          "short-name": "ohms-rc-circuit",
+          "repo": "https://github.com/virtual-labs/exp-load-test-dc-motor-coep",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "Load Test & Speed-Torque Characteristics of DC Motor",
+          "short-name": "dc-motor-load",
+          "repo": "https://github.com/virtual-labs/exp-load-test-dc-motor-coep",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "2-DOF Planar Manipulator & 4-Bar Linkage Kinematics",
+          "short-name": "planar-2dof-robot",
+          "repo": "https://github.com/virtual-labs/exp-inverse-kinematics-iitkgp",
+          "tag": "v1.0.0",
+          "deploy": true
+        }
+      ]
+    },
+    {
+      "sect-name": "Mechanical & Structural Engineering Laboratories",
+      "experiments": [
+        {
+          "name": "Cantilever & Simply Supported Beam SFD, BMD & Deflection",
+          "short-name": "cantilever-beam",
+          "repo": "https://github.com/virtual-labs/exp-tensile-test-experiment-iiith",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "Bernoulli Venturi Meter & Reynolds Pipe Flow",
+          "short-name": "fluid-bernoulli",
+          "repo": "https://github.com/virtual-labs/exp-simply-supported-beam-nitk",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "Wave Optics & Fourier Harmonic Synthesizer",
+          "short-name": "optics-wave",
+          "repo": "https://github.com/virtual-labs/exp-z-transform-iiith",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "2x2 Matrix Transformations & Eigenvalues",
+          "short-name": "linear-algebra",
+          "repo": "https://github.com/virtual-labs/exp-direct-stiffness-method-iitd",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "Arrhenius Chemical Kinetics & Buffer Equilibrium",
+          "short-name": "kinetics-thermo",
+          "repo": "https://github.com/virtual-labs/exp-phosphate-carbonate-bicarbonate-dei",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "2nd-Order Control Step & AM/FM/BPSK Modulation",
+          "short-name": "signal-dsp",
+          "repo": "https://github.com/virtual-labs/exp-z-transform-iiith",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "RSA Modular Cryptography & IEEE-754 Float",
+          "short-name": "crypto-arch",
+          "repo": "https://github.com/virtual-labs/exp-word-analysis-iiith",
+          "tag": "v1.0.0",
+          "deploy": true
+        },
+        {
+          "name": "Michaelis-Menten Enzyme Kinetics & Growth",
+          "short-name": "biotech-kinetics",
+          "repo": "https://github.com/virtual-labs/exp-construction-bayesian-network-iiith",
+          "tag": "v1.0.0",
+          "deploy": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  web:
+    build: .
+    ports:
+      - "8780:8780"
+    environment:
+      - NODE_ENV=development
+      - PORT=8780
+      - REDIS_URL=redis://redis:6379
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      - redis

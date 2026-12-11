@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>306 Labs &amp; 2,770 Experiments — ZCOER Virtual Labs</title>
+  <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <script src="assets/js/core/theme.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:20px;">
+        <div>
+          <div class="section-eyebrow">Complete National Virtual Labs &amp; ZCOER Catalog</div>
+          <h1 id="labsHeading" class="section-title">306 Labs &amp; 2,770 Experiments</h1>
+          <p class="section-desc">Browse all 11 National Virtual Labs disciplines loaded directly on your PC, launch 16 interactive simulations, run 16 cloned MoE repos, or search live GitHub.</p>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="Source Switcher">
+          <button type="button" class="filter-pill active" data-src="vlab">All 306 Labs (2,770)</button>
+          <button type="button" class="filter-pill" data-src="native">Interactive Benches (16)</button>
+          <button type="button" class="filter-pill" data-src="local-repo">Cloned MoE Repos (16)</button>
+          <button type="button" class="filter-pill" data-src="bookmarks">Bookmarked</button>
+          <button type="button" class="filter-pill" data-src="github-live">Live GitHub Search</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px; margin-bottom:22px; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <div class="input-wrap" style="flex:1; min-width:240px; max-width:440px;">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input id="labsSearchInput" class="input input-pad" type="text" placeholder="Search 2,770 experiments, 306 labs, or topics..." />
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <select id="instFilterSelect" class="select" style="width:auto; min-width:170px;" aria-label="Filter by Coordinating Institute">
+              <option value="all">All Institutes (11)</option>
+              <option value="IIT Bombay">IIT Bombay</option>
+              <option value="IIIT Hyderabad">IIIT Hyderabad</option>
+              <option value="IIT Delhi">IIT Delhi</option>
+              <option value="IIT Kharagpur">IIT Kharagpur</option>
+              <option value="IIT Roorkee">IIT Roorkee</option>
+              <option value="IIT Kanpur">IIT Kanpur</option>
+              <option value="IIT Guwahati">IIT Guwahati</option>
+              <option value="NITK Surathkal">NITK Surathkal</option>
+              <option value="COEP">COEP Pune</option>
+              <option value="Dayalbagh">DEI Agra</option>
+              <option value="Amrita">Amrita Vishwa</option>
+            </select>
+            <span id="labsCountBadge" class="badge badge-primary">Loading...</span>
+            <div class="filter-pills" id="layoutSwitchWrap" style="display:none;">
+              <button type="button" class="filter-pill active" data-layout="cards">Cards View</button>
+              <button type="button" class="filter-pill" data-layout="table">Table View</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="liveGithubRow" style="display:none; gap:10px; align-items:center; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
+          <input id="liveGithubInput" class="input" style="max-width:360px;" type="text" value="ph3-exp" placeholder="Query github.com/virtual-labs..." />
+          <button id="liveGithubBtn" type="button" class="btn btn-primary btn-sm">Query GitHub API</button>
+          <span style="font-size:12px; color:var(--muted);">Searches public repositories under org:virtual-labs</span>
+        </div>
+
+        <div id="deptPills" class="filter-pills"></div>
+      </div>
+
+      <div id="labsOutputHost"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/offline-pc.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/data/experiments.js"></script>
+  <script src="assets/js/data/vlab-catalog.js"></script>
+  <script src="assets/js/core/shell.js"></script>
+  <script src="assets/js/pages/labs.js"></script>
+</body>
+</html>

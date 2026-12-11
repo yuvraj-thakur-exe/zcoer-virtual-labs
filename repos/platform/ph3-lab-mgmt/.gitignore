@@ -1,0 +1,9 @@
+node_modules
+page-components
+expbuilds
+exprepos
+.vscode/*
+plugins/
+dist/
+*.log
+.npmrc
