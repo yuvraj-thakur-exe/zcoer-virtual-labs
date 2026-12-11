@@ -152,6 +152,13 @@
           "repo": "https://github.com/virtual-labs/exp-construction-bayesian-network-iiith",
           "tag": "v1.0.0",
           "deploy": true
+        },
+        {
+          "name": "Kirchhoff KCL & KVL, Wheatstone & Thevenin Lab",
+          "short-name": "kirchhoff-kcl-kvl",
+          "repo": "https://github.com/virtual-labs/exp-simulation-transformer-nitk",
+          "tag": "v1.0.0",
+          "deploy": true
         }
       ]
     }

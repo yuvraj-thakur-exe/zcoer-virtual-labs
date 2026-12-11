@@ -501,6 +501,36 @@
       contributors: [
         { name: 'Biotechnology Virtual Labs Consortium', role: 'Bioprocess Simulation', institute: 'ZCOER Pune' }
       ]
+    },
+    'kirchhoff-kcl-kvl': {
+      id: 'kirchhoff-kcl-kvl',
+      title: "Kirchhoff's Laws (KCL & KVL), Wheatstone Bridge & Thevenin Lab",
+      deptId: 'elec',
+      department: 'Electrical & Electronics Engineering',
+      labName: 'Basic Electrical Circuits & Network Theorems Lab',
+      simModule: 'kirchhoffLab',
+      difficulty: 'Beginner to Intermediate',
+      duration: '35 mins',
+      aim: "To verify Kirchhoff's Current Law (Sum I = 0 at a node) and Kirchhoff's Voltage Law (Sum V = 0 around closed loops), balance a Wheatstone bridge, and demonstrate Thevenin Maximum Power Transfer.",
+      theory: `
+        <h3>Kirchhoff's Laws &amp; Network Theorems</h3>
+        <div class="formula-box">
+          KCL: &Sigma; I_entering = &Sigma; I_leaving &rArr; (V_s1 - V_A)/R1 + (V_s2 - V_A)/R3 = V_A / R2<br/>
+          KVL: &Sigma; V_loop = 0 &nbsp;|&nbsp; Wheatstone Null: R1/R2 = R3/R_x &nbsp;|&nbsp; Max Power: R_L = R_th
+        </div>
+      `,
+      procedure: [
+        'In KVL & KCL mode, vary sources Vs1, Vs2 and branch resistors R1, R2, R3 while inspecting branch arrows and algebraic sums.',
+        'Switch to Wheatstone Bridge mode and tune decade resistor R3 until galvanometer needle Ig nulls at 0 mA.',
+        'Switch to Thevenin Max Power mode and sweep load RL until RL == Rth to confirm 50% efficiency and Pmax peak.'
+      ],
+      references: [
+        'Alexander & Sadiku — Fundamentals of Electric Circuits.',
+        'IIT Kharagpur Analog Signals, Network and Measurement Virtual Lab.'
+      ],
+      contributors: [
+        { name: 'Depts. of Electrical & E&TC Engg.', role: 'Network Theory', institute: 'ZCOER Pune' }
+      ]
     }
   };
 })(window);

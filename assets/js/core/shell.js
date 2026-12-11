@@ -100,16 +100,16 @@
             <ul class="footer-links">
               <li><a href="index.html">Institute Portal</a></li>
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
-              <li><a href="labs.html?source=native">16 Interactive Simulators</a></li>
+              <li><a href="labs.html?source=native">17 Interactive Simulators</a></li>
               <li><a href="labs.html?source=local-repo">16 Local MoE Repos</a></li>
             </ul>
           </div>
           <div>
             <h4 class="footer-head">Featured Benches</h4>
             <ul class="footer-links">
+              <li><a href="lab.html?exp=kirchhoff-kcl-kvl">KCL, KVL &amp; Thevenin Lab</a></li>
               <li><a href="lab.html?exp=bst-graph">BST &amp; Dijkstra Graphs</a></li>
               <li><a href="lab.html?exp=diode-opamp">Diode V-I &amp; Op-Amp</a></li>
-              <li><a href="lab.html?exp=dc-motor-load">DC Motor Load Test</a></li>
               <li><a href="lab.html?exp=fluid-bernoulli">Bernoulli Venturi Flow</a></li>
             </ul>
           </div>

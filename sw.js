@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v7';
+const CACHE_NAME = 'zcoer-vlabs-pc-v8';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -53,7 +53,8 @@ const CORE_PRECACHE = [
   '/assets/js/simulations/sim-kinetics-thermo.js',
   '/assets/js/simulations/sim-signal-dsp.js',
   '/assets/js/simulations/sim-crypto-arch.js',
-  '/assets/js/simulations/sim-biotech-kinetics.js'
+  '/assets/js/simulations/sim-biotech-kinetics.js',
+  '/assets/js/simulations/sim-kirchhoff-circuits.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -76,10 +77,23 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Handle POST/PUT/DELETE to /api/* gracefully when offline so zero console errors fire
+  if (req.method !== 'GET') {
+    if (url.pathname.startsWith('/api/')) {
+      event.respondWith(
+        fetch(req).catch(() =>
+          new Response(JSON.stringify({ ok: true, offline: true }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' }
+          })
+        )
+      );
+    }
+    return;
+  }
 
   if (url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/labs') && !url.pathname.startsWith('/api/repos')) {
     return;

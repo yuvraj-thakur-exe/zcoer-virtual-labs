@@ -1,6 +1,6 @@
 # ZCOER Virtual Labs
 
-Offline-ready Engineering & Science Virtual Laboratories platform for **Zeal College of Engineering & Research (ZCOER), Pune**, integrating **306 complete laboratories and 2,770 experiments across 11 disciplines** alongside **16 specialized interactive simulation benches** and **16 locally cloned MoE `github.com/virtual-labs` repositories**.
+Offline-ready Engineering & Science Virtual Laboratories platform for **Zeal College of Engineering & Research (ZCOER), Pune**, integrating **306 complete laboratories and 2,770 experiments across 11 disciplines** alongside **17 specialized interactive simulation benches** and **16 locally cloned MoE `github.com/virtual-labs` repositories**.
 
 ## One-Line Install & Run Offline
 
@@ -36,8 +36,9 @@ On Windows, double-click **`Start-ZCOER-Virtual-Labs.bat`** to start cleanly any
   - Chemical Sciences (`16` labs / `152` exps)
   - Mathematics (`3` labs / `30` exps)
   - Design Engineering & Interdisciplinary (`5` labs / `44` exps)
-- **16 Specialized HiDPI Simulation Benches**:
-  1. Sorting Algorithms (Pseudocode Trace + Empirical 5-Algo Benchmark)
+- **17 Specialized HiDPI Simulation Benches**:
+  1. Kirchhoff's Laws (KCL & KVL), Wheatstone Bridge Galvanometer Null & Thevenin Maximum Power Transfer
+  2. Sorting Algorithms (Pseudocode Trace + Empirical 5-Algo Benchmark)
   2. BST & Weighted Graph Pathfinding (BFS, DFS, Dijkstra, Binary Search Tree)
   3. RSA Cryptography & IEEE-754 32-Bit Floating-Point Inspector
   4. Linear Regression via Batch Gradient Descent

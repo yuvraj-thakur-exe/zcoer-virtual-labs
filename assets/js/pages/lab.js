@@ -64,7 +64,12 @@
     kineticsThermo: (t) => ({ mode: (t.includes('buffer') || t.includes('ph ') || t.includes('acid') || t.includes('titrat')) ? 'buffer' : 'kinetics' }),
     signalDsp: (t) => ({ mode: (t.includes('am ') || t.includes('fm ') || t.includes('bpsk') || t.includes('modulat') || t.includes('5g')) ? 'mod' : 'control' }),
     cryptoArch: (t) => ({ mode: (t.includes('ieee') || t.includes('float') || t.includes('binary') || t.includes('integer') || t.includes('architecture')) ? 'ieee' : 'rsa' }),
-    biotechKinetics: (t) => ({ mode: (t.includes('growth') || t.includes('bacter') || t.includes('microb') || t.includes('population')) ? 'growth' : 'enzyme' })
+    biotechKinetics: (t) => ({ mode: (t.includes('growth') || t.includes('bacter') || t.includes('microb') || t.includes('population')) ? 'growth' : 'enzyme' }),
+    kirchhoffLab: (t) => {
+      if (t.includes('wheatstone') || t.includes('bridge')) return { mode: 'wheatstone' };
+      if (t.includes('thevenin') || t.includes('norton') || t.includes('maximum power') || t.includes('max power')) return { mode: 'thevenin' };
+      return { mode: 'kvl-kcl' };
+    }
   };
 
   function resolveTailoredExp(baseExp, refMeta) {
