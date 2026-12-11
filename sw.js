@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v12';
+const CACHE_NAME = 'zcoer-vlabs-pc-v15';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -11,12 +11,18 @@ const CORE_PRECACHE = [
   '/lab.html',
   '/login',
   '/login.html',
+  '/404.html',
+  '/favicon.ico',
+  '/manifest.webmanifest',
+  '/offline-manifest.json',
   '/lab-descriptor.json',
   '/assets/css/app.css',
   '/assets/css/workbench.css',
   '/assets/images/zes-logo.png',
   '/assets/images/vlabs-logo.png',
   '/assets/images/vlabs-moe-logo.jpg',
+  '/assets/images/icon-192.png',
+  '/assets/images/icon-512.png',
   '/assets/vendor/jquery.min.js',
   '/assets/vendor/plotly.min.js',
   '/assets/vendor/bootstrap5.min.css',
@@ -61,10 +67,29 @@ const CORE_PRECACHE = [
   '/assets/js/simulations/sim-kirchhoff-circuits.js'
 ];
 
+async function normalizeResponse(resp) {
+  if (!resp || !resp.redirected) return resp;
+  const buf = await resp.arrayBuffer();
+  return new Response(buf, {
+    status: resp.status,
+    statusText: resp.statusText,
+    headers: new Headers(resp.headers)
+  });
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(CORE_PRECACHE.map((url) => cache.add(url)))
+      Promise.allSettled(
+        CORE_PRECACHE.map(async (url) => {
+          try {
+            const resp = await fetch(url, { cache: 'reload' });
+            if (resp && resp.ok) {
+              await cache.put(url, await normalizeResponse(resp));
+            }
+          } catch (e) {}
+        })
+      )
     ).then(() => self.skipWaiting())
   );
 });
@@ -107,17 +132,21 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: url.pathname.endsWith('.html') || !url.pathname.includes('.') });
-      if (cached) return cached;
+      if (cached) return normalizeResponse(cached);
       try {
         const networkResp = await fetch(req);
         if (networkResp && networkResp.ok) {
-          cache.put(req, networkResp.clone());
+          const clean = await normalizeResponse(networkResp.clone());
+          cache.put(req, clean);
+          return networkResp.redirected && req.mode === 'navigate'
+            ? normalizeResponse(networkResp)
+            : networkResp;
         }
         return networkResp;
       } catch (err) {
         if (req.mode === 'navigate') {
-          const fallback = await cache.match('/index.html');
-          if (fallback) return fallback;
+          const fallback = await cache.match('/');
+          if (fallback) return normalizeResponse(fallback);
         }
         throw err;
       }

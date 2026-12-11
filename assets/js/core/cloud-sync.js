@@ -7,7 +7,8 @@
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
 
   async function apiFetch(path, options) {
-    if (global.location.protocol === 'file:' || (global.navigator && global.navigator.onLine === false)) return null;
+    const isStatic = ZCOER.isStaticHosting && ZCOER.isStaticHosting();
+    if (isStatic || global.location.protocol === 'file:' || (global.navigator && global.navigator.onLine === false)) return null;
     try {
       const token = ZCOER.auth && ZCOER.auth.getToken ? ZCOER.auth.getToken() : '';
       const headers = Object.assign(

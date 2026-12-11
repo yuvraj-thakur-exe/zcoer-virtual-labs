@@ -149,6 +149,16 @@ test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and
   assert.equal(loginPage.status, 200);
   const loginHtml = await loginPage.text();
   assert.ok(loginHtml.includes('College ZPRN'));
+
+  const manifestRes = await fetch(`${baseUrl}/manifest.webmanifest`);
+  assert.equal(manifestRes.status, 200);
+  const manifestJson = await manifestRes.json();
+  assert.equal(manifestJson.short_name, 'ZCOER VLabs');
+
+  const staticPackRes = await fetch(`${baseUrl}/offline-manifest.json`);
+  assert.equal(staticPackRes.status, 200);
+  const staticPack = await staticPackRes.json();
+  assert.ok(staticPack.files.includes('/404.html'));
 });
 
 test('College ZPRN & Password login, session check, roster authorization, and password change', async () => {

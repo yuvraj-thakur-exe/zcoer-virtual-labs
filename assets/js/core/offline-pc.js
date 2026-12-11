@@ -6,7 +6,7 @@
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
-  const CACHE_NAME = 'zcoer-vlabs-pc-v12';
+  const CACHE_NAME = 'zcoer-vlabs-pc-v15';
   const PACK_KEY = 'zcoer_pc_pack_version';
   const IDB_NAME = 'zcoer_vlabs_pc_db';
   const IDB_STORE = 'lab_packs';
@@ -50,7 +50,9 @@
     } catch (e) {}
 
     try {
-      const resp = await fetch('/api/offline/manifest');
+      const isStatic = ZCOER.isStaticHosting && ZCOER.isStaticHosting();
+      let resp = await fetch(isStatic ? '/offline-manifest.json' : '/api/offline/manifest');
+      if (!resp.ok && !isStatic) resp = await fetch('/offline-manifest.json');
       if (!resp.ok) return;
       const manifest = await resp.json();
       const urls = manifest.files || [];
@@ -64,9 +66,15 @@
           slice.map(async (u) => {
             try {
               const existing = await cache.match(u);
-              if (existing) { done++; return; }
-              const r = await fetch(u);
-              if (r.ok) { await cache.put(u, r.clone()); done++; }
+              if (existing && !existing.redirected) { done++; return; }
+              const r = await fetch(u, { cache: 'reload' });
+              if (r.ok) {
+                const toCache = r.redirected
+                  ? new Response(await r.arrayBuffer(), { status: r.status, statusText: r.statusText, headers: new Headers(r.headers) })
+                  : r.clone();
+                await cache.put(u, toCache);
+                done++;
+              }
             } catch (e) {}
           })
         );
@@ -104,8 +112,10 @@
       try {
         const parsed = JSON.parse(reader.result);
         if (parsed.browserStorage) {
-          localStorage.setItem('zcoer_vl_student_state_v1', JSON.stringify(parsed.browserStorage));
-          if (global.location.protocol !== 'file:') {
+          if (ZCOER.storage && ZCOER.storage.importState) ZCOER.storage.importState(parsed.browserStorage);
+          else localStorage.setItem('zcoer_vl_student_state_v1', JSON.stringify(parsed.browserStorage));
+          const isStatic = ZCOER.isStaticHosting && ZCOER.isStaticHosting();
+          if (!isStatic && global.location.protocol !== 'file:') {
             const obsMap = parsed.browserStorage.observations || {};
             const flatObs = [];
             Object.entries(obsMap).forEach(([expId, rows]) => {

@@ -105,6 +105,66 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    },
+
+    downloadPortfolioHtml: function (experimentsMap, state) {
+      const profile = (state && state.profile) || {};
+      const exps = Object.values(experimentsMap || {});
+      const completed = (state && state.completed) || {};
+      const obsMap = (state && state.observations) || {};
+      const notes = (state && state.notes) || {};
+      const activeExps = exps.filter((e) => completed[e.id] || (obsMap[e.id] && obsMap[e.id].length));
+      const list = activeExps.length ? activeExps : exps;
+
+      const sections = list.map((exp, idx) => {
+        const rows = obsMap[exp.id] || [];
+        const cols = rows.length ? Object.keys(rows[0]) : [];
+        const tbl = rows.length
+          ? `<table><thead><tr><th>#</th>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td>${cols.map((c) => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+          : '<p><em>No logged readings yet.</em></p>';
+        return `<section class="exp-block">
+          <h3>${idx + 1}. ${esc(exp.title)} <span class="badge">${completed[exp.id] ? 'Completed' : 'Logged'}</span></h3>
+          <div style="font-size:12.5px; color:#475569; margin-bottom:6px;">${esc(exp.department)} &middot; ${esc(exp.labName)}</div>
+          <p><strong>Aim:</strong> ${esc(exp.aim)}</p>
+          ${tbl}
+          ${notes[exp.id] ? `<p style="margin-top:8px;"><strong>Conclusion:</strong> ${esc(notes[exp.id])}</p>` : ''}
+        </section>`;
+      }).join('');
+
+      const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><title>ZCOER Complete Practical Journal - ${esc(profile.prn || 'Student')}</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 36px; line-height: 1.5; }
+  .header { border-bottom: 2.5px solid #2541b2; padding-bottom: 12px; margin-bottom: 18px; }
+  .inst { font-size: 12.5px; font-weight: 700; color: #2541b2; text-transform: uppercase; letter-spacing: 0.05em; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; }
+  .exp-block { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 16px; page-break-inside: avoid; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #eff6ff; color: #2541b2; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  th { background: #f1f5f9; }
+</style></head><body>
+  <div class="header">
+    <div class="inst">Zeal College of Engineering &amp; Research (ZCOER), Pune &mdash; Consolidated Practical Portfolio</div>
+    <h1 style="font-size:21px; margin:4px 0;">Combined Virtual Lab Journal</h1>
+  </div>
+  <div class="meta-grid">
+    <div><strong>Student Name:</strong> ${esc(profile.name || 'Student')}</div>
+    <div><strong>ZPRN No.:</strong> ${esc(profile.prn || '________________')}</div>
+    <div><strong>Department:</strong> ${esc(profile.department || 'Engineering')}</div>
+    <div><strong>Completed Benches:</strong> ${Object.keys(completed).length} / ${exps.length}</div>
+  </div>
+  ${sections}
+</body></html>`;
+
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ZCOER-Practical-Portfolio-${profile.prn || 'Student'}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
   };
 })(window);

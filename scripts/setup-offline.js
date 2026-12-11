@@ -30,6 +30,7 @@ if (!val.valid) {
 
 const counts = localDb.getCounts();
 const manifest = buildOfflineManifest();
+fs.writeFileSync(path.join(rootDir, 'offline-manifest.json'), JSON.stringify(manifest));
 
 console.log('[OK] SQLite Local DB ready at data/zcoer-vlabs.db (counts:', JSON.stringify(counts) + ')');
 console.log(`[OK] Offline Bundle Verified: ${manifest.fileCount} files (${manifest.totalMB} MB), version ${manifest.version}`);

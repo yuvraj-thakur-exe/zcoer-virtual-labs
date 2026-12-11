@@ -126,6 +126,18 @@
       s.feedback.push(Object.assign({ createdAt: new Date().toISOString() }, entry));
       save(s);
       return s.feedback;
+    },
+    importState: function (nextState) {
+      if (!nextState || typeof nextState !== 'object') return;
+      save({
+        profile: mergeUserProfile(Object.assign({}, DEFAULT_STATE.profile, nextState.profile || {})),
+        completed: nextState.completed || {},
+        observations: nextState.observations || {},
+        notes: nextState.notes || {},
+        feedback: Array.isArray(nextState.feedback) ? nextState.feedback : [],
+        bookmarks: nextState.bookmarks || {},
+        recent: Array.isArray(nextState.recent) ? nextState.recent : []
+      });
     }
   };
 })(window);

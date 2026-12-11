@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2541b2" />
+  <title>Page Not Found — ZCOER Virtual Labs</title>
+  <link rel="icon" type="image/png" href="/assets/images/zes-logo.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+  <script src="/assets/js/core/theme.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section bg-blueprint" style="display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 220px);">
+    <div class="container" style="max-width:640px;">
+      <section class="card" style="padding:36px; text-align:center;">
+        <span class="badge badge-primary" style="margin-bottom:14px;">HTTP 404 &middot; Route Not Found</span>
+        <h1 style="font-size:28px; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px;">Laboratory Module Not Found</h1>
+        <p style="font-size:14.5px; color:var(--muted); margin-bottom:22px;">
+          The requested path does not match an active page. Browse all 306 Virtual Labs or launch an interactive simulation workbench below.
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <a href="/index.html" class="btn btn-primary btn-sm">Portal Home</a>
+          <a href="/labs.html" class="btn btn-secondary btn-sm">Explore 306 Labs</a>
+          <a href="/lab.html" class="btn btn-secondary btn-sm">Lab Workbench</a>
+          <a href="/login.html" class="btn btn-ghost btn-sm">ZPRN Login</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/assets/js/core/icons.js"></script>
+  <script src="/assets/js/core/auth.js"></script>
+  <script src="/assets/js/core/storage.js"></script>
+  <script src="/assets/js/data/curriculum.js"></script>
+  <script src="/assets/js/data/experiments.js"></script>
+  <script src="/assets/js/data/vlab-catalog.js"></script>
+  <script src="/assets/js/core/shell.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.ZCOER_VL && window.ZCOER_VL.shell) window.ZCOER_VL.shell.init('home');
+    });
+  </script>
+</body>
+</html>

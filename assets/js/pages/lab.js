@@ -513,6 +513,12 @@
       };
       prevBtn.addEventListener('click', () => stepExp(-1));
       nextBtn.addEventListener('click', () => stepExp(1));
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); stepExp(-1); }
+        else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); stepExp(1); }
+      });
     }
 
     populateSwitcher();

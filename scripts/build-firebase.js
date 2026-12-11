@@ -1,0 +1,55 @@
+/**
+ * Build Clean Static Distribution Bundle (`dist/`) for Firebase Hosting
+ * Copies ONLY public web assets, PWAs, offline manifest, and cloned simulation assets.
+ * Excludes server/, data/, .env, tests/, scripts/, and node_modules/ cleanly.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const rootDir = path.resolve(__dirname, '..');
+const distDir = path.join(rootDir, 'dist');
+
+// Ensure offline-manifest.json exists and matches current files before copying
+require('./setup-offline');
+
+if (fs.existsSync(distDir)) {
+  fs.rmSync(distDir, { recursive: true, force: true });
+}
+fs.mkdirSync(distDir, { recursive: true });
+
+const ROOT_PUBLIC_FILES = [
+  'index.html',
+  'labs.html',
+  'lab.html',
+  'login.html',
+  '404.html',
+  'favicon.ico',
+  'sw.js',
+  'manifest.webmanifest',
+  'offline-manifest.json',
+  'lab-descriptor.json'
+];
+
+for (const file of ROOT_PUBLIC_FILES) {
+  const src = path.join(rootDir, file);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(distDir, file));
+  }
+}
+
+function copyDirClean(srcDir, destDir) {
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const ent of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    if (ent.name === '.git' || ent.name === 'node_modules' || ent.name.startsWith('.')) continue;
+    const s = path.join(srcDir, ent.name);
+    const d = path.join(destDir, ent.name);
+    if (ent.isDirectory()) copyDirClean(s, d);
+    else if (ent.isFile()) fs.copyFileSync(s, d);
+  }
+}
+
+copyDirClean(path.join(rootDir, 'assets'), path.join(distDir, 'assets'));
+copyDirClean(path.join(rootDir, 'repos'), path.join(distDir, 'repos'));
+
+console.log('[OK] Firebase static bundle staged cleanly at dist/');

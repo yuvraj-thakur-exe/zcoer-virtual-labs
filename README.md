@@ -1,6 +1,14 @@
 # ZCOER Virtual Labs
 
-Offline-ready Engineering & Science Virtual Laboratories platform for **Zeal College of Engineering & Research (ZCOER), Pune**, integrating **306 complete laboratories and 2,770 experiments across 11 disciplines** alongside **17 specialized interactive simulation benches** and **16 locally cloned MoE `github.com/virtual-labs` repositories**.
+Offline-ready Engineering & Science Virtual Laboratories platform (Installable PWA + Local PC Suite) for **Zeal College of Engineering & Research (ZCOER), Pune**, integrating **306 complete laboratories and 2,770 experiments across 11 disciplines** alongside **17 specialized interactive simulation benches** and **16 locally cloned MoE `github.com/virtual-labs` repositories**.
+
+**Live Web Portal (Firebase Hosting CDN):** **https://zcoer-virtual-labs.web.app**
+
+## Deploy on Firebase Hosting
+```bash
+npm run build:firebase
+firebase deploy --only hosting
+```
 
 ## One-Line Install & Run Offline
 

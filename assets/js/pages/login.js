@@ -10,7 +10,7 @@
     ZCOER.shell.init('login');
     const esc = ZCOER.escapeHtml;
     const host = document.getElementById('loginViewHost');
-    const nextUrl = new URLSearchParams(global.location.search).get('next') || 'index.html';
+    const nextUrl = new URLSearchParams(global.location.search).get('next') || '/';
 
     function renderLoggedOut() {
       host.innerHTML = `
@@ -138,6 +138,7 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <a href="labs.html" class="btn btn-primary btn-sm">Open Labs</a>
               <a href="lab.html" class="btn btn-secondary btn-sm">Lab Workbench</a>
+              <button id="dlPortfolioBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Export Portfolio</button>
               <button id="authLogoutBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('logOut', 14)} Sign Out</button>
             </div>
           </div>
@@ -171,10 +172,13 @@
               <section class="card" style="padding:18px; background:var(--bg-subtle);">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
                   <h2 style="font-size:16px; font-weight:700;">Issue / Update Student ZPRN Account</h2>
-                  <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                    ${ZCOER.icon('upload', 13)} <span>Bulk CSV Import</span>
-                    <input id="rosterCsvFile" type="file" accept=".csv,text/csv" aria-label="Import ZPRN roster CSV file" style="display:none;" />
-                  </label>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button id="dlSampleCsvBtn" type="button" class="btn btn-ghost btn-sm">${ZCOER.icon('download', 13)} Sample CSV</button>
+                    <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                      ${ZCOER.icon('upload', 13)} <span>Bulk CSV Import</span>
+                      <input id="rosterCsvFile" type="file" accept=".csv,text/csv" aria-label="Import ZPRN roster CSV file" style="display:none;" />
+                    </label>
+                  </div>
                 </div>
                 <form id="issueZprnForm" style="display:flex; flex-direction:column; gap:9px;">
                   <div class="grid-2" style="gap:8px;">
@@ -201,17 +205,17 @@
                       <input id="isDiv" class="input" type="text" required placeholder="Division / Batch" value="SE-A / B1" />
                     </div>
                   </div>
-                  <button type="submit" class="btn btn-success btn-sm">Save to ZCOER SQLite Roster</button>
+                  <button type="submit" class="btn btn-success btn-sm">${ZCOER.isStaticHosting && ZCOER.isStaticHosting() ? 'Save to PC ZPRN Vault' : 'Save to ZCOER SQLite Roster'}</button>
                   <div id="isStatus" style="display:none; font-size:12.5px; font-weight:600;"></div>
                 </form>
               </section>
             ` : `
               <section class="card" style="padding:18px; background:var(--bg-subtle);">
-                <h2 style="font-size:16px; font-weight:700; margin-bottom:8px;">Report Auto-Fill Linked</h2>
-                <p style="font-size:13px; color:var(--muted); line-height:1.55;">
-                  Your ZPRN No. (<strong>${esc(user.zprn)}</strong>), Name, and Department are automatically attached to every HTML &amp; PDF lab report exported from the Lab Workbench.
+                <h2 style="font-size:16px; font-weight:700; margin-bottom:8px;">Practical Portfolio &amp; Report Sync</h2>
+                <p style="font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:10px;">
+                  ZPRN <strong>${esc(user.zprn)}</strong> (${esc(user.fullName)}) links automatically to exported reports, backed by <strong>${ZCOER.isStaticHosting && ZCOER.isStaticHosting() ? 'Firebase Static CDN + PC Vault' : 'Local PC SQLite + PC Vault'}</strong>.
                 </p>
-                <a href="lab.html?exp=kirchhoff-kcl-kvl" class="btn btn-secondary btn-sm" style="margin-top:10px;">Launch Lab Workbench ${ZCOER.icon('arrowRight', 13)}</a>
+                <div id="studentBranchProgress" style="display:flex; flex-direction:column; gap:7px;"></div>
               </section>
             `}
           </div>
@@ -224,6 +228,34 @@
         await ZCOER.auth.logout();
         render();
       });
+
+      const dlPortBtn = document.getElementById('dlPortfolioBtn');
+      if (dlPortBtn && ZCOER.report && ZCOER.storage) {
+        dlPortBtn.addEventListener('click', () => {
+          ZCOER.report.downloadPortfolioHtml(ZCOER.experiments || {}, ZCOER.storage.getState());
+        });
+      }
+
+      const branchHost = document.getElementById('studentBranchProgress');
+      if (branchHost && ZCOER.experiments && ZCOER.storage) {
+        const st = ZCOER.storage.getState();
+        const groups = {};
+        Object.values(ZCOER.experiments).forEach((e) => {
+          const g = e.department || 'General';
+          if (!groups[g]) groups[g] = { total: 0, done: 0 };
+          groups[g].total++;
+          if (st.completed && st.completed[e.id]) groups[g].done++;
+        });
+        branchHost.innerHTML = `<div class="grid-2" style="gap:8px 14px;">` + Object.entries(groups)
+          .sort((a, b) => (b[1].done - a[1].done) || a[0].localeCompare(b[0]))
+          .map(([dept, stat]) => {
+            const pct = Math.round((stat.done / Math.max(1, stat.total)) * 100);
+            return `<div>
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; gap:6px;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(dept)}</span><span class="mono" style="flex-shrink:0;">${stat.done}/${stat.total}</span></div>
+              <div style="height:6px; border-radius:99px; background:var(--border); overflow:hidden; margin-top:3px;"><div style="height:100%; width:${pct}%; background:${stat.done ? 'var(--success)' : 'var(--primary)'};"></div></div>
+            </div>`;
+          }).join('') + `</div>`;
+      }
 
       document.getElementById('changePassForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -307,6 +339,16 @@
         loadRoster();
 
         const csvInput = document.getElementById('rosterCsvFile');
+        const sampleCsvBtn = document.getElementById('dlSampleCsvBtn');
+        if (sampleCsvBtn) {
+          sampleCsvBtn.addEventListener('click', () => {
+            const sample = 'zprn,fullName,department,division,role,password\nZPRN2025CS101,Student One,Computer Engineering,SE-A / B1,student,Zcoer@2025\nZPRN2025EC102,Student Two,E&TC Engineering,SE-B / B2,student,Zcoer@2025\n';
+            const blob = new Blob([sample], { type: 'text/csv;charset=utf-8' });
+            const u = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = u; a.download = 'ZCOER-Sample-ZPRN-Roster.csv';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+          });
+        }
         if (csvInput) {
           csvInput.addEventListener('change', (e) => {
             const file = e.target.files && e.target.files[0];
