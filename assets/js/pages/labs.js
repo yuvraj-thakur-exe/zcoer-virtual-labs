@@ -23,10 +23,12 @@
     if (activeSource === 'iitb') activeSource = 'vlab';
     let activeInst = 'all';
     let activeLayout = 'cards';
+    let activeStatus = 'all';
     let searchTerm = params.get('q') || '';
 
     const deptPills = document.getElementById('deptPills');
     const instSelect = document.getElementById('instFilterSelect');
+    const statusWrap = document.getElementById('statusFilterWrap');
     const searchInput = document.getElementById('labsSearchInput');
     const countBadge = document.getElementById('labsCountBadge');
     const outputHost = document.getElementById('labsOutputHost');
@@ -208,7 +210,12 @@
       countBadge.textContent = `${totalMatchedLabs} labs · ${totalMatchedExps.toLocaleString()} experiments`;
 
       if (!sectionsHtml) {
-        outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">No labs or experiments match the active search/institute filter.</div>';
+        outputHost.innerHTML = `<div class="card" style="padding:28px; text-align:center; color:var(--muted);">
+          <p style="margin-bottom:12px;">No labs or experiments match the active search or institute filter.</p>
+          <button id="resetVlabFiltersBtn" type="button" class="btn btn-secondary btn-sm">Reset Filters</button>
+        </div>`;
+        const rst = document.getElementById('resetVlabFiltersBtn');
+        if (rst) rst.addEventListener('click', () => { activeDisc = 'all'; activeInst = 'all'; searchTerm = ''; if (searchInput) searchInput.value = ''; if (instSelect) instSelect.value = 'all'; renderFilterPills(); render(); });
         return;
       }
 
@@ -304,8 +311,9 @@
           (activeDept === 'ece' && r.deptId === 'entc') ||
           (activeDept === 'civil' && r.deptId === 'mech' && r.sourceType === 'native');
         const matchSrc = r.sourceType === activeSource;
+        const matchStatus = activeSource !== 'native' || activeStatus === 'all' || (activeStatus === 'completed' ? r.completed : !r.completed);
         const matchQ = !q || r.discipline.toLowerCase().includes(q) || r.lab.toLowerCase().includes(q) || r.title.toLowerCase().includes(q) || r.sourceLabel.toLowerCase().includes(q);
-        return matchDept && matchSrc && matchQ;
+        return matchDept && matchSrc && matchStatus && matchQ;
       });
     }
 
@@ -345,6 +353,7 @@
       updateTabLabels();
       liveRow.style.display = activeSource === 'github-live' ? 'flex' : 'none';
       if (instSelect) instSelect.style.display = activeSource === 'vlab' ? 'inline-block' : 'none';
+      if (statusWrap) statusWrap.style.display = activeSource === 'native' ? 'flex' : 'none';
       if (layoutWrap) layoutWrap.style.display = (activeSource === 'native' || activeSource === 'local-repo') ? 'flex' : 'none';
 
       if (activeSource === 'github-live') { runLiveGithubSearch(); return; }
@@ -358,7 +367,17 @@
       countBadge.textContent = `${rows.length} experiment${rows.length === 1 ? '' : 's'}`;
 
       if (!rows.length) {
-        outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">No experiments match the active filters.</div>';
+        outputHost.innerHTML = `<div class="card" style="padding:28px; text-align:center; color:var(--muted);">
+          <p style="margin-bottom:12px;">No experiments match the active filters.</p>
+          <button id="resetFlatFiltersBtn" type="button" class="btn btn-secondary btn-sm">Clear Filters</button>
+        </div>`;
+        const rst = document.getElementById('resetFlatFiltersBtn');
+        if (rst) rst.addEventListener('click', () => {
+          activeDept = ''; activeStatus = 'all'; searchTerm = '';
+          if (searchInput) searchInput.value = '';
+          document.querySelectorAll('[data-status]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-status') === 'all'));
+          renderFilterPills(); render();
+        });
         return;
       }
 
@@ -426,6 +445,15 @@
         document.querySelectorAll('[data-layout]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         activeLayout = btn.getAttribute('data-layout');
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-status]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeStatus = btn.getAttribute('data-status');
         render();
       });
     });

@@ -28,10 +28,10 @@
           </div>
 
           <div id="armCtrls" class="sim-group" style="gap:12px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Link 1 (L1)</span><span id="robL1Val" class="sim-pill">${L1} mm</span></div><input id="robL1" type="range" min="60" max="150" step="5" value="${L1}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Link 2 (L2)</span><span id="robL2Val" class="sim-pill">${L2} mm</span></div><input id="robL2" type="range" min="40" max="130" step="5" value="${L2}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Joint 1 (&theta;1)</span><span id="robT1Val" class="sim-pill">${theta1Deg}&deg;</span></div><input id="robT1" type="range" min="-180" max="180" step="1" value="${theta1Deg}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Joint 2 (&theta;2)</span><span id="robT2Val" class="sim-pill">${theta2Deg}&deg;</span></div><input id="robT2" type="range" min="-175" max="175" step="1" value="${theta2Deg}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="robL1"><span>Link 1 (L1)</span><span id="robL1Val" class="sim-pill">${L1} mm</span></label><input id="robL1" type="range" min="60" max="150" step="5" value="${L1}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="robL2"><span>Link 2 (L2)</span><span id="robL2Val" class="sim-pill">${L2} mm</span></label><input id="robL2" type="range" min="40" max="130" step="5" value="${L2}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="robT1"><span>Joint 1 (&theta;1)</span><span id="robT1Val" class="sim-pill">${theta1Deg}&deg;</span></label><input id="robT1" type="range" min="-180" max="180" step="1" value="${theta1Deg}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="robT2"><span>Joint 2 (&theta;2)</span><span id="robT2Val" class="sim-pill">${theta2Deg}&deg;</span></label><input id="robT2" type="range" min="-175" max="175" step="1" value="${theta2Deg}" /></div>
             <div class="sim-group">
               <label class="sim-label-row" for="robBranch"><span>IK Branch</span></label>
               <select id="robBranch" class="select">
@@ -43,10 +43,10 @@
           </div>
 
           <div id="fbCtrls" class="sim-group" style="display:none; gap:12px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Crank Input (&theta;2)</span><span id="fbAngVal" class="sim-pill">${crankDeg}&deg;</span></div><input id="fbAng" type="range" min="0" max="360" step="2" value="${crankDeg}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Crank (r2)</span><span id="fbR2Val" class="sim-pill">${fCrank} mm</span></div><input id="fbR2" type="range" min="35" max="100" step="5" value="${fCrank}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Coupler (r3)</span><span id="fbR3Val" class="sim-pill">${fCoupler} mm</span></div><input id="fbR3" type="range" min="90" max="200" step="5" value="${fCoupler}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Rocker (r4)</span><span id="fbR4Val" class="sim-pill">${fRocker} mm</span></div><input id="fbR4" type="range" min="70" max="170" step="5" value="${fRocker}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="fbAng"><span>Crank Input (&theta;2)</span><span id="fbAngVal" class="sim-pill">${crankDeg}&deg;</span></label><input id="fbAng" type="range" min="0" max="360" step="2" value="${crankDeg}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="fbR2"><span>Crank (r2)</span><span id="fbR2Val" class="sim-pill">${fCrank} mm</span></label><input id="fbR2" type="range" min="35" max="100" step="5" value="${fCrank}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="fbR3"><span>Coupler (r3)</span><span id="fbR3Val" class="sim-pill">${fCoupler} mm</span></label><input id="fbR3" type="range" min="90" max="200" step="5" value="${fCoupler}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="fbR4"><span>Rocker (r4)</span><span id="fbR4Val" class="sim-pill">${fRocker} mm</span></label><input id="fbR4" type="range" min="70" max="170" step="5" value="${fRocker}" /></div>
             <button id="fbDriveBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('play', 14)} Drive Crank</button>
           </div>
 

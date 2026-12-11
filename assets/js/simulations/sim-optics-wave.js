@@ -31,9 +31,9 @@
             </select>
           </div>
           <div id="slitCtrls" class="sim-group" style="gap:11px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Laser Wavelength (&lambda;)</span><span id="optLamVal" class="sim-pill">${lambdaNm} nm</span></div><input id="optLam" type="range" min="400" max="700" step="10" value="${lambdaNm}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Slit Separation (d)</span><span id="optDVal" class="sim-pill">${slitSepMm.toFixed(2)} mm</span></div><input id="optD" type="range" min="0.2" max="1.2" step="0.05" value="${slitSepMm}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Screen Distance (D)</span><span id="optScrVal" class="sim-pill">${screenM.toFixed(1)} m</span></div><input id="optScr" type="range" min="0.6" max="3.0" step="0.1" value="${screenM}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="optLam"><span>Laser Wavelength (&lambda;)</span><span id="optLamVal" class="sim-pill">${lambdaNm} nm</span></label><input id="optLam" type="range" min="400" max="700" step="10" value="${lambdaNm}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="optD"><span>Slit Separation (d)</span><span id="optDVal" class="sim-pill">${slitSepMm.toFixed(2)} mm</span></label><input id="optD" type="range" min="0.2" max="1.2" step="0.05" value="${slitSepMm}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="optScr"><span>Screen Distance (D)</span><span id="optScrVal" class="sim-pill">${screenM.toFixed(1)} m</span></label><input id="optScr" type="range" min="0.6" max="3.0" step="0.1" value="${screenM}" /></div>
           </div>
           <div id="fourCtrls" class="sim-group" style="display:none; gap:11px;">
             <div class="sim-group">
@@ -44,8 +44,8 @@
                 <option value="triangle">Triangle Wave (Odd 1/k^2)</option>
               </select>
             </div>
-            <div class="sim-group"><div class="sim-label-row"><span>Harmonics Included (N)</span><span id="fourNVal" class="sim-pill">${harmonicsN}</span></div><input id="fourN" type="range" min="1" max="11" step="1" value="${harmonicsN}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Base Cycles</span><span id="fourFVal" class="sim-pill">${freqHz}</span></div><input id="fourF" type="range" min="1" max="4" step="1" value="${freqHz}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="fourN"><span>Harmonics Included (N)</span><span id="fourNVal" class="sim-pill">${harmonicsN}</span></label><input id="fourN" type="range" min="1" max="11" step="1" value="${harmonicsN}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="fourF"><span>Base Cycles</span><span id="fourFVal" class="sim-pill">${freqHz}</span></label><input id="fourF" type="range" min="1" max="4" step="1" value="${freqHz}" /></div>
           </div>
           <button id="optLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Measurement</button>
         </div>

@@ -163,7 +163,7 @@
         <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Search ZCOER Virtual Labs">
           <div class="cmd-head">
             ${ZCOER.icon('search', 18)}
-            <input id="cmdSearchInput" class="cmd-input" type="text" placeholder="Search 2,700+ experiments, 300+ labs, or ZCOER benches..." autocomplete="off" />
+            <input id="cmdSearchInput" class="cmd-input" type="text" placeholder="Search 2,700+ experiments, 300+ labs, or ZCOER benches..." aria-label="Search 2,700+ experiments, 300+ labs, or ZCOER benches" autocomplete="off" />
             <button id="cmdCloseBtn" type="button" class="icon-btn" aria-label="Close search">${ZCOER.icon('close', 16)}</button>
           </div>
           <div id="cmdSearchResults" class="cmd-results"></div>

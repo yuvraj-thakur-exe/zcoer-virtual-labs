@@ -158,6 +158,7 @@ class LocalDatabase {
   }
 
   authenticateZprn(zprn, password) {
+    this.db.prepare('DELETE FROM zprn_sessions WHERE expires_at <= ?').run(Date.now());
     const cleanZprn = String(zprn || '').trim().toUpperCase();
     const row = this.db.prepare('SELECT * FROM zprn_accounts WHERE zprn = ?').get(cleanZprn);
     if (!row || !verifyPassword(password, row.password_hash)) return null;
@@ -223,6 +224,46 @@ class LocalDatabase {
       role: r.role,
       createdAt: r.created_at
     }));
+  }
+
+  bulkUpsertZprnAccounts(records) {
+    if (!Array.isArray(records)) throw new Error('accounts array is required');
+    const results = [];
+    this.db.exec('BEGIN');
+    try {
+      for (const rec of records) {
+        if (!rec || !rec.zprn || !rec.password) continue;
+        results.push(this.upsertZprnAccount(rec));
+      }
+      this.db.exec('COMMIT');
+      return results;
+    } catch (err) {
+      this.db.exec('ROLLBACK');
+      throw err;
+    }
+  }
+
+  importRosterCsvText(csvText) {
+    const lines = String(csvText || '').trim().split(/\r?\n/).filter(Boolean);
+    const records = [];
+    for (let i = 0; i < lines.length; i++) {
+      const cols = lines[i].split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
+      if (i === 0 && cols[0].toLowerCase() === 'zprn') continue;
+      const [zprn, fullName, department, division, role, password] = cols;
+      if (!zprn || !password) continue;
+      records.push({ zprn, fullName, department, division, role: role || 'student', password, mustChangePassword: true });
+    }
+    return this.bulkUpsertZprnAccounts(records);
+  }
+
+  deleteZprnAccount(zprn) {
+    const cleanZprn = String(zprn || '').trim().toUpperCase();
+    if (!cleanZprn || cleanZprn === 'FAC-ZCOER-01') {
+      throw new Error('Cannot remove primary coordinator account.');
+    }
+    this.db.prepare('DELETE FROM zprn_sessions WHERE zprn = ?').run(cleanZprn);
+    const info = this.db.prepare('DELETE FROM zprn_accounts WHERE zprn = ?').run(cleanZprn);
+    return info.changes > 0;
   }
 
   addObservation(entry) {

@@ -15,15 +15,6 @@ if (!csvFile) {
   process.exit(0);
 }
 
-const raw = fs.readFileSync(path.resolve(csvFile), 'utf8').trim();
-const lines = raw.split(/\r?\n/).filter(Boolean);
-let count = 0;
-for (let i = 0; i < lines.length; i++) {
-  const cols = lines[i].split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
-  if (i === 0 && cols[0].toLowerCase() === 'zprn') continue;
-  const [zprn, fullName, department, division, role, password] = cols;
-  if (!zprn || !password) continue;
-  localDb.upsertZprnAccount({ zprn, fullName, department, division, role: role || 'student', password, mustChangePassword: true });
-  count++;
-}
-console.log(`[OK] Imported/updated ${count} college ZPRN accounts.`);
+const raw = fs.readFileSync(path.resolve(csvFile), 'utf8');
+const imported = localDb.importRosterCsvText(raw);
+console.log(`[OK] Imported/updated ${imported.length} college ZPRN accounts.`);

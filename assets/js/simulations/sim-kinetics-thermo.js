@@ -32,14 +32,14 @@
                 <option value="2" ${order === 2 ? 'selected' : ''}>Second Order (1/[A] = 1/[A]0 + kt)</option>
               </select>
             </div>
-            <div class="sim-group"><div class="sim-label-row"><span>Temperature (T)</span><span id="chTVal" class="sim-pill">${tempC} C</span></div><input id="chT" type="range" min="10" max="110" step="2" value="${tempC}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Activation Energy (Ea)</span><span id="chEaVal" class="sim-pill">${eaKj} kJ/mol</span></div><input id="chEa" type="range" min="25" max="90" step="1" value="${eaKj}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Initial [A]0</span><span id="chC0Val" class="sim-pill">${c0.toFixed(2)} M</span></div><input id="chC0" type="range" min="0.2" max="2.0" step="0.1" value="${c0}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="chT"><span>Temperature (T)</span><span id="chTVal" class="sim-pill">${tempC} C</span></label><input id="chT" type="range" min="10" max="110" step="2" value="${tempC}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="chEa"><span>Activation Energy (Ea)</span><span id="chEaVal" class="sim-pill">${eaKj} kJ/mol</span></label><input id="chEa" type="range" min="25" max="90" step="1" value="${eaKj}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="chC0"><span>Initial [A]0</span><span id="chC0Val" class="sim-pill">${c0.toFixed(2)} M</span></label><input id="chC0" type="range" min="0.2" max="2.0" step="0.1" value="${c0}" /></div>
           </div>
           <div id="chBufCtrls" class="sim-group" style="display:none; gap:11px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Buffer System pKa</span><span id="chPkaVal" class="sim-pill">${pKa.toFixed(2)}</span></div><input id="chPka" type="range" min="2.0" max="9.5" step="0.1" value="${pKa}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>[Base]/[Acid] Ratio</span><span id="chRatVal" class="sim-pill">${ratioSaltAcid.toFixed(2)}</span></div><input id="chRat" type="range" min="0.1" max="5.0" step="0.1" value="${ratioSaltAcid}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Strong Titrant Perturbation</span><span id="chAddVal" class="sim-pill">${addAcidMl} mL</span></div><input id="chAdd" type="range" min="-15" max="15" step="1" value="${addAcidMl}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="chPka"><span>Buffer System pKa</span><span id="chPkaVal" class="sim-pill">${pKa.toFixed(2)}</span></label><input id="chPka" type="range" min="2.0" max="9.5" step="0.1" value="${pKa}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="chRat"><span>[Base]/[Acid] Ratio</span><span id="chRatVal" class="sim-pill">${ratioSaltAcid.toFixed(2)}</span></label><input id="chRat" type="range" min="0.1" max="5.0" step="0.1" value="${ratioSaltAcid}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="chAdd"><span>Strong Titrant Perturbation</span><span id="chAddVal" class="sim-pill">${addAcidMl} mL</span></label><input id="chAdd" type="range" min="-15" max="15" step="1" value="${addAcidMl}" /></div>
           </div>
           <button id="chLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Chemical Point</button>
         </div>

@@ -15,10 +15,10 @@
     container.innerHTML = `
       <div class="sim-shell">
         <div class="sim-controls">
-          <div class="sim-group"><div class="sim-label-row"><span>Armature Voltage (V_a)</span><span id="dcVaVal" class="sim-pill">${va} V</span></div><input id="dcVa" type="range" min="100" max="240" step="10" value="${va}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>Field Current (I_f)</span><span id="dcIfVal" class="sim-pill">${ifAmp.toFixed(2)} A</span></div><input id="dcIf" type="range" min="0.5" max="1.4" step="0.05" value="${ifAmp}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>Brake Load Torque (T_L)</span><span id="dcTqVal" class="sim-pill">${loadTorque.toFixed(1)} N.m</span></div><input id="dcTq" type="range" min="2" max="42" step="1" value="${loadTorque}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>Armature Resistance (R_a)</span><span id="dcRaVal" class="sim-pill">${raOhm.toFixed(1)} Ohm</span></div><input id="dcRa" type="range" min="0.4" max="3.0" step="0.2" value="${raOhm}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="dcVa"><span>Armature Voltage (V_a)</span><span id="dcVaVal" class="sim-pill">${va} V</span></label><input id="dcVa" type="range" min="100" max="240" step="10" value="${va}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="dcIf"><span>Field Current (I_f)</span><span id="dcIfVal" class="sim-pill">${ifAmp.toFixed(2)} A</span></label><input id="dcIf" type="range" min="0.5" max="1.4" step="0.05" value="${ifAmp}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="dcTq"><span>Brake Load Torque (T_L)</span><span id="dcTqVal" class="sim-pill">${loadTorque.toFixed(1)} N.m</span></label><input id="dcTq" type="range" min="2" max="42" step="1" value="${loadTorque}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="dcRa"><span>Armature Resistance (R_a)</span><span id="dcRaVal" class="sim-pill">${raOhm.toFixed(1)} Ohm</span></label><input id="dcRa" type="range" min="0.4" max="3.0" step="0.2" value="${raOhm}" /></div>
           <p style="font-size:12px; color:var(--muted); line-height:1.45;">Lower I_f weakens magnetic flux (Speed rises); raise T_L on brake drum to trace armature current droop and peak efficiency.</p>
           <button id="dcLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Load Reading</button>
         </div>

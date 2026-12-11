@@ -141,6 +141,27 @@
         body: JSON.stringify(payload)
       });
       return await resp.json();
+    },
+
+    bulkImportRosterCsv: async function (csvText) {
+      const s = readSession();
+      if (!s) return { ok: false, error: 'Faculty session required.' };
+      const resp = await fetch('/api/auth/roster/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
+        body: JSON.stringify({ csv: csvText })
+      });
+      return await resp.json();
+    },
+
+    deleteRosterAccount: async function (zprn) {
+      const s = readSession();
+      if (!s) return { ok: false, error: 'Faculty session required.' };
+      const resp = await fetch(`/api/auth/roster/${encodeURIComponent(zprn)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${s.token}` }
+      });
+      return await resp.json();
     }
   };
 })(window);

@@ -208,7 +208,11 @@
     }
 
     function formatCol(k) {
-      return String(k || '').replace(/_/g, ' ').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
+      return String(k || '')
+        .replace(/_/g, ' ')
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/([0-9])([A-Z][a-z])/g, '$1 $2')
+        .replace(/^./, (c) => c.toUpperCase());
     }
 
     function renderObsTable(observations) {
@@ -240,8 +244,9 @@
 
     function renderSidebar() {
       const obsLen = ZCOER.storage.getObservations(current.exp.id).length;
+      navList.setAttribute('role', 'tablist');
       navList.innerHTML = SECTIONS.map((s) => `
-        <button type="button" class="ws-nav-item ${activeSection === s.id ? 'active' : ''}" data-sec="${s.id}">
+        <button type="button" role="tab" aria-selected="${activeSection === s.id ? 'true' : 'false'}" class="ws-nav-item ${activeSection === s.id ? 'active' : ''}" data-sec="${s.id}">
           <span class="ws-nav-left">${ZCOER.icon(s.icon, 16)}<span>${esc(s.label)}</span></span>
           ${s.id === 'procedure' && obsLen ? `<span class="badge badge-primary">${obsLen}</span>` : ''}
         </button>
@@ -301,8 +306,8 @@
                 <button id="viewObsJ" type="button" class="btn btn-ghost btn-sm">View Table</button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input id="mObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Parameter" />
-                <input id="mObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Measured Output" />
+                <input id="mObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Parameter" aria-label="Input or Parameter" />
+                <input id="mObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Measured Output" aria-label="Measured Output" />
                 <button id="mObsAdd" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Row</button>
               </div>
             </div>
@@ -386,12 +391,12 @@
             }
           </div>
           <div class="grid-2" style="gap:12px; margin:14px 0;">
-            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
-            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">ZPRN No.</label><input id="repPrn" class="input mono" type="text" value="${esc(st.profile.prn)}" placeholder="e.g. ZPRN2024CS001" /></div>
-            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="repDept" class="input" type="text" value="${esc(st.profile.department || exp.department)}" /></div>
-            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. Div A / Batch A2" /></div>
+            <div><label for="repName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
+            <div><label for="repPrn" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">ZPRN No.</label><input id="repPrn" class="input mono" type="text" value="${esc(st.profile.prn)}" placeholder="e.g. ZPRN2024CS001" /></div>
+            <div><label for="repDept" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="repDept" class="input" type="text" value="${esc(st.profile.department || exp.department)}" /></div>
+            <div><label for="repDiv" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. Div A / Batch A2" /></div>
           </div>
-          <div style="margin-bottom:14px;"><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Conclusion</label><textarea id="repNote" class="textarea" rows="3" placeholder="Write your experimental inference...">${esc(note)}</textarea></div>
+          <div style="margin-bottom:14px;"><label for="repNote" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Conclusion</label><textarea id="repNote" class="textarea" rows="3" placeholder="Write your experimental inference...">${esc(note)}</textarea></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center;">
             <button id="dlRepBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('download', 14)} Download HTML Report</button>
             <button id="prRepBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('printer', 14)} Print / Save PDF</button>
@@ -412,7 +417,7 @@
           ZCOER.storage.setNote(exp.id, nv);
           return { p, nv };
         };
-        mainEl.querySelector('#dlRepBtn').addEventListener('click', () => { const { p, nv } = saveProf(); ZCOER.report.downloadHtmlReport(exp, p, ZCOER.storage.getObservations(exp.id), nv); showToast('Report downloaded'); });
+        mainEl.querySelector('#dlRepBtn').addEventListener('click', () => { const { p, nv } = saveProf(); ZCOER.report.downloadHtmlReport(exp, p, ZCOER.storage.getObservations(exp.id), nv, ZCOER.storage.isCompleted(exp.id)); showToast('Report downloaded'); });
         mainEl.querySelector('#prRepBtn').addEventListener('click', () => { saveProf(); global.print(); });
         const bkExp = mainEl.querySelector('#pcBackupExportBtn');
         const bkImp = mainEl.querySelector('#pcBackupImportInput');
@@ -444,6 +449,7 @@
           </div>
           <div class="card" style="padding:16px; background:var(--bg);">
             <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">${ZCOER.icon('bug', 16)} Report Simulation Issue</h3>
+            <label for="bugMsg" style="display:block; font-size:12.5px; color:var(--muted); margin-bottom:6px;">Issue Description (saved locally on your PC)</label>
             <textarea id="bugMsg" class="textarea" rows="3" placeholder="Describe any issue..."></textarea>
             <button id="bugBtn" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;">Save Feedback</button>
           </div>
@@ -491,6 +497,23 @@
       updateCompleteBtn();
       showToast(st ? 'Marked completed' : 'Status cleared');
     });
+
+    const prevBtn = document.getElementById('wsPrevBtn');
+    const nextBtn = document.getElementById('wsNextBtn');
+    if (prevBtn && nextBtn && expSwitcher) {
+      prevBtn.innerHTML = ZCOER.icon('chevronLeft', 16);
+      nextBtn.innerHTML = ZCOER.icon('chevronRight', 16);
+      const stepExp = (delta) => {
+        const opts = Array.from(expSwitcher.options);
+        if (!opts.length) return;
+        const idx = opts.findIndex((o) => o.value === expSwitcher.value);
+        const nextIdx = ((idx >= 0 ? idx : 0) + delta + opts.length) % opts.length;
+        expSwitcher.value = opts[nextIdx].value;
+        expSwitcher.dispatchEvent(new Event('change'));
+      };
+      prevBtn.addEventListener('click', () => stepExp(-1));
+      nextBtn.addEventListener('click', () => stepExp(1));
+    }
 
     populateSwitcher();
     renderSidebar();

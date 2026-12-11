@@ -23,8 +23,8 @@
             </select>
           </div>
           <div id="ctrlGroup" class="sim-group" style="gap:11px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Damping Ratio (&zeta;)</span><span id="sigZVal" class="sim-pill">${zeta.toFixed(2)}</span></div><input id="sigZ" type="range" min="0.05" max="1.6" step="0.05" value="${zeta}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Natural Freq (&omega;n)</span><span id="sigWVal" class="sim-pill">${wn.toFixed(1)} rad/s</span></div><input id="sigW" type="range" min="1.5" max="10.0" step="0.5" value="${wn}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="sigZ"><span>Damping Ratio (&zeta;)</span><span id="sigZVal" class="sim-pill">${zeta.toFixed(2)}</span></label><input id="sigZ" type="range" min="0.05" max="1.6" step="0.05" value="${zeta}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="sigW"><span>Natural Freq (&omega;n)</span><span id="sigWVal" class="sim-pill">${wn.toFixed(1)} rad/s</span></label><input id="sigW" type="range" min="1.5" max="10.0" step="0.5" value="${wn}" /></div>
           </div>
           <div id="modGroup" class="sim-group" style="display:none; gap:11px;">
             <div class="sim-group">
@@ -35,8 +35,8 @@
                 <option value="BPSK" ${modType === 'BPSK' ? 'selected' : ''}>Binary Phase-Shift Keying (5G BPSK)</option>
               </select>
             </div>
-            <div class="sim-group"><div class="sim-label-row"><span>Modulation Index</span><span id="sigMVal" class="sim-pill">${modIndex.toFixed(2)}</span></div><input id="sigM" type="range" min="0.2" max="1.5" step="0.05" value="${modIndex}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Carrier Cycles (f_c)</span><span id="sigFcVal" class="sim-pill">${fcHz}</span></div><input id="sigFc" type="range" min="6" max="24" step="1" value="${fcHz}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="sigM"><span>Modulation Index</span><span id="sigMVal" class="sim-pill">${modIndex.toFixed(2)}</span></label><input id="sigM" type="range" min="0.2" max="1.5" step="0.05" value="${modIndex}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="sigFc"><span>Carrier Cycles (f_c)</span><span id="sigFcVal" class="sim-pill">${fcHz}</span></label><input id="sigFc" type="range" min="6" max="24" step="1" value="${fcHz}" /></div>
           </div>
           <button id="sigLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Signal Metrics</button>
         </div>

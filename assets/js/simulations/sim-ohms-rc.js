@@ -23,23 +23,23 @@
             </select>
           </div>
           <div class="sim-group">
-            <div class="sim-label-row"><span>Supply Voltage (V_s)</span><span id="vsVal" class="sim-pill">${vs} V</span></div>
+            <label class="sim-label-row" for="vsSlider"><span>Supply Voltage (V_s)</span><span id="vsVal" class="sim-pill">${vs} V</span></label>
             <input id="vsSlider" type="range" min="1" max="24" step="0.5" value="${vs}" />
           </div>
           <div class="sim-group">
-            <div class="sim-label-row"><span>Resistance (R)</span><span id="rVal" class="sim-pill">${rOhm} Ohm</span></div>
+            <label class="sim-label-row" for="rSlider"><span>Resistance (R)</span><span id="rVal" class="sim-pill">${rOhm} Ohm</span></label>
             <input id="rSlider" type="range" min="50" max="2500" step="10" value="${rOhm}" />
           </div>
           <div class="sim-group" id="cGroup">
-            <div class="sim-label-row"><span>Capacitance (C)</span><span id="cVal" class="sim-pill">${cUf} uF</span></div>
+            <label class="sim-label-row" for="cSlider"><span>Capacitance (C)</span><span id="cVal" class="sim-pill">${cUf} uF</span></label>
             <input id="cSlider" type="range" min="2" max="200" step="2" value="${cUf}" />
           </div>
           <div class="sim-group" id="lGroup">
-            <div class="sim-label-row"><span>Inductance (L)</span><span id="lVal" class="sim-pill">${lMh} mH</span></div>
+            <label class="sim-label-row" for="lSlider"><span>Inductance (L)</span><span id="lVal" class="sim-pill">${lMh} mH</span></label>
             <input id="lSlider" type="range" min="5" max="150" step="5" value="${lMh}" />
           </div>
           <div class="sim-group" id="fGroup">
-            <div class="sim-label-row"><span>AC Frequency (f)</span><span id="fVal" class="sim-pill">${freqHz} Hz</span></div>
+            <label class="sim-label-row" for="fSlider"><span>AC Frequency (f)</span><span id="fVal" class="sim-pill">${freqHz} Hz</span></label>
             <input id="fSlider" type="range" min="50" max="1200" step="5" value="${freqHz}" />
           </div>
           <div class="sim-card" style="padding:10px;">

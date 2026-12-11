@@ -23,14 +23,14 @@
             </select>
           </div>
           <div id="enzCtrls" class="sim-group" style="gap:11px;">
-            <div class="sim-group"><div class="sim-label-row"><span>V_max (umol/min)</span><span id="bioVVal" class="sim-pill">${vMax}</span></div><input id="bioV" type="range" min="20" max="150" step="5" value="${vMax}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Michaelis Km (mM)</span><span id="bioKVal" class="sim-pill">${km}</span></div><input id="bioK" type="range" min="5" max="60" step="2" value="${km}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Substrate [S] (mM)</span><span id="bioSVal" class="sim-pill">${subS}</span></div><input id="bioS" type="range" min="2" max="100" step="2" value="${subS}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="bioV"><span>V_max (umol/min)</span><span id="bioVVal" class="sim-pill">${vMax}</span></label><input id="bioV" type="range" min="20" max="150" step="5" value="${vMax}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="bioK"><span>Michaelis Km (mM)</span><span id="bioKVal" class="sim-pill">${km}</span></label><input id="bioK" type="range" min="5" max="60" step="2" value="${km}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="bioS"><span>Substrate [S] (mM)</span><span id="bioSVal" class="sim-pill">${subS}</span></label><input id="bioS" type="range" min="2" max="100" step="2" value="${subS}" /></div>
           </div>
           <div id="grwCtrls" class="sim-group" style="display:none; gap:11px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Intrinsic Rate (r/hr)</span><span id="bioRVal" class="sim-pill">${rRate.toFixed(2)}</span></div><input id="bioR" type="range" min="0.2" max="1.4" step="0.05" value="${rRate}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Carrying Cap (K)</span><span id="bioCapVal" class="sim-pill">${carryK}</span></div><input id="bioCap" type="range" min="200" max="2000" step="100" value="${carryK}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Inoculum (N0)</span><span id="bioNVal" class="sim-pill">${n0}</span></div><input id="bioN" type="range" min="5" max="200" step="5" value="${n0}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="bioR"><span>Intrinsic Rate (r/hr)</span><span id="bioRVal" class="sim-pill">${rRate.toFixed(2)}</span></label><input id="bioR" type="range" min="0.2" max="1.4" step="0.05" value="${rRate}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="bioCap"><span>Carrying Cap (K)</span><span id="bioCapVal" class="sim-pill">${carryK}</span></label><input id="bioCap" type="range" min="200" max="2000" step="100" value="${carryK}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="bioN"><span>Inoculum (N0)</span><span id="bioNVal" class="sim-pill">${n0}</span></label><input id="bioN" type="range" min="5" max="200" step="5" value="${n0}" /></div>
           </div>
           <button id="bioLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Biotech Run</button>
         </div>

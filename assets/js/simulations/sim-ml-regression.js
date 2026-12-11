@@ -34,7 +34,7 @@
               <option value="outliers">Dataset With Outliers</option>
             </select>
           </div>
-          <div class="sim-group"><div class="sim-label-row"><span>Learning Rate (&alpha;)</span><span id="mlLrVal" class="sim-pill">${lr.toFixed(2)}</span></div><input id="mlLr" type="range" min="0.01" max="1.20" step="0.01" value="${lr}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="mlLr"><span>Learning Rate (&alpha;)</span><span id="mlLrVal" class="sim-pill">${lr.toFixed(2)}</span></label><input id="mlLr" type="range" min="0.01" max="1.20" step="0.01" value="${lr}" /></div>
           <p style="font-size:12px; color:var(--muted); line-height:1.5;">Click inside the Scatter Plot to add custom training samples.</p>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <button id="mlTrainBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('play', 14)} Train</button>

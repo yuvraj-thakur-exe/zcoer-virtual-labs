@@ -201,11 +201,11 @@
             </select>
           </div>
           <div class="sim-group">
-            <div class="sim-label-row"><span>Array Size (n)</span><span id="sortSizeVal" class="sim-pill">${size}</span></div>
+            <label class="sim-label-row" for="sortSize"><span>Array Size (n)</span><span id="sortSizeVal" class="sim-pill">${size}</span></label>
             <input id="sortSize" type="range" min="6" max="32" value="${size}" />
           </div>
           <div class="sim-group">
-            <div class="sim-label-row"><span>Step Delay</span><span id="sortSpeedVal" class="sim-pill">${speedMs} ms</span></div>
+            <label class="sim-label-row" for="sortSpeed"><span>Step Delay</span><span id="sortSpeedVal" class="sim-pill">${speedMs} ms</span></label>
             <input id="sortSpeed" type="range" min="20" max="380" step="10" value="${speedMs}" />
           </div>
           <div class="sim-group">

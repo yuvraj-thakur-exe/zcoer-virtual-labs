@@ -56,7 +56,7 @@
               <label class="sim-label-row" for="crQ"><span>Prime q</span></label>
               <select id="crQ" class="select">${[13, 17, 19, 23, 29, 31].map((v) => `<option value="${v}" ${v === primeQ ? 'selected' : ''}>${v}</option>`).join('')}</select>
             </div>
-            <div class="sim-group"><div class="sim-label-row"><span>Plaintext Integer (M)</span><span id="crMVal" class="sim-pill">${msgM}</span></div><input id="crM" type="range" min="2" max="120" step="1" value="${msgM}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="crM"><span>Plaintext Integer (M)</span><span id="crMVal" class="sim-pill">${msgM}</span></label><input id="crM" type="range" min="2" max="120" step="1" value="${msgM}" /></div>
           </div>
           <div id="ieeeCtrls" class="sim-group" style="display:none; gap:11px;">
             <div class="sim-group">

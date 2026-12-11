@@ -32,10 +32,10 @@
               <option value="singular">Rank-1 Projection (det=0)</option>
             </select>
           </div>
-          <div class="sim-group"><div class="sim-label-row"><span>a (Row 1, Col 1)</span><span id="mAVal" class="sim-pill">${a.toFixed(2)}</span></div><input id="mA" type="range" min="-2.0" max="2.5" step="0.1" value="${a}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>b (Row 1, Col 2)</span><span id="mBVal" class="sim-pill">${b.toFixed(2)}</span></div><input id="mB" type="range" min="-2.0" max="2.0" step="0.1" value="${b}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>c (Row 2, Col 1)</span><span id="mCVal" class="sim-pill">${c.toFixed(2)}</span></div><input id="mC" type="range" min="-2.0" max="2.0" step="0.1" value="${c}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>d (Row 2, Col 2)</span><span id="mDVal" class="sim-pill">${d.toFixed(2)}</span></div><input id="mD" type="range" min="-2.0" max="2.5" step="0.1" value="${d}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="mA"><span>a (Row 1, Col 1)</span><span id="mAVal" class="sim-pill">${a.toFixed(2)}</span></label><input id="mA" type="range" min="-2.0" max="2.5" step="0.1" value="${a}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="mB"><span>b (Row 1, Col 2)</span><span id="mBVal" class="sim-pill">${b.toFixed(2)}</span></label><input id="mB" type="range" min="-2.0" max="2.0" step="0.1" value="${b}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="mC"><span>c (Row 2, Col 1)</span><span id="mCVal" class="sim-pill">${c.toFixed(2)}</span></label><input id="mC" type="range" min="-2.0" max="2.0" step="0.1" value="${c}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="mD"><span>d (Row 2, Col 2)</span><span id="mDVal" class="sim-pill">${d.toFixed(2)}</span></label><input id="mD" type="range" min="-2.0" max="2.5" step="0.1" value="${d}" /></div>
           <button id="matLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Matrix State</button>
         </div>
 

@@ -101,6 +101,37 @@ function createApp() {
     }
   });
 
+  app.post('/api/auth/roster/bulk', writeLimiter, (req, res) => {
+    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
+      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    }
+    try {
+      const body = req.body || {};
+      const accounts = typeof body.csv === 'string'
+        ? localDb.importRosterCsvText(body.csv)
+        : localDb.bulkUpsertZprnAccounts(body.accounts || []);
+      return res.status(201).json({ ok: true, count: accounts.length, accounts });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.delete('/api/auth/roster/:zprn', writeLimiter, (req, res) => {
+    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
+      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    }
+    const target = String(req.params.zprn || '').trim().toUpperCase();
+    if (target === req.zprnUser.zprn) {
+      return res.status(400).json({ ok: false, error: 'Cannot delete the currently signed-in account.' });
+    }
+    try {
+      const deleted = localDb.deleteZprnAccount(target);
+      return res.json({ ok: true, deleted, zprn: target });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
   // Rate limit middleware for write endpoints
   async function writeLimiter(req, res, next) {
     const ip = req.ip || req.socket.remoteAddress || 'local';
@@ -241,7 +272,10 @@ function createApp() {
   // ---------- Student Observations, Nodal Requests & Feedback (Supabase + Firebase + Local) ----------
   app.get('/api/observations', async (req, res) => {
     const expId = req.query.expId ? String(req.query.expId) : null;
-    const result = await supabaseSvc.listObservations(expId);
+    const prn = (req.zprnUser && req.zprnUser.role === 'student')
+      ? req.zprnUser.zprn
+      : (req.query.prn ? String(req.query.prn).trim().toUpperCase() : null);
+    const result = await supabaseSvc.listObservations(expId, prn);
     res.json(result);
   });
 

@@ -31,11 +31,11 @@
             <label class="sim-label-row" for="beamMat"><span>Material</span></label>
             <select id="beamMat" class="select">${Object.entries(MATERIALS).map(([k, m]) => `<option value="${k}">${m.name}</option>`).join('')}</select>
           </div>
-          <div class="sim-group"><div class="sim-label-row"><span>Span Length (L)</span><span id="beamLVal" class="sim-pill">${L.toFixed(1)} m</span></div><input id="beamL" type="range" min="0.8" max="4.0" step="0.1" value="${L}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>Load Position (a / L)</span><span id="beamAVal" class="sim-pill">1.00 L</span></div><input id="beamA" type="range" min="0.2" max="1.0" step="0.05" value="${loadRatio}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>Point Load (P)</span><span id="beamPVal" class="sim-pill">${loadN} N</span></div><input id="beamP" type="range" min="200" max="10000" step="100" value="${loadN}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>Width (b)</span><span id="beamBVal" class="sim-pill">${bMm} mm</span></div><input id="beamB" type="range" min="20" max="150" step="5" value="${bMm}" /></div>
-          <div class="sim-group"><div class="sim-label-row"><span>Depth (d)</span><span id="beamDVal" class="sim-pill">${dMm} mm</span></div><input id="beamD" type="range" min="20" max="200" step="5" value="${dMm}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="beamL"><span>Span Length (L)</span><span id="beamLVal" class="sim-pill">${L.toFixed(1)} m</span></label><input id="beamL" type="range" min="0.8" max="4.0" step="0.1" value="${L}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="beamA"><span>Load Position (a / L)</span><span id="beamAVal" class="sim-pill">1.00 L</span></label><input id="beamA" type="range" min="0.2" max="1.0" step="0.05" value="${loadRatio}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="beamP"><span>Point Load (P)</span><span id="beamPVal" class="sim-pill">${loadN} N</span></label><input id="beamP" type="range" min="200" max="10000" step="100" value="${loadN}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="beamB"><span>Width (b)</span><span id="beamBVal" class="sim-pill">${bMm} mm</span></label><input id="beamB" type="range" min="20" max="150" step="5" value="${bMm}" /></div>
+          <div class="sim-group"><label class="sim-label-row" for="beamD"><span>Depth (d)</span><span id="beamDVal" class="sim-pill">${dMm} mm</span></label><input id="beamD" type="range" min="20" max="200" step="5" value="${dMm}" /></div>
           <button id="beamLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Structural Trial</button>
         </div>
 

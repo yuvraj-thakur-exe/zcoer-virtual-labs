@@ -238,3 +238,10 @@ input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer
 @media (max-width: 768px) {
   .ws-main { padding: 16px; }
 }
+
+@media (max-width: 520px) {
+  .ws-main { padding: 12px; border-radius: var(--r-md); }
+  .sim-controls { padding: 12px; }
+  .sim-telemetry { grid-template-columns: 1fr 1fr; }
+  .repo-sim-iframe { height: 460px; }
+}

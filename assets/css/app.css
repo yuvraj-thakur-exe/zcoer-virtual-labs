@@ -126,6 +126,12 @@ body {
   overflow-x: hidden;
 }
 
+:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 [data-theme="dark"] body {
   background-image:
     radial-gradient(circle at 14% 8%, rgba(59, 130, 246, 0.18), transparent 42%),
@@ -199,6 +205,7 @@ code, pre, .mono { font-family: var(--font-mono); }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -890,6 +897,25 @@ code, pre, .mono { font-family: var(--font-mono); }
   .mobile-menu-btn { display: inline-flex; }
   .pill-btn .kbd { display: none; }
   .grid-4, .grid-3, .grid-2, .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .container { padding: 0 12px; }
+  .header-inner { gap: 6px; }
+  .brand-link { gap: 6px; min-width: 0; flex: 1 1 auto; }
+  .brand-crest-wrap { padding: 2px; gap: 3px; border-radius: 8px; flex-shrink: 0; }
+  .brand-crest-img { width: 26px; height: 26px; }
+  .brand-crest-img + .brand-crest-img { display: none; }
+  .brand-text { min-width: 0; }
+  .brand-title { font-size: 12px; line-height: 1.1; white-space: normal; max-width: 82px; }
+  .header-actions { gap: 4px; }
+  .icon-btn { width: 32px; height: 32px; }
+  #cmdSearchBtn { width: 32px; height: 32px; padding: 0; justify-content: center; }
+  #cmdSearchBtn > span { display: none; }
+  #headerAuthHost .pill-btn { height: 32px; padding: 0 7px; gap: 4px; font-size: 11px; max-width: 112px; }
+  #headerAuthHost .pill-btn span { font-size: 10.5px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero-title { font-size: 26px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
 }
 
 [data-disc="ece"] { --d-tint: #7c3aed; }

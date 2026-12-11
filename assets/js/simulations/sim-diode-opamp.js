@@ -35,9 +35,9 @@
                 ${Object.entries(DIODES).map(([k, d]) => `<option value="${k}">${d.name}</option>`).join('')}
               </select>
             </div>
-            <div class="sim-group"><div class="sim-label-row"><span>Bias Source (V_s)</span><span id="dVsVal" class="sim-pill">${vs.toFixed(2)} V</span></div><input id="dVs" type="range" min="-2.0" max="5.0" step="0.05" value="${vs}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Series Resistor (R)</span><span id="dRVal" class="sim-pill">${rLoad} Ohm</span></div><input id="dR" type="range" min="47" max="500" step="10" value="${rLoad}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Junction Temp (T)</span><span id="dTVal" class="sim-pill">${tempK} K</span></div><input id="dT" type="range" min="250" max="400" step="10" value="${tempK}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="dVs"><span>Bias Source (V_s)</span><span id="dVsVal" class="sim-pill">${vs.toFixed(2)} V</span></label><input id="dVs" type="range" min="-2.0" max="5.0" step="0.05" value="${vs}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="dR"><span>Series Resistor (R)</span><span id="dRVal" class="sim-pill">${rLoad} Ohm</span></label><input id="dR" type="range" min="47" max="500" step="10" value="${rLoad}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="dT"><span>Junction Temp (T)</span><span id="dTVal" class="sim-pill">${tempK} K</span></label><input id="dT" type="range" min="250" max="400" step="10" value="${tempK}" /></div>
           </div>
 
           <div id="opCtrls" class="sim-group" style="display:none; gap:11px;">
@@ -48,10 +48,10 @@
                 <option value="noninv">Non-Inverting Amplifier (1 + Rf / Rin)</option>
               </select>
             </div>
-            <div class="sim-group"><div class="sim-label-row"><span>Feedback Rf</span><span id="opRfVal" class="sim-pill">${rfK} kOhm</span></div><input id="opRf" type="range" min="5" max="100" step="1" value="${rfK}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Input Rin</span><span id="opRinVal" class="sim-pill">${rinK} kOhm</span></div><input id="opRin" type="range" min="2" max="50" step="1" value="${rinK}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Input Peak V_in</span><span id="opVinVal" class="sim-pill">${vinAmp.toFixed(1)} V</span></div><input id="opVin" type="range" min="0.5" max="6.0" step="0.2" value="${vinAmp}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Supply Rail (&plusmn;V_sat)</span><span id="opVsatVal" class="sim-pill">&plusmn;${vsat} V</span></div><input id="opVsat" type="range" min="5" max="15" step="1" value="${vsat}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="opRf"><span>Feedback Rf</span><span id="opRfVal" class="sim-pill">${rfK} kOhm</span></label><input id="opRf" type="range" min="5" max="100" step="1" value="${rfK}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="opRin"><span>Input Rin</span><span id="opRinVal" class="sim-pill">${rinK} kOhm</span></label><input id="opRin" type="range" min="2" max="50" step="1" value="${rinK}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="opVin"><span>Input Peak V_in</span><span id="opVinVal" class="sim-pill">${vinAmp.toFixed(1)} V</span></label><input id="opVin" type="range" min="0.5" max="6.0" step="0.2" value="${vinAmp}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="opVsat"><span>Supply Rail (&plusmn;V_sat)</span><span id="opVsatVal" class="sim-pill">&plusmn;${vsat} V</span></label><input id="opVsat" type="range" min="5" max="15" step="1" value="${vsat}" /></div>
           </div>
 
           <button id="anaLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Operating Point</button>

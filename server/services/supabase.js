@@ -56,8 +56,8 @@ class StorageService {
     return { storage: cloudSynced ? 'pc-sqlite+supabase' : 'pc-sqlite', row: saved };
   }
 
-  async listObservations(expId) {
-    const rows = localDb.listObservations(expId);
+  async listObservations(expId, prn) {
+    const rows = localDb.listObservations(expId, prn);
     return { storage: 'pc-sqlite', rows };
   }
 

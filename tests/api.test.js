@@ -234,6 +234,54 @@ test('College ZPRN & Password login, session check, roster authorization, and pa
   });
   assert.equal(chPassRes.status, 200);
 
+  // Bulk CSV Roster import (blocked for students, allowed for faculty)
+  const bulkDenied = await fetch(`${baseUrl}/api/auth/roster/bulk`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${studentSession.token}` },
+    body: JSON.stringify({ csv: 'zprn,fullName,department,division,role,password\nZPRN2024BULK1,Bulk One,Computer Engineering,SE-A,student,BulkPass1' })
+  });
+  assert.equal(bulkDenied.status, 403);
+
+  const bulkAllowed = await fetch(`${baseUrl}/api/auth/roster/bulk`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${facSession.token}` },
+    body: JSON.stringify({ csv: 'zprn,fullName,department,division,role,password\nZPRN2024BULK1,Bulk One,Computer Engineering,SE-A,student,BulkPass1' })
+  });
+  assert.equal(bulkAllowed.status, 201);
+  const bulkData = await bulkAllowed.json();
+  assert.equal(bulkData.count, 1);
+
+  // Observations scoping: signed-in student only sees their own ZPRN rows even if passing another ?prn=
+  const postOwn = await fetch(`${baseUrl}/api/observations`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${studentSession.token}` },
+    body: JSON.stringify({ expId: 'sorting-algo', payload: { Algorithm: 'QUICK', Comparisons: 12 } })
+  });
+  assert.equal(postOwn.status, 201);
+
+  const scopedObs = await fetch(`${baseUrl}/api/observations?expId=sorting-algo&prn=ZCOER-001`, {
+    headers: { Authorization: `Bearer ${studentSession.token}` }
+  });
+  assert.equal(scopedObs.status, 200);
+  const scopedData = await scopedObs.json();
+  assert.ok(scopedData.rows.length >= 1);
+  assert.ok(scopedData.rows.every((r) => r.prn === 'ZPRN2024CS001'));
+
+  // Self-deletion blocked; test account cleanup succeeds
+  const selfDel = await fetch(`${baseUrl}/api/auth/roster/FAC-ZCOER-01`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${facSession.token}` }
+  });
+  assert.equal(selfDel.status, 400);
+
+  for (const tmpZ of ['ZPRN2024TEST99', 'ZPRN2024BULK1', 'ZPRN2024QA99']) {
+    const delRes = await fetch(`${baseUrl}/api/auth/roster/${tmpZ}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${facSession.token}` }
+    });
+    assert.equal(delRes.status, 200);
+  }
+
   await fetch(`${baseUrl}/api/auth/logout`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${studentSession.token}` }

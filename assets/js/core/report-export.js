@@ -11,46 +11,71 @@
   }
 
   ZCOER.report = {
-    downloadHtmlReport: function (exp, profile, observations, conclusionNote) {
+    downloadHtmlReport: function (exp, profile, observations, conclusionNote, isCompleted) {
       const headers = observations.length ? Object.keys(observations[0]) : [];
+      const fmtHdr = (h) => String(h || '').replace(/_/g, ' ').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
       const tableHtml = observations.length
-        ? `<table><thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${observations
-            .map((row) => `<tr>${headers.map((h) => `<td>${esc(row[h])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+        ? `<table><thead><tr><th>#</th>${headers.map((h) => `<th>${esc(fmtHdr(h))}</th>`).join('')}</tr></thead><tbody>${observations
+            .map((row, idx) => `<tr><td>${idx + 1}</td>${headers.map((h) => `<td>${esc(row[h])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
         : '<p><em>No simulation readings were recorded in this session.</em></p>';
+
+      const generatedAt = new Date().toLocaleString();
+      const statusBadge = isCompleted
+        ? '<span class="status-pill ok">Practical Completed</span>'
+        : '<span class="status-pill prog">In Progress</span>';
 
       const html = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><title>ZCOER Lab Report - ${esc(exp.title)}</title>
 <style>
   body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 36px; line-height: 1.55; }
-  .header { border-bottom: 2px solid #2541b2; padding-bottom: 12px; margin-bottom: 20px; }
-  .inst { font-size: 13px; font-weight: 700; color: #2541b2; text-transform: uppercase; letter-spacing: 0.04em; }
-  h1 { font-size: 22px; margin: 6px 0; }
-  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; }
-  h2 { font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-top: 22px; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2.5px solid #2541b2; padding-bottom: 14px; margin-bottom: 20px; }
+  .crest { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 10px; background: #2541b2; color: #fff; flex-shrink: 0; }
+  .inst { font-size: 12.5px; font-weight: 700; color: #2541b2; text-transform: uppercase; letter-spacing: 0.05em; }
+  h1 { font-size: 21px; margin: 4px 0; }
+  .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .status-pill.ok { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+  .status-pill.prog { background: #eff6ff; color: #2541b2; border: 1px solid #bfdbfe; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 14px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; }
+  h2 { font-size: 15.5px; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-top: 22px; }
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
   th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
-  th { background: #f1f5f9; }
-  .footer { margin-top: 32px; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+  th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; }
+  .sign-grid { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; border-top: 1px solid #cbd5e1; padding-top: 18px; font-size: 12.5px; color: #475569; }
+  .sign-line { margin-top: 28px; border-top: 1px dashed #94a3b8; padding-top: 4px; font-weight: 600; color: #0f172a; }
+  .footer { margin-top: 22px; font-size: 11.5px; color: #64748b; display: flex; justify-content: space-between; }
+  @media print { body { margin: 18mm; } }
 </style></head>
 <body>
   <div class="header">
-    <div class="inst">Zeal College of Engineering &amp; Research (ZCOER), Pune &mdash; Virtual Labs</div>
-    <h1>${esc(exp.title)}</h1>
-    <div style="font-size:13px; color:#475569;">${esc(exp.department)} &middot; ${esc(exp.labName)}</div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <div class="crest" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+      </div>
+      <div>
+        <div class="inst">Zeal College of Engineering &amp; Research (ZCOER), Pune &mdash; Virtual Labs</div>
+        <h1>${esc(exp.title)}</h1>
+        <div style="font-size:13px; color:#475569;">${esc(exp.department)} &middot; ${esc(exp.labName)}</div>
+      </div>
+    </div>
+    <div>${statusBadge}</div>
   </div>
   <div class="meta-grid">
     <div><strong>Student Name:</strong> ${esc(profile.name || '________________________')}</div>
     <div><strong>ZPRN No.:</strong> ${esc(profile.prn || '________________')}</div>
     <div><strong>Department:</strong> ${esc(profile.department || exp.department)}</div>
     <div><strong>Division / Batch:</strong> ${esc(profile.division || '________')}</div>
-    <div><strong>Date Generated:</strong> ${esc(new Date().toLocaleString())}</div>
     <div><strong>Experiment ID:</strong> ${esc(exp.id)}</div>
+    <div><strong>Observations Logged:</strong> ${observations.length} trial row(s)</div>
   </div>
-  <h2>1. Aim</h2><p>${esc(exp.aim)}</p>
+  <h2>1. Aim &amp; Objective</h2><p>${esc(exp.aim)}</p>
   <h2>2. Simulation Observations</h2>${tableHtml}
-  <h2>3. Inference &amp; Conclusion</h2><p>${esc(conclusionNote || 'Experiment completed using ZCOER Virtual Labs.')}</p>
-  <div class="footer"><span>Generated via ZCOER Virtual Labs</span><span>Faculty Signature: ________________________</span></div>
+  <h2>3. Inference &amp; Conclusion</h2><p>${esc(conclusionNote || 'Experiment completed and verified using ZCOER Virtual Labs offline workbench.')}</p>
+  <div class="sign-grid">
+    <div><div class="sign-line">Student Signature (${esc(profile.prn || 'ZPRN')})</div></div>
+    <div><div class="sign-line">Practical Lab In-Charge / Faculty Coordinator</div></div>
+  </div>
+  <div class="footer"><span>ZCOER Virtual Labs &mdash; Official Practical Record</span><span>Generated: ${esc(generatedAt)}</span></div>
 </body></html>`;
 
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });

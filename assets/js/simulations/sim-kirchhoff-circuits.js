@@ -29,25 +29,25 @@
           </div>
 
           <div id="kfLoopCtrls" class="sim-group" style="gap:10px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Left Source (V_s1)</span><span id="kfV1Val" class="sim-pill">${vs1} V</span></div><input id="kfV1" type="range" min="2" max="24" step="1" value="${vs1}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Right Source (V_s2)</span><span id="kfV2Val" class="sim-pill">${vs2} V</span></div><input id="kfV2" type="range" min="0" max="24" step="1" value="${vs2}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Branch R1 (Left)</span><span id="kfR1Val" class="sim-pill">${r1} Ohm</span></div><input id="kfR1" type="range" min="50" max="1000" step="25" value="${r1}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Center Branch R2</span><span id="kfR2Val" class="sim-pill">${r2} Ohm</span></div><input id="kfR2" type="range" min="50" max="1000" step="25" value="${r2}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Branch R3 (Right)</span><span id="kfR3Val" class="sim-pill">${r3} Ohm</span></div><input id="kfR3" type="range" min="50" max="1000" step="25" value="${r3}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="kfV1"><span>Left Source (V_s1)</span><span id="kfV1Val" class="sim-pill">${vs1} V</span></label><input id="kfV1" type="range" min="2" max="24" step="1" value="${vs1}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="kfV2"><span>Right Source (V_s2)</span><span id="kfV2Val" class="sim-pill">${vs2} V</span></label><input id="kfV2" type="range" min="0" max="24" step="1" value="${vs2}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="kfR1"><span>Branch R1 (Left)</span><span id="kfR1Val" class="sim-pill">${r1} Ohm</span></label><input id="kfR1" type="range" min="50" max="1000" step="25" value="${r1}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="kfR2"><span>Center Branch R2</span><span id="kfR2Val" class="sim-pill">${r2} Ohm</span></label><input id="kfR2" type="range" min="50" max="1000" step="25" value="${r2}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="kfR3"><span>Branch R3 (Right)</span><span id="kfR3Val" class="sim-pill">${r3} Ohm</span></label><input id="kfR3" type="range" min="50" max="1000" step="25" value="${r3}" /></div>
           </div>
 
           <div id="kfWbCtrls" class="sim-group" style="display:none; gap:10px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Bridge Excitation (V_s)</span><span id="wbVsVal" class="sim-pill">${wbVs} V</span></div><input id="wbVs" type="range" min="2" max="20" step="1" value="${wbVs}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Ratio Arm R1</span><span id="wbR1Val" class="sim-pill">${wbR1} Ohm</span></div><input id="wbR1" type="range" min="50" max="500" step="10" value="${wbR1}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Fixed Arm R2</span><span id="wbR2Val" class="sim-pill">${wbR2} Ohm</span></div><input id="wbR2" type="range" min="50" max="500" step="10" value="${wbR2}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Variable Decade R3</span><span id="wbR3Val" class="sim-pill">${wbR3} Ohm</span></div><input id="wbR3" type="range" min="50" max="600" step="5" value="${wbR3}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Unknown Arm Rx</span><span id="wbRxVal" class="sim-pill">${wbRx} Ohm</span></div><input id="wbRx" type="range" min="100" max="1000" step="20" value="${wbRx}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="wbVs"><span>Bridge Excitation (V_s)</span><span id="wbVsVal" class="sim-pill">${wbVs} V</span></label><input id="wbVs" type="range" min="2" max="20" step="1" value="${wbVs}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="wbR1"><span>Ratio Arm R1</span><span id="wbR1Val" class="sim-pill">${wbR1} Ohm</span></label><input id="wbR1" type="range" min="50" max="500" step="10" value="${wbR1}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="wbR2"><span>Fixed Arm R2</span><span id="wbR2Val" class="sim-pill">${wbR2} Ohm</span></label><input id="wbR2" type="range" min="50" max="500" step="10" value="${wbR2}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="wbR3"><span>Variable Decade R3</span><span id="wbR3Val" class="sim-pill">${wbR3} Ohm</span></label><input id="wbR3" type="range" min="50" max="600" step="5" value="${wbR3}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="wbRx"><span>Unknown Arm Rx</span><span id="wbRxVal" class="sim-pill">${wbRx} Ohm</span></label><input id="wbRx" type="range" min="100" max="1000" step="20" value="${wbRx}" /></div>
           </div>
 
           <div id="kfThCtrls" class="sim-group" style="display:none; gap:10px;">
-            <div class="sim-group"><div class="sim-label-row"><span>Thevenin V_th</span><span id="thVVal" class="sim-pill">${thV} V</span></div><input id="thV" type="range" min="2" max="24" step="1" value="${thV}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Thevenin R_th</span><span id="thRVal" class="sim-pill">${thR} Ohm</span></div><input id="thR" type="range" min="50" max="500" step="10" value="${thR}" /></div>
-            <div class="sim-group"><div class="sim-label-row"><span>Load Resistor R_L</span><span id="thRlVal" class="sim-pill">${thRl} Ohm</span></div><input id="thRl" type="range" min="10" max="600" step="10" value="${thRl}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="thV"><span>Thevenin V_th</span><span id="thVVal" class="sim-pill">${thV} V</span></label><input id="thV" type="range" min="2" max="24" step="1" value="${thV}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="thR"><span>Thevenin R_th</span><span id="thRVal" class="sim-pill">${thR} Ohm</span></label><input id="thR" type="range" min="50" max="500" step="10" value="${thR}" /></div>
+            <div class="sim-group"><label class="sim-label-row" for="thRl"><span>Load Resistor R_L</span><span id="thRlVal" class="sim-pill">${thRl} Ohm</span></label><input id="thRl" type="range" min="10" max="600" step="10" value="${thRl}" /></div>
           </div>
 
           <button id="kfLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Circuit Proof</button>
