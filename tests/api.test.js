@@ -144,4 +144,102 @@ test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and
 
   const blocked = await fetch(`${baseUrl}/server/config.js`);
   assert.equal(blocked.status, 403);
+
+  const loginPage = await fetch(`${baseUrl}/login`);
+  assert.equal(loginPage.status, 200);
+  const loginHtml = await loginPage.text();
+  assert.ok(loginHtml.includes('College ZPRN'));
+});
+
+test('College ZPRN & Password login, session check, roster authorization, and password change', async () => {
+  const badLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ zprn: 'ZPRN2024CS001', password: 'wrong-password' })
+  });
+  assert.equal(badLogin.status, 401);
+
+  const goodLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ zprn: 'zprn2024cs001', password: 'Zcoer@2024' })
+  });
+  assert.equal(goodLogin.status, 200);
+  const studentSession = await goodLogin.json();
+  assert.equal(studentSession.ok, true);
+  assert.equal(studentSession.user.zprn, 'ZPRN2024CS001');
+  assert.equal(studentSession.user.role, 'student');
+
+  const unauthMe = await fetch(`${baseUrl}/api/auth/me`);
+  assert.equal(unauthMe.status, 401);
+
+  const studentMe = await fetch(`${baseUrl}/api/auth/me`, {
+    headers: { Authorization: `Bearer ${studentSession.token}` }
+  });
+  assert.equal(studentMe.status, 200);
+  const studentMeData = await studentMe.json();
+  assert.equal(studentMeData.user.zprn, 'ZPRN2024CS001');
+
+  const forbiddenRoster = await fetch(`${baseUrl}/api/auth/roster`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${studentSession.token}`
+    },
+    body: JSON.stringify({ zprn: 'ZPRN2024TMP01', fullName: 'Blocked Student', password: 'Password1' })
+  });
+  assert.equal(forbiddenRoster.status, 403);
+
+  const facLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ zprn: 'FAC-ZCOER-01', password: 'Zeal@Faculty1' })
+  });
+  assert.equal(facLogin.status, 200);
+  const facSession = await facLogin.json();
+  assert.equal(facSession.user.role, 'faculty');
+
+  const issueRes = await fetch(`${baseUrl}/api/auth/roster`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${facSession.token}`
+    },
+    body: JSON.stringify({
+      zprn: 'ZPRN2024TEST99',
+      fullName: 'Automated Test Student',
+      department: 'Computer Engineering',
+      division: 'Div C',
+      role: 'student',
+      password: 'TempPass99'
+    })
+  });
+  assert.equal(issueRes.status, 201);
+
+  const newStudentLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ zprn: 'ZPRN2024TEST99', password: 'TempPass99' })
+  });
+  assert.equal(newStudentLogin.status, 200);
+  const newSession = await newStudentLogin.json();
+
+  const chPassRes = await fetch(`${baseUrl}/api/auth/change-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${newSession.token}`
+    },
+    body: JSON.stringify({ oldPassword: 'TempPass99', newPassword: 'UpdatedPass99' })
+  });
+  assert.equal(chPassRes.status, 200);
+
+  await fetch(`${baseUrl}/api/auth/logout`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${studentSession.token}` }
+  });
+  const afterLogoutMe = await fetch(`${baseUrl}/api/auth/me`, {
+    headers: { Authorization: `Bearer ${studentSession.token}` }
+  });
+  assert.equal(afterLogoutMe.status, 401);
 });

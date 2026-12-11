@@ -57,9 +57,12 @@
               <div class="kpi-box"><div class="kpi-label">Your Progress</div><div id="kpiCompleted" class="kpi-val tnum">0 / 17</div></div>
             </div>
 
-            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-              <span style="font-size:12.5px; color:var(--muted);">All 17 benches &amp; 2,770 experiments cache silently on PC in background.</span>
-              <a href="labs.html" class="btn btn-primary btn-sm">Open Directory</a>
+            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span id="heroZprnNote" style="font-size:12.5px; color:var(--muted);">Sign in with your College ZPRN &amp; Password for isolated practical logs.</span>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <a id="heroZprnCta" href="login.html" class="btn btn-secondary btn-sm">ZPRN Login</a>
+                <a href="labs.html" class="btn btn-primary btn-sm">Directory</a>
+              </div>
             </div>
           </aside>
         </div>
@@ -287,6 +290,7 @@
   <footer id="site-footer"></footer>
 
   <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/auth.js"></script>
   <script src="assets/js/core/storage.js"></script>
   <script src="assets/js/core/cloud-sync.js"></script>
   <script src="assets/js/core/offline-pc.js"></script>

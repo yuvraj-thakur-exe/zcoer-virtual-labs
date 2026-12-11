@@ -1,11 +1,12 @@
 /**
- * ZCOER Virtual Labs — Persistent Student Storage (Observations, Notes, Progress, Bookmarks, Recent)
+ * ZCOER Virtual Labs — Per-ZPRN Isolated Persistent Student Storage
+ * Scopes Observations, Notes, Completion Progress, Bookmarks & Recent by logged-in ZPRN No.
  */
 (function (global) {
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
-  const STATE_KEY = 'zcoer_vl_student_state_v1';
+  const GUEST_KEY = 'zcoer_vl_student_state_v1';
 
   const DEFAULT_STATE = {
     profile: { name: '', prn: '', department: 'Computer Engineering', division: '' },
@@ -17,13 +18,32 @@
     recent: []
   };
 
+  function getActiveUser() {
+    return ZCOER.auth ? ZCOER.auth.getUser() : null;
+  }
+
+  function stateKey() {
+    const u = getActiveUser();
+    return u && u.zprn ? `zcoer_vl_state_${u.zprn}` : GUEST_KEY;
+  }
+
+  function mergeUserProfile(profile) {
+    const u = getActiveUser();
+    if (!u) return profile;
+    return Object.assign({}, profile, {
+      name: u.fullName || profile.name,
+      prn: u.zprn || profile.prn,
+      department: u.department || profile.department,
+      division: u.division || profile.division
+    });
+  }
+
   function load() {
     try {
-      const raw = localStorage.getItem(STATE_KEY);
-      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      const p = JSON.parse(raw);
+      const raw = localStorage.getItem(stateKey());
+      const p = raw ? JSON.parse(raw) : {};
       return {
-        profile: Object.assign({}, DEFAULT_STATE.profile, p.profile || {}),
+        profile: mergeUserProfile(Object.assign({}, DEFAULT_STATE.profile, p.profile || {})),
         completed: p.completed || {},
         observations: p.observations || {},
         notes: p.notes || {},
@@ -32,12 +52,15 @@
         recent: Array.isArray(p.recent) ? p.recent : []
       };
     } catch (e) {
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return {
+        profile: mergeUserProfile(Object.assign({}, DEFAULT_STATE.profile)),
+        completed: {}, observations: {}, notes: {}, feedback: [], bookmarks: {}, recent: []
+      };
     }
   }
 
   function save(state) {
-    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem(stateKey(), JSON.stringify(state)); } catch (e) {}
   }
 
   ZCOER.storage = {
@@ -76,6 +99,10 @@
       return Boolean(s.completed[expId]);
     },
     getCompletedCount: function () { return Object.keys(load().completed).length; },
+    getTotalObservationCount: function () {
+      const obs = load().observations || {};
+      return Object.values(obs).reduce((acc, rows) => acc + (Array.isArray(rows) ? rows.length : 0), 0);
+    },
     isBookmarked: function (id) { return Boolean(load().bookmarks[id]); },
     toggleBookmark: function (item) {
       const s = load();

@@ -35,9 +35,9 @@ function walkAssets(dirPath, urlPrefix, outFiles) {
 function buildOfflineManifest() {
   const files = [];
 
-  // Core ZCOER 3-page routes & shell pages
-  ['/', '/labs', '/lab',
-   '/index.html', '/labs.html', '/lab.html',
+  // Core ZCOER shell routes & pages
+  ['/', '/labs', '/lab', '/login',
+   '/index.html', '/labs.html', '/lab.html', '/login.html',
    '/lab-descriptor.json'].forEach((u) => {
     const fileDisk = u === '/' ? 'index.html' : (u.endsWith('.html') || u.endsWith('.json') ? u.slice(1) : `${u.slice(1)}.html`);
     const p = path.join(config.rootDir, fileDisk);
@@ -79,7 +79,7 @@ function buildOfflineManifest() {
   }
 
   return {
-    version: 'zcoer-vlabs-pc-v9',
+    version: 'zcoer-vlabs-pc-v10',
     generatedAt: new Date().toISOString(),
     fileCount: unique.length,
     totalMB: Number((totalBytes / (1024 * 1024)).toFixed(2)),

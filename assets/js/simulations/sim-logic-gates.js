@@ -256,8 +256,6 @@
 
     pushWave();
     render();
-    const onTheme = () => drawTimingWaveform();
-    global.addEventListener('zcoer-theme-changed', onTheme);
-    return () => global.removeEventListener('zcoer-theme-changed', onTheme);
+    return ZCOER.canvas.bindLifecycle(drawTimingWaveform);
   };
 })(window);

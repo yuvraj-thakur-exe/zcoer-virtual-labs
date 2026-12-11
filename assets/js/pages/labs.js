@@ -266,11 +266,14 @@
       const rows = [];
       Object.values(ZCOER.experiments).forEach((e) => {
         rows.push({
+          id: e.id,
           deptId: e.deptId,
           discipline: e.department,
           lab: e.labName,
           title: e.title,
           aim: e.aim,
+          completed: Boolean(ZCOER.storage && ZCOER.storage.isCompleted(e.id)),
+          obsCount: ZCOER.storage ? ZCOER.storage.getObservations(e.id).length : 0,
           sourceLabel: 'ZCOER Interactive Bench',
           sourceType: 'native',
           href: `lab.html?exp=${encodeURIComponent(e.id)}`
@@ -371,7 +374,11 @@
                       <td style="font-weight:600; color:var(--ink);">${esc(r.discipline)}</td>
                       <td class="mono" style="font-size:12.5px;">${esc(r.lab)}</td>
                       <td style="font-weight:600; color:var(--ink);">${esc(r.title)}</td>
-                      <td><span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span></td>
+                      <td>
+                        <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span>
+                        ${r.completed ? `<span class="badge badge-success" style="margin-left:4px;">${ZCOER.icon('check', 11)} Done</span>` : ''}
+                        ${r.obsCount ? `<span class="mono" style="margin-left:6px; font-size:11.5px; color:var(--muted);">${r.obsCount} obs</span>` : ''}
+                      </td>
                       <td><a href="${esc(r.href)}" class="btn btn-primary btn-sm">Open ${ZCOER.icon('arrowRight', 13)}</a></td>
                     </tr>
                   `).join('')}
@@ -384,7 +391,13 @@
         outputHost.innerHTML = `<div class="grid-3 reveal-stagger">${rows.map((r) => `
           <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div>
-              <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  ${r.obsCount ? `<span class="mono" style="font-size:11.5px; color:var(--muted);">${r.obsCount} obs</span>` : ''}
+                  ${r.completed ? `<span class="badge badge-success">${ZCOER.icon('check', 11)} Completed</span>` : ''}
+                </div>
+              </div>
               <h3 style="font-size:16px; font-weight:700; margin:10px 0 6px;">${esc(r.title)}</h3>
               <p style="font-size:13px; color:var(--muted);">${esc(r.aim)}</p>
             </div>

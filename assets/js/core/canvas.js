@@ -31,11 +31,11 @@
       };
       const onTheme = () => drawFn();
       global.addEventListener('resize', onResize);
-      global.addEventListener('zcoer-theme-changed', onTheme);
+      global.addEventListener('zcoer-theme-change', onTheme);
       return function () {
         clearTimeout(timer);
         global.removeEventListener('resize', onResize);
-        global.removeEventListener('zcoer-theme-changed', onTheme);
+        global.removeEventListener('zcoer-theme-change', onTheme);
         if (typeof cleanupExtra === 'function') cleanupExtra();
       };
     }

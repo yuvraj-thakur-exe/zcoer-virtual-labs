@@ -22,7 +22,15 @@
     if (elDiscs) elDiscs.textContent = String(stats.disciplineCount);
     if (elLabs) elLabs.textContent = `${stats.labCount} / ${stats.experimentCount.toLocaleString()}`;
     if (elSims) elSims.textContent = `${simCount} + ${repoCount} Repos`;
-    if (elCompleted) elCompleted.textContent = `${ZCOER.storage.getCompletedCount()} / ${simCount}`;
+    if (elCompleted) elCompleted.textContent = `${ZCOER.storage.getCompletedCount()} / ${simCount} (${ZCOER.storage.getTotalObservationCount ? ZCOER.storage.getTotalObservationCount() : 0} obs)`;
+
+    const heroZprnNote = document.getElementById('heroZprnNote');
+    const heroZprnCta = document.getElementById('heroZprnCta');
+    const authUser = ZCOER.auth && ZCOER.auth.getUser ? ZCOER.auth.getUser() : null;
+    if (authUser && heroZprnNote && heroZprnCta) {
+      heroZprnNote.innerHTML = `Active Student/Faculty: <strong class="mono">${esc(authUser.zprn)}</strong> (${esc(authUser.fullName)})`;
+      heroZprnCta.textContent = 'Account';
+    }
 
     const iconMap = {
       featIcon1: ['laptop', 20],
@@ -84,7 +92,7 @@
     const broadGrid = document.getElementById('broadDisciplinesGrid');
     if (broadGrid && ZCOER.vlabCatalog) {
       broadGrid.innerHTML = ZCOER.vlabCatalog.map((d) => `
-        <article class="card card-hover" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
+        <article class="card card-hover disc-accent-card" data-disc="${esc(d.id)}" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
             <div style="display:flex; align-items:center; gap:12px; min-width:0;">
               <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="disc-icon" style="width:48px; height:48px; border-radius:12px; flex-shrink:0;" aria-label="${esc(d.name)}">

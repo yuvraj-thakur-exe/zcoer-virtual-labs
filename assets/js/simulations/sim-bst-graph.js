@@ -374,8 +374,6 @@
 
     steps = computeGraphSteps(graphAlgo, srcNode);
     refresh();
-    const onTheme = () => refresh();
-    global.addEventListener('zcoer-theme-changed', onTheme);
-    return () => { stopPlay(); global.removeEventListener('zcoer-theme-changed', onTheme); };
+    return ZCOER.canvas.bindLifecycle(refresh, stopPlay);
   };
 })(window);

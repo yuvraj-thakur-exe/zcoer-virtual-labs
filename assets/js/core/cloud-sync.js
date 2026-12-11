@@ -9,7 +9,12 @@
   async function apiFetch(path, options) {
     if (global.location.protocol === 'file:' || (global.navigator && global.navigator.onLine === false)) return null;
     try {
-      const headers = Object.assign({ 'Content-Type': 'application/json' }, (options && options.headers) || {});
+      const token = ZCOER.auth && ZCOER.auth.getToken ? ZCOER.auth.getToken() : '';
+      const headers = Object.assign(
+        { 'Content-Type': 'application/json' },
+        token ? { Authorization: `Bearer ${token}` } : {},
+        (options && options.headers) || {}
+      );
       const res = await fetch(path, Object.assign({}, options, { headers }));
       if (!res.ok) return null;
       return await res.json();

@@ -174,9 +174,8 @@
       if (onLog) onLog({ Points: points.length, Alpha: lr.toFixed(2), Epochs: epoch, Slope_w: w.toFixed(3), Intercept_b: b.toFixed(3), R2: m.r2.toFixed(3), MSE: m.mse.toFixed(4) });
     });
 
-    global.addEventListener('zcoer-theme-change', render);
     lossHist = [metrics().mse];
     render();
-    return () => { stopTrain(); global.removeEventListener('zcoer-theme-change', render); };
+    return ZCOER.canvas.bindLifecycle(render, stopTrain);
   };
 })(window);

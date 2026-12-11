@@ -375,12 +375,19 @@
         mainEl.querySelector('#clrObs').addEventListener('click', () => { ZCOER.storage.clearObservations(exp.id); renderSidebar(); renderSection(); showToast('Cleared'); });
       } else if (activeSection === 'report') {
         const st = ZCOER.storage.getState(), note = ZCOER.storage.getNote(exp.id);
+        const activeZprnUser = ZCOER.auth && ZCOER.auth.getUser ? ZCOER.auth.getUser() : null;
         mainEl.innerHTML = `<div class="ws-prose">
           <span class="badge badge-success" style="margin-bottom:10px;">ZCOER Practical Submission</span>
           <h2>Lab Report Generator</h2>
+          <div style="margin:10px 0 14px; padding:10px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface-alt); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            ${activeZprnUser
+              ? `<span style="font-size:13px;">${ZCOER.icon('shieldCheck', 14)} Signed in with College ZPRN <strong class="mono">${esc(activeZprnUser.zprn)}</strong> (${esc(activeZprnUser.fullName)})</span><a href="login.html" class="btn btn-secondary btn-sm">Account</a>`
+              : `<span style="font-size:13px; color:var(--muted);">Guest Workspace &mdash; Sign in with your College ZPRN &amp; Password to keep reports and progress isolated per student.</span><a href="login.html" class="btn btn-primary btn-sm">ZPRN Login</a>`
+            }
+          </div>
           <div class="grid-2" style="gap:12px; margin:14px 0;">
             <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
-            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">PRN / Roll No.</label><input id="repPrn" class="input" type="text" value="${esc(st.profile.prn)}" placeholder="PRN / Roll No" /></div>
+            <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">ZPRN No.</label><input id="repPrn" class="input mono" type="text" value="${esc(st.profile.prn)}" placeholder="e.g. ZPRN2024CS001" /></div>
             <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="repDept" class="input" type="text" value="${esc(st.profile.department || exp.department)}" /></div>
             <div><label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. Div A / Batch A2" /></div>
           </div>

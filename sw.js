@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v9';
+const CACHE_NAME = 'zcoer-vlabs-pc-v10';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -9,6 +9,8 @@ const CORE_PRECACHE = [
   '/labs.html',
   '/lab',
   '/lab.html',
+  '/login',
+  '/login.html',
   '/lab-descriptor.json',
   '/assets/css/app.css',
   '/assets/css/workbench.css',
@@ -27,6 +29,7 @@ const CORE_PRECACHE = [
   '/assets/js/core/theme.js',
   '/assets/js/core/icons.js',
   '/assets/js/core/canvas.js',
+  '/assets/js/core/auth.js',
   '/assets/js/core/storage.js',
   '/assets/js/core/cloud-sync.js',
   '/assets/js/core/offline-pc.js',
@@ -38,6 +41,7 @@ const CORE_PRECACHE = [
   '/assets/js/pages/home.js',
   '/assets/js/pages/labs.js',
   '/assets/js/pages/lab.js',
+  '/assets/js/pages/login.js',
   '/assets/js/simulations/sim-sorting.js',
   '/assets/js/simulations/sim-bst-graph.js',
   '/assets/js/simulations/sim-logic-gates.js',
@@ -80,13 +84,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Handle POST/PUT/DELETE to /api/* gracefully when offline so zero console errors fire
+  // Handle non-auth API writes gracefully offline while letting /api/auth/* fail over to local offline vault
   if (req.method !== 'GET') {
     if (url.pathname.startsWith('/api/')) {
+      const isAuth = url.pathname.startsWith('/api/auth/');
       event.respondWith(
         fetch(req).catch(() =>
-          new Response(JSON.stringify({ ok: true, offline: true }), {
-            status: 200,
+          new Response(JSON.stringify({ ok: !isAuth, offline: true }), {
+            status: isAuth ? 503 : 200,
             headers: { 'Content-Type': 'application/json' }
           })
         )

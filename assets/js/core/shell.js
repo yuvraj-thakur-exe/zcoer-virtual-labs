@@ -15,6 +15,19 @@
       .replace(/"/g, '&quot;');
   }
 
+  function buildAuthPillHtml() {
+    const user = ZCOER.auth ? ZCOER.auth.getUser() : null;
+    return user
+      ? `<a href="login.html" class="pill-btn" style="border-color:var(--border-strong); background:var(--primary-soft); color:var(--primary); font-weight:700;" title="${escapeHtml(user.fullName)}">
+          ${ZCOER.icon('user', 15)}
+          <span class="mono" style="font-size:12px;">${escapeHtml(user.zprn)}</span>
+        </a>`
+      : `<a href="login.html" class="pill-btn" aria-label="Sign in with College ZPRN">
+          ${ZCOER.icon('user', 15)}
+          <span>ZPRN Login</span>
+        </a>`;
+  }
+
   function renderHeader(activePage) {
     const headerEl = document.getElementById('site-header');
     if (!headerEl) return;
@@ -49,6 +62,7 @@
             <span>Search</span>
             <span class="kbd">Ctrl K</span>
           </button>
+          <span id="headerAuthHost">${buildAuthPillHtml()}</span>
           <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle theme"></button>
           <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle menu">
             ${ZCOER.icon('menu', 18)}
@@ -67,6 +81,14 @@
 
     if (ZCOER.offlinePc) ZCOER.offlinePc.init();
     initCommandSearch();
+
+    if (!global._zcoerShellAuthBound) {
+      global._zcoerShellAuthBound = true;
+      global.addEventListener('zcoer-auth-change', () => {
+        const authHost = document.getElementById('headerAuthHost');
+        if (authHost) authHost.innerHTML = buildAuthPillHtml();
+      });
+    }
   }
 
   function renderFooter() {

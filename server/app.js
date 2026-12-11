@@ -30,12 +30,75 @@ function createApp() {
   app.use(compression());
   app.use(express.json({ limit: '1mb' }));
 
-  // Attach verified Firebase user if Bearer token is present
+  // Attach verified Firebase or local ZPRN user if Bearer token is present
   app.use(async (req, _res, next) => {
-    if (req.headers.authorization) {
-      req.authUser = await firebaseSvc.verifyBearerToken(req.headers.authorization);
+    const authHeader = String(req.headers.authorization || '');
+    const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    if (bearer) {
+      req.zprnUser = localDb.getZprnSession(bearer);
+      if (!req.zprnUser) {
+        req.authUser = await firebaseSvc.verifyBearerToken(authHeader);
+      }
     }
     next();
+  });
+
+  // ---------- College ZPRN & Password Authentication Routes ----------
+  app.post('/api/auth/login', writeLimiter, (req, res) => {
+    const { zprn, password } = req.body || {};
+    if (!zprn || !password) {
+      return res.status(400).json({ ok: false, error: 'ZPRN No. and college password are required.' });
+    }
+    const authResult = localDb.authenticateZprn(zprn, password);
+    if (!authResult) {
+      return res.status(401).json({ ok: false, error: 'Invalid ZPRN Number or Password.' });
+    }
+    return res.json({ ok: true, ...authResult });
+  });
+
+  app.get('/api/auth/me', (req, res) => {
+    if (!req.zprnUser) {
+      return res.status(401).json({ ok: false, authenticated: false });
+    }
+    return res.json({ ok: true, authenticated: true, user: req.zprnUser });
+  });
+
+  app.post('/api/auth/logout', (req, res) => {
+    const authHeader = String(req.headers.authorization || '');
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : (req.body && req.body.token);
+    if (token) localDb.deleteZprnSession(token);
+    return res.json({ ok: true });
+  });
+
+  app.post('/api/auth/change-password', writeLimiter, (req, res) => {
+    if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Sign in with your ZPRN first.' });
+    try {
+      const { oldPassword, newPassword } = req.body || {};
+      const ok = localDb.changeZprnPassword(req.zprnUser.zprn, oldPassword, newPassword);
+      if (!ok) return res.status(400).json({ ok: false, error: 'Current password is incorrect.' });
+      return res.json({ ok: true, message: 'Password updated cleanly.' });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.get('/api/auth/roster', (req, res) => {
+    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
+      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    }
+    return res.json({ ok: true, accounts: localDb.listZprnRoster() });
+  });
+
+  app.post('/api/auth/roster', writeLimiter, (req, res) => {
+    if (!req.zprnUser || req.zprnUser.role !== 'faculty') {
+      return res.status(403).json({ ok: false, error: 'Faculty coordinator login required.' });
+    }
+    try {
+      const acct = localDb.upsertZprnAccount(req.body || {});
+      return res.status(201).json({ ok: true, account: acct });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
   });
 
   // Rate limit middleware for write endpoints
@@ -187,8 +250,8 @@ function createApp() {
     if (!body.expId) return res.status(400).json({ error: 'expId is required' });
     const record = {
       expId: body.expId,
-      studentName: body.studentName || null,
-      prn: body.prn || null,
+      studentName: body.studentName || (req.zprnUser ? req.zprnUser.fullName : null),
+      prn: body.prn || (req.zprnUser ? req.zprnUser.zprn : null),
       ownerUid: req.authUser ? req.authUser.uid : body.ownerUid || null,
       payload: body.payload || {}
     };
@@ -291,11 +354,12 @@ function createApp() {
     res.json(result);
   });
 
-  // ---------- Clean 3-Page Routes + Legacy Redirects ----------
+  // ---------- Clean 4-Page Routes + Legacy Redirects ----------
   const pageMap = {
     '/': 'index.html',
     '/labs': 'labs.html',
-    '/lab': 'lab.html'
+    '/lab': 'lab.html',
+    '/login': 'login.html'
   };
 
   Object.entries(pageMap).forEach(([route, file]) => {

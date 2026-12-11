@@ -8,10 +8,10 @@
   ZCOER.simulations = ZCOER.simulations || {};
 
   const MATERIALS = {
-    steel: { name: 'Structural Steel (E = 200 GPa)', E_GPa: 200 },
-    aluminum: { name: 'Aluminum 6061 (E = 69 GPa)', E_GPa: 69 },
-    castIron: { name: 'Cast Iron (E = 110 GPa)', E_GPa: 110 },
-    timber: { name: 'Teak Timber (E = 12 GPa)', E_GPa: 12 }
+    steel: { name: 'Structural Steel (E=200 GPa, Sy=250 MPa)', E_GPa: 200, yieldMpa: 250 },
+    aluminum: { name: 'Aluminum 6061 (E=69 GPa, Sy=240 MPa)', E_GPa: 69, yieldMpa: 240 },
+    castIron: { name: 'Cast Iron (E=110 GPa, Sy=130 MPa)', E_GPa: 110, yieldMpa: 130 },
+    timber: { name: 'Teak Timber (E=12 GPa, Sy=45 MPa)', E_GPa: 12, yieldMpa: 45 }
   };
 
   ZCOER.simulations.cantilever = function (container, onLog, initPreset) {
@@ -44,10 +44,10 @@
             <div class="tel-cell"><div class="tel-label">Max Deflection</div><div id="telDefl" class="tel-val">0 mm</div></div>
             <div class="tel-cell"><div class="tel-label">Max Moment</div><div id="telMom" class="tel-val">0 N.m</div></div>
             <div class="tel-cell"><div class="tel-label">Bending Stress</div><div id="telStress" class="tel-val">0 MPa</div></div>
-            <div class="tel-cell"><div class="tel-label">Reactions / I</div><div id="telIxx" class="tel-val">0</div></div>
+            <div class="tel-cell"><div class="tel-label">Factor of Safety</div><div id="telFos" class="tel-val">0.00x</div></div>
           </div>
           <div class="sim-card">
-            <div class="sim-card-head"><strong style="font-size:14px;">Elastic Curve, Cross-Section, SFD &amp; BMD</strong><span class="badge badge-accent">Euler-Bernoulli</span></div>
+            <div class="sim-card-head"><strong style="font-size:14px;">Elastic Curve, Cross-Section, SFD &amp; BMD</strong><div style="display:flex; gap:6px; align-items:center;"><span id="telIxx" class="badge badge-primary">I = 0 cm^4</span><span id="beamSafeBadge" class="badge badge-success">SAFE</span></div></div>
             <canvas id="beamCanvas" class="sim-canvas" style="height:360px;"></canvas>
           </div>
         </div>
@@ -78,7 +78,9 @@
         void maxSide;
       }
       const sigmaMpa = ((mMax * (d / 2)) / I) / 1e6;
-      return { I, I_cm4: I * 1e8, deltaMm: deltaM * 1000, mMax, sigmaMpa, a, rA, rB, E };
+      const yieldMpa = MATERIALS[matKey].yieldMpa;
+      const fos = yieldMpa / Math.max(0.01, sigmaMpa);
+      return { I, I_cm4: I * 1e8, deltaMm: deltaM * 1000, mMax, sigmaMpa, yieldMpa, fos, a, rA, rB, E };
     }
 
     function draw() {
@@ -86,9 +88,24 @@
       container.querySelector('#telDefl').textContent = `${res.deltaMm.toFixed(2)} mm`;
       container.querySelector('#telMom').textContent = `${res.mMax.toFixed(0)} N.m`;
       container.querySelector('#telStress').textContent = `${res.sigmaMpa.toFixed(2)} MPa`;
+      container.querySelector('#telFos').textContent = `${res.fos >= 99 ? '>99' : res.fos.toFixed(2)}x`;
       container.querySelector('#telIxx').textContent = support === 'simply'
-        ? `RA=${res.rA.toFixed(0)}N | I=${res.I_cm4.toFixed(0)}`
-        : `${res.I_cm4.toFixed(1)} cm^4`;
+        ? `RA=${res.rA.toFixed(0)}N | I=${res.I_cm4.toFixed(0)}cm4`
+        : `I=${res.I_cm4.toFixed(1)} cm^4`;
+      const safeBadge = container.querySelector('#beamSafeBadge');
+      if (safeBadge) {
+        if (res.fos < 1.0) {
+          safeBadge.textContent = 'YIELDING FAILURE';
+          safeBadge.style.cssText = 'background:rgba(220,38,38,0.14); color:#dc2626; border-color:rgba(220,38,38,0.3);';
+        } else if (res.fos < 1.5) {
+          safeBadge.textContent = 'MARGINAL (FoS < 1.5)';
+          safeBadge.style.cssText = 'background:rgba(217,119,6,0.14); color:#d97706; border-color:rgba(217,119,6,0.3);';
+        } else {
+          safeBadge.textContent = 'SAFE DESIGN';
+          safeBadge.style.cssText = '';
+          safeBadge.className = 'badge badge-success';
+        }
+      }
 
       const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 360);
       const pal = ZCOER.canvas.palette(isDark);
@@ -207,7 +224,8 @@
         Load_N: loadN,
         MaxMom_Nm: Number(r.mMax.toFixed(0)),
         Deflection_mm: Number(r.deltaMm.toFixed(2)),
-        Stress_MPa: Number(r.sigmaMpa.toFixed(2))
+        Stress_MPa: Number(r.sigmaMpa.toFixed(2)),
+        FactorOfSafety: Number(r.fos.toFixed(2))
       });
     });
 

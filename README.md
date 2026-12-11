@@ -54,4 +54,13 @@ On Windows, double-click **`Start-ZCOER-Virtual-Labs.bat`** to start cleanly any
   14. 2x2 Matrix Transformations, Determinant & Eigenvalues
   15. Arrhenius Chemical Kinetics & Henderson-Hasselbalch Buffer Equilibrium
   16. Michaelis-Menten Enzyme Kinetics & Microbial Logistic Growth
-- **Observation Tables, Bookmarks & HTML/PDF Reports**: Streamlined Phase-3 practical workbench (quiz-free) with JSON PC backup/restore inside the Lab Report Export tab.
+- **College ZPRN Authentication & Per-Student Isolation (`/login`)**:
+  - Students log in using college-issued **ZPRN Number & Password** (salted `scrypt` hashes in local `node:sqlite` + offline vault support).
+  - Starter accounts pre-seeded automatically:
+    - Students: `ZPRN2024CS001`, `ZPRN2024EC002`, `ZPRN2024EE003`, `ZPRN2024ME004` (password: `Zcoer@2024`)
+    - Faculty Issuer: `FAC-ZCOER-01` (password: `Zeal@Faculty1`)
+  - Bulk import college student ZPRN rosters from CSV (`zprn,fullName,department,division,role,password`):
+    ```bash
+    npm run import:zprn -- path/to/students.csv
+    ```
+- **Observation Tables, Bookmarks & HTML/PDF Reports**: Streamlined Phase-3 practical workbench (quiz-free) with per-ZPRN progress isolation and JSON PC backup/restore inside the Lab Report Export tab.

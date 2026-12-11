@@ -23,8 +23,8 @@
 <head><meta charset="UTF-8" /><title>ZCOER Lab Report - ${esc(exp.title)}</title>
 <style>
   body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 36px; line-height: 1.55; }
-  .header { border-bottom: 2px solid #1d4ed8; padding-bottom: 12px; margin-bottom: 20px; }
-  .inst { font-size: 13px; font-weight: 700; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.04em; }
+  .header { border-bottom: 2px solid #2541b2; padding-bottom: 12px; margin-bottom: 20px; }
+  .inst { font-size: 13px; font-weight: 700; color: #2541b2; text-transform: uppercase; letter-spacing: 0.04em; }
   h1 { font-size: 22px; margin: 6px 0; }
   .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; }
   h2 { font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-top: 22px; }
@@ -41,7 +41,7 @@
   </div>
   <div class="meta-grid">
     <div><strong>Student Name:</strong> ${esc(profile.name || '________________________')}</div>
-    <div><strong>PRN / Roll No.:</strong> ${esc(profile.prn || '________________')}</div>
+    <div><strong>ZPRN No.:</strong> ${esc(profile.prn || '________________')}</div>
     <div><strong>Department:</strong> ${esc(profile.department || exp.department)}</div>
     <div><strong>Division / Batch:</strong> ${esc(profile.division || '________')}</div>
     <div><strong>Date Generated:</strong> ${esc(new Date().toLocaleString())}</div>
