@@ -149,6 +149,13 @@
       return { key: `exp:${nativeExps[0].id}`, exp: nativeExps[0] };
     }
 
+    const refMeta = {
+      title: params.get('refTitle') || '',
+      lab: params.get('refLab') || '',
+      pic: params.get('refPic') || '',
+      url: params.get('refUrl') || ''
+    };
+
     const rawResolved = resolveInitial();
     const initResolved = rawResolved.exp.isLocalRepo
       ? { key: rawResolved.key, exp: rawResolved.exp, preset: {} }
@@ -157,13 +164,6 @@
     let activeSection = params.get('tab') || 'simulation';
     if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'simulation';
     let simCleanup = null;
-
-    const refMeta = {
-      title: params.get('refTitle') || '',
-      lab: params.get('refLab') || '',
-      pic: params.get('refPic') || '',
-      url: params.get('refUrl') || ''
-    };
 
     const expSwitcher = document.getElementById('wsExpSelect');
     const navList = document.getElementById('wsNavList');

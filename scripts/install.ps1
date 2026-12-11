@@ -1,4 +1,4 @@
-﻿# ZCOER Virtual Labs — Windows One-Line Installer & Offline Setup
+# ZCOER Virtual Labs — Windows One-Line Installer & Offline Setup
 # Usage: irm https://raw.githubusercontent.com/yuvraj-thakur-exe/zcoer-virtual-labs/main/scripts/install.ps1 | iex
 $ErrorActionPreference = "Stop"
 
