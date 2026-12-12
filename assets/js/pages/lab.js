@@ -8,13 +8,14 @@
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
 
   const SECTIONS = [
-    { id: 'simulation', label: 'Interactive Simulation', icon: 'sliders' },
-    { id: 'aim', label: 'Aim & Objectives', icon: 'target' },
-    { id: 'theory', label: 'Theory & Equations', icon: 'bookOpen' },
-    { id: 'procedure', label: 'Procedure & Observation Log', icon: 'listChecks' },
-    { id: 'report', label: 'Lab Report Export', icon: 'fileText' },
-    { id: 'references', label: 'References & Upstream', icon: 'gitBranch' }
+    { id: 'simulation', file: 'simulation.html', label: 'Interactive Simulation', icon: 'sliders' },
+    { id: 'aim', file: 'aim.html', label: 'Aim & Objectives', icon: 'target' },
+    { id: 'theory', file: 'theory.html', label: 'Theory & Equations', icon: 'bookOpen' },
+    { id: 'procedure', file: 'procedure.html', label: 'Procedure & Observation Log', icon: 'listChecks' },
+    { id: 'report', file: 'report.html', label: 'Lab Report Export', icon: 'fileText' },
+    { id: 'references', file: 'references.html', label: 'References & Upstream', icon: 'gitBranch' }
   ];
+  const UNIT_PAGE_MAP = Object.fromEntries(SECTIONS.map((s) => [s.id, s.file]));
 
   const SIM_PRESETS = {
     sorting: (t) => {
@@ -765,7 +766,10 @@
       ? { key: rawResolved.key, exp: rawResolved.exp, preset: {} }
       : { key: rawResolved.key, ...resolveTailoredExp(rawResolved.exp, refMeta, esc) };
     let current = initResolved;
-    let activeSection = params.get('tab') || 'simulation';
+    const pageUnitAttr = (document.body && document.body.getAttribute('data-unit')) || 'auto';
+    let activeSection = UNIT_PAGE_MAP[pageUnitAttr]
+      ? pageUnitAttr
+      : (params.get('tab') || 'simulation');
     if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'simulation';
     const simParam = params.get('sim');
     let simMode = (simParam === 'local' || simParam === 'official')
@@ -785,13 +789,26 @@
     const completeBtn = document.getElementById('wsCompleteBtn');
     const toastEl = document.getElementById('wsToast');
 
+    function buildUnitHref(unitId, extraParams) {
+      const targetFile = UNIT_PAGE_MAP[unitId] || 'simulation.html';
+      const q = new URLSearchParams(global.location.search);
+      q.delete('tab');
+      if (extraParams && typeof extraParams === 'object') {
+        Object.entries(extraParams).forEach(([k, v]) => {
+          if (v === null || v === undefined || v === '') q.delete(k);
+          else q.set(k, String(v));
+        });
+      }
+      const qs = q.toString();
+      return qs ? `${targetFile}?${qs}` : targetFile;
+    }
+
     function setTab(nextTab) {
-      activeSection = nextTab;
-      try {
-        const u = new URL(global.location.href);
-        u.searchParams.set('tab', activeSection);
-        global.history.replaceState({}, '', u.toString());
-      } catch (e) {}
+      if (!UNIT_PAGE_MAP[nextTab]) return;
+      if (nextTab !== activeSection || pageUnitAttr === 'auto') {
+        global.location.href = buildUnitHref(nextTab);
+        return;
+      }
       renderSidebar();
       renderSection();
     }
@@ -1040,22 +1057,20 @@
       const doneSteps = Object.keys(checks).filter((k) => k.startsWith('step:') && checks[k]).length;
       const isDone = ZCOER.storage.isCompleted(exp.id);
 
-      navList.setAttribute('role', 'tablist');
+      navList.setAttribute('role', 'navigation');
       navList.innerHTML = SECTIONS.map((s) => {
         let badge = '';
         if (s.id === 'procedure' && obsLen) badge = `<span class="badge badge-primary">${obsLen}</span>`;
         else if (s.id === 'procedure' && doneSteps > 0) badge = `<span class="badge badge-success">${doneSteps}/${procSteps}</span>`;
         else if (s.id === 'report' && isDone) badge = `<span class="badge badge-success">Done</span>`;
+        const isAct = activeSection === s.id;
         return `
-          <button type="button" role="tab" aria-selected="${activeSection === s.id ? 'true' : 'false'}" class="ws-nav-item ${activeSection === s.id ? 'active' : ''}" data-sec="${s.id}">
+          <a href="${esc(buildUnitHref(s.id))}" ${isAct ? 'aria-current="page"' : ''} class="ws-nav-item ${isAct ? 'active' : ''}" data-sec="${s.id}">
             <span class="ws-nav-left">${ZCOER.icon(s.icon, 16)}<span>${esc(s.label)}</span></span>
             ${badge}
-          </button>
+          </a>
         `;
       }).join('');
-      navList.querySelectorAll('[data-sec]').forEach((b) => {
-        b.addEventListener('click', () => setTab(b.getAttribute('data-sec')));
-      });
 
       if (sidebarStatsEl) {
         sidebarStatsEl.innerHTML = `
@@ -1088,6 +1103,8 @@
     function renderSection() {
       if (simCleanup) { try { simCleanup(); } catch (e) {} simCleanup = null; }
       const exp = current.exp;
+      const secMeta = SECTIONS.find((s) => s.id === activeSection);
+      document.title = `${secMeta ? secMeta.label : 'Workbench'} · ${exp.title} — ZCOER Virtual Labs`;
       titleEl.textContent = exp.title;
       metaEl.textContent = `${exp.department} · ${exp.labName} · ${exp.duration}`;
       updateBookmarkBtn();
@@ -1504,7 +1521,7 @@
                 <div style="font-size:14px; font-weight:700;">${esc(u.title)}</div>
                 <div class="mono" style="font-size:12px; color:var(--muted); margin:4px 0 10px;">${esc(u.institute)} &middot; ${esc(u.repo)}</div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <a href="lab.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Workbench</a>
+                  <a href="simulation.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Simulation</a>
                   <a href="${esc(u.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
                 </div>
               </div>`).join('')}

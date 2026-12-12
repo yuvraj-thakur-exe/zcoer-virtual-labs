@@ -36,8 +36,10 @@ function buildOfflineManifest() {
   const files = [];
 
   // Core ZCOER shell routes & pages
-  ['/', '/labs', '/lab', '/login', '/zeal', '/zeal.html', '/index.html/zeal', '/404.html',
-    '/index.html', '/labs.html', '/lab.html', '/login.html',
+  ['/', '/labs', '/lab', '/simulation', '/aim', '/theory', '/procedure', '/report', '/references',
+    '/login', '/zeal', '/zeal.html', '/index.html/zeal', '/404.html',
+    '/index.html', '/labs.html', '/lab.html', '/simulation.html', '/aim.html', '/theory.html',
+    '/procedure.html', '/report.html', '/references.html', '/login.html',
     '/manifest.webmanifest', '/lab-descriptor.json'].forEach((u) => {
       const fileDisk = u === '/' ? 'index.html' : (u === '/index.html/zeal' ? 'zeal.html' : (u.endsWith('.html') || u.endsWith('.json') || u.endsWith('.webmanifest') ? u.slice(1) : `${u.slice(1)}.html`));
       const p = path.join(config.rootDir, fileDisk);
@@ -79,7 +81,7 @@ function buildOfflineManifest() {
   }
 
   return {
-    version: 'zcoer-vlabs-pc-v35',
+    version: 'zcoer-vlabs-pc-v36',
     generatedAt: new Date().toISOString(),
     fileCount: unique.length,
     totalMB: Number((totalBytes / (1024 * 1024)).toFixed(2)),

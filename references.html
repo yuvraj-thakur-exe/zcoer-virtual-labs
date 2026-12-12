@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <title>References &amp; Upstream — ZCOER Virtual Labs</title>
+  <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/workbench.css" />
+  <script src="assets/js/core/theme.js"></script>
+</head>
+<body data-unit="references">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="ws-band">
+      <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Phase-3 Studio Workbench</div>
+          <h1 id="wsExpTitle" style="font-size:21px; font-weight:700; margin-top:2px;">Loading Experiment...</h1>
+          <div id="wsExpMeta" style="font-size:13px; color:var(--muted); margin-top:2px;"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="wsToast" class="badge badge-success" style="display:none;">Saved</span>
+          <button id="wsPrevBtn" type="button" class="icon-btn" title="Previous Experiment (Alt + Left)" aria-label="Previous Experiment"></button>
+          <button id="wsNextBtn" type="button" class="icon-btn" title="Next Experiment (Alt + Right)" aria-label="Next Experiment"></button>
+          <button id="wsFocusBtn" type="button" class="btn btn-secondary btn-sm" title="Expand workspace canvas to full width">Wide View</button>
+          <button id="wsBookmarkBtn" type="button" class="btn btn-secondary btn-sm">Bookmark</button>
+          <button id="wsCompleteBtn" type="button" class="btn btn-secondary btn-sm">Mark Completed</button>
+          <a href="labs.html" class="btn btn-ghost btn-sm">All Labs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container ws-layout">
+      <aside class="ws-sidebar" aria-label="Workbench Sections">
+        <div>
+          <label for="wsExpSelect" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">
+            Switch Experiment
+          </label>
+          <select id="wsExpSelect" class="select"></select>
+        </div>
+        <nav id="wsNavList" style="display:flex; flex-direction:column; gap:4px;" aria-label="Experiment Units"></nav>
+        <div id="wsSidebarStats" class="ws-sidebar-stats"></div>
+      </aside>
+
+      <section id="wsMain" class="ws-main" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/canvas.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/cloud-sync.js"></script>
+  <script src="assets/js/core/offline-pc.js"></script>
+  <script src="assets/js/core/report-export.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/data/experiments.js"></script>
+  <script src="assets/js/data/vlab-catalog.js"></script>
+  <script src="assets/js/data/vlab-lab-details.js"></script>
+  <script src="assets/js/simulations/sim-sorting.js"></script>
+  <script src="assets/js/simulations/sim-bst-graph.js"></script>
+  <script src="assets/js/simulations/sim-logic-gates.js"></script>
+  <script src="assets/js/simulations/sim-diode-opamp.js"></script>
+  <script src="assets/js/simulations/sim-ohms-rc.js"></script>
+  <script src="assets/js/simulations/sim-dc-motor.js"></script>
+  <script src="assets/js/simulations/sim-cantilever.js"></script>
+  <script src="assets/js/simulations/sim-ml-regression.js"></script>
+  <script src="assets/js/simulations/sim-robot-arm.js"></script>
+  <script src="assets/js/simulations/sim-pumps-fluid.js"></script>
+  <script src="assets/js/simulations/sim-optics-wave.js"></script>
+  <script src="assets/js/simulations/sim-linear-algebra.js"></script>
+  <script src="assets/js/simulations/sim-kinetics-thermo.js"></script>
+  <script src="assets/js/simulations/sim-signal-dsp.js"></script>
+  <script src="assets/js/simulations/sim-crypto-arch.js"></script>
+  <script src="assets/js/simulations/sim-biotech-kinetics.js"></script>
+  <script src="assets/js/simulations/sim-kirchhoff-circuits.js"></script>
+  <script src="assets/js/core/shell.js"></script>
+  <script src="assets/js/pages/lab.js"></script>
+</body>
+</html>

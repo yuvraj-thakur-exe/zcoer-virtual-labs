@@ -36,7 +36,7 @@
     const links = [
       { id: 'home', href: isFile ? 'index.html' : '/', label: 'Portal', icon: 'compass' },
       { id: 'labs', href: isFile ? 'labs.html' : '/labs', label: 'Directory', icon: 'layers' },
-      { id: 'lab', href: isFile ? 'lab.html' : '/lab', label: 'Workbench', icon: 'flask' }
+      { id: 'lab', href: isFile ? 'simulation.html' : '/simulation', label: 'Workbench', icon: 'flask' }
     ];
 
     headerEl.className = 'site-header';
@@ -135,10 +135,10 @@
           <div>
             <h4 class="footer-head">Featured Benches</h4>
             <ul class="footer-links">
-              <li><a href="lab.html?exp=kirchhoff-kcl-kvl">KCL, KVL &amp; Thevenin Lab</a></li>
-              <li><a href="lab.html?exp=bst-graph">BST &amp; Dijkstra Graphs</a></li>
-              <li><a href="lab.html?exp=diode-opamp">Diode V-I &amp; Op-Amp</a></li>
-              <li><a href="lab.html?exp=fluid-bernoulli">Bernoulli Venturi Flow</a></li>
+              <li><a href="simulation.html?exp=kirchhoff-kcl-kvl">KCL, KVL &amp; Thevenin Lab</a></li>
+              <li><a href="simulation.html?exp=bst-graph">BST &amp; Dijkstra Graphs</a></li>
+              <li><a href="simulation.html?exp=diode-opamp">Diode V-I &amp; Op-Amp</a></li>
+              <li><a href="simulation.html?exp=fluid-bernoulli">Bernoulli Venturi Flow</a></li>
             </ul>
           </div>
           <div>
@@ -219,14 +219,14 @@
 
       const rows = [];
       expMatches.forEach((e) => {
-        rows.push(`<a class="cmd-item" href="lab.html?exp=${encodeURIComponent(e.id)}">
+        rows.push(`<a class="cmd-item" href="simulation.html?exp=${encodeURIComponent(e.id)}">
           <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(e.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(e.department)} &middot; ${escapeHtml(e.labName)}</div></div>
           <span class="badge badge-primary">Interactive Sim</span></a>`);
       });
       vlabMatches.forEach(({ disc, lab, ex }) => {
         const href = ex.localRepo
-          ? `lab.html?repo=${encodeURIComponent(ex.localRepo)}`
-          : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+          ? `simulation.html?repo=${encodeURIComponent(ex.localRepo)}`
+          : `simulation.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
         rows.push(`<a class="cmd-item" href="${href}">
           <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(ex.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(disc.short)} &middot; ${escapeHtml(lab.name)} (${escapeHtml(lab.pic)})</div></div>
           <span class="badge badge-success">VLab Exp</span></a>`);
@@ -237,7 +237,7 @@
           <span class="badge badge-accent">VLab (${lab.experiments.length})</span></a>`);
       });
       upstreamMatches.forEach((u) => {
-        rows.push(`<a class="cmd-item" href="lab.html?repo=${encodeURIComponent(u.repo)}">
+        rows.push(`<a class="cmd-item" href="simulation.html?repo=${encodeURIComponent(u.repo)}">
           <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(u.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(u.institute)} &middot; ${escapeHtml(u.repo)}</div></div>
           <span class="badge badge-accent">MoE Sim</span></a>`);
       });

@@ -30,6 +30,30 @@
         "destination": "/lab.html"
       },
       {
+        "source": "/simulation",
+        "destination": "/simulation.html"
+      },
+      {
+        "source": "/aim",
+        "destination": "/aim.html"
+      },
+      {
+        "source": "/theory",
+        "destination": "/theory.html"
+      },
+      {
+        "source": "/procedure",
+        "destination": "/procedure.html"
+      },
+      {
+        "source": "/report",
+        "destination": "/report.html"
+      },
+      {
+        "source": "/references",
+        "destination": "/references.html"
+      },
+      {
         "source": "/login",
         "destination": "/login.html"
       },

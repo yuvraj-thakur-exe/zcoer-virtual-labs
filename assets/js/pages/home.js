@@ -44,7 +44,7 @@
               <h3 style="font-size:14px; font-weight:700; margin-top:8px;">${esc(item.title)}</h3>
               <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(item.subtitle || '')}</div>
             </div>
-            <a href="${esc(item.href || 'lab.html')}" class="btn btn-secondary btn-sm">Resume ${ZCOER.icon('arrowRight', 13)}</a>
+            <a href="${esc(item.href || 'simulation.html')}" class="btn btn-secondary btn-sm">Resume ${ZCOER.icon('arrowRight', 13)}</a>
           </article>
         `).join('');
       }
@@ -87,7 +87,7 @@
           <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(d.desc)}</p>
           <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
             <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="btn btn-primary btn-sm">Browse ${d.labCount} Labs</a>
-            <a href="lab.html?exp=${encodeURIComponent(d.defaultSim)}" class="btn btn-secondary btn-sm">Open Bench</a>
+            <a href="simulation.html?exp=${encodeURIComponent(d.defaultSim)}" class="btn btn-secondary btn-sm">Open Bench</a>
           </div>
         </article>
       `).join('');
@@ -157,7 +157,7 @@
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border);">
               <span style="font-size:12px; color:var(--muted);">${esc(e.difficulty)}</span>
-              <a href="lab.html?exp=${encodeURIComponent(e.id)}" class="btn btn-primary btn-sm">Launch ${ZCOER.icon('arrowRight', 13)}</a>
+              <a href="simulation.html?exp=${encodeURIComponent(e.id)}" class="btn btn-primary btn-sm">Launch ${ZCOER.icon('arrowRight', 13)}</a>
             </div>
           </article>
         `;

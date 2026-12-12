@@ -114,7 +114,7 @@
                       <div style="font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(b.title)}</div>
                       <div style="font-size:12px; color:var(--muted);">${esc(b.subtitle || 'Virtual Experiment')}</div>
                     </div>
-                    <a href="${esc(b.href || 'lab.html')}" class="btn btn-primary btn-sm" style="flex-shrink:0;">Open</a>
+                    <a href="${esc(b.href || 'simulation.html')}" class="btn btn-primary btn-sm" style="flex-shrink:0;">Open</a>
                   </div>
                 `).join('')}</div>` : '<div style="font-size:12.5px; color:var(--muted);">No bookmarks saved yet. Pin experiments in the Directory or Workbench.</div>'}
               </section>
@@ -130,7 +130,7 @@
                       <div style="font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.title)}</div>
                       <div style="font-size:12px; color:var(--muted);">${esc(r.subtitle || '')}</div>
                     </div>
-                    <a href="${esc(r.href || 'lab.html')}" class="btn btn-secondary btn-sm" style="flex-shrink:0;">Resume</a>
+                    <a href="${esc(r.href || 'simulation.html')}" class="btn btn-secondary btn-sm" style="flex-shrink:0;">Resume</a>
                   </div>
                 `).join('')}</div>` : '<div style="font-size:12.5px; color:var(--muted);">Open any lab workbench to build your local session checklist and export HTML/PDF reports.</div>'}
               </section>
