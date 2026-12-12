@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <title>Virtual Code Compiler — ZCOER Virtual Labs</title>
+  <meta name="description"
+    content="Zero-install browser Virtual Code Compiler for ZCOER students — run C, C++, Python 3, Java, JavaScript, TypeScript, SQL, and HTML/CSS/JS directly without setup." />
+  <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/workbench.css" />
+  <link rel="stylesheet" href="assets/css/compiler.css" />
+  <script src="assets/js/core/theme.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="ws-band">
+      <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Zero-Install Cloud &amp; Browser IDE</div>
+          <h1 id="cmpTitle" style="font-size:21px; font-weight:700; margin-top:2px;">Virtual Code Compiler</h1>
+          <div id="cmpSub" style="font-size:13px; color:var(--muted); margin-top:2px;">
+            Run C, C++ 17, Python 3 (Cloud &amp; Browser WASM), Java 21, JavaScript, TypeScript, SQL &amp; HTML/CSS/JS without installing any local SDK.
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="cmpToast" class="badge badge-success" style="display:none;">Saved</span>
+          <a id="cmpBackExpLink" href="labs.html" class="btn btn-secondary btn-sm" style="display:none;">Back to Workbench</a>
+          <button id="cmpWideBtn" type="button" class="btn btn-secondary btn-sm">Wide View</button>
+          <a href="labs.html" class="btn btn-ghost btn-sm">All Labs</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="cmpWrap" class="container cmp-wrap">
+      <div id="cmpLangPills" class="cmp-lang-pills" role="tablist" aria-label="Programming Languages"></div>
+
+      <div class="cmp-toolbar">
+        <div class="cmp-toolbar-group">
+          <label for="cmpLangSelect" style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Language</label>
+          <select id="cmpLangSelect" class="select" style="width:auto; min-width:175px;" aria-label="Select programming language"></select>
+
+          <label for="cmpTemplateSelect" style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Starter</label>
+          <select id="cmpTemplateSelect" class="select" style="width:auto; min-width:205px;" aria-label="Load starter program template"></select>
+
+          <button id="cmpPyRuntimeBtn" type="button" class="btn btn-secondary btn-sm" style="display:none;" title="Switch between Instant Sandbox and 100% Browser Python WebAssembly">
+            Runtime: Instant Sandbox
+          </button>
+        </div>
+
+        <div class="cmp-toolbar-group">
+          <select id="cmpFontSelect" class="select" style="width:auto;" aria-label="Editor font size">
+            <option value="12.5px">Font 12.5px</option>
+            <option value="13.5px" selected>Font 13.5px</option>
+            <option value="15px">Font 15px</option>
+          </select>
+          <button id="cmpResetBtn" type="button" class="btn btn-secondary btn-sm">Reset Template</button>
+          <button id="cmpDownloadBtn" type="button" class="btn btn-secondary btn-sm">Download File</button>
+          <button id="cmpRunBtn" type="button" class="btn btn-primary btn-sm">Run Code (Ctrl+Enter)</button>
+        </div>
+      </div>
+
+      <div class="cmp-shell">
+        <section class="cmp-pane" aria-label="Source Code Editor">
+          <div class="cmp-pane-head">
+            <span class="cmp-pane-title" id="cmpFileNameBadge">main.c</span>
+            <span id="cmpRuntimeBadge" class="badge badge-primary">Zero-Install Compiler</span>
+          </div>
+          <div class="cmp-editor-wrap">
+            <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
+            <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Source code editor"></textarea>
+          </div>
+        </section>
+
+        <section class="cmp-io-pane" aria-label="Input and Execution Output">
+          <div class="cmp-telemetry">
+            <div class="tel-cell"><div class="tel-label">Engine</div><div id="cmpTelEngine" class="tel-val" style="font-size:13px;">Ready</div></div>
+            <div class="tel-cell"><div class="tel-label">Status</div><div id="cmpTelStatus" class="tel-val" style="font-size:13px;">Idle</div></div>
+            <div class="tel-cell"><div class="tel-label">Elapsed</div><div id="cmpTelTime" class="tel-val" style="font-size:13px;">-</div></div>
+            <div class="tel-cell"><div class="tel-label">Exit</div><div id="cmpTelExit" class="tel-val" style="font-size:13px;">-</div></div>
+          </div>
+
+          <div class="cmp-pane" id="cmpStdinCard">
+            <div class="cmp-pane-head">
+              <span class="cmp-pane-title">Standard Input (stdin)</span>
+              <span style="font-size:12px; color:var(--muted);">Passed line-by-line to input() / scanf / cin / Scanner</span>
+            </div>
+            <textarea id="cmpStdin" class="cmp-stdin-box" spellcheck="false" placeholder="Enter program input values here (one per line or space-separated)..." aria-label="Standard input values"></textarea>
+          </div>
+
+          <div class="cmp-pane" style="flex:1;">
+            <div class="cmp-pane-head">
+              <span class="cmp-pane-title" id="cmpOutHeading">Console Output</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button id="cmpCopyOutBtn" type="button" class="btn btn-ghost btn-sm">Copy</button>
+                <button id="cmpClearOutBtn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+            <iframe id="cmpWebFrame" class="cmp-web-frame" sandbox="allow-scripts" title="Live HTML CSS JS Preview" style="display:none;"></iframe>
+            <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite">Click "Run Code" or press Ctrl+Enter to execute without local installation.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="cmp-report-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:240px;">
+          <strong style="font-size:13px;">Save Run Output to Practical Record:</strong>
+          <select id="cmpReportExpSelect" class="select" style="width:auto; min-width:220px; max-width:100%;" aria-label="Target experiment for report attachment"></select>
+        </div>
+        <button id="cmpAttachReportBtn" type="button" class="btn btn-success btn-sm">Log Run to Experiment Observations</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/cloud-sync.js"></script>
+  <script src="assets/js/core/offline-pc.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/data/experiments.js"></script>
+  <script src="assets/js/data/vlab-catalog.js"></script>
+  <script src="assets/js/core/shell.js"></script>
+  <script src="assets/js/pages/compiler.js"></script>
+</body>
+</html>

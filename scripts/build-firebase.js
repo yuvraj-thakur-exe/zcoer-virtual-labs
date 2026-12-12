@@ -27,6 +27,7 @@ const ROOT_PUBLIC_FILES = [
   'procedure.html',
   'report.html',
   'references.html',
+  'compiler.html',
   'login.html',
   'zeal.html',
   '404.html',

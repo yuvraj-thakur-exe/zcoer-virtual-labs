@@ -36,7 +36,8 @@
     const links = [
       { id: 'home', href: isFile ? 'index.html' : '/', label: 'Portal', icon: 'compass' },
       { id: 'labs', href: isFile ? 'labs.html' : '/labs', label: 'Directory', icon: 'layers' },
-      { id: 'lab', href: isFile ? 'simulation.html' : '/simulation', label: 'Workbench', icon: 'flask' }
+      { id: 'lab', href: isFile ? 'simulation.html' : '/simulation', label: 'Workbench', icon: 'flask' },
+      { id: 'compiler', href: isFile ? 'compiler.html' : '/compiler', label: 'Compiler', icon: 'code' }
     ];
 
     headerEl.className = 'site-header';
@@ -129,6 +130,7 @@
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
               <li><a href="labs.html?source=native">17 Interactive Simulators</a></li>
               <li><a href="labs.html?source=local-repo">17 MoE Institute Labs</a></li>
+              <li><a href="compiler.html">Virtual Code Compiler (C/C++/Py/Java)</a></li>
               <li><a href="login.html">Progress, Reports &amp; Presenty</a></li>
             </ul>
           </div>
@@ -218,6 +220,23 @@
       }
 
       const rows = [];
+      const compilerTargets = [
+        { lang: 'c', label: 'Virtual Compiler — C (GCC 13)', keys: 'c gcc compiler code ide' },
+        { lang: 'cpp', label: 'Virtual Compiler — C++ 17 (STL)', keys: 'cpp c++ g++ stl compiler code' },
+        { lang: 'python', label: 'Virtual Compiler — Python 3 (Cloud + WASM)', keys: 'python py pyodide compiler code' },
+        { lang: 'java', label: 'Virtual Compiler — Java 21 (OpenJDK)', keys: 'java jdk compiler code' },
+        { lang: 'javascript', label: 'Virtual Compiler — JavaScript (Offline Worker)', keys: 'js javascript node offline compiler code' },
+        { lang: 'sql', label: 'Virtual Compiler — SQL (SQLite 3)', keys: 'sql database sqlite dbms compiler' },
+        { lang: 'web', label: 'Virtual Compiler — HTML / CSS / JS Live Preview', keys: 'html css web preview compiler' }
+      ];
+      compilerTargets
+        .filter((t) => (!q && t.lang === 'python') || (q && (t.label.toLowerCase().includes(q) || t.keys.includes(q))))
+        .slice(0, 2)
+        .forEach((t) => {
+          rows.push(`<a class="cmd-item" href="compiler.html?lang=${encodeURIComponent(t.lang)}">
+            <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(t.label)}</div><div style="font-size:12px; color:var(--muted);">Zero-Install Browser IDE &middot; Instant Execution</div></div>
+            <span class="badge badge-success">Compiler</span></a>`);
+        });
       expMatches.forEach((e) => {
         rows.push(`<a class="cmd-item" href="simulation.html?exp=${encodeURIComponent(e.id)}">
           <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(e.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(e.department)} &middot; ${escapeHtml(e.labName)}</div></div>

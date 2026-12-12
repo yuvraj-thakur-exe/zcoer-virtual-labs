@@ -1306,6 +1306,16 @@
         mainEl.querySelector('#jSimT').addEventListener('click', () => setTab('simulation'));
         mainEl.querySelector('#jProcT').addEventListener('click', () => setTab('procedure'));
       } else if (activeSection === 'simulation') {
+        const codingBlob = `${exp.title || ''} ${exp.labName || ''} ${exp.department || ''}`.toLowerCase();
+        const isCodingLab = ['comp', 'cse', 'cs', 'it'].includes(exp.deptId) || /(python|c\+\+|java|javascript|sql|sort|graph|tree|linked list|hash|struct|array|crypto|data structure|computer programming|problem solving|nlp|neural|algorithm|regression)/i.test(codingBlob);
+        const compilerLang = codingBlob.includes('python') || codingBlob.includes('nlp') || codingBlob.includes('neural') || codingBlob.includes('regression')
+          ? 'python'
+          : (codingBlob.includes('java') ? 'java' : (codingBlob.includes('sql') || codingBlob.includes('dbms') ? 'sql' : (codingBlob.includes('c++') ? 'cpp' : 'c')));
+        const compilerHref = exp.isLocalRepo
+          ? `compiler.html?lang=${encodeURIComponent(compilerLang)}&fromRepo=${encodeURIComponent(exp.id)}`
+          : `compiler.html?lang=${encodeURIComponent(compilerLang)}&fromExp=${encodeURIComponent(exp.id)}`;
+        const compilerBtnHtml = isCodingLab ? `<a href="${esc(compilerHref)}" class="btn btn-secondary btn-sm">${ZCOER.icon('code', 14)} Virtual Compiler</a>` : '';
+
         if (exp.isLocalRepo) {
           mainEl.innerHTML = `
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
@@ -1316,6 +1326,7 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale simulation cleanly to fit screen without horizontal clipping">Fit Screen: ON</button>
                 <button id="reloadRepoIframe" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload Frame</button>
+                ${compilerBtnHtml}
                 <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>
                 <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Source ${ZCOER.icon('externalLink', 13)}</a>
               </div>
@@ -1362,6 +1373,7 @@
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                 ${useOfficial ? `<button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale official desktop simulation cleanly to fit screen">Fit Screen: ON</button><button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
+                ${compilerBtnHtml}
                 <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
               </div>
             </div>
@@ -1398,6 +1410,7 @@
                   <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  ${compilerBtnHtml}
                   <button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>
                   <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
                 </div>
