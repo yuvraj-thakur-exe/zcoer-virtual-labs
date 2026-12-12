@@ -17,6 +17,11 @@
     let thV = 12, thR = 150, thRl = 150;
 
     container.innerHTML = `
+      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+        <button type="button" class="btn btn-sm ${mode === 'kvl-kcl' ? 'btn-primary' : 'btn-secondary'}" data-kf-tab="kvl-kcl">KCL &amp; KVL Network</button>
+        <button type="button" class="btn btn-sm ${mode === 'wheatstone' ? 'btn-primary' : 'btn-secondary'}" data-kf-tab="wheatstone">Wheatstone Bridge &amp; Galvanometer</button>
+        <button type="button" class="btn btn-sm ${mode === 'thevenin' ? 'btn-primary' : 'btn-secondary'}" data-kf-tab="thevenin">Thevenin &amp; Max Power</button>
+      </div>
       <div class="sim-shell">
         <div class="sim-controls">
           <div class="sim-group">
@@ -128,14 +133,18 @@
           <text x="34" y="114" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${vs1}V</text>
           <circle cx="326" cy="110" r="16" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2.2" />
           <text x="326" y="114" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">${vs2}V</text>
-          <rect x="82" y="19" width="54" height="18" rx="4" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="1.8" />
-          <text x="109" y="32" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">R1=${r1}</text>
-          <rect x="224" y="19" width="54" height="18" rx="4" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="1.8" />
-          <text x="251" y="32" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">R3=${r3}</text>
+          <rect x="82" y="19" width="50" height="18" rx="4" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="1.8" />
+          <text x="107" y="32" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">R1=${r1}</text>
+          <circle cx="150" cy="28" r="10" fill="var(--surface-solid)" stroke="#10b981" stroke-width="1.6" />
+          <text x="150" y="31.5" text-anchor="middle" fill="#10b981" font-size="8.5" font-weight="800">A1</text>
+          <circle cx="210" cy="28" r="10" fill="var(--surface-solid)" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="210" y="31.5" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-weight="800">A3</text>
+          <rect x="234" y="19" width="50" height="18" rx="4" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="1.8" />
+          <text x="259" y="32" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">R3=${r3}</text>
           <rect x="152" y="92" width="56" height="34" rx="4" fill="var(--surface-solid)" stroke="var(--success)" stroke-width="1.8" />
           <text x="180" y="113" text-anchor="middle" fill="var(--success)" font-size="10" font-weight="700">R2=${r2}</text>
-          <text x="109" y="52" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">I1=${(s.i1*1000).toFixed(1)}mA &rarr;</text>
-          <text x="251" y="52" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">&larr; I3=${(s.i3*1000).toFixed(1)}mA</text>
+          <text x="108" y="54" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">I1=${(s.i1*1000).toFixed(1)}mA &rarr;</text>
+          <text x="252" y="54" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">&larr; I3=${(s.i3*1000).toFixed(1)}mA</text>
           <text x="180" y="148" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700">I2=${(s.i2*1000).toFixed(1)}mA &darr;</text>
         </svg>
       `;
@@ -235,6 +244,9 @@
           <text x="46" y="114" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">${thV}V</text>
           <rect x="132" y="32" width="76" height="20" rx="4" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2" />
           <text x="170" y="46" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">Rth=${thR}</text>
+          <circle cx="242" cy="42" r="12" fill="var(--surface-solid)" stroke="#10b981" stroke-width="1.8" />
+          <text x="242" y="46" text-anchor="middle" fill="#10b981" font-size="9" font-weight="800">A_L</text>
+          <text x="242" y="66" text-anchor="middle" fill="#10b981" font-size="9.5" font-weight="700">${(il * 1000).toFixed(1)} mA</text>
           <rect x="282" y="88" width="62" height="44" rx="4" fill="var(--surface-solid)" stroke="var(--success)" stroke-width="2" />
           <text x="313" y="114" text-anchor="middle" fill="var(--success)" font-size="10" font-weight="700">RL=${thRl}</text>
         </svg>
@@ -268,6 +280,10 @@
     }
 
     function render() {
+      container.querySelectorAll('[data-kf-tab]').forEach((b) => {
+        b.className = `btn btn-sm ${b.getAttribute('data-kf-tab') === mode ? 'btn-primary' : 'btn-secondary'}`;
+      });
+      container.querySelector('#kfMode').value = mode;
       container.querySelector('#kfLoopCtrls').style.display = mode === 'kvl-kcl' ? 'flex' : 'none';
       container.querySelector('#kfWbCtrls').style.display = mode === 'wheatstone' ? 'flex' : 'none';
       container.querySelector('#kfThCtrls').style.display = mode === 'thevenin' ? 'flex' : 'none';
@@ -279,6 +295,9 @@
       else renderThevenin(ctx, W, H, pal);
     }
 
+    container.querySelectorAll('[data-kf-tab]').forEach((b) => {
+      b.addEventListener('click', () => { mode = b.getAttribute('data-kf-tab'); render(); });
+    });
     container.querySelector('#kfMode').addEventListener('change', (e) => { mode = e.target.value; render(); });
     container.querySelector('#kfV1').addEventListener('input', (e) => { vs1 = Number(e.target.value); container.querySelector('#kfV1Val').textContent = `${vs1} V`; render(); });
     container.querySelector('#kfV2').addEventListener('input', (e) => { vs2 = Number(e.target.value); container.querySelector('#kfV2Val').textContent = `${vs2} V`; render(); });

@@ -1,5 +1,6 @@
 /**
- * Simulation 2: Digital Logic Gates, Full Adder, 4:1 MUX & Timing Waveform Strip
+ * Simulation 2: Digital Logic Gates (IEEE/ANSI Circuit Symbols), 74xx 14-Pin IC Trainer Breadboard,
+ * Multi-Gate Combinational Builder, Truth Table & Timing Waveform Oscilloscope
  */
 (function (global) {
   'use strict';
@@ -8,67 +9,176 @@
   ZCOER.simulations = ZCOER.simulations || {};
 
   const GATES = {
-    AND: { label: 'AND Gate (IC 7408)', expr: 'Y = A . B', inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [a & b] },
-    OR: { label: 'OR Gate (IC 7432)', expr: 'Y = A + B', inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [a | b] },
-    NOT: { label: "NOT Inverter (IC 7404)", expr: "Y = A'", inputs: 1, outLabels: ['Output Y'], fn: (a) => [a ? 0 : 1] },
-    NAND: { label: 'NAND Universal (IC 7400)', expr: "Y = (A . B)'", inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [(a & b) ? 0 : 1] },
-    NOR: { label: 'NOR Universal (IC 7402)', expr: "Y = (A + B)'", inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [(a | b) ? 0 : 1] },
-    XOR: { label: 'XOR Gate (IC 7486)', expr: 'Y = A (+) B', inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [a ^ b] },
-    XNOR: { label: 'XNOR Gate', expr: "Y = (A (+) B)'", inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [(a ^ b) ? 0 : 1] },
-    HALF_ADDER: { label: 'Half Adder (Comb.)', expr: 'S = A (+) B, Cout = A . B', inputs: 2, outLabels: ['Sum (S)', 'Carry (C)'], fn: (a, b) => [a ^ b, a & b] },
-    FULL_ADDER: { label: 'Full Adder (3-Input)', expr: 'S = A (+) B (+) Cin, Cout = AB + Cin(A (+) B)', inputs: 3, outLabels: ['Sum (S)', 'Cout'], fn: (a, b, c) => [a ^ b ^ c, (a & b) | (c & (a ^ b))] },
-    MUX_4TO1: { label: '4:1 Multiplexer (IC 74153)', expr: 'Y = S1\'S0\'D0 + S1\'S0D1 + S1S0\'D2 + S1S0D3 (D=[0,1,1,0])', inputs: 2, isMux: true, dataVec: [0, 1, 1, 0], outLabels: ['MUX Y'], fn: (s1, s0) => [[0, 1, 1, 0][(s1 << 1) | s0]] }
+    AND: { label: 'AND Gate (IC 7408)', short: 'AND', expr: 'Y = A · B', inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [a & b] },
+    OR: { label: 'OR Gate (IC 7432)', short: 'OR', expr: 'Y = A + B', inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [a | b] },
+    NOT: { label: 'NOT Inverter (IC 7404)', short: 'NOT', expr: "Y = A'", inputs: 1, outLabels: ['Output Y'], fn: (a) => [a ? 0 : 1] },
+    NAND: { label: 'NAND Universal (IC 7400)', short: 'NAND', expr: "Y = (A · B)'", inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [(a & b) ? 0 : 1] },
+    NOR: { label: 'NOR Universal (IC 7402)', short: 'NOR', expr: "Y = (A + B)'", inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [(a | b) ? 0 : 1] },
+    XOR: { label: 'XOR Gate (IC 7486)', short: 'XOR', expr: 'Y = A ⊕ B', inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [a ^ b] },
+    XNOR: { label: 'XNOR Gate (IC 74266)', short: 'XNOR', expr: "Y = (A ⊕ B)'", inputs: 2, outLabels: ['Output Y'], fn: (a, b) => [(a ^ b) ? 0 : 1] },
+    HALF_ADDER: { label: 'Half Adder (XOR + AND)', short: 'Half Adder', expr: 'S = A ⊕ B, Cout = A · B', inputs: 2, outLabels: ['Sum (S)', 'Carry (C)'], fn: (a, b) => [a ^ b, a & b] },
+    FULL_ADDER: { label: 'Full Adder (3-Input)', short: 'Full Adder', expr: 'S = A ⊕ B ⊕ Cin, Cout = AB + Cin(A ⊕ B)', inputs: 3, outLabels: ['Sum (S)', 'Cout'], fn: (a, b, c) => [a ^ b ^ c, (a & b) | (c & (a ^ b))] },
+    MUX_4TO1: { label: '4:1 Multiplexer (IC 74153)', short: '4:1 MUX', expr: "Y = S1'S0'D0 + S1'S0D1 + S1S0'D2 + S1S0D3 (D=[0,1,1,0])", inputs: 2, isMux: true, dataVec: [0, 1, 1, 0], outLabels: ['MUX Y'], fn: (s1, s0) => [[0, 1, 1, 0][(s1 << 1) | s0]] }
   };
 
+  // Authentic IEEE/ANSI Gate Shape Paths inside local box (0..74 width, 0..56 height)
+  function gateSymbolSvg(kind, strokeCol) {
+    if (kind === 'AND' || kind === 'NAND') {
+      const bubble = kind === 'NAND' ? `<circle cx="71" cy="28" r="5" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4"/>` : '';
+      return `<path d="M 8 6 H 38 A 22 22 0 0 1 38 50 H 8 Z" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round"/>${bubble}`;
+    }
+    if (kind === 'OR' || kind === 'NOR' || kind === 'XOR' || kind === 'XNOR') {
+      const extraArc = (kind === 'XOR' || kind === 'XNOR')
+        ? `<path d="M 2 6 Q 14 28 2 50" fill="none" stroke="${strokeCol}" stroke-width="2.4" stroke-linecap="round"/>`
+        : '';
+      const bubble = (kind === 'NOR' || kind === 'XNOR')
+        ? `<circle cx="71" cy="28" r="5" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4"/>`
+        : '';
+      return `${extraArc}<path d="M 10 6 Q 22 28 10 50 Q 42 50 65 28 Q 42 6 10 6 Z" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round"/>${bubble}`;
+    }
+    if (kind === 'NOT') {
+      return `<polygon points="10,8 58,28 10,48" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="64" cy="28" r="5" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4"/>`;
+    }
+    if (kind === 'MUX_4TO1') {
+      return `<polygon points="10,2 64,14 64,42 10,54" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round"/><text x="36" y="32" text-anchor="middle" fill="${strokeCol}" font-size="11" font-weight="800">MUX</text>`;
+    }
+    return `<rect x="8" y="6" width="60" height="44" rx="8" fill="var(--surface-solid)" stroke="${strokeCol}" stroke-width="2.4"/>`;
+  }
+
+  // Authentic 74xx 14-Pin DIP IC Datasheets for Breadboard Trainer
+  const IC_CHIPS = {
+    '7408': { code: 'IC 7408', title: 'Quad 2-Input AND Gate', gate: 'AND', inPins: ['P1', 'P2'], outPin: 'P3', reqWires: [['VCC', 'P14'], ['GND', 'P7'], ['SWA', 'P1'], ['SWB', 'P2'], ['P3', 'LED']], desc: 'Pin 14 = +5V VCC, Pin 7 = GND. Gate 1 inputs: Pin 1 & Pin 2 -> Output Pin 3.' },
+    '7432': { code: 'IC 7432', title: 'Quad 2-Input OR Gate', gate: 'OR', inPins: ['P1', 'P2'], outPin: 'P3', reqWires: [['VCC', 'P14'], ['GND', 'P7'], ['SWA', 'P1'], ['SWB', 'P2'], ['P3', 'LED']], desc: 'Pin 14 = +5V VCC, Pin 7 = GND. Gate 1 inputs: Pin 1 & Pin 2 -> Output Pin 3.' },
+    '7404': { code: 'IC 7404', title: 'Hex 1-Input NOT Inverter', gate: 'NOT', inPins: ['P1'], outPin: 'P2', reqWires: [['VCC', 'P14'], ['GND', 'P7'], ['SWA', 'P1'], ['P2', 'LED']], desc: 'Pin 14 = +5V VCC, Pin 7 = GND. Gate 1 input: Pin 1 -> Inverted Output Pin 2.' },
+    '7400': { code: 'IC 7400', title: 'Quad 2-Input NAND Gate', gate: 'NAND', inPins: ['P1', 'P2'], outPin: 'P3', reqWires: [['VCC', 'P14'], ['GND', 'P7'], ['SWA', 'P1'], ['SWB', 'P2'], ['P3', 'LED']], desc: 'Pin 14 = +5V VCC, Pin 7 = GND. Gate 1 inputs: Pin 1 & Pin 2 -> Output Pin 3.' },
+    '7402': { code: 'IC 7402', title: 'Quad 2-Input NOR Gate', gate: 'NOR', inPins: ['P2', 'P3'], outPin: 'P1', reqWires: [['VCC', 'P14'], ['GND', 'P7'], ['SWA', 'P2'], ['SWB', 'P3'], ['P1', 'LED']], desc: 'Pin 14 = +5V VCC, Pin 7 = GND. Note 7402 pinout: Output is Pin 1, Inputs are Pin 2 & Pin 3!' },
+    '7486': { code: 'IC 7486', title: 'Quad 2-Input XOR Gate', gate: 'XOR', inPins: ['P1', 'P2'], outPin: 'P3', reqWires: [['VCC', 'P14'], ['GND', 'P7'], ['SWA', 'P1'], ['SWB', 'P2'], ['P3', 'LED']], desc: 'Pin 14 = +5V VCC, Pin 7 = GND. Gate 1 inputs: Pin 1 & Pin 2 -> Output Pin 3.' }
+  };
+
+  const WIRE_COLORS = ['#dc2626', '#111827', '#2563eb', '#059669', '#d97706', '#7c3aed'];
+
+  function edgeKey(a, b) {
+    return a < b ? `${a}-${b}` : `${b}-${a}`;
+  }
+
   ZCOER.simulations.logicGates = function (container, onLog, initPreset) {
-    let gateKey = (initPreset && GATES[initPreset.gate]) ? initPreset.gate : 'FULL_ADDER', inA = 0, inB = 0, inC = 0;
+    let benchMode = 'symbol'; // 'symbol' | 'ic-trainer' | 'combinational'
+    let gateKey = (initPreset && GATES[initPreset.gate]) ? initPreset.gate : 'AND';
+    let icId = gateKey === 'OR' ? '7432' : (gateKey === 'NOT' ? '7404' : (gateKey === 'NAND' ? '7400' : (gateKey === 'NOR' ? '7402' : (gateKey === 'XOR' ? '7486' : '7408'))));
+    let combG1 = 'OR', combG2 = 'NOT';
+    let inA = 0, inB = 0, inC = 0;
     const history = [];
 
+    // 74xx Breadboard wiring state
+    let icWires = [];
+    let selectedPin = null;
+    let icVerified = false;
+    let icStatus = 'Connect +5V (Pin 14), GND (Pin 7), Input Switches, and Output LED, then click Check Connection.';
+    let icStatusKind = 'info';
+
     function pushWave() {
-      const g = GATES[gateKey];
-      const outs = g.fn(inA, inB, inC);
-      history.push({ a: inA, b: inB, c: inC, y: outs[0], y2: outs[1] || 0 });
+      if (benchMode === 'combinational') {
+        const g1Out = GATES[combG1].fn(inA, inB, 0)[0];
+        const y = GATES[combG2].fn(g1Out, inB, 0)[0];
+        history.push({ a: inA, b: inB, c: g1Out, y, y2: 0 });
+      } else {
+        const g = GATES[gateKey];
+        const outs = g.fn(inA, inB, inC);
+        history.push({ a: inA, b: inB, c: inC, y: outs[0], y2: outs[1] || 0 });
+      }
       if (history.length > 14) history.shift();
     }
 
     container.innerHTML = `
+      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+        <button type="button" class="btn btn-sm btn-primary" data-dlg-mode="symbol">Logic Gates &amp; Instruments</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-dlg-mode="ic-trainer">74xx IC Breadboard Trainer</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-dlg-mode="combinational">2-Stage Gate Cascade</button>
+      </div>
+
       <div class="sim-shell">
         <div class="sim-controls">
-          <div class="sim-group">
-            <label class="sim-label-row" for="gateSelect"><span>Digital Module / IC</span></label>
+          <div id="gateSelectWrap" class="sim-group">
+            <label class="sim-label-row" for="gateSelect"><span>Digital Gate / IC</span></label>
             <select id="gateSelect" class="select">
               ${Object.entries(GATES).map(([k, g]) => `<option value="${k}" ${k === gateKey ? 'selected' : ''}>${g.label}</option>`).join('')}
             </select>
           </div>
+
+          <div id="icSelectWrap" class="sim-group" style="display:none;">
+            <label class="sim-label-row" for="icChipSelect"><span>74xx TTL IC Package</span></label>
+            <select id="icChipSelect" class="select">
+              ${Object.entries(IC_CHIPS).map(([k, c]) => `<option value="${k}" ${k === icId ? 'selected' : ''}>${c.code} &mdash; ${c.title}</option>`).join('')}
+            </select>
+          </div>
+
+          <div id="combSelectWrap" class="sim-group" style="display:none; gap:8px;">
+            <div class="sim-group">
+              <label class="sim-label-row" for="combG1"><span>Stage 1 Gate</span></label>
+              <select id="combG1" class="select">
+                ${['AND', 'OR', 'NAND', 'NOR', 'XOR'].map((k) => `<option value="${k}" ${k === combG1 ? 'selected' : ''}>${GATES[k].label}</option>`).join('')}
+              </select>
+            </div>
+            <div class="sim-group">
+              <label class="sim-label-row" for="combG2"><span>Stage 2 Gate / Output</span></label>
+              <select id="combG2" class="select">
+                ${['NOT', 'AND', 'OR', 'NAND', 'NOR'].map((k) => `<option value="${k}" ${k === combG2 ? 'selected' : ''}>${GATES[k].label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
           <div class="sim-group">
-            <span class="sim-label-row"><span>Input Switches</span></span>
+            <span class="sim-label-row"><span>Input Switch Deck (0V / +5V)</span></span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button id="toggleA" type="button" class="logic-toggle">A = 0</button>
               <button id="toggleB" type="button" class="logic-toggle">B = 0</button>
               <button id="toggleC" type="button" class="logic-toggle" style="display:none;">Cin = 0</button>
             </div>
           </div>
+
+          <div id="icControlsBox" class="sim-card" style="padding:10px; display:none;">
+            <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">Breadboard Wiring Actions</div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button id="icCheckBtn" type="button" class="btn btn-primary btn-sm">Check Connection</button>
+              <div style="display:flex; gap:6px;">
+                <button id="icAutoBtn" type="button" class="btn btn-secondary btn-sm" style="flex:1;">Auto-Wire</button>
+                <button id="icClearBtn" type="button" class="btn btn-secondary btn-sm" style="flex:1;">Reset</button>
+              </div>
+              <div id="icPinGuide" style="font-size:11.5px; color:var(--muted); line-height:1.45;"></div>
+            </div>
+          </div>
+
           <div class="sim-group">
             <span class="sim-label-row"><span>Boolean Equation</span></span>
             <div id="gateExpr" class="formula-box" style="margin:0; font-size:12.5px;"></div>
           </div>
+
           <button id="gateLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Current State</button>
           <button id="gateLogAll" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('checkCircle', 14)} Log Complete Truth Table</button>
         </div>
 
         <div class="sim-stage">
           <div class="sim-telemetry">
-            <div class="tel-cell"><div class="tel-label" id="telALabel">Input A</div><div id="telA" class="tel-val">0</div></div>
-            <div class="tel-cell"><div class="tel-label" id="telBLabel">Input B</div><div id="telB" class="tel-val">0</div></div>
-            <div class="tel-cell" id="telCWrap" style="display:none;"><div class="tel-label">Cin</div><div id="telC" class="tel-val">0</div></div>
+            <div class="tel-cell"><div class="tel-label" id="telALabel">Input A</div><div id="telA" class="tel-val">0 (0.00V)</div></div>
+            <div class="tel-cell"><div class="tel-label" id="telBLabel">Input B</div><div id="telB" class="tel-val">0 (0.00V)</div></div>
+            <div class="tel-cell" id="telCWrap" style="display:none;"><div class="tel-label">Cin / Mid</div><div id="telC" class="tel-val">0</div></div>
             <div class="tel-cell"><div class="tel-label" id="telOut1Label">Output Y</div><div id="telOut1" class="tel-val">0</div></div>
-            <div class="tel-cell" id="telOut2Wrap" style="display:none;"><div class="tel-label" id="telOut2Label">Carry</div><div id="telOut2" class="tel-val">0</div></div>
+            <div class="tel-cell"><div class="tel-label" id="telOut2Label">Logic Probe DMM</div><div id="telOut2" class="tel-val">0.00 V</div></div>
           </div>
 
-          <div class="grid-2" style="gap:14px;">
+          <div id="icBreadboardCard" class="sim-card" style="display:none;">
+            <div class="sim-card-head">
+              <strong id="icTitle" style="font-size:14px;">14-Pin TTL Breadboard (Click Terminals to Wire)</strong>
+              <span id="icBadge" class="badge badge-warn">Wire IC Pins</span>
+            </div>
+            <div id="icStatusBanner" style="margin:10px 14px 0; padding:8px 12px; border-radius:8px; font-size:12.5px; border:1px solid var(--border); background:var(--bg-subtle);"></div>
+            <div id="icBoardSvg" style="padding:10px 12px;"></div>
+          </div>
+
+          <div id="symbolSplitGrid" class="grid-2" style="gap:14px;">
             <div class="sim-card bg-blueprint">
-              <div class="sim-card-head"><strong id="gateTitle" style="font-size:14px;">Gate Schematic</strong><span class="badge badge-primary">Live Signal</span></div>
-              <div id="gateSvg"></div>
+              <div class="sim-card-head"><strong id="gateTitle" style="font-size:14px;">Gate Circuit Schematic</strong><span class="badge badge-primary">IEEE Symbol</span></div>
+              <div id="gateSvg" style="padding:8px 10px;"></div>
             </div>
             <div class="sim-card">
               <div class="sim-card-head"><strong style="font-size:14px;">Live Truth Table</strong><span class="badge badge-accent">Auto-Matched</span></div>
@@ -77,7 +187,7 @@
           </div>
 
           <div class="sim-card">
-            <div class="sim-card-head"><strong style="font-size:14px;">Logic Timing Waveform Analyzer</strong><span class="badge badge-success">State History</span></div>
+            <div class="sim-card-head"><strong style="font-size:14px;">Digital Logic Timing Oscilloscope</strong><span class="badge badge-success">State History</span></div>
             <canvas id="gateWaveCanvas" class="sim-canvas" style="height:150px;"></canvas>
           </div>
         </div>
@@ -88,7 +198,7 @@
     const toggleB = container.querySelector('#toggleB');
     const toggleC = container.querySelector('#toggleC');
     const waveCanvas = container.querySelector('#gateWaveCanvas');
-    const wire = (b) => (b ? 'var(--success)' : 'var(--border-strong)');
+    const wire = (b) => (b ? '#10b981' : 'var(--border-strong)');
 
     function drawTimingWaveform() {
       const { ctx, W, H, isDark } = ZCOER.canvas.setup(waveCanvas, 700, 150);
@@ -97,12 +207,19 @@
       ctx.fillRect(0, 0, W, H);
 
       const g = GATES[gateKey];
-      const channels = [
-        { name: g.isMux ? 'S1' : 'A', key: 'a', color: '#3b82f6' },
-        ...(g.inputs >= 2 ? [{ name: g.isMux ? 'S0' : 'B', key: 'b', color: '#38bdf8' }] : []),
-        ...(g.inputs === 3 ? [{ name: 'Cin', key: 'c', color: '#f59e0b' }] : []),
-        { name: g.outLabels[0].split(' ')[0], key: 'y', color: '#10b981' }
-      ];
+      const channels = benchMode === 'combinational'
+        ? [
+            { name: 'A', key: 'a', color: '#3b82f6' },
+            { name: 'B', key: 'b', color: '#38bdf8' },
+            { name: 'Mid', key: 'c', color: '#f59e0b' },
+            { name: 'Y', key: 'y', color: '#10b981' }
+          ]
+        : [
+            { name: g.isMux ? 'S1' : 'A', key: 'a', color: '#3b82f6' },
+            ...(g.inputs >= 2 ? [{ name: g.isMux ? 'S0' : 'B', key: 'b', color: '#38bdf8' }] : []),
+            ...(g.inputs === 3 ? [{ name: 'Cin', key: 'c', color: '#f59e0b' }] : []),
+            { name: g.outLabels[0].split(' ')[0], key: 'y', color: '#10b981' }
+          ];
 
       const rowH = Math.floor((H - 18) / channels.length);
       const padL = 54, n = Math.max(1, history.length);
@@ -113,7 +230,7 @@
         const hiY = baseY + 6;
         const loY = baseY + rowH - 8;
         ctx.fillStyle = pal.muted;
-        ctx.font = '700 11px Cascadia Mono, monospace';
+        ctx.font = '700 11px JetBrains Mono, monospace';
         ctx.fillText(ch.name, 10, baseY + rowH * 0.56);
 
         ctx.strokeStyle = pal.grid;
@@ -141,86 +258,278 @@
       });
     }
 
-    function render() {
-      const g = GATES[gateKey];
-      const outs = g.fn(inA, inB, inC);
-      const y = outs[0], carry = outs[1];
+    function verifyIcWiring() {
+      const chip = IC_CHIPS[icId];
+      const set = new Set(icWires.map((w) => edgeKey(w.a, w.b)));
+      if (set.has(edgeKey('VCC', 'GND')) || set.has(edgeKey('VCC', 'P7')) || set.has(edgeKey('GND', 'P14'))) {
+        return { ok: false, msg: 'Power short detected between +5V VCC and GND! Remove faulty wire.' };
+      }
+      if (!set.has(edgeKey('VCC', 'P14')) || !set.has(edgeKey('GND', 'P7'))) {
+        return { ok: false, msg: `IC Power missing: Connect +5V VCC rail -> Pin 14 and GND rail -> Pin 7 on ${chip.code}.` };
+      }
+      const inOk = chip.inPins.every((pin, idx) => set.has(edgeKey(idx === 0 ? 'SWA' : 'SWB', pin)));
+      const swOrderFlipped = chip.inPins.length === 2 && set.has(edgeKey('SWA', chip.inPins[1])) && set.has(edgeKey('SWB', chip.inPins[0]));
+      if (!inOk && !swOrderFlipped) {
+        return { ok: false, msg: `Connect input switches (${chip.inPins.map((p, i) => `SW${i ? 'B' : 'A'}->${p}`).join(', ')}) to Gate 1.` };
+      }
+      if (!set.has(edgeKey(chip.outPin, 'LED'))) {
+        return { ok: false, msg: `Connect Gate Output ${chip.outPin} to Output LED indicator (LED).` };
+      }
+      return { ok: true, msg: `Right Connections on ${chip.code} (${chip.title})! Toggle Input Switches A/B to test live IC LED output.` };
+    }
 
-      toggleA.textContent = `${g.isMux ? 'S1' : 'A'} = ${inA}`;
-      toggleA.className = `logic-toggle ${inA ? 'is-high' : ''}`;
-      toggleB.textContent = `${g.isMux ? 'S0' : 'B'} = ${inB}`;
-      toggleB.className = `logic-toggle ${inB ? 'is-high' : ''}`;
-      toggleB.style.display = g.inputs >= 2 ? 'inline-flex' : 'none';
-      toggleC.textContent = `Cin = ${inC}`;
-      toggleC.className = `logic-toggle ${inC ? 'is-high' : ''}`;
-      toggleC.style.display = g.inputs === 3 ? 'inline-flex' : 'none';
+    function renderBreadboard() {
+      const chip = IC_CHIPS[icId];
+      const g = GATES[chip.gate];
+      const outs = g.fn(inA, inB, 0);
+      const y = icVerified ? outs[0] : 0;
 
-      container.querySelector('#gateExpr').textContent = g.expr;
-      container.querySelector('#gateTitle').textContent = g.label;
-      container.querySelector('#telALabel').textContent = g.isMux ? 'Select S1' : 'Input A';
-      container.querySelector('#telBLabel').textContent = g.isMux ? 'Select S0' : 'Input B';
-      container.querySelector('#telA').textContent = inA ? '1 (HIGH)' : '0 (LOW)';
-      container.querySelector('#telB').textContent = g.inputs < 2 ? 'N/A' : (inB ? '1 (HIGH)' : '0 (LOW)');
-      container.querySelector('#telCWrap').style.display = g.inputs === 3 ? 'block' : 'none';
-      container.querySelector('#telC').textContent = inC ? '1 (HIGH)' : '0 (LOW)';
-      container.querySelector('#telOut1Label').textContent = g.outLabels[0];
-      container.querySelector('#telOut1').textContent = y ? '1 (HIGH)' : '0 (LOW)';
+      container.querySelector('#icTitle').textContent = `${chip.code} (${chip.title}) — 14-Pin Breadboard Trainer`;
+      container.querySelector('#icPinGuide').textContent = chip.desc;
+      const stEl = container.querySelector('#icStatusBanner');
+      stEl.textContent = icStatus;
+      stEl.style.borderColor = icStatusKind === 'ok' ? 'var(--success)' : (icStatusKind === 'err' ? 'var(--danger)' : 'var(--border)');
+      stEl.style.color = icStatusKind === 'ok' ? 'var(--success)' : (icStatusKind === 'err' ? 'var(--danger)' : 'var(--ink)');
+      const badge = container.querySelector('#icBadge');
+      badge.textContent = icVerified ? 'IC Powered & Valid' : `${icWires.length} Wire(s)`;
+      badge.className = icVerified ? 'badge badge-success' : 'badge badge-warn';
 
-      const tel2Wrap = container.querySelector('#telOut2Wrap');
-      if (g.outLabels.length > 1) {
-        tel2Wrap.style.display = 'block';
-        container.querySelector('#telOut2Label').textContent = g.outLabels[1];
-        container.querySelector('#telOut2').textContent = carry ? '1 (HIGH)' : '0 (LOW)';
-      } else tel2Wrap.style.display = 'none';
+      const pins = [
+        { id: 'VCC', label: '+5V VCC', x: 90, y: 40, lx: 90, ly: 24, col: '#dc2626' },
+        { id: 'SWA', label: `SW A (${inA})`, x: 76, y: 112, lx: 46, ly: 116, col: inA ? '#10b981' : 'var(--primary)' },
+        { id: 'SWB', label: `SW B (${inB})`, x: 76, y: 162, lx: 46, ly: 166, col: inB ? '#10b981' : 'var(--primary)' },
+        { id: 'GND', label: '0V GND', x: 90, y: 224, lx: 90, ly: 245, col: '#334155' },
+        { id: 'LED', label: `OUT LED (${icVerified ? y : '-'})`, x: 590, y: 136, lx: 626, ly: 140, col: icVerified && y ? '#10b981' : 'var(--muted)' }
+      ];
+      // Bottom IC pins P1..P7
+      for (let i = 1; i <= 7; i++) {
+        pins.push({ id: `P${i}`, label: `${i}`, x: 205 + (i - 1) * 44, y: 170, lx: 205 + (i - 1) * 44, ly: 158, inside: true });
+      }
+      // Top IC pins P14..P8 (left to right on standard DIP top row)
+      for (let i = 0; i < 7; i++) {
+        const num = 14 - i;
+        pins.push({ id: `P${num}`, label: `${num}`, x: 205 + i * 44, y: 98, lx: 205 + i * 44, ly: 113, inside: true });
+      }
 
-      container.querySelector('#gateSvg').innerHTML = `
-        <svg viewBox="0 0 360 165" width="100%" height="156">
-          <line x1="28" y1="52" x2="122" y2="52" stroke="${wire(inA)}" stroke-width="4" stroke-linecap="round"/>
-          <text x="12" y="56" fill="var(--ink)" font-size="12" font-weight="700">${g.isMux ? 'S1' : 'A'}=${inA}</text>
-          ${g.inputs >= 2 ? `<line x1="28" y1="86" x2="122" y2="86" stroke="${wire(inB)}" stroke-width="4" stroke-linecap="round"/>
-          <text x="12" y="90" fill="var(--ink)" font-size="12" font-weight="700">${g.isMux ? 'S0' : 'B'}=${inB}</text>` : ''}
-          ${g.inputs === 3 ? `<line x1="28" y1="120" x2="122" y2="120" stroke="${wire(inC)}" stroke-width="4" stroke-linecap="round"/>
-          <text x="10" y="124" fill="var(--ink)" font-size="12" font-weight="700">Cin=${inC}</text>` : ''}
-          <rect x="122" y="34" width="114" height="102" rx="14" fill="var(--glass-bg-strong)" stroke="var(--primary)" stroke-width="2.5"/>
-          <text x="179" y="84" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">${gateKey.replace('_', ' ')}</text>
-          <text x="179" y="103" text-anchor="middle" fill="var(--muted)" font-size="10.5">${g.isMux ? `Sel D${(inA << 1) | inB}` : 'CMOS Logic'}</text>
-          <line x1="236" y1="74" x2="310" y2="74" stroke="${wire(y)}" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="326" cy="74" r="14" fill="${y ? 'var(--success)' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
-          <text x="326" y="78" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="700">${y}</text>
-          ${g.outLabels.length > 1 ? `
-            <line x1="236" y1="112" x2="310" y2="112" stroke="${wire(carry)}" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="326" cy="112" r="14" fill="${carry ? 'var(--success)' : 'var(--bg-subtle)'}" stroke="${wire(carry)}" stroke-width="2.5"/>
-            <text x="326" y="116" text-anchor="middle" fill="${carry ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="700">${carry}</text>
-          ` : ''}
+      const pinMap = {};
+      pins.forEach((p) => { pinMap[p.id] = p; });
+
+      const wireSvg = icWires.map((w, idx) => {
+        const a = pinMap[w.a], b = pinMap[w.b];
+        if (!a || !b) return '';
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 + (idx % 2 === 0 ? -24 : 24);
+        return `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="${w.color}" stroke-width="3" stroke-linecap="round" opacity="0.92" data-ic-wire="${idx}" style="cursor:pointer;" />`;
+      }).join('');
+
+      const pinSvg = pins.map((p) => {
+        const isSel = selectedPin === p.id;
+        return `
+          <g data-ic-pin="${p.id}" style="cursor:pointer;">
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 6.5}" fill="${isSel ? '#f59e0b' : (p.col || 'var(--surface-solid)')}" stroke="${isSel ? '#b45309' : 'var(--primary)'}" stroke-width="2" />
+            <text x="${p.lx}" y="${p.ly}" text-anchor="middle" fill="${p.inside ? '#e2e8f0' : 'var(--ink)'}" font-size="9.5" font-weight="700" style="pointer-events:none;">${p.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      const boardHost = container.querySelector('#icBoardSvg');
+      boardHost.innerHTML = `
+        <svg viewBox="0 0 676 264" width="100%" style="max-height:276px; display:block; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
+          <!-- Power & Ground Bus Rails -->
+          <rect x="46" y="34" width="590" height="12" rx="4" fill="color-mix(in srgb, #dc2626 14%, transparent)" stroke="#dc2626" stroke-width="1.2" />
+          <rect x="46" y="218" width="590" height="12" rx="4" fill="color-mix(in srgb, #475569 18%, transparent)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <!-- Input Switch Panel & LED Indicator -->
+          <rect x="18" y="88" width="84" height="100" rx="8" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.8" />
+          <circle cx="590" cy="108" r="16" fill="${icVerified && y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${icVerified && y ? '#047857' : 'var(--border-strong)'}" stroke-width="2.5" />
+          <text x="590" y="112" text-anchor="middle" fill="${icVerified && y ? '#ffffff' : 'var(--muted)'}" font-size="11" font-weight="800">${icVerified ? y : '?'}</text>
+          <!-- Central 14-Pin DIP IC Package -->
+          <rect x="182" y="98" width="308" height="72" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+          <path d="M 182 122 A 12 12 0 0 1 182 146" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+          <text x="336" y="138" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="800" letter-spacing="1">${chip.code} (${chip.gate})</text>
+          ${wireSvg}
+          ${pinSvg}
         </svg>
       `;
 
-      let combos = [];
-      if (g.inputs === 1) combos = [[0], [1]];
-      else if (g.inputs === 2) combos = [[0, 0], [0, 1], [1, 0], [1, 1]];
-      else combos = [[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]];
+      boardHost.querySelectorAll('[data-ic-pin]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-ic-pin');
+          if (!selectedPin) {
+            selectedPin = id;
+            icStatus = `Selected ${id}. Click target pin/rail to connect jumper wire.`;
+            icStatusKind = 'info';
+            renderBreadboard();
+            return;
+          }
+          if (selectedPin === id) { selectedPin = null; renderBreadboard(); return; }
+          const k = edgeKey(selectedPin, id);
+          const idx = icWires.findIndex((w) => edgeKey(w.a, w.b) === k);
+          if (idx >= 0) {
+            icWires.splice(idx, 1);
+            icStatus = `Disconnected ${selectedPin} <-> ${id}.`;
+          } else {
+            icWires.push({ a: selectedPin, b: id, color: WIRE_COLORS[icWires.length % WIRE_COLORS.length] });
+            icStatus = `Connected ${selectedPin} <-> ${id}. Press Check Connection when finished.`;
+          }
+          selectedPin = null;
+          icVerified = false;
+          icStatusKind = 'info';
+          render();
+        });
+      });
 
+      boardHost.querySelectorAll('[data-ic-wire]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-ic-wire'));
+          if (!Number.isNaN(i) && icWires[i]) {
+            icWires.splice(i, 1);
+            icVerified = false;
+            render();
+          }
+        });
+      });
+    }
+
+    function render() {
+      const isTrainer = benchMode === 'ic-trainer';
+      const isComb = benchMode === 'combinational';
+      container.querySelectorAll('[data-dlg-mode]').forEach((b) => {
+        b.className = `btn btn-sm ${b.getAttribute('data-dlg-mode') === benchMode ? 'btn-primary' : 'btn-secondary'}`;
+      });
+      container.querySelector('#gateSelectWrap').style.display = benchMode === 'symbol' ? 'flex' : 'none';
+      container.querySelector('#icSelectWrap').style.display = isTrainer ? 'flex' : 'none';
+      container.querySelector('#combSelectWrap').style.display = isComb ? 'flex' : 'none';
+      container.querySelector('#icControlsBox').style.display = isTrainer ? 'block' : 'none';
+      container.querySelector('#icBreadboardCard').style.display = isTrainer ? 'block' : 'none';
+
+      let y = 0, carry = 0, midVal = 0, activeInputs = 2;
+      let exprText = '', titleText = '', outLbl = 'Output Y';
+
+      if (isTrainer) {
+        const chip = IC_CHIPS[icId];
+        const g = GATES[chip.gate];
+        activeInputs = g.inputs;
+        const outs = g.fn(inA, inB, 0);
+        y = icVerified ? outs[0] : 0;
+        exprText = `${g.expr} (${chip.code})`;
+        renderBreadboard();
+        container.querySelector('#gateTitle').textContent = `${chip.code} Internal Gate Schematic`;
+      } else if (isComb) {
+        activeInputs = 2;
+        midVal = GATES[combG1].fn(inA, inB, 0)[0];
+        y = GATES[combG2].fn(midVal, inB, 0)[0];
+        exprText = `Stage1(${combG1}) -> Stage2(${combG2}) | Mid=${midVal}, Y=${y}`;
+        titleText = `2-Stage Combinational Network (${combG1} -> ${combG2})`;
+        container.querySelector('#gateTitle').textContent = titleText;
+      } else {
+        const g = GATES[gateKey];
+        activeInputs = g.inputs;
+        const outs = g.fn(inA, inB, inC);
+        y = outs[0]; carry = outs[1] || 0;
+        exprText = g.expr;
+        outLbl = g.outLabels[0];
+        container.querySelector('#gateTitle').textContent = g.label;
+      }
+
+      const gObj = GATES[isTrainer ? IC_CHIPS[icId].gate : gateKey];
+      toggleA.textContent = `${gObj.isMux && !isComb ? 'S1' : 'A'} = ${inA}`;
+      toggleA.className = `logic-toggle ${inA ? 'is-high' : ''}`;
+      toggleB.textContent = `${gObj.isMux && !isComb ? 'S0' : 'B'} = ${inB}`;
+      toggleB.className = `logic-toggle ${inB ? 'is-high' : ''}`;
+      toggleB.style.display = activeInputs >= 2 ? 'inline-flex' : 'none';
+      toggleC.textContent = `Cin = ${inC}`;
+      toggleC.className = `logic-toggle ${inC ? 'is-high' : ''}`;
+      toggleC.style.display = !isTrainer && !isComb && gObj.inputs === 3 ? 'inline-flex' : 'none';
+
+      container.querySelector('#gateExpr').textContent = exprText;
+      container.querySelector('#telALabel').textContent = gObj.isMux && !isComb ? 'Select S1' : 'Input A';
+      container.querySelector('#telBLabel').textContent = gObj.isMux && !isComb ? 'Select S0' : 'Input B';
+      container.querySelector('#telA').textContent = inA ? '1 (+5.0V)' : '0 (0.0V)';
+      container.querySelector('#telB').textContent = activeInputs < 2 ? 'N/A' : (inB ? '1 (+5.0V)' : '0 (0.0V)');
+      container.querySelector('#telCWrap').style.display = (isComb || gObj.inputs === 3) ? 'block' : 'none';
+      container.querySelector('#telC').textContent = isComb ? `Mid=${midVal}` : (inC ? '1 (+5.0V)' : '0 (0.0V)');
+      container.querySelector('#telOut1Label').textContent = isTrainer ? `IC Output (${icVerified ? 'Live' : 'Locked'})` : outLbl;
+      container.querySelector('#telOut1').textContent = isTrainer && !icVerified ? 'Locked' : (y ? '1 (HIGH)' : '0 (LOW)');
+      if (!isTrainer && !isComb && gObj.outLabels.length > 1) {
+        container.querySelector('#telOut2Label').textContent = gObj.outLabels[1];
+        container.querySelector('#telOut2').textContent = carry ? '1 (+5.0V)' : '0 (0.0V)';
+      } else {
+        container.querySelector('#telOut2Label').textContent = 'Logic Probe DMM';
+        container.querySelector('#telOut2').textContent = isTrainer && !icVerified ? 'Check IC' : (y ? '5.00 V DC' : '0.00 V DC');
+      }
+
+      // Draw ANSI/IEEE Circuit Schematic SVG
+      const symHost = container.querySelector('#gateSvg');
+      if (isComb) {
+        symHost.innerHTML = `
+          <svg viewBox="0 0 380 156" width="100%" height="156">
+            <line x1="20" y1="44" x2="96" y2="44" stroke="${wire(inA)}" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="6" y="48" fill="var(--ink)" font-size="11" font-weight="700">A=${inA}</text>
+            <line x1="20" y1="74" x2="96" y2="74" stroke="${wire(inB)}" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="6" y="78" fill="var(--ink)" font-size="11" font-weight="700">B=${inB}</text>
+            <g transform="translate(88, 30)">${gateSymbolSvg(combG1, 'var(--primary)')}</g>
+            <text x="122" y="102" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">${combG1}</text>
+            <line x1="160" y1="58" x2="220" y2="58" stroke="${wire(midVal)}" stroke-width="3.5"/>
+            <text x="190" y="48" text-anchor="middle" fill="var(--warning)" font-size="10" font-weight="700">M=${midVal}</text>
+            ${combG2 !== 'NOT' ? `<line x1="44" y1="74" x2="44" y2="112" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="44" y1="112" x2="210" y2="112" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="210" y1="112" x2="210" y2="80" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="210" y1="80" x2="220" y2="80" stroke="${wire(inB)}" stroke-width="2.6"/>` : ''}
+            <g transform="translate(212, 40)">${gateSymbolSvg(combG2, 'var(--accent)')}</g>
+            <text x="246" y="114" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">${combG2}</text>
+            <line x1="286" y1="68" x2="334" y2="68" stroke="${wire(y)}" stroke-width="3.5"/>
+            <circle cx="350" cy="68" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
+            <text x="350" y="72" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
+          </svg>
+        `;
+      } else {
+        const activeKey = isTrainer ? IC_CHIPS[icId].gate : gateKey;
+        const gShow = GATES[activeKey];
+        const showBoxFallback = activeKey === 'HALF_ADDER' || activeKey === 'FULL_ADDER';
+        symHost.innerHTML = `
+          <svg viewBox="0 0 360 156" width="100%" height="156">
+            <line x1="36" y1="54" x2="136" y2="54" stroke="${wire(inA)}" stroke-width="3.8" stroke-linecap="round"/>
+            <text x="12" y="58" fill="var(--ink)" font-size="11.5" font-weight="700">${gShow.isMux ? 'S1' : 'A'}=${inA}</text>
+            ${gShow.inputs >= 2 ? `<line x1="36" y1="84" x2="136" y2="84" stroke="${wire(inB)}" stroke-width="3.8" stroke-linecap="round"/><text x="12" y="88" fill="var(--ink)" font-size="11.5" font-weight="700">${gShow.isMux ? 'S0' : 'B'}=${inB}</text>` : ''}
+            ${gShow.inputs === 3 ? `<line x1="36" y1="112" x2="136" y2="112" stroke="${wire(inC)}" stroke-width="3.8" stroke-linecap="round"/><text x="8" y="116" fill="var(--ink)" font-size="11.5" font-weight="700">Cin=${inC}</text>` : ''}
+            ${showBoxFallback
+              ? `<rect x="132" y="34" width="96" height="90" rx="10" fill="var(--surface-solid)" stroke="var(--primary)" stroke-width="2.5"/><text x="180" y="76" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="800">${gShow.short}</text><text x="180" y="95" text-anchor="middle" fill="var(--muted)" font-size="10">Combinational</text>`
+              : `<g transform="translate(130, 42) scale(1.22)">${gateSymbolSvg(activeKey, 'var(--primary)')}</g>`}
+            <text x="176" y="142" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700">${gShow.short} Schematic</text>
+            <line x1="222" y1="76" x2="298" y2="76" stroke="${wire(y)}" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="316" cy="76" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
+            <text x="316" y="80" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
+            ${gShow.outLabels.length > 1 ? `<line x1="222" y1="108" x2="298" y2="108" stroke="${wire(carry)}" stroke-width="3.8" stroke-linecap="round"/><circle cx="316" cy="108" r="14" fill="${carry ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(carry)}" stroke-width="2.5"/><text x="316" y="112" text-anchor="middle" fill="${carry ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${carry}</text>` : ''}
+          </svg>
+        `;
+      }
+
+      // Live Truth Table
+      const combos = activeInputs === 1 ? [[0], [1]] : (activeInputs === 2 ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]]);
       container.querySelector('#gateTruthTable').innerHTML = `
         <div class="table-wrap">
           <table class="data-table mono tnum">
             <thead><tr>
-              <th>${g.isMux ? 'S1' : 'A'}</th>
-              ${g.inputs >= 2 ? `<th>${g.isMux ? 'S0' : 'B'}</th>` : ''}
-              ${g.inputs === 3 ? '<th>Cin</th>' : ''}
-              <th>${g.outLabels[0]}</th>
-              ${g.outLabels.length > 1 ? `<th>${g.outLabels[1]}</th>` : ''}
+              <th>${gObj.isMux && !isComb ? 'S1' : 'A'}</th>
+              ${activeInputs >= 2 ? `<th>${gObj.isMux && !isComb ? 'S0' : 'B'}</th>` : ''}
+              ${!isTrainer && !isComb && gObj.inputs === 3 ? '<th>Cin</th>' : ''}
+              ${isComb ? `<th>${combG1} Mid</th>` : ''}
+              <th>Output Y</th>
+              ${!isTrainer && !isComb && gObj.outLabels.length > 1 ? `<th>${gObj.outLabels[1]}</th>` : ''}
             </tr></thead>
             <tbody>
               ${combos.map((vec) => {
                 const a = vec[0], b = vec[1] || 0, c = vec[2] || 0;
-                const res = g.fn(a, b, c);
-                const match = a === inA && (g.inputs < 2 || b === inB) && (g.inputs < 3 || c === inC);
+                const match = a === inA && (activeInputs < 2 || b === inB) && (activeInputs !== 3 || c === inC);
+                if (isComb) {
+                  const m1 = GATES[combG1].fn(a, b, 0)[0];
+                  const yy = GATES[combG2].fn(m1, b, 0)[0];
+                  return `<tr class="${match ? 'tt-row-active' : ''}"><td>${a}</td><td>${b}</td><td>${m1}</td><td>${yy}</td></tr>`;
+                }
+                const res = gObj.fn(a, b, c);
                 return `<tr class="${match ? 'tt-row-active' : ''}">
                   <td>${a}</td>
-                  ${g.inputs >= 2 ? `<td>${b}</td>` : ''}
-                  ${g.inputs === 3 ? `<td>${c}</td>` : ''}
+                  ${activeInputs >= 2 ? `<td>${b}</td>` : ''}
+                  ${!isTrainer && gObj.inputs === 3 ? `<td>${c}</td>` : ''}
                   <td>${res[0]}</td>
-                  ${g.outLabels.length > 1 ? `<td>${res[1]}</td>` : ''}
+                  ${!isTrainer && gObj.outLabels.length > 1 ? `<td>${res[1]}</td>` : ''}
                 </tr>`;
               }).join('')}
             </tbody>
@@ -231,13 +540,69 @@
       drawTimingWaveform();
     }
 
+    container.querySelectorAll('[data-dlg-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        benchMode = btn.getAttribute('data-dlg-mode');
+        inA = 0; inB = 0; inC = 0;
+        history.length = 0;
+        pushWave();
+        render();
+      });
+    });
+
     container.querySelector('#gateSelect').addEventListener('change', (e) => {
       gateKey = e.target.value; inA = 0; inB = 0; inC = 0; history.length = 0; pushWave(); render();
     });
+    container.querySelector('#icChipSelect').addEventListener('change', (e) => {
+      icId = e.target.value; icWires = []; selectedPin = null; icVerified = false;
+      icStatus = 'Connect +5V (Pin 14), GND (Pin 7), Input Switches, and Output LED, then click Check Connection.';
+      icStatusKind = 'info'; history.length = 0; pushWave(); render();
+    });
+    container.querySelector('#combG1').addEventListener('change', (e) => { combG1 = e.target.value; history.length = 0; pushWave(); render(); });
+    container.querySelector('#combG2').addEventListener('change', (e) => { combG2 = e.target.value; history.length = 0; pushWave(); render(); });
+
+    container.querySelector('#icCheckBtn').addEventListener('click', () => {
+      const res = verifyIcWiring();
+      icVerified = res.ok;
+      icStatus = res.msg;
+      icStatusKind = res.ok ? 'ok' : 'err';
+      render();
+    });
+    container.querySelector('#icAutoBtn').addEventListener('click', () => {
+      const chip = IC_CHIPS[icId];
+      icWires = chip.reqWires.map(([a, b], idx) => ({ a, b, color: WIRE_COLORS[idx % WIRE_COLORS.length] }));
+      selectedPin = null;
+      const res = verifyIcWiring();
+      icVerified = res.ok;
+      icStatus = res.msg;
+      icStatusKind = 'ok';
+      render();
+    });
+    container.querySelector('#icClearBtn').addEventListener('click', () => {
+      icWires = []; selectedPin = null; icVerified = false;
+      icStatus = 'Breadboard wires reset. Connect Pin 14 (+5V), Pin 7 (GND), inputs, and LED output.';
+      icStatusKind = 'info';
+      render();
+    });
+
     toggleA.addEventListener('click', () => { inA = inA ? 0 : 1; pushWave(); render(); });
     toggleB.addEventListener('click', () => { inB = inB ? 0 : 1; pushWave(); render(); });
     toggleC.addEventListener('click', () => { inC = inC ? 0 : 1; pushWave(); render(); });
+
     container.querySelector('#gateLogBtn').addEventListener('click', () => {
+      if (benchMode === 'ic-trainer') {
+        if (!icVerified) return;
+        const chip = IC_CHIPS[icId], g = GATES[chip.gate];
+        const y = g.fn(inA, inB, 0)[0];
+        if (onLog) onLog({ IC: chip.code, Gate: g.short, Inputs: g.inputs === 1 ? `A=${inA}` : `A=${inA}, B=${inB}`, Output_V: y ? '5.00 V (1)' : '0.00 V (0)' });
+        return;
+      }
+      if (benchMode === 'combinational') {
+        const mid = GATES[combG1].fn(inA, inB, 0)[0];
+        const y = GATES[combG2].fn(mid, inB, 0)[0];
+        if (onLog) onLog({ Cascade: `${combG1}->${combG2}`, A_B: `${inA},${inB}`, Mid: mid, Output_Y: y });
+        return;
+      }
       const g = GATES[gateKey], outs = g.fn(inA, inB, inC);
       if (onLog) onLog({
         Gate: gateKey,
@@ -245,12 +610,14 @@
         Output: g.outLabels.length > 1 ? `S=${outs[0]}, C=${outs[1]}` : outs[0]
       });
     });
+
     container.querySelector('#gateLogAll').addEventListener('click', () => {
-      const g = GATES[gateKey];
+      const activeKey = benchMode === 'ic-trainer' ? IC_CHIPS[icId].gate : gateKey;
+      const g = GATES[activeKey];
       const combos = g.inputs === 1 ? [[0], [1]] : (g.inputs === 2 ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]]);
       combos.forEach((v) => {
         const res = g.fn(v[0], v[1] || 0, v[2] || 0);
-        if (onLog) onLog({ Gate: gateKey, Inputs: v.join(','), Output: res.join(', C=') });
+        if (onLog) onLog({ Gate: benchMode === 'ic-trainer' ? IC_CHIPS[icId].code : activeKey, Inputs: v.join(','), Output: res.join(', C=') });
       });
     });
 

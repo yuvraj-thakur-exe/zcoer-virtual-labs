@@ -34,14 +34,23 @@
     logicGates: (t) => {
       if (t.includes('mux') || t.includes('multiplex')) return { gate: 'MUX_4TO1' };
       if (t.includes('half adder')) return { gate: 'HALF_ADDER' };
-      if (t.includes('xor')) return { gate: 'XOR' };
-      if (t.includes('nand')) return { gate: 'NAND' };
-      if (t.includes('nor')) return { gate: 'NOR' };
-      if (t.includes('not') || t.includes('invert')) return { gate: 'NOT' };
-      if (t.includes('and')) return { gate: 'AND' };
+      if (t.includes('full adder')) return { gate: 'FULL_ADDER' };
+      if (t.includes('xnor') || t.includes('74266')) return { gate: 'XNOR' };
+      if (t.includes('xor') || t.includes('7486')) return { gate: 'XOR' };
+      if (t.includes('nand') || t.includes('7400')) return { gate: 'NAND' };
+      if (t.includes('nor') || t.includes('7402')) return { gate: 'NOR' };
+      if (t.includes('not gate') || t.includes('invert') || t.includes('7404')) return { gate: 'NOT' };
+      if (t.includes('or gate') || /\bor\b/.test(t) || t.includes('7432')) return { gate: 'OR' };
+      if (t.includes('and gate') || /\band\b/.test(t) || t.includes('7408')) return { gate: 'AND' };
       return { gate: 'FULL_ADDER' };
     },
     diodeOpamp: (t) => {
+      if (t.includes('rectif') || t.includes('bridge')) {
+        return { mode: 'rectifier', rectType: t.includes('half') ? 'half' : 'full' };
+      }
+      if (t.includes('zener') || t.includes('regulator')) {
+        return { mode: 'zener' };
+      }
       if (t.includes('op-amp') || t.includes('op amp') || t.includes('amplifier') || t.includes('comparator') || t.includes('oscillator') || t.includes('log')) {
         return { mode: 'opamp', opTopo: t.includes('non-inv') ? 'noninv' : 'inverting' };
       }
