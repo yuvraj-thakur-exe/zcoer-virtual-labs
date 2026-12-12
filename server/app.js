@@ -243,6 +243,27 @@ function createApp() {
     return res.json({ ok: true, ...report });
   });
 
+  app.post('/api/lectures/:id/presenty/bulk', writeLimiter, (req, res) => {
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
+    }
+    try {
+      const status = (req.body && req.body.status) === 'Absent' ? 'Absent' : 'Present';
+      const count = localDb.bulkMarkStudentPresenty(req.params.id, status, 'Teacher Bulk Roll Call');
+      return res.json({ ok: true, count, status });
+    } catch (err) {
+      return res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.delete('/api/lectures/:id', writeLimiter, (req, res) => {
+    if (!isFacultyOrTeacher(req.zprnUser)) {
+      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
+    }
+    const deleted = localDb.deleteLabLecture(req.params.id);
+    return res.json({ ok: true, deleted });
+  });
+
   app.post('/api/lectures/:id/presenty', writeLimiter, (req, res) => {
     if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Sign in required.' });
     try {
@@ -539,7 +560,10 @@ function createApp() {
     });
   });
 
-  app.get(['/developer', '/developer.html', '/nodal', '/nodal-outreach.html'], (_req, res) => {
+  app.get(['/developer', '/developer.html'], (_req, res) => {
+    res.redirect(301, '/zeal?tab=developer');
+  });
+  app.get(['/nodal', '/nodal-outreach.html'], (_req, res) => {
     res.redirect(301, '/');
   });
   app.get(['/discipline', '/discipline.html', '/explorer', '/explorer.html'], (req, res) => {

@@ -1,13 +1,13 @@
 {
   "name": "ZCOER Virtual Labs — Engineering & Science Workbench",
   "short_name": "ZCOER VLabs",
-  "description": "Offline-first Virtual Laboratories for Zeal College of Engineering & Research, Pune — 306 labs, 2,770 experiments, 17 HiDPI simulators & 16 cloned MoE repos.",
+  "description": "Offline-first Virtual Laboratories for Zeal College of Engineering & Research, Pune — 306 labs, 2,788 experiments, 17 HiDPI simulators & 16 cloned MoE repos.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#030712",
-  "theme_color": "#2541b2",
+  "background_color": "#0B0F17",
+  "theme_color": "#1D4ED8",
   "categories": ["education", "utilities", "science"],
   "icons": [
     {

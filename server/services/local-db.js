@@ -490,6 +490,39 @@ class LocalDatabase {
     };
   }
 
+  bulkMarkStudentPresenty(lectureId, status, markedVia) {
+    const lid = Number(lectureId);
+    const l = this.db.prepare('SELECT id FROM lab_lectures WHERE id = ?').get(lid);
+    if (!l) return 0;
+    const students = this.db.prepare("SELECT zprn, full_name, department, division FROM zprn_accounts WHERE role = 'student'").all();
+    this.db.exec('BEGIN');
+    try {
+      for (const s of students) {
+        this.markStudentPresenty({
+          lectureId: lid,
+          studentZprn: s.zprn,
+          studentName: s.full_name,
+          department: s.department,
+          division: s.division,
+          status: status === 'Absent' ? 'Absent' : 'Present',
+          markedVia: markedVia || 'Bulk Roll Call'
+        });
+      }
+      this.db.exec('COMMIT');
+      return students.length;
+    } catch (err) {
+      this.db.exec('ROLLBACK');
+      throw err;
+    }
+  }
+
+  deleteLabLecture(lectureId) {
+    const lid = Number(lectureId);
+    this.db.prepare('DELETE FROM lab_presenty WHERE lecture_id = ?').run(lid);
+    const info = this.db.prepare('DELETE FROM lab_lectures WHERE id = ?').run(lid);
+    return info.changes > 0;
+  }
+
   getZprnSession(token) {
     if (!token) return null;
     const sess = this.db.prepare('SELECT zprn, expires_at FROM zprn_sessions WHERE token = ?').get(String(token));

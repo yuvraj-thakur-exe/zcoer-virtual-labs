@@ -1,5 +1,5 @@
 /**
- * ZCOER Virtual Labs — HiDPI Canvas Utility with Responsive Resize Support
+ * ZCOER Virtual Labs — HiDPI Canvas Utility with Calibrated Instrument Palette
  */
 (function (global) {
   'use strict';
@@ -16,11 +16,17 @@
       return { ctx, W: logicalW, H: logicalH, isDark: document.documentElement.getAttribute('data-theme') === 'dark' };
     },
     palette: function (isDark) {
+      let cs = null;
+      try { cs = global.getComputedStyle(document.documentElement); } catch (e) {}
+      const readVar = (name, fb) => (cs ? (cs.getPropertyValue(name).trim() || fb) : fb);
       return {
-        bg: isDark ? '#0f172a' : '#ffffff',
-        fg: isDark ? '#f1f5f9' : '#0f172a',
-        muted: isDark ? '#94a3b8' : '#64748b',
-        grid: isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.07)'
+        bg: isDark ? '#0F172A' : '#FFFFFF',
+        fg: isDark ? '#F1F5F9' : '#0F172A',
+        muted: isDark ? '#94A3B8' : '#64748B',
+        grid: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.065)',
+        primary: readVar('--primary', isDark ? '#3B82F6' : '#1D4ED8'),
+        accent: readVar('--accent', isDark ? '#14B8A6' : '#0F766E'),
+        tertiary: readVar('--warning', isDark ? '#F59E0B' : '#B45309')
       };
     },
     bindLifecycle: function (drawFn, cleanupExtra) {

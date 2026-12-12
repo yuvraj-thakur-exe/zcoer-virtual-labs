@@ -16,7 +16,7 @@
     { id: 'elec', short: 'ELEC', broadId: 'ee', name: 'Electrical Engineering', icon: 'zap', featuredExpId: 'ohms-rc-circuit', desc: 'DC motor load testing, RLC series resonance, RC transients, and power system protection.' },
     { id: 'mech', short: 'MECH', broadId: 'me', name: 'Mechanical Engineering', icon: 'cog', featuredExpId: 'cantilever-beam', desc: 'Cantilever & simply supported beam bending, SFD/BMD, Grashof 4-bar mechanisms, and vibration.' },
     { id: 'robo', short: 'ROBO', broadId: 'me', name: 'Robotics & Automation', icon: 'bot', featuredExpId: 'planar-2dof-robot', desc: '2-DOF planar inverse kinematics, Jacobian singularities, 4-bar linkages, and delta mechanisms.' },
-    { id: 'civil', short: 'CIVIL', broadId: 'me', name: 'Civil Engineering', icon: 'building', featuredExpId: 'cantilever-beam', desc: 'Structural analysis, simply supported/cantilever beams, direct stiffness, and moment distribution.' }
+    { id: 'civil', short: 'CIVIL', broadId: 'civil', name: 'Civil Engineering', icon: 'building', featuredExpId: 'cantilever-beam', desc: 'Structural analysis, simply supported/cantilever beams, direct stiffness, and moment distribution.' }
   ];
 
   ZCOER.labs = [

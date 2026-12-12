@@ -9,43 +9,82 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
-      { "source": "/developer", "destination": "/labs.html", "type": 301 },
-      { "source": "/developer.html", "destination": "/labs.html", "type": 301 }
+      { "source": "/developer", "destination": "/zeal.html?tab=developer", "type": 301 },
+      { "source": "/developer.html", "destination": "/zeal.html?tab=developer", "type": 301 }
     ],
     "rewrites": [
-      { "source": "/labs", "destination": "/labs.html" },
-      { "source": "/lab", "destination": "/lab.html" },
-      { "source": "/login", "destination": "/login.html" },
-      { "source": "/zeal", "destination": "/zeal.html" },
-      { "source": "/index.html/zeal", "destination": "/zeal.html" },
-      { "source": "/index.html/zeal/**", "destination": "/zeal.html" }
+      {
+        "source": "/labs",
+        "destination": "/labs.html"
+      },
+      {
+        "source": "/lab",
+        "destination": "/lab.html"
+      },
+      {
+        "source": "/login",
+        "destination": "/login.html"
+      },
+      {
+        "source": "/zeal",
+        "destination": "/zeal.html"
+      },
+      {
+        "source": "/index.html/zeal",
+        "destination": "/zeal.html"
+      },
+      {
+        "source": "/index.html/zeal/**",
+        "destination": "/zeal.html"
+      }
     ],
     "headers": [
       {
         "source": "/sw.js",
         "headers": [
-          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
         ]
       },
       {
         "source": "/manifest.webmanifest",
         "headers": [
-          { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
-          { "key": "Cache-Control", "value": "public, max-age=3600" }
+          {
+            "key": "Content-Type",
+            "value": "application/manifest+json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
         ]
       },
       {
         "source": "/assets/@(vendor|webfonts|images)/**",
         "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=86400" }
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
         ]
       },
       {
         "source": "**",
         "headers": [
-          { "key": "X-Content-Type-Options", "value": "nosniff" },
-          { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
         ]
       }
     ]

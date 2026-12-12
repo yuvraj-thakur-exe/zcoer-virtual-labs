@@ -287,6 +287,7 @@
       const lectures = lecListRes.lectures || [];
       let selectedLectureId = lectures.length ? lectures[0].id : null;
       let rosterQuery = '';
+      let presStatusFilter = 'all';
 
       const exps = Object.values(ZCOER.experiments || {});
 
@@ -393,9 +394,11 @@
         if (!rep || !rep.ok) return;
 
         const q = rosterQuery.trim().toLowerCase();
-        const rows = (rep.rows || []).filter((r) =>
-          !q || r.zprn.toLowerCase().includes(q) || r.studentName.toLowerCase().includes(q) || r.department.toLowerCase().includes(q)
-        );
+        const rows = (rep.rows || []).filter((r) => {
+          const matchQ = !q || r.zprn.toLowerCase().includes(q) || r.studentName.toLowerCase().includes(q) || r.department.toLowerCase().includes(q);
+          const matchSt = presStatusFilter === 'all' || r.status.toLowerCase() === presStatusFilter;
+          return matchQ && matchSt;
+        });
         const sum = rep.summary || { totalStudents: rows.length, presentCount: 0, absentCount: 0, attendancePct: 0 };
 
         repBox.innerHTML = `
@@ -406,8 +409,10 @@
               <div style="font-size:12.5px; color:var(--muted);">${esc(rep.lecture.lectureDate)} &middot; ${esc(rep.lecture.timeSlot)} &middot; ${esc(rep.lecture.department)} (${esc(rep.lecture.division)}) &middot; Code: <strong class="mono">${esc(rep.lecture.attendanceCode)}</strong></div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="markAllPresBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('check', 14)} Mark All Present</button>
               <button id="expPresHtmlBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('printer', 14)} Presenty Report (.html)</button>
               <button id="expPresCsvBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Attendance CSV</button>
+              ${freshList.length > 1 ? `<button id="delLecBtn" type="button" class="btn btn-ghost btn-sm" style="color:var(--danger);">${ZCOER.icon('trash', 14)} Delete Session</button>` : ''}
             </div>
           </div>
 
@@ -425,7 +430,14 @@
                 ${freshList.map((l) => `<option value="${l.id}" ${Number(l.id) === Number(selectedLectureId) ? 'selected' : ''}>${esc(l.lectureDate)} — ${esc(l.title)} (${l.presentCount || 0} P)</option>`).join('')}
               </select>
             </div>
-            <input id="presSearchInput" class="input" style="max-width:230px; padding:7px 10px; font-size:13px;" type="search" value="${esc(rosterQuery)}" placeholder="Filter ZPRN / Student..." aria-label="Filter presenty register" />
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <div class="filter-pills" role="group" aria-label="Filter presenty status">
+                <button type="button" class="filter-pill ${presStatusFilter === 'all' ? 'active' : ''}" data-pfilter="all">All</button>
+                <button type="button" class="filter-pill ${presStatusFilter === 'present' ? 'active' : ''}" data-pfilter="present">Present</button>
+                <button type="button" class="filter-pill ${presStatusFilter === 'absent' ? 'active' : ''}" data-pfilter="absent">Absent</button>
+              </div>
+              <input id="presSearchInput" class="input" style="max-width:210px; padding:7px 10px; font-size:13px;" type="search" value="${esc(rosterQuery)}" placeholder="Filter ZPRN / Student..." aria-label="Filter presenty register" />
+            </div>
           </div>
 
           <div class="table-wrap">
@@ -469,6 +481,22 @@
               const next = document.getElementById('presSearchInput');
               if (next) { next.focus(); next.setSelectionRange(pos, pos); }
             });
+          });
+        }
+        repBox.querySelectorAll('[data-pfilter]').forEach((b) => {
+          b.addEventListener('click', () => { presStatusFilter = b.getAttribute('data-pfilter'); renderPresentyPanel(); });
+        });
+        document.getElementById('markAllPresBtn').addEventListener('click', async (e) => {
+          e.currentTarget.disabled = true;
+          await ZCOER.lectures.markAllPresenty(selectedLectureId, 'Present');
+          await renderPresentyPanel();
+        });
+        const delLecBtn = document.getElementById('delLecBtn');
+        if (delLecBtn) {
+          delLecBtn.addEventListener('click', async () => {
+            await ZCOER.lectures.deleteLecture(selectedLectureId);
+            selectedLectureId = null;
+            await renderPresentyPanel();
           });
         }
         document.getElementById('expPresHtmlBtn').addEventListener('click', () => {

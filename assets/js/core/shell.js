@@ -1,6 +1,5 @@
 /**
  * ZCOER Virtual Labs — Unified Navigation Shell, Command Search & Footer
- * Clean 3-Page Student Portal (Auto-cached on PC; zero Developer/PC-Ready clutter)
  */
 (function (global) {
   'use strict';
@@ -18,7 +17,7 @@
   function buildAuthPillHtml() {
     const user = ZCOER.auth ? ZCOER.auth.getUser() : null;
     return user
-      ? `<a href="login.html" class="pill-btn" style="border-color:var(--border-strong); background:var(--primary-soft); color:var(--primary); font-weight:700;" title="${escapeHtml(user.fullName)}">
+      ? `<a href="login.html" class="pill-btn" style="border-color:color-mix(in srgb, var(--primary) 30%, transparent); background:var(--primary-soft); color:var(--primary); font-weight:600;" title="${escapeHtml(user.fullName)}">
           ${ZCOER.icon('user', 15)}
           <span class="mono" style="font-size:12px;">${escapeHtml(user.zprn)}</span>
         </a>`
@@ -34,8 +33,8 @@
 
     const links = [
       { id: 'home', href: 'index.html', label: 'Portal', icon: 'compass' },
-      { id: 'labs', href: 'labs.html', label: 'Labs & Disciplines', icon: 'layers' },
-      { id: 'lab', href: 'lab.html', label: 'Lab Workbench', icon: 'flask' }
+      { id: 'labs', href: 'labs.html', label: 'Directory', icon: 'layers' },
+      { id: 'lab', href: 'lab.html', label: 'Workbench', icon: 'flask' }
     ];
 
     headerEl.className = 'site-header';
@@ -53,7 +52,7 @@
         </a>
 
         <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">
-          ${links.map((l) => `<a class="nav-link ${activePage === l.id ? 'active' : ''}" href="${l.href}">${ZCOER.icon(l.icon, 16)}<span>${l.label}</span></a>`).join('')}
+          ${links.map((l) => `<a class="nav-link ${activePage === l.id ? 'active' : ''}" href="${l.href}">${ZCOER.icon(l.icon, 15)}<span>${l.label}</span></a>`).join('')}
         </nav>
 
         <div class="header-actions">
@@ -65,7 +64,7 @@
           <span id="headerAuthHost">${buildAuthPillHtml()}</span>
           <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle theme"></button>
           <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle menu">
-            ${ZCOER.icon('menu', 18)}
+            ${ZCOER.icon('menu', 17)}
           </button>
         </div>
       </div>
@@ -77,6 +76,7 @@
 
     const themeBtn = document.getElementById('themeToggleBtn');
     if (themeBtn) themeBtn.addEventListener('click', () => ZCOER.theme.toggle());
+
     ZCOER.theme.init();
 
     if (ZCOER.offlinePc) ZCOER.offlinePc.init();
@@ -95,7 +95,7 @@
     const footerEl = document.getElementById('site-footer');
     if (!footerEl) return;
 
-    const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2770 };
+    const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
 
     footerEl.className = 'site-footer';
     footerEl.innerHTML = `
@@ -118,7 +118,7 @@
             </p>
           </div>
           <div>
-            <h4 class="footer-head">Virtual Labs Portal</h4>
+            <h4 class="footer-head">Portal Navigation</h4>
             <ul class="footer-links">
               <li><a href="index.html">Institute Portal</a></li>
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
@@ -148,7 +148,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>ZCOER Virtual Labs &mdash; Automatic Local PC Offline Engine (${stats.experimentCount.toLocaleString()} Experiments across ${stats.disciplineCount} Disciplines)</span>
+          <span>ZCOER Virtual Labs &mdash; Local PC Offline Engine (${stats.experimentCount.toLocaleString()} Experiments across ${stats.disciplineCount} Disciplines)</span>
           <span>Aligned with MoE Virtual Labs Phase-3</span>
         </div>
       </div>
@@ -164,9 +164,9 @@
       modal.innerHTML = `
         <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Search ZCOER Virtual Labs">
           <div class="cmd-head">
-            ${ZCOER.icon('search', 18)}
+            ${ZCOER.icon('search', 17)}
             <input id="cmdSearchInput" class="cmd-input" type="text" placeholder="Search 2,700+ experiments, 300+ labs, or ZCOER benches..." aria-label="Search 2,700+ experiments, 300+ labs, or ZCOER benches" autocomplete="off" />
-            <button id="cmdCloseBtn" type="button" class="icon-btn" aria-label="Close search">${ZCOER.icon('close', 16)}</button>
+            <button id="cmdCloseBtn" type="button" class="icon-btn" aria-label="Close search">${ZCOER.icon('close', 15)}</button>
           </div>
           <div id="cmdSearchResults" class="cmd-results"></div>
         </div>
@@ -214,31 +214,31 @@
       const rows = [];
       expMatches.forEach((e) => {
         rows.push(`<a class="cmd-item" href="lab.html?exp=${encodeURIComponent(e.id)}">
-          <div><div style="font-size:14px; font-weight:600;">${escapeHtml(e.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(e.department)} &middot; ${escapeHtml(e.labName)}</div></div>
+          <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(e.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(e.department)} &middot; ${escapeHtml(e.labName)}</div></div>
           <span class="badge badge-primary">Interactive Sim</span></a>`);
       });
       vlabMatches.forEach(({ disc, lab, ex }) => {
         const href = ex.localRepo
           ? `lab.html?repo=${encodeURIComponent(ex.localRepo)}`
-          : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refUrl=${encodeURIComponent(ex.url)}`;
+          : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
         rows.push(`<a class="cmd-item" href="${href}">
-          <div><div style="font-size:14px; font-weight:600;">${escapeHtml(ex.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(disc.short)} &middot; ${escapeHtml(lab.name)} (${escapeHtml(lab.pic)})</div></div>
+          <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(ex.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(disc.short)} &middot; ${escapeHtml(lab.name)} (${escapeHtml(lab.pic)})</div></div>
           <span class="badge badge-success">VLab Exp</span></a>`);
       });
       vlabLabMatches.forEach(({ disc, lab }) => {
         rows.push(`<a class="cmd-item" href="labs.html?disc=${encodeURIComponent(disc.id)}&q=${encodeURIComponent(lab.name)}">
-          <div><div style="font-size:14px; font-weight:600;">${escapeHtml(lab.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(disc.name)} &middot; ${lab.experiments.length} experiments (${escapeHtml(lab.pic)})</div></div>
+          <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(lab.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(disc.name)} &middot; ${lab.experiments.length} experiments (${escapeHtml(lab.pic)})</div></div>
           <span class="badge badge-accent">VLab (${lab.experiments.length})</span></a>`);
       });
       upstreamMatches.forEach((u) => {
         rows.push(`<a class="cmd-item" href="lab.html?repo=${encodeURIComponent(u.repo)}">
-          <div><div style="font-size:14px; font-weight:600;">${escapeHtml(u.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(u.institute)} &middot; ${escapeHtml(u.repo)}</div></div>
+          <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(u.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(u.institute)} &middot; ${escapeHtml(u.repo)}</div></div>
           <span class="badge badge-accent">Local MoE Repo</span></a>`);
       });
 
       resultsBox.innerHTML = rows.length
         ? rows.join('')
-        : '<div style="padding:24px; text-align:center; font-size:14px; color:var(--muted);">No matching labs or experiments found across 2,700+ entries.</div>';
+        : '<div style="padding:24px; text-align:center; font-size:13.5px; color:var(--muted);">No matching labs or experiments found across 2,700+ entries.</div>';
     }
 
     function openModal() { modal.classList.add('open'); renderResults(''); setTimeout(() => input.focus(), 20); }

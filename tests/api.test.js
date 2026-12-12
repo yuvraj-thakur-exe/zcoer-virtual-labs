@@ -432,6 +432,22 @@ test('Direct student ZPRN self-login, gated teacher registration, /zeal admin co
   assert.ok(repData.rows.some((r) => r.zprn === 'ZPRN2025SELF99' && r.status === 'Present'));
   assert.ok(repData.summary.presentCount >= 1);
 
+  // Bulk mark all Present + cleanup temporary lecture & accounts
+  const bulkPres = await fetch(`${baseUrl}/api/lectures/${lecData.lecture.id}/presenty/bulk`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tSession.token}` },
+    body: JSON.stringify({ status: 'Present' })
+  });
+  assert.equal(bulkPres.status, 200);
+  const bulkPresData = await bulkPres.json();
+  assert.ok(bulkPresData.count >= 1);
+
+  const delLec = await fetch(`${baseUrl}/api/lectures/${lecData.lecture.id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${tSession.token}` }
+  });
+  assert.equal(delLec.status, 200);
+
   // Cleanup temp accounts using Admin token
   for (const z of ['ZPRN2025SELF99', 'TCH-ZCOER-99']) {
     await fetch(`${baseUrl}/api/auth/roster/${z}`, {

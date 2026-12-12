@@ -72,27 +72,45 @@
     }
   };
 
-  function resolveTailoredExp(baseExp, refMeta) {
+  function resolveTailoredExp(baseExp, refMeta, escFn) {
     const title = refMeta.title || '';
     const lab = refMeta.lab || '';
     const pic = refMeta.pic || 'Virtual Labs';
+    const discName = refMeta.disc || '';
     const text = `${lab} ${title}`.toLowerCase();
     const fn = SIM_PRESETS[baseExp.simModule];
     const preset = fn ? fn(text) : {};
     if (!title && !lab) return { exp: baseExp, preset };
 
+    const safe = escFn || ((s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
     const displayTitle = title || `${lab} — Interactive Practical`;
+    const refLinkHtml = refMeta.url
+      ? `<p style="margin-top:8px;"><a href="${safe(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Official ${safe(pic)} Experiment Portal</a></p>`
+      : '';
     return {
       preset,
       exp: {
         ...baseExp,
         id: refMeta.title ? `${baseExp.id}__${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 42)}` : baseExp.id,
         title: displayTitle,
+        department: discName || baseExp.department,
         labName: lab ? `${lab} (${pic})` : baseExp.labName,
-        aim: `To verify and model "${displayTitle}" offline under ${lab || baseExp.labName} (${pic}) using pre-configured analytical simulation parameters.`,
+        matchedEngineTitle: baseExp.title,
+        aim: `To study and model "${displayTitle}" under ${lab || baseExp.labName} (${pic})${discName ? ` — ${discName}` : ''} using the matched ${baseExp.title} analytical workbench.`,
+        theory: `
+          <div class="formula-box" style="margin-top:0;">
+            <strong>Subject Module:</strong> ${safe(displayTitle)}<br/>
+            <strong>Laboratory:</strong> ${safe(lab || baseExp.labName)} (${safe(pic)})${discName ? ` &middot; ${safe(discName)}` : ''}<br/>
+            <strong>Local Analytical Engine:</strong> ${safe(baseExp.title)}
+          </div>
+          ${refLinkHtml}
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">Analytical Engine Reference (${safe(baseExp.title)})</div>
+          ${baseExp.theory}
+        `,
         procedure: [
-          `Review the governing principles for "${displayTitle}" (${pic}).`,
-          'Operate the pre-configured interactive instrument controls below and vary primary physical or algorithmic parameters across 3+ trials.',
+          `Review the theoretical background and parameters for "${displayTitle}" (${pic}).`,
+          `Operate the pre-configured interactive instrument controls (${baseExp.title} engine) across 3+ trials or open the official ${pic} simulator portal.`,
           'Click Log inside the simulator after each trial and export your completed Observation Table & Lab Report.'
         ],
         references: [
@@ -158,13 +176,14 @@
       title: params.get('refTitle') || '',
       lab: params.get('refLab') || '',
       pic: params.get('refPic') || '',
+      disc: params.get('refDisc') || '',
       url: params.get('refUrl') || ''
     };
 
     const rawResolved = resolveInitial();
     const initResolved = rawResolved.exp.isLocalRepo
       ? { key: rawResolved.key, exp: rawResolved.exp, preset: {} }
-      : { key: rawResolved.key, ...resolveTailoredExp(rawResolved.exp, refMeta) };
+      : { key: rawResolved.key, ...resolveTailoredExp(rawResolved.exp, refMeta, esc) };
     let current = initResolved;
     let activeSection = params.get('tab') || 'simulation';
     if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'simulation';
@@ -326,9 +345,9 @@
           const refBanner = (refMeta.title || refMeta.lab) ? `
             <div class="card" style="padding:12px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:3px solid var(--primary);">
               <div>
-                <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Auto-Tuned Offline Lab &middot; ${esc(refMeta.pic || 'Virtual Labs')}</div>
+                <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Verified Subject Workbench &middot; ${esc(refMeta.pic || 'Virtual Labs')}${refMeta.disc ? ` &middot; ${esc(refMeta.disc)}` : ''}</div>
                 <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(refMeta.title || refMeta.lab)}</div>
-                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}</div>` : ''}
+                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}${current.exp.matchedEngineTitle ? ` &middot; Instrument Engine: ${esc(current.exp.matchedEngineTitle)}` : ''}</div>` : ''}
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                 <span class="badge badge-success"><span class="dot"></span> Running on PC</span>
@@ -343,10 +362,14 @@
                 <span class="badge badge-accent" style="margin-bottom:6px;">HiDPI Interactive Bench (Offline Ready)</span>
                 <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
               </div>
-              <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>
+                <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
+              </div>
             </div>
             <div id="simMount"></div>
           `;
+          mainEl.querySelector('#wsResetSimBtn').addEventListener('click', () => { renderSection(); showToast('Workbench parameters reset'); });
           mainEl.querySelector('#viewObsBtn').addEventListener('click', () => { activeSection = 'procedure'; renderSidebar(); renderSection(); });
           const fn = ZCOER.simulations[exp.simModule];
           if (typeof fn === 'function') {
@@ -402,7 +425,7 @@
             <button id="dlRepBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('download', 14)} Download HTML Report</button>
             <button id="prRepBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('printer', 14)} Print / Save PDF</button>
             <button id="pcBackupExportBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup PC Records (.json)</button>
-            <label class="btn btn-secondary btn-sm" style="cursor:pointer;"><span>Restore Backup</span><input id="pcBackupImportInput" type="file" accept="application/json" style="display:none;" /></label>
+            <label for="pcBackupImportInput" class="btn btn-secondary btn-sm" style="cursor:pointer;"><span>Restore Backup</span><input id="pcBackupImportInput" type="file" accept="application/json" aria-label="Restore local PC backup JSON" style="display:none;" /></label>
           </div>
           <h3>Observation Table Preview (${observations.length} rows)</h3>
           ${renderObsTable(observations)}
@@ -470,8 +493,8 @@
     expSwitcher.addEventListener('change', (e) => {
       const val = e.target.value;
       const u = new URL(global.location.href);
-      ['exp', 'repo', 'refTitle', 'refLab', 'refPic', 'refUrl'].forEach((k) => u.searchParams.delete(k));
-      refMeta.title = ''; refMeta.lab = ''; refMeta.pic = ''; refMeta.url = '';
+      ['exp', 'repo', 'refTitle', 'refLab', 'refPic', 'refDisc', 'refUrl'].forEach((k) => u.searchParams.delete(k));
+      refMeta.title = ''; refMeta.lab = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
       if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
       else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
       global.history.replaceState({}, '', u.toString());

@@ -10,7 +10,7 @@
     ZCOER.shell.init('home');
     const esc = ZCOER.escapeHtml;
 
-    const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2770 };
+    const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
     const simCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
 
@@ -22,48 +22,37 @@
     if (elDiscs) elDiscs.textContent = String(stats.disciplineCount);
     if (elLabs) elLabs.textContent = `${stats.labCount} / ${stats.experimentCount.toLocaleString()}`;
     if (elSims) elSims.textContent = `${simCount} + ${repoCount} Repos`;
-    if (elCompleted) elCompleted.textContent = `${ZCOER.storage.getCompletedCount()} / ${simCount} (${ZCOER.storage.getTotalObservationCount ? ZCOER.storage.getTotalObservationCount() : 0} obs)`;
+    if (elCompleted) elCompleted.textContent = `${ZCOER.storage.getCompletedCount()} / ${simCount}`;
 
     const heroZprnNote = document.getElementById('heroZprnNote');
     const heroZprnCta = document.getElementById('heroZprnCta');
     const authUser = ZCOER.auth && ZCOER.auth.getUser ? ZCOER.auth.getUser() : null;
     if (authUser && heroZprnNote && heroZprnCta) {
-      heroZprnNote.innerHTML = `Active Student/Faculty: <strong class="mono">${esc(authUser.zprn)}</strong> (${esc(authUser.fullName)})`;
-      heroZprnCta.textContent = 'Account';
+      if (authUser.role === 'admin') {
+        heroZprnNote.innerHTML = `Active Admin: <strong class="mono">${esc(authUser.zprn)}</strong>`;
+        heroZprnCta.textContent = 'Admin (/zeal)';
+        heroZprnCta.href = '/index.html/zeal';
+      } else if (authUser.role === 'teacher' || authUser.role === 'faculty') {
+        heroZprnNote.innerHTML = `Signed in: <strong class="mono">${esc(authUser.zprn)}</strong> (${esc(authUser.fullName)})`;
+        heroZprnCta.textContent = 'Presenty Console';
+      } else {
+        heroZprnNote.innerHTML = `Signed in: <strong class="mono">${esc(authUser.zprn)}</strong> (${esc(authUser.fullName)})`;
+        heroZprnCta.textContent = 'My Portfolio';
+      }
     }
 
     const iconMap = {
-      featIcon1: ['laptop', 20],
-      featIcon2: ['activity', 20],
-      featIcon3: ['award', 20],
-      featIcon4: ['fileText', 20],
-      contactPinIcon: ['mapPin', 18],
-      contactMailIcon: ['mail', 18]
+      featIcon1: ['laptop', 19],
+      featIcon2: ['activity', 19],
+      featIcon3: ['award', 19],
+      featIcon4: ['fileText', 19],
+      contactPinIcon: ['mapPin', 17],
+      contactMailIcon: ['mail', 17]
     };
     Object.entries(iconMap).forEach(([id, [name, sz]]) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = ZCOER.icon(name, sz);
     });
-
-    // Hero Slider
-    const slides = Array.from(document.querySelectorAll('.slider-slide'));
-    const dots = Array.from(document.querySelectorAll('.slider-dot'));
-    const prevBtn = document.getElementById('sliderPrev');
-    const nextBtn = document.getElementById('sliderNext');
-    let slideIdx = 0;
-
-    if (prevBtn) prevBtn.innerHTML = ZCOER.icon('chevronLeft', 18);
-    if (nextBtn) nextBtn.innerHTML = ZCOER.icon('chevronRight', 18);
-
-    function showSlide(idx) {
-      slideIdx = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('active', i === slideIdx));
-      dots.forEach((d, i) => d.classList.toggle('active', i === slideIdx));
-    }
-
-    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(slideIdx - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(slideIdx + 1));
-    dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.getAttribute('data-goto')))));
 
     // Recently Opened & Bookmarked Quick Workspace Strip
     const recentSec = document.getElementById('recentBookmarksSection');
@@ -79,93 +68,121 @@
           <article class="card card-hover" style="padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
             <div>
               <span class="badge ${item.kind === 'Bookmarked' ? 'badge-primary' : 'badge-accent'}">${ZCOER.icon(item.kind === 'Bookmarked' ? 'bookmarkFilled' : 'clock', 12)} ${esc(item.kind)}</span>
-              <h3 style="font-size:14.5px; font-weight:700; margin-top:8px;">${esc(item.title)}</h3>
+              <h3 style="font-size:14px; font-weight:700; margin-top:8px;">${esc(item.title)}</h3>
               <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(item.subtitle || '')}</div>
             </div>
-            <a href="${esc(item.href || 'lab.html')}" class="btn btn-primary btn-sm">Resume ${ZCOER.icon('arrowRight', 13)}</a>
+            <a href="${esc(item.href || 'lab.html')}" class="btn btn-secondary btn-sm">Resume ${ZCOER.icon('arrowRight', 13)}</a>
           </article>
         `).join('');
       }
     }
 
-    // All 11 Broad Disciplines Grid
+    // Compact ZCOER Academic Branches Quick Jump Row
+    const discGrid = document.getElementById('disciplinesGrid');
+    if (discGrid && ZCOER.departments) {
+      discGrid.innerHTML = ZCOER.departments.map((d) => `
+        <a href="labs.html?dept=${encodeURIComponent(d.id)}" class="card card-hover branch-row-card">
+          <div class="branch-row-left">
+            <span class="icon-well">${ZCOER.icon(d.icon, 18)}</span>
+            <div style="min-width:0;">
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(d.short)}</div>
+              <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(d.name)}</div>
+            </div>
+          </div>
+          <span style="color:var(--muted); flex-shrink:0;">${ZCOER.icon('chevronRight', 16)}</span>
+        </a>
+      `).join('');
+    }
+
+    // All 11 National Virtual Labs Disciplines Grid
     const broadGrid = document.getElementById('broadDisciplinesGrid');
     if (broadGrid && ZCOER.vlabCatalog) {
       broadGrid.innerHTML = ZCOER.vlabCatalog.map((d) => `
-        <article class="card card-hover disc-accent-card" data-disc="${esc(d.id)}" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
+        <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
-            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-              <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="disc-icon" style="width:48px; height:48px; border-radius:12px; flex-shrink:0;" aria-label="${esc(d.name)}">
-                ${ZCOER.icon(d.icon, 22)}
+            <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+              <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="disc-icon" aria-label="${esc(d.name)}">
+                ${ZCOER.icon(d.icon, 20)}
               </a>
               <div style="min-width:0;">
-                <h3 style="font-size:16px; font-weight:800; line-height:1.25;">${esc(d.name)}</h3>
+                <h3 style="font-size:15px; font-weight:700; line-height:1.25;">${esc(d.name)}</h3>
                 <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(d.short)} Track</div>
               </div>
             </div>
-            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
-              <span class="badge badge-primary tnum">${d.labCount} Labs</span>
-              <span class="badge badge-accent tnum">${d.expCount} Exps</span>
-            </div>
+            <span class="badge badge-primary tnum" style="flex-shrink:0;">${d.labCount} &middot; ${d.expCount}</span>
           </div>
-          <p style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(d.desc)}</p>
+          <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(d.desc)}</p>
           <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
-            <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="btn btn-primary btn-sm">Browse ${d.labCount} Labs ${ZCOER.icon('arrowRight', 13)}</a>
-            <a href="lab.html?exp=${encodeURIComponent(d.defaultSim)}" class="btn btn-secondary btn-sm">Launch Sim</a>
+            <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="btn btn-primary btn-sm">Browse ${d.labCount} Labs</a>
+            <a href="lab.html?exp=${encodeURIComponent(d.defaultSim)}" class="btn btn-secondary btn-sm">Open Bench</a>
           </div>
         </article>
       `).join('');
     }
 
-    // ZCOER Branches Quick Grid
-    const discGrid = document.getElementById('disciplinesGrid');
-    if (discGrid) {
-      discGrid.innerHTML = ZCOER.departments.map((d) => `
-        <article class="card card-hover disc-tile" style="padding:18px 16px;">
-          <a href="labs.html?dept=${encodeURIComponent(d.id)}" class="disc-icon" style="width:46px; height:46px; border-radius:12px;" aria-label="${esc(d.name)}">${ZCOER.icon(d.icon, 20)}</a>
-          <a href="labs.html?dept=${encodeURIComponent(d.id)}"><h3 style="font-size:15px; font-weight:700;">${esc(d.name)}</h3></a>
-          <p style="font-size:12px; color:var(--muted); line-height:1.45;">${esc(d.desc)}</p>
-          <div style="display:flex; gap:6px; margin-top:auto; padding-top:6px; flex-wrap:wrap; justify-content:center;">
-            <a href="labs.html?dept=${encodeURIComponent(d.id)}" class="btn btn-secondary btn-sm">Labs</a>
-            <a href="lab.html?exp=${encodeURIComponent(d.featuredExpId)}" class="btn btn-primary btn-sm">Launch ${ZCOER.icon('arrowRight', 12)}</a>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // 12 Native Logical Simulators Preview
+    // Filterable 17 Interactive Simulators Suite
     const featuredGrid = document.getElementById('featuredLabsGrid');
-    if (featuredGrid) {
-      featuredGrid.innerHTML = Object.values(ZCOER.experiments).map((e) => {
+    const simGroupMap = {
+      comp: 'cs', it: 'cs', aids: 'cs', aiml: 'cs',
+      entc: 'ee', ece: 'ee', elec: 'ee',
+      mech: 'mech', civil: 'mech',
+      chem: 'sci', sci: 'sci'
+    };
+    let activeSimGroup = 'all';
+
+    function renderSimGrid() {
+      if (!featuredGrid || !ZCOER.experiments) return;
+      const list = Object.values(ZCOER.experiments).filter((e) => {
+        if (activeSimGroup === 'all') return true;
+        return (simGroupMap[e.deptId] || 'sci') === activeSimGroup;
+      });
+      featuredGrid.innerHTML = list.map((e) => {
         const done = ZCOER.storage.isCompleted(e.id);
         return `
-          <article class="card card-hover" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                <span class="badge badge-primary">${esc(e.department)}</span>
-                ${done ? '<span class="badge badge-success"><span class="dot"></span> Completed</span>' : `<span class="badge">${esc(e.duration)}</span>`}
+                <span class="badge">${esc(e.department)}</span>
+                ${done ? '<span class="badge badge-success"><span class="dot"></span> Completed</span>' : `<span class="badge badge-primary">${esc(e.duration)}</span>`}
               </div>
-              <h3 style="font-size:15.5px; font-weight:700; margin:10px 0 6px;">${esc(e.title)}</h3>
-              <p style="font-size:13px; color:var(--muted); line-height:1.55;">${esc(e.aim)}</p>
+              <h3 style="font-size:15px; font-weight:700; margin:10px 0 6px; color:var(--ink);">${esc(e.title)}</h3>
+              <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(e.aim)}</p>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:12px; border-top:1px solid var(--border);">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border);">
               <span style="font-size:12px; color:var(--muted);">${esc(e.difficulty)}</span>
-              <a href="lab.html?exp=${encodeURIComponent(e.id)}" class="btn btn-primary btn-sm">Open Bench ${ZCOER.icon('arrowRight', 13)}</a>
+              <a href="lab.html?exp=${encodeURIComponent(e.id)}" class="btn btn-primary btn-sm">Launch ${ZCOER.icon('arrowRight', 13)}</a>
             </div>
           </article>
         `;
       }).join('');
     }
 
-    // Expandable About Us Cards
-    document.querySelectorAll('.read-more-btn').forEach((btn) => {
+    document.querySelectorAll('#homeSimFilterPills [data-simgrp]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.getAttribute('data-target'));
-        if (!target) return;
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        target.classList.toggle('open', !expanded);
-        btn.setAttribute('aria-expanded', String(!expanded));
-        btn.textContent = expanded ? 'Read more' : 'Read less';
+        document.querySelectorAll('#homeSimFilterPills [data-simgrp]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSimGroup = btn.getAttribute('data-simgrp');
+        renderSimGrid();
+      });
+    });
+    renderSimGrid();
+
+    // About Tab Switcher (pulls clean scraped institutional copy when available)
+    const secInfo = ZCOER.vlabOfficialSections || {};
+    const aboutCopy = {
+      overview: secInfo.overview || 'Virtual Labs deliver physical modeling, interactive apparatus simulations, and measured engineering behaviors directly on student workstations without equipment scarcity or setup overhead.',
+      features: secInfo.features || 'Each workbench pairs governing equations and structured step-by-step procedures with calibrated live telemetry readouts, offline persistence, local PC backup/restore, and printable HTML/PDF lab reports.',
+      objectives: secInfo.objectives || 'Provide structured practical simulation access across all 11 engineering and science disciplines for UG and PG courses with rapid offline search across 306 national labs.',
+      philosophy: secInfo.philosophy || 'Hardware limits or remote campus constraints should never block experimentation. Interactive simulation models convert mathematical equations into observable visual intuition at zero equipment risk.'
+    };
+    const aboutBody = document.getElementById('aboutTabBody');
+    if (aboutBody && aboutCopy.overview) aboutBody.textContent = aboutCopy.overview;
+    document.querySelectorAll('#aboutTabBar [data-about]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#aboutTabBar [data-about]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.getAttribute('data-about');
+        if (aboutBody && aboutCopy[key]) aboutBody.textContent = aboutCopy[key];
       });
     });
 

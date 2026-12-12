@@ -37,12 +37,12 @@ function buildOfflineManifest() {
 
   // Core ZCOER shell routes & pages
   ['/', '/labs', '/lab', '/login', '/zeal', '/zeal.html', '/index.html/zeal', '/404.html',
-   '/index.html', '/labs.html', '/lab.html', '/login.html',
-   '/manifest.webmanifest', '/lab-descriptor.json'].forEach((u) => {
-    const fileDisk = u === '/' ? 'index.html' : (u === '/index.html/zeal' ? 'zeal.html' : (u.endsWith('.html') || u.endsWith('.json') || u.endsWith('.webmanifest') ? u.slice(1) : `${u.slice(1)}.html`));
-    const p = path.join(config.rootDir, fileDisk);
-    files.push({ url: u, size: fs.existsSync(p) ? fs.statSync(p).size : 0 });
-  });
+    '/index.html', '/labs.html', '/lab.html', '/login.html',
+    '/manifest.webmanifest', '/lab-descriptor.json'].forEach((u) => {
+      const fileDisk = u === '/' ? 'index.html' : (u === '/index.html/zeal' ? 'zeal.html' : (u.endsWith('.html') || u.endsWith('.json') || u.endsWith('.webmanifest') ? u.slice(1) : `${u.slice(1)}.html`));
+      const p = path.join(config.rootDir, fileDisk);
+      files.push({ url: u, size: fs.existsSync(p) ? fs.statSync(p).size : 0 });
+    });
 
   // ZCOER assets (CSS, JS, images, native sims)
   walkAssets(path.join(config.rootDir, 'assets'), '/assets', files);
@@ -79,7 +79,7 @@ function buildOfflineManifest() {
   }
 
   return {
-    version: 'zcoer-vlabs-pc-v17',
+    version: 'zcoer-vlabs-pc-v23',
     generatedAt: new Date().toISOString(),
     fileCount: unique.length,
     totalMB: Number((totalBytes / (1024 * 1024)).toFixed(2)),

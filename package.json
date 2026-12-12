@@ -1,12 +1,13 @@
 {
   "name": "zcoer-virtual-labs",
   "version": "1.0.0",
-  "description": "ZCOER Virtual Labs — 306 Labs & 2,770+ Offline Experiments with 16 Interactive Simulators and Cloned MoE Virtual Labs",
+  "description": "ZCOER Virtual Labs — 306 Labs & 2,770+ Offline Experiments with 17 Interactive Simulators and Cloned MoE Virtual Labs",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "setup": "node scripts/setup-offline.js",
+    "sync:iitb": "node scripts/scrape-iitb-catalog.js",
     "build:firebase": "node scripts/build-firebase.js",
     "import:zprn": "node scripts/import-zprn.js",
     "test": "node --test tests/*.test.js",

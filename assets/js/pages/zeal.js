@@ -12,6 +12,11 @@
     const host = document.getElementById('zealAdminHost');
 
     function renderGate(currentUser) {
+      const urlTab = new URLSearchParams(global.location.search).get('tab') || '';
+      const syncMeta = ZCOER.vlabSyncMeta || { sourceUrl: 'https://iitb.vlabs.co.in', scrapedValidCount: 1238, sourceMode: 'offline-bundle' };
+      const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
+      const upstream = ZCOER.upstreamExperiments || [];
+
       host.innerHTML = `
         <div class="card" style="max-width:520px; margin:20px auto; padding:28px;">
           <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
@@ -82,6 +87,11 @@
       const students = ov.students || [];
       const lectures = ov.lectures || [];
 
+      const urlTab = new URLSearchParams(global.location.search).get('tab') || '';
+      const syncMeta = ZCOER.vlabSyncMeta || { sourceUrl: 'https://iitb.vlabs.co.in', scrapedValidCount: 1238, sourceMode: 'offline-bundle' };
+      const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
+      const upstream = ZCOER.upstreamExperiments || [];
+
       host.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:20px;">
           <section class="card" style="padding:24px;">
@@ -95,6 +105,11 @@
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button id="zealRefreshBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 14)} Refresh Queue</button>
+                <button id="zealExportSyncBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Export Sync (.json)</button>
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                  ${ZCOER.icon('upload', 14)} <span>Import Sync</span>
+                  <input id="zealImportSyncFile" type="file" accept="application/json" aria-label="Import ZCOER governance snapshot JSON" style="display:none;" />
+                </label>
                 <a href="/login.html" class="btn btn-secondary btn-sm">Login Portal</a>
                 <button id="zealLogoutBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('logOut', 14)} Sign Out Admin</button>
               </div>
@@ -170,11 +185,14 @@
 
           <div class="grid-2" style="gap:20px; align-items:start;">
             <section class="card" style="padding:20px;">
-              <h2 style="font-size:16px; font-weight:800; margin-bottom:10px;">Recent Self-Registered Students (${students.length})</h2>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <h2 style="font-size:16px; font-weight:800;">Self-Registered Students (${students.length})</h2>
+                <input id="stuOversightSearch" class="input" style="max-width:190px; padding:6px 10px; font-size:12.5px;" type="search" placeholder="Search ZPRN / Name..." aria-label="Search self-registered students" />
+              </div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead><tr><th>ZPRN No.</th><th>Name</th><th>Department</th><th>Division</th></tr></thead>
-                  <tbody>${students.slice(0, 20).map((s) => `<tr><td class="mono" style="font-weight:700;">${esc(s.zprn)}</td><td>${esc(s.fullName)}</td><td>${esc(s.department)}</td><td>${esc(s.division)}</td></tr>`).join('')}</tbody>
+                  <tbody id="stuOversightBody">${students.slice(0, 30).map((s) => `<tr><td class="mono" style="font-weight:700;">${esc(s.zprn)}</td><td>${esc(s.fullName)}</td><td>${esc(s.department)}</td><td>${esc(s.division)}</td></tr>`).join('')}</tbody>
                 </table>
               </div>
             </section>
@@ -206,11 +224,59 @@
               </form>
             </section>
           </div>
+
+          <section id="zealDevSection" class="card" style="padding:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+              <div>
+                <span class="badge badge-primary">/developer · Engineering &amp; Catalog Sync</span>
+                <h2 style="font-size:17px; font-weight:700; margin-top:4px;">Open IITB Scraper &amp; Phase 1–5 Stack</h2>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="/labs.html" class="btn btn-secondary btn-sm">Open 2,788-Exp Table</a>
+                <a href="/labs.html?source=local-repo" class="btn btn-secondary btn-sm">Inspect ${upstream.length} MoE Repos</a>
+              </div>
+            </div>
+            <div class="grid-3" style="gap:10px; margin-bottom:14px;">
+              <div class="kpi-box"><div class="kpi-label">IITB Open Source</div><div class="kpi-val tnum" style="font-size:15px;">${syncMeta.scrapedValidCount || 1238} scraped rows</div></div>
+              <div class="kpi-box"><div class="kpi-label">Offline Bundle Total</div><div class="kpi-val tnum" style="font-size:15px;">${stats.labCount} Labs &middot; ${stats.experimentCount}</div></div>
+              <div class="kpi-box"><div class="kpi-label">One-Click Windows Batch</div><div class="kpi-val mono" style="font-size:13px;">Sync-IITB-And-Launch.bat</div></div>
+            </div>
+            <div id="zealDevLiveHost" style="font-size:12.5px; color:var(--muted);">
+              Run <code class="mono">Sync-IITB-And-Launch.bat</code> (or <code class="mono">npm run sync:iitb</code>) on your Windows PC to re-scrape live open datasets from <strong class="mono">${esc(syncMeta.sourceUrl || 'https://iitb.vlabs.co.in')}</strong> and rebuild offline cache.
+            </div>
+          </section>
         </div>
       `;
 
       document.getElementById('zealRefreshBtn').addEventListener('click', renderDashboard);
       document.getElementById('zealLogoutBtn').addEventListener('click', async () => { await ZCOER.auth.logout(); render(); });
+      document.getElementById('zealExportSyncBtn').addEventListener('click', () => {
+        const snap = ZCOER.auth.exportGovernanceSnapshot();
+        const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u; a.download = `ZCOER-Governance-Sync-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+      });
+      document.getElementById('zealImportSyncFile').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { ZCOER.auth.importGovernanceSnapshot(r.result); renderDashboard(); }
+          catch (err) { alert(err.message || 'Invalid snapshot file.'); }
+        };
+        r.readAsText(f);
+        e.target.value = '';
+      });
+      const stuInp = document.getElementById('stuOversightSearch');
+      const stuBody = document.getElementById('stuOversightBody');
+      if (stuInp && stuBody) {
+        stuInp.addEventListener('input', (e) => {
+          const q = e.target.value.trim().toLowerCase();
+          const filtered = students.filter((s) => !q || s.zprn.toLowerCase().includes(q) || s.fullName.toLowerCase().includes(q) || s.department.toLowerCase().includes(q));
+          stuBody.innerHTML = filtered.slice(0, 30).map((s) => `<tr><td class="mono" style="font-weight:700;">${esc(s.zprn)}</td><td>${esc(s.fullName)}</td><td>${esc(s.department)}</td><td>${esc(s.division)}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No matching students.</td></tr>';
+        });
+      }
       host.querySelectorAll('.adm-status-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const z = btn.getAttribute('data-z');
@@ -230,6 +296,18 @@
         msgEl.textContent = res.ok ? res.message : res.error;
         if (res.ok) e.target.reset();
       });
+
+      const devHost = document.getElementById('zealDevLiveHost');
+      if (devHost && ZCOER.isStaticHosting && !ZCOER.isStaticHosting()) {
+        fetch('/api/developer/overview').then((r) => r.ok ? r.json() : null).then((data) => {
+          if (!data || !data.phases) return;
+          devHost.innerHTML = `<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">${data.phases.map((p) => `<span class="badge badge-success">P${p.phase}: ${esc(p.name)} (${esc(p.status)})</span>`).join('')}</div>`;
+        }).catch(() => {});
+      }
+      if (urlTab === 'developer') {
+        const el = document.getElementById('zealDevSection');
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
     }
 
     function render() {

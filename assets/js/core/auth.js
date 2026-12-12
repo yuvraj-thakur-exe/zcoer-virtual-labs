@@ -507,6 +507,34 @@
         writeJson(OFFLINE_CRED_KEY, vault);
       }
       return { ok: true, zprn: clean, status };
+    },
+
+    exportGovernanceSnapshot: function () {
+      return {
+        app: 'zcoer-virtual-labs-governance',
+        exportedAt: new Date().toISOString(),
+        vault: readJson(OFFLINE_CRED_KEY, {}),
+        deleted: readJson(OFFLINE_DEL_KEY, {}),
+        lectures: ensureLocalLectures(),
+        presenty: readJson(OFFLINE_PRESENTY_KEY, [])
+      };
+    },
+
+    importGovernanceSnapshot: function (jsonText) {
+      const parsed = JSON.parse(String(jsonText || ''));
+      if (!parsed || parsed.app !== 'zcoer-virtual-labs-governance') {
+        throw new Error('Invalid ZCOER Governance Snapshot file.');
+      }
+      if (parsed.vault && typeof parsed.vault === 'object') {
+        const cur = readJson(OFFLINE_CRED_KEY, {});
+        writeJson(OFFLINE_CRED_KEY, Object.assign({}, cur, parsed.vault));
+      }
+      if (parsed.deleted && typeof parsed.deleted === 'object') {
+        writeJson(OFFLINE_DEL_KEY, Object.assign({}, readJson(OFFLINE_DEL_KEY, {}), parsed.deleted));
+      }
+      if (Array.isArray(parsed.lectures)) writeJson(OFFLINE_LECTURES_KEY, parsed.lectures);
+      if (Array.isArray(parsed.presenty)) writeJson(OFFLINE_PRESENTY_KEY, parsed.presenty);
+      return { ok: true };
     }
   };
 
@@ -667,6 +695,48 @@
       if (idx >= 0) pres[idx] = rec; else pres.push(rec);
       writeJson(OFFLINE_PRESENTY_KEY, pres);
       return { ok: true, record: rec };
+    },
+
+    markAllPresenty: async function (lectureId, status) {
+      const s = readSession();
+      if (!s) return { ok: false };
+      const norm = status === 'Absent' ? 'Absent' : 'Present';
+      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+        try {
+          const resp = await fetch(`/api/lectures/${encodeURIComponent(lectureId)}/presenty/bulk`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
+            body: JSON.stringify({ status: norm })
+          });
+          if (resp.ok) return await resp.json();
+        } catch (e) {}
+      }
+      const students = listLocalRoster().filter((a) => a.role === 'student');
+      for (const stu of students) {
+        await this.markPresenty(lectureId, {
+          studentZprn: stu.zprn, studentName: stu.fullName,
+          department: stu.department, division: stu.division,
+          status: norm, markedVia: 'Bulk Roll Call'
+        });
+      }
+      return { ok: true, count: students.length };
+    },
+
+    deleteLecture: async function (lectureId) {
+      const s = readSession();
+      if (!s) return { ok: false };
+      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+        try {
+          const resp = await fetch(`/api/lectures/${encodeURIComponent(lectureId)}`, {
+            method: 'DELETE', headers: { Authorization: `Bearer ${s.token}` }
+          });
+          if (resp.ok) return await resp.json();
+        } catch (e) {}
+      }
+      const lecs = ensureLocalLectures().filter((l) => Number(l.id) !== Number(lectureId));
+      writeJson(OFFLINE_LECTURES_KEY, lecs);
+      const pres = readJson(OFFLINE_PRESENTY_KEY, []).filter((p) => Number(p.lectureId) !== Number(lectureId));
+      writeJson(OFFLINE_PRESENTY_KEY, pres);
+      return { ok: true, deleted: true };
     },
 
     autoCheckInFromWorkbench: async function (expId) {

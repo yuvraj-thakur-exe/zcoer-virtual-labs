@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v17';
+const CACHE_NAME = 'zcoer-vlabs-pc-v23';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -91,7 +91,7 @@ self.addEventListener('install', (event) => {
             if (resp && resp.ok) {
               await cache.put(url, await normalizeResponse(resp));
             }
-          } catch (e) {}
+          } catch (e) { }
         })
       )
     ).then(() => self.skipWaiting())

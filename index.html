@@ -1,288 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#2541b2" />
+  <meta name="theme-color" content="#1D4ED8" />
   <title>ZCOER Virtual Labs — Zeal College of Engineering &amp; Research, Pune</title>
-  <meta name="description" content="PC-First Virtual Laboratories for Zeal College of Engineering &amp; Research (ZCOER), Pune — 300+ Labs and 2,700+ Experiments auto-cached directly on your PC." />
+  <meta name="description" content="PC-First Virtual Laboratories for Zeal College of Engineering &amp; Research (ZCOER), Pune — 306 Labs and 2,788 Experiments cached locally." />
   <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="assets/css/app.css" />
   <script src="assets/js/core/theme.js"></script>
 </head>
+
 <body>
   <header id="site-header"></header>
 
   <main>
-    <!-- 1. Glassmorphic Hero Carousel -->
-    <section id="home" class="hero-slider bg-blueprint">
-      <div class="container slider-viewport">
-        <!-- Slide 1 -->
-        <div class="slider-slide active" data-slide="0">
-          <div>
-            <span class="badge badge-primary"><span class="dot"></span> Zeal College of Engineering &amp; Research, Pune</span>
-            <h1 class="hero-title">Welcome to <span>ZCOER Virtual Labs</span></h1>
-            <p class="hero-sub">
-              Interactive engineering laboratories built on the <strong>MoE Virtual Labs &amp; IIT Bombay</strong> ecosystem.
-              Explore <strong>306 complete labs (2,770 experiments)</strong> across 11 disciplines, automatically cached onto your PC for fast offline practicals.
-            </p>
-            <div class="hero-cta">
-              <a href="#disciplines" class="btn btn-primary">Explore All 11 Disciplines</a>
-              <a href="lab.html?exp=sorting-algo" class="btn btn-secondary">Launch Interactive Workbench</a>
-              <a href="labs.html" class="btn btn-ghost">Browse All 2,770+ Labs</a>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
-              <span class="badge">Autonomous Institute</span>
-              <span class="badge">NAAC A+</span>
-              <span class="badge">SPPU Affiliated</span>
-              <span class="badge">2,770+ VLab Experiments</span>
-            </div>
+    <!-- 1. Editorial Institute Hero -->
+    <section id="home" class="hero-band bg-blueprint">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-primary">Zeal College of Engineering &amp; Research, Pune</span>
+          <h1 class="hero-title">Engineering &amp; Science <span>Virtual Laboratories</span></h1>
+          <p class="hero-sub">
+            Built on the <strong>MoE Virtual Labs</strong> consortium ecosystem. Explore <strong>306 laboratories (2,788 experiments)</strong> across 11 disciplines alongside 17 HiDPI simulation benches and 16 cloned MoE repositories.
+          </p>
+          <div class="hero-cta">
+            <a href="labs.html" class="btn btn-primary">Explore Directory (306 Labs)</a>
+            <a href="lab.html?exp=kirchhoff-kcl-kvl" class="btn btn-secondary">Open Interactive Workbench</a>
           </div>
-
-          <aside class="hero-panel" aria-label="PC Lab Readiness">
-            <div class="hero-panel-head">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <img src="assets/images/zes-logo.png" alt="Zeal Education Society Crest" style="width:42px; height:42px; object-fit:contain; border-radius:9px; background:#fff; padding:2px;" />
-                <div>
-                  <div style="font-size:14px; font-weight:700;">ZCOER PC Offline Lab Suite</div>
-                  <div style="font-size:12px; color:var(--muted);">Always Auto-Loaded on Your PC &mdash; Zero Setup Needed</div>
-                </div>
-              </div>
-              <span class="badge badge-success"><span class="dot"></span> Auto PC Sync</span>
-            </div>
-
-            <div class="kpi-grid">
-              <div class="kpi-box"><div class="kpi-label">Broad Disciplines</div><div id="kpiDiscs" class="kpi-val tnum">11</div></div>
-              <div class="kpi-box"><div class="kpi-label">VLab Directory</div><div id="kpiLabs" class="kpi-val tnum">306 / 2,770</div></div>
-              <div class="kpi-box"><div class="kpi-label">Interactive Benches</div><div id="kpiSims" class="kpi-val tnum">17 + 16 Repos</div></div>
-              <div class="kpi-box"><div class="kpi-label">Your Progress</div><div id="kpiCompleted" class="kpi-val tnum">0 / 17</div></div>
-            </div>
-
-            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <span id="heroZprnNote" style="font-size:12.5px; color:var(--muted);">Sign in with your College ZPRN &amp; Password for isolated practical logs.</span>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <a id="heroZprnCta" href="login.html" class="btn btn-secondary btn-sm">ZPRN Login</a>
-                <a href="labs.html" class="btn btn-primary btn-sm">Directory</a>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Slide 2 -->
-        <div class="slider-slide" data-slide="1">
-          <div>
-            <span class="badge badge-accent"><span class="dot"></span> NMEICT &amp; MoE National Virtual Labs</span>
-            <h1 class="hero-title">Powered by <span>2,770+ Virtual Labs</span></h1>
-            <p class="hero-sub">
-              Bundles interactive logic timing scopes, PN Diode/Op-Amp curves, DC motor load benches, Venturi Bernoulli tubes, Wave Optics &amp; Eigenvalues alongside local sims from
-              <strong>IIT Bombay, IIT Delhi, IIT Kharagpur, IIT Roorkee, IIT Kanpur, IIITH, NITK, COEP, Amrita &amp; DEI</strong>.
-            </p>
-            <div class="hero-cta">
-              <a href="labs.html" class="btn btn-primary">Explore All 306 Labs</a>
-              <a href="labs.html?source=native" class="btn btn-secondary">17 Native Simulators</a>
-            </div>
-          </div>
-
-          <aside class="hero-panel">
-            <div class="hero-panel-head">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <img src="assets/images/vlabs-moe-logo.jpg" alt="MoE Virtual Labs" style="height:38px; border-radius:8px; object-fit:contain;" />
-                <div>
-                  <div style="font-size:14px; font-weight:700;">Consortium Integration</div>
-                  <div style="font-size:12px; color:var(--muted);">Local PC SQLite + Background Cache</div>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
-              <div class="kpi-box"><span class="mono" style="font-weight:600; color:var(--primary);">ECE (329) &middot; CSE (420) &middot; Electrical (333)</span></div>
-              <div class="kpi-box"><span class="mono" style="font-weight:600; color:var(--primary);">Mechanical (292) &middot; Civil (222) &middot; Chemical (534)</span></div>
-              <div class="kpi-box"><span class="mono" style="font-weight:600; color:var(--primary);">Biotech (309) &middot; Physics (257) &middot; Maths &amp; Design (74)</span></div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="slider-controls">
-          <div class="slider-dots" role="tablist" aria-label="Hero Slides">
-            <button type="button" class="slider-dot active" data-goto="0" aria-label="Slide 1"></button>
-            <button type="button" class="slider-dot" data-goto="1" aria-label="Slide 2"></button>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button id="sliderPrev" type="button" class="icon-btn" aria-label="Previous slide"></button>
-            <button id="sliderNext" type="button" class="icon-btn" aria-label="Next slide"></button>
+          <div class="hero-meta-strip">
+            <span>Autonomous Institute</span>
+            <span>&middot;</span>
+            <span>NAAC A+ Accredited</span>
+            <span>&middot;</span>
+            <span>SPPU Affiliated</span>
+            <span>&middot;</span>
+            <span>Partner Consortium: IITB, IITD, IITKGP, IIITH, NITK &amp; COEP</span>
           </div>
         </div>
+
+        <aside class="hero-panel" aria-label="Laboratory Readiness & Account">
+          <div class="hero-panel-head">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="assets/images/zes-logo.png" alt="Zeal Education Society Crest"
+                style="width:38px; height:38px; object-fit:contain; border-radius:8px; background:#fff; padding:2px; border:1px solid var(--border);" />
+              <div>
+                <div style="font-size:14px; font-weight:700; color:var(--ink);">ZCOER Lab Suite Overview</div>
+                <div style="font-size:12px; color:var(--muted);">Offline PC Cache &amp; Local Storage Ready</div>
+              </div>
+            </div>
+            <span class="badge badge-success"><span class="dot"></span> Auto Sync</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="kpi-label">Disciplines</div><div id="kpiDiscs" class="kpi-val tnum">11</div></div>
+            <div class="kpi-box"><div class="kpi-label">VLab Directory</div><div id="kpiLabs" class="kpi-val tnum">306 / 2,788</div></div>
+            <div class="kpi-box"><div class="kpi-label">Interactive Benches</div><div id="kpiSims" class="kpi-val tnum">17 + 16 Repos</div></div>
+            <div class="kpi-box"><div class="kpi-label">Completed Practicals</div><div id="kpiCompleted" class="kpi-val tnum">0 / 17</div></div>
+          </div>
+
+          <div
+            style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <span id="heroZprnNote" style="font-size:12.5px; color:var(--muted);">Sign in with College ZPRN for
+              Attendance &amp; Lab Reports.</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <a id="heroZprnCta" href="login.html" class="btn btn-secondary btn-sm">ZPRN Login</a>
+              <a href="labs.html?source=native" class="btn btn-primary btn-sm">Simulators</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Quick Continue / Pinned Bookmarks Strip (Rendered only when student has recent/pinned labs) -->
-    <section id="recentBookmarksSection" class="section" style="display:none; padding:26px 0 6px;">
+    <!-- Quick Continue / Pinned Bookmarks Shelf -->
+    <section id="recentBookmarksSection" class="section" style="display:none; padding:28px 0 8px;">
       <div class="container">
         <div class="section-header" style="margin-bottom:14px;">
           <div>
-            <div class="section-eyebrow">Your Quick Workspace</div>
-            <h2 class="section-title" style="font-size:20px;">Recently Opened &amp; Bookmarked Labs</h2>
+            <div class="section-eyebrow">Quick Resume</div>
+            <h2 class="section-title" style="font-size:19px;">Recently Opened &amp; Bookmarked Practicals</h2>
           </div>
-          <a href="labs.html?source=bookmarks" class="btn btn-secondary btn-sm">View Saved Bookmarks</a>
+          <a href="labs.html?source=bookmarks" class="btn btn-secondary btn-sm">View Bookmarks</a>
         </div>
-        <div id="recentBookmarksGrid" class="grid-4 reveal-stagger"></div>
+        <div id="recentBookmarksGrid" class="grid-4"></div>
       </div>
     </section>
 
-    <!-- 2. Features Strip -->
-    <section id="features" class="features-strip">
+    <!-- 2. Organized Directory: ZCOER Departments & 11 National Disciplines -->
+    <section id="disciplines" class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <div class="section-eyebrow">Academic Structure</div>
+            <h2 class="section-title">ZCOER Departments Quick Jump</h2>
+          </div>
+          <a href="labs.html" class="btn btn-secondary btn-sm">Open Full 2,788-Exp Directory</a>
+        </div>
+        <div id="disciplinesGrid" class="grid-4" style="margin-bottom:40px;"></div>
+
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">MoE National Virtual Labs Catalog</div>
+            <h2 class="section-title">11 Engineering &amp; Science Disciplines</h2>
+            <p class="section-desc">Structured repository directory across IIT Bombay, IIT Delhi, IIT Kharagpur, IIT
+              Roorkee, IIT Kanpur, IIITH, NITK &amp; COEP.</p>
+          </div>
+        </div>
+        <div id="broadDisciplinesGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 3. Filterable Interactive Simulators -->
+    <section id="simulators" class="section-band">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">Core Capabilities</div>
-            <h2 class="section-title">Features of ZCOER Virtual Labs</h2>
+            <div class="section-eyebrow">Interactive Simulation Suite</div>
+            <h2 class="section-title">17 HiDPI Instrument Benches</h2>
+          </div>
+          <div id="homeSimFilterPills" class="filter-pills" role="tablist" aria-label="Filter Benches by Group">
+            <button type="button" class="filter-pill active" data-simgrp="all">All (17)</button>
+            <button type="button" class="filter-pill" data-simgrp="cs">CS / IT / AI</button>
+            <button type="button" class="filter-pill" data-simgrp="ee">ECE &amp; Electrical</button>
+            <button type="button" class="filter-pill" data-simgrp="mech">Mech &amp; Civil</button>
+            <button type="button" class="filter-pill" data-simgrp="sci">Science &amp; Chem</button>
           </div>
         </div>
-        <div class="grid-4 reveal-stagger">
+        <div id="featuredLabsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 4. Core Platform Capabilities -->
+    <section id="features" class="section" style="padding-bottom: 18px;">
+      <div class="container">
+        <div class="grid-4">
           <article class="feature-card">
             <div class="feature-icon" id="featIcon1"></div>
-            <h3 style="font-size:16px; font-weight:700;">Always Cached on Your PC</h3>
-            <p style="font-size:13.5px; color:var(--muted);">Automatically stores labs, simulators, and observations directly onto your PC with zero manual caching steps.</p>
+            <h3 style="font-size:15px; font-weight:700;">Local PC First</h3>
+            <p style="font-size:13px; color:var(--muted);">Simulators, catalog metadata, and student observations run
+              offline directly on your machine.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" id="featIcon2"></div>
-            <h3 style="font-size:16px; font-weight:700;">17 Logical Instrument Benches</h3>
-            <p style="font-size:13.5px; color:var(--muted);">KCL/KVL, Wheatstone, RLC, Op-Amp, DC Motor, Venturi Flow, Wave Optics, BST/Dijkstra, RSA/IEEE-754 &amp; Arrhenius.</p>
+            <h3 style="font-size:15px; font-weight:700;">Calibrated Instruments</h3>
+            <p style="font-size:13px; color:var(--muted);">Interactive KCL/KVL, Op-Amp, DC Motor, Venturi Flow, Wave
+              Optics, BST/Dijkstra &amp; RSA benches.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" id="featIcon3"></div>
-            <h3 style="font-size:16px; font-weight:700;">306 Labs &middot; 2,770 Experiments</h3>
-            <p style="font-size:13.5px; color:var(--muted);">Complete national catalog across 11 disciplines coordinated by IITB, IIITH, IITD, IITKGP, IITR, NITK &amp; COEP.</p>
+            <h3 style="font-size:15px; font-weight:700;">Structured Catalog</h3>
+            <p style="font-size:13px; color:var(--muted);">All 306 consortium laboratories organized across 11
+              disciplines with instant command search.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" id="featIcon4"></div>
-            <h3 style="font-size:16px; font-weight:700;">Instant Practical Reports</h3>
-            <p style="font-size:13.5px; color:var(--muted);">Clean Phase-3 workbench (no quizzes) with 1-click observation recording and printable HTML/PDF submissions.</p>
+            <h3 style="font-size:15px; font-weight:700;">Report &amp; Presenty Ready</h3>
+            <p style="font-size:13px; color:var(--muted);">Integrated ZPRN authentication, live faculty attendance
+              sheets, CSV exports, and PDF reports.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. All 11 Broad Disciplines + ZCOER Branches -->
-    <section id="disciplines" class="section">
-      <div class="container">
-        <div class="section-header" style="justify-content:center; text-align:center;">
-          <div>
-            <div class="section-eyebrow">MoE National Virtual Labs Directory</div>
-            <h2 class="section-title">All 11 Engineering &amp; Science Disciplines (306 Labs &middot; 2,770 Experiments)</h2>
-            <p class="section-desc" style="margin:6px auto 0;">Select any broad discipline to explore every consortium lab and experiment offline, or jump to your ZCOER branch.</p>
-          </div>
-        </div>
-        <div id="broadDisciplinesGrid" class="grid-3 reveal-stagger" style="margin-bottom:34px;"></div>
-
-        <div class="section-header" style="margin-top:12px;">
-          <div>
-            <div class="section-eyebrow">ZCOER Academic Departments</div>
-            <h3 class="section-title" style="font-size:21px;">Quick Launch by ZCOER Branch</h3>
-          </div>
-          <a href="labs.html?source=native" class="btn btn-secondary btn-sm">View All Simulators</a>
-        </div>
-        <div id="disciplinesGrid" class="grid-4 reveal-stagger"></div>
-      </div>
-    </section>
-
-    <!-- 4. Featured Interactive Experiments -->
-    <section class="section" style="padding-top: 8px;">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">Logical Interactive Instruments</div>
-            <h2 class="section-title">ZCOER Interactive Simulation Suite (17 Benches)</h2>
-          </div>
-          <a href="labs.html" class="btn btn-primary btn-sm">Open 2,770-Exp Directory</a>
-        </div>
-        <div id="featuredLabsGrid" class="grid-3 reveal-stagger"></div>
-      </div>
-    </section>
-
-    <!-- 5. About Us (IITB 2x2 Expandable Cards) -->
-    <section id="about" class="about-section">
-      <div class="container">
-        <div class="section-header" style="justify-content:center; text-align:center;">
-          <div>
-            <div class="section-eyebrow">Mission &amp; Pedagogy</div>
-            <h2 class="section-title">About ZCOER Virtual Labs</h2>
-          </div>
-        </div>
-        <div class="grid-2 reveal-stagger">
-          <article class="card about-card">
-            <h3 class="about-tag">Virtual Labs</h3>
-            <div style="font-size:14px; color:var(--ink-2); line-height:1.65;">
-              <p>Virtual Labs deliver physical modeling, interactive apparatus simulations, and measured engineering behaviors directly on your computer.</p>
-              <div id="aboutExtra1" class="about-extra"><p>Combining MoE Virtual Labs Phase-3 standards with ZCOER's automatic PC caching lets students repeat experiments anytime offline or online.</p></div>
-            </div>
-            <button type="button" class="read-more-btn" data-target="aboutExtra1" aria-expanded="false">Read more</button>
-          </article>
-
-          <article class="card about-card">
-            <h3 class="about-tag">Salient Features</h3>
-            <div style="font-size:14px; color:var(--ink-2); line-height:1.65;">
-              <p>Every lab pairs concise equations and step-by-step procedures with live telemetry readouts and instant observation table recording.</p>
-              <div id="aboutExtra2" class="about-extra"><p>Supports frosted glass Light and Dark themes, bookmarks for fast revision, local PC backup/restore, and print-ready HTML/PDF practical submissions.</p></div>
-            </div>
-            <button type="button" class="read-more-btn" data-target="aboutExtra2" aria-expanded="false">Read more</button>
-          </article>
-
-          <article class="card about-card">
-            <h3 class="about-tag">Objectives</h3>
-            <div style="font-size:14px; color:var(--ink-2); line-height:1.65;">
-              <p>Provide seamless simulation access across all 11 engineering and science disciplines for UG and PG students.</p>
-              <div id="aboutExtra3" class="about-extra"><p>Search across 306 national laboratories and launch interactive simulations or cloned consortium benches instantaneously on any student PC.</p></div>
-            </div>
-            <button type="button" class="read-more-btn" data-target="aboutExtra3" aria-expanded="false">Read more</button>
-          </article>
-
-          <article class="card about-card">
-            <h3 class="about-tag">The Philosophy</h3>
-            <div style="font-size:14px; color:var(--ink-2); line-height:1.65;">
-              <p>Hardware scarcity or physical distance should never restrict engineering curiosity. Safe simulation labs turn formulas into visual intuition.</p>
-              <div id="aboutExtra4" class="about-extra"><p>Students can test fluid turbulence, wave interference, DC motor torque loads, beam flexure, and algorithm complexity interactively at zero equipment risk.</p></div>
-            </div>
-            <button type="button" class="read-more-btn" data-target="aboutExtra4" aria-expanded="false">Read more</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Contact & Nodal Center -->
+    <!-- 5. Institutional Info & Nodal Proposal -->
     <section id="contact" class="section">
-      <div class="container grid-2" style="align-items:start; gap:28px;">
-        <div>
-          <div class="section-eyebrow">Contact &amp; Nodal Center</div>
-          <h2 class="section-title">ZCOER Virtual Labs Coordination</h2>
-          <p class="section-desc" style="margin-bottom:18px;">Submit faculty workshop requests or experiment proposals directly into your local ZCOER PC database.</p>
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="card" style="padding:14px; display:flex; gap:12px; align-items:flex-start;">
+      <div class="container grid-2" style="align-items:start; gap:24px;">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card about-panel">
+            <div class="section-eyebrow">About the Initiative</div>
+            <h2 style="font-size:19px; font-weight:700; margin-bottom:12px;">Pedagogy &amp; Objectives</h2>
+            <div id="aboutTabBar" class="filter-pills" role="tablist" aria-label="Institutional Information"
+              style="margin-bottom:14px;">
+              <button type="button" class="filter-pill active" data-about="overview">Virtual Labs</button>
+              <button type="button" class="filter-pill" data-about="features">Key Features</button>
+              <button type="button" class="filter-pill" data-about="objectives">Objectives</button>
+              <button type="button" class="filter-pill" data-about="philosophy">Philosophy</button>
+            </div>
+            <p id="aboutTabBody" style="font-size:13.5px; color:var(--ink-2); line-height:1.65;">
+              Virtual Labs deliver physical modeling, interactive apparatus simulations, and measured engineering
+              behaviors directly on student workstations without equipment scarcity or setup overhead.
+            </p>
+          </div>
+
+          <div class="card" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; gap:12px; align-items:flex-start;">
               <div id="contactPinIcon" style="color:var(--primary); padding-top:2px;"></div>
               <div>
-                <div style="font-size:14px; font-weight:700;">Campus Address</div>
-                <div style="font-size:13px; color:var(--muted);">Zeal Education Society's Zeal College of Engineering &amp; Research, Survey No. 39, Narhe-Dhayari Road, Narhe, Pune 411041</div>
+                <div style="font-size:13.5px; font-weight:700;">ZCOER Campus Address</div>
+                <div style="font-size:12.5px; color:var(--muted);">Zeal Education Society's Zeal College of Engineering
+                  &amp; Research, Survey No. 39, Narhe-Dhayari Road, Narhe, Pune 411041</div>
               </div>
             </div>
-            <div class="card" style="padding:14px; display:flex; gap:12px; align-items:flex-start;">
+            <div
+              style="display:flex; gap:12px; align-items:flex-start; padding-top:10px; border-top:1px solid var(--border);">
               <div id="contactMailIcon" style="color:var(--primary); padding-top:2px;"></div>
               <div>
-                <div style="font-size:14px; font-weight:700;">Contact</div>
-                <div style="font-size:13px; color:var(--muted);">zcoer@zealeducation.com &middot; +91 020-67206000 / 7558666663</div>
+                <div style="font-size:13.5px; font-weight:700;">Nodal Coordination Contact</div>
+                <div style="font-size:12.5px; color:var(--muted);">zcoer@zealeducation.com &middot; +91 020-67206000 /
+                  7558666663</div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="card" style="padding:24px;">
-          <h3 style="font-size:18px; font-weight:700; margin-bottom:14px;">Nodal Proposal / Workshop Form</h3>
+          <div class="section-eyebrow">Faculty Coordination</div>
+          <h2 style="font-size:19px; font-weight:700; margin-bottom:6px;">Nodal Proposal / Workshop Request</h2>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Log faculty practical proposals or workshop
+            schedules directly to the local ZCOER PC database.</p>
           <form id="nodalContactForm" style="display:flex; flex-direction:column; gap:12px;">
-            <div><label for="ncName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Name</label><input id="ncName" class="input" type="text" required placeholder="Faculty / Coordinator Name" /></div>
-            <div><label for="ncDept" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="ncDept" class="input" type="text" required placeholder="e.g. Mechanical Engineering, ZCOER" /></div>
-            <div><label for="ncEmail" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Email</label><input id="ncEmail" class="input" type="email" required placeholder="name@zealeducation.com" /></div>
-            <div><label for="ncMsg" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Proposal / Message</label><textarea id="ncMsg" class="textarea" rows="3" required placeholder="Experiment idea or workshop date..."></textarea></div>
-            <button type="submit" class="btn btn-primary btn-sm">Save Request</button>
+            <div><label for="ncName"
+                style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Name</label><input
+                id="ncName" class="input" type="text" required placeholder="Faculty / Coordinator Name" /></div>
+            <div><label for="ncDept"
+                style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Department</label><input
+                id="ncDept" class="input" type="text" required placeholder="e.g. Mechanical Engineering, ZCOER" /></div>
+            <div><label for="ncEmail"
+                style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Email</label><input
+                id="ncEmail" class="input" type="email" required placeholder="name@zealeducation.com" /></div>
+            <div><label for="ncMsg"
+                style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Proposal /
+                Message</label><textarea id="ncMsg" class="textarea" rows="3" required
+                placeholder="Experiment idea or workshop date..."></textarea></div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Proposal Request</button>
             <div id="ncStatus" style="display:none; font-size:13px; color:var(--success); font-weight:600;"></div>
           </form>
         </div>
@@ -303,4 +246,5 @@
   <script src="assets/js/core/shell.js"></script>
   <script src="assets/js/pages/home.js"></script>
 </body>
+
 </html>

@@ -1,6 +1,7 @@
 /**
  * ZCOER Virtual Labs — 306 Labs & 2,770 Experiments Directory (labs.html)
- * Renders lazily-populated lab accordions across all 11 National Broad Areas + Bookmarks
+ * Supports IITB-style Paginated National Experiments Table (Show 10/25/50/100)
+ * AND Grouped Collapsible Labs View, Native Interactive Benches, MoE Repos & Bookmarks.
  */
 (function (global) {
   'use strict';
@@ -22,9 +23,12 @@
     let activeSource = params.get('source') || (activeDept ? 'native' : 'vlab');
     if (activeSource === 'iitb') activeSource = 'vlab';
     let activeInst = 'all';
-    let activeLayout = 'cards';
+    let vlabLayout = params.get('layout') === 'cards' ? 'cards' : 'table';
+    let flatLayout = params.get('layout') === 'table' ? 'table' : 'cards';
     let activeStatus = 'all';
     let searchTerm = params.get('q') || '';
+    let pageSize = 25;
+    let currentPage = 1;
 
     const deptPills = document.getElementById('deptPills');
     const instSelect = document.getElementById('instFilterSelect');
@@ -41,7 +45,7 @@
 
     const nativeCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
-    const vlabStats = ZCOER.vlabStats || { labCount: 306, experimentCount: 2770 };
+    const vlabStats = ZCOER.vlabStats || { labCount: 306, experimentCount: 2788 };
 
     function updateTabLabels() {
       const bmCount = ZCOER.storage ? ZCOER.storage.getBookmarks().length : 0;
@@ -54,6 +58,20 @@
       });
     }
 
+    function syncLayoutButtons() {
+      const curLayout = activeSource === 'vlab' ? vlabLayout : flatLayout;
+      const cardBtn = document.querySelector('[data-layout="cards"]');
+      const tblBtn = document.querySelector('[data-layout="table"]');
+      if (cardBtn) {
+        cardBtn.textContent = activeSource === 'vlab' ? 'Grouped Labs' : 'Cards View';
+        cardBtn.classList.toggle('active', curLayout === 'cards');
+      }
+      if (tblBtn) {
+        tblBtn.textContent = activeSource === 'vlab' ? 'Experiments Table' : 'Table View';
+        tblBtn.classList.toggle('active', curLayout === 'table');
+      }
+    }
+
     function renderFilterPills() {
       if (activeSource === 'vlab') {
         const discs = [{ id: 'all', label: `All 11 Disciplines (${vlabStats.labCount})` }].concat(
@@ -63,7 +81,12 @@
           .map((p) => `<button type="button" class="filter-pill ${activeDisc === p.id ? 'active' : ''}" data-disc="${esc(p.id)}">${esc(p.label)}</button>`)
           .join('');
         deptPills.querySelectorAll('[data-disc]').forEach((b) => {
-          b.addEventListener('click', () => { activeDisc = b.getAttribute('data-disc'); renderFilterPills(); render(); });
+          b.addEventListener('click', () => {
+            activeDisc = b.getAttribute('data-disc');
+            currentPage = 1;
+            renderFilterPills();
+            render();
+          });
         });
       } else if (activeSource === 'native' || activeSource === 'local-repo') {
         const curDept = activeDept || 'all';
@@ -84,47 +107,6 @@
       }
     }
 
-    // Builds experiment rows HTML lazily for a given lab object
-    function buildLabBodyHtml(disc, lab, matchingExps) {
-      return `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-          <span style="font-size:12.5px; color:var(--muted);">Launch any experiment inside ZCOER interactive workbench (auto-cached on PC) or view nodal portal.</span>
-          <div style="display:flex; gap:8px;">
-            <a href="lab.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
-            <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Nodal Site ${ZCOER.icon('externalLink', 13)}</a>
-          </div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          ${matchingExps.map((ex, idx) => {
-            const simObj = ZCOER.experiments[ex.simId];
-            const wbHref = `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refUrl=${encodeURIComponent(ex.url)}`;
-            const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
-            return `
-              <div class="exp-row">
-                <div style="min-width:0; flex:1;">
-                  <div style="font-size:13.5px; font-weight:600; color:var(--ink);">
-                    <span class="mono" style="color:var(--muted); margin-right:6px;">${idx + 1}.</span>${esc(ex.name)}
-                  </div>
-                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                    Sim Workbench: <span style="color:var(--primary); font-weight:600;">${esc(simObj ? simObj.title : ex.simId)}</span>
-                  </div>
-                </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; flex-shrink:0; align-items:center;">
-                  <button type="button" class="icon-btn pin-exp-btn" style="width:32px; height:32px; color:${pinned ? 'var(--primary)' : 'var(--muted)'};"
-                    data-pin-id="${esc(ex.id)}" data-pin-title="${esc(ex.name)}" data-pin-sub="${esc(lab.name + ' · ' + lab.pic)}" data-pin-href="${esc(wbHref)}" title="Bookmark experiment">
-                    ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 14)}
-                  </button>
-                  ${ex.localRepo ? `<a href="lab.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Local MoE</a>` : ''}
-                  <a href="${wbHref}" class="btn btn-primary btn-sm">Run Sim ${ZCOER.icon('arrowRight', 13)}</a>
-                  <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Official Virtual Labs Page">${ZCOER.icon('externalLink', 13)}</a>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
     function wirePinButtons(containerEl) {
       containerEl.querySelectorAll('.pin-exp-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -142,12 +124,202 @@
       });
     }
 
+    function buildLabBodyHtml(disc, lab, matchingExps) {
+      return `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+          <span style="font-size:12.5px; color:var(--muted);">PIC: <strong style="color:var(--ink);">${esc(lab.pic)}</strong> &middot; Launch inside ZCOER interactive workbench (offline-ready) or open official portal.</span>
+          <div style="display:flex; gap:8px;">
+            <a href="lab.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
+            <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Nodal Site ${ZCOER.icon('externalLink', 13)}</a>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          ${matchingExps.map((ex, idx) => {
+            const simObj = ZCOER.experiments[ex.simId];
+            const wbHref = `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+            const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
+            return `
+              <div class="exp-row">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:13.5px; font-weight:600; color:var(--ink);">
+                    <span class="mono" style="color:var(--muted); margin-right:6px;">${idx + 1}.</span>${esc(ex.name)}
+                  </div>
+                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+                    Sim Workbench: <span style="color:var(--primary); font-weight:600;">${esc(simObj ? simObj.title : ex.simId)}</span>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; flex-shrink:0; align-items:center;">
+                  <button type="button" class="icon-btn pin-exp-btn" style="width:32px; height:32px; color:${pinned ? 'var(--primary)' : 'var(--muted)'};"
+                    data-pin-id="${esc(ex.id)}" data-pin-title="${esc(ex.name)}" data-pin-sub="${esc(lab.name + ' · ' + lab.pic)}" data-pin-href="${esc(wbHref)}" title="Bookmark experiment" aria-label="Bookmark experiment">
+                    ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 14)}
+                  </button>
+                  ${ex.localRepo ? `<a href="lab.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Local MoE</a>` : ''}
+                  <a href="${wbHref}" class="btn btn-primary btn-sm">Run Sim ${ZCOER.icon('arrowRight', 13)}</a>
+                  <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Official Virtual Labs Page" aria-label="Official Virtual Labs Page">${ZCOER.icon('externalLink', 13)}</a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function buildPageButtons(cur, total) {
+      if (total <= 1) return '';
+      const pages = new Set([1, total, cur - 1, cur, cur + 1]);
+      if (cur <= 3) { pages.add(2); pages.add(3); pages.add(4); }
+      if (cur >= total - 2) { pages.add(total - 1); pages.add(total - 2); }
+      const sorted = Array.from(pages).filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
+
+      let html = `<button type="button" class="btn btn-secondary btn-sm" data-page="${cur - 1}" ${cur <= 1 ? 'disabled' : ''}>Previous</button>`;
+      let prev = 0;
+      for (const n of sorted) {
+        if (prev && n - prev > 1) html += `<span style="padding:0 4px; color:var(--muted); font-size:12px;">&hellip;</span>`;
+        html += `<button type="button" class="btn ${n === cur ? 'btn-primary' : 'btn-secondary'} btn-sm tnum" data-page="${n}">${n}</button>`;
+        prev = n;
+      }
+      html += `<button type="button" class="btn btn-secondary btn-sm" data-page="${cur + 1}" ${cur >= total ? 'disabled' : ''}>Next</button>`;
+      return html;
+    }
+
     const labRegistry = new Map();
 
     function renderVlabDirectory() {
       const q = searchTerm.trim().toLowerCase();
       const instQ = activeInst === 'all' ? '' : activeInst.toLowerCase();
       const catalog = (ZCOER.vlabCatalog || []).filter((d) => activeDisc === 'all' || d.id === activeDisc);
+
+      const discTitleObj = (ZCOER.vlabCatalog || []).find((d) => d.id === activeDisc);
+      heading.textContent = discTitleObj
+        ? `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)`
+        : `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`;
+
+      if (vlabLayout === 'table') {
+        const flatExps = [];
+        const matchedLabSet = new Set();
+        for (const disc of catalog) {
+          for (const lab of disc.labs) {
+            if (instQ && !lab.pic.toLowerCase().includes(instQ)) continue;
+            const labOrPicMatches = !q || lab.name.toLowerCase().includes(q) || lab.pic.toLowerCase().includes(q) || disc.name.toLowerCase().includes(q);
+            for (const ex of lab.experiments) {
+              if (labOrPicMatches || ex.name.toLowerCase().includes(q)) {
+                matchedLabSet.add(lab.id);
+                flatExps.push({ disc, lab, ex });
+              }
+            }
+          }
+        }
+
+        countBadge.textContent = `${matchedLabSet.size} labs · ${flatExps.length.toLocaleString()} experiments`;
+
+        if (!flatExps.length) {
+          outputHost.innerHTML = `<div class="card" style="padding:28px; text-align:center; color:var(--muted);">
+            <p style="margin-bottom:12px;">No labs or experiments match the active search or institute filter.</p>
+            <button id="resetVlabFiltersBtn" type="button" class="btn btn-secondary btn-sm">Reset Filters</button>
+          </div>`;
+          const rst = document.getElementById('resetVlabFiltersBtn');
+          if (rst) rst.addEventListener('click', () => { activeDisc = 'all'; activeInst = 'all'; searchTerm = ''; currentPage = 1; if (searchInput) searchInput.value = ''; if (instSelect) instSelect.value = 'all'; renderFilterPills(); render(); });
+          return;
+        }
+
+        const totalPages = Math.max(1, Math.ceil(flatExps.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const startIdx = (currentPage - 1) * pageSize;
+        const slice = flatExps.slice(startIdx, startIdx + pageSize);
+        const startShow = startIdx + 1;
+        const endShow = startIdx + slice.length;
+
+        outputHost.innerHTML = `
+          <div class="card" style="overflow:hidden;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid var(--border); background:var(--bg-subtle); flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2);">
+                <label for="vlabPageSizeSelect" style="font-weight:600;">Show</label>
+                <select id="vlabPageSizeSelect" class="select tnum" style="width:auto; min-width:74px; padding:4px 8px;" aria-label="Show entries per page">
+                  ${[10, 25, 50, 100].map((n) => `<option value="${n}" ${pageSize === n ? 'selected' : ''}>${n}</option>`).join('')}
+                </select>
+                <span>entries</span>
+              </div>
+              <div class="tnum" style="font-size:12.5px; color:var(--muted); font-weight:500;">
+                Showing <strong>${startShow.toLocaleString()}</strong> to <strong>${endShow.toLocaleString()}</strong> of <strong>${flatExps.length.toLocaleString()}</strong> experiments
+              </div>
+            </div>
+
+            <div class="table-wrap" style="border:none; border-radius:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:17%;">Discipline</th>
+                    <th style="width:23%;">Lab</th>
+                    <th style="width:33%;">Experiment</th>
+                    <th style="width:13%;">PIC</th>
+                    <th style="width:14%;">Workbench</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${slice.map(({ disc, lab, ex }) => {
+                    const wbHref = ex.localRepo
+                      ? `lab.html?repo=${encodeURIComponent(ex.localRepo)}`
+                      : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+                    const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
+                    return `
+                      <tr>
+                        <td>
+                          <a href="labs.html?disc=${encodeURIComponent(disc.id)}" class="badge badge-primary" style="white-space:normal; text-align:left; line-height:1.3;">${esc(disc.name)}</a>
+                        </td>
+                        <td>
+                          <div style="font-weight:600; color:var(--ink);">${esc(lab.name)}</div>
+                          <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" style="font-size:11.5px; color:var(--muted); display:inline-flex; align-items:center; gap:3px; margin-top:2px;">Official Lab ${ZCOER.icon('externalLink', 11)}</a>
+                        </td>
+                        <td>
+                          <a href="${wbHref}" style="font-weight:600; color:var(--primary); display:inline-block; line-height:1.4;">${esc(ex.name)}</a>
+                        </td>
+                        <td>
+                          <span class="badge" style="white-space:nowrap;">${esc(lab.pic)}</span>
+                        </td>
+                        <td>
+                          <div style="display:flex; align-items:center; gap:5px;">
+                            <button type="button" class="icon-btn pin-exp-btn" style="width:30px; height:30px; color:${pinned ? 'var(--primary)' : 'var(--muted)'};"
+                              data-pin-id="${esc(ex.id)}" data-pin-title="${esc(ex.name)}" data-pin-sub="${esc(lab.name + ' · ' + lab.pic)}" data-pin-href="${esc(wbHref)}" title="Bookmark experiment" aria-label="Bookmark experiment">
+                              ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 13)}
+                            </button>
+                            <a href="${wbHref}" class="btn btn-primary btn-sm">Launch</a>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-top:1px solid var(--border); background:var(--bg-subtle); flex-wrap:wrap;">
+              <div class="tnum" style="font-size:12.5px; color:var(--muted);">Page <strong>${currentPage}</strong> of <strong>${totalPages}</strong></div>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">${buildPageButtons(currentPage, totalPages)}</div>
+            </div>
+          </div>
+        `;
+
+        wirePinButtons(outputHost);
+        const psSelect = document.getElementById('vlabPageSizeSelect');
+        if (psSelect) {
+          psSelect.addEventListener('change', (e) => {
+            pageSize = Number(e.target.value) || 25;
+            currentPage = 1;
+            renderVlabDirectory();
+          });
+        }
+        outputHost.querySelectorAll('[data-page]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = Number(btn.getAttribute('data-page'));
+            if (p >= 1 && p <= totalPages && p !== currentPage) {
+              currentPage = p;
+              renderVlabDirectory();
+              outputHost.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+        return;
+      }
 
       labRegistry.clear();
       let totalMatchedLabs = 0;
@@ -172,7 +344,7 @@
                 <div style="display:flex; align-items:center; gap:12px; min-width:0;">
                   <span class="lab-acc-chev">${ZCOER.icon('chevronRight', 18)}</span>
                   <div style="min-width:0;">
-                    <div style="font-size:15px; font-weight:700; color:var(--ink);">${esc(lab.name)}</div>
+                    <div style="font-size:14.5px; font-weight:700; color:var(--ink);">${esc(lab.name)}</div>
                     <div style="font-size:12px; color:var(--muted); margin-top:2px;">
                       Coordinator: <strong>${esc(lab.pic)}</strong> &middot; ${matchingExps.length} of ${lab.experiments.length} experiments
                     </div>
@@ -205,8 +377,6 @@
         `;
       }).filter(Boolean).join('');
 
-      const discTitleObj = (ZCOER.vlabCatalog || []).find((d) => d.id === activeDisc);
-      heading.textContent = discTitleObj ? `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)` : `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`;
       countBadge.textContent = `${totalMatchedLabs} labs · ${totalMatchedExps.toLocaleString()} experiments`;
 
       if (!sectionsHtml) {
@@ -247,11 +417,11 @@
         outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">No bookmarked experiments yet. Click any Bookmark icon inside the directory or Lab Workbench to pin labs for quick access.</div>';
         return;
       }
-      outputHost.innerHTML = `<div class="grid-3 reveal-stagger">${bms.map((b) => `
+      outputHost.innerHTML = `<div class="grid-3">${bms.map((b) => `
         <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
           <div>
             <span class="badge badge-primary">${ZCOER.icon('bookmarkFilled', 12)} Pinned</span>
-            <h3 style="font-size:15.5px; font-weight:700; margin:10px 0 4px;">${esc(b.title)}</h3>
+            <h3 style="font-size:15px; font-weight:700; margin:10px 0 4px;">${esc(b.title)}</h3>
             <p style="font-size:12.5px; color:var(--muted);">${esc(b.subtitle || '')}</p>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
@@ -326,7 +496,7 @@
         const data = await resp.json();
         const items = data.items || [];
         countBadge.textContent = `${items.length} GitHub results`;
-        outputHost.innerHTML = `<div class="grid-3 reveal-stagger">${items.map((r) => `
+        outputHost.innerHTML = `<div class="grid-3">${items.map((r) => `
           <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div>
               <div style="display:flex; justify-content:space-between; gap:8px;">
@@ -334,7 +504,7 @@
                 <span class="badge badge-primary">${r.stargazers_count} stars</span>
               </div>
               <h3 class="mono" style="font-size:15px; font-weight:700; margin:10px 0 6px;">${esc(r.name)}</h3>
-              <p style="font-size:13px; color:var(--muted);">${esc(r.description || 'MoE Virtual Labs public repo')}</p>
+              <p class="line-clamp-2" style="font-size:13px; color:var(--muted);">${esc(r.description || 'MoE Virtual Labs public repo')}</p>
             </div>
             <div style="display:flex; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
               <a href="${esc(r.html_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
@@ -351,10 +521,11 @@
 
     function render() {
       updateTabLabels();
+      syncLayoutButtons();
       liveRow.style.display = activeSource === 'github-live' ? 'flex' : 'none';
       if (instSelect) instSelect.style.display = activeSource === 'vlab' ? 'inline-block' : 'none';
       if (statusWrap) statusWrap.style.display = activeSource === 'native' ? 'flex' : 'none';
-      if (layoutWrap) layoutWrap.style.display = (activeSource === 'native' || activeSource === 'local-repo') ? 'flex' : 'none';
+      if (layoutWrap) layoutWrap.style.display = (activeSource === 'vlab' || activeSource === 'native' || activeSource === 'local-repo') ? 'flex' : 'none';
 
       if (activeSource === 'github-live') { runLiveGithubSearch(); return; }
       if (activeSource === 'vlab') { renderVlabDirectory(); return; }
@@ -381,7 +552,7 @@
         return;
       }
 
-      if (activeLayout === 'table') {
+      if (flatLayout === 'table') {
         outputHost.innerHTML = `
           <div class="card" style="padding:0; overflow:hidden;">
             <div class="table-wrap" style="border:none; border-radius:0;">
@@ -407,7 +578,7 @@
           </div>
         `;
       } else {
-        outputHost.innerHTML = `<div class="grid-3 reveal-stagger">${rows.map((r) => `
+        outputHost.innerHTML = `<div class="grid-3">${rows.map((r) => `
           <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -417,8 +588,8 @@
                   ${r.completed ? `<span class="badge badge-success">${ZCOER.icon('check', 11)} Completed</span>` : ''}
                 </div>
               </div>
-              <h3 style="font-size:16px; font-weight:700; margin:10px 0 6px;">${esc(r.title)}</h3>
-              <p style="font-size:13px; color:var(--muted);">${esc(r.aim)}</p>
+              <h3 style="font-size:15px; font-weight:700; margin:10px 0 6px; color:var(--ink);">${esc(r.title)}</h3>
+              <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(r.aim)}</p>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
               <span style="font-size:12px; color:var(--muted);">${esc(r.discipline)}</span>
@@ -435,6 +606,7 @@
         document.querySelectorAll('[data-src]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         activeSource = btn.getAttribute('data-src');
+        currentPage = 1;
         renderFilterPills();
         render();
       });
@@ -442,9 +614,10 @@
 
     document.querySelectorAll('[data-layout]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-layout]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeLayout = btn.getAttribute('data-layout');
+        const nextLayout = btn.getAttribute('data-layout');
+        if (activeSource === 'vlab') vlabLayout = nextLayout;
+        else flatLayout = nextLayout;
+        currentPage = 1;
         render();
       });
     });
@@ -458,8 +631,8 @@
       });
     });
 
-    if (instSelect) instSelect.addEventListener('change', (e) => { activeInst = e.target.value; render(); });
-    searchInput.addEventListener('input', (e) => { searchTerm = e.target.value; render(); });
+    if (instSelect) instSelect.addEventListener('change', (e) => { activeInst = e.target.value; currentPage = 1; render(); });
+    searchInput.addEventListener('input', (e) => { searchTerm = e.target.value; currentPage = 1; render(); });
     document.getElementById('liveGithubBtn').addEventListener('click', runLiveGithubSearch);
     liveInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runLiveGithubSearch(); });
 
