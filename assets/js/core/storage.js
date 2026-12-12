@@ -13,6 +13,8 @@
     completed: {},
     observations: {},
     notes: {},
+    results: {},
+    stepChecks: {},
     feedback: [],
     bookmarks: {},
     recent: []
@@ -47,6 +49,8 @@
         completed: p.completed || {},
         observations: p.observations || {},
         notes: p.notes || {},
+        results: p.results || {},
+        stepChecks: p.stepChecks || {},
         feedback: Array.isArray(p.feedback) ? p.feedback : [],
         bookmarks: p.bookmarks || {},
         recent: Array.isArray(p.recent) ? p.recent : []
@@ -54,7 +58,7 @@
     } catch (e) {
       return {
         profile: mergeUserProfile(Object.assign({}, DEFAULT_STATE.profile)),
-        completed: {}, observations: {}, notes: {}, feedback: [], bookmarks: {}, recent: []
+        completed: {}, observations: {}, notes: {}, results: {}, stepChecks: {}, feedback: [], bookmarks: {}, recent: []
       };
     }
   }
@@ -84,10 +88,39 @@
       s.observations[expId] = [];
       save(s);
     },
+    removeObservation: function (expId, index) {
+      const s = load();
+      const rows = s.observations[expId];
+      if (Array.isArray(rows) && index >= 0 && index < rows.length) {
+        rows.splice(index, 1);
+        save(s);
+      }
+      return s.observations[expId] || [];
+    },
     getNote: function (expId) { return load().notes[expId] || ''; },
     setNote: function (expId, txt) {
       const s = load();
       s.notes[expId] = txt;
+      save(s);
+    },
+    getResult: function (expId) { return load().results[expId] || ''; },
+    setResult: function (expId, txt) {
+      const s = load();
+      s.results[expId] = txt;
+      save(s);
+    },
+    getStepChecks: function (expId) { return load().stepChecks[expId] || {}; },
+    toggleStepCheck: function (expId, key) {
+      const s = load();
+      if (!s.stepChecks[expId]) s.stepChecks[expId] = {};
+      if (s.stepChecks[expId][key]) delete s.stepChecks[expId][key];
+      else s.stepChecks[expId][key] = true;
+      save(s);
+      return s.stepChecks[expId];
+    },
+    resetStepChecks: function (expId) {
+      const s = load();
+      delete s.stepChecks[expId];
       save(s);
     },
     isCompleted: function (expId) { return Boolean(load().completed[expId]); },
@@ -127,6 +160,9 @@
       save(s);
       return s.feedback;
     },
+    getFeedbackFor: function (expId) {
+      return (load().feedback || []).filter((f) => f && f.expId === expId);
+    },
     importState: function (nextState) {
       if (!nextState || typeof nextState !== 'object') return;
       save({
@@ -134,6 +170,8 @@
         completed: nextState.completed || {},
         observations: nextState.observations || {},
         notes: nextState.notes || {},
+        results: nextState.results || {},
+        stepChecks: nextState.stepChecks || {},
         feedback: Array.isArray(nextState.feedback) ? nextState.feedback : [],
         bookmarks: nextState.bookmarks || {},
         recent: Array.isArray(nextState.recent) ? nextState.recent : []

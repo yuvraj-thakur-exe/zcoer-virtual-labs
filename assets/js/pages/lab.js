@@ -1,6 +1,6 @@
 /**
  * ZCOER Virtual Labs — Phase-3 Studio Workbench Controller (lab.html)
- * Strictly quiz-free; supports Native HiDPI Simulators & Cloned MoE Repos.
+ * Strictly quiz-free; supports Native HiDPI Simulators, Cloned MoE Repos, and Mirrored Labs.
  */
 (function (global) {
   'use strict';
@@ -72,6 +72,314 @@
     }
   };
 
+  function stripLeadingBreadcrumb(text, expTitle, labName, discName) {
+    let out = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!out) return '';
+    const prefixes = [discName, labName, expTitle]
+      .filter(Boolean)
+      .map((s) => s.replace(/\s*\([^)]*\)\s*/g, '').trim())
+      .filter((s) => s.length >= 4);
+    for (const p of prefixes) {
+      if (out.toLowerCase().startsWith(p.toLowerCase())) {
+        out = out.slice(p.length).replace(/^[\s:\-·–>]+/, '').trim();
+      }
+    }
+    // Trim repeated short prefix like "Biotechnology and Biomedical Engineering Bioinformatics..."
+    if (expTitle && out.toLowerCase().indexOf(expTitle.toLowerCase()) > 0 && out.toLowerCase().indexOf(expTitle.toLowerCase()) < 140) {
+      const idx = out.toLowerCase().indexOf(expTitle.toLowerCase()) + expTitle.length;
+      if (out.length - idx > 45) out = out.slice(idx).replace(/^[\s:\-·–>]+/, '').trim();
+    }
+    return out;
+  }
+
+  function formatProseToHtml(rawText, escFn, ctx) {
+    const cleaned = stripLeadingBreadcrumb(rawText, ctx && ctx.title, ctx && ctx.lab, ctx && ctx.disc);
+    if (!cleaned) return '';
+
+    const parts = [];
+    const bulletSplit = cleaned.split(/\s*[•●]\s+/);
+    const introBlock = bulletSplit[0] || '';
+    const bullets = bulletSplit.slice(1).map((b) => b.trim()).filter((b) => b.length > 4);
+
+    if (introBlock) {
+      const marked = introBlock.replace(
+        /\b(Learning Objectives|Introduction|Working Principle|Theoretical Background|Applications of [^:]+|Applications|Advantages|Observations|Formula|Principle)\s*:?/g,
+        '\n\n$1: '
+      );
+      const rawParas = marked.split(/\n{2,}/);
+      rawParas.forEach((rp) => {
+        const sents = rp.trim().match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [rp.trim()];
+        for (let i = 0; i < sents.length; i += 3) {
+          const chunk = sents.slice(i, i + 3).join(' ').replace(/\s+/g, ' ').trim();
+          if (chunk) parts.push(`<p style="margin-bottom:10px; line-height:1.7;">${escFn(chunk)}</p>`);
+        }
+      });
+    }
+
+    if (bullets.length) {
+      parts.push(`<ul style="margin:8px 0 12px; padding-left:20px;">${bullets.map((b) => `<li style="margin-bottom:5px;">${escFn(b)}</li>`).join('')}</ul>`);
+    }
+    return parts.join('');
+  }
+
+  function decodeHtmlEntities(s) {
+    return String(s || '')
+      .replace(/&emsp;|&ensp;|&thinsp;|&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;|&apos;/gi, "'")
+      .replace(/&ndash;/gi, '–')
+      .replace(/&mdash;/gi, '—')
+      .replace(/&deg;/gi, '°')
+      .replace(/&times;/gi, '×')
+      .replace(/&plusmn;/gi, '±')
+      .replace(/&Omega;/g, 'Ω')
+      .replace(/&pi;/gi, 'π')
+      .replace(/&mu;/gi, 'μ')
+      .replace(/&lambda;/gi, 'λ')
+      .replace(/&#(\d+);/g, (_, n) => {
+        const c = Number(n);
+        return Number.isFinite(c) && c > 31 && c < 65535 ? String.fromCharCode(c) : ' ';
+      });
+  }
+
+  function formatLatexFragment(tex) {
+    return String(tex || '')
+      .replace(/\\_/g, '_')
+      .replace(/~/g, ' ')
+      .replace(/\\text\{([^}]*)\}/g, '$1')
+      .replace(/\\mathrm\{([^}]*)\}/g, '$1')
+      .replace(/\\mathbf\{([^}]*)\}/g, '$1')
+      .replace(/\\left|\\right/g, '')
+      .replace(/\\quad|\\qquad/g, '  ')
+      .replace(/\\sum_?\{?([^}]*)\}?(\^\{?([^}]*)\}?)?/g, (_, sub, _supAll, sup) => `Σ${sub ? `(${sub}${sup ? `..${sup}` : ''})` : ''}`)
+      .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+      .replace(/\\sqrt\{([^}]*)\}/g, '√($1)')
+      .replace(/\\infty/g, '∞')
+      .replace(/\\pi/g, 'π')
+      .replace(/\\theta/g, 'θ')
+      .replace(/\\lambda/g, 'λ')
+      .replace(/\\mu/g, 'μ')
+      .replace(/\\sigma/g, 'σ')
+      .replace(/\\Sigma/g, 'Σ')
+      .replace(/\\delta/g, 'δ')
+      .replace(/\\Delta/g, 'Δ')
+      .replace(/\\Omega/g, 'Ω')
+      .replace(/\\omega/g, 'ω')
+      .replace(/\\alpha/g, 'α')
+      .replace(/\\beta/g, 'β')
+      .replace(/\\gamma/g, 'γ')
+      .replace(/\\cdot/g, '·')
+      .replace(/\\times/g, '×')
+      .replace(/\\pm/g, '±')
+      .replace(/\\oplus/g, '⊕')
+      .replace(/\\le/g, '≤')
+      .replace(/\\ge/g, '≥')
+      .replace(/\\approx/g, '≈')
+      .replace(/\\neq/g, '≠')
+      .replace(/\\rightarrow|\\to/g, '→')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function convertRepoMarkdownToHtml(rawMd, repoName, escFn) {
+    let s = String(rawMd || '')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/\r\n/g, '\n')
+      .trim();
+    if (!s) return '';
+
+    const repoBase = `/repos/experiments/${encodeURIComponent(repoName)}`;
+    const htmlBlocks = [];
+    const stash = (html) => {
+      const token = `@@ZBLOCK_${htmlBlocks.length}@@`;
+      htmlBlocks.push(html);
+      return token;
+    };
+
+    // Rewrite HTML <img src="..."> relative paths safely
+    s = s.replace(/<img\b([^>]*?)\bsrc\s*=\s*["']([^"']+)["']([^>]*)>/gi, (_, pre, src, post) => {
+      const cleanSrc = src.trim().replace(/^\.\//, '');
+      const fullSrc = /^https?:|^\//i.test(cleanSrc) ? cleanSrc : `${repoBase}/${cleanSrc}`;
+      return stash(`<img src="${escFn(fullSrc)}" class="ws-theory-img" alt="Experiment diagram" onerror="this.style.display='none'" />`);
+    });
+
+    // Convert Markdown images ![alt](path)
+    s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+      const cleanSrc = src.trim().replace(/^\.\//, '');
+      const fullSrc = /^https?:|^\//i.test(cleanSrc) ? cleanSrc : `${repoBase}/${cleanSrc}`;
+      return stash(`<img src="${escFn(fullSrc)}" class="ws-theory-img" alt="${escFn(alt || 'Diagram')}" onerror="this.style.display='none'" />`);
+    });
+
+    // Stash block math $$...$$ and inline $...$
+    s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => stash(`<div class="formula-box">${escFn(formatLatexFragment(tex))}</div>`));
+    s = s.replace(/\$([^$\n]{1,160})\$/g, (_, tex) => stash(`<span class="math-tex">${escFn(formatLatexFragment(tex))}</span>`));
+
+    // Convert safe raw HTML tags if markdown embeds them (<p>, <h1-6>, <br>, <center>, <ul>, <ol>, <li>, <table>...)
+    s = s.replace(/<\/?(?:center|div|justify|span|font)[^>]*>/gi, '\n')
+      .replace(/<\/?br\s*\/?>/gi, '\n')
+      .replace(/<(h[1-4]|p|strong|b|em|i|sub|sup|ul|ol|li|table|thead|tbody|tr|th|td)\b[^>]*>/gi, (_, tag) => `@@OT_${tag.toLowerCase()}@@`)
+      .replace(/<\/(h[1-4]|p|strong|b|em|i|sub|sup|ul|ol|li|table|thead|tbody|tr|th|td)>/gi, (_, tag) => `@@CT_${tag.toLowerCase()}@@`);
+    s = decodeHtmlEntities(s);
+
+    const lines = s.split('\n');
+    const out = [];
+    let listOpen = null;
+    const closeList = () => {
+      if (listOpen) { out.push(`</${listOpen}>`); listOpen = null; }
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) { closeList(); continue; }
+      const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+      if (hMatch) {
+        closeList();
+        const lvl = Math.min(4, Math.max(2, hMatch[1].length + 1));
+        out.push(`<h${lvl}>${escFn(hMatch[2])}</h${lvl}>`);
+        continue;
+      }
+      const ulMatch = line.match(/^[-*]\s+(.+)$/);
+      if (ulMatch) {
+        if (listOpen !== 'ul') { closeList(); out.push('<ul>'); listOpen = 'ul'; }
+        out.push(`<li>${escFn(ulMatch[1])}</li>`);
+        continue;
+      }
+      const olMatch = line.match(/^\d+[.)]\s+(.+)$/);
+      if (olMatch) {
+        if (listOpen !== 'ol') { closeList(); out.push('<ol>'); listOpen = 'ol'; }
+        out.push(`<li>${escFn(olMatch[1])}</li>`);
+        continue;
+      }
+      closeList();
+      if (/^@@ZBLOCK_\d+@@$/.test(line)) out.push(line);
+      else if (/^@@(?:OT|CT)_/.test(line)) out.push(escFn(line));
+      else out.push(`<p>${escFn(line)}</p>`);
+    }
+    closeList();
+
+    return out.join('\n')
+      .replace(/@@OT_(h[1-4]|p|strong|b|em|i|sub|sup|ul|ol|li|table|thead|tbody|tr|th|td)@@/g, '<$1>')
+      .replace(/@@CT_(h[1-4]|p|strong|b|em|i|sub|sup|ul|ol|li|table|thead|tbody|tr|th|td)@@/g, '</$1>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="mono">$1</code>')
+      .replace(/@@ZBLOCK_(\d+)@@/g, (_, idx) => htmlBlocks[Number(idx)] || '');
+  }
+
+  function parseRepoPlainSteps(mdText) {
+    const cleaned = decodeHtmlEntities(
+      String(mdText || '')
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<\/?br\s*\/?>/gi, '\n')
+        .replace(/<\/(li|p|h[1-6])>/gi, '\n')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\$\$([^$]+)\$\$/g, (_, tex) => formatLatexFragment(tex))
+        .replace(/\$([^$\n]+)\$/g, (_, tex) => formatLatexFragment(tex))
+    );
+    const steps = [];
+    for (const rawLine of cleaned.split(/\r?\n/)) {
+      const l = rawLine.replace(/^\s*(?:\d+[.)]|[-*])\s*/, '').replace(/\s+/g, ' ').trim();
+      if (l.length < 10 || /^the procedure to /i.test(l) || /^step[- ]by[- ]step/i.test(l)) continue;
+      steps.push(l);
+      if (steps.length >= 12) break;
+    }
+    return steps;
+  }
+
+  function parseRepoReferences(mdText) {
+    const cleaned = String(mdText || '')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/(li|p|div)>/gi, '\n')
+      .replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, url, lbl) => `${lbl.replace(/<[^>]+>/g, '').trim()} (${url})`)
+      .replace(/<[^>]+>/g, ' ');
+    const items = [];
+    for (const line of cleaned.split(/\r?\n/)) {
+      const clean = line.replace(/^\s*(?:\d+[.)]|[-*])\s*/, '').replace(/\s+/g, ' ').trim();
+      if (clean.length >= 6) items.push(clean);
+    }
+    return items;
+  }
+
+  function deriveObjectives(exp) {
+    if (Array.isArray(exp.objectives) && exp.objectives.length) return exp.objectives;
+    return [
+      `Understand the fundamental governing principle behind "${exp.title}".`,
+      `Configure apparatus variables interactively inside the simulation and verify predicted behavior.`,
+      `Record 3 or more quantitative trial observations, compute statistics, and export a formatted ZCOER Lab Report.`
+    ];
+  }
+
+  function deriveApparatus(exp) {
+    if (Array.isArray(exp.apparatus) && exp.apparatus.length) return exp.apparatus;
+    if (exp.isLocalRepo) {
+      return [
+        `Interactive Simulator Package (${exp.institute})`,
+        'Calibrated On-Screen Instrument Sliders & Controls',
+        'ZCOER PC Observation Recorder & Report Generator'
+      ];
+    }
+    if (exp.hasOfficialSim) {
+      return [
+        `Official ${exp.labName} Simulation Apparatus`,
+        `Offline Analytical Bench (${exp.matchedEngineTitle || exp.title})`,
+        'Observation Recorder & Statistical CSV Exporter'
+      ];
+    }
+    return [
+      `HiDPI Interactive Workbench (${exp.title})`,
+      'Real-Time Parameter Sliders & Waveform / Chart Scope',
+      'Local PC Observation Logger & HTML/PDF Report Printer'
+    ];
+  }
+
+  function computeObservationStats(observations) {
+    if (!Array.isArray(observations) || observations.length < 1) return [];
+    const cols = Object.keys(observations[0]).filter((c) => !/^(recordedAt|parameter|note|status)$/i.test(c));
+    const stats = [];
+    for (const col of cols) {
+      const nums = [];
+      for (const r of observations) {
+        const raw = r[col];
+        if (typeof raw === 'number' && Number.isFinite(raw)) nums.push(raw);
+        else if (typeof raw === 'string') {
+          const m = raw.trim().match(/^[-+]?\d+(?:\.\d+)?$/);
+          if (m) nums.push(Number(m[0]));
+        }
+      }
+      if (nums.length >= 1) {
+        const sum = nums.reduce((a, b) => a + b, 0);
+        const fmt = (n) => Number.isInteger(n) ? String(n) : n.toFixed(3).replace(/\.?0+$/, '');
+        stats.push({
+          col,
+          count: nums.length,
+          min: fmt(Math.min(...nums)),
+          max: fmt(Math.max(...nums)),
+          mean: fmt(sum / nums.length)
+        });
+      }
+      if (stats.length >= 4) break;
+    }
+    return stats;
+  }
+
+  function linkifyReferenceItem(item, escFn) {
+    const s = String(item || '').trim();
+    if (!s) return '';
+    // Handle pre-built trusted reference anchor objects { label, url }
+    if (typeof item === 'object' && item.url) {
+      return `<a href="${escFn(item.url)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">${escFn(item.label || item.url)}</a>`;
+    }
+    const mdLink = s.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    if (mdLink) {
+      return `<a href="${escFn(mdLink[2])}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">${escFn(mdLink[1])}</a>`;
+    }
+    const urlRe = /(https?:\/\/[^\s)<>]+)/g;
+    if (!urlRe.test(s)) return escFn(s);
+    return escFn(s).replace(/(https?:\/\/[^\s)<>]+)/g, (u) => `<a href="${u}" target="_blank" rel="noopener" style="color:var(--primary); word-break:break-all;">${u}</a>`);
+  }
+
   function findLabDetails(refMeta) {
     const detailsMap = ZCOER.vlabLabDetails || {};
     if (refMeta.labId && detailsMap[refMeta.labId]) return detailsMap[refMeta.labId];
@@ -120,21 +428,34 @@
     const expSummary = opts.expSummary || '';
     const labIntro = opts.labIntro || '';
     const labObj = opts.labObjective || '';
+    const ctx = { title: displayTitle, lab, disc: discName };
 
     const officialTheoryHtml = mirroredTheory
-      ? `<div style="margin:12px 0; padding:14px 16px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Experiment Theory (${safe(pic)}):</strong><p style="margin-top:8px; margin-bottom:0; white-space:pre-line;">${safe(mirroredTheory)}</p></div>`
+      ? `<div style="margin:12px 0; padding:16px 18px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); margin-bottom:8px;">Downloaded Experiment Theory (${safe(pic)})</div>
+          ${formatProseToHtml(mirroredTheory, safe, ctx)}
+        </div>`
       : '';
     const officialExpHtml = !mirroredTheory && expSummary
-      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Experiment Overview (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(expSummary)}</p></div>`
+      ? `<div style="margin:12px 0; padding:14px 16px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);">
+          <strong style="color:var(--ink);">Downloaded Experiment Overview (${safe(pic)}):</strong>
+          ${formatProseToHtml(expSummary, safe, ctx)}
+        </div>`
       : '';
     const officialIntroHtml = labIntro
-      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--bg-subtle);"><strong style="color:var(--ink);">Downloaded Lab Introduction (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labIntro)}</p></div>`
+      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--bg-subtle);">
+          <strong style="color:var(--ink);">Lab Overview (${safe(pic)}):</strong>
+          <p style="margin-top:6px; margin-bottom:0;">${safe(labIntro)}</p>
+        </div>`
       : '';
     const officialObjHtml = labObj
-      ? `<div style="margin:10px 0 12px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Learning Objective:</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labObj)}</p></div>`
+      ? `<div style="margin:10px 0 12px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--surface);">
+          <strong style="color:var(--ink);">Module Learning Objective:</strong>
+          <p style="margin-top:6px; margin-bottom:0;">${safe(labObj)}</p>
+        </div>`
       : '';
     const refLinkHtml = refUrl
-      ? `<p style="margin-top:8px;"><a href="${safe(refUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Official ${safe(pic)} Experiment Portal</a></p>`
+      ? `<p style="margin-top:10px;"><a href="${safe(refUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Official ${safe(pic)} Experiment Portal ${ZCOER.icon('externalLink', 13)}</a></p>`
       : '';
 
     return `
@@ -148,7 +469,7 @@
       ${officialIntroHtml}
       ${officialObjHtml}
       ${refLinkHtml}
-      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
       <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">Analytical Engine Reference (${safe(baseExp.title)})</div>
       ${baseExp.theory}
     `;
@@ -180,6 +501,16 @@
       labObjective: (labDetails && labDetails.objective) || ''
     };
 
+    const rawAim = (expDetails && expDetails.summary)
+      ? stripLeadingBreadcrumb(expDetails.summary, displayTitle, lab, discName)
+      : ((labDetails && labDetails.objective)
+        ? `${labDetails.objective} (Practical: "${displayTitle}" — ${lab || baseExp.labName}, ${pic}).`
+        : `To study and verify "${displayTitle}" under ${lab || baseExp.labName} (${pic})${discName ? ` — ${discName}` : ''} using the interactive workbench.`);
+
+    const objectives = [];
+    if (labDetails && labDetails.objective) objectives.push(labDetails.objective);
+    if (Array.isArray(baseExp.objectives)) objectives.push(...baseExp.objectives);
+
     return {
       preset,
       exp: {
@@ -193,18 +524,17 @@
         hasOfficialSim,
         baseEngineExp: baseExp,
         theoryOpts,
-        aim: (expDetails && expDetails.summary)
-          ? `${expDetails.summary} (${lab || baseExp.labName}, ${pic}).`
-          : ((labDetails && labDetails.objective)
-            ? `${labDetails.objective} (Practical: "${displayTitle}" — ${lab || baseExp.labName}, ${pic}).`
-            : `To study and model "${displayTitle}" under ${lab || baseExp.labName} (${pic})${discName ? ` — ${discName}` : ''} using the matched ${baseExp.title} analytical workbench.`),
+        aim: rawAim,
+        objectives: objectives.length ? objectives : undefined,
         theory: buildTailoredTheoryHtml(baseExp, theoryOpts, escFn),
         procedure: [
           `Review the theoretical background and parameters for "${displayTitle}" (${pic}).`,
-          `Run the Interactive Official Simulation or operate the offline ${baseExp.title} bench across 3+ trials.`,
-          'Click Log Row inside the Observation Recorder after each trial and export your completed Observation Table & Lab Report.'
+          `Operate the Official Interactive Simulation or Offline PC Bench across 3+ trials.`,
+          'Record measured inputs & outputs in the Observation Log and export your Lab Report.'
         ],
         references: [
+          ...(refMeta.url ? [{ label: `Official ${pic} Portal — ${displayTitle}`, url: refMeta.url }] : []),
+          ...(hasOfficialSim ? [{ label: `Direct Interactive Simulation — ${displayTitle}`, url: officialSimUrl }] : []),
           `${pic} — ${lab || 'Virtual Labs Consortium Module'}.`,
           ...baseExp.references
         ]
@@ -232,8 +562,9 @@
       const prevSimUrl = targetExp.officialSimUrl;
       const hadOfficial = !!targetExp.hasOfficialSim;
       if (hit.aim && hit.aim.length >= 30) {
-        targetExp.mirroredAim = hit.aim;
-        targetExp.aim = hit.aim;
+        const cleanAim = stripLeadingBreadcrumb(hit.aim, targetExp.title, refMeta.lab, refMeta.disc);
+        targetExp.mirroredAim = cleanAim;
+        targetExp.aim = cleanAim;
       }
       if (hit.theory && hit.theory.length >= 40) {
         targetExp.mirroredTheory = hit.theory;
@@ -259,6 +590,113 @@
     } catch (e) {}
   }
 
+  const REPOS_WITH_OBJECTIVE = new Set(['exp-tensile-test-experiment-iiith', 'exp-word-analysis-iiith']);
+  const REPOS_OVERVIEW_ONLY = new Set(['exp-linked-lists-iiith']);
+
+  async function loadRepoDocs(repoExp, escFn, onHydrated) {
+    if (!repoExp || !repoExp.isLocalRepo || repoExp.repoDocsLoaded) return;
+    const base = `/repos/experiments/${encodeURIComponent(repoExp.id)}`;
+    const readTxt = (name) => fetch(`${base}/${name}`).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+
+    const isOverviewOnly = REPOS_OVERVIEW_ONLY.has(repoExp.id);
+    const hasObjective = REPOS_WITH_OBJECTIVE.has(repoExp.id);
+
+    const [aimMd, objMd, theoryMd, overviewMd, procMd, refsMd] = await Promise.all([
+      readTxt('aim.md'),
+      hasObjective ? readTxt('objective.md') : Promise.resolve(''),
+      isOverviewOnly ? Promise.resolve('') : readTxt('theory.md'),
+      isOverviewOnly ? readTxt('overview.md') : Promise.resolve(''),
+      isOverviewOnly ? Promise.resolve('') : readTxt('procedure.md'),
+      isOverviewOnly ? Promise.resolve('') : readTxt('references.md')
+    ]);
+
+    let updated = false;
+    if (aimMd) {
+      const cleanAim = decodeHtmlEntities(aimMd.replace(/<[^>]+>/g, ' ').replace(/^#+\s*/gm, '')).replace(/\s+/g, ' ').trim();
+      if (cleanAim.length >= 20) { repoExp.aim = cleanAim; updated = true; }
+    }
+    if (objMd) {
+      const objs = parseRepoPlainSteps(objMd);
+      if (objs.length) { repoExp.objectives = objs; updated = true; }
+    }
+
+    const rawTheory = theoryMd || overviewMd;
+    // Guard against upstream IITB template mismatch where Geiger-Muller shipped Sabine Reverberation text
+    if (repoExp.id === 'exp-geiger-muller-counter-iitb' && /sabine|reverberation/i.test(rawTheory)) {
+      repoExp.objectives = [
+        'Trace the GM count rate (counts per unit time) as a function of anode-to-cathode applied high voltage.',
+        'Identify the Threshold Voltage, the stable Geiger Plateau region, and recommended operating voltage.',
+        'Determine tube dead time τ and resolving characteristics using paired source measurements.'
+      ];
+      repoExp.apparatus = [
+        'Geiger-Muller (G.M.) Counter Tube & High Voltage Supply (0–1000 V DC)',
+        'Radioactive Beta/Gamma Check Source & Sample Holder Bench',
+        'Digital Scaler / Event Counter & Timer Display'
+      ];
+      repoExp.theory = `
+        <div class="formula-box" style="margin-top:0;">
+          <strong>Coordinating Institute:</strong> IIT Bombay &middot; <strong>Source Repo:</strong> <code class="mono">${escFn(repoExp.id)}</code><br/>
+          <strong>Plateau Slope (% per 100 V):</strong> Slope = ((R2 - R1) / R_avg) × (100 / (V2 - V1)) × 100%<br/>
+          <strong>Dead Time Correction:</strong> n_true = n_obs / (1 - n_obs · τ) &nbsp;|&nbsp; τ ≈ (N1 + N2 - N12) / (2 · N1 · N2)
+        </div>
+        <h3>Working Principle of the Geiger-Muller Tube</h3>
+        <p>A Geiger-Muller counter is a gas-filled radiation detector operating in the Geiger discharge region. When ionizing radiation enters the chamber filled with an inert gas (such as Argon plus a halogen quenching vapor), primary electron-ion pairs trigger a Townsend avalanche along the central anode wire, producing a large uniform voltage pulse independent of the initial particle energy.</p>
+        <h3>Characteristic Curve &amp; Operating Voltage</h3>
+        <ul>
+          <li><strong>Threshold / Starting Potential:</strong> Minimum applied bias where counts begin registering above discriminator noise.</li>
+          <li><strong>Geiger Plateau Region:</strong> Broad voltage span where count rate rises slowly (&lt; 5–10% per 100 V). Setting the operating voltage near the midpoint ensures measurement stability against supply fluctuations.</li>
+          <li><strong>Continuous Discharge Region:</strong> Above the upper plateau knee, breakdown causes spurious multiple counts and can damage the tube.</li>
+        </ul>
+      `;
+      repoExp.procedure = [
+        'Select a radioactive source and set the source-to-tube distance on the GM bench.',
+        'Gradually increase the applied high voltage in fixed steps (20 V–50 V) from threshold across the plateau region.',
+        'Record Voltage (V) and Counts/min in the Observation Recorder at each step without crossing into continuous discharge.',
+        'Plot/inspect the Count Rate vs Voltage plateau, determine optimal operating voltage near plateau midpoint, and calculate dead time τ.'
+      ];
+      repoExp.references = [
+        'G. F. Knoll — Radiation Detection and Measurement, John Wiley & Sons.',
+        { label: `GitHub Repository (${repoExp.id})`, url: repoExp.repoUrl },
+        'Ministry of Education Virtual Labs Consortium (NMEICT).'
+      ];
+      updated = true;
+    } else {
+      if (rawTheory) {
+        const bodyHtml = convertRepoMarkdownToHtml(rawTheory, repoExp.id, escFn);
+        if (bodyHtml) {
+          repoExp.theory = `
+            <div class="formula-box" style="margin-top:0;">
+              <strong>Coordinating Institute:</strong> ${escFn(repoExp.institute)} &middot; <strong>Source Repo:</strong> <code class="mono">${escFn(repoExp.id)}</code><br/>
+              <strong>Local Simulator:</strong> ${escFn(repoExp.localSimPath)}
+            </div>
+            ${bodyHtml}
+          `;
+          updated = true;
+        }
+      }
+      if (procMd) {
+        const steps = parseRepoPlainSteps(procMd);
+        if (steps.length) {
+          repoExp.procedure = [...steps, 'Log measured readings in the Observation Recorder and export your Lab Report.'];
+          updated = true;
+        }
+      }
+      if (refsMd) {
+        const refs = parseRepoReferences(refsMd);
+        if (refs.length) {
+          repoExp.references = [
+            ...refs,
+            { label: `GitHub Repository (${repoExp.id})`, url: repoExp.repoUrl },
+            'Ministry of Education Virtual Labs Consortium (NMEICT).'
+          ];
+          updated = true;
+        }
+      }
+    }
+    repoExp.repoDocsLoaded = true;
+    if (updated && typeof onHydrated === 'function') onHydrated(repoExp);
+  }
+
   function buildRepoExp(u) {
     const dept = (ZCOER.departments || []).find((d) => d.id === u.deptId);
     return {
@@ -274,22 +712,25 @@
       duration: 'Self-paced',
       aim: u.aim,
       theory: `
-        <h3>MoE Virtual Labs Consortium Experiment</h3>
-        <p>Cloned locally from <strong>github.com/virtual-labs/${u.repo}</strong> (${u.institute}) and served straight from your PC.</p>
-        <div class="formula-box">Local Entry: ${u.localSimPath}<br/>Upstream: ${u.repoUrl}</div>
+        <div class="formula-box" style="margin-top:0;">
+          <strong>MoE Virtual Labs Consortium Experiment (${u.institute})</strong><br/>
+          <strong>Local Entry:</strong> ${u.localSimPath}<br/>
+          <strong>Upstream Repo:</strong> ${u.repoUrl}
+        </div>
+        <p>Loading detailed theory &amp; formulas from <code class="mono">${u.repo}/theory.md</code>...</p>
       `,
       procedure: [
         'Run the experiment apparatus inside the Interactive Simulation tab.',
         'Use the Observation Recorder below the simulation to log measured inputs and results.',
-        'Export your formatted HTML or PDF Lab Report for submission.'
+        'Review statistical summaries in Procedure & Observation Log and export your Lab Report.'
       ],
       references: [
-        `Upstream GitHub Repository: ${u.repoUrl}`,
+        { label: `Upstream GitHub Repository (${u.repo})`, url: u.repoUrl },
         'Ministry of Education Virtual Labs Consortium (NMEICT).'
       ],
       contributors: [
         { name: u.institute, role: 'Simulation Author', institute: u.institute },
-        { name: 'ZCOER Virtual Labs', role: 'Local PC Integration', institute: 'ZCOER Pune' }
+        { name: 'ZCOER Virtual Labs', role: 'Local Workbench Integration', institute: 'ZCOER Pune' }
       ]
     };
   }
@@ -335,12 +776,24 @@
 
     const expSwitcher = document.getElementById('wsExpSelect');
     const navList = document.getElementById('wsNavList');
+    const sidebarStatsEl = document.getElementById('wsSidebarStats');
     const mainEl = document.getElementById('wsMain');
     const titleEl = document.getElementById('wsExpTitle');
     const metaEl = document.getElementById('wsExpMeta');
     const bookmarkBtn = document.getElementById('wsBookmarkBtn');
     const completeBtn = document.getElementById('wsCompleteBtn');
     const toastEl = document.getElementById('wsToast');
+
+    function setTab(nextTab) {
+      activeSection = nextTab;
+      try {
+        const u = new URL(global.location.href);
+        u.searchParams.set('tab', activeSection);
+        global.history.replaceState({}, '', u.toString());
+      } catch (e) {}
+      renderSidebar();
+      renderSection();
+    }
 
     function updateBookmarkBtn() {
       if (!bookmarkBtn || !ZCOER.storage) return;
@@ -378,19 +831,93 @@
         .replace(/^./, (c) => c.toUpperCase());
     }
 
-    function renderObsTable(observations) {
+    function renderObsTable(observations, allowDelete) {
       if (!observations.length) {
-        return '<div class="card" style="padding:18px; text-align:center; color:var(--muted); font-size:13px;">No observations recorded yet. Click Log inside the simulation to save rows here.</div>';
+        return '<div class="card" style="padding:18px; text-align:center; color:var(--muted); font-size:13px;">No observations recorded yet. Log readings inside Simulation or add a manual trial below.</div>';
       }
       const cols = Object.keys(observations[0]);
       return `
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>#</th>${cols.map((c) => `<th>${esc(formatCol(c))}</th>`).join('')}</tr></thead>
-            <tbody>${observations.map((r, i) => `<tr><td>${i + 1}</td>${cols.map((c) => `<td class="mono">${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody>
+            <thead>
+              <tr><th>#</th>${cols.map((c) => `<th>${esc(formatCol(c))}</th>`).join('')}${allowDelete ? '<th style="width:52px; text-align:center;">Action</th>' : ''}</tr>
+            </thead>
+            <tbody>
+              ${observations.map((r, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  ${cols.map((c) => `<td class="mono">${esc(r[c])}</td>`).join('')}
+                  ${allowDelete ? `<td style="text-align:center;"><button type="button" class="btn btn-ghost btn-sm obs-del-btn" data-obs-del="${i}" aria-label="Delete row ${i + 1}" title="Delete row ${i + 1}" style="padding:4px 8px;">${ZCOER.icon('trash', 13)}</button></td>` : ''}
+                </tr>
+              `).join('')}
+            </tbody>
           </table>
         </div>
       `;
+    }
+
+    function renderGuideDrawerHtml(exp) {
+      const steps = Array.isArray(exp.procedure) ? exp.procedure : [];
+      if (!steps.length) return '';
+      return `
+        <details class="ws-guide-drawer">
+          <summary>
+            <span>${ZCOER.icon('listChecks', 14)} Quick Procedure Checklist (${steps.length} steps)</span>
+            <span style="font-size:12px; color:var(--primary); font-weight:600;">Expand Guide</span>
+          </summary>
+          <ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+        </details>
+      `;
+    }
+
+    function renderInlineRecorderHtml(observations, expId, noteText) {
+      const latest = observations.length ? observations[observations.length - 1] : null;
+      const latestPreview = latest
+        ? Object.entries(latest).filter(([k]) => k !== 'recordedAt').slice(0, 3).map(([k, v]) => `${formatCol(k)}: ${v}`).join(' · ')
+        : '';
+      return `
+        <div class="card" style="padding:14px; margin-top:14px; background:var(--bg);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:13.5px;">Observation Recorder</strong>
+              <span class="badge badge-primary">Trial #${observations.length + 1}</span>
+              ${observations.length ? `<span class="badge badge-success">${observations.length} Logged</span>` : ''}
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${noteText ? `<span style="font-size:12px; color:var(--muted);">${esc(noteText)}</span>` : ''}
+              <button id="viewObsInline" type="button" class="btn btn-ghost btn-sm">Open Table (${observations.length})</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="inlineObsParam" class="input" style="flex:1; min-width:160px;" type="text" placeholder="Input / Trial Parameter (e.g. V = 5V, S1=1 S0=0)" aria-label="Input or Trial Parameter" />
+            <input id="inlineObsVal" class="input" style="flex:1; min-width:160px;" type="text" placeholder="Observed Output (e.g. I = 12.4 mA, Y = D2)" aria-label="Observed Output" />
+            <button id="inlineObsAdd" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Row</button>
+          </div>
+          ${latestPreview ? `<div style="font-size:12px; color:var(--muted); margin-top:8px;">Last saved: <code class="mono">${esc(latestPreview)}</code></div>` : ''}
+        </div>
+      `;
+    }
+
+    function bindInlineRecorder(exp) {
+      const viewBtn = mainEl.querySelector('#viewObsInline');
+      if (viewBtn) viewBtn.addEventListener('click', () => setTab('procedure'));
+      const pEl = mainEl.querySelector('#inlineObsParam');
+      const vEl = mainEl.querySelector('#inlineObsVal');
+      const addBtn = mainEl.querySelector('#inlineObsAdd');
+      const submitRow = () => {
+        const p = pEl ? pEl.value.trim() : '', v = vEl ? vEl.value.trim() : '';
+        if (!p && !v) return;
+        const row = { Parameter: p || '-', ObservedValue: v || '-' };
+        const updated = ZCOER.storage.addObservation(exp.id, row);
+        if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+        if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
+        showToast(`Trial #${updated.length} logged on PC`);
+        renderSidebar(); renderSection();
+      };
+      if (addBtn) addBtn.addEventListener('click', submitRow);
+      [pEl, vEl].forEach((inp) => {
+        if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitRow(); } });
+      });
     }
 
     function populateSwitcher() {
@@ -406,17 +933,57 @@
     }
 
     function renderSidebar() {
-      const obsLen = ZCOER.storage.getObservations(current.exp.id).length;
+      const exp = current.exp;
+      const obs = ZCOER.storage.getObservations(exp.id);
+      const obsLen = obs.length;
+      const checks = ZCOER.storage.getStepChecks(exp.id);
+      const procSteps = (exp.procedure || []).length;
+      const doneSteps = Object.keys(checks).filter((k) => k.startsWith('step:') && checks[k]).length;
+      const isDone = ZCOER.storage.isCompleted(exp.id);
+
       navList.setAttribute('role', 'tablist');
-      navList.innerHTML = SECTIONS.map((s) => `
-        <button type="button" role="tab" aria-selected="${activeSection === s.id ? 'true' : 'false'}" class="ws-nav-item ${activeSection === s.id ? 'active' : ''}" data-sec="${s.id}">
-          <span class="ws-nav-left">${ZCOER.icon(s.icon, 16)}<span>${esc(s.label)}</span></span>
-          ${s.id === 'procedure' && obsLen ? `<span class="badge badge-primary">${obsLen}</span>` : ''}
-        </button>
-      `).join('');
+      navList.innerHTML = SECTIONS.map((s) => {
+        let badge = '';
+        if (s.id === 'procedure' && obsLen) badge = `<span class="badge badge-primary">${obsLen}</span>`;
+        else if (s.id === 'procedure' && doneSteps > 0) badge = `<span class="badge badge-success">${doneSteps}/${procSteps}</span>`;
+        else if (s.id === 'report' && isDone) badge = `<span class="badge badge-success">Done</span>`;
+        return `
+          <button type="button" role="tab" aria-selected="${activeSection === s.id ? 'true' : 'false'}" class="ws-nav-item ${activeSection === s.id ? 'active' : ''}" data-sec="${s.id}">
+            <span class="ws-nav-left">${ZCOER.icon(s.icon, 16)}<span>${esc(s.label)}</span></span>
+            ${badge}
+          </button>
+        `;
+      }).join('');
       navList.querySelectorAll('[data-sec]').forEach((b) => {
-        b.addEventListener('click', () => { activeSection = b.getAttribute('data-sec'); renderSidebar(); renderSection(); });
+        b.addEventListener('click', () => setTab(b.getAttribute('data-sec')));
       });
+
+      if (sidebarStatsEl) {
+        sidebarStatsEl.innerHTML = `
+          <div class="ws-side-row">
+            <span>Observations Saved</span>
+            <strong class="mono">${obsLen} row${obsLen === 1 ? '' : 's'}</strong>
+          </div>
+          <div class="ws-side-row">
+            <span>Practical Status</span>
+            <span class="badge ${isDone ? 'badge-success' : ''}">${isDone ? 'Completed' : 'In Progress'}</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="wsSideCsvBtn" type="button" class="btn btn-secondary btn-sm" style="flex:1;" ${obsLen ? '' : 'disabled'}>${ZCOER.icon('download', 13)} CSV</button>
+            <button id="wsSideRepBtn" type="button" class="btn btn-primary btn-sm" style="flex:1;">${ZCOER.icon('fileText', 13)} Report</button>
+          </div>
+          <div style="font-size:12px; color:var(--muted); line-height:1.45;">
+            Stored locally on this device and synced directly into your Lab Report.
+          </div>
+        `;
+        const sideCsv = sidebarStatsEl.querySelector('#wsSideCsvBtn');
+        const sideRep = sidebarStatsEl.querySelector('#wsSideRepBtn');
+        if (sideCsv) sideCsv.addEventListener('click', () => {
+          ZCOER.report.downloadCsvObservations(exp.id, ZCOER.storage.getObservations(exp.id));
+          showToast('Observations exported to CSV');
+        });
+        if (sideRep) sideRep.addEventListener('click', () => setTab('report'));
+      }
     }
 
     function renderSection() {
@@ -428,63 +995,98 @@
       updateCompleteBtn();
 
       const observations = ZCOER.storage.getObservations(exp.id);
+      const stepChecks = ZCOER.storage.getStepChecks(exp.id);
 
       if (activeSection === 'aim') {
+        const objectives = deriveObjectives(exp);
+        const apparatus = deriveApparatus(exp);
+        const modeLabel = exp.isLocalRepo
+          ? `Cloned MoE Lab (${exp.institute})`
+          : (exp.hasOfficialSim ? 'Official Sim + Offline Bench' : '100% Offline HiDPI Bench');
+
         mainEl.innerHTML = `<div class="ws-prose">
-          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Aim</span>
+          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Aim &amp; Objectives</span>
           <h2>Experiment Aim</h2>
-          <p style="font-size:15.5px; color:var(--ink);">${esc(exp.aim)}</p>
-          <div style="margin-top:18px; display:flex; gap:10px;">
+          <div class="card" style="padding:16px; border-left:4px solid var(--primary); margin:10px 0 16px;">
+            <p style="font-size:15px; color:var(--ink); margin:0; line-height:1.65;">${esc(exp.aim)}</p>
+          </div>
+
+          <div class="ws-meta-cards">
+            <div class="ws-meta-card"><div class="ws-meta-label">Department</div><div class="ws-meta-val">${esc(exp.department)}</div></div>
+            <div class="ws-meta-card"><div class="ws-meta-label">Delivery Mode</div><div class="ws-meta-val">${esc(modeLabel)}</div></div>
+            <div class="ws-meta-card"><div class="ws-meta-label">Estimated Time</div><div class="ws-meta-val">${esc(exp.duration)}</div></div>
+            <div class="ws-meta-card"><div class="ws-meta-label">Logged Readings</div><div class="ws-meta-val">${observations.length} Trial Row${observations.length === 1 ? '' : 's'}</div></div>
+          </div>
+
+          <h3>Learning Objectives Checklist</h3>
+          <div class="ws-check-list">
+            ${objectives.map((obj, idx) => {
+              const key = `obj:${idx}`;
+              const checked = !!stepChecks[key];
+              return `
+                <label class="ws-check-item ${checked ? 'is-done' : ''}">
+                  <input type="checkbox" data-chk-key="${key}" ${checked ? 'checked' : ''} />
+                  <span>${esc(obj)}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+
+          <h3>Virtual Apparatus &amp; Pre-Lab Setup</h3>
+          <ul>${apparatus.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
             <button id="jTheory" type="button" class="btn btn-primary btn-sm">Theory &amp; Equations ${ZCOER.icon('arrowRight', 14)}</button>
-            <button id="jSim" type="button" class="btn btn-secondary btn-sm">Open Simulation</button>
+            <button id="jSim" type="button" class="btn btn-secondary btn-sm">Open Interactive Simulation</button>
           </div>
         </div>`;
-        mainEl.querySelector('#jTheory').addEventListener('click', () => { activeSection = 'theory'; renderSidebar(); renderSection(); });
-        mainEl.querySelector('#jSim').addEventListener('click', () => { activeSection = 'simulation'; renderSidebar(); renderSection(); });
+
+        mainEl.querySelectorAll('[data-chk-key]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            ZCOER.storage.toggleStepCheck(exp.id, cb.getAttribute('data-chk-key'));
+            cb.closest('.ws-check-item').classList.toggle('is-done', cb.checked);
+          });
+        });
+        mainEl.querySelector('#jTheory').addEventListener('click', () => setTab('theory'));
+        mainEl.querySelector('#jSim').addEventListener('click', () => setTab('simulation'));
       } else if (activeSection === 'theory') {
         mainEl.innerHTML = `<div class="ws-prose">
-          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Theory</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="badge badge-primary">Phase-3 Unit: Theory &amp; Equations</span>
+            <button id="jProcT" type="button" class="btn btn-secondary btn-sm">View Procedure (${(exp.procedure || []).length} Steps)</button>
+          </div>
           <h2>Theoretical Background &amp; Governing Equations</h2>
           ${exp.theory}
-          <div style="margin-top:20px;"><button id="jSimT" type="button" class="btn btn-primary btn-sm">Launch Simulation ${ZCOER.icon('arrowRight', 14)}</button></div>
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="jSimT" type="button" class="btn btn-primary btn-sm">Launch Simulation ${ZCOER.icon('arrowRight', 14)}</button>
+            <button id="jProcT2" type="button" class="btn btn-secondary btn-sm">Go to Procedure &amp; Observation Log</button>
+          </div>
         </div>`;
-        mainEl.querySelector('#jSimT').addEventListener('click', () => { activeSection = 'simulation'; renderSidebar(); renderSection(); });
+        mainEl.querySelector('#jSimT').addEventListener('click', () => setTab('simulation'));
+        mainEl.querySelector('#jProcT').addEventListener('click', () => setTab('procedure'));
+        mainEl.querySelector('#jProcT2').addEventListener('click', () => setTab('procedure'));
       } else if (activeSection === 'simulation') {
         if (exp.isLocalRepo) {
           mainEl.innerHTML = `
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
               <div>
                 <span class="badge badge-accent" style="margin-bottom:6px;">Local Cloned MoE Repository &middot; ${esc(exp.institute)}</span>
-                <p style="font-size:13px; color:var(--muted); max-width:700px;">${esc(exp.aim)}</p>
+                <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Fullscreen ${ZCOER.icon('externalLink', 13)}</a>
+                <button id="reloadRepoIframe" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload Frame</button>
+                <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>
                 <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Source ${ZCOER.icon('externalLink', 13)}</a>
               </div>
             </div>
-            <div class="repo-iframe-wrap"><iframe src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="lazy"></iframe></div>
-            <div class="card" style="padding:14px; margin-top:14px; background:var(--bg);">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <strong style="font-size:13.5px;">Observation Recorder (${observations.length} saved)</strong>
-                <button id="viewObsJ" type="button" class="btn btn-ghost btn-sm">View Table</button>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input id="mObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Parameter" aria-label="Input or Parameter" />
-                <input id="mObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Measured Output" aria-label="Measured Output" />
-                <button id="mObsAdd" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Row</button>
-              </div>
-            </div>
+            ${renderGuideDrawerHtml(exp)}
+            <div class="repo-iframe-wrap"><iframe id="wsRepoFrame" src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="eager"></iframe></div>
+            ${renderInlineRecorderHtml(observations, exp.id, 'Log parameters as you perform trials')}
           `;
-          mainEl.querySelector('#viewObsJ').addEventListener('click', () => { activeSection = 'procedure'; renderSidebar(); renderSection(); });
-          mainEl.querySelector('#mObsAdd').addEventListener('click', () => {
-            const p = mainEl.querySelector('#mObsParam').value.trim(), v = mainEl.querySelector('#mObsVal').value.trim();
-            if (!p && !v) return;
-            const row = { Parameter: p || '-', ObservedValue: v || '-' };
-            const updated = ZCOER.storage.addObservation(exp.id, row);
-            if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
-            showToast(`Observation #${updated.length} saved`);
-            renderSidebar(); renderSection();
-          });
+          const reloadBtn = mainEl.querySelector('#reloadRepoIframe');
+          const frameEl = mainEl.querySelector('#wsRepoFrame');
+          if (reloadBtn && frameEl) reloadBtn.addEventListener('click', () => { frameEl.src = frameEl.src; showToast('Simulation frame reloaded'); });
+          bindInlineRecorder(exp);
         } else {
           const canShowOfficial = !!(exp.officialSimUrl && (refMeta.title || exp.hasOfficialSim));
           const useOfficial = canShowOfficial && simMode === 'official';
@@ -513,7 +1115,7 @@
                 </button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                ${useOfficial ? `<a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
+                ${useOfficial ? `<button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
                 <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
               </div>
             </div>
@@ -523,38 +1125,23 @@
             mainEl.innerHTML = `
               ${refBanner}
               ${modeBar}
-              <p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:12px;">${esc(exp.aim)}</p>
+              <p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:10px;">${esc(exp.aim)}</p>
+              ${renderGuideDrawerHtml(exp)}
               <div class="repo-iframe-wrap">
-                <iframe src="${esc(exp.officialSimUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
+                <iframe id="wsOfficialFrame" src="${esc(exp.officialSimUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
               </div>
-              <div class="card" style="padding:14px; margin-top:14px; background:var(--bg);">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-                  <strong style="font-size:13.5px;">Observation Recorder (${observations.length} saved on PC)</strong>
-                  <span style="font-size:12px; color:var(--muted);">Offline or behind a strict proxy? Switch to Offline PC Bench above anytime.</span>
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <input id="cObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Trial Parameter" aria-label="Input or Trial Parameter" />
-                  <input id="cObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Observed Output" aria-label="Observed Output" />
-                  <button id="cObsAdd" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Row</button>
-                </div>
-              </div>
+              ${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline PC Bench above.')}
             `;
-            mainEl.querySelector('#cObsAdd').addEventListener('click', () => {
-              const p = mainEl.querySelector('#cObsParam').value.trim(), v = mainEl.querySelector('#cObsVal').value.trim();
-              if (!p && !v) return;
-              const row = { Parameter: p || '-', ObservedValue: v || '-' };
-              const updated = ZCOER.storage.addObservation(exp.id, row);
-              if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
-              if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
-              showToast(`Observation #${updated.length} saved on PC`);
-              renderSidebar(); renderSection();
-            });
+            const relBtn = mainEl.querySelector('#reloadOfficialFrame');
+            const fEl = mainEl.querySelector('#wsOfficialFrame');
+            if (relBtn && fEl) relBtn.addEventListener('click', () => { fEl.src = fEl.src; showToast('Official simulation reloaded'); });
+            bindInlineRecorder(exp);
           } else {
             mainEl.innerHTML = `
               ${refBanner}
               ${modeBar}
               ${!canShowOfficial ? `
-              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
                 <div>
                   <span class="badge badge-accent" style="margin-bottom:6px;">HiDPI Interactive Bench (Offline Ready)</span>
                   <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
@@ -565,6 +1152,7 @@
                 </div>
               </div>
               ` : ''}
+              ${renderGuideDrawerHtml(exp)}
               <div id="simMount"></div>
             `;
             const resetBtn = mainEl.querySelector('#wsResetSimBtn');
@@ -584,7 +1172,7 @@
           }
 
           const obsBtn = mainEl.querySelector('#viewObsBtn');
-          if (obsBtn) obsBtn.addEventListener('click', () => { activeSection = 'procedure'; renderSidebar(); renderSection(); });
+          if (obsBtn) obsBtn.addEventListener('click', () => setTab('procedure'));
           mainEl.querySelectorAll('[data-sim-mode]').forEach((btn) => {
             btn.addEventListener('click', () => {
               const nextMode = btn.getAttribute('data-sim-mode');
@@ -597,48 +1185,154 @@
           });
         }
       } else if (activeSection === 'procedure') {
+        const steps = exp.procedure || [];
+        const stats = computeObservationStats(observations);
         mainEl.innerHTML = `<div class="ws-prose">
-          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Procedure</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="badge badge-primary">Phase-3 Unit: Procedure &amp; Observation Log</span>
+            <button id="resetStepsBtn" type="button" class="btn btn-ghost btn-sm">Reset Checklist</button>
+          </div>
           <h2>Step-by-Step Procedure</h2>
-          <ol>${exp.procedure.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+          <div class="ws-check-list">
+            ${steps.map((s, idx) => {
+              const k = `step:${idx}`;
+              const checked = !!stepChecks[k];
+              return `
+                <label class="ws-check-item ${checked ? 'is-done' : ''}">
+                  <input type="checkbox" data-step-chk="${k}" ${checked ? 'checked' : ''} />
+                  <span><strong>Step ${idx + 1}.</strong> ${esc(s)}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-              <h3 style="margin:0;">Observation Table (${observations.length} rows)</h3>
-              <div style="display:flex; gap:8px;">
+              <h3 style="margin:0;">Observation Table &amp; Statistical Analyzer (${observations.length} row${observations.length === 1 ? '' : 's'})</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button id="expCsv" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('download', 14)} Export CSV</button>
-                <button id="clrObs" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('trash', 14)} Clear</button>
+                <button id="goReportBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('fileText', 14)} Prepare Report</button>
+                <button id="clrObs" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('trash', 14)} Clear All</button>
               </div>
             </div>
-            ${renderObsTable(observations)}
+
+            ${stats.length ? `
+              <div class="ws-stat-strip">
+                ${stats.map((st) => `
+                  <div class="ws-meta-card">
+                    <div class="ws-meta-label">${esc(formatCol(st.col))} (${st.count})</div>
+                    <div class="mono" style="font-size:13px; font-weight:700; color:var(--ink); margin-top:4px;">Mean ${esc(st.mean)}</div>
+                    <div class="mono" style="font-size:12px; color:var(--muted); margin-top:2px;">Min ${esc(st.min)} &middot; Max ${esc(st.max)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${renderObsTable(observations, true)}
+
+            <div class="card" style="padding:14px; margin-top:14px; background:var(--bg-subtle);">
+              <strong style="font-size:13px; display:block; margin-bottom:8px;">Add Manual Observation Row</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="manObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Trial Parameter" aria-label="Manual parameter input" />
+                <input id="manObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Measured Output / Reading" aria-label="Manual output reading" />
+                <button id="manObsAddBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Add Row</button>
+              </div>
+            </div>
           </div>
         </div>`;
+
+        mainEl.querySelectorAll('[data-step-chk]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            ZCOER.storage.toggleStepCheck(exp.id, cb.getAttribute('data-step-chk'));
+            cb.closest('.ws-check-item').classList.toggle('is-done', cb.checked);
+            renderSidebar();
+          });
+        });
+        mainEl.querySelector('#resetStepsBtn').addEventListener('click', () => {
+          ZCOER.storage.resetStepChecks(exp.id);
+          renderSidebar(); renderSection();
+          showToast('Checklist reset');
+        });
+        mainEl.querySelectorAll('[data-obs-del]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.getAttribute('data-obs-del'));
+            ZCOER.storage.removeObservation(exp.id, idx);
+            renderSidebar(); renderSection();
+            showToast('Row removed');
+          });
+        });
         mainEl.querySelector('#expCsv').addEventListener('click', () => ZCOER.report.downloadCsvObservations(exp.id, ZCOER.storage.getObservations(exp.id)));
-        mainEl.querySelector('#clrObs').addEventListener('click', () => { ZCOER.storage.clearObservations(exp.id); renderSidebar(); renderSection(); showToast('Cleared'); });
+        mainEl.querySelector('#goReportBtn').addEventListener('click', () => setTab('report'));
+        mainEl.querySelector('#clrObs').addEventListener('click', () => { ZCOER.storage.clearObservations(exp.id); renderSidebar(); renderSection(); showToast('All observations cleared'); });
+        mainEl.querySelector('#manObsAddBtn').addEventListener('click', () => {
+          const p = mainEl.querySelector('#manObsParam').value.trim();
+          const v = mainEl.querySelector('#manObsVal').value.trim();
+          if (!p && !v) return;
+          const row = { Parameter: p || '-', ObservedValue: v || '-' };
+          const updated = ZCOER.storage.addObservation(exp.id, row);
+          if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+          showToast(`Row #${updated.length} added`);
+          renderSidebar(); renderSection();
+        });
       } else if (activeSection === 'report') {
-        const st = ZCOER.storage.getState(), note = ZCOER.storage.getNote(exp.id);
+        const st = ZCOER.storage.getState();
+        const note = ZCOER.storage.getNote(exp.id);
+        const resultSummary = ZCOER.storage.getResult ? ZCOER.storage.getResult(exp.id) : '';
+        const isDone = ZCOER.storage.isCompleted(exp.id);
+        const numericStats = computeObservationStats(observations);
+
         mainEl.innerHTML = `<div class="ws-prose">
-          <span class="badge badge-success" style="margin-bottom:10px;">ZCOER Practical Submission</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="badge badge-success">ZCOER Practical Submission Studio</span>
+            <button id="repToggleDoneBtn" type="button" class="btn ${isDone ? 'btn-success' : 'btn-secondary'} btn-sm">
+              ${ZCOER.icon(isDone ? 'checkCircle' : 'check', 14)} ${isDone ? 'Completed' : 'Mark Practical Completed'}
+            </button>
+          </div>
           <h2>Lab Report Generator</h2>
-          <div style="margin:10px 0 14px; padding:10px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface-alt); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            <span style="font-size:13px; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;">${ZCOER.icon('shieldCheck', 14)} Open Report Builder &mdash; enter your Name &amp; Roll/PRN below (stored locally on your PC, zero login needed).</span>
+          <div style="margin:10px 0 14px; padding:10px 14px; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--bg-subtle); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:13px; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;">${ZCOER.icon('shieldCheck', 14)} Pre-fill Student Identity, Result Summary, and Conclusion — exports directly to print-ready HTML/PDF.</span>
             <a href="login.html" class="btn btn-secondary btn-sm">My Progress &amp; Logbook</a>
           </div>
           <div class="grid-2" style="gap:12px; margin:14px 0;">
             <div><label for="repName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
-            <div><label for="repPrn" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">ZPRN No.</label><input id="repPrn" class="input mono" type="text" value="${esc(st.profile.prn)}" placeholder="e.g. ZPRN2024CS001" /></div>
+            <div><label for="repPrn" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">ZPRN No.</label><input id="repPrn" class="input mono" type="text" value="${esc(st.profile.prn)}" placeholder="e.g. ZPRN2025CS104" /></div>
             <div><label for="repDept" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="repDept" class="input" type="text" value="${esc(st.profile.department || exp.department)}" /></div>
-            <div><label for="repDiv" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. Div A / Batch A2" /></div>
+            <div><label for="repDiv" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. SE-A / B1" /></div>
           </div>
-          <div style="margin-bottom:14px;"><label for="repNote" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Conclusion</label><textarea id="repNote" class="textarea" rows="3" placeholder="Write your experimental inference...">${esc(note)}</textarea></div>
+          <div style="margin-bottom:12px;">
+            <label for="repResult" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Calculated Result / Key Findings</label>
+            <input id="repResult" class="input" type="text" value="${esc(resultSummary)}" placeholder="e.g. Verified Kirchhoff voltage loop sum = 0 V within 0.1% across all trials" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="repNote" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Conclusion &amp; Inference</label>
+            <textarea id="repNote" class="textarea" rows="3" placeholder="Write your experimental conclusion...">${esc(note)}</textarea>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2); margin-bottom:14px; cursor:pointer;">
+            <input id="repIncludeDetails" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--primary);" />
+            <span>Include Learning Objectives, Procedure Steps &amp; Numeric Statistics in downloaded report</span>
+          </label>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center;">
             <button id="dlRepBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('download', 14)} Download HTML Report</button>
             <button id="prRepBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('printer', 14)} Print / Save PDF</button>
-            <button id="pcBackupExportBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup PC Records (.json)</button>
+            <button id="dlRepCsvBtn" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('download', 14)} Export CSV</button>
+            <button id="pcBackupExportBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup Records (.json)</button>
             <label for="pcBackupImportInput" class="btn btn-secondary btn-sm" style="cursor:pointer;"><span>Restore Backup</span><input id="pcBackupImportInput" type="file" accept="application/json" aria-label="Restore local PC backup JSON" style="display:none;" /></label>
           </div>
-          <h3>Observation Table Preview (${observations.length} rows)</h3>
-          ${renderObsTable(observations)}
+
+          <div id="wsReportPreview" class="ws-report-preview">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:12px;">
+              <div>
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Live Journal Preview</div>
+                <strong style="font-size:15px; color:var(--ink);">${esc(exp.title)}</strong>
+              </div>
+              <span class="badge ${isDone ? 'badge-success' : 'badge-primary'}">${isDone ? 'Completed' : 'Draft Preview'}</span>
+            </div>
+            <p style="font-size:13px; margin-bottom:10px;"><strong>Aim:</strong> ${esc(exp.aim)}</p>
+            ${numericStats.length ? `<p style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;"><strong>Statistics:</strong> ${numericStats.map((s) => `${esc(formatCol(s.col))}: Mean ${esc(s.mean)} (Min ${esc(s.min)}, Max ${esc(s.max)})`).join(' &middot; ')}</p>` : ''}
+            ${renderObsTable(observations, false)}
+          </div>
         </div>`;
+
         const saveProf = () => {
           const p = ZCOER.storage.setProfile({
             name: mainEl.querySelector('#repName').value,
@@ -646,55 +1340,130 @@
             department: mainEl.querySelector('#repDept').value,
             division: mainEl.querySelector('#repDiv').value
           });
+          const resTxt = mainEl.querySelector('#repResult').value;
           const nv = mainEl.querySelector('#repNote').value;
+          if (ZCOER.storage.setResult) ZCOER.storage.setResult(exp.id, resTxt);
           ZCOER.storage.setNote(exp.id, nv);
-          return { p, nv };
+          return { p, nv, resTxt };
         };
-        mainEl.querySelector('#dlRepBtn').addEventListener('click', () => { const { p, nv } = saveProf(); ZCOER.report.downloadHtmlReport(exp, p, ZCOER.storage.getObservations(exp.id), nv, ZCOER.storage.isCompleted(exp.id)); showToast('Report downloaded'); });
+        mainEl.querySelector('#repToggleDoneBtn').addEventListener('click', () => {
+          const next = ZCOER.storage.toggleCompleted(exp.id);
+          if (next && ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
+          renderSidebar(); renderSection();
+          showToast(next ? 'Practical marked completed' : 'Completion status cleared');
+        });
+        mainEl.querySelector('#dlRepBtn').addEventListener('click', () => {
+          const { p, nv, resTxt } = saveProf();
+          const inc = mainEl.querySelector('#repIncludeDetails').checked;
+          ZCOER.report.downloadHtmlReport(exp, p, ZCOER.storage.getObservations(exp.id), nv, ZCOER.storage.isCompleted(exp.id), {
+            resultSummary: resTxt,
+            includeDetails: inc,
+            numericStats
+          });
+          showToast('Report downloaded');
+        });
         mainEl.querySelector('#prRepBtn').addEventListener('click', () => { saveProf(); global.print(); });
+        mainEl.querySelector('#dlRepCsvBtn').addEventListener('click', () => ZCOER.report.downloadCsvObservations(exp.id, observations));
         const bkExp = mainEl.querySelector('#pcBackupExportBtn');
         const bkImp = mainEl.querySelector('#pcBackupImportInput');
-        if (bkExp && ZCOER.offlinePc) bkExp.addEventListener('click', () => { ZCOER.offlinePc.exportBackup(); showToast('PC backup exported'); });
+        if (bkExp && ZCOER.offlinePc) bkExp.addEventListener('click', () => { ZCOER.offlinePc.exportBackup(); showToast('Backup exported'); });
+        if (bkImp && ZCOER.offlinePc) bkImp.addEventListener('click', () => {});
         if (bkImp && ZCOER.offlinePc) bkImp.addEventListener('change', (e) => {
           const f = e.target.files && e.target.files[0];
-          if (f) ZCOER.offlinePc.restoreBackup(f, (_ok, msg) => showToast(msg));
+          if (f) ZCOER.offlinePc.restoreBackup(f, (_ok, msg) => { showToast(msg); renderSidebar(); renderSection(); });
         });
       } else if (activeSection === 'references') {
-        const related = (ZCOER.upstreamExperiments || []).filter((u) => u.deptId === exp.deptId);
+        const related = (ZCOER.upstreamExperiments || []).filter((u) => u.deptId === exp.deptId && u.repo !== exp.id);
+        const savedFeedback = ZCOER.storage.getFeedbackFor ? ZCOER.storage.getFeedbackFor(exp.id) : [];
+
         mainEl.innerHTML = `<div class="ws-prose">
-          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: References</span>
-          <h2>References &amp; Contributors</h2>
-          <ul>${exp.references.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: References &amp; Upstream</span>
+          <h2>References, Portal Links &amp; Contributors</h2>
+          <ul>${(exp.references || []).map((r) => `<li>${linkifyReferenceItem(r, esc)}</li>`).join('')}</ul>
+
+          ${(refMeta.url || exp.officialSimUrl || exp.repoUrl) ? `
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 18px;">
+              ${refMeta.url ? `<a href="${esc(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Official Portal Page ${ZCOER.icon('externalLink', 13)}</a>` : ''}
+              ${exp.officialSimUrl ? `<a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Direct Official Simulation ${ZCOER.icon('externalLink', 13)}</a>` : ''}
+              ${exp.repoUrl ? `<a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Upstream GitHub Repo ${ZCOER.icon('externalLink', 13)}</a>` : ''}
+              ${exp.matchedEngineTitle ? `<button id="jumpOfflineBench" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('cpu', 13)} Open Offline ${esc(exp.matchedEngineTitle)}</button>` : ''}
+            </div>
+          ` : ''}
+
           <div class="table-wrap" style="margin:14px 0 20px;">
-            <table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Institute</th></tr></thead>
-            <tbody>${exp.contributors.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.role)}</td><td>${esc(c.institute)}</td></tr>`).join('')}</tbody></table>
+            <table class="data-table"><thead><tr><th>Contributor / Institute</th><th>Role</th><th>Affiliation</th></tr></thead>
+            <tbody>${(exp.contributors || []).map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.role)}</td><td>${esc(c.institute)}</td></tr>`).join('')}</tbody></table>
           </div>
-          <h3>Related Local MoE Virtual Labs Experiments</h3>
-          <div class="grid-2" style="gap:12px; margin-bottom:20px;">
-            ${related.map((u) => `<div class="card" style="padding:14px;">
-              <div style="font-size:14px; font-weight:700;">${esc(u.title)}</div>
-              <div class="mono" style="font-size:12px; color:var(--muted); margin:4px 0 10px;">${esc(u.institute)} &middot; ${esc(u.repo)}</div>
-              <div style="display:flex; gap:8px;">
-                <a href="lab.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Local</a>
-                <a href="${esc(u.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+
+          ${related.length ? `
+            <h3>Related MoE Virtual Labs Experiments</h3>
+            <div class="grid-2" style="gap:12px; margin-bottom:20px;">
+              ${related.map((u) => `<div class="card" style="padding:14px;">
+                <div style="font-size:14px; font-weight:700;">${esc(u.title)}</div>
+                <div class="mono" style="font-size:12px; color:var(--muted); margin:4px 0 10px;">${esc(u.institute)} &middot; ${esc(u.repo)}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <a href="lab.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Workbench</a>
+                  <a href="${esc(u.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+                </div>
+              </div>`).join('')}
+            </div>
+          ` : ''}
+
+          <div class="card" style="padding:16px; background:var(--bg-subtle);">
+            <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">${ZCOER.icon('bug', 16)} Report Simulation Issue or Note</h3>
+            <label for="bugMsg" style="display:block; font-size:12.5px; color:var(--muted); margin-bottom:6px;">Issue Description (saved locally on your device)</label>
+            <textarea id="bugMsg" class="textarea" rows="3" placeholder="Describe any UI bug, formula question, or simulation discrepancy..."></textarea>
+            <button id="bugBtn" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;">Save Issue Note</button>
+            ${savedFeedback.length ? `
+              <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Recorded Notes (${savedFeedback.length})</div>
+                <ul style="margin:0; padding-left:18px; font-size:13px;">
+                  ${savedFeedback.slice(-5).reverse().map((f) => `<li>${esc(f.message)} <span style="color:var(--muted); font-size:12px;">(${esc(new Date(f.createdAt).toLocaleString())})</span></li>`).join('')}
+                </ul>
               </div>
-            </div>`).join('')}
-          </div>
-          <div class="card" style="padding:16px; background:var(--bg);">
-            <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">${ZCOER.icon('bug', 16)} Report Simulation Issue</h3>
-            <label for="bugMsg" style="display:block; font-size:12.5px; color:var(--muted); margin-bottom:6px;">Issue Description (saved locally on your PC)</label>
-            <textarea id="bugMsg" class="textarea" rows="3" placeholder="Describe any issue..."></textarea>
-            <button id="bugBtn" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;">Save Feedback</button>
+            ` : ''}
           </div>
         </div>`;
+
+        const jumpOff = mainEl.querySelector('#jumpOfflineBench');
+        if (jumpOff) jumpOff.addEventListener('click', () => { simMode = 'local'; userSelectedSimMode = true; setTab('simulation'); });
         mainEl.querySelector('#bugBtn').addEventListener('click', () => {
           const m = mainEl.querySelector('#bugMsg').value.trim();
           if (!m) return;
           const entry = { expId: exp.id, message: m, viewport: `${global.innerWidth}x${global.innerHeight}` };
           ZCOER.storage.addFeedback(entry);
           if (ZCOER.cloud) ZCOER.cloud.submitBugReport(entry);
-          mainEl.querySelector('#bugMsg').value = '';
-          showToast('Feedback saved on PC');
+          showToast('Issue note saved on device');
+          renderSection();
+        });
+      }
+    }
+
+    function triggerAsyncHydration() {
+      if (current.exp.isLocalRepo) {
+        loadRepoDocs(current.exp, esc, (hydratedRepo) => {
+          if (hydratedRepo !== current.exp) return;
+          renderSidebar();
+          if (activeSection !== 'simulation') renderSection();
+          else {
+            const drawer = mainEl.querySelector('.ws-guide-drawer');
+            if (drawer) drawer.outerHTML = renderGuideDrawerHtml(hydratedRepo);
+          }
+        });
+      } else {
+        loadMirroredExpDetails(refMeta, current.exp, esc, (hydratedExp, info) => {
+          if (hydratedExp !== current.exp) return;
+          const prevMode = simMode;
+          if (!userSelectedSimMode && hydratedExp.hasOfficialSim && navigator.onLine !== false) {
+            simMode = 'official';
+          }
+          const aimLeadEl = mainEl.querySelector('#wsSimAimLead');
+          if (aimLeadEl) aimLeadEl.textContent = hydratedExp.aim;
+          renderSidebar();
+          const shouldReloadSim = activeSection === 'simulation' && ((info && info.simUrlChanged) || prevMode !== simMode);
+          if (activeSection === 'aim' || activeSection === 'theory' || activeSection === 'procedure' || shouldReloadSim) {
+            renderSection();
+          }
         });
       }
     }
@@ -709,7 +1478,7 @@
       simMode = 'local';
       userSelectedSimMode = true;
       global.history.replaceState({}, '', u.toString());
-      renderSidebar(); renderSection(); recordVisit();
+      renderSidebar(); renderSection(); recordVisit(); triggerAsyncHydration();
       if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
     });
 
@@ -731,6 +1500,7 @@
       const st = ZCOER.storage.toggleCompleted(current.exp.id);
       if (st && ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(current.exp.id);
       updateCompleteBtn();
+      renderSidebar();
       showToast(st ? 'Marked completed' : 'Status cleared');
     });
 
@@ -772,19 +1542,7 @@
     renderSidebar();
     renderSection();
     recordVisit();
-    loadMirroredExpDetails(refMeta, current.exp, esc, (hydratedExp, info) => {
-      if (hydratedExp !== current.exp) return;
-      const prevMode = simMode;
-      if (!userSelectedSimMode && hydratedExp.hasOfficialSim && navigator.onLine !== false) {
-        simMode = 'official';
-      }
-      const aimLeadEl = mainEl.querySelector('#wsSimAimLead');
-      if (aimLeadEl) aimLeadEl.textContent = hydratedExp.aim;
-      const shouldReloadSim = activeSection === 'simulation' && ((info && info.simUrlChanged) || prevMode !== simMode);
-      if (activeSection === 'aim' || activeSection === 'theory' || activeSection === 'procedure' || shouldReloadSim) {
-        renderSection();
-      }
-    });
+    triggerAsyncHydration();
     if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
   });
 })(window);
