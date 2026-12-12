@@ -8,72 +8,146 @@
       "name": "Hydrostatic Force on Rectangular Plate",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/rectangular-plate/",
       "extractedTitle": "Hydrostatic force on Rectangular plate",
-      "summary": "Hydrostatic force on Rectangular plate",
-      "downloadedAt": "2026-12-12T07:26:28.901Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on Rectangular plate AIM: To find Hydrostatic force on rectangular plate.",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on Rectangular plate",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate h",
+        "Step 3 : Calculate total pressure force",
+        "Step 4 : Calculate moment of inertia about center of gravity",
+        "Step 5 : Calculate depth of centre of pressure",
+        "Step 6 : New Activity starts. Calculate h bar",
+        "Step 7 : Calculate total pressure force",
+        "Step 8 : Calculate moment of inertia about center of gravity",
+        "Step 9 : Calculate depth of centre of pressure"
+      ],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/rectangular-plate/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on Rectangular plate AIM: To find Hydrostatic force on rectangular plate.",
+      "downloadedAt": "2026-12-12T07:57:06.965Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__2",
       "name": "Hydrostatic Force on Circular Plate",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/circular-plate/",
       "extractedTitle": "Hydrostatic force on circular plate",
-      "summary": "Hydrostatic force on circular plate",
-      "downloadedAt": "2026-12-12T07:26:28.656Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on circular plate AIM: To find Hydrostatic force on circular plate.",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on circular plate",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate position of center of gravity",
+        "Step 3 : Calculate total pressure force",
+        "Step 4 : Calculate moment of inertia about center of gravity",
+        "Step 5 : Calculate position of centre of pressure",
+        "Step 6 : New Activity starts. Calculate h bar",
+        "Step 7 : Calculate total pressure force",
+        "Step 8 : Calculate moment of inertia about center of gravity",
+        "Step 9 : Calculate position of centre of pressure"
+      ],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/circular-plate/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on circular plate AIM: To find Hydrostatic force on circular plate.",
+      "downloadedAt": "2026-12-12T07:57:06.983Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__3",
       "name": "Hydrostatic Force on Triangular Plate",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/triangular-plate/",
       "extractedTitle": "Hydrostatic force on triangular plate",
-      "summary": "Hydrostatic force on triangular plate",
-      "downloadedAt": "2026-12-12T07:26:28.653Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on triangular plate AIM: To find Hydrostatic force on triangular plate.",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on triangular plate",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate position of center of pressure",
+        "Step 3 : Calculate h bar",
+        "Step 4 : Calculate total pressure force",
+        "Step 5 : Calculate moment of inertia about center of gravity",
+        "Step 6 : Calculate depth of centre of pressure",
+        "Step 7 : New Activity starts, calculate A",
+        "Step 8 : Calculate h bar",
+        "Step 9 : Calculate total pressure force",
+        "Step 10 : Calculate moment of inertia about center of gravity"
+      ],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/triangular-plate/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on triangular plate AIM: To find Hydrostatic force on triangular plate.",
+      "downloadedAt": "2026-12-12T07:57:06.701Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__4",
       "name": "Hydrostatic Force on Trapezoidal Plate",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/trapezoidal-plate/",
       "extractedTitle": "Hydrostatic force on trapezoidal plate",
-      "summary": "Hydrostatic force on trapezoidal plate",
-      "downloadedAt": "2026-12-12T07:26:28.665Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on trapezoidal plate AIM: To find Hydrostatic force on trapezoidal plate.",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on trapezoidal plate",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate position of center of gravity",
+        "Step 3 : Calculate hA",
+        "Step 4 : Calculate total pressure force",
+        "Step 5 : Calculate moment of inertia about center of gravity",
+        "Step 6 : Calculate position of centre of pressure"
+      ],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/trapezoidal-plate/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on trapezoidal plate AIM: To find Hydrostatic force on trapezoidal plate.",
+      "downloadedAt": "2026-12-12T07:57:06.988Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__5",
       "name": "Hydrostatic Force on Inclined Rectangular Plate",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-rectangular-plate/",
       "extractedTitle": "Hydrostatic Forces on Surface: Hydrostatic Force on Inclined Rectangular Plate",
-      "summary": "Hydrostatic Forces on Surface: Hydrostatic Force on Inclined Rectangular Plate",
-      "downloadedAt": "2026-12-12T07:26:28.618Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic Forces on Surface: Hydrostatic Force on Inclined Rectangular Plate AIM: To find Hydrostatic force on inclined rectangular plate.",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic Forces on Surface: Hydrostatic Force on Inclined Rectangular Plate",
+      "procedure": [],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-rectangular-plate/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic Forces on Surface: Hydrostatic Force on Inclined Rectangular Plate AIM: To find Hydrostatic force on inclined rectangular plate.",
+      "downloadedAt": "2026-12-12T07:57:06.787Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__6",
       "name": "Hydrostatic Force on Inclined Circular Plate",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-circular-plate/",
       "extractedTitle": "Hydrostatic force on inclined circular plate",
-      "summary": "Hydrostatic force on inclined circular plate",
-      "downloadedAt": "2026-12-12T07:26:28.629Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on inclined circular plate AIM: To find Hydrostatic force on inclined circular plate.",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on inclined circular plate",
+      "procedure": [],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-circular-plate/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on inclined circular plate AIM: To find Hydrostatic force on inclined circular plate.",
+      "downloadedAt": "2026-12-12T07:57:08.270Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__7",
       "name": "Hydrostatic Force on Inclined Triangular Plate",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-triangular-plate/",
       "extractedTitle": "Hydrostatic force on inclined triangular plate",
-      "summary": "Hydrostatic force on inclined triangular plate",
-      "downloadedAt": "2026-12-12T07:26:28.638Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on inclined triangular plate AIM: To find Hydrostatic force on inclined triangular plate.",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on inclined triangular plate",
+      "procedure": [],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-triangular-plate/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on inclined triangular plate AIM: To find Hydrostatic force on inclined triangular plate.",
+      "downloadedAt": "2026-12-12T07:57:06.753Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__8",
       "name": "Hydrostatic Force on Curved Surface (Circular)",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/curved-surface-circular/",
       "extractedTitle": "Hydrostatic force on curved surface (circular)",
-      "summary": "Hydrostatic force on curved surface (circular)",
-      "downloadedAt": "2026-12-12T07:26:28.648Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on curved surface (circular) AIM: To find Hydrostatic force on curved surface (circular).",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on curved surface (circular)",
+      "procedure": [],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/curved-surface-circular/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic force on curved surface (circular) AIM: To find Hydrostatic force on curved surface (circular).",
+      "downloadedAt": "2026-12-12T07:57:06.534Z"
     },
     {
       "id": "chemeng-hydrostatic-forces-on-surface-lab-new__9",
       "name": "Hydrostatic Force on Curved Surface (Parabola)",
       "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/curved-surface-parabola/",
       "extractedTitle": "Hydrostatic Forces on Surface: Hydrostatic Force on Curved Surface (Parabola)",
-      "summary": "Hydrostatic Forces on Surface: Hydrostatic Force on Curved Surface (Parabola)",
-      "downloadedAt": "2026-12-12T07:26:28.671Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic Forces on Surface: Hydrostatic Force on Curved Surface (Parabola) AIM: To find Hydrostatic force on curved surface (parabola).",
+      "theory": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic Forces on Surface: Hydrostatic Force on Curved Surface (Parabola)",
+      "procedure": [],
+      "simulationUrl": "https://fm-hfs-iitb.vlabs.ac.in/exp/curved-surface-parabola/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Hydrostatic Forces on surface Hydrostatic Forces on Surface: Hydrostatic Force on Curved Surface (Parabola) AIM: To find Hydrostatic force on curved surface (parabola).",
+      "downloadedAt": "2026-12-12T07:57:06.620Z"
     }
   ]
 }

@@ -7,81 +7,215 @@
       "id": "ece-analog-and-digital-communications-virtual-lab-new__1",
       "name": "Understand various matrix operations, matrix decompositions, factorization, and related operations",
       "url": "https://adc-iitd.vlabs.ac.in/exp/matrix-decompositions/",
-      "extractedTitle": "Understand various matrix operations, matrix decompositions, factorization and related operations",
-      "summary": "Understand various matrix operations, matrix decompositions, factorization and related operations To explore and understand various matrix operations, decompositions, and factorizations, and to apply these techniques in solving linear systems and simplifying matrix computations.",
-      "downloadedAt": "2026-12-12T07:26:11.804Z"
+      "extractedTitle": "Understand various matrix operations, matrix decompositions, factorization, and related operations",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations Matrices play a fundamental role in signal processing, serving as the backbone of many algorithms and techniques. Basic matrices such as the identity matrix act as a neutral element in matrix multiplication, preserving original signal values during transformations. Diagonal matrices allow independent scaling of signal components, simplifying computations and making operations more efficient. Matrix operations are essential for signal processing tasks. Matrix m",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations Matrices play a fundamental role in signal processing, serving as the backbone of many algorithms and techniques. Basic matrices such as the identity matrix act as a neutral element in matrix multiplication, preserving original signal values during transformations. Diagonal matrices allow independent scaling of signal components, simplifying computations and making operations more efficient. Matrix operations are essential for signal processing tasks. Matrix multiplication enables filtering, convolution, and linear transformations, with convolution matrices specifically representing the effect of filters or kernels on signals. LU decomposition is crucial for solving linear equations, inverting matrices, and computing determinants, which in turn support tasks like filter design, system identification, signal reconstruction, and Fourier transforms. Similarly, row echelon form simplifies the analysis of linear systems and helps determine matrix rank, assisting in various matrix-based computations. Advanced matrix techniques such as Singular Value Decomposition (SVD) and Principal Component Analysis (PCA) are widely used for noise reduction, data compression, and feature extraction. Linear systems solved through these decompositions also form the foundation of estimation and prediction methods like Kalman filtering, providing a structured framework for efficient signal analysis and manipulation. Collectively, these matrix concepts and operations enable precise computation, representation, and",
+      "procedure": [
+        "The simulations are divided into four sections: 1. Basic Matrix Operations",
+        "2. Two Matrix Operations",
+        "3. Matrix Decompositions",
+        "4. System of Equations Calculator",
+        "1. For each section , you can input your matrix element values in two ways: Textarea : Enter values directly into the provided textarea.",
+        "Separate matrix elements by spaces.",
+        "Start a new row by pressing the Enter key.",
+        "Cells : To use cell input mode, click on the \"Cell\" button in the simulator.",
+        "2. After entering the matrix values, select the desired operation by clicking the corresponding button: Available operations include :",
+        "a. i.e., for Basic Matrix Operations :",
+        "Determinant, inverse, transpose, etc.",
+        "b. for Two Matrix Operations :"
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/matrix-decompositions/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations Matrices play a fundamental role in signal processing, serving as the backbone of many algorithms and techniques. Basic matrices such as the identity matrix act as a neutral element in matrix multiplication, preserving original signal values during transformations. Diagonal matrices allow independent scaling of signal components, simplifying computations and making operations more efficient. Matrix operations are essential for signal processing tasks. Matrix m",
+      "downloadedAt": "2026-12-12T07:56:33.630Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__2",
       "name": "Understand various signal processing tools like Fourier series, Fourier transform, Power spectral density, etc. for analyzing the signal",
       "url": "https://adc-iitd.vlabs.ac.in/exp/analyzing-signal/",
-      "extractedTitle": "Understand various signal processing tools like Fourier series, Fourier transform, Power spectral density etc. for analy",
-      "summary": "Understand various signal processing tools like Fourier series, Fourier transform, Power spectral density etc. for analyzing the signal To provide an intuitive understanding of signal analysis by exploring PSD, periodograms, and phase plots, and demonstrating the effects of operations like addition, convolution, and differentiation on signal properties",
-      "downloadedAt": "2026-12-12T07:24:54.416Z"
+      "extractedTitle": "Understand various signal processing tools like Fourier series, Fourier transform, Power spectral density, etc. for analyzing the signal",
+      "aim": "",
+      "theory": "",
+      "procedure": [
+        "Input Parameters: Input Signal(s): Specify and input the frequency values of the signal(s). In the case of a rectangular or triangular pulse signal, input the pulse width in seconds.",
+        "Operations: Use the input field to select various operations, such as Fourier addition, subtraction, multiplication, convolution, differentiation, and integration properties.",
+        "1. Generate Input Signal(s): Click the “Generate Input Signal” button to create the input signals. Choose the base signal, such as a sine wave, cosine wave, rectangular pulse, or triangular pulse, and select the operation from the dropdown menus.",
+        "2. Display the Fourier Magnitude Spectrum and the Phase Plot: Click the “Simulate” button to visualize the fourier magnitude spectrum and phase plot of the input signal."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/analyzing-signal/simulation/index.html",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:56:33.686Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__3",
       "name": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
       "url": "https://adc-iitd.vlabs.ac.in/exp/statistical-properties/",
-      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide sense stationary",
-      "summary": "Study the statistical properties of the output response of a system when the input is wide sense stationary To analyze the statistical properties of the output response of a system when the input is wide-sense stationary, under different conditions: linear time-invariant (LTI) systems, and systems modeled as ARMA",
-      "downloadedAt": "2026-12-12T07:24:54.161Z"
+      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
+      "aim": "",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/statistical-properties/simulation/index.html",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:56:33.384Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__4",
+      "name": "Analog amplitude, frequency, and phase modulation and demodulation with spectrum analysis",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/spectrum-analysis/",
+      "extractedTitle": "Analog amplitude, frequency, and phase modulation and demodulation with spectrum analysis",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis The purpose of a communication system is to transmit signals that carry information from a transmitter to a receiver through a communication channel. These signals, which represent the original message or information from the source, are sometimes referred to as low-frequency or original signals . To transmit these signals efficiently, their frequency range is shifted to higher frequencies suitable for the communication channel, and then shifted back to the original ra",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis The purpose of a communication system is to transmit signals that carry information from a transmitter to a receiver through a communication channel. These signals, which represent the original message or information from the source, are sometimes referred to as low-frequency or original signals . To transmit these signals efficiently, their frequency range is shifted to higher frequencies suitable for the communication channel, and then shifted back to the original range at the receiver. For example, a radio system operates at frequencies above 30 kHz, whereas the original signal typically contains audio frequencies. This frequency shift is necessary for successful transmission. This shift is achieved using modulation , which is the process of varying a characteristic of a carrier signal according to the original message signal. A common carrier is a sinusoidal wave, and such a process is called continuous-wave modulation. The output of this process is called the modulated signal . Modulation is performed at the transmitting end of the communication system. At the receiver, the original message signal is recovered using demodulation , which reverses the modulation process. In Amplitude Modulation (AM) , the amplitude of the sinusoidal carrier is varied according to the message signal. Frequency Modulation (FM) and Phase Modulation (PM) involve varying the instantaneous frequency or phase of the carrier according to the message signal. Amplitude Modulation Frequency Modulation Phase Modulation",
+      "procedure": [],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/spectrum-analysis/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis The purpose of a communication system is to transmit signals that carry information from a transmitter to a receiver through a communication channel. These signals, which represent the original message or information from the source, are sometimes referred to as low-frequency or original signals . To transmit these signals efficiently, their frequency range is shifted to higher frequencies suitable for the communication channel, and then shifted back to the original ra",
+      "downloadedAt": "2026-12-12T07:56:33.383Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__5",
       "name": "DSB-SC, SSB-SC Modulator & Detector",
       "url": "https://adc-iitd.vlabs.ac.in/exp/dsb-sc-ssb-sc/",
       "extractedTitle": "DSB-SC, SSB-SC Modulator & Detector",
-      "summary": "DSB-SC, SSB-SC Modulator & Detector To implement and analyze DSB-SC and SSB-SC modulation and demodulation techniques",
-      "downloadedAt": "2026-12-12T07:26:12.107Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab DSB-SC, SSB-SC Modulator & Detector To implement and analyze DSB-SC and SSB-SC modulation and demodulation techniques",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab DSB-SC, SSB-SC Modulator & Detector Similar to amplitude-modulated (AM) signals, double sideband full carrier (DSB-FC) signals include both the upper and lower sidebands along with the carrier signal. In contrast, double sideband suppressed carrier (DSB-SC) modulation transmits only the sidebands of the modulated signal, omitting the carrier signal itself. In single sideband suppressed carrier (SSB-SC) modulation, the original message signal can be reconstructed using only one sideband—either the upper or the lower. In this case, only the selected sideband is transmitted. Hence, the transmission bandwidth can be reduced by half if one sideband is entirely suppressed. This leads to single sideband (SSB) modulation. In SSB modulation, bandwidth savings are accompanied by a considerable increase in equipment complexity. DSB-SC Modulation SSB-SC Modulation",
+      "procedure": [
+        "1. Generate Message Signal: Click the “Generate Message” button to generate the message signal.",
+        "2. Generate Carrier Signal: Click the “Generate Carrier” button to generate the carrier signal.",
+        "3. Generate Modulated Signal Once the frequencies are selected, click on the \"Generate Modulated Signal\" button. This action will display the DSB-SC or SSB-SC modulated signal based on the selected modulation technique.",
+        "4. View Frequency Spectrums If you wish to analyze the frequency components, click on the \"Show Frequency Spectrums\" button. This will generate and display the frequency spectrums of the message signal, the modulated signal, and the demodulated signal.",
+        "5. Perform Demodulation To recover the original message signal, click on the \"Perform Demodulation\" button. This will execute the demodulation process and display the demodulated signal."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab DSB-SC, SSB-SC Modulator & Detector To implement and analyze DSB-SC and SSB-SC modulation and demodulation techniques",
+      "downloadedAt": "2026-12-12T07:56:31.124Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__6",
       "name": "Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation (PPM), Delta Modulation, Pulse Coded Modulation & their Demodulation",
       "url": "https://adc-iitd.vlabs.ac.in/exp/pulse-amplitude-modulation/",
       "extractedTitle": "Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation(PPM) & their Demodulation",
-      "summary": "Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation(PPM) & their Demodulation The aim of this experiment is to demonstrate and understand the principles of various pulse modulation techniquesâ€”PAM, PWM, and PPM with their demodulation, analyzing how each method encodes and recovers information from signals",
-      "downloadedAt": "2026-12-12T07:23:13.970Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation(PPM) & their Demodulation The aim of this experiment is to demonstrate and understand the principles of various pulse modulation techniquesâ€”PAM, PWM, and PPM with their demodulation, analyzing how each method encodes and recovers information from signals",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation(PPM) & their Demodulation Many Signals in Modern Communication Systems are digital. Also, analog signals are transmitted digitally. Data transmission, digital transmission, or digital communications is the physical transfer of data (a digital bit stream or a digitized analogue signal) over a point-to-point or point-to-multipoint communication channel. Reduced distortion and improvement in signal to noise ratios is the great advantages of digital transmission over analog transmission. PAM, PWM , and PPM etc., are used to transmit a signal digitally. Pulse Amplitude Modulation (PAM) varies the amplitude of pulses based on the analog signal's amplitude while keeping pulse width constant. Pulse Width Modulation (PWM) alters pulse width according to the signal amplitude, maintaining a constant pulse amplitude. PWM is widely used in power control and digital systems for its efficiency. Pulse Position Modulation (PPM) changes the position of pulses within a fixed interval according to the signalâ€™s amplitude, it encodes information in timing rather than amplitude. For example, these pulse modulation techniques are used in optical fibers, wireless channels, computer buses, etc. Pulse Amplitude Modulation(PAM) Pulse-width Modulation (PWM) Pulse-position modulation (PPM)",
+      "procedure": [
+        "Generate Message Signal: Input the message frequency and square carrier pulse frequency into the provided fields. Click the Generate Message button to create the message signal.",
+        "Generate Carrier Signal: Click the Generate Carrier button to produce the square pulse carrier signal.",
+        "Generate PAM Signal: Click the Generate PAM Signal button to produce the PAM signal.",
+        "Demodulate PAM Signal: Click the Demodulate PAM Signal button to recover the original message signal from the modulated PAM signal.",
+        "Show Frequency Spectrums: Click the Show Frequency Spectrums button to view the PAM spectrum.",
+        "Generate PWM Signal: Click the Generate PWM Signal button to produce the PWM signal.",
+        "Demodulate PWM Signal: Click the Demodulate PWM Signal button to recover the original message signal from the modulated PWM signal.",
+        "Generate Message Signal: Input the message frequency , and square carrier pulse frequency into the provided fields. Click the Generate Message button to create the message signal.",
+        "Generate PPM Signal: Click the Generate PPM Signal button to produce the PPM signal.",
+        "Demodulate PPM Signal: Click the Demodulate PPM Signal button to recover the original message signal from the modulated PPM signal."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation(PPM) & their Demodulation The aim of this experiment is to demonstrate and understand the principles of various pulse modulation techniquesâ€”PAM, PWM, and PPM with their demodulation, analyzing how each method encodes and recovers information from signals",
+      "downloadedAt": "2026-12-12T07:56:29.712Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__7",
       "name": "Amplitude Shift Keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
       "url": "https://adc-iitd.vlabs.ac.in/exp/amplitude-shift-keying/",
       "extractedTitle": "Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
-      "summary": "Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
-      "downloadedAt": "2026-12-12T07:26:12.058Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection Digital modulation schemes are techniques used to encode information into a carrier signal by varying its properties according to discrete signal levels or symbols. Here’s an overview of three common digital modulation schemes: Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK). Amplitude Shift Keying (ASK) is the simplest digital modulation technique. In this method, there is only one carrier, which is switched ON or OFF depending on the input binary sequence to transmit symbols 0 and 1. The binary ASK system was one of the earliest forms of digital modulation used in wireless telegraphy. For Frequency Shift Keying (FSK) , two binary values are represented by two different frequencies. For example, we choose two carrier frequencies, f1 and f2, with f1 > f2. Then, binary bit \"1\" is modulated with f1, and binary \"0\" is modulated with f2, which is lower than f1. In Phase Shift Keying (PSK) , the carrier phase is modulated according to the current bit. Binary \"1\" is transmitted by changing the signal's phase by 180 degrees, while binary \"0\" is transmitted with the same phase as the preceding bit. Each modulation scheme has its advantages and is chosen based on the specific requirements of the communication system, such as bandwidth, power efficiency, and noise resilience. Keying Techniques Amplitude Shift Keying (ASK) Frequency Shift Keying (FSK) Phase Shift Keying (PSK)",
+      "procedure": [
+        "Input Parameters: Carrier Frequency (Hz): Use the input field to enter the desired carrier frequency.",
+        "Sampling Frequency (Hz): Specify the sampling frequency to be used in the simulation.",
+        "Number of Bits: Enter the number of bits for the message signal, which will be randomly generated binary bits.",
+        "Bit Rate in bps: Define the bit rate (bps) for the signal.",
+        "1. Generate the Message Signal: Click the “Generate Message” button to create a random binary message signal based on the specified number of bits.",
+        "2. Generate the Carrier Signal: Click the “Generate Carrier” button to generate the carrier wave using the carrier frequency and sampling frequency provided.",
+        "3. Perform Modulation and Demodulation: Click the “Simulate\" and \"Demodulate” button to perform the modulation (ASK, FSK, or PSK) and demodulation process on the randomly generated message signal using the generated carrier.",
+        "4. Plot BER vs. SNR: Click the “Generate BER vs. SNR” button to plot the Bit Error Rate (BER) against the Signal-to-Noise Ratio (SNR), providing insights into the system’s performance under varying noise conditions.",
+        "5. Examine Constellation Diagrams: Click the “Generate Constellation” button to view the constellation diagrams for the modulated signals. This feature also allows you to observe the effect of noise on the constellation points.",
+        "6. Observe Results: Review the generated plots and diagrams to understand the behavior and performance of the modulation schemes. You can make adjustments to the input parameters and repeat the process to explore different scenarios."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
+      "downloadedAt": "2026-12-12T07:56:31.002Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__8",
       "name": "Pass-band implementation of Amplitude Shift Keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
       "url": "https://adc-iitd.vlabs.ac.in/exp/pass-band-implementation/",
       "extractedTitle": "Pass band implementation of Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and De",
-      "summary": "Pass band implementation of Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Passband Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
-      "downloadedAt": "2026-12-12T07:26:12.313Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Pass band implementation of Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Passband Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Pass band implementation of Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection Digital modulation schemes are techniques used to encode information into a carrier signal by varying its properties according to discrete signal levels or symbols. Here’s an overview of three common digital modulation schemes: Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK). Amplitude Shift Keying (ASK) is the simplest digital modulation technique. In this modulation method, there is only one carrier, which is switched ON/OFF depending upon the input binary sequence to transmit symbols 0 and 1. The binary ASK system was one of the earliest forms of digital modulation used in wireless telegraphy. For Frequency Shift Keying (FSK) , two binary values are represented by two different frequencies. For example, we choose two carrier frequencies, f1 and f2, where f1 > f2. Then we modulate binary bit \"1\" with f1 and binary bit \"0\" with frequency f2, which is lower than f1. In Phase Shift Keying (PSK) , the carrier signal phase is modulated according to the input signal; binary \"1\" is represented by a change in phase relative to the last bit, and binary \"0\" is sent with the same phase as the preceding one. For example, whenever we need to transmit binary \"1\", we change the signal's phase by 180 degrees, but the phase remains the same when we transmit binary \"0\". Each modulation scheme has its advantages and is chosen based on the specific requirements of the communication system, such as bandwidth, power efficiency, and noise",
+      "procedure": [
+        "Input Parameters: Carrier Frequency: Use the input field to enter the desired carrier frequency.",
+        "Sampling Frequency: Specify the sampling frequency to be used in the simulation.",
+        "Number of Bits: Enter the number of bits for the message signal, which will be randomly generated binary bits.",
+        "Bit Rate in bps: Define the bit rate (bps) for the signal.",
+        "1. Generate the Message Signal: Click the “Generate Message” button to create a random binary message signal based on the specified number of bits.",
+        "2. Generate the Carrier Signal: Click the “Generate Carrier” button to generate the carrier wave using the carrier frequency and sampling frequency provided.",
+        "3. Perform Modulation and Demodulation: Click the “Simulate\" and \"Demodulate” button to perform the modulation (ASK, FSK, or PSK) and demodulation process on the randomly generated message signal using the generated carrier.",
+        "4. Plot BER vs. SNR: Click the “Generate BER vs. SNR” button to plot the Bit Error Rate (BER) against the Signal-to-Noise Ratio (SNR), providing insights into the system’s performance under varying noise conditions.",
+        "5. Examine Constellation Diagrams: Click the “Generate Constellation” button to view the constellation diagrams for the modulated signals. This feature also allows you to observe the effect of noise on the constellation points.",
+        "6. Observe Results: Review the generated plots and diagrams to understand the behavior and performance of the modulation schemes. You can make adjustments to the input parameters and repeat the process to explore different scenarios."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Pass band implementation of Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Passband Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
+      "downloadedAt": "2026-12-12T07:56:29.733Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__9",
       "name": "Study of the effect of the channel on the system with various modulations",
       "url": "https://adc-iitd.vlabs.ac.in/exp/effect-of-channel/",
-      "extractedTitle": "Study of effect of channel on system with various modulation",
-      "summary": "Study of effect of channel on system with various modulation To analyze the impact of Rayleigh Fading (due to multi-path) and AWGN on the performance of different modulation schemes, focusing on how multipath interference influences signal and bit error rates (BER).",
-      "downloadedAt": "2026-12-12T07:26:12.553Z"
+      "extractedTitle": "Study of the effect of the channel on the system with various modulations",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of effect of channel on system with various modulation Impact of Rayleigh Fading and AWGN on Digital Communication Systems Understanding the digital communication process involves several key stages. Each stage is crucial for ensuring that the message signal is transmitted effectively and accurately. Below is a detailed overview of each stage in the process: 1. Message Signal: This is the original data or information that needs to be transmitted from the sender to the receiver. It can be in the form of text, audio, video, or any other type of data. T",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of effect of channel on system with various modulation Impact of Rayleigh Fading and AWGN on Digital Communication Systems Understanding the digital communication process involves several key stages. Each stage is crucial for ensuring that the message signal is transmitted effectively and accurately. Below is a detailed overview of each stage in the process: 1. Message Signal: This is the original data or information that needs to be transmitted from the sender to the receiver. It can be in the form of text, audio, video, or any other type of data. The message signal, denoted as x(t) , is the input to the communication system, representing the content that the sender wants to convey. For digital systems, this often means a sequence of binary bits (0s and 1s). 2. Modulation: To prepare the message signal for transmission over a communication channel, it must be modulated onto a carrier signal. Modulation involves varying a property (amplitude, frequency, or phase) of a high-frequency carrier wave in accordance with the message signal. This process converts the baseband message signal into a passband signal suitable for transmission. Let the original message signal (after digital-to-analog conversion or symbol mapping) be m(t) . A common carrier signal is a sinusoid: A c cos(2πf c t) , where A c is the carrier amplitude and f c is the carrier frequency. For example, in Binary Phase Shift Keying (BPSK), the modulated signal x(t) might be: x(t) = A c cos(2πf c t + φ(t)) Where φ(t) is the phase shift determined by m(t) (e.g., 0 for a '1' and π for a '0'). Common digital modulation",
+      "procedure": [
+        "SNR (dB): Enter the desired signal-to-noise ratio in decibels.",
+        "Number of Multipaths: Input the number of multipath components in the channel to simulate Rayleigh fading.",
+        "Excess Delay (ms): Specify the delay experienced by each multipath in milliseconds.",
+        "Bit Rate (bps): The bit rate of the message signal in bits is fixed at 100 bits per second.",
+        "The signal affected by Rayleigh fading + AWGN noise .",
+        "The signal affected by AWGN noise only ."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/effect-of-channel/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of effect of channel on system with various modulation Impact of Rayleigh Fading and AWGN on Digital Communication Systems Understanding the digital communication process involves several key stages. Each stage is crucial for ensuring that the message signal is transmitted effectively and accurately. Below is a detailed overview of each stage in the process: 1. Message Signal: This is the original data or information that needs to be transmitted from the sender to the receiver. It can be in the form of text, audio, video, or any other type of data. T",
+      "downloadedAt": "2026-12-12T07:56:33.913Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__10",
       "name": "Study of Modulation schemes with Memory, like MSK, GMSK, etc.",
       "url": "https://adc-iitd.vlabs.ac.in/exp/modulation-schemes/",
-      "extractedTitle": "Study of Modulation schemes with Memory, like MSK, GMSK etc.",
-      "summary": "Study of Modulation schemes with Memory, like MSK, GMSK etc. The aim of this experiment is to study and analyze modulation schemes with memory, specifically Minimum Shift Keying (MSK) and Gaussian Minimum Shift Keying (GMSK).",
-      "downloadedAt": "2026-12-12T07:26:13.611Z"
+      "extractedTitle": "Study of Modulation schemes with Memory, like MSK, GMSK, etc.",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. Minimum Shift Keying (MSK) In digital modulation, minimum-shift keying (MSK) is a type of continuous-phase frequency-shift keying. Similar to OQPSK, MSK is encoded with bits alternating between quadrature components, with the Q component delayed by half the symbol period. However, instead of square pulses as OQPSK uses, MSK encodes each bit as a half sinusoid. This results in a constant-modulus signal, which reduces problems caused by non-linear distortion. In addition to being viewed as related ",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. Minimum Shift Keying (MSK) In digital modulation, minimum-shift keying (MSK) is a type of continuous-phase frequency-shift keying. Similar to OQPSK, MSK is encoded with bits alternating between quadrature components, with the Q component delayed by half the symbol period. However, instead of square pulses as OQPSK uses, MSK encodes each bit as a half sinusoid. This results in a constant-modulus signal, which reduces problems caused by non-linear distortion. In addition to being viewed as related to OQPSK, MSK can also be viewed as a continuous phase frequency shift keyed (CPFSK) signal with a frequency separation of one half the bit rate. This specific frequency separation ensures that the phase shift over a bit period is exactly ±π/2. Mathematical representation: The resulting MSK signal can be represented by the formula: $$s(t) = a_I(t) \\cos\\left(\\frac{\\pi t}{2T}\\right) \\cos(\\omega_c t) - a_Q(t) \\sin\\left(\\frac{\\pi t}{2T}\\right) \\sin(\\omega_c t)$$ where \\( a_I(t) \\) and \\( a_Q(t) \\) encode the even and odd information respectively with a sequence of square pulses of duration \\( 2T \\), and \\( \\omega_c \\) is the carrier angular frequency. Using the trigonometric identity, this can be rewritten in a form where the phase and frequency modulation are more obvious: where the continuously-varying phase \\( \\phi_k(t) \\) is given by: $$\\phi_k(t) = b(t) \\frac{\\pi t}{2T} + \\phi_0$$ So, this can be rewritten in a form where the phase and frequency modulation are more obvious, s(t) = \\cos \\Bigg( \\omega_c t + b(t) \\frac{\\pi t}{2T} +",
+      "procedure": [
+        "Number of Bits: Enter the desired number of bits you want to generate (e.g., 100).",
+        "Carrier Frequency (Hz): Input the carrier frequency for the modulation (e.g., 1000 Hz).",
+        "Baud Rate (Hz): Specify the baud rate for the transmission (e.g., 200).",
+        "Modulation Type: Select the modulation type from the dropdown menu (either MSK or GMSK)."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/modulation-schemes/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. Minimum Shift Keying (MSK) In digital modulation, minimum-shift keying (MSK) is a type of continuous-phase frequency-shift keying. Similar to OQPSK, MSK is encoded with bits alternating between quadrature components, with the Q component delayed by half the symbol period. However, instead of square pulses as OQPSK uses, MSK encodes each bit as a half sinusoid. This results in a constant-modulus signal, which reduces problems caused by non-linear distortion. In addition to being viewed as related ",
+      "downloadedAt": "2026-12-12T07:56:31.766Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__11",
       "name": "Study of Frequency/Time division multiplexed schemes",
       "url": "https://adc-iitd.vlabs.ac.in/exp/time-division-multiplexed/",
-      "extractedTitle": "Study of Frequency division multiplexed schemes",
-      "summary": "Study of Frequency division multiplexed schemes The aim of this experiment is to study Orthogonal Frequency Division Multiplexing (OFDM) techniques and understand how they function in communication systems by efficiently utilizing available frequency bands.",
-      "downloadedAt": "2026-12-12T07:24:55.684Z"
+      "extractedTitle": "Study of Frequency/Time division multiplexed schemes",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Frequency division multiplexed schemes Orthogonal Frequency Division Multiplexing (OFDM) When a signal with high bandwidth traverses through a medium, it tends to disperse more compared to a signal with lower bandwidth. A high-bandwidth signal comprises a wide range of frequency components. Each frequency component may interact differently with the transmission medium due to factors such as attenuation, dispersion, and distortion. OFDM combats the high-bandwidth frequency selective channel by dividing the original signal into multiple orthogonal m",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Frequency division multiplexed schemes Orthogonal Frequency Division Multiplexing (OFDM) When a signal with high bandwidth traverses through a medium, it tends to disperse more compared to a signal with lower bandwidth. A high-bandwidth signal comprises a wide range of frequency components. Each frequency component may interact differently with the transmission medium due to factors such as attenuation, dispersion, and distortion. OFDM combats the high-bandwidth frequency selective channel by dividing the original signal into multiple orthogonal multiplexed narrowband signals. In this way it, overcomes the inter-symbol interferences (ISI) issue. Fig 1: Conceptual illustration of high-bandwidth signal dispersion and OFDM mitigation OFDM converts frequency-selective channel to multiple (M) frequency-flat channels. Block Diagram: Fig 2: Block Diagram of an OFDM System In OFDM, modulation and demodulation are performed using IFFT and At transmitter side: At receiver side: In OFDM, Information is signalled in the frequency domain. It is based on 1-D transform in frequency domain (IFFT/FFT). Orthogonality among the subcarriers is the key. Fig 3: OFDM Converts Frequency-selective Channel into Multiple Flat Channels Effect of high Doppler in OFDM In presence of high Doppler, subcarriers lose orthogonality. This results in inter-carrier interference (ICI). Fig 4: Effect of High Doppler on Subcarrier Orthogonality It causes severe degradation in how accurately data is received (known as 'bit error performance') in fast-changing environments (high Doppler), leading to persistent errors",
+      "procedure": [
+        "Number of OFDM Symbols: Enter the total number of OFDM symbols to simulate.",
+        "Number of Subcarriers: Specify how many subcarriers will be used in the OFDM modulation.",
+        "Length of Prefix: Input the length of the cyclic prefix (in samples) to prevent inter-symbol interference.",
+        "Sampling Frequency (Hz): Enter the desired sampling frequency for the simulation.",
+        "SNR (dB): Specify the signal-to-noise ratio for the simulation in decibels.",
+        "Click the Generate Message button to start processing the inputs.",
+        "Then, click the Generate Subcarrier button.",
+        "Next, click the Time Domain OFDM Without CP button.",
+        "After that, click the Time Domain OFDM CP button.",
+        "Finally, click the Received Subcarrier button.",
+        "The simulator will generate the OFDM signal based on the input parameters.",
+        "Observe the generated visualizations, including:"
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/time-division-multiplexed/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Frequency division multiplexed schemes Orthogonal Frequency Division Multiplexing (OFDM) When a signal with high bandwidth traverses through a medium, it tends to disperse more compared to a signal with lower bandwidth. A high-bandwidth signal comprises a wide range of frequency components. Each frequency component may interact differently with the transmission medium due to factors such as attenuation, dispersion, and distortion. OFDM combats the high-bandwidth frequency selective channel by dividing the original signal into multiple orthogonal m",
+      "downloadedAt": "2026-12-12T07:56:31.750Z"
     }
   ]
 }

@@ -33,7 +33,7 @@
     vertical-align: baseline;
 }
 .imag {
-    background: url("../../images/ui-bg_gloss-wave_35_f6a828_500x100.png") repeat scroll 0 0 transparent;
+    background: none repeat scroll 0 0 transparent;
     border: 1px solid #E78F08;
     border-radius: 5px 5px 5px 5px;
     float: none;

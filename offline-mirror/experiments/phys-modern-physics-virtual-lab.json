@@ -8,48 +8,123 @@
       "name": "Franck-Hertz Experiment",
       "url": "https://mp-amrt.vlabs.ac.in/exp/franck-hertz-experiment/",
       "extractedTitle": "Franck-Hertz Experiment",
-      "summary": "To experimentally demonstrate the concept of quantization of energy levels according to Bohr's model of atom.",
-      "downloadedAt": "2026-12-12T07:26:43.496Z"
+      "aim": "Physical Sciences Modern Physics Virtual Lab Franck-Hertz Experiment Aim of the experiment To experimentally demonstrate the concept of quantization of energy levels according to Bohr's model of atom.",
+      "theory": "Physical Sciences Modern Physics Virtual Lab Franck-Hertz Experiment Schematic representation of Franck-Hertz Apparatus James Franck and Gustav Hertz conducted an experiment in 1914, which demonstrated the existence of excited states in mercury atoms. It confirms the prediction of quantum theory that electrons occupy only discrete, quantized energy states. This experiment supports Bohr model of atom. For this great invention they have been awarded Nobel Prize in Physics in the year 1925. Apparatus used for the experiment consist of a tube containing low pressure gas, fitted with three electrodes: cathode for electron emission, a mesh grid for the acceleration of electrons and a collecting plate. With the help of thermionic emission, electrons are emitted by a heated cathode, and then accelerated toward a grid which is at a positive potential, relative to the cathode. The collecting plate is at a lower potential and is negative with respect to mesh grid. If electrons have sufficient energy on reaching the grid, some will pass through the grid, and reach collecting plate, and it will be measured as current by the ammeter. Electrons which do not have sufficient energy on reaching the grid will be slowed down, and will fall back to the grid.The experimental results confirm the existence of discrete energy levels. As long as the electron collision is elastic, the electrons will not lose energy on colliding with gas molecules in the tube. As the accelerating potential increases, the current also increases. But as the accelerating potential reaches a particular value, (4.9eV for mercury, 19eV for neon), each electron possesses that much of potential and now the collision",
+      "procedure": [
+        "Filament Voltage Slider : Helps to change the voltage applied to the filament.",
+        "Grid Voltage Slider: Helps to change the voltage applied to the grid.",
+        "Gas Type Combo Box: Helps to choose the type of gas.",
+        "Zoomed Region: To see the zoomed view of the apparatus."
+      ],
+      "simulationUrl": "https://mp-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Modern Physics Virtual Lab Franck-Hertz Experiment Aim of the experiment To experimentally demonstrate the concept of quantization of energy levels according to Bohr's model of atom.",
+      "downloadedAt": "2026-12-12T07:57:23.288Z"
     },
     {
       "id": "phys-modern-physics-virtual-lab__2",
       "name": "Photoelectric Effect",
       "url": "https://mp-amrt.vlabs.ac.in/exp/photoelectric-effect/",
       "extractedTitle": "Photoelectric effect",
-      "summary": "To understand the phenomenon Photoelectric effect as a whole. To draw kinetic energy of photoelectrons as a function of frequency of incident radiation. To determine the Planck's constant from kinetic energy versus frequency graph. To plot a graph connecting photocurrent and applied potential. To determine the stopping potential from the photocurrent versus applied potential graph.",
-      "downloadedAt": "2026-12-12T07:26:43.519Z"
+      "aim": "Physical Sciences Modern Physics Virtual Lab Photoelectric effect Aim of the experiment To understand the phenomenon Photoelectric effect as a whole. To draw kinetic energy of photoelectrons as a function of frequency of incident radiation. To determine the Planck's constant from kinetic energy versus frequency graph. To plot a graph connecting photocurrent and applied potential. To determine the stopping potential from the photocurrent versus applied potential graph.",
+      "theory": "Physical Sciences Modern Physics Virtual Lab Photoelectric effect During his experiments on electromagnetic radiation (to demonstrate light consists of e-m waves), Hertz noticed a spark between the two metallic balls when a high frequency radiation incident on it. This is called photoelectric effect. Photoelectric effect is the emission of electrons when electromagnetic radiations having sufficient frequency incident on certain metal surfaces. We call the emitted electrons as photoelectrons and the current they constitute as photocurrent. The phenomenon was first observed by Heinrich Hertz in 1880 and explained by Albert Einstein in 1905 using Max Planck's quantum theory of light. As the first experiment which demonstrated the quantum theory of energy levels, photoelectric effect experiment is of great historical importance. The important observations on Photoelectric effect which demand quantum theory for its explanation are: The Photoelectric effect is an instantaneous phenomenon. There is no time delay between the incidence of light and emission of photoelectrons. The number of photoelectrons emitted is proportional to the intensity of incident light. Also, the energy of emitted photoelectrons is independent of the intensity of incident light. The energy of emitted photoelectrons is directly proportional to the frequency of incident light. The basic experimental set up which explains Photoelectric effect is as given below, It has been observed that there must be a minimum energy needed for electrons to escape from a particular metal surface and is called work function 'W' for that metal. The work function can be expressed in terms of frequency as, W = h ν 0 . . . . .",
+      "procedure": [],
+      "simulationUrl": "https://mp-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Modern Physics Virtual Lab Photoelectric effect Aim of the experiment To understand the phenomenon Photoelectric effect as a whole. To draw kinetic energy of photoelectrons as a function of frequency of incident radiation. To determine the Planck's constant from kinetic energy versus frequency graph. To plot a graph connecting photocurrent and applied potential. To determine the stopping potential from the photocurrent versus applied potential graph.",
+      "downloadedAt": "2026-12-12T07:57:25.036Z"
     },
     {
       "id": "phys-modern-physics-virtual-lab__3",
       "name": "Determination of Planck's Constant",
       "url": "https://mp-amrt.vlabs.ac.in/exp/determination-plancks-constant/",
       "extractedTitle": "Determination of Planck's Constant",
-      "summary": "Determination of Planck's Constant Determination of Planck's constant.",
-      "downloadedAt": "2026-12-12T07:26:43.542Z"
+      "aim": "Physical Sciences Modern Physics Virtual Lab Determination of Planck's Constant Aim of the experiment Determination of Planck's constant.",
+      "theory": "Physical Sciences Modern Physics Virtual Lab Determination of Planck's Constant Planck's constant (h), a physical constant was introduced by German physicist named Max Planck in 1900. The significance of Planck's constant is that \"quanta\" (small packets of energy) can be determined by frequency of radiation and Planck's constant. It describes the behavior of particle and waves at atomic level as well as the particle nature of light. An LED is a two terminal semiconductor light source. In the unbiased condition a potential barrier is developed across the p-n junction of the LED. When we connect the LED to an external voltage in the forward biased direction, the height of potential barrier across the p-n junction is reduced. At a particular voltage the height of potential barrier becomes very low and the LED starts glowing, i.e., in the forward biased condition electrons crossing the junction are excited, and when they return to their normal state, energy is emitted. This particular voltage is called the knee voltage or the threshold voltage . Once the knee voltage is reached, the current may increase but the voltage does not change. The light energy emitted during forward biasing is given as , E = h c λ . . . . . . . . . . . . ( 1 ) E=\\frac{hc}{\\lambda}............(1) E = λ h c ​ ............ ( 1 ) c c c -velocity of light. h h h -Planck's constant. λ \\lambda λ -wavelength of light. If V is the forward voltage applied across the LED when it begins to emit light (the knee voltage), the energy given to electrons crossing the junction is, E = e V . . . . . . . . . . . . . . . . ( 2 ) E=eV................(2) E = e V ................ ( 2 ) Equating (1) and (2), we get e V = h",
+      "procedure": [
+        "After the connections are completed, click on \"Insert Key\" button.",
+        "Click on the combo box under \"Select LED\" button.",
+        "Click on the \"Rheostat Value\" to adjust the value of rheostat.",
+        "Corresponding voltage across the LED is measured using a voltmeter,which is the knee voltage.",
+        "Repeat, by changing the LED and note down the corresponding knee voltage.",
+        "Calculate \"h\" using equation h = e λ V c h=\\frac{e\\lambda V}{c} h = c e λV ​",
+        "The wave length of infrared LED is calculated by using equation, λ = h c e V \\lambda = \\frac{hc}{eV} λ = e V h c ​",
+        "Connections are made as shown in circuit diagram.",
+        "Insert key to start the experiment.",
+        "Adjust the rheostat value till the LED starts glowing, or in the case of the IR diode, whose light is not visible, until the ammeter indicates that current has begun to increase.",
+        "Using the formula given,find the value of the Planck's constant."
+      ],
+      "simulationUrl": "https://mp-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Modern Physics Virtual Lab Determination of Planck's Constant Aim of the experiment Determination of Planck's constant.",
+      "downloadedAt": "2026-12-12T07:57:23.341Z"
     },
     {
       "id": "phys-modern-physics-virtual-lab__4",
       "name": "Abbe's Refractometer",
       "url": "https://mp-amrt.vlabs.ac.in/exp/abbes-refractometer/",
       "extractedTitle": "Abbe's Refractometer",
-      "summary": "To find refractive index of the given liquid samples. To study the variation of refractive index with To determine the polarisability of the given liquid samples at a given temperature.",
-      "downloadedAt": "2026-12-12T07:26:43.552Z"
+      "aim": "Physical Sciences Modern Physics Virtual Lab Abbe's Refractometer Aim of the experiment To find refractive index of the given liquid samples. To study the variation of refractive index with (a) temperature of the liquid sample. (b) wavelength of the light source. To determine the polarisability of the given liquid samples at a given temperature.",
+      "theory": "Physical Sciences Modern Physics Virtual Lab Abbe's Refractometer Introduction Abbe's Refractometer Figure 1: Schematic diagram of Abbe instrument optical system The Abbe instrument is the most convenient and widely used refractometer, Fig(1) shows a schematic diagram of its optical system. The sample is contained as a thin layer (~0.1mm) between two prisms. The upper prism is firmly mounted on a bearing that allows its rotation by means of the side arm shown in dotted lines. The lower prism is hinged to the upper to permit separation for cleaning and for introduction of the sample. The lower prism face is rough-ground: when light is reflected into the prism, this surface effectively becomes the source for an infinite number of rays that pass through the sample at all angels. The radiation is refracted at the interface of the sample and the smooth-ground face of the upper prism. After this it passes into the fixed telescope. Two Amici prisms that can be rotated with respect to another serve to collect the divergent critical angle rays of different colors into a single white beam, that corresponds in path to that of the sodium D ray. The eyepiece of the telescope is provided with crosshairs: in making a measurement, the prism angle is changed until the light-dark interface just coincides with the crosshairs. The position of the prism is then established from the fixed scale (which is normally graduates in units of n D ). Thermosetting is accomplished by circulation of water through the jackets surrounding the prism. The Abbe refractometer is very popular and owes its popularity to its convenience, its wide range (n D = 1.3 to 1.7), and to the minimal sample is needed. The",
+      "procedure": [
+        "To switch the views of the equipment, click the left and right arrows on the bottom of the simulator.",
+        "Turn on the light source.",
+        "Choose the liquid sample.",
+        "Water is used first to calibrate the instrument.",
+        "Turn the refractometer scale knob to get the clear interface between the illuminated and dark regions.",
+        "Read the index of refraction using the telescope scale.",
+        "Temperature of the sample can be varied by using the slider.",
+        "Repeat the experiment with different liquids and study the variation of refractive index with temperature and wavelength.",
+        "ε 0 - permittivity in free space = 1.",
+        "n - refractive index of the given liquid at a particular temperature.",
+        "N A - Avogadro number = 6.023 × 10 23 mol –1 .",
+        "M and ρ are the molecular mass and density of the given liquid."
+      ],
+      "simulationUrl": "https://mp-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Modern Physics Virtual Lab Abbe's Refractometer Aim of the experiment To find refractive index of the given liquid samples. To study the variation of refractive index with (a) temperature of the liquid sample. (b) wavelength of the light source. To determine the polarisability of the given liquid samples at a given temperature.",
+      "downloadedAt": "2026-12-12T07:57:23.266Z"
     },
     {
       "id": "phys-modern-physics-virtual-lab__5",
       "name": "Emission Spectra",
       "url": "https://mp-amrt.vlabs.ac.in/exp/emission-spectra/",
       "extractedTitle": "Emission spectra",
-      "summary": "To study the emission spectra of Hydrogen, Neon and mercury vapours.",
-      "downloadedAt": "2026-12-12T07:26:43.584Z"
+      "aim": "Physical Sciences Modern Physics Virtual Lab Emission spectra Aim of the experiment To study the emission spectra of Hydrogen, Neon and mercury vapours.",
+      "theory": "Physical Sciences Modern Physics Virtual Lab Emission spectra When an atom or ion in a substance gets excited, they emit radiations of particular frequencies. These radiations are seen in the form of spectra. There are several types of spectra mainly, Continuous spectra - continuous band of colors is obtained. Absorption spectra - dark lines on a bright background. Emission spectra - bright lines on dark background. In this experiment a diffraction grating optical spectrometer is used to study the spectra. The diffraction grating provides the simplest and most accurate method for measuring wavelengths of light. It consists of a very large number of equidistant narrow parallel rectangular slits of equal width separated by equal opaque portions. The ruled widths are opaque to light and space between any two successive lines is transparent and act as parallel slits. Number of rulings per cm of grating used in visible region varies from 5,000 to 12,000 lines per mm. The slits of a grating give rise to diffraction and the diffracted light interferes so as to set up interference patterns. Complete constructive interference occurs when the phase or path difference is equal to some whole number of the wavelength. In general the grating equation for constructive maxima is, sin ⁡ θ = N m λ \\sin \\theta = Nm \\lambda sin θ = N mλ Where, m is called the order of the spectrum, λ the wavelength, N the number of lines per cm and θ the diffraction angle measured with respect to the direction of the light incident on the grating. Spectrometer apparatus Spectrometer is an instrument which is used to measure the intensity and other properties of light. Direction of all rays should be same",
+      "procedure": [
+        "Move the slider in Calibrate Telescope and click the START button.",
+        "Click on the combo box to select the lamp.",
+        "Click Switch On Light .",
+        "Set Vernier reading to 0° and telescope to 90° by adjusting both sliders.",
+        "Click the Place Grating button.",
+        "Turn the telescope to the left. Align the vertical cross wire with the green line on the pattern.",
+        "Note the readings of Vernier 1 and Vernier 2.",
+        "Move the telescope to the right side of the direct image and align the vertical cross wire with the green line on the pattern.",
+        "Note the readings of Vernier 1 and Vernier 2 again.",
+        "Use the slider under Fine Angle to get more precise readings.",
+        "Calculate the difference between the two readings on the same Vernier.",
+        "Take the mean value of this difference to get 2θ , twice the angle of diffraction. From this, θ is obtained for the green line."
+      ],
+      "simulationUrl": "https://mp-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Modern Physics Virtual Lab Emission spectra Aim of the experiment To study the emission spectra of Hydrogen, Neon and mercury vapours.",
+      "downloadedAt": "2026-12-12T07:57:23.621Z"
     },
     {
       "id": "phys-modern-physics-virtual-lab__6",
       "name": "Millikan's Oil Drop Experiment",
       "url": "https://mp-amrt.vlabs.ac.in/exp/millikans-oil-drop-experiment/",
       "extractedTitle": "Millikan's oil drop experiment",
-      "summary": "To experimentally demonstrate the concept of Millikan’s oil drop experiment. To find the terminal velocity of the drop.",
-      "downloadedAt": "2026-12-12T07:26:43.852Z"
+      "aim": "Physical Sciences Modern Physics Virtual Lab Millikan's oil drop experiment Aim of the experiment To experimentally demonstrate the concept of Millikan’s oil drop experiment. To find the terminal velocity of the drop. To find the charge on a drop.",
+      "theory": "Physical Sciences Modern Physics Virtual Lab Millikan's oil drop experiment Construction Oil drop experiment was performed originally by the American physicist Robert A. Millikan in 1909. It measures the size of charge on a single electron. Apparatus consist of an atomizer, which helps to spray tiny droplets. By means of a short focal distance telescope, the droplets can be viewed. There are two plates, one positive and the other negative above and below the bottom chamber. A DC supply is attached to the plates. Some of the oil drops fall through the hole in the upper plate. Using X-rays the bottom chamber is illuminated causing the air to ionize. As the droplets traverse through the air, electrons accumulate over the droplets and negative charge is acquired. With the help of DC supply, a voltage is applied. Speed of its motion can be controlled by altering the voltage applied on the plates. By adjusting the voltage applied, drop can be suspended in air. Millikan observed one drop after another, varying the voltage and noting the effect. After many repetitions he concluded that charge could assume only certain fixed values. He repeated the experiment for many droplets and confirmed that the charges were all multiples of some fundamental value and calculated it to be 1.5924×10 −19 C , within one percent of the currently accepted value of 1.602176487×10 −19 C . He proposed that this was the charge of a single electron. Initially the oil drops are allowed to fall between the plates in the absence of electric field. Due to gravity they accelerate first, but gradually slow down because of air resistance. The terminal velocity v₁ in the absence of an electric field is",
+      "procedure": [
+        "Click on the “START” button.",
+        "Click on the combo box to choose the oil.",
+        "Double click the “START” button of the stopwatch and note the time taken t 1 by a drop to travel distance l 1 between any two points.",
+        "Click “Voltage On” to suspend the same oil drop in air — this is the balancing voltage V .",
+        "Click the “X-Ray ON” button and note the time taken t 2 by the same drop to travel distance l 2 between any two points.",
+        "The charge of the drop is calculated using the equation:",
+        "Repeat the experiment for another oil."
+      ],
+      "simulationUrl": "https://mp-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Modern Physics Virtual Lab Millikan's oil drop experiment Aim of the experiment To experimentally demonstrate the concept of Millikan’s oil drop experiment. To find the terminal velocity of the drop. To find the charge on a drop.",
+      "downloadedAt": "2026-12-12T07:57:23.765Z"
     }
   ]
 }

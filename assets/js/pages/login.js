@@ -102,6 +102,40 @@
                 <div id="branchProgressHost"></div>
               </section>
             </div>
+
+            <div class="grid-2" style="gap:20px; align-items:start; margin-top:18px;">
+              <section class="card" style="padding:18px; background:var(--bg-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                  <h2 style="font-size:16px; font-weight:700;">Bookmarked Practicals (${bookmarks.length})</h2>
+                  <a href="labs.html?source=bookmarks" class="btn btn-ghost btn-sm">Directory</a>
+                </div>
+                ${bookmarks.length ? `<div style="display:flex; flex-direction:column; gap:8px;">${bookmarks.slice(0, 6).map((b) => `
+                  <div class="card" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(b.title)}</div>
+                      <div style="font-size:12px; color:var(--muted);">${esc(b.subtitle || 'Virtual Experiment')}</div>
+                    </div>
+                    <a href="${esc(b.href || 'lab.html')}" class="btn btn-primary btn-sm" style="flex-shrink:0;">Open</a>
+                  </div>
+                `).join('')}</div>` : '<div style="font-size:12.5px; color:var(--muted);">No bookmarks saved yet. Pin experiments in the Directory or Workbench.</div>'}
+              </section>
+
+              <section class="card" style="padding:18px; background:var(--bg-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                  <h2 style="font-size:16px; font-weight:700;">Recent &amp; Completed Checklist</h2>
+                  <span class="badge badge-success">${obsCount} Obs Saved</span>
+                </div>
+                ${(st.recent && st.recent.length) ? `<div style="display:flex; flex-direction:column; gap:8px;">${st.recent.slice(0, 6).map((r) => `
+                  <div class="card" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.title)}</div>
+                      <div style="font-size:12px; color:var(--muted);">${esc(r.subtitle || '')}</div>
+                    </div>
+                    <a href="${esc(r.href || 'lab.html')}" class="btn btn-secondary btn-sm" style="flex-shrink:0;">Resume</a>
+                  </div>
+                `).join('')}</div>` : '<div style="font-size:12.5px; color:var(--muted);">Open any lab workbench to build your local session checklist and export HTML/PDF reports.</div>'}
+              </section>
+            </div>
           </section>
 
           <section class="card" style="padding:26px;">

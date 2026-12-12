@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v27';
+const CACHE_NAME = 'zcoer-vlabs-pc-v29';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -11,8 +11,11 @@ const CORE_PRECACHE = [
   '/lab.html',
   '/login',
   '/login.html',
+  '/reports',
   '/zeal',
   '/zeal.html',
+  '/repos',
+  '/mirrors',
   '/index.html/zeal',
   '/404.html',
   '/favicon.ico',
@@ -119,6 +122,16 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.startsWith('/api/sim-telemetry')) {
+    event.respondWith(
+      fetch(req).catch(() => new Response(JSON.stringify({ ok: true, local: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      }))
+    );
+    return;
+  }
 
   // Handle non-auth API writes gracefully offline while letting /api/auth/* fail over to local offline vault
   if (req.method !== 'GET') {

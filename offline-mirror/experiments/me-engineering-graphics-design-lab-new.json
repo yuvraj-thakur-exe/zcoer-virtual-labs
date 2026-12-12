@@ -8,80 +8,246 @@
       "name": "Introduction to engineering drawing",
       "url": "https://eg-dei.vlabs.ac.in/exp/engineering-drawing/",
       "extractedTitle": "Introduction to Engineering Drawing",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.667Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Introduction to Engineering Drawing 1. To study the fundamentals of engineering drawing. 2. To understand about various tools used in engineering drawing.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Introduction to Engineering Drawing Engineering drawing can be considered as the universal language of engineers that allows them to communicate complex ideas, designs, and technical information effectively. Engineering drawings play a crucial role in manufacturing, construction, and various industries to ensure accurate and standardized production or implementation of designs. Some of the tools used in engineering drawing are mentioned below: Drawing Board- It is a rectangular board made up of well-seasoned softwood, having a thickness of about 25 mm. The drawing board is provided with two battens to prevent its twisting. One edge of the board is used as a working edge for T-squares. Nowadays, mini drafters are used in place of T-squares. The board is available in various sizes depending on the size of the drawing paper to be Drawing Sheet- It is the medium on which engineering drawings can be made. These sheets are available in the following standard sizes: Border lines are drawn to provide a clear working space. The space on the left side is more for the means of binding or filing. Title Block- A title block is placed at the bottom right-hand corner of the drawing sheet, having a standard size of 185 mm × 65 mm (ISO standard). However, an alternative size of 150 mm × 50 mm (institutional) may be used where space is limited, irrespective of the sheet designation. The title block includes the following details: Name of the firm The drawing title Scale of the drawing Drawing number Initials with dates of person who have designed and approved the sheet Symbols denoting the method of projection Mini drafter A mini drafter is",
+      "procedure": [
+        "Setup - Place the drawing board on a smooth, and levelled surface. Attach the drawing paper to the drawing board using clips or masking tape. Ensure if the paper’s edges are properly aligned with the T-square.",
+        "Border - Draw borders around the drawing sheet by using HB pencil, leaving some space for dimensioning and notes. Generally, the border is drawn wider on the left side of the drawing.",
+        "Title block - A title block is created at the right-hand bottom corner of the drawing sheet. It must contain the following details, name of the firm, drawing title, date, scale, method of Projection used.",
+        "Drawing instruments - Gather all the necessary drawing tools such as pencils of different grades, drafter, erasers, dividers, protractors, scales, etc.",
+        "Projection - Draw the main views of the drawing, based on the method of Projection ( isometric, orthography, etc), keeping the initial lines light and clear.",
+        "Construction lines - Draw construction lines using light pencil strokes, and accurately position different features. Use various types of lines—such as thick, thin, and dashed—to distinguish between visible, hidden, and center lines.",
+        "Dimensioning and lettering - Add clear, readable dimensions to your drawing using proper arrowheads and units. Label the drawing neatly following the guidelines to maintain uniformity.",
+        "Reviewing - Check your drawing for accuracy and completeness in all aspects. Use erasers for making necessary corrections. The finished drawing should be concise, clear and perfect following the guidelines."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/engineering-drawing/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Introduction to Engineering Drawing 1. To study the fundamentals of engineering drawing. 2. To understand about various tools used in engineering drawing.",
+      "downloadedAt": "2026-12-12T07:56:50.958Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__2",
       "name": "Lettering",
       "url": "https://eg-dei.vlabs.ac.in/exp/lettering/",
       "extractedTitle": "Lettering",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.896Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab To learn standard lettering for engineering drawings.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab In the context of engineering drawing, the writing practices of titles, dimensions, notes, and other critical information on a drawing sheet is known as lettering. This element is crucial to the overall quality of the engineering drawing. Regardless of how precise and neatly the drawing is executed, poor lettering can diminish its visual appeal and intricacy, more importantly, compromise its effectiveness. Therefore, the knowledge of lettering is essential. Efficiency in the art of lettering can be achieved through careful and continuous practice. As the use of drawing instruments in lettering takes considerable time and should be avoided, instead it should be done in a clear, legible, and consistent manner, using a straightforward style that can be executed freehand with speed and accuracy. There are two types of letters in engineering is predominantly used: Single-stroke letters Gothic letters For engineering drawing students, developing proficiency in proper lettering is not just about aesthetics but also about ensuring that the technical information conveyed is unambiguous and accessible. In this module, we will be focusing on the Single-stroke letters technique. Single Stroke letters Most often Single Stroke letters are used in engineering and The Bureau of Indian Standards (IS:9609-2001) recommends single-stroke lettering for use in engineering drawing. The term \"single-stroke\" should not be misunderstood as requiring the entire letter to be drawn in a single motion without lifting the pencil. Instead, it refers to the uniform thickness of the letter's lines, achieved with a single stroke of the pencil. When forming",
+      "procedure": [
+        "No ornamental, artistic or cursive style of letters are used in Engineering Drawing.",
+        "Letters should be distinguishable from each other in order to avoid any confusion even in case of slight mutilations.",
+        "According to the Bureau of Indian Standards, lettering type 'A' capital letters is divided into 14 parts and lettering type 'B' capital letters is divided into 10 parts.",
+        "Inclined letters lean to the right being 75 degrees to the horizontal.",
+        "Background area between letters should be approximately equal.",
+        "Individual words should be clearly separated by a space equal to 3/5th of the height of the letters.",
+        "Space between two numerals with a decimal point between. Minimum two-thirds the lettering height.",
+        "Vertical space between lines of lettering. Not more than the lettering height, and not less than half the lettering height.",
+        "The height-to-width ratio for letters varies between 7:5 or 7:6.",
+        "Lettering with fractions, height of numerator and denominator is equal to 3/4 height of non-fractioned number.",
+        "Spacing between division bar and numerator or denominator should be such that the total height of fraction will be twice of that of non-fractioned number.",
+        "Lettering with powers, the height of index is half of height of a base letter."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/lettering/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab To learn standard lettering for engineering drawings.",
+      "downloadedAt": "2026-12-12T07:56:51.255Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__3",
       "name": "Geometrical constructions",
       "url": "https://eg-dei.vlabs.ac.in/exp/geometrical-constructions/",
       "extractedTitle": "Geometrical Constructions",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.674Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Geometrical Constructions To construct various geometrical shapes, lines and polygons with the help of standard methods and construction rules.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Geometrical Constructions Geometrical construction is one of the main parts of engineering drawing which involves drawing shapes and figures with the help of a ruler and a compass. Geometrical construction is mainly based upon the plane geometry. It consists of drawing and bisecting lines, creating angles, constructing different types of polygons etc. In fields like engineering and architecture, constructions ensure precise representation of shapes, angles, and dimensions. This accuracy is essential for creating functional and structurally sound designs. Geometrical constructions assist in establishing symmetry and centrelines, guiding the positioning of features and ensuring balance in designs. Interior Angle of a Regular Polygon \\text{Interior Angle} = \\left( \\frac{2N - 4}{N} \\right) \\times 90 ( N ) = Number of sides Number of Diagonals in a Polygon \\text{Number of Diagonals} = \\frac{N(N - 3)}{2} ( N ) = Number of sides Ratio of Diagonal Length to Side Length in a Regular Polygon \\text{Diagonal Length} = \\left( \\frac{1 + \\sqrt{N}}{2} \\right) \\times a ( N ) = Number of sides ( a ) = Side length Ratio of Diagonal Length to Side Length: \\frac{\\text{Diagonal Length}}{a} = \\left( \\frac{1 + \\sqrt{N}}{2} \\right) Geometrical construction mainly consists the following problems: • Bisecting a line: Dividing a line segment into two equal parts by drawing a perpendicular bisector through its midpoint. • Drawing perpendiculars: Creating lines that intersect at right angles to a given line or at the midpoint of another line. • Drawing parallel lines: Constructing lines that maintain an equal distance from each other and never",
+      "procedure": [
+        "Draw a line with the given length and mark it as AB.",
+        "Draw a line AC at any suitable angle.",
+        "Using a divider, cut off equal number of parts of the same length on the line AC.",
+        "Mark these points as 1’,2’,3’ and so on.",
+        "Join the last point with the point B on the given line.",
+        "Draw parallel lines from the rest of the points joining the line AB, dividing it into equal parts.",
+        "With AB as the given diameter, construct a circle.",
+        "Divide the diameter into 5 equal parts.",
+        "Draw arcs from A and B, with AB as the radius and mark the point of their intersection as C.",
+        "Join C with the second division on line AB and extend it to join the circle at D.",
+        "Join A-D which is the side of the pentagon.",
+        "From D mark an arc on the circumference of the circle with radius AD. Repeat the same to obtain points E, F and G"
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/geometrical-constructions/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Geometrical Constructions To construct various geometrical shapes, lines and polygons with the help of standard methods and construction rules.",
+      "downloadedAt": "2026-12-12T07:56:51.509Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__4",
       "name": "Conic sections",
       "url": "https://eg-dei.vlabs.ac.in/exp/conic-sections/",
       "extractedTitle": "Conic Sections",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.686Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Conic Sections To study about the different types of conic sections and construct them with the help of methods and rules of construction.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Conic Sections A cone is a surface generated by rotating a straight line such that it always keeps contact with a closed curve, called base and contains a fixed point which does not lie in the plane of the curve. Conic Sections A conic section is originated from the convergence of a right circular cone by a plane in distinct positions relative to the axis of the cone. The locus of a point moving in a plane such that the ratio of the distance of the point from focus to the distance of the point from the directrix is always the same. This ratio is termed eccentricity (e). An ellipse is formed when the plane is inclined to the axis, cutting all the generators on one side of the axis. Its eccentricity is less than 1. An ellipse has two foci and two directrices. A Parabola is formed when the plane runs parallel to one of the generators and is inclined to the axis. Its eccentricity is always equal to 1. A parabola has one focus and one directrix. 2. Hyperbola A hyperbola is formed when two cones face each other and are intersected by a plane that is parallel to the axes of the cone. The eccentricity of this type of conic section is greater than 1. A Parabola is found in numerous forms in real life such as a ball thrown high forms a parabolic path, automobile headlights and the bulbs in lighthouses are also parabolic, many architectural structures are built in parabolic geometry. Ellipse is used to reflect sound and light. Also when a cylindrical shape is cut at by a cutting plane inclined to its axis, the section shape obtained is ellipse. The sides of a guitar are in Hyperbolic shape and hyperbolic gears are found in gear",
+      "procedure": [
+        "Draw the axis AB and directrix CD perpendicular to each other.",
+        "Mark the point as focus F at a distance given from the directrix.",
+        "Mark the vertex V on the axis such that VF= AV.",
+        "From V, draw a perpendicular line VE whose length is equal to VF.",
+        "Join VE with point A and produce the line such that the eccentricity is equal to 1.",
+        "Mark points 1, 2,3, 4, 5 and so on to the right-hand side of V.",
+        "Through each of the points, raise perpendicular lines meeting AE at points 1’,2’, 3’,4’, 5’ and so on.",
+        "Take a radius of 1-1’ and with F as the centre, draw arcs on the line for the first point on either side of the axis. Mark the points as P1 and P1’ respectively.",
+        "Repeat the same procedure for the rest of the points.",
+        "Join all the points obtained by marking off arcs. The smooth curve so obtained is the required parabola.",
+        "Locate the point in the parabola where the tangent and normal has to be drawn.",
+        "Join the point with the focus. Draw a line perpendicular to it such that it's one end touches the directrix. Mark it as T."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/conic-sections/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Conic Sections To study about the different types of conic sections and construct them with the help of methods and rules of construction.",
+      "downloadedAt": "2026-12-12T07:56:51.572Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__5",
       "name": "Special curves",
       "url": "https://eg-dei.vlabs.ac.in/exp/special-curves/",
       "extractedTitle": "Special Curves",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.748Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Special Curves To study about the different types of special curves and construct them with the help of methods and rules of construction.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Special Curves When a fixed point on the circumference of a circle, rolls along a specified straight or curved path, a curve is obtained which is known as a special curve. Curves play a pivotal role in engineering drawing, providing intricate details and precise specifications for various objects. They are fundamental elements that define the form, function, and aesthetics of engineered structures and components. There are six common types of curves extensively utilized in engineering practice. Conic sections Cycloidal curves Cycloidal Curves Cycloidal curves are traced by a point on the circumference of a circle as it rolls along a straight line without slipping. This includes- 1. Cycloid: A curve traced by a point on the circumference of a circle as it rolls along a straight line without slipping. Equation of Cycloid- If the circle has a radius r, and its center moves along the x-axis, then the parametric equations of the cycloid are: where t is a parameter that varies, typically representing the angle of rotation. 2. Epicycloid: A curve traced by a point on the circumference of a circle as it rolls along the outside of another circle. Equation of Epicycloid- The parametric equations for an epicycloid, where the rolling circle has radius r and the fixed circle has radius R are: Where t is a parameter that varies, typically representing the angle of rotation. 3. Hypocycloid: A curve traced by a point on the circumference of a circle as it rolls along the inside of another circle. Equation of Hypocycloid- The parametric equations for a hypocycloid, where the rolling circle has radius r and the fixed circle has radius R,",
+      "procedure": [
+        "Construct the circle with the given radius R. Mark its centre as C and assume a point P on it as the tangential point.",
+        "From P draw tangential line PA whose length is equal to the circumference of the circle.",
+        "Divide the circle and the tangential line into an equal number of parts and mark these points.",
+        "From C draw a line parallel to PA and produce perpendicular lines from the division of the line. Mark the points where they intersect as C1, C2, C3, C4 and so on...",
+        "Similarly, draw parallel lines to PA from the divisions on the circle.",
+        "With C1 as the centre and R as the radius, draw an arc on line the parallel line that is passing through the 1st division of the circle. Label the point as P1.",
+        "Join P1, P2, P3, etc. to obtain a smooth curve which is the required cycloid.",
+        "Locate a point M on the cycloid at a given height from the baseline.",
+        "From M draw an arc of radius R on the centre line produced from C. Drop a line perpendicular to PA from the arc.",
+        "Join this line with M and produce it. This is the required normal.",
+        "Draw a line perpendicular to normal that is passing through M. This is the required tangent.",
+        "Draw a part of the directing circle with radius R. Mark its centre as O’."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/special-curves/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Special Curves To study about the different types of special curves and construct them with the help of methods and rules of construction.",
+      "downloadedAt": "2026-12-12T07:56:50.990Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__6",
       "name": "Scales",
       "url": "https://eg-dei.vlabs.ac.in/exp/scales/",
       "extractedTitle": "SCALES",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.726Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab To study and construct different types of scales.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Whether working on projects related to civil engineering, mechanical designs or electronic schematics, the ability to interpret and apply scales is a foundational skill. Scales ensure that drawings accurately represent real-world dimensions, providing a universal language for engineers to communicate design specifications effectively. It is possible to produce drawings of small items that are the same size as the objects they depict. A drawing of 100 mm in length could represent a pen that is 100 mm long. Full-scale drawings are those that are drawn to the exact size of the things. For such drawings, standard full-size scales are employed. A scale is essentially the ratio of the linear dimensions of an element in a drawing to the actual dimensions of the same element in the real object. The scales generally used for general engineering drawings are shown in table below- Scale Reference Table Reducing Scales Enlarging Scales Full Size Scales Some situations might not allow for the preparation of full-size drawings. As a result, they are depicted proportionately bigger or smaller. A decreasing scale (1: 5) is used when drawings are made smaller than the actual size of the items (such as enormous equipment, buildings, bridges, etc.). Small machine parts, mathematical apparatus, timepieces, and other items are portrayed in drawings that are larger than they actually are. It is claimed that these are drawn with an expanding scale (5: 1). The scales can be expressed in the following three ways: Engineer's Scale: In this instance, the relationship between the object's actual dimension and its dimension on the design is expressed",
+      "procedure": [
+        "Calculate length of the scale (l) using the formula- Lenght of the scale=R.F.×Maximum Length (Rounded of to next higher whole number) (If the maximum length is not known take length of the scale = 15cm to 30cm) Therefore, Length of the scale = (1/50)x(9x100)cm = 18cm",
+        "Draw a line AB of 18cm long and divide into 9 equal parts. Each representing 1m.",
+        "Select the H pencil and draw rectangle (as a base frame) on the XY line.",
+        "Name the divisions. Place zero at the end of the first main unit.",
+        "Subdivide the division to the left of zero into 10 equal parts. (Each part represents 1 decimeter).",
+        "Always mention the R.F. or name of the scale.",
+        "Given, Length of the scale = 15cm.",
+        "Draw a line of 15cm, and divide it into 15 equal parts. Each part represents 1cm.",
+        "Divide the first division into 5 equal parts. Each represents 1/5th of 1 centimetre, which is equal to 0.2cm.",
+        "By diagonal division, divide each such part 5 equal parts. Each part represents 1/25th of 1 centimetre, which is 0.04 centimetre.",
+        "Select 3H pencil and draw parallel lines.Select H pencil and draw parallel lines from the intersecting points of the rectangle height.",
+        "Select 3H pencil and subdivide the divison to left of zero into subunits."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/scales/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab To study and construct different types of scales.",
+      "downloadedAt": "2026-12-12T07:56:51.124Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__7",
       "name": "Projection of points",
       "url": "https://eg-dei.vlabs.ac.in/exp/projection-of-points/",
       "extractedTitle": "Projection of Points",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.760Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Projection of Points To study about points and draw projection of points.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Projection of Points What is a Point? A point represents a location in space or on a drawing. It has no width, height and depth. It is represented by the intersection of two lines. A point may be situated in any one of the four quadrants formed by the two principal panes of projection or may lie in any one or both. What is Projection of Point? When we drop a perpendicular from a point to a line or a plane, the point on that line or plane is called as the projection of point. The perpendicular drop is called as projector. Or the projector can be defined as the perpendicular line to xy joining the top view and the front view of a point. What is orthographic projection? Orthographic projection is a technical drawing in which different views of an object are projected on different reference planes observing perpendicular to respective reference plane. On opening the quadrants, HP is rotated clockwise and brought in the plane of VP. After rotation- Above XY line, lies the upper part of the VP and rear part of the HP Below XY line, lies the lower part of the VP and front part of the HP Important Notations Position of the Point Actual positions of a point A, B, C, D, ... Front view of a point a', b', c', d', ... Top view of a point a, b, c, d, ... Profile/Side view of a point a’’, b’’, c’’, d’’, ... Possible Positions of the point In 1st Quadrant: In front of VP and above HP In 2nd Quadrant: Behind VP and above HP In 3rd Quadrant: Behind VP and below HP In 4th Quadrant: In front of VP and below HP Position of the Point Above HP & On VP First or Second Below HP & On VP Third or Fourth On HP & In front of VP First or Fourth On HP &",
+      "procedure": [
+        "The point lies in the first quadrant.",
+        "Draw the XY line and draw a projector at any point on it.",
+        "To draw the front view, mark a’ 20 mm above XY on the projector.",
+        "To draw the top view, mark a 40 mm below XY on the same projector.",
+        "The point lies in the second quadrant.",
+        "To draw the front view, mark b’ 25 mm above XY on the projector.",
+        "To draw the top view, mark b 40 mm above XY on the same projector.",
+        "The point lies in the third quadrant.",
+        "To draw the front view, mark c’ 30 mm below XY on the projector.",
+        "To draw the top view, mark c 45 mm above XY on the same projector.",
+        "The point lies in the fourth quadrant.",
+        "To draw the front view, mark d’ 40 mm below XY on the projector."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-points/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Points To study about points and draw projection of points.",
+      "downloadedAt": "2026-12-12T07:56:51.154Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__8",
       "name": "Projection of straight lines",
       "url": "https://eg-dei.vlabs.ac.in/exp/projection-of-straight-lines/",
       "extractedTitle": "Projection of Straight Lines",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.741Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Projection of Straight Lines To understand and draw the projection of straight lines.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Projection of Straight Lines The shortest distance between two points is known as the straight lines. When top views of two endpoints of a straight line are joined, the result is the top view of the straight line. Similarly, when the front view of the two end points of the straight line are joined, the result is the front view of the straight line. Notations & Definition 1. True length - It is Denoted by capital letters. Eg. PQ = 20mm, then the true length of the line is 20mm. 2. Top View length - it is denoted by small letters. Eg. pq = 15 mm, then the top view length of the line is 15mm. 3. Front View length - it is denoted by small letters followed by dash (‘). Eg. p’q’ = 14 mm, then the front view length of the line is 14mm. 4. Inclination of the true length of line with Horizontal plane (HP) - It is denoted by theta (θ). Eg. If inclination of line with ground or HP is provided as 30 degrees. From this we can infer that theeta = 30 degrees. 5. Inclination of the true length of line with Vertical plane (VP) - It is denoted by fi (ⲫ). Eg. If inclination of line with VP is provided as 45 degrees. From this we can infer that fie = 45 degrees. 6. Inclination of top view length with XY axis - It is denoted by beta (β). Eg. If inclination of the top view of the line with XY axis is provided as 25 degrees. From this we can infer that beeta = 25 degrees. 7. Inclination of front view length with XY axis - It is denoted by alpha (𝝰). Eg. If inclination of the front view of the line with XY axis is provided as 35 degrees. From this we can infer that alpha = 35 degrees. Fig.1 Notations Different Positions of Straight Line The",
+      "procedure": [
+        "Then draw projection of given line in HP at given distance from VP",
+        "Similarly draw its projection in VP at given distanve from HP in the same proejction as that of drawn in HP",
+        "Draw projection of line in the plane to which it is parallel by drawing a line perpendicular to xy at given distance from it",
+        "Then mark projection of line in other plane to which it is perpendicular by marking a point at given distance",
+        "Draw a parallel line to xy in the plane to which given straight line is parallel. And the draw a perpendicular line from it's one end towards the other plane.",
+        "Draw projection of given straight line by drawing a line at the end points of previously drawn lines at given inclination.",
+        "Then draw projection line of other end in the other plane",
+        "Then draw projection of line in the plane to which it is inclined by drawing line(parallel to xy) between the two projection lines",
+        "Mark a' and a in the respective planes at given distances. The draw parallel from both a' and a.",
+        "Draw line of equal length as given line at a' at given inclination from HP and mark other end as b1'. Similarly Draw line of equal length as given line at a at given inclination from VP and mark other end as b1.",
+        "Draw projection line of b1' till it meet the parallel line in HP and mark it b2 similarly Draw projection line of b1 till it meet the parallel line in VP and mark it b2'.",
+        "Then draw an arc by compass taking a' and a as center by opening it by a'b2' and ab2 respectively."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-straight-lines/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Straight Lines To understand and draw the projection of straight lines.",
+      "downloadedAt": "2026-12-12T07:56:51.110Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__9",
       "name": "Projection of planes",
       "url": "https://eg-dei.vlabs.ac.in/exp/projection-of-planes/",
       "extractedTitle": "Projection of Planes",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:21.729Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Projection of Planes To study about planes and draw projection of planes.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Projection of Planes A plane is 2-dimensional figure which has length and breadth. It has no thickness or its thickness is always neglected. A plane can be called a plane surface or figure or lamina or plate. Projection of planes is drawing projections of a 2-dimensional figure on the principal planes of projections. A plane can be represented by the following ways- Three non-collinear points. A line and a point not in on the line. Two intersection line Two parallel lines Strike and dip Terminologies 1. True shape – The actual shape of the plane is called its true shape. 2. Inclination with the horizontal plane (HP) – It is the acute angle the plane makes with the horizontal plane. 3. Inclination with the vertical plane (VP) – It is the acute angle the plane makes with the vertical plane. 4. Traces of plane - The lines of intersection of the plane with the reference planes (HP or VP). 5. Horizontal Trace (HT) – The real or imaginary line of intersection of a plane with the HP is called horizontal trace of the plane. 6. Vertical Trace (VT) – The real or imaginary line of intersection of a plane with the VP is called vertical trace of the plane. 7. Line view or edge view – The view of a plane seen as a line is called line view or edge view of a plane. A plane may have horizontal trace, vertical trace or both. Horizontal trace (HT) is always located in the top view (TV). Vertical Trace (VT) is always locate in the front view (FV). Types of Planes 1. Perpendicular Planes The planes which have their surface perpendicular to any one of the reference planes and parallel or inclines to the other reference plane are called as",
+      "procedure": [
+        "Draw XY line using 3H pencil.",
+        "Draw a square of side 70mm below XY line.",
+        "Extend the sides ab and cd to get 30mm above XY line.",
+        "Draw the front view a’, b’, c’, d’.",
+        "Draw a square of side 70mm, 30 degrees inclined to VP.",
+        "Draw the vertical projections of the inclined square abcd and also extend the projections 30mm above XY line.",
+        "Join the front view of the inclined square a’, b’, c’, d’.",
+        "Make another square of side 70mm, 45 degrees inclined to the VP.",
+        "Draw the vertical projections of this square and also extend the vertical projections 30mm above XY line.",
+        "Mark the front view as a’, b’, c’, d’.",
+        "Draw a pentagon of side 70mm below XY line.",
+        "Draw the vertical projections of the pentagon."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-planes/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Planes To study about planes and draw projection of planes.",
+      "downloadedAt": "2026-12-12T07:56:51.077Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__10",
       "name": "Projection of solids",
       "url": "https://eg-dei.vlabs.ac.in/exp/projection-of-solids/",
       "extractedTitle": "Projection of Solids",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:22.512Z"
+      "aim": "Mechanical Engineering Engineering Graphics Lab Projection of Solids To study about different types of solids and their various kinds of projections.",
+      "theory": "Mechanical Engineering Engineering Graphics Lab Projection of Solids Understanding solids and their projections is crucial in engineering as it forms the foundation for designing and visualising various structures and components. The principles of solid geometry play a vital role in architectural planning and mechanical designing. Overall, the knowledge gained helps in implementation of designs in real-world applications. A 3D object having length, breadth and thickness, and bounded by surfaces which may be either plane or curved or both is known as a solid. Solids can be classified under two main groups. 1. Polyhedron It is defined as a solid bounded by planes (also known as faces). When all faces are equal and regular, it is said to be regular polyhedron. When faces of polyhedron are not equal, they may be classified under the category of Prism and Pyramid. The plural of polyhedron is known as polyhedra. There are 5 regular polyhedron and they are defined as stated below: i. Tetrahedron – Four equilateral triangle faces. ii. Cube / Hexahedron - Six equal square faces. iii. Octahedron – Eight equal triangular faces. iv. Dodecahedron – Twelve equal regular pentagon faces. v. Icosahedron – Twenty equal equilateral triangular faces. The other polyhedron can be defined as stated below: i. Prism – A polyhedron formed by two equal parallel regular polygons, and faces connected by side faces which are either rectangular or parallelograms. A right and regular prim has its axis perpendicular to the bases and all its faces are equal rectangle. ii. Pyramid – Pyramid – A polyhedron formed by a plane surface as a base and a number of triangular faces meeting at a point, called",
+      "procedure": [
+        "Draw the principal axis.",
+        "As the axis is perpendicular to the ground that is the HP begin with the top view draw its top view keeping the sides of the base equally inclined that is at 45degree to XY line.",
+        "Name all the corner points.",
+        "The top corner points 1, 2, 3 and 4 exactly overlap and coincide with the corresponding points a, b, c and d.",
+        "Project the front view by taking corner points on the XY line and join them. Name them as a’, b’, c’ and d’ respectively.",
+        "Cut the height 70mm along each of them from XY line, name the corner points as 1’, 2’, 3’ and 4’ respectively.",
+        "As the axis of the triangular prism is parallel to both the planes so let’s begin with the side view. Draw the equilateral tringle with length of 80mm each side in profile plane (PP).",
+        "Name the corner points as a’’, b’’ and c’’ along with 1’’, 2’’ and 3’’.",
+        "Now let’s start drawing top view. For drawing top view, project the corner points on the YZ line.",
+        "Draw the horizontal line parallel to XY line from each of these points from YZ line.",
+        "Draw the top view by cutting 150mm equal to the length of the prism. You will have a rectangle with length equal to 150mm and width equal to 80mm. Name these points as a, b, c and 1, 2, 3 as shown.",
+        "Project the front view horizontally from the triangle and take length of the axis as 150mm."
+      ],
+      "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-solids/simulation/index.html",
+      "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Solids To study about different types of solids and their various kinds of projections.",
+      "downloadedAt": "2026-12-12T07:56:51.029Z"
     }
   ]
 }

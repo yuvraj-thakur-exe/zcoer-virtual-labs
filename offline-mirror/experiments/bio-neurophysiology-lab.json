@@ -8,32 +8,89 @@
       "name": "Voltage Clamp Technique",
       "url": "https://nvl-au.vlabs.ac.in/exp/voltage-clamp/",
       "extractedTitle": "Voltage Clamp Technique",
-      "summary": "To understand the classical voltage clamp experiments and to illustrate how these measurements were used to formulate the kinetics of voltage activated ion channels responsible for excitation (Na+, K+, fast gates, slow gates, etc.)",
-      "downloadedAt": "2026-12-12T07:26:37.398Z"
+      "aim": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Voltage Clamp Technique Aim of the experiment To understand the classical voltage clamp experiments and to illustrate how these measurements were used to formulate the kinetics of voltage activated ion channels responsible for excitation (Na+, K+, fast gates, slow gates, etc.)",
+      "theory": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Voltage Clamp Technique Voltage Clamp protocol: The voltage clamp technique was used by Hodgkin and Huxley to determine the behavior of the ionic conductances responsible for the generation of the action potential. The basic circuit for the squid axon is shown below. The voltage clamp apparatus consists of a Feedback Amplifier, a Voltage Amplifier, and an Ammeter. The Voltage Amplifier is connected to a Voltage Electrode implanted inside the neuronal membrane, and to the Feedback Amplifier. The Feedback Amplifier is connected to a Current Electrode (C. E.). Finally, a Ground Electrode completes the feedback and voltage circuits through an ammeter to ground. The Voltage Amplifier is responsible for monitoring the membrane potential, Vm, and transmitting its value to the Feedback Amplifier. The Feedback Amplifier is responsible for maintaining Vm at the value desired by the experimenter. The ammeter displays the magnitude and direction of current flow through the membrane (Im). Information about Vm flows in only one direction, from the voltage electrode to the Voltage Amplifier, then to the Feedback Amplifier. Similarly, the clamping voltage is fed into the Feedback Amplifier by the experimenter. In contrast, current can - and will - be sent in both directions through the Im circuit by the Feedback Amplifier. The first step in conducting a voltage clamp experiment is to set the value at which Vm is to be maintained. This value is termed the clamping voltage, and is entered into the Feedback Amplifier by the experimenter. Usually, the clamping voltage is entered into the feedback amplifier as a change in",
+      "procedure": [
+        "By default the simulator window will be in current clamp mode, for every reset the mode will reset to current clamp. For studying voltage clamp, access the voltage clamp mode by clicking the drop down list Run control menu and select Voltage clamp.",
+        "Procedure to Work Simulator",
+        "Understanding Simulator Parameters",
+        "Cm = Membrane Capacitance (nF)",
+        "Rm = Membrane resistance (MΩ)",
+        "Vr = Resting Voltage (mV)",
+        "T = Temperature (0C)",
+        "gNa = Conductance of Sodium ions",
+        "gK= Conductance of Potassium ions",
+        "gCl= Conductance of Chloride ions"
+      ],
+      "simulationUrl": "https://nvl-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Voltage Clamp Technique Aim of the experiment To understand the classical voltage clamp experiments and to illustrate how these measurements were used to formulate the kinetics of voltage activated ion channels responsible for excitation (Na+, K+, fast gates, slow gates, etc.)",
+      "downloadedAt": "2026-12-12T07:57:16.953Z"
     },
     {
       "id": "bio-neurophysiology-lab__2",
       "name": "Simple Neuron Model - the HH neuron",
       "url": "https://nvl-au.vlabs.ac.in/exp/neuron-model/",
       "extractedTitle": "Simple Neuron Model - the HH neuron",
-      "summary": "Simple Neuron Model - the HH neuron Through this experiment you will be able to: Understand basic theory on neurons, central nervous systems and related physiology. Understand computational neuroscience as an approach. Understand the Hodgkin-Huxley mathematical model in terms of analytical equations. Set-up a simple neuron mathematical model, insert an electrode and make some measurements as done in neurophysiology laboratories.",
-      "downloadedAt": "2026-12-12T07:26:37.640Z"
+      "aim": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Simple Neuron Model - the HH neuron Through this experiment you will be able to: Understand basic theory on neurons, central nervous systems and related physiology. Understand computational neuroscience as an approach. Understand the Hodgkin-Huxley mathematical model in terms of analytical equations. Set-up a simple neuron mathematical model, insert an electrode and make some measurements as done in neurophysiology laboratories.",
+      "theory": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Simple Neuron Model - the HH neuron What are Neurons ? In this section, we address a specific subject biophysicists have been studying --- neurons. A neuron is a nerve cell that is the basic building block of the nervous system. A one-year old human has about 100 billion (1011) neurons. A typical brain neuron will have connections with at least 1,000 other neurons. The brain is a vastly complicated signalling system, with neurons forming the basis of that system. Electrochemical signals flow in one direction only in neurons, originating at the dendrites or cell body (usually in response to stimulation from other neurons) and propagating along axon branches which terminate on the dendrites or cell bodies of perhaps thousands of other neurons. The connections between the ends of axons and the dendrites or cell bodies of other neurons are specialized structures called synapses. Neuronal Function The basis of neuronal electrochemical signals lies in the neuron membrane. Like all cell membranes, the neuron membrane is a phospholipid bilayer. In other words, the membrane is a \"fat sandwich\", with fatty acids between two slices of polar (phosphate) \"bread\". The membrane is pierced with proteins that serve as channels for ions to \"flow\" though (like straws stuck in a sandwich). The two ion-channels in the axon (both voltage-gated) allow passage of positive ions of sodium (Na+) and potassium (K+). A pump in the cell membrane (the \"sodium pump\") actively transports sodium ions out of the cell, and potassium ions into the cell, in a ratio of 3 sodium per 2 potassium. This creates a voltage (potential) difference",
+      "procedure": [
+        "Initially, select the current clamp mode.",
+        "Procedure to Work Simulator",
+        "Understanding parameters in the simulator window.",
+        "Cm = Membrane Capacitance (nF)",
+        "Rm = Membrane resistance (MΩ)",
+        "Vr = Resting Voltage (mV)",
+        "T = Temperature (0C)",
+        "gNa = Conductance of Sodium ions",
+        "gK= Conductance of Potassium ions",
+        "gCl= Conductance of Chloride ions"
+      ],
+      "simulationUrl": "https://nvl-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Simple Neuron Model - the HH neuron Through this experiment you will be able to: Understand basic theory on neurons, central nervous systems and related physiology. Understand computational neuroscience as an approach. Understand the Hodgkin-Huxley mathematical model in terms of analytical equations. Set-up a simple neuron mathematical model, insert an electrode and make some measurements as done in neurophysiology laboratories.",
+      "downloadedAt": "2026-12-12T07:57:16.422Z"
     },
     {
       "id": "bio-neurophysiology-lab__3",
       "name": "Patch Clamp Technique",
       "url": "https://nvl-au.vlabs.ac.in/exp/patch-clamp/",
       "extractedTitle": "Patch Clamp Technique",
-      "summary": "Through this experiment you will be able to: Understand how to make neuronal measurement. Understand what is membrane potential and how it is measured. Apply a suction seal so as to make gigohm seal. Study and emulate the various modes of patch-clamp technique. Understand the differences between various modes of patch clamp operation.",
-      "downloadedAt": "2026-12-12T07:26:37.418Z"
+      "aim": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Patch Clamp Technique Aim of the experiment Through this experiment you will be able to: Understand how to make neuronal measurement. Understand what is membrane potential and how it is measured. Apply a suction seal so as to make gigohm seal. Study and emulate the various modes of patch-clamp technique. Understand the differences between various modes of patch clamp operation.",
+      "theory": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Patch Clamp Technique To measure what's happening in or on a single living cell, scientists use a technique called the patch clamp which requires an extremely fine pipette held tightly against the cell membrane By carefully heating and pulling a small glass or quartz capillary tube, a very fine pipette can be formed. When pulled by machine, the tip will be much smaller than a human hair and the opening on the end of the pipette may be only 1 micron (one-one thousandth of a millimeter) in diameter. The patch clamp technique is a laboratory technique in electrophysiology that allows the study of single or multiple ion channels in cells. The technique can be applied to a wide variety of cells, but is especially useful in the study of excitable cells such as neurons, cardiomyocytes, muscle fibers and pancreatic beta cells. It can also be applied to the study of bacterial ion channels in specially prepared giant spheroplasts. The patch clamp technique is a refinement of the voltage clamp. Bert Sakmann Erwin Neher and Bert Sakmann developed the patch clamp in the late 1970s and early 1980s. This discovery made it possible to record the currents of single ion channels for the first time, proving their involvement in fundamental cell processes such as action potential conduction. Neher and Sakmann received the Nobel Prize in Physiology or Medicine in 1991 for this work.",
+      "procedure": [
+        "Initially, select the current clamp mode in the experiment.",
+        "Procedure to Work Simulator",
+        "The experiment explains the role of Na+ channel in action potential initiation and understanding the dynamics of Na+ channels in detail.Na+ channel consists of activation and inactivation gates, both these gates regulate the ionic movement across the membrane.",
+        "Understanding parameters in the simulator window.",
+        "Cm = Membrane Capacitance (nF)",
+        "Rm = Membrane resistance (MΩ)",
+        "Vr = Resting Voltage (mV)",
+        "T = Temperature (0C)",
+        "gNa = Conductance of Sodium ions",
+        "gK= Conductance of Potassium ions"
+      ],
+      "simulationUrl": "https://nvl-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Patch Clamp Technique Aim of the experiment Through this experiment you will be able to: Understand how to make neuronal measurement. Understand what is membrane potential and how it is measured. Apply a suction seal so as to make gigohm seal. Study and emulate the various modes of patch-clamp technique. Understand the differences between various modes of patch clamp operation.",
+      "downloadedAt": "2026-12-12T07:57:16.556Z"
     },
     {
       "id": "bio-neurophysiology-lab__4",
       "name": "Current Clamp Technique",
       "url": "https://nvl-au.vlabs.ac.in/exp/current-clamp/",
       "extractedTitle": "Current Clamp Technique",
-      "summary": "To understand the classical current clamp experiment and to study the nature of spiking using current injection.",
-      "downloadedAt": "2026-12-12T07:26:37.419Z"
+      "aim": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Current Clamp Technique Aim of the experiment To understand the classical current clamp experiment and to study the nature of spiking using current injection.",
+      "theory": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Current Clamp Technique Current Clamp protocol: To understand how a neuron can be excited, or to study the behavior of membrane potential, a current clamp is used. Current-clamp is a method of intracellular recording involving measurement of the voltage difference across the cellular membrane while injecting constant positive or negative current (as \"square\" d.c. pulses) into the cell. Voltage recording without current injection or other perturbation will usually tell the researcher only what the membrane potential is (usually around -60 to -80 mV in resting neurons). However, by injecting repetitive constant current pulses (or steps) into the cell and using appropriate \"bridge\" methods to balance out the resistive influence of the recording micropipette, the electrophysiologist can obtain from the voltage response a relative measure of the resistance (or, inversely, of conductance: g) of the membrane. Ohm's law (E = IR) can be applied here to obtain a simple relationship between the current injected (I), the voltage recorded (E), and the \"input resistance\" (R) of the membrane. If a drug or transmitter is then applied to the cell, a change in the size of the voltage response to the current pulse indicates a change in ionic conductance (g = 1/R). By incrementally varying the amplitudes of the current steps over a wide range (typically from 0.1 to 1 nA in mammalian CNS neurons), a family of voltage responses can be obtained for construction of a voltage-current (V-I) curve (where voltage is typically plotted as a function of injected current. This curve reveals much about the \"macroscopic\" currents (that",
+      "procedure": [
+        "Users have to always chose Current Clamp mode to complete the experiment protocol.",
+        "Default values for each parameters are provided in the simulator window. Click “Run” to execute simulation.",
+        "User can provide drug concentration values in the GUI and can Run the simulator window.",
+        "Observe the change in action potential.",
+        "First provide a particular TEA drug concentration",
+        "Next user can give specific value for the drug TTX and can observe the change in the generation of action potential.",
+        "Provide specific value for Pronase to observe the change in the generation of action potential"
+      ],
+      "simulationUrl": "https://nvl-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Current Clamp Technique Aim of the experiment To understand the classical current clamp experiment and to study the nature of spiking using current injection.",
+      "downloadedAt": "2026-12-12T07:57:16.326Z"
     }
   ]
 }

@@ -8,72 +8,155 @@
       "name": "An introduction to the VR system framework and development tools",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/introduction-vr-system-framework-development-tools/",
       "extractedTitle": "Introduction to the VR System Frameworks and Development Tools",
-      "summary": "To introduce participants to the fundamental building blocks of VR systems and development tools through hands-on interaction in a virtual environment.",
-      "downloadedAt": "2026-12-12T07:26:46.834Z"
+      "aim": "Design Engineering Virtual Reality Lab II Introduction to the VR System Frameworks and Development Tools To introduce participants to the fundamental building blocks of VR systems and development tools through hands-on interaction in a virtual environment.",
+      "theory": "Design Engineering Virtual Reality Lab II Introduction to the VR System Frameworks and Development Tools Virtual Reality (VR) is a simulated experience that immerses users in a digital environment using specialized hardware such as headsets and controllers. This experiment covers three main aspects of VR technology: VR Hardware Interaction – Understanding and using the Meta Quest 3 VR headset and controllers. VR Development Components – Exploring 3D modeling, game engines like Unity, and XR technologies that power VR applications. VR Interaction and Environment Control – Learning how to manipulate virtual lighting and interact with digital objects using controllers. Through these tasks, participants will develop an understanding of VR fundamentals, including user interaction, physics simulation, and content creation.",
+      "procedure": [
+        "Station 1 – VR Hardware Interaction ● Use the Meta Quest 3 VR controllers to grab and examine objects. ● Observe the headset’s design, tracking system, and internal components.",
+        "Station 2 – Learning about VR Systems ● Press a button to cycle through informational slides covering 3D modeling, game engines, and XR concepts.",
+        "Station 3 – Lighting Manipulation in VR ● Use VR controllers to adjust a virtual lamp’s intensity and spot angle through sliders. ● Observe how changes in lighting affect the scene."
+      ],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/introduction-vr-system-framework-development-tools/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Introduction to the VR System Frameworks and Development Tools To introduce participants to the fundamental building blocks of VR systems and development tools through hands-on interaction in a virtual environment.",
+      "downloadedAt": "2026-12-12T07:57:31.597Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__2",
       "name": "Basic concept, principles and multidisciplinary features of virtual reality",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/basic-concept-principles-and-multidisciplinary-features-of-virtual-reality/",
       "extractedTitle": "Basic concept, principles and multidisciplinary features of Virtual Reality",
-      "summary": "Basic concept, principles and multidisciplinary features of Virtual Reality To educate users on essential VR interactions and the principles that make VR immersive and engaging through hands-on experience in a virtual playground.",
-      "downloadedAt": "2026-12-12T07:26:47.074Z"
+      "aim": "Design Engineering Virtual Reality Lab II Basic concept, principles and multidisciplinary features of Virtual Reality To educate users on essential VR interactions and the principles that make VR immersive and engaging through hands-on experience in a virtual playground.",
+      "theory": "Design Engineering Virtual Reality Lab II Basic concept, principles and multidisciplinary features of Virtual Reality Virtual reality (VR) enables users to interact with computer-generated environments in a way that mimics real-world experiences. Core components such as locomotion, grabbing mechanics, gaze control, and physics-based interactions contribute to immersion. Game engines like Unity provide the framework for integrating these mechanics, utilizing scripting, physics simulation, and UI elements to enhance engagement and realism.",
+      "procedure": [
+        "Immersion Zone : Toggle between full immersion and pass-through mode using the VR controls.",
+        "Locomotion Zone : Test different movement techniques like teleportation and direct movement.",
+        "Grab Interaction Zone : Practice grabbing objects of various weights and textures.",
+        "Ray Interaction Zone : Use ray-based interactions to select distant objects.",
+        "Socket Interaction Zone : Attach virtual objects to designated points.",
+        "Gaze Interaction Zone : Navigate menus and trigger actions by looking at objects.",
+        "Physics Interaction Zone : Experiment with object behaviors under gravity and momentum.",
+        "Climb Interaction Zone : Practice climbing mechanics using VR hand controllers.",
+        "UI Zone : Interact with VR menus and control panels to navigate a virtual environment."
+      ],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/basic-concept-principles-and-multidisciplinary-features-of-virtual-reality/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Basic concept, principles and multidisciplinary features of Virtual Reality To educate users on essential VR interactions and the principles that make VR immersive and engaging through hands-on experience in a virtual playground.",
+      "downloadedAt": "2026-12-12T07:57:32.054Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__3",
       "name": "Understanding of microscope and its types using VR",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/microscope-and-its-types-using-vr/",
       "extractedTitle": "Understanding of microscope and its types using VR",
-      "summary": "Understanding of microscope and its types using VR Understanding Types of Optical Microscope Using Virtual Reality",
-      "downloadedAt": "2026-12-12T07:26:47.341Z"
+      "aim": "Design Engineering Virtual Reality Lab II Understanding of microscope and its types using VR Understanding Types of Optical Microscope Using Virtual Reality",
+      "theory": "Design Engineering Virtual Reality Lab II Understanding of microscope and its types using VR Various types of optical microscopes exist, which are utilized from learners to professionals to observe features of a specimen. As there are multiple sources of providing the observation (i.e. through optical, electrons, or even forces) to observe the prepared surface of the specimen, the focus in this experiment will remain on the optical microscopes. Various types of optical microscopes include: 1. Simple Microscope : Simple microscope, Figure 1, is where a single small focal length convex lens is used for magnification (say ~10 ×) using mirror (from ambient) as light source. The magnification is given by the ratio of the height of image to the height of the object, which is governed by the focal length of the utilized lens. Figure 1: Simple microscope utilises single lens to magnify the image. Courtesy: https://microbenotes.com/types-of-microscopes/ Specimen is focused via laws of optical physics of a convex lens, and results a virtual and magnified image at the least distance of distinct vision (Figure 2). Simple microscope utilizes minimal components including source of illumination, specimen stage, and convex objective lens for magnification. Simple microscope is typically utilized for quality checking in jewelry, watch-repair, electronic repairs, studying biological organisms etc. I -> Change to “m”, Magnifying power 250 -> Change ‘250 to “D” or Least distance of distinct vision (~typically 250 mm for humans). For eye: Image is formed on retina or at (H-h) Or (H-h)/h = D/F or H/h - 1 =D/F, or M = D/F + 1 2. Compound Microscope : Compound microscope (Figure 3) utilizes set",
+      "procedure": [
+        "Click on the type of microscope to observe its features. Do spend time and observe the overall nature of various types of microscopes. This will assist identification and understanding of the features of microscopes used for certain samples.",
+        "Utilize ‘coarse-focus knob’ to check and bring the object in focus. If the images do not focus, then it becomes difficult to obtain good resolution and identification of features.",
+        "Play with the intensity of light on observing the changes in the image features/contrast. Very high intensity of light may also saturate the image, and very low light intensity will darken the entire image. Thus, an optimal construct and choice is required for acquiring a good quality image with high contrast.",
+        "Vary the magnification using the objective-turret and observe the changes in the feature details/ magnification. Magnifications permit observing features that might get missed when observing at lower magnification."
+      ],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/microscope-and-its-types-using-vr/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Understanding of microscope and its types using VR Understanding Types of Optical Microscope Using Virtual Reality",
+      "downloadedAt": "2026-12-12T07:57:31.661Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__4",
       "name": "Representation of components of Optical microscope and working principle using VR",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/components-of-optical-microscope-and-working-principle-using-vr/",
       "extractedTitle": "Representation of components of Optical microscope and working principle using Virtual Reality",
-      "summary": "Representation of components of Optical microscope and working principle using Virtual Reality",
-      "downloadedAt": "2026-12-12T07:26:46.834Z"
+      "aim": "Design Engineering Virtual Reality Lab II Representation of components of Optical microscope and working principle using Virtual Reality Representation of components of Optical microscope and working principle using Virtual Reality",
+      "theory": "Design Engineering Virtual Reality Lab II Representation of components of Optical microscope and working principle using Virtual Reality Microscope is the fundamental equipment based on principles of optics to observe the microstructure of a material. As optical wavelengths are utilized to image the polished surface, variations arising due to material processing, heat-treatment, mechanical damage, and service-related aberrations can be captured to quantify the features and compare two material with respect to that of a reference/ideal material. Microscope is a basic tool of observation for metallurgists and materials scientists. Microscope mainly comprises of various part that include: (i) light source (illuminator) to illuminate and brighten the field of view. Light source is very essential to illuminate the sample and permit the capture of reflected light from the surface to be imaged. Without the light source, the image will appear dark (or the illumination from the environment should be of good enough intensity to let it image with respect to background. (ii) condenser lens to concentrate light from its source on to the object. Focused light permits enhancing the light intensity, especially at higher magnifications for allowing closely lying features to become visible. Equal intensity light will impart grey or shadow effects and deter capturing a bright image. (iii) objective lens to focus and magnify the features of the sample (and located close to the sample to be observed). Various types of objective lens, say 5×, 10×, 20×, 40×, 50×, and 100×, are typically used. Objective lens is the heart of a microscope. In addition, it is very important that the aberrations",
+      "procedure": [
+        "Click on the part of microscope and check whether you could correctly identify the same. This exercise will help you understand and identify various parts of the microscope, understand its location and function.",
+        "Try to locate the light source and observe the path of its travel in the microscope to create an image. Light is very important in forming the image with good brightness and to capture features of the specimen.",
+        "Play with ‘coarse-focus knob’ and ‘fine-focus knob’ to check and bring the image in focus. Focus is very important in forming the image and observing its features.",
+        "Vary the objective lens magnification using the turret, and also check the role of eye-piece in enhancing the overall magnification. Maginfication allows noticing certain details which might get missed at lower magnification. In addition, low magnification images also provide an insight into overall spread/distribution of features in the microstructure.",
+        "Check how diopter changes the focus of image (or corrects in case when one is wearing/not wearing powered glasses) to correct vision.",
+        "Play with diaphragm. To observe the control aperture, and consequent effect on the brightness and field of view.",
+        "Capture the image using camera feature. Using the camera, one can keep a record of various features either at different magnifications and/or different locations and among various samples for comparison."
+      ],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/components-of-optical-microscope-and-working-principle-using-vr/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Representation of components of Optical microscope and working principle using Virtual Reality Representation of components of Optical microscope and working principle using Virtual Reality",
+      "downloadedAt": "2026-12-12T07:57:31.574Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__5",
       "name": "Characterization of material (metal, ceramics) using optical microscope",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/characterization-of-material-using-optical-microscope/",
       "extractedTitle": "Characterization of grain microstructure of materials (metal, ceramics) using optical microscope.",
-      "summary": "Characterization of grain microstructure of materials (metal, ceramics) using optical microscope. Characterization of Grain microstructure of materials (metal, ceramics) using optical microscope.",
-      "downloadedAt": "2026-12-12T07:26:46.859Z"
+      "aim": "Design Engineering Virtual Reality Lab II Characterization of grain microstructure of materials (metal, ceramics) using optical microscope. Characterization of Grain microstructure of materials (metal, ceramics) using optical microscope.",
+      "theory": "Design Engineering Virtual Reality Lab II Characterization of grain microstructure of materials (metal, ceramics) using optical microscope. Characterization of materials (mainly metals and ceramics involve reporting the phase fraction (in composites, covered as Experiment 8) and grain size (of phase, covered as Experiment 9). Microstructure of crystalline material (viz. metals and ceramics) comprises of three-dimensional arrangement of grains that are formed either via solid-state sintering or by solidification of material. The crystallites nucleate during solidification and grow as the temperature decreases. The impingement of these crystallites during its growth is impeded by presence of other crystallite resulting in an interface called as grain boundary. Grain boundary is a 2-dimensional surface, the largely governs the strength of material by limiting the grain size. Imperfections therein restrict the movement of dislocation as slip-orientation must change and overcome the easy-slip system in the existing grain. Grain also include various phases (say in a composite material), porosity (if any) and defects therein. Microstructure of material is greatly affected by thermomechanical treatments (or say heat treatment and/or mechanical processing of material). Further, the residual stresses may alter the lattice parameter and/or permit presence of metastable phases. Thus, grain microstructure provides a good insight into the material behavior. A variety of types of grains are formed (Fig. 1), as also discussed herewith: Figure 1: Types of microstructures in a metal/ceramic showing equiaxed, bi-modal, lamellar, columnar and dendritic type of grain microstructures..",
+      "procedure": [],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/characterization-of-material-using-optical-microscope/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Characterization of grain microstructure of materials (metal, ceramics) using optical microscope. Characterization of Grain microstructure of materials (metal, ceramics) using optical microscope.",
+      "downloadedAt": "2026-12-12T07:57:31.871Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__6",
       "name": "Sample preparation for testing in optical microscope using VR",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/sample-preparation-for-testing-in-optical-microscope-using-vr/",
       "extractedTitle": "Sample preparation for testing in optical microscope using VR",
-      "summary": "Sample preparation for testing in optical microscope using VR Sample preparation for testing in optical microscope using VR.",
-      "downloadedAt": "2026-12-12T07:26:46.859Z"
+      "aim": "Design Engineering Virtual Reality Lab II Sample preparation for testing in optical microscope using VR Sample preparation for testing in optical microscope using VR.",
+      "theory": "Design Engineering Virtual Reality Lab II Sample preparation for testing in optical microscope using VR Sample preparation holds a key to optical microscopy, as it represents the material being observed. Accordingly, the structure has to be viewed clearly, and must ensure that the sample being observed is actually the representative of the selected material (as an outcome of its composition, process parameters, thermal treatment, etc). In essence, selection of sample location, followed by sectioning, mounting, grinding, and polishing must not alter the structure of material. If needed, the sample may be etched (wither chemically or thermally) to reveal grain boundary and other phases as needed. Thus, the details not visible to naked eye can be revealed via optical microscopy. In order for microscope to be able to image the microstructure, it is important to mirror-polish the sample, and utilize the principle of optics to be able to image features. Appropriate illumination, phase contrast (or polarization), and magnification optics is utilized for capturing the needful. In some cases, mounting and/or preservation of sample is needed to prevent damage from the environment (i.e. humidity, temperature, etc.) for later observation. Biological samples (e.g., tissues, cells) require additional steps of: (i) sample fixation (i.e. to preserves the sample's structure and sterilize it from microorganisms) via thermal/chemical means, and (ii) dehydration to remove water, before these can be prepared for mounting. Bigger biological samples can be directly sectioned and stained for visualization as well (in biological microscope). Mounting processes provide support (required for",
+      "procedure": [
+        "Begin the process of surface abrasion using coarsest (i.e. 120 grit or 180 grit) abrasive paper. Do utilize coolant/lubricant to precent the specimen from overheating, which may change its microstructure.",
+        "Sample should be flat with a uniform/distributed force in order to avoid any tapering and rendering uniform material removal from sample surface. Typically one-direction movement (or generating eight-pattern) ensures uniform material removal.",
+        "When using the subsequent finer grit (i.e. 240, 320, 400, 600), rotate the sample by 90° relative to previous scratch direction, and continue grinding until all the earlier scratches (in orthogonal direction) disappear.",
+        "Keep the water running, and do ensure to wash and thoroughly clean the sample after each grinding step. This process removes any embedded/hanging abrasive particles and or coarser debris that may hamper the finer scratch removal in subsequent grinding cycle.",
+        "After the final grinding stage (i.e. 600 grit), the next step in sample preparation is polishing.",
+        "Change to a polishing wheel with a velvet cloth (hard-woven/nap-cloth) and use very coarse (say 9 μm) abrasive (diamond) suspension with a lubricant.",
+        "Press the sample firmly against the wheel and move it against wheel’s rotation direction to protect the edges from smearing. After the scratches tend disappear, clean the sample to prevent retention of any coarse abrasive particle.",
+        "Progressively follow the steps using finer diamond paste/suspension (say 6 μm followed by 3 μm diamond) along with compatible lubricant. Cloth should remain just damp and should neither be flooded wet nor complete dry.",
+        "Final polishing proceeds with even softer cloth (high-nap) using 1 μm diamond suspension, followed by 0.3 μm and 0.05 μm alumina/colloidal silica till a mirror-finish is obtained. The surface should be free from any scratch to be observed under microscope."
+      ],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/sample-preparation-for-testing-in-optical-microscope-using-vr/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Sample preparation for testing in optical microscope using VR Sample preparation for testing in optical microscope using VR.",
+      "downloadedAt": "2026-12-12T07:57:31.923Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__7",
       "name": "Observation of Microstructures in a Light-Optical Microscope",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/microstructures-in-a-light-optical-microscope/",
       "extractedTitle": "Observation of Microstructures in a Light-Optical Microscope.",
-      "summary": "Observation of Microstructures in a Light-Optical Microscope.",
-      "downloadedAt": "2026-12-12T07:26:46.857Z"
+      "aim": "Design Engineering Virtual Reality Lab II Observation of Microstructures in a Light-Optical Microscope. Observation of Microstructures in a Light-Optical Microscope.",
+      "theory": "Design Engineering Virtual Reality Lab II Observation of Microstructures in a Light-Optical Microscope. Microstructure is an internal structure of material that can be visualized using optical microscope. As the revelation of phases, grain size, defects/porosity in the material is evidently captured, its observation can provide insights into the material performance and properties, and also highlight the source of defect say in the starting material, during manufacturing, or processing, or even during service. Microstructure is key attribute of determining material properties, i..e strength, ductility, hardness, toughness, etc. The phases in a microstructure exist with distinct properties, and their content and distribution greatly influence material properties. Thus, microstructure assessment must pay attention to the phases present in the material. In some materials, only one (or single) phase may exist as well. Further, grain size is also very important role in dictating material strength, ductility and corrosion resistance. Finer grain size are typically preferred to provide a stronger material complemented with superior ductility. Defects in the microstructure result from during any stage of material synthesis to its usage. Example of defects include porosity, dislocations, inclusions, impurities, un-melted particles etc. Defects typically aggravate the stress on material and ensue early failure. As microstructure plays an dominant role in the design of material for any application, thus its understanding provides a peek into the material for being able to extract the best performance by optimal material selection, design, processing and characterization. Various",
+      "procedure": [
+        "Choose the copper sample and observe the variation in the contrast among grains and presence of scratches.",
+        "Brass microstructure has alpha-beta phases. The brighter dendrites are of Zn (alpha) surrounded by darker Cu (beta) matrix. Consequently, the coarser Widmanstätten microstructure is also observed, highlighting the role of heat-treatment in resulting changes in grain size.",
+        "Nodular cast iron is also provided for observation for checking the distribution of graphite nodules/spheroids in the matrix. Note the immediate surrounding region of ferrite (around graphite nodules), and presence of pearlitic matrix."
+      ],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/microstructures-in-a-light-optical-microscope/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Observation of Microstructures in a Light-Optical Microscope. Observation of Microstructures in a Light-Optical Microscope.",
+      "downloadedAt": "2026-12-12T07:57:32.127Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__8",
       "name": "Quantitative Microscopy: (i) perform volume fraction analysis manually on a multi-phase sample",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/quantitative-microscopy-perform-volume-fraction-analysis-manually/",
       "extractedTitle": "Quantitative Microscopy: (i) perform volume fraction analysis manually on a multi-phase sample.",
-      "summary": "Quantitative Microscopy: (i) perform volume fraction analysis manually on a multi-phase sample. To perform volume fraction analysis manually on a multi-phase sample using quantitative microscopy.",
-      "downloadedAt": "2026-12-12T07:26:46.871Z"
+      "aim": "Design Engineering Virtual Reality Lab II Quantitative Microscopy: (i) perform volume fraction analysis manually on a multi-phase sample. To perform volume fraction analysis manually on a multi-phase sample using quantitative microscopy.",
+      "theory": "Design Engineering Virtual Reality Lab II Quantitative Microscopy: (i) perform volume fraction analysis manually on a multi-phase sample. Quantitative microscopy or quantitative phase-contrast microscopy allows quantification of the present phases via isolating each phase distinguishable (due to contrast) from each other. The density differences (in transparent/translucent) or phase-shifted reflective/scattering light events that provide a clear indication of difference in the microstructural-phase of material under observation in a microscope. Quantitative observations are becoming highly relevant as it allows correlations among the microstructural features with certain processing or property observations. Thus, instead of a qualitative observation, certain affirmations can be provided for the same. In addition, 3-D structures may be deduced from this extension (stereology). Quantitative microscopy permits assessing grain-size measurement or estimating volume fraction analysis on a multi-phase sample. These measurements, though statistical in nature, can be very closer to actual values as multiple measurements are made that average out the variations. With availability of high-end automation and measurement tools, these studies can be automated. With the advent of machine learning (ML) and artificial intelligence (AI), these can become as potential tools to provide inputs to taking up pre-emptive and corrective measures in the manufacturing industries for any predictions/assessments. Microstructure with second phase particles (shown with light blue colour). The total volume fraction of second phase (V v ) can be given as : Where V i is the volume of the second phase,",
+      "procedure": [],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/quantitative-microscopy-perform-volume-fraction-analysis-manually/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Quantitative Microscopy: (i) perform volume fraction analysis manually on a multi-phase sample. To perform volume fraction analysis manually on a multi-phase sample using quantitative microscopy.",
+      "downloadedAt": "2026-12-12T07:57:31.446Z"
     },
     {
       "id": "design-virtual-reality-lab-ii-new__9",
       "name": "Quantitative Microscopy: (ii) manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal",
       "url": "https://vr2-iitk.vlabs.ac.in/exp/quantitative-microscopy-manually-estimate-grain-size-and-grain-boundary-surface-area/",
       "extractedTitle": "Quantitative Microscopy: (ii) manually estimate the grain size and grain boundary surface area per unit volume of a sing",
-      "summary": "Quantitative Microscopy: (ii) manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal Manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal.",
-      "downloadedAt": "2026-12-12T07:26:46.881Z"
+      "aim": "Design Engineering Virtual Reality Lab II Quantitative Microscopy: (ii) manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal Manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal.",
+      "theory": "Design Engineering Virtual Reality Lab II Quantitative Microscopy: (ii) manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal As a metal/alloy solidifies from a melt, nuclei grow as a crystal until they impinge on a nearby growing crystal. The interface between this interfacing region is called as ‘grain boundary’ whereas the crystalline (or similarly aligned region) is called as a grain. Grain size plays a very important role in dictating the mechanical properties of a material, hence is makes sense to be able to quantify it. Quantification of grain size may permit linking the process parameters that result the same. Consequently, these parameters (such as cooling rate or superheat temperature or mold temperature, etc.) will provide fair indication of the grain size expected from such settings. As one will observe the microstructure will comprise of grains (Figure 1a). Though the schematic provides very regular and similar grains, but in practical cases the grains are typically heterogenous in nature (Fig. 1b). Nonetheless, it is imperative that the grain size needs to be measured. So for a given magnification, a standard reticule (i.e. a scale/ruler with markings) is observed for setting up scale bar and then impressed on the image after due calibration (with image processing). Accordingly, Figure 2 presents such a microstructure, which is calibrated using the reticule and allows estimation of size of grain. Figure 1: Schematic showing microstructure with: a) Homogeneous grains and size, and (b) Heterogenous grain size. From the scale bar provided in Figure 2, now one can estimate the grain size to be ~13 µm. In",
+      "procedure": [
+        "Select a microstructure and from its scale bar, try to get a rough estimate on the grain size of the sample. This will allow you to get a feel of how close the grain size analysis method provide the result.",
+        "Measure the grain size using ASTM method. Herein, get the microstructure, and then obtain the number of grains at 100× magnification in 1 in 2 area. First, obtain the ASTM grain size (n) using the equation: N=2 n-1 , where N is the number of grains at 100x in 1 in 2 area.",
+        "For Jeffries method, utilize a circle with an area of 5000 mm 2 and count the number of grains. Now, obtain the number of grains per mm 2 (N A ) as per the following equation:",
+        "In the grain boundary triple points (P) method, the triple points in an area are counted with quadruple points (where four grains meet) are accounted a weight of ‘two’. Accordingly, the number of grains per unit area (N A ) is calculated using the equation:",
+        "Compare the grain size values obtained from various methods."
+      ],
+      "simulationUrl": "https://vr2-iitk.vlabs.ac.in/exp/quantitative-microscopy-manually-estimate-grain-size-and-grain-boundary-surface-area/simulation/index.html",
+      "summary": "Design Engineering Virtual Reality Lab II Quantitative Microscopy: (ii) manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal Manually estimate the grain size and grain boundary surface area per unit volume of a single-phase polycrystal.",
+      "downloadedAt": "2026-12-12T07:57:31.693Z"
     }
   ]
 }

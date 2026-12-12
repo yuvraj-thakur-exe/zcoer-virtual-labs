@@ -8,64 +8,186 @@
       "name": "Calibration of Pressure Gauge using Dead Weight Gauge Calibrator",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-pressure-guage-dead/",
       "extractedTitle": "Calibration of Pressure Gauge using Dead Weight Gauge Calibrator -->",
-      "summary": "Calibration of Pressure Gauge using Dead Weight Gauge Calibrator --> To calibrate a pressure gauge using a Dead Weight Pressure Gauge.",
-      "downloadedAt": "2026-12-12T07:26:23.448Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Pressure Gauge using Dead Weight Gauge Calibrator Aim of the experiment To calibrate a pressure gauge using a Dead Weight Pressure Gauge.",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Pressure Gauge using Dead Weight Gauge Calibrator Pressure gauges are essential instruments for measuring fluid pressure accurately in industrial, scientific, and engineering applications. However, their readings can drift over time due to mechanical wear, environmental factors, or material fatigue, which can potentially lead to unsafe or unreliable outcomes. To maintain precision, gauges must be periodically calibrated against a primary standard of measurement. One of the most common methods for calibrating a pressure gauge is the use of a dead-weight tester. This instrument generates a known pressure by applying accurately calibrated weights to a piston of known cross-sectional area. The pressure is transmitted through an incompressible fluid (usually oil), ensuring that the force applied is entirely converted into fluid pressure. The dead-weight tester operates on the fundamental hydrostatic principle that a known force applied over a precise area generates a predictable pressure. Weights of calibrated masses are stacked on a free-floating piston immersed in a cylinder filled with oil. The downward gravitational force from these weights balances the upward hydrostatic force from the pressurized oil, achieving equilibrium when: $$Pressure = \\frac{F}{A} \\tag{1}$$ $$F = M g \\tag{2}$$ F = force applied to the liquid in the calibrator cylinder in Newton (N); M = Total mass including the mass of the piston in kilograms (kg); A = cross-sectional area of the piston in square meter (m 2 ); g = Acceleration due to gravity in meter per second square (m/s 2 ). Therefore, for each weight added, the pressure",
+      "procedure": [
+        "Begin by dragging a 0.5 kg mass from the set of Mass Blocks and placing it onto the blue box above the piston. The selected mass will appear in the “Mass (kg)” input field.",
+        "When the mass is placed, the piston will move downward due to the applied pressure.",
+        "Click the hand wheel to rotate it clockwise. This action increases the oil pressure inside the chamber. The pressure gauge will display the increasing pressure as the wheel turns.",
+        "Continue turning until the pressure shown on the gauge equals the pressure caused by the weight. The piston will return to its original position when this balance is reached.",
+        "Click “Table” at the bottom of the page to view the observation table. Then, press “Add to Table” to record your reading.",
+        "Repeat these steps by adding each subsequent mass (1 kg, 2.5 kg, 5 kg, 10 kg) one at a time, always making sure the total mass is shown in the input field and the piston is brought back up after each adjustment.",
+        "After recording three or four sets of data, click “Plot” to generate a graph of Percentage Error (%) versus Gauge Reading (kPa). To save the plot, hover your mouse over the plot area and click on the camera icon that appears in the top right corner.",
+        "Use the “Clear” button to erase your data and graph if you need to restart. You can also hide the table by clicking “Table” again.",
+        "After completing the loading phase, start removing weights. Drag the topmost mass from the blue box on the piston back to the Mass Block. The updated mass will display in the “Mass (kg)” input field.",
+        "As you remove each mass, the piston will rise due to the decreasing pressure.",
+        "Rotate the wheel anti-clockwise to gradually reduce the oil pressure. Stop when the gauge pressure once again matches the pressure due to the remaining mass; the piston should just return to its previous position.",
+        "As before, open the observation table with “Table” and record your reading by clicking “Add to Table.”"
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-pressure-guage-dead/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Pressure Gauge using Dead Weight Gauge Calibrator Aim of the experiment To calibrate a pressure gauge using a Dead Weight Pressure Gauge.",
+      "downloadedAt": "2026-12-12T07:56:57.464Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__2",
       "name": "Measurement of Displacement using LVDT",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-displacement-lvdt/",
       "extractedTitle": "Measurement of Displacement using LVDT",
-      "summary": "Measurement of Displacement using LVDT To measure the displacement using a linear variable differential transformer (LVDT).",
-      "downloadedAt": "2026-12-12T07:26:23.695Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Displacement using LVDT Aim of experiment To measure the displacement using a linear variable differential transformer (LVDT).",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Displacement using LVDT Displacement measurement plays a vital role in numerous engineering and scientific applications. One of the most widely employed transducers for measuring linear displacement is the Linear Variable Differential Transformer (LVDT). The LVDT is a passive inductive transducer that converts linear mechanical displacement into a corresponding electrical signal. Structurally, it consists of a primary coil and two secondary coils wound on a cylindrical hollow form, as illustrated in Fig. 1. A soft iron core, capable of moving freely within the hollow form alters the magnetic coupling between the primary and secondary windings. An alternating current (AC) excitation voltage is applied to the primary coil, which is centrally positioned between the two secondary coils. The secondary coils are connected in such a way that their induced voltages are in opposition (series opposition). The displacement to be measured is transmitted to the movable soft iron core through an attached mechanical arm. When the core is in its null or central position, the magnetic flux linking the two secondary coils is equal and opposite, resulting in zero net output voltage. However, when the core is displaced from the central position, the magnetic coupling becomes unbalanced, causing a differential voltage to be induced in the secondary coils. The magnitude of this output voltage is directly proportional to the extent of core displacement, while its phase (polarity) indicates the direction of movement. Thus, the LVDT provides a highly sensitive, accurate, and continuous electrical representation of linear",
+      "procedure": [
+        "Power ON the LVDT by clicking the green 'Power' button.",
+        "Set the micrometer to 10 mm (mean position). Rotate the thimble until the ‘0’ mark on the circular scale coincides with the ‘10 mm’ mark on the main scale. This can be done by clicking the clockwise arrow sign on the 'Rotate Gauge' button.",
+        "For positive core displacement (movement towards the left), click the clockwise arrow sign on 'Rotate Gauge'. Wait until the 'Rotate Gauge' button gets enabled.",
+        "For negative core displacement (movement towards the right), click the anticlockwise arrow sign on 'Rotate Gauge'. Wait until the 'Rotate Gauge' button gets enabled.",
+        "The Displacement (mm) display on the trainer will now read 0, indicating that the core is at its central position, where equal magnetic flux links both secondary coils.",
+        "Click on the 'Table' button at the bottom of the page to view the observation table, then click 'Add to Table' to record the reading.",
+        "Click the clockwise arrow sign on 'Rotate Gauge' to move the core in +2 mm increments. After each +2 mm movement, note the displayed displacement and click 'Add to Table' to record the value. Continue this process until the display shows +10 mm.",
+        "After reaching +10 mm, return the micrometer to the mean position (10 mm) by clicking the anticlockwise arrow sign on 'Rotate Gauge'. When the display again shows 0 mm, click 'Add to Table' to record this value.",
+        "Now move the core in the negative direction by clicking the anticlockwise arrow sign on 'Rotate Gauge' to obtain –2 mm displacement. Record the reading by clicking 'Add to Table'. Continue the same steps in –2 mm intervals until the display reaches –10 mm.",
+        "Once all readings are recorded, click the 'Plot' button. The graph 'Output Voltage (|E₀|) vs. Core Displacement (mm)' will be displayed. Hover the cursor over the plot; a camera icon will appear in the top-right corner. Click it to download the plot.",
+        "To reset, click the 'Clear' button to erase all data and the plot. Click 'Table' again to hide the observation table."
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-displacement-lvdt/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Displacement using LVDT Aim of experiment To measure the displacement using a linear variable differential transformer (LVDT).",
+      "downloadedAt": "2026-12-12T07:56:56.957Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__3",
       "name": "Measurement of Taper using Sine Bar",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-taper-using-sine/",
       "extractedTitle": "Measurement of Taper using Sine Bar -->",
-      "summary": "Measurement of Taper using Sine Bar --> To measure the taper of a one-side taper and V-block using a sine bar.",
-      "downloadedAt": "2026-12-12T07:26:23.705Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Taper using Sine Bar Aim of the experiment To measure the taper of a one-side taper and V-block using a sine bar.",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Taper using Sine Bar A sine bar is a type of precision measuring tool used for accurate measurement of angles and, in particular, for inspecting the taper of workpieces. The idea behind a sine bar is based on trigonometry, where the precise taper angle can be calculated from the sine of the angle created between the sine bar and the workpiece. A sine bar is used in conjunction with slip gauge blocks for precise angular measurements. A sine bar is used either to measure an angle with great accuracy or to set any workpiece to a specific angle. Sine bars are made from high-chromium, corrosion-resistant steel and are hardened, precision-ground, and stabilized. Two cylinders of equal diameter are placed at the ends of the bar. The axes of these two cylinders are mutually parallel to each other and are also parallel to, and at equal distance from, the upper surface of the sine bar. A dial gauge serves as an essential instrument for assessing slight variations from flatness during the measurement of taper with the aid of a sine bar. Accuracy up to 0.01 mm/m of the length of the sine bar can be attained. The origins of inaccuracies in a sine bar may stem from imperfections in the surface plate, wear on the sine bar, discrepancies in slip gauges, and challenges in achieving proper levelling during the experimental procedure. The Sine bar is frequently employed in the manufacturing and engineering sectors for the precise measurement of tapers, serving as a critical tool in quality control processes. A basic schematic diagram of a sine bar is presented in Fig. 1. Fig. 1. Isometric view of the sine bar [Ref.",
+      "procedure": [
+        "The experiment began with selecting the surface plate as the datum surface, as illustrated in Fig. 1. To follow the instructions on the simulation page click on the blue Instructions tab.",
+        "The component, whether a one-sided taper or a V-block, whose angle necessitated assessment, was firmly attached to the sine bar, and both were placed on the surface plate, as represented in Fig. 2.",
+        "A dial gauge, affixed to a suitable stand, was situated adjacent to the sine bar to ensure the plunger glided smoothly along the component's surface. The dial gauge was calibrated to zero at one end.",
+        "Now, for the first case, the 'one-sided taper' object can be selected as the test object by clicking on the 'select test object' dropdown button available on the simulation page.",
+        "The total height (in mm) resulting from the addition of the slip gauges will be displayed in the box located beneath the dropdown options. To remove slip gauges, select the 'Remove slip gauge' button.",
+        "The slip gauges must be added until the taper or hypotenuse side is aligned parallel with the surface plate. When it is aligned parallel to the surface plate, proceed by clicking the 'Calibrate' button.",
+        "The same dial gauge was moved over its surface from one end to another, and the deflection reading was recorded. The height of the slip gauges beneath one end of the sine bar was adjusted until the dial gauge indicated zero deflection over the entire workpiece surface.",
+        "To access the observation table, one must select the 'Table' tab, and to populate the observation table, it is necessary to click the 'Add to Table' button.",
+        "The observation table is designed to present the computed taper angle. Upon completion of the experiment, the observation data may be deleted by selecting the 'Clear' button.",
+        "In the second scenario, for measuring the taper of a V-block, the V-block has to be selected as the test object from the 'Select test object' dropdown button.",
+        "The placement of the object on the sine bar can be adjusted to either the left or right side by making a selection from the 'Choose object position on sine bar' dropdown menu.",
+        "The required taper angle of the relevant side of the V-block can be ascertained by adhering to the procedures outlined in steps 5-11."
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-taper-using-sine/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Taper using Sine Bar Aim of the experiment To measure the taper of a one-side taper and V-block using a sine bar.",
+      "downloadedAt": "2026-12-12T07:56:57.564Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__4",
       "name": "Calibration of Strain Gauge",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-of-strain-gauge/",
       "extractedTitle": "Calibration of Strain Gauge -->",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:23.514Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Strain Gauge Aim of the experiment To calibrate a strain gauge.",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Strain Gauge Strain gauges are widely used instruments for measuring mechanical deformation or strain in materials. They are based on the principle that the electrical resistance of a conductor changes when subjected to mechanical strain. Various types of strain gauges are displayed in Fig. 1. Fig. 1. Different types of strain gauges [Ref. 2 (NPTEL Lectures and Websites)] Strain gauges are frequently employed to experimentally ascertain the Poisson's ratio of a material. This process generally involves the installation of two strain gauges onto the test specimen. The simultaneous reading of both strains enables the calculation of the ratio. This configuration is commonly integrated within a half-bridge or full-bridge circuit. The precision of strain gauge measurements is affected by a confluence of elements pertaining to the gauge, the surrounding measurement conditions, the material under examination, and the relevant electrical circuitry. Table 1 illustrates the spectrum of sizes and the variety of strains that can be quantified through the utilization of strain gauges. In instances where strain gauges are unavailable, ultrasonic testing emerges as a widely utilized method for evaluating strain within a material. Calibration of strain gauges is essential to establish a relationship between the applied load and the resulting resistance change. This calibration process allows for the accurate determination of strain values in practical applications. In this experiment, we will explore the fundamental concepts and procedures for strain gauge calibration. 1. Principles of Strain Measurement: 1.1",
+      "procedure": [
+        "To initiate the experiment, the strain measurement kit, which is provided in the simulation section, is activated by clicking the Power button (Fig. 1). To follow the instructions on the simulation page, please click on the blue ‘Instructions’ tab.",
+        "Upon clicking the 'Table' button situated at the bottom of the page, the observation table will show up. To observe the strain in the absence of any load, one must select the 'Add to Table' option. A non-zero value will be displayed as a result of the strain gauge's sensitivity.",
+        "To incorporate the load onto the cantilever beam, one must first engage the '+' sign on the 'Add or Remove Load' button, followed by a subsequent click on the 'Add to Table' button to achieve the intended outcome in the observation table for the specified load.",
+        "The loads may be adjusted in increments of 100 g by utilizing the '+' and '-' buttons located in the 'Add or Remove Load' tab. Following each alteration of the load, it is imperative to revisit step 3 in order to compile the observation table corresponding to that specific load.",
+        "To acquire the graph illustrating the relationship between 'Output Voltage' and 'Applied Load', one must click the 'Plot' button, which is positioned next to the 'Add to Table' button.",
+        "Once all the loads are removed from the cantilever beam by utilizing the '-' sign in the 'Add or Remove Load' tab, the trainer kit must be switched off.",
+        "The 'clear' button can be pressed to erase all the observation data and plot once the experiment is over. And lastly, for hiding the observation table, one must again click on the 'Table' button."
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-of-strain-gauge/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Strain Gauge Aim of the experiment To calibrate a strain gauge.",
+      "downloadedAt": "2026-12-12T07:56:57.292Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__5",
       "name": "Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-gear-tooth-vernier/",
       "extractedTitle": "Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer",
-      "summary": "Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer.",
-      "downloadedAt": "2026-12-12T07:26:23.470Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer Aim of the experiment Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer.",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer Gears are mainly used for the transmission of power and motion. Basically, gears are rotating machine part with teeth that meshing with another gear tooth, allowing force to be fully transmitted without slippage. Based on their design and arrangement, gears can transmit forces from the power source, while changing the speed, torque or the direction of motion. Gear can also mesh with any device having compatible teeth, such as linear moving racks. For closer control over the accuracy of the gear's manufacture, precision measurement of the gear plays a vital role. There are different types of gears based on various application sectors. One of them is discussed below: Spur Gear: Spur gears are cylindrical-shaped toothed components; the edge of each tooth is straight and aligned parallel to the axis of rotation, Fig.1 shows a schematic representation of spur gear. Fig. 1. Spur gear Gear Nomenclature: It describes the various features and characteristics of gears. Some common terms used in gear nomenclature shown in Fig. 2 are discussed below: Fig. 2. Gear nomenclature Pitch circle: It is an imaginary circle upon which the pitch diameter is located. Pitch diameter: The diameter of the imaginary circle that passes through the point where the teeth of two mating gears mesh. Module: It is the ratio of the pitch diameter to the number of teeth for a specific gear. Circular Pitch: The distance measured on the pitch circle from a point on one tooth to the corresponding point on an adjacent tooth, usually measured along the pitch circle",
+      "procedure": [
+        "Click on the 4 mm Slip Gauge to place it exactly between the horizontal jaws of gear tooth vernier caliper.",
+        "Click on the 'Right arrow' sign of 'Horizontal scale jaw' to place the '4 mm Slip Gauge' properly according to its width.",
+        "Click on the 'Left arrow' sign of 'Horizontal scale jaw' to properly fix it horizontally. When it is properly fixed between the jaws one alert message will be seen.",
+        "Click on the 'Down arrow' sign of 'Vertical scale jaw' to properly fix it vertically.",
+        "Click on the 4 mm Slip Gauge again to remove it.",
+        "Click on the Spur Gear to place its one tooth (with a red mark) exactly between the horizontal jaws of gear tooth vernier caliper.",
+        "Click on the 'Left arrow' sign of 'Horizontal scale jaw' again to fix the red marked tooth properly according to its width.",
+        "When it is properly fixed between the jaws one alert message will be seen. It is now properly fixed for a gear tooth so no need to adjust the horizontal jaw position for rest of the experiment. Click on 'Measure' button to measure the tooth thickness as t 1 .",
+        "Click on the clockwise arrow sign of 'Rotate Gear' button. The gear will rotate in clockwise direction. Rotate it until a tooth with black mark comes between the horizontal jaws of Vernier caliper. Click on 'Measure' button to measure this tooth thickness as t 2 .",
+        "Again click on the clockwise arrow sign of 'Rotate Gear' button until another tooth with black mark comes between the horizontaljaws of Vernier caliper. Click on 'Measure' button to measure this tooth thickness as t 3 .",
+        "Click on 'Table' at the bottom of the page to see the observation table and click on 'Add to Table' button to fill the first row of the observation table.",
+        "Click on 'Remeasure' button to take another three readings of t 1 , t 2 and t 3 ."
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-gear-tooth-vernier/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer Aim of the experiment Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer.",
+      "downloadedAt": "2026-12-12T07:56:57.226Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__6",
       "name": "Study and Use of Optical Flats",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/study-use-of-optical/",
       "extractedTitle": "Study and Use of Optical Flats -->",
-      "summary": "Study and Use of Optical Flats -->",
-      "downloadedAt": "2026-12-12T07:26:23.523Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Study and Use of Optical Flats Aim of the experiment Study and use of Optical flats.",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Study and Use of Optical Flats Optical flats are precision optical components used for measuring the flatness of surfaces. These devices are crucial in quality control and precision manufacturing processes, for e.g., inspecting critical components like mirrors, lenses, semiconductor wafers, etc. These optical flats are usually made of polished glass with high-quality coatings. Its thickness ranges from 8 to 10 mm, and its diameter ranges from 25 to 300 mm. Its precision is due to its perfect flatness and ability to form interference patterns when placed above another flat surface. Interference patterns are created when light reflects off two surfaces- the reference surface and the test surface. The resulting interference pattern reveals the deviations in the flatness of the test surface. When two flat surfaces, an optical flat, and a test surface, come in contact, a thin air gap is formed between them due to microscopic surface irregularities. When a monochromatic light (sodium vapour lamp having wavelength, λ ~ 590 nm) wave encounters an optical flat, it is partially transmitted and partially reflected. These two components of the wavefront then travel different paths. The interference between the reflected and transmitted waves results in a pattern of alternating bright and dark fringes, known as interference fringes. When the distance travelled by the light between the optical flat and the test surface is an odd multiple of ( λ /2) then destructive interference occurs. Fig. 1 Use of Optical flats and test surface In Fig. 1, the distance travelled by light wave between the optical flat and test surface at two",
+      "procedure": [
+        "Click on 'Experiment Parts' button. Choose 'Check flatness of test objects'.",
+        "Now select 'Surface 1' after clicking on 'Choose test surface'.",
+        "Click on 'Place optical flat' button to place the optical flat above the chosen test surface.",
+        "Switch on the monochromatic light source by clicking on the toggle switch and observe the fringes appeared. They are equispaced regular light and dark lines, indicating tentatively flat surface.",
+        "Switch off the light source. Check the flatness of other test surfaces (Surface 2, and Surface 3) similarly.",
+        "Click on 'Experiment Parts' button again. Choose 'Optical flat as comparator'.",
+        "Click on 'Master gauge' and select 'Sample slip gauge1' after clicking on 'Choose test surface'. They will be in the flat platform of the light source setup. Each of them having width of 15 mm, kept at a distance of 30 mm from each other.",
+        "Click on 'Place optical flat' button to place the optical flat above the Master gauge and chosen test surface.",
+        "Switch on the monochromatic light source by clicking on the toggle switch and observe the fringes appeared. the total number of fringes ( n ) will be shown in corresponding box. Switch off the light.",
+        "Click on 'Calculate' to get the true height of the sample gauge (mm).",
+        "Click on 'Table' at the bottom of the page to see the observation table and click on 'Add to Table' button to fill the first row of the observation table. Switch off the light.",
+        "Choose 'Sample slip gauge2', follow steps 9-10 and click on 'Add to Table' button again to get the second observation."
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/study-use-of-optical/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Study and Use of Optical Flats Aim of the experiment Study and use of Optical flats.",
+      "downloadedAt": "2026-12-12T07:56:57.028Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__7",
       "name": "Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-screw-threads/",
       "extractedTitle": "Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods -->",
-      "summary": "Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods --> Measurement of screw-thread parameters, such as the effective diameter and height over wires, using the two-wire and three-wire methods.",
-      "downloadedAt": "2026-12-12T07:26:23.536Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods Aim of the experiment Measurement of screw-thread parameters, such as the effective diameter and height over wires, using the two-wire and three-wire methods.",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods Screw threads are commonly used in mechanical assemblies to verify their compliance with manufacturing specifications and tolerances. Accurate measurement of their key parameters, including major diameter, is crucial for ensuring proper functioning. Two-wire method: The two-wire method utilizes two wires of equal diameter placed tangentially on opposite flanks of the screw thread. The distance between the wires is measured using a micrometer. The wire diameter, pitch of the thread, and the effective diameter ( E ) can be calculated. Fig. 1 below represents the schematic of the micrometer and the two-wire technique. Fig. 1. (a) Schematic of Micrometer (b) Two-wire technique Three-wire Method: The three-wire method is a more accurate and less sensitive technique for metric thread than the two-wire method for the measurement of screw thread parameters. This method involves placing three wires of known diameter in contact with the screw thread flanks and measured using micrometer. The flank is the slanted surface between the peak of the thread and the root. Fig. 2 below represents the schematic of the micrometer and the three-wire technique. Fig.2. (a) Schematic of Micrometer (b) Three-wire technique > Calculation: Metric thread is used in this experiment having thread angle ( α ) = 60 ° (i) Two-wire method: Fig. 3 Two-wire measurement M = distance over the wire, measured using a suitable micrometer. Effective diameter ( E ), $$E = T + P \\tag{1}$$ Where T is the dimension under the wire till the point of contact between wire and screw",
+      "procedure": [
+        "First click on 'Two-wire' under 'Experiment Parts'. Select 0.722 (standard diameter of wire) mm as the value of wire diameter d from the given dropdown. The value of pitch of thread p is 1.25 mm.",
+        "Click on the one wire for two times to place the two wires on the measuring faces of micrometer spindle and anvil.",
+        "Click on 'Calculate' button to find out the value of the effective diameter ( E (mm)). Click on the anticlockwise arrow sign on the 'Rotate Micrometer' button to move the micrometer spindle from fixed position.",
+        "Click on the screw thread specimen to place it back to its previous position. Click on 'Clear' button. Follow steps 2-4 by selecting 0.866 mm as the value of wire diameter d from the given dropdown. The value of pitch of thread p is 1.5 mm.",
+        "Click on 'Clear' button.",
+        "Now click on 'Three-wire' under 'Experiment Parts'. Select 0.722 mm as the value of wire diameter d from the given dropdown. The value of pitch of thread p is 1.25 mm.",
+        "Click on the one wire and two wire to place them on the measuring faces of micrometer spindle and anvil.",
+        "Follow steps 3-4 to measure the effective diameter ( E (mm)), the distance between the outer surfaces of the two wires M (mm) and the value of H (height of the threads in mm).",
+        "Click on the screw thread specimen to place it back to its previous position. Click on 'Clear' button. Follow steps 8-10 by selecting 0.866 mm as the value of wire diameter d from the given dropdown. The value of pitch of thread p is 1.5 mm. Click on 'Clear' button."
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-screw-threads/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods Aim of the experiment Measurement of screw-thread parameters, such as the effective diameter and height over wires, using the two-wire and three-wire methods.",
+      "downloadedAt": "2026-12-12T07:56:57.056Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__8",
       "name": "Measurement of Flatness of a Surface using Autocollimator",
       "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-of-alignment-using/",
       "extractedTitle": "Measurement of Flatness of a Surface using Autocollimator",
-      "summary": "Measurement of Flatness of a Surface using Autocollimator Measurement of flatness of a surface using Autocollimator.",
-      "downloadedAt": "2026-12-12T07:26:23.560Z"
+      "aim": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Flatness of a Surface using Autocollimator Aim of the experiment Measurement of flatness of a surface using Autocollimator.",
+      "theory": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Flatness of a Surface using Autocollimator Autocollimators are optical instruments used to measure small angular differences, and also used to measure straightness, flatness, and alignment. They are highly sensitive to small angular changes. It works as a collimator and an infinity telescope together. These are mostly used to measure deflections in a surface. Basic principle: Autocollimator works on the principle of reflection of light. It uses a monochromatic light source emitting a beam of light rays directed towards a beam reflector placed on the surface to be tested. Upon hitting the reflector, the reflected beam is converged to a plane that can be viewed. If the surface is flat and devoid of angular deviations, the rays reflect back along their original path, converging at a plane at the focal distance from the converging lens as shown in Fig. 1. Fig. 1. Reflector is at 90 ° with the direction of rays However, when the object is tilted, reflected rays create an angle with incident beam, deviating from the original path by a certain number of degrees (as shown in Fig. 2) shifting the point of focus in the focal plane. Fig. 2. Reflector is not at right angles to the direction of the rays Working of Autocollimator Autocollimator mainly consists of three main parts i.e. micrometer, lighting unit objective lens and target graticule. Fig. 3. shows line diagram of auto collimator. A target graticule is a fixed reference pattern (usually a crosshair) that act as the reference point for measuring angular displacements. It is placed perpendicular to the optical axis. When lamp illuminates the target",
+      "procedure": [
+        "First click on the green power button to switch on the monochromatic light source. The reflector will be at the zero position first (0-110 mm). There will be missalignment between target graticule and setting graticule horizontal lines in the reflected image on the reflector.",
+        "Click on the ratchet of the micrometer until the horizontal lines of setting and target graticule coincides.",
+        "Click on 'Calculate' button to observe the measurements. Click on 'Table' at the bottom of the page and click on 'Show Table' button to tabulate the readings.",
+        "Switch off the power button. Now move the reflector to next position (110-220 mm) in the left by clicking on the left side arrow key of 'Move Reflector' button once. Follow steps 1-3 to note the second observation.",
+        "Follow step 4 again for positions 220-330, 330-440, 440-550, 550-660, 660-770 and 770-880 mm. At the end eight observations will be generated.",
+        "Now click on \"Cumulative Error (µm) Vs. Position (mm)\" or \"Error from horizontal straight line (µm) Vs. Position (mm)\" under 'Plot' to observe the plots.",
+        "Click on 'Clear' button."
+      ],
+      "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-of-alignment-using/simulation/index.html",
+      "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Flatness of a Surface using Autocollimator Aim of the experiment Measurement of flatness of a surface using Autocollimator.",
+      "downloadedAt": "2026-12-12T07:56:57.110Z"
     }
   ]
 }

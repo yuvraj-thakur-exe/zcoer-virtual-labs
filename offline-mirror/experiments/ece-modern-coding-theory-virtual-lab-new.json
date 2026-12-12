@@ -8,80 +8,235 @@
       "name": "Review of Block Codes",
       "url": "https://mct-iiith.vlabs.ac.in/exp/block-codes-review/",
       "extractedTitle": "Review of Block Codes",
-      "summary": "The aim of this experiment is to introduce the basic ideas about linear block codes. The purpose of linear block codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the fundamental objects and parameters associated with binary linear block codes, such as generator matrix of the code, parity-check matrix, the dimension and rate of the code, and its minimum distance.",
-      "downloadedAt": "2026-12-12T07:26:14.239Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Review of Block Codes Parity Check Matrix Review of Block Codes Parity Check Matrix Review of Block Codes The aim of this experiment is to introduce the basic ideas about linear block codes. The purpose of linear block codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the fundamental objects and parameters associated with binary linear block codes, such as generator matrix of the code, parity-check matrix, the dimension and rate of the code, and its minimum distance.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "Dimension of linear block code and its rate. Given generator matrix and/or parity check matrix, write down the dimension of the code and its rate.",
+        "Encoding For given generator matrix of the linear code, learn how to encode a message vector",
+        "Learn how to calculate minimum distance. For given generator matrix, calculate all codewords and the minimum weight.",
+        "Learn how to compute parity check matrix, given generator matrix in systematic form. Compute the two blocks I n − k I_{n-k} I n − k ​ and P T P^T P T and the overall structure of the parity check matrix.",
+        "Learn to identify the codewords Given parity check matrix, check if given vector is a codeword or not.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Find Dimension : Enter the dimension of the matrix shown in the input box provided as shown in the figure below.",
+        "Verify the Matrix : Determine if the matrix is a valid generator matrix."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Review of Block Codes Parity Check Matrix Review of Block Codes Parity Check Matrix Review of Block Codes The aim of this experiment is to introduce the basic ideas about linear block codes. The purpose of linear block codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the fundamental objects and parameters associated with binary linear block codes, such as generator matrix of the code, parity-check matrix, the dimension and rate of the code, and its minimum distance.",
+      "downloadedAt": "2026-12-12T07:56:33.753Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__2",
       "name": "Binary-Input Discrete Memoryless Channels",
       "url": "https://mct-iiith.vlabs.ac.in/exp/binary-input-channels/",
       "extractedTitle": "Binary-input Memoryless Channels",
-      "summary": "Binary-input Memoryless Channels This experiment will enable the user to understand the above aspects of these channels. The user is expected to know basics of probability distributions (such as Bernoulli, Binomial, and Gaussian distributions) and the notion of conditional probability, to execute this experiment. The user should ideally read the theory part of this experiment first, before attempting the questions.",
-      "downloadedAt": "2026-12-12T07:26:14.009Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Binary-input Memoryless Channels This experiment will enable the user to understand the above aspects of these channels. The user is expected to know basics of probability distributions (such as Bernoulli, Binomial, and Gaussian distributions) and the notion of conditional probability, to execute this experiment. The user should ideally read the theory part of this experiment first, before attempting the questions.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "The Binary Erasure Channel, which erases each bit transmitted independently with probability ϵ \\epsilon ϵ . The erasure symbol is denoted by ? ? ? .",
+        "The Binary Symmetric Channel, which flips the bit transmitted independently with probability p p p .",
+        "The Additive White Gaussian Channel, which adds a real and independent noise value (sampled from a Gaussian distribution with 0 0 0 mean and variance N 0 / 2 N_0/2 N 0 ​ /2 ).",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Select Output Vectors : Select the possible output vectors ( y ⃗ \\vec{y} y ​ ) of the Binary Erasure Channel B E C ( ϵ ) BEC(\\epsilon) BEC ( ϵ ) whose input vector x ⃗ \\vec{x} x is given. After selection, the boxes will turn green and deselecting them will turn them to gray. Click on Submit to verify if the selected vectors are the possible output vectors.",
+        "Click on Reset to clear the selected vectors and start over.",
+        "Click on Next to go to the next sub-experiment.",
+        "The observation box will display feedback messages accordingly."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/binary-input-channels/simulation/binary_erasure_channel.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Binary-input Memoryless Channels This experiment will enable the user to understand the above aspects of these channels. The user is expected to know basics of probability distributions (such as Bernoulli, Binomial, and Gaussian distributions) and the notion of conditional probability, to execute this experiment. The user should ideally read the theory part of this experiment first, before attempting the questions.",
+      "downloadedAt": "2026-12-12T07:56:33.736Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__3",
       "name": "Maximum Likelihood (ML) Decoding of Codes on Binary Input Channels",
       "url": "https://mct-iiith.vlabs.ac.in/exp/ml-decoding-binary-channels/",
       "extractedTitle": "Maximum Likelihood Decoding of Linear Codes on Binary-Input Memoryless Channels",
-      "summary": "Maximum Likelihood Decoding of Linear Codes on Binary-Input Memoryless Channels In this experiment, the user is expected to learn about the process of maximum likelihood (ML) decoding of codes on various channels. The theory part explains the technical details. The experiments then enable the user to understand how likelihoods of the codewords in the code are to be calculated, and how the decoder declares that codeword which has the largest likelihood as the estimate. Further, the user also can understand that the ML decoder can make erroneous decisions, when the errors in the received vector are far too severe.",
-      "downloadedAt": "2026-12-12T07:26:14.013Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Maximum Likelihood Decoding of Linear Codes on Binary-Input Memoryless Channels In this experiment, the user is expected to learn about the process of maximum likelihood (ML) decoding of codes on various channels. The theory part explains the technical details. The experiments then enable the user to understand how likelihoods of the codewords in the code are to be calculated, and how the decoder declares that codeword which has the largest likelihood as the estimate. Further, the user also can understand that the ML decoder can make erroneous decisions, when the errors in the received vector are far too severe.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "The Binary Erasure Channel, which erases each bit transmitted independently with probability ϵ \\epsilon ϵ . The erasure symbol is denoted by ? ? ? .",
+        "The Binary Symmetric Channel, which flips the bit transmitted independently with probability p p p .",
+        "The Additive White Gaussian Channel, which adds a real and independent noise value (sampled from a Gaussian distribution with 0 0 0 mean and variance N 0 / 2 N_0/2 N 0 ​ /2 ).",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Click on Reset to clear the input boxes and start over.",
+        "Click on Next to go to the next sub-experiment.",
+        "The observation box will display feedback messages accordingly.",
+        "Select Vectors : For a given output y \\boldsymbol{y} y for a B E C ( ϵ ) BEC(\\epsilon) BEC ( ϵ ) channel, select all of the below vectors which cannot be possible inputs to the B E C ( ϵ ) BEC(\\epsilon) BEC ( ϵ ) channel. Click on Submit to verify if the selected vectors are correct."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/ml-decoding-binary-channels/simulation/BinaryErasureChannel.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Maximum Likelihood Decoding of Linear Codes on Binary-Input Memoryless Channels In this experiment, the user is expected to learn about the process of maximum likelihood (ML) decoding of codes on various channels. The theory part explains the technical details. The experiments then enable the user to understand how likelihoods of the codewords in the code are to be calculated, and how the decoder declares that codeword which has the largest likelihood as the estimate. Further, the user also can understand that the ML decoder can make erroneous decisions, when the errors in the rec",
+      "downloadedAt": "2026-12-12T07:56:33.509Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__4",
       "name": "LDPC Codes Introduction",
       "url": "https://mct-iiith.vlabs.ac.in/exp/ldpc-codes-introduction/",
       "extractedTitle": "LDPC Codes: Introduction",
-      "summary": "In this experiment, the user will learn about the basics of low density parity check codes. Specifically the definition of the codes, their basic properties and construction, regular and irregular LDPC codes, and the Tanner graph representation, are the topics for this experiment.",
-      "downloadedAt": "2026-12-12T07:26:14.251Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory LDPC Codes: Introduction In this experiment, the user will learn about the basics of low density parity check codes. Specifically the definition of the codes, their basic properties and construction, regular and irregular LDPC codes, and the Tanner graph representation, are the topics for this experiment.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "Low-Density Parity-Check (LDPC) Codes Given a Parity Check Matrix, learn how to identify the type of LDPC code and its rate.",
+        "Tanner Graph for LDPC Codes For given Tanner graph, learn how to identify corresponding Parity Check Matrix.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Select type : Choose the type of parity check matrix from the options provided.",
+        "Verify the type : Click on \"Check\" to verify the selected option.",
+        "Click on Yes if the given parity check matrix defines an LDPC code, else click on \"No\". The \"Next\" button will appear only if the answer is correct.",
+        "The observation box will display the feedback message accordingly.",
+        "Rate : Enter the rate of the LDPC code by entering the numerator and denominator of the rate. Click on Check to verify the rate. Click on Previous to go back to the previous question. You can proceed to next task by clicking on the \"Tanner Graph for LDPC Codes\" tab."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/ldpc-codes-introduction/simulation/ldpc_codes.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory LDPC Codes: Introduction In this experiment, the user will learn about the basics of low density parity check codes. Specifically the definition of the codes, their basic properties and construction, regular and irregular LDPC codes, and the Tanner graph representation, are the topics for this experiment.",
+      "downloadedAt": "2026-12-12T07:56:34.250Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__5",
       "name": "Message Passing Decoding of LDPC Codes on Erasure Channel",
       "url": "https://mct-iiith.vlabs.ac.in/exp/ldpc-erasure-decoding/",
       "extractedTitle": "Message Passing Decoding of LDPC Codes on Erasure Channel",
-      "summary": "Message Passing Decoding of LDPC Codes on Erasure Channel The aim of this experiment is to provide the user with an understanding of the working of the peeling decoder for decoding an LDPC code used on an erasure channel.",
-      "downloadedAt": "2026-12-12T07:26:14.033Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Message Passing Decoding of LDPC Codes on Erasure Channel We describe the message passing algorithm for achieving Bit-wise Maximum Aposterior Probability Decoding of linear codes on erasure channels. In the experiment titled 'Maximum Likelihood (ML) Decoding of Codes on Binary Input Channels', we observed that the block-MAP estimate had a similar expression, except that we were focussed on decoding the estimating the entire transmitted codeword (or the entire 'block') according to the maximum-aposteriori probability expression for the whole codeword given the received vector y \\bm",
+      "theory": "Electronics and Communication Engineering Modern Coding Theory Message Passing Decoding of LDPC Codes on Erasure Channel We describe the message passing algorithm for achieving Bit-wise Maximum Aposterior Probability Decoding of linear codes on erasure channels. In the experiment titled 'Maximum Likelihood (ML) Decoding of Codes on Binary Input Channels', we observed that the block-MAP estimate had a similar expression, except that we were focussed on decoding the estimating the entire transmitted codeword (or the entire 'block') according to the maximum-aposteriori probability expression for the whole codeword given the received vector y \\bm{y} y . However, in this and the subsequent experiments regarding decoding of LDPC codes, we will do *bit-wise MAP decoding**. Let x = ( x 0 , … , x n − 1 ) ∈ C \\bm{x}=(x_0,\\ldots,x_{n-1})\\in {\\cal C} x = ( x 0 ​ , … , x n − 1 ​ ) ∈ C be the codeword transmitted from the linear code C \\cal C C of dimension k k k . Let y = ( y 0 , … , y n − 1 ) \\bm{y}=(y_0,\\ldots,y_{n-1}) y = ( y 0 ​ , … , y n − 1 ​ ) be the received vector from the channel. The bit-wise MAP estimate of the bit x i x_i x i ​ is based on the value of the log-likelihood ratio (LLR) of x i x_i x i ​ given y \\bm{y} y , denoted by L ( x i ∣ y ) L(x_i|\\bm{y}) L ( x i ​ ∣ y ) , and defined as follows. L ( x i ) ≜ log ⁡ ( p ( x i = 0 ∣ y ) p ( x i = 1 ∣ y ) ) . L(x_i)\\triangleq \\log\\left(\\frac{p(x_i=0|\\bm{y})}{p(x_i=1|\\bm{y})}\\right). L ( x i ​ ) ≜ lo g ( p ( x i ​ = 1∣ y ) p ( x i ​ = 0∣ y ) ​ ) . The bitwise MAP estimate for x i x_i x i ​ is then denoted by x ^ i \\hat{x}_i x ^ i ​ and calculated as follows. x ^ i = { 0 , if L ( x i ) > 0 1 , if L ( x i ) < 0. \\begin{align}",
+      "procedure": [
+        "Tanner Graph for LDPC Codes Given a Tanner graph, learn how to pass messages between variable and check nodes.",
+        "Peeling Decoder for LDPC Codes For given Tanner graph, learn how to decode the received vector using the peeling decoder.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Select message : Select the option corresponding to the correct message(s) passed in this round of peeling decoding for the given Tanner graph.",
+        "Verify the Message : Verify the correctness of the message(s) passed in this round of peeling decoding. Click on Submit to verify the correctness of the message(s) passed in this round of peeling decoding.",
+        "The observation box will display the feedback message accordingly.",
+        "Reset : Click on Reset to reset the experiment and start again.",
+        "Click on Reset to reset the experiment and start again."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/ldpc-erasure-decoding/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Message Passing Decoding of LDPC Codes on Erasure Channel We describe the message passing algorithm for achieving Bit-wise Maximum Aposterior Probability Decoding of linear codes on erasure channels. In the experiment titled 'Maximum Likelihood (ML) Decoding of Codes on Binary Input Channels', we observed that the block-MAP estimate had a similar expression, except that we were focussed on decoding the estimating the entire transmitted codeword (or the entire 'block') according to the maximum-aposteriori probability expression for the whole codeword given the received vector y \\bm",
+      "downloadedAt": "2026-12-12T07:56:35.829Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__6",
       "name": "Message Passing Decoding of LDPC Codes on Other Channels",
       "url": "https://mct-iiith.vlabs.ac.in/exp/ldpc-other-channels-decoding/",
       "extractedTitle": "Message Passing Decoding of LDPC Codes on Other Channels",
-      "summary": "Message Passing Decoding of LDPC Codes on Other Channels The goal of this experiment is to impart a working understanding of the message-passing (belief propagation) algorithm for decoding of linear codes on discrete memoryless channels (DMC). The user is supposed to have a good understanding of linear block, discrete memoryless channels, and the notion of Maximum aposterior probability decoding from previous experiments. The decoding of block codes on erasure channels via the peeling decoder from the previous experiment also provides an important perspective, as it is a special case of the general decoder presented here, for any DMC.",
-      "downloadedAt": "2026-12-12T07:26:14.262Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Message Passing Decoding of LDPC Codes on Other Channels The goal of this experiment is to impart a working understanding of the message-passing (belief propagation) algorithm for decoding of linear codes on discrete memoryless channels (DMC). The user is supposed to have a good understanding of linear block, discrete memoryless channels, and the notion of Maximum aposterior probability decoding from previous experiments. The decoding of block codes on erasure channels via the peeling decoder from the previous experiment also provides an important perspective, as it is a special case of the general decoder presented here, for any DMC.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "Single Step of Message Passing Given a Tanner graph, learn how the messages pass and identify the messages by a given node",
+        "Message Passing Decoder Given a Tanner graph, learn to decode to find an estimate of the transmitted codeword.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/ldpc-other-channels-decoding/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Message Passing Decoding of LDPC Codes on Other Channels The goal of this experiment is to impart a working understanding of the message-passing (belief propagation) algorithm for decoding of linear codes on discrete memoryless channels (DMC). The user is supposed to have a good understanding of linear block, discrete memoryless channels, and the notion of Maximum aposterior probability decoding from previous experiments. The decoding of block codes on erasure channels via the peeling decoder from the previous experiment also provides an important perspective, as it is a special c",
+      "downloadedAt": "2026-12-12T07:56:34.065Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__7",
       "name": "Reed-Muller Codes: A Polynomial View of Encoding",
       "url": "https://mct-iiith.vlabs.ac.in/exp/reed-muller-polynomial-encoding/",
       "extractedTitle": "Virtual Labs",
-      "summary": "Reed-Muller Codes - Polynomial View of Encoding The aim of this experiment is to introduce the idea of polynomial-encoding of Reed-Muller Codes. The purpose of Reed-Muller codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the properties of the code such as the blocklength, dimension and rate of the code. The goal of the experiment is to help the user understand how encoding of Reed-muller codes work in a simple way . The user is expected to know basic idea about modulo-2 operations which occur on the binary field F 2 \\mathbb{F}_2 F 2 ​ , and the basi",
-      "downloadedAt": "2026-12-12T07:26:14.050Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Reed-Muller Codes - Polynomial View of Encoding The aim of this experiment is to introduce the idea of polynomial-encoding of Reed-Muller Codes. The purpose of Reed-Muller codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the properties of the code such as the blocklength, dimension and rate of the code. The goal of the experiment is to help the user understand how encoding of Reed-muller codes work in a simple way . The user is expected to know basic idea about modulo-2 operations which occur on the binary field F 2 \\mathbb{F}_2 F 2 ​ , and the basic notions of linear algebra.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "Monomial evaluation Given a Monomial, identify its degree and evaluate it on different points.",
+        "Polynomial evaluation Given a Polynomial, identify its degree and evaluate it on different points.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Identify Degree : Given a monomial, find its degree",
+        "Evaluate the codeword corresponding to the monomial : Given a monomial, find its evaluation at tuples given below",
+        "Identify Degree : Given a polynomial, find its degree",
+        "Evaluate the codeword corresponding to the polynomial : Given a polynomial, find its evaluation at tuples given below"
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/reed-muller-polynomial-encoding/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Reed-Muller Codes - Polynomial View of Encoding The aim of this experiment is to introduce the idea of polynomial-encoding of Reed-Muller Codes. The purpose of Reed-Muller codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the properties of the code such as the blocklength, dimension and rate of the code. The goal of the experiment is to help the user understand how encoding of Reed-muller codes work in a simple way . The user is expected to know basic idea about modulo-2 operations which ",
+      "downloadedAt": "2026-12-12T07:56:33.755Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__8",
       "name": "Reed-Muller Codes: Generator and Parity Check Matrices, Minimum Distance",
       "url": "https://mct-iiith.vlabs.ac.in/exp/reed-muller-parity-matrices/",
       "extractedTitle": "Reed-Muller Codes : Generator and Parity Check Matrices and the Minimum Distance",
-      "summary": "Reed-Muller Codes : Generator and Parity Check Matrices and the Minimum Distance The aim of this experiment is to illustrate a standard construction of the generator matrix of the R M ( r , m ) RM(r,m) RM ( r , m ) code, as well as its parity check matrix. The user can read the theory part first, and then approach the experiment. The theory parts conveys the main ideas with many constructive examples.",
-      "downloadedAt": "2026-12-12T07:26:14.296Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Reed-Muller Codes : Generator and Parity Check Matrices and the Minimum Distance The aim of this experiment is to illustrate a standard construction of the generator matrix of the R M ( r , m ) RM(r,m) RM ( r , m ) code, as well as its parity check matrix. The user can read the theory part first, and then approach the experiment. The theory parts conveys the main ideas with many constructive examples.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "Identify the vectors not present in the standard generator matrix given RM code, and identifying minimum distance of the code.",
+        "Identify the vectors present in the standard parity check matrix given RM code, and identifying minimum distance of the dual code.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Given parameters of RM code, identify the vectors not present in the standard generator matrix of the code.",
+        "Calculate the minimum distance of RM code with given parameter.",
+        "Given parameters of RM code, identify the vectors present in the standard parity check matrix of the code.",
+        "Calculate the minimum distance of the dual of RM code with given parameter."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/reed-muller-parity-matrices/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Reed-Muller Codes : Generator and Parity Check Matrices and the Minimum Distance The aim of this experiment is to illustrate a standard construction of the generator matrix of the R M ( r , m ) RM(r,m) RM ( r , m ) code, as well as its parity check matrix. The user can read the theory part first, and then approach the experiment. The theory parts conveys the main ideas with many constructive examples.",
+      "downloadedAt": "2026-12-12T07:56:34.280Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__9",
       "name": "Majority Logic Decoding of Reed-Muller Codes",
       "url": "https://mct-iiith.vlabs.ac.in/exp/majority-logic-reed-muller/",
       "extractedTitle": "Majority Logic Decoding of Reed-Muller Codes",
-      "summary": "Majority Logic Decoding of Reed-Muller Codes The aim of the experiment is to make the user appreciate the nuances of majority logic decoding of Reed-Muller codes. Majority logic decoding of a R M ( r , m ) RM(r,m) RM ( r , m ) code ensures the correction of upto errors numbering upto half-the-minimum distance, i.e., upto d m i n − 1 2 = 2 m − r − 1 2 \\frac{d_{min}-1}{2}=\\frac{2^{m-r}-1}{2} 2 d min ​ − 1 ​ = 2 2 m − r − 1 ​ bit-flip errors.",
-      "downloadedAt": "2026-12-12T07:26:14.034Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory Majority Logic Decoding of Reed-Muller Codes Majority Logic Decoding of RM Codes A key advantage of Reed-Muller codes is their amenability to an efficient, iterative decoding method known as majority logic decoding. This procedure systematically recovers the coefficients of the original message polynomial, starting from the highest degree and working downwards. For an R M ( r , m ) RM(r, m) RM ( r , m ) code, this algorithm can correct up to t = ⌊ ( d m i n − 1 ) / 2 ⌋ t = \\lfloor (d_{min}-1)/2 \\rfloor t = ⌊( d min ​ − 1 ) /2 ⌋ errors, where the minimum distance d m i n d_{min} d ",
+      "theory": "Electronics and Communication Engineering Modern Coding Theory Majority Logic Decoding of Reed-Muller Codes Majority Logic Decoding of RM Codes A key advantage of Reed-Muller codes is their amenability to an efficient, iterative decoding method known as majority logic decoding. This procedure systematically recovers the coefficients of the original message polynomial, starting from the highest degree and working downwards. For an R M ( r , m ) RM(r, m) RM ( r , m ) code, this algorithm can correct up to t = ⌊ ( d m i n − 1 ) / 2 ⌋ t = \\lfloor (d_{min}-1)/2 \\rfloor t = ⌊( d min ​ − 1 ) /2 ⌋ errors, where the minimum distance d m i n d_{min} d min ​ is 2 m − r 2^{m-r} 2 m − r . Throughout this section, we will use the R M ( 2 , 4 ) RM(2, 4) RM ( 2 , 4 ) code as our running example. Parameters: m = 4 , r = 2 m=4, r=2 m = 4 , r = 2 . Minimum Distance: d m i n = 2 4 − 2 = 4 d_{min} = 2^{4-2} = 4 d min ​ = 2 4 − 2 = 4 . Error Correction Capability: t = ⌊ ( 4 − 1 ) / 2 ⌋ = 1 t = \\lfloor (4-1)/2 \\rfloor = 1 t = ⌊( 4 − 1 ) /2 ⌋ = 1 . The decoder can reliably correct any single-bit error in the received vector. 1. Finding High-Degree Coefficients in a Noiseless Codeword The decoding process begins by isolating the coefficients of the monomials with the highest degree, r r r . In a noiseless setting, this can be done with a simple summation. The key idea is to sum specific bits of the codeword in a way that cancels out the influence of all lower-degree monomials. First, let's define the tools we need: Monomial Index Set ( S S S ): For a monomial M = ∏ i ∈ S X i M = \\prod_{i \\in S} X_i M = ∏ i ∈ S ​ X i ​ , the set S S S contains the indices of the variables present in that",
+      "procedure": [
+        "Identify All Check-Sums Generated by a Monomial Given a monomial, select all the checksums corresponding to it",
+        "Majority Logic Decoder Given a received noisy codeword, simulate majority logic decoding to estimate the coefficients of all monomials in a RM(2,4) code.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/majority-logic-reed-muller/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory Majority Logic Decoding of Reed-Muller Codes Majority Logic Decoding of RM Codes A key advantage of Reed-Muller codes is their amenability to an efficient, iterative decoding method known as majority logic decoding. This procedure systematically recovers the coefficients of the original message polynomial, starting from the highest degree and working downwards. For an R M ( r , m ) RM(r, m) RM ( r , m ) code, this algorithm can correct up to t = ⌊ ( d m i n − 1 ) / 2 ⌋ t = \\lfloor (d_{min}-1)/2 \\rfloor t = ⌊( d min ​ − 1 ) /2 ⌋ errors, where the minimum distance d m i n d_{min} d ",
+      "downloadedAt": "2026-12-12T07:56:35.796Z"
     },
     {
       "id": "ece-modern-coding-theory-virtual-lab-new__10",
       "name": "ML Decoding of First-Order Reed-Muller Codes",
       "url": "https://mct-iiith.vlabs.ac.in/exp/ml-first-order-reed-muller/",
       "extractedTitle": "ML Decoding of First-Order Reed-Muller Codes",
-      "summary": "ML Decoding of First-Order Reed-Muller Codes This experiment aims to make the user understand fast Maximum Likelihood decoding of RM(1,m) codes using the Hadamard Transform computation.",
-      "downloadedAt": "2026-12-12T07:26:14.035Z"
+      "aim": "Electronics and Communication Engineering Modern Coding Theory ML Decoding of First-Order Reed-Muller Codes This experiment aims to make the user understand fast Maximum Likelihood decoding of RM(1,m) codes using the Hadamard Transform computation.",
+      "theory": "Welcome to Virtual Labs Electronics and Communication Engineering Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Modern Coding Theory The Modern Coding Theory Lab offers in-depth virtual experiments on encoding and decoding forward-error correcting codes used in modern communication systems. It focuses on combating channel noise to achieve high-rate, high-fidelity communications. Students explore advanced coding techniques, gaining hands-on experience with real-world applications and practical problem-solving.",
+      "procedure": [
+        "Compute the Hadamard Transform of given received vector.",
+        "Output the ML estimate of the codeword sent.",
+        "Task tab : The task tab contains the list of tasks that need to be performed in the experiment. The user can navigate to any task by clicking on the corresponding task in the task tab.",
+        "Instruction box : The instruction box displays step-by-step instructions to perform the task.",
+        "Question box : The question box displays the question to be answered by the user.",
+        "Observation box : The observation box displays the feedback messages based on the user's input.",
+        "Action box : The action box contains the input elements and buttons to perform the task.",
+        "Given received vector, compute the Hadamard Transform of the vector.",
+        "Based on the Hadamard Transform, estimate the codeword sent. Enter your answer in binary form and not the bipolar form."
+      ],
+      "simulationUrl": "https://mct-iiith.vlabs.ac.in/exp/ml-first-order-reed-muller/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Modern Coding Theory ML Decoding of First-Order Reed-Muller Codes This experiment aims to make the user understand fast Maximum Likelihood decoding of RM(1,m) codes using the Hadamard Transform computation.",
+      "downloadedAt": "2026-12-12T07:56:33.510Z"
     }
   ]
 }

@@ -8,56 +8,175 @@
       "name": "Familiarisation with Oscilloscope and Function Generator",
       "url": "https://aec-iitkgp.vlabs.ac.in/exp/oscilloscope/",
       "extractedTitle": "Familiarisation with Oscilloscope and Function Generator",
-      "summary": "Familiarisation with Oscilloscope and Function Generator Familiarisation of Function Generator To undertand Oscilloscope using the Sine, Square, and Triangle waveforms. Checking the frequencies of the Sine, Square, and Triangle waves on the waveform generator This experiment will help the students to learn measuring voltages, time, frequency. This experiment will help the students to learn about lissajous figures",
-      "downloadedAt": "2026-12-12T07:26:11.896Z"
+      "aim": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Familiarisation with Oscilloscope and Function Generator Aim of the experiment Familiarisation of Function Generator To undertand Oscilloscope using the Sine, Square, and Triangle waveforms. Checking the frequencies of the Sine, Square, and Triangle waves on the waveform generator This experiment will help the students to learn measuring voltages, time, frequency. This experiment will help the students to learn about lissajous figures",
+      "theory": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Familiarisation with Oscilloscope and Function Generator CATHODE RAY OSCILLOSCOPE (CRO) The cathode-ray oscilloscope (CRO) is a common laboratory instrument that provides time and amplitude measurements of voltage signals over a wide range of frequencies. The CRO is a cathode-ray tube shown schematically in Figure 1. The cathode ray is a beam of electrons which are emitted by the heated cathode (negative electrode) and accelerated toward the fluorescent screen. The assembly of the cathode, intensity grid, focus grid, and accelerating anode (positive electrode) is called an electron gun. Its purpose is to generate the electron beam and control its intensity and focus. Between the electron gun and the fluorescent screen are two pair of metal plates - one oriented to provide horizontal deflection of the beam and one pair oriented ot give vertical deflection to the beam. These plates are thus referred to as the horizontal and vertical deflection plates. The combination of these two deflections allows the beam to reach any portion of the fluorescent screen. Wherever the electron beam hits the screen, the phosphor is excited and light is emitted from that point. This conversion of electron energy into light allows us to write with points or lines of light on an otherwise darkened screen. In the most common use of the oscilloscope the signal to be studied is first amplified and then applied to the vertical (deflection) plates to deflect the beam vertically and at the same time a voltage that increases linearly with time is applied to the horizontal (deflection)",
+      "procedure": [
+        "Connect the components as mentioned below: L1-L5, L3-L6, L4-L7, L2-L7.(For eg. click on 1 and then drag to 5 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong, click on the wrong connection. Else click on 'Delete all connection' button to erase all the connections.",
+        "Connect L1-L5. This will connect the function generator 1 to channel 1 probe of oscilloscope.",
+        "Connect L3-L6. This will connect the function generator 2 to channel 2 probe of oscilloscope.",
+        "Connect L4-L7, L2-L7. This will connect the ground of function generator 1 and function generator 2 with oscilloscope.",
+        "Click on 'ON' button to start the experiment.",
+        "Double Click on 'Sine Wave' button to generate input waveform (2 Vp-p, 1kHz) from Function Generator 1.",
+        "Double Click on 'Sine Wave' button to generate input waveform (2 Vp-p, 1kHz) from Function Generator 2.",
+        "Vary the Amplitude, Frequency, volt/div using the controllers.",
+        "Double Click on \"Dual\" button to observe both the waveform.",
+        "Click on \"X-Y\" button to observe the specialized two-channel mode of oscilloscope. The XY time mode converts the oscilloscope from a volts-versus-time display to a volts-versus-volts display using two input channels. Channel 1 is the X-axis input, channel 2 is the Y-axis input."
+      ],
+      "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/oscilloscope/simulation/oscilloscope_functng.html",
+      "summary": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Familiarisation with Oscilloscope and Function Generator Aim of the experiment Familiarisation of Function Generator To undertand Oscilloscope using the Sine, Square, and Triangle waveforms. Checking the frequencies of the Sine, Square, and Triangle waves on the waveform generator This experiment will help the students to learn measuring voltages, time, frequency. This experiment will help the students to learn about lissajous figures",
+      "downloadedAt": "2026-12-12T07:56:29.735Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__2",
       "name": "Active Filter",
       "url": "https://aec-iitkgp.vlabs.ac.in/exp/active-filter/",
       "extractedTitle": "Active Filter",
-      "summary": "To perform 1st order active low pass filter. To observe and plot the frequency graph or the phase graph of 1st order active low pass filter. To perform 1st order active high pass filter. To observe and plot the frequency graph or the phase graph of 1st order active high pass filter. To perform active 1st order band pass filter. To observe and plot the frequency graph or the phase graph of 1st order active band pass filter.",
-      "downloadedAt": "2026-12-12T07:26:12.405Z"
+      "aim": "Electronics and Communication Engineering Analog Electronics Circuits Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Filter Aim of the experiment To perform 1st order active low pass filter. To observe and plot the frequency graph or the phase graph of 1st order active low pass filter. To perform 1st order active high pass filter. To observe and plot the frequency graph or the phase graph of 1st order active high pass filter. To perform active 1st order band pass filter. To observe and plot the frequency graph or the phase graph of 1st order active band pass filter.",
+      "theory": "Electronics and Communication Engineering Analog Electronics Circuits Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Filter Filters are electronic circuits that allow certain frequency components and / or reject some other. They are passive and are the electric circuits or networks that consist of passive elements like resistor, capacitor, and (or) an inductor. In this experiment active filters will be explained in detail. Types of Active Filters Active filters are the electronic circuits, which consist of active element like op-amp(s) along with passive elements like resistor(s) and capacitor(s). Active filters are mainly classified into four types based on the band of frequencies that they are allowing and / or rejecting. The four types of active filters are as follows- Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Band Stop Filter Active Low Pass Filter If an active filter allows or passes only low frequency components and rejects or blocks all other high frequency components, then it is called as an active low pass filter. The circuit diagram of an active low pass filter is shown in the following figure − The electric network, which is connected to the non-inverting terminal of an op-amp is a passive low pass filter. So, the input of a non-inverting terminal of an opamp is the output of a passive low pass filter. The above circuit resembles a non-inverting amplifier. It is having the output of a passive low pass filter as an input to the non-inverting terminal of op-amp. Hence, it produces an output, which is (1+R f /R 1 ) times the",
+      "procedure": [
+        "Active Low Pass Filter",
+        "Connect the components as mentioned below: L1-L8, L3-L4 or L4-L5, L3-L5, L6-L10 or L6-L9, L9-L10, L7-L13, L2-L12, L11-L12.(For eg. click on 1 and then drag to 8 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong, click on the wrong connection. Else click on 'Delete all connection' button to erase all the connections.",
+        "Set Resistance(R 1 )=10 KΩ.",
+        "Set Resistance(R f )=10 KΩ.",
+        "Set Resistance(R)=15 KΩ.",
+        "Set Capacitor(C)=0.01 µF.",
+        "The source voltage (V in ) is set to 10V.",
+        "Keeping source voltage constant, vary the frequency from 50 Hz in regular steps.",
+        "Click on \"Add to Table\" button to add the readings to the table.",
+        "Vary the Frequency by keeping the resistances and capacitance constant."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Analog Electronics Circuits Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Filter Aim of the experiment To perform 1st order active low pass filter. To observe and plot the frequency graph or the phase graph of 1st order active low pass filter. To perform 1st order active high pass filter. To observe and plot the frequency graph or the phase graph of 1st order active high pass filter. To perform active 1st order band pass filter. To observe and plot the frequency graph or the phase graph of 1st order ",
+      "downloadedAt": "2026-12-12T07:56:30.405Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__3",
       "name": "Monostable Multivibrator using IC 555",
       "url": "https://aec-iitkgp.vlabs.ac.in/exp/monostable-multivibrator/",
       "extractedTitle": "Monostable Multivibrator using IC 555",
-      "summary": "Monostable Multivibrator using IC 555 To perform a Monostable Multivibrator using 555 Timer To observe and plot the Trigger Input Voltage. To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the practical time period by the waveform. Calculate the theoretical time period by 1.1R A C. Calculate the frequency of the waveform.",
-      "downloadedAt": "2026-12-12T07:26:11.941Z"
+      "aim": "Electronics and Communication Engineering Analog Electronics Circuits Monostable Multivibrator using IC 555 Aim of the experiment To perform a Monostable Multivibrator using 555 Timer To observe and plot the Trigger Input Voltage. To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the practical time period by the waveform. Calculate the theoretical time period by 1.1R A C. Calculate the frequency of the waveform.",
+      "theory": "Electronics and Communication Engineering Analog Electronics Circuits Monostable Multivibrator using IC 555 One of the most versatile linear ICs is the 555 times. It was first introduced in early 1970 by Signetic Corporation giving the name as SE/NE 555 timer. The 555 is a monolithic timing circuit that can produce highly stable time delays or oscillation. The timer basically operates in one of the two modes either as monostable or as an astable multivibrator. A monostable multivibrator, often called a one-shot multivibrator, is a Pulse generating circuit in which the duration of the pulse is determined by the RC network connected externally to the 555 timer. In a stable or standby state the output of the circuit is approximately zero or at logic-low level. When an external trigger pulse is applied, the output is forced to go high (≅ Vcc). The time the output remains high is determined by the external RC network connected to the timer. AT the end of the timing interval, the output automatically reverts back to its logic-low stable state. The output remains low until the trigger pulse is again applied. Then the cycle repeats. The monostable circuit has only one stable state (output low), hence the name monostable. Normally, the output of the monostable multivibrator is low 555 pin configuration The 555 IC is available as an 8-pin metal can as given below. Pin1 : Grounded Terminal All the voltages are measured w.r.t. this terminal. Pin2 : Trigger Terminal This pin is an inverting input to a comparator that is reponsible for transition of flip-flop from set to reset. The output of the timer depends on the amplitude of the external tigger pulse applied to this pin. Pin3 :",
+      "procedure": [
+        "Connect the components as mentioned below: L1-L12, L14-L12, L16-L12, L4-L9, L8-L9, L9-L10, L3-L17, L11-L13, L7-L11, L6-L13, L5-L15.(For eg. click on 1 and then drag to 12 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong, click on the wrong connection. Else click on 'Delete all connection' button to erase all the connections.",
+        "Intially set R a =10 kΩ, C=1 µf, V cc =5 V, T in = 20 msec.",
+        "Click on \"Calculate\" button.",
+        "Now note the output voltage.",
+        "Click on \"Plot\" button to plot, Trigger Input Voltage, Output Voltage, Capacitance Voltage",
+        "Click on \"Clear\" button to clear the data.",
+        "Repeat the experiment for another set of resistance value and capacitance value.",
+        "Set the Resistance (R a ) value (1 kΩ - 10 kΩ).",
+        "Set the Capacitance (C) value .",
+        "Set supply voltage (V cc )."
+      ],
+      "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/monostable-multivibrator/simulation/monostable_multivibrator.html",
+      "summary": "Electronics and Communication Engineering Analog Electronics Circuits Monostable Multivibrator using IC 555 Aim of the experiment To perform a Monostable Multivibrator using 555 Timer To observe and plot the Trigger Input Voltage. To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the practical time period by the waveform. Calculate the theoretical time period by 1.1R A C. Calculate the frequency of the waveform.",
+      "downloadedAt": "2026-12-12T07:56:29.570Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__4",
       "name": "Astable Multivibrator using IC 555",
       "url": "https://aec-iitkgp.vlabs.ac.in/exp/astable-multivibrator/",
       "extractedTitle": "Astable Multivibrator using IC 555",
-      "summary": "Astable Multivibrator using IC 555 To perform an Astable Multivibrator using 555 Timer To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the time the output is high, the time the output is low, Total time period, frequency and % duty cycle.",
-      "downloadedAt": "2026-12-12T07:26:11.904Z"
+      "aim": "Electronics and Communication Engineering Analog Electronics Circuits Astable Multivibrator using IC 555 Aim of the experiment To perform an Astable Multivibrator using 555 Timer To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the time the output is high, the time the output is low, Total time period, frequency and % duty cycle.",
+      "theory": "Electronics and Communication Engineering Analog Electronics Circuits Astable Multivibrator using IC 555 One of the most versatile linear ICs is the 555 times. It was first introduced in early 1970 by Signetic Corporation giving the name as SE/NE 555 timer. The 555 is a monolithic timing circuit that can produce highly stable time delays or oscillation. The timer basically operates in one of the two modes either as monostable or as an astable multivibrator. A astable multivibrator, often called a free-running multivibrator, is a rectangular-wavegenerating circuit. Unlike the monostable multivibrator this circuit does not require any external triggering to change the state of the output, hence the name free-running. However, the time during which the output is either high or low is determined by the two resistors and a capacitor, which are externally connected to the 555 timer. 555 pin configuration The 555 IC is available as an 8-pin metal can as given below. Pin1 : Grounded Terminal All the voltages are measured w.r.t. this terminal. Pin2 : Trigger Terminal This pin is an inverting input to a comparator that is reponsible for transition of flip-flop from set to reset. The output of the timer depends on the amplitude of the external tigger pulse applied to this pin. Pin3 : Output Terminal Output of the timer is available at this pin. There are two ways in which a load can be connected to the output terminal either between pin 3 and ground pin or between pin 3 and supply pin. Pin4 : Reset Terminal To disable or reset the timer a negative pulse is applied to this pin due to which it is referred to as reset terminal. When this pin is not to be used, it should be connected",
+      "procedure": [
+        "Connect the components as mentioned below: L1-L12, L14-L12, L16-L12, L4-L9, L8-L9, L10-L19, L3-L17, L11-L13, L7-L19, L6-L13, L2-L13, L5-L15, L18-L9.(For eg. click on 1 and then drag to 12 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong, click on the wrong connection. Else click on 'Delete all connection' button to erase all the connections.",
+        "Intially set R a=3.3 kΩ, R b=6.8kΩ, C=0.1µf, V cc =5 V.",
+        "Click on \"Calculate\" button.",
+        "Now note the output voltage.",
+        "Click on \"Plot\" button to plot Output Voltage, Capacitance Voltage",
+        "Click on \"Clear\" button to clear the data.",
+        "Repeat the experiment for another set of resistance value.",
+        "Set the Resistance (R a ) value (1 kΩ - 10 kΩ).",
+        "Set the Resistance (R b ) value (1 kΩ - 10 kΩ).",
+        "Set the Capacitance (C) value (0.1 µf - 10 µf) ."
+      ],
+      "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/astable-multivibrator/simulation/astable_multivibrator.html",
+      "summary": "Electronics and Communication Engineering Analog Electronics Circuits Astable Multivibrator using IC 555 Aim of the experiment To perform an Astable Multivibrator using 555 Timer To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the time the output is high, the time the output is low, Total time period, frequency and % duty cycle.",
+      "downloadedAt": "2026-12-12T07:56:29.849Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__5",
       "name": "Schmitt Trigger",
       "url": "https://aec-iitkgp.vlabs.ac.in/exp/schmitt-trigger/",
       "extractedTitle": "Schmitt Trigger",
-      "summary": "To perform Inverting Schmitt Trigger. Calculate theoretical and practical (V UTP ) and (V LTP ). To observe and plot the output voltage waveform of Inverting Schmitt Trigger.",
-      "downloadedAt": "2026-12-12T07:26:11.921Z"
+      "aim": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Schmitt Trigger Aim of the experiment To perform Inverting Schmitt Trigger. Calculate theoretical and practical (V UTP ) and (V LTP ). To observe and plot the output voltage waveform of Inverting Schmitt Trigger.",
+      "theory": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Schmitt Trigger In electronics, a Schmitt trigger is a comparator circuit. It adds hysteresis to the input-output transition threshold by applying positive feedback. Hysteresis means providing two different threshold voltage levels for rising and falling edge. It is used to remove noise from an analog signal while converting it to a digital signal. Op Amp based Schmitt Trigger Circuits Schmitt trigger is a circuit which converts irregular shaped waveform into square or pulse. This circuit is also called as squaring circuit. A Schmitt trigger circuit is essentially an amplifier with positive feedback, it is possible to implement this setup using operational amplifiers. Depending on where the input is applied, the Op-Amp based circuits can be further divided into Inverting and Non-Inverting Schmitt Triggers. Inverting Schmitt Trigger Circuit In an Inverting Schmitt Trigger, the input is applied to the inverting terminal of the Op-Amp. In this mode, the output produced is of opposite polarity. This output is applied to non-inverting terminal to ensure positive feedback. From the circuit: When V in is slightly greater than V ref , the output becomes -V sat and if V in is slightly less that -V ref more negative than -V ref , then output becomes V sat . Hence, the output voltage V o is either at V sat or -V sat and the input voltage at which these state changes occur can be controlled using R 1 and R 2 . The values of V ref and -V ref can be formulated as follows: $$ V_{ref}= \\frac{R_1}{(R_1+R_2)} \\times (V_{o}) $$ where, V o =V sat $$ - V_{ref}=",
+      "procedure": [
+        "Connect the components as mentioned below: L1-L7 or L1-L3 , L3-L7, L4-L5, L6-L11 or L6-L14, L8-L15, L12-L16, L8-L9, L13-L16, L14-L11.(For eg. click on 1 and then drag to 3 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong, click on the wrong connection. Else click on 'Delete all connection' button to erase all the connections.",
+        "Click on 'ON' button to start the experiment.",
+        "Click on 'Sine Wave' button to generate input waveform (10 V p-p , 1kHz)",
+        "Click on 'Oscilloscope' button to get the output waveform.",
+        "Vary the Amplitude, Frequency, volt/div using the controllers.",
+        "Click on \"Dual\" button to observe both the waveform.",
+        "Channel 1 shows the input sine waveform, Channel 2 shows the output square waveform.",
+        "Click on \"X-Y\" button to observe the Hysteresis curve.",
+        "The input sine wave is 10 V p-p , 1kHz",
+        "As, volt/div is set to 1 volt/div. As the Volts/Div is too low, you’ll clip the signal. So, change the volt/div and set to 5 volt/div. Which implies each mazor division is 5 volt where as each minor division is 1volt."
+      ],
+      "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/schmitt-trigger/simulation/schmitt_trigger.html",
+      "summary": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Schmitt Trigger Aim of the experiment To perform Inverting Schmitt Trigger. Calculate theoretical and practical (V UTP ) and (V LTP ). To observe and plot the output voltage waveform of Inverting Schmitt Trigger.",
+      "downloadedAt": "2026-12-12T07:56:29.633Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__6",
       "name": "Frequency Response of CS Amplifier",
       "url": "https://aec-iitkgp.vlabs.ac.in/exp/cs-amplifier/",
       "extractedTitle": "Frequency Response of CS Amplifier",
-      "summary": "Frequency Response of CS Amplifier To obtain the frequency response of the common source FET Amplifier",
-      "downloadedAt": "2026-12-12T07:26:11.942Z"
+      "aim": "Electronics and Communication Engineering Analog Electronics Circuits Frequency Response of CS Amplifier Aim of the experiment To obtain the frequency response of the common source FET Amplifier To find the Bandwidth.",
+      "theory": "Electronics and Communication Engineering Analog Electronics Circuits Frequency Response of CS Amplifier Field-effect transistor (FET) A field-effect transistor (FET) is a type of transistor commonly used for weak-signal amplification (for example, for amplifying wireless (signals). The device can amplify analog or digital signals. It can also switch DC or function as an oscillator. A FET is a three terminal semiconductor device in which current conduction is by one type of carries & is controlled by the effect of electric field. In the FET, current flows along a semiconductor path called the channel. At one end of the channel, there is an electrode called the source. At the other end of the channel, there is an electrode called the drain. The physical diameter of the channel is fixed, but its effective electrical diameter can be varied by the application of a voltage to a control electrode called the gate. There are two types of FET namely the junction FET (JFET) and the metal-oxide- semiconductor FET (MOSFET).The junction FET has a channel consisting of N-type semiconductor (Nchannel) or P-type semiconductor (P-channel) material; the gate is made of the opposite semiconductor type. In P-type material, electric charges are carried mainly in the form of electron deficiencies called holes. In N-type material, the charge carriers are primarily electrons. A N-channel JFET has a N-type semiconductor bar, the two ends of which make the Drain & source terminal. On the two sides of this bar, P-N junction is made. This P region makes gate. Usually, these two gates are connected together to form a single gate. The gate is given a –ve bias w.r.t source. The Drain is given +ve",
+      "procedure": [
+        "Connect the components as mentioned below: L1-L3, L4-L5, L6-L8, L6-L14, L6-L24, L7-L13, L9-L15, L10-L13, L11-L22, L15-L17, L16-L25, L17-L19, L18-L16, L19-L21, L20-L23, L26-L11, L12-L9.(For eg. click on 1 and then drag to 3 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong, click on the wrong connection. Else click on 'Delete all connection' button to erase all the connections.",
+        "The Input voltage (V in ) is set to 50mV at 1 KHz frequency.",
+        "Keeping source voltage constant, vary the frequency from 50 Hz in regular steps.",
+        "Set Input Resistance (R I )=50Ω.",
+        "Set Drain Resistance (R D )=8 kΩ, Set Source Resistance (R S )=2 kΩ, Set Load Resistance (RL)=10 kΩ.",
+        "Set Gate Resistance1 (R G1 )=5 MΩ, Set Gate Resistance2 (R G2 )=5 MΩ.",
+        "Set Coupling Capacitor1(C C1 )=1 μF, Set Coupling Capacitor2 (C C2 ) =1 μF, Set Bypass Capacitance (C S )=50μF.",
+        "Click on \"Add to Table\" button to add the readings to the table.",
+        "Vary the Frequency by keeping the resistances constant.",
+        "Click on \"Plot\" button to plot the Magnitude graph of the CS Amplifier, Frequency(Hz) along X-axis and Magnitude(dB) along Y-axis."
+      ],
+      "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/cs-amplifier/simulation/cs_amp.html",
+      "summary": "Electronics and Communication Engineering Analog Electronics Circuits Frequency Response of CS Amplifier Aim of the experiment To obtain the frequency response of the common source FET Amplifier To find the Bandwidth.",
+      "downloadedAt": "2026-12-12T07:56:29.581Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__7",
       "name": "Digital to Analog Converter",
       "url": "https://aec-iitkgp.vlabs.ac.in/exp/digital-analog-converter/",
       "extractedTitle": "Digital to analog converter",
-      "summary": "To perform Digital to Analog Conveter To observe and plot the Output Voltage.",
-      "downloadedAt": "2026-12-12T07:26:11.951Z"
+      "aim": "Electronics and Communication Engineering Analog Electronics Circuits 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder Digital to analog converter Aim of the experiment To perform Digital to Analog Conveter To observe and plot the Output Voltage.",
+      "theory": "Electronics and Communication Engineering Analog Electronics Circuits 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder Digital to analog converter A Digital to Analog Converter (DAC) converts a digital input signal into an analog output signal. The digital signal is represented with a binary code, which is a combination of bits 0 and 1. The block diagram of DAC is shown in the following figure − A Digital to Analog Converter (DAC) consists of a number of binary inputs and a single output. In general, the number of binary inputs of a DAC will be a power of two. Types of DACs There are two types of DACs Weighted Resistor DAC R-2R Ladder DAC Weighted Resistor DAC A weighted resistor DAC produces an analog output, which is almost equal to the digital (binary) input by using binary weighted resistors in the inverting adder circuit. In short, a binary weighted resistor DAC is called as weighted resistor DAC. The circuit diagram of a 3-bit binary weighted resistor DAC is shown in the following figure - The bits of a binary number can have only one of the two values. i.e., either 0 or 1. Let the 3-bit binary input is b 2 b 1 b 0 . Here, the bits b 2 and b 0 denote the Most Significant Bit (MSB) and Least Significant Bit (LSB) respectively. The digital switches shown in the above figure will be connected to ground, when the corresponding input bits are equal to ‘0’. Similarly, the digital switches shown in the above figure will be connected to the negative reference voltage, −VR when the corresponding input bits are equal to ‘1’. In the above circuit, the",
+      "procedure": [
+        "3 bit Binary Weighted Resistors",
+        "Connect the components as mentioned below: L1-L5, L4-L6, L3-L5.(For eg. click on 1 and then drag to 5 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong, click on the wrong connection. Else click on 'Delete all connection' button to erase all the connections.",
+        "Set the Resistance (R) value (1 Kohm - 10 Kohm).",
+        "Set the Feedback Resistance (R f ) value same as the Resistance (R) .",
+        "Set input voltage (V in ).",
+        "The IC is given proper bias of +12V and -12V to V CC and V EE respectively.",
+        "Intially B 2 B 1 B 0 are set to 000.(B 2 B 1 B 0 are 3 bit input)",
+        "Now note the output voltage and click on 'Add to table' button.",
+        "Change the B 2 B 1 B 0 and note the output voltage and click on 'Add to table' button.",
+        "Repeat the experiment for another set of resistance value."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Analog Electronics Circuits 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder Digital to analog converter Aim of the experiment To perform Digital to Analog Conveter To observe and plot the Output Voltage.",
+      "downloadedAt": "2026-12-12T07:56:29.662Z"
     }
   ]
 }

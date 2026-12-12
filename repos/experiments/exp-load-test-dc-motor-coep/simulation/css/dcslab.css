@@ -274,7 +274,7 @@ body {
 
 .ui-layout-pane-north{
 	height:30px;
-	background-color: url(../images/ui-bg_gloss-wave_35_f6a828_500x100.png) repeat;
+	background-color: none repeat;
 	padding-top:0;
       color:#FFF;
 }
@@ -342,7 +342,7 @@ button:hover{
  
 }
 .setup_button{
-     	background: #77bb00 url(../images/applications_system.png) no-repeat top;
+     	background: #77bb00 none no-repeat top;
 	background-position: 8% 50%;
       width: 83px;
       height: 30px;
@@ -357,12 +357,12 @@ button:hover{
 }
 
 .setup_button:hover{
-     	background: #444444 url(../images/applications_system.png) no-repeat top;
+     	background: #444444 none no-repeat top;
 	background-position: 8% 50%;
       color:#327E04;
 }
 .run_button{
-      background: #77bb00 url(../images/gnome_system_run.png) no-repeat top;
+      background: #77bb00 none no-repeat top;
 	background-position: 8% 50%;
       width: 78px;
       height: 30px;
@@ -376,12 +376,12 @@ button:hover{
       color:#FFF;
 }
 .run_button:hover{
-     	background: #444444 url(../images/gnome_system_run.png) no-repeat top;
+     	background: #444444 none no-repeat top;
 	background-position: 8% 50%;
       color:#327E04;
 }
 .clear_button{
-      background: #77bb00 url(../images/edit_clear.png) no-repeat top;
+      background: #77bb00 none no-repeat top;
 	background-position: 8% 50%;
       width: 80px;
       height: 30px;
@@ -395,12 +395,12 @@ button:hover{
       color:#FFF;
 }
 .clear_button:hover{
-     	background: #444444 url(../images/edit_clear.png) no-repeat top;
+     	background: #444444 none no-repeat top;
 	background-position: 8% 50%;
       color:#327E04;
 }
 .reload_button{
-      background: #77bb00 url(../images/refresh.png) no-repeat top;
+      background: #77bb00 none no-repeat top;
 	background-position: 8% 50%;
 	width: 85px;
       height: 30px;
@@ -415,12 +415,12 @@ button:hover{
       color:#FFF;
 }
 .reload_button:hover{
-     	background: #444444 url(../images/refresh.png) no-repeat top;
+     	background: #444444 none no-repeat top;
 	background-position: 8% 50%;
       color:#327E04;
 }
 .graph_button{
-      background: #77bb00 url(../images/graph.png) no-repeat top;
+      background: #77bb00 none no-repeat top;
 	background-position: 8% 50%;
       width: 80px;
       height: 30px;
@@ -435,12 +435,12 @@ button:hover{
       color:#FFF;
 }
 .graph_button:hover{
-     	background: #444444 url(../images/graph.png) no-repeat top;
+     	background: #444444 none no-repeat top;
 	background-position: 8% 50%;
       color:#327E04;
 }
 .load_graph_button{
-      background: #77bb00 url(../images/3d_bar_chart.png) no-repeat top;
+      background: #77bb00 none no-repeat top;
 	background-position: 8% 50%;
       width: 85px;
       height: 30px;
@@ -455,12 +455,12 @@ button:hover{
       color:#FFF;
 }
 .load_graph_button:hover{
-     	background: #444444 url(../images/3d_bar_chart.png) no-repeat top;
+     	background: #444444 none no-repeat top;
 	background-position: 8% 50%;
       color:#327E04;
 }
 .switch_button{
-      background: #77bb00 url(../images/gnome_session_switch.png) no-repeat top;
+      background: #77bb00 none no-repeat top;
 	background-position: 8% 50%;
       width: 90px;
       height: 30px;
@@ -476,7 +476,7 @@ button:hover{
       color:#FFF;
 }
 .switch_button:hover{
-     	background: #444444 url(../images/gnome_session_switch.png) no-repeat top;
+     	background: #444444 none no-repeat top;
 	background-position: 8% 50%;
       color:#327E04;
 }
@@ -596,7 +596,7 @@ button.groovybutton
 	width:auto;
 	border: 2px solid #000;
 	height:99%;
-	background:#DFD9C3 url(../images/dynamicAnchorBg.jpg);
+	background:#DFD9C3 none;
        -moz-border-radius: 5px;
       border-radius: 5px;
 }
@@ -935,7 +935,7 @@ button.graphbutton
 }
 
 #header{
-      background-image: url("../images/ui-bg_gloss-wave_35_f6a828_500x100.png") repeat;
+      background-image: none repeat;
 }
 
 

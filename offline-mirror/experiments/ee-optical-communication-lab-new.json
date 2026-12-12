@@ -8,64 +8,167 @@
       "name": "Characterization of LED",
       "url": "https://oc-iitr.vlabs.ac.in/exp/characterization-led/",
       "extractedTitle": "Characterisation of LED.",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:19.054Z"
+      "aim": "Electrical Engineering Optical Communication Characterisation of LED. To study the Characteristics of LED and Plot the graph of V-I characteristics of LED in Forward Bias Condition.",
+      "theory": "Electrical Engineering Optical Communication Characterisation of LED. Introduction A Light Emitting Diode (LED) is a semiconductor diode that emits light when an electric current is applied in forward direction of the device as in simple LED circuit. The effect is a form of electroluminescence where incoherent and narrow-spectrum light is emitted from the p-n junction. For optical communication systems requiring bit rates less than approximately 100-200 Mb/s together with multimode fiber-coupled optical power in tens of microwatts, semiconductor light-emitting diodes (LEDs) are usually the best light source choice. LEDs require less complex drive circuitry than laser diodes since no thermal or optical stabilization circuits are needed and they can be fabricated less expensively with higher yields. To be useful in fiber transmission applications and LED must have a high radiance output, a fast emission response time and high quantum efficiency. To achieve a high radiance and a high quantum efficiency, the LED structure must provide a means of confining the charge carriers and the stimulated optical emission to the active region of the pn junction where radiative recombination takes place. The two basic LED configurations being used for fiber optics are surface emitters and edge emitters. Figure 1: Light Emitting Diodes I-V Characteristics Figure 2: Set up for Characterisation of LED",
+      "procedure": [
+        "Connect the circuit as shown in the figure 1 using LED.",
+        "Apply the supply voltage from DC regulated power supply (V in ) from 0V to 10V.",
+        "Tabulate the readings by measuring the the voltage (V f ) across the diode and current (I f ) through the diode for diffrent steps of applied voltage (V in ).",
+        "Plot a graph between the voltage across the diode (V f ) and current passing through the diode (I f )."
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/characterization-led/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Characterisation of LED. To study the Characteristics of LED and Plot the graph of V-I characteristics of LED in Forward Bias Condition.",
+      "downloadedAt": "2026-12-12T07:56:44.180Z"
     },
     {
       "id": "ee-optical-communication-lab-new__2",
       "name": "Characterization of Laser diode",
       "url": "https://oc-iitr.vlabs.ac.in/exp/characterization-laser-diode/",
       "extractedTitle": "Characterisation of LASER Diode.",
-      "summary": "Characterisation of LASER Diode.",
-      "downloadedAt": "2026-12-12T07:26:19.289Z"
+      "aim": "Electrical Engineering Optical Communication Characterisation of LASER Diode. To find the characteristics of Optical Power (P o ) of LASER diode vs LASER diode forward current (I f ).",
+      "theory": "Electrical Engineering Optical Communication Characterisation of LASER Diode. Introduction Diode lasers have been called “wonderful little devices.” They are small and efficient. The laser operation occurs at a p-n junction that is the boundary region between p-type and n-type materials. Such a junction can serve as a rectifying diode for electrical circuits, but it is also the critical region for laser operation. In the neighborhood of the junction, the energy bands undergo a shift. An energy barrier restricts electrons in the conduction band from flowing to the right or holes in the valence band from flowing to the left. Thus the junction has electrical rectification properties. Figure 1 shows the output characteristics of a laser diode as a function of input current. At low values of the input, the device acts as a light-emitting diode (LED), producing a relatively small amount of incoherent light. At a threshold value, where the population inversion is large enough so that gain by stimulated emission can overcome the losses, the coherent light is emitted. As current increases above the threshold value, the light output increases much more rapidly than in the LED region. Ideally, the light output should increase linearly with current. Figure 1: Set up for Characterisation of Laser Diode",
+      "procedure": [
+        "Connect the 2-metre PMMA FO cable (cab 1) to TX Unit and couple the laser light to the power meter on the RX unit as shown. Select ACC mode of operation.",
+        "Set DMM1 to the 2000 mV range and on the RX side connect to the terminals marked (P o ) to it . Turn it on. The power meter is now ready for use. P o = (reading)/10 dBm.",
+        "Set DMM2 to the 2000 mV range and connect it between Vo and GND on the TX unit. (I f = V o /100).",
+        "Gradually increase (V in ). Note (I f ) and (P o ) readings.",
+        "Plot the graph P o Vs. log I f .",
+        "Determine the slopes prior to lasing and after lasing. Record the laser threshold current."
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/characterization-laser-diode/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Characterisation of LASER Diode. To find the characteristics of Optical Power (P o ) of LASER diode vs LASER diode forward current (I f ).",
+      "downloadedAt": "2026-12-12T07:56:44.231Z"
     },
     {
       "id": "ee-optical-communication-lab-new__3",
       "name": "Intensity modulation of laser output through an optical fiber",
       "url": "https://oc-iitr.vlabs.ac.in/exp/intensity-modulation/",
       "extractedTitle": "Intensity Modulation of Laser Output through an Optical Fiber.",
-      "summary": "Intensity Modulation of Laser Output through an Optical Fiber.",
-      "downloadedAt": "2026-12-12T07:26:18.767Z"
+      "aim": "Electrical Engineering Optical Communication Intensity Modulation of Laser Output through an Optical Fiber. To study the AC Characteristics of an Intensity Modulation of Laser and Fiber Optic System.",
+      "theory": "Electrical Engineering Optical Communication Intensity Modulation of Laser Output through an Optical Fiber. Introduction In order to transmit information via an optical fiber communication system it is necessary to modulate a property of light with the information signal. This property may be intensity, frequency, phase with either analog or digital signals. The choices are indicated by the characteristics of optical fiber, the available optical sources and detectors, and the considerations of the overall system. Intensity Modulation: In this system the information signal is used to control the intensity of the source. At the far end, the variation in the amplitude of the received signal is used to recover the original information signal. The input signal is used to control the current through an LED/LASER which in turn controls the light output. The light is conveyed to the detector I circuit by optic fiber. The detector is a photo transistor which converts the incoming light to a small current which flows through a series resistor. This gives rise to a voltage whose amplitude is controlled by the received light intensity. The voltage is now amplified within the detector circuit and if necessary, amplified further by the amplified circuit. Figure 1: Set up for Intensity Modulation of Laser Output through an Optical Fiber",
+      "procedure": [
+        "Connect one end of the PMMA F0 cable to the laser port on the TX unit. The other end is first connected to F0 PIN (on RX unit) to set the carrier power level of the laser. Then it is removed and given to F0 PT (RX unit) to study the response of the IM system.",
+        "Switch On the TX unit connect V in to a function generator (10Hz to 500KHz; sine wave output, 10mV to 2000 mV p-p output) The Black lead is ground. Give the function generator output to CH1, as shown.",
+        "Switch On the RX unit; connect V out to CH2 of the dual trace oscilloscope. Connect the Black lead to ground.",
+        "Plug the AC mains for both systems.",
+        "By changing the signal frequency and amplitude respectively. Observe the transmitted and received signals on the oscilloscope.",
+        "Tabulate and plot the graph between (V in ) and (V o )."
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/intensity-modulation/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Intensity Modulation of Laser Output through an Optical Fiber. To study the AC Characteristics of an Intensity Modulation of Laser and Fiber Optic System.",
+      "downloadedAt": "2026-12-12T07:56:44.307Z"
     },
     {
       "id": "ee-optical-communication-lab-new__4",
       "name": "Measurement of data rate for digital optical link",
       "url": "https://oc-iitr.vlabs.ac.in/exp/measurement-digital-optical/",
       "extractedTitle": "Measurement of Data Rate for Digital Optical Link.",
-      "summary": "Measurement of Data Rate for Digital Optical Link.",
-      "downloadedAt": "2026-12-12T07:26:18.775Z"
+      "aim": "Electrical Engineering Optical Communication Measurement of Data Rate for Digital Optical Link. To measure the data rate for digital optical link using Optical Fiber Link.",
+      "theory": "Electrical Engineering Optical Communication Measurement of Data Rate for Digital Optical Link. Introduction Fiber optic links can be used for transmission of digital as well as analog signals. Basically a fiber optic link contains three main elements : a transmitter, an optical fiber and a receiver. The transmitter module takes the input signal in electrical form and then transforms it into optical energy containing the same information. The optical fiber is the medium which takes the energy to the receiver. At the receiver, light is converted back into electrical form with the same pattern as fed to the transmitter. Transmitter : Fiber optic transmitters are composed of a buffer, driver and optical source. The buffer provides both an electrical connection and isolation between the transmitter and the electrical system the data. The driver provides electrical power to the optical source. Finally, the optical source converts the electrical current to the light energy with the same pattern. The transmitter section comprises of Function Generator which generates input signals that are going to be used as information to transmit through optical fiber. The Fiber Optic Link : Emitter and Detector circuit on board form the fiber optic link. This section provides the light source for the optic fiber and the light detector at the far end of the fiber optic links. The Receiver : It consists of the comparator circuit and AC amplifier circuit. Figure 1: Set up for Measurement of data rate for digital optical link",
+      "procedure": [
+        "Connect the TechBook Power Supply with mains cord to TechBook Board",
+        "Make the connections as shown in figure 1 Connect the 1 KHz square wave from Function Generator to emitter input.",
+        "Connect the fiber optic cable between emitter output and detector input.",
+        "Connect the detector output to comparator input.",
+        "Put the mode switch SW1 to Digital to drive the emitter in Digital mode. This ensures that signal applied to the driver input cause the emitter LED to switch quickly between ‘On’ & ‘Off’ states.",
+        "Switch ‘On’ the Power Supply of TechBook and Oscilloscope.",
+        "Examine the input to emitter on an Oscilloscope this 1 KHz square wave is now being used to amplitude modulates emitter LED.",
+        "Examine the output of detector. This should carry a smaller version of original 1 KHz square wave illustrating that the modulated light beam has been reconverted into an electrical signal.",
+        "Monitor inputs of comparator and slowly adjust the comparator bias potentiometer until the DC level on the negative input lies mid-way between the high & low level of the signal on the positive input. This DC level is comparator's threshold level.",
+        "Examine the output of comparator. Note that the original digital modulating signal has been reconstructed at the receiver.",
+        "Change the frequency of square wave input to 10 KHz. Observe the received output on the Oscilloscope.",
+        "Note the frequency at which the output is distorted or has become zero. The bit rate supported by the link is twice the frequency reading corresponding to zero/ distorted output in bits per second."
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/measurement-digital-optical/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Measurement of Data Rate for Digital Optical Link. To measure the data rate for digital optical link using Optical Fiber Link.",
+      "downloadedAt": "2026-12-12T07:56:44.025Z"
     },
     {
       "id": "ee-optical-communication-lab-new__5",
       "name": "Measurement of numerical aperture",
       "url": "https://oc-iitr.vlabs.ac.in/exp/measurement-numerical-aperture/",
       "extractedTitle": "Measurement of Numerical Aperture.",
-      "summary": "Measurement of Numerical Aperture.",
-      "downloadedAt": "2026-12-12T07:26:18.837Z"
+      "aim": "Electrical Engineering Optical Communication Measurement of Numerical Aperture. To determine the Numerical Aperture (NA) of the optical fibers available.",
+      "theory": "Electrical Engineering Optical Communication Measurement of Numerical Aperture. Introduction Numerical Aperture (NA) of any optical system is a measure of how much light can be collected by the optical system. It is the product of the refractive index of the incident medium and the sine of the maximum ray angle. NA = n i .sinθ max , n i for air is 1, hence NA = sinθ max For a step-index fiber, as in the present case, the numerical aperture is given by NA= (n core 2 –n cladding 2 ) ½ For very small difference in refractive indices the equation reduces to NA=n core (2Δ) ½ where Δ is the fractional difference in refractive indices. The experimenter may refer to the specifications of the PMMA fiber given in Appendix I and record the manufacturer’s NA, n cladding and n core , and θ Figure 1: Set up for Measurement of NA",
+      "procedure": [
+        "Connect the circuit by using the circuit diagram.",
+        "Plug the AC mains. Light should appear at the end of the fiber on the NA fig. 1 The light intensity should increase.",
+        "Hold the screen, provided in the Kit vertically at a distance of 15 mm (L) from the emitting fiber end and view the red spot on the screen. A dark room will facilitate good contrast. Position the screen-cum-scale to measure the diameter (W) of the spot. Choose the largest diameter.",
+        "Compute NA from the formula NA = sinθ max =W/(4L 2 +W 2 ) ½ Repeat the experiment for 10mm and 25mm distance of the screen.",
+        "Calculate the acceptance angle θ a = sin -1 (NA)."
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/measurement-numerical-aperture/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Measurement of Numerical Aperture. To determine the Numerical Aperture (NA) of the optical fibers available.",
+      "downloadedAt": "2026-12-12T07:56:44.070Z"
     },
     {
       "id": "ee-optical-communication-lab-new__6",
       "name": "Measurement of losses in plastic fiber",
       "url": "https://oc-iitr.vlabs.ac.in/exp/measurement-losses-plastic-fiber/",
       "extractedTitle": "Measurement of Losses in Plastic Fiber.",
-      "summary": "Measurement of Losses in Plastic Fiber.",
-      "downloadedAt": "2026-12-12T07:26:19.324Z"
+      "aim": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Measurement of Propagation or Attenuation Loss in the optical fiber.",
+      "theory": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Introduction Attenuation is the loss of optical power as a result of absorption, scattering, bending, and other loss mechanisms as the light travels through the fiber. The total attenuation is a function of the wavelength λ of the light. The total attenuation A between two arbitrary points X and Y on the fiber is A(dB) = 10 log10 (Px/Py). Px is the power output at point X. Py is the power output at point Y. Point X is assumed to be closer to the optical source than point Y. The attenuation coefficient or attenuation rate α is given by α(dB/km) = A/L. Here L is the distance between points X and Y. Figure 1: Set up for Measurement of Losses in Plastic Fiber",
+      "procedure": [
+        "Make the connections as mentioned below. Connect the Function Generator 1 KHz sine wave output to emitter input.",
+        "Connect 1 m optic fiber between emitter output and detector input.",
+        "Connect Detector output to amplifier input.",
+        "Switch ‘On’ the Power Supply of TechBook and Oscilloscope.",
+        "Set the Oscilloscope channel 1 to 0.5 V/ Div and adjust 4-6 div amplitude by using X 1 probe with the help of variable potentiometer in Function Generator block at input of emitter.",
+        "Observe the output signal from detector on Oscilloscope.",
+        "Adjust the amplitude of the received signal as that of transmitted one with the help of gain adjusts pot in AC amplifier block. Note this amplitude and name it V1 .",
+        "Now replace the previous fiber optic cable with 5 m cable without disturbing any previous setting.",
+        "Measure the amplitude at the receiver side again at output of amplifier. Note this value end name it V2 Calculate the propagation (attenuation) loss with the help of following formula. α = - [log (V1 / V2 )] / (L1 + L2) Where, a = loss in nepers / meter 1 nepers = 8.686 dB L1 = length of shorter cable (1 m) L2 = Length of longer cable (5 m)"
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/measurement-losses-plastic-fiber/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Measurement of Propagation or Attenuation Loss in the optical fiber.",
+      "downloadedAt": "2026-12-12T07:56:44.142Z"
     },
     {
       "id": "ee-optical-communication-lab-new__7",
       "name": "Characteristics of APD",
       "url": "https://oc-iitr.vlabs.ac.in/exp/characteristics-apd/",
       "extractedTitle": "Characteristics of Avalanche Photo Diode (APD).",
-      "summary": "Characteristics of Avalanche Photo Diode (APD).",
-      "downloadedAt": "2026-12-12T07:26:18.788Z"
+      "aim": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). To study the Reverse Bias Characteristics of Avalanche Photo Diode(APD) and plot the VI Characteristics and to determine the Responsivity and Quantum efficiency.",
+      "theory": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). Introduction If a photon having adequate energy [should be greater than the band gap] is absorbed by a p-n junction, an electron will be transferred to the conduction band, thereby forming a hole in the valence band. As a result, an open circuit voltage is created and a current will flow, provided the circuit is closed through a load resistor. In case of reverse bias p-n junction, the transit time can be made small and it will produce current linearly proportional to the incident photon energy. The frequency response can be improved if the p-n junction is separated by an intrinsic region. The introduction of the intrinsic region decreases the junction capacitance. This is called ‘Positive Intrinsic Negative’ [PIN] photo diode. For high frequency operation, the PIN diode can be made as small as practical, to match the size of the spot of the optical beam. A reverse bias junction can produce secondary emission under high field conditions. It can result in a noiseless gain and a large reverse current will flow across the junction. This is known as ‘Avalanche action’ and the diode is referred to as ‘Avalanche Photo diode’ [APD]. It has internal gain and its responsivity is better than that of PN or PIN photodiode. Its internal gain yields much better S/N. Figure 1: Set up for Characteristics of Avalanche Photo Diode(APD)",
+      "procedure": [
+        "Make the set-up as in the diagram and connect the 1KΩ resistor across V L .",
+        "set the bias voltage at 10 V.",
+        "Set the power source in CW mode and adjust to get maximum output. Connect the 1m ST-ST patch cord between source and power meter and adjust the power to -18dBm.",
+        "Connect the optical fiber cable to the PD module and measure the voltage across R L [1KΩ] and note as V L .",
+        "Vary the bias voltage from 10 V in steps of 20 V up to 140 V and note down the corresponding V L .",
+        "Calculate I R = V L / (1 x 10 3 ).",
+        "Plot the graph : V BIAS Vs I R .",
+        "Repeat steps 4 to 7 for different input powers say -25 dBm, -40 dBm, etc.",
+        "Calculate the responsivity from : R λ = V L /(R L *PS) A/W where PS is the power in Watts.",
+        "From the average value of R λ , calculate the quantum efficiency using: ηC = (R λ hν/e) x 1/100 % where h=6.63 x 10 -3 Js; e = 1.6 x 10 -19 C; ν = c/λ = 3 x 10 8 /λ"
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/characteristics-apd/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). To study the Reverse Bias Characteristics of Avalanche Photo Diode(APD) and plot the VI Characteristics and to determine the Responsivity and Quantum efficiency.",
+      "downloadedAt": "2026-12-12T07:56:44.121Z"
     },
     {
       "id": "ee-optical-communication-lab-new__8",
       "name": "Optical Power Measurements",
       "url": "https://oc-iitr.vlabs.ac.in/exp/optical-power-measurements/",
       "extractedTitle": "Optical Power Measurements.",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:19.111Z"
+      "aim": "Electrical Engineering Optical Communication Optical Power Measurements. The aim is to understand the basic concepts of Optical power measurements using Optical Power Meter.",
+      "theory": "Electrical Engineering Optical Communication Optical Power Measurements. Introduction It is well-known that when an optical beam is incident normally from a medium with refractive index n 1 onto another medium with refractive index n 2 , part of the beam is reflected and part of it is transmitted. Note that the incident beam encounters a single interface only. The reflectivity R 1 and transmissivity T 1 in this case are given by: R 1 =P r /P i =(n 1 -n 2 /n 1 +n 2 )2 ----(1) T 1 =P t /P i =1-R 1 =4n 1 n 2 /(n 1 +n 2 )2 ----(2) Where P i , P r and P t denote the incident, reflected and transmitted powers, respectively. The subscripts in R 1 and T 1 denote reflection and transmission through a single interface. The situation becomes more involved when light passes through a slab of material with a non-zero thickness d, as shown in Figure below this paragraph. The refractive index of the slab is assumed to be 2 n and the refractive index of the surrounding material is assumed to be 1 n. This type of problem is different from the single interface problem shown in Figure1, because in this particular case, the light beam encounters two parallel interfaces, leading to multiple reflections inside the slab. Figure 1:Light Transmission and Reflection through a Slab with Two Parallel Interfaces According to theory, the transmissivity T 2 of the slab shown in Figure above is given by: T 2 =P t /P i =(1-R) 2 /(1-R) 2 +4R 1 sin 2 δ ----(3) Where R 1 is the reflectivity of a single interface, which is given by equation (1), δ= k o n 2 d = (2π/λ)n 2 d and λ is the free space wavelength. The subscript in T 2 indicates the presence of two parallel interfaces. According to equation (3),",
+      "procedure": [
+        "Turn on the optical power meter and the HeNe Laser. Wait for about 15 minutes in order for the HeNe laser output to stabilize.",
+        "Align the Laser and the power meter for maximum meter reading. This gives the value of P i in dBm, record it in table 1. [Take extra care not to move the laser source or the power meter after you take this reading].",
+        "Insert the glass slide (the glass slide marked with 8 circles) between the laser source and the power meter. The slide should be positioned so that the laser beam passes through circle number 1. [The glass slide must be kept clean, by holding the slide on the sides only].",
+        "Record the power meter reading in table 1 in the column marked P o .",
+        "Repeat step 5, when the light passes through circles number 2 through 8.",
+        "Calculate and record the power loss in dB (dB Loss =P i -P o ) for each of the 8 cases.",
+        "Calculate the average experimental dB loss and record its value in table.",
+        "Plot the dB Loss versus circle number.",
+        "Compare the experimental results obtained in table 1 with the theoretical range of the dB power loss. Are the results within the predicted range?",
+        "Compare the average theoretical and average experimental dB power losses.",
+        "Discuss the results, write comments and some conclusions."
+      ],
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/optical-power-measurements/simulation/index.html",
+      "summary": "Electrical Engineering Optical Communication Optical Power Measurements. The aim is to understand the basic concepts of Optical power measurements using Optical Power Meter.",
+      "downloadedAt": "2026-12-12T07:56:44.617Z"
     }
   ]
 }

@@ -8,32 +8,97 @@
       "name": "To determine the boiling points of pure species under different pressures using Ebulliometer",
       "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/boiling-points-ebulliometer/",
       "extractedTitle": "To determine the boiling points of pure species under different pressures",
-      "summary": "To determine the boiling points of pure species under different pressures",
-      "downloadedAt": "2026-12-12T07:26:29.719Z"
+      "aim": "Chemical Engineering Thermodynamics To determine the boiling points of pure species under different pressures To determine the boiling point of a given pure compound at different pressure with the help of differential ebulliometer setup and modelled them into Antoine Equation.",
+      "theory": "Chemical Engineering Thermodynamics To determine the boiling points of pure species under different pressures Differential Ebulliometer, Manometer, Ballast Tank, Condenser, Temperature Indicator, Dimmer Stat, Connector, Heating Tap, Nitrogen gas, Vacuum Pump.",
+      "procedure": [
+        "Open the outlet of ebulliometer.",
+        "Start Nitrogen Gas.",
+        "Allow gas to flow through the system for few minutes.",
+        "Shut off nitrogen supply after pop up massage for purging completion is displayed.",
+        "Select the system/compound from the dropdown list.",
+        "Close the outlet of ebulliometer and open the inlet.",
+        "Close the inlet of ebulliometer after it is filled.",
+        "Start cold water pump.",
+        "Start Heating coil.",
+        "Increase heating rate slowly by moving the sliding bar.",
+        "Allow system to accommodate change in the heat.",
+        "Observe the change in drop rate and temperature."
+      ],
+      "simulationUrl": "https://thermodynamics-iitb.vlabs.ac.in/exp/boiling-points-ebulliometer/simulation/index.html",
+      "summary": "Chemical Engineering Thermodynamics To determine the boiling points of pure species under different pressures To determine the boiling point of a given pure compound at different pressure with the help of differential ebulliometer setup and modelled them into Antoine Equation.",
+      "downloadedAt": "2026-12-12T07:57:08.886Z"
     },
     {
       "id": "chemeng-thermodynamics-ii-virtual-lab-new__2",
       "name": "To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
       "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/idac-binary-mixture-ebulliometer/",
       "extractedTitle": "To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
-      "summary": "To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
-      "downloadedAt": "2026-12-12T07:26:29.981Z"
+      "aim": "Chemical Engineering Thermodynamics To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
+      "theory": "Chemical Engineering Thermodynamics To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer Apparatus: Raal’s Apparatus, Ballast Tank, Condenser, Temperature Indicator, Dimmer Stat, Nitrogen Cylinder",
+      "procedure": [
+        "step 1. Open the outlet of Raal’s apparatus.",
+        "step 2. Start Nitrogen Gas.",
+        "step 3. Allow gas to flow through the system for few minutes.",
+        "step 4. Shut off nitrogen supply after pop up massage for purging completion is displayed.",
+        "step 1. Select the system and composition from the dropdown list.",
+        "step 2. Close the outlet of Raal’s apparatus and open the inlet.",
+        "step 3. Close the inlet of Raal’s apparatus after it is filled.",
+        "step 4. Start cold water pump.",
+        "step 5. Start Heating coil.",
+        "step 6. Increase heating rate slowly by moving the sliding bar.",
+        "step 7. Allow system to accommodate change in the heat.",
+        "step 8. Observe the change in the temperature."
+      ],
+      "simulationUrl": "https://thermodynamics-iitb.vlabs.ac.in/exp/idac-binary-mixture-ebulliometer/simulation/index.html",
+      "summary": "Chemical Engineering Thermodynamics To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
+      "downloadedAt": "2026-12-12T07:57:08.874Z"
     },
     {
       "id": "chemeng-thermodynamics-ii-virtual-lab-new__3",
       "name": "To generate binary T-x-y data using Ebulliometer",
       "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/binary-txy-data-ebulliometer/",
       "extractedTitle": "To generate binary T-x-y data using Ebulliometer (vle)",
-      "summary": "To generate binary T-x-y data using Ebulliometer (vle) To determine the boiling point of a given mixture at atmospheric pressure with the help of modified Raal’s setup.",
-      "downloadedAt": "2026-12-12T07:26:29.724Z"
+      "aim": "Chemical Engineering Thermodynamics To generate binary T-x-y data using Ebulliometer (vle) To determine the boiling point of a given mixture at atmospheric pressure with the help of modified Raal’s setup.",
+      "theory": "Chemical Engineering Thermodynamics To generate binary T-x-y data using Ebulliometer (vle) Raal’s Apparatus, Ballast Tank, Condenser, Temperature Indicator, Dimmer Stat, Nitrogen Cylinder",
+      "procedure": [
+        "Open the outlet of Raal’s apparatus.",
+        "Start Nitrogen Gas.",
+        "Allow gas to flow through the system for few minutes.",
+        "Shut off nitrogen supply after pop up massage for purging completion is displayed.",
+        "Select the system and composition from the dropdown list.",
+        "Close the outlet of Raal’s apparatus and open the inlet.",
+        "Close the inlet of Raal’s apparatus after it is filled.",
+        "Start cold water pump.",
+        "Start Heating coil.",
+        "Increase heating rate slowly by moving the sliding bar.",
+        "Allow system to accommodate change in the heat.",
+        "Observe the change in the temperature."
+      ],
+      "simulationUrl": "https://thermodynamics-iitb.vlabs.ac.in/exp/binary-txy-data-ebulliometer/simulation/index.html",
+      "summary": "Chemical Engineering Thermodynamics To generate binary T-x-y data using Ebulliometer (vle) To determine the boiling point of a given mixture at atmospheric pressure with the help of modified Raal’s setup.",
+      "downloadedAt": "2026-12-12T07:57:08.894Z"
     },
     {
       "id": "chemeng-thermodynamics-ii-virtual-lab-new__4",
       "name": "To determine the solubility of a solid in the given solvent",
       "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/solubility-solid-solvent/",
       "extractedTitle": "To determine the solubility of a solid in the given solvent (sle)",
-      "summary": "To determine the solubility of a solid in the given solvent (sle) To determine the Solubility of a given pure compound in given solvents at different temperature.",
-      "downloadedAt": "2026-12-12T07:26:29.726Z"
+      "aim": "Chemical Engineering Thermodynamics To determine the solubility of a solid in the given solvent (sle) To determine the Solubility of a given pure compound in given solvents at different temperature.",
+      "theory": "Chemical Engineering Thermodynamics To determine the solubility of a solid in the given solvent (sle) SLE cell, Stuffing Box, Heating Bath, Geared motor (pully if needed), Stirring rod, Cooling bath, Temperature indicator, Condenser.",
+      "procedure": [
+        "Select the system from the drop down.",
+        "Add desired quantity of solvent into the SLE cell.",
+        "Start cooling water supply.",
+        "Start Heating water supply.",
+        "Set heating water temperature such that it is well below boiling point of solvent.",
+        "Add desired quantity of solute.",
+        "Start agitation and let solute solubilize into solvent.",
+        "Keep on adding solute until solute stops disappearing.",
+        "Repeat the same procedure at different temperatures."
+      ],
+      "simulationUrl": "https://thermodynamics-iitb.vlabs.ac.in/exp/solubility-solid-solvent/simulation/index.html",
+      "summary": "Chemical Engineering Thermodynamics To determine the solubility of a solid in the given solvent (sle) To determine the Solubility of a given pure compound in given solvents at different temperature.",
+      "downloadedAt": "2026-12-12T07:57:09.141Z"
     }
   ]
 }

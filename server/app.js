@@ -531,8 +531,11 @@ function createApp() {
     '/labs': 'labs.html',
     '/lab': 'lab.html',
     '/login': 'login.html',
+    '/reports': 'login.html',
     '/zeal': 'zeal.html',
     '/zeal.html': 'zeal.html',
+    '/repos': 'zeal.html',
+    '/mirrors': 'zeal.html',
     '/index.html/zeal': 'zeal.html'
   };
 

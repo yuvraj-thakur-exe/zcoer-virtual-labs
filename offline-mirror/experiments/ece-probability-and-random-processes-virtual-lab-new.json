@@ -8,72 +8,220 @@
       "name": "Random Variables",
       "url": "https://prp-iiith.vlabs.ac.in/exp/random-variables/",
       "extractedTitle": "Random Variables",
-      "summary": "The aim of this experiment is to introduce students with the basics of random variables. The experiment would begin with an introduction to set theory, basics of probability, which will be useful for other experiments in this lab as well. We will then introduce the definition of random variables and also introduce various associated parameters such as sample space, event, and probability measure. The experiments include construting sigma algebra, inverse image of a function and identifying valid random variables. Finding the inverse image of a Function",
-      "downloadedAt": "2026-12-12T07:26:14.094Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Preliminaries Preliminaries Random Variables The aim of this experiment is to introduce students with the basics of random variables. The experiment would begin with an introduction to set theory, basics of probability, which will be useful for other experiments in this lab as well. We will then introduce the definition of random variables and also introduce various associated parameters such as sample space, event, and probability measure. The experiments include construting sigma algebra, inverse image of a function and identifying valid random variables. Constructing a Sigma Algebra Finding the inverse image of a Function Finding valid RV.",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Preliminaries Preliminaries Random Variables In a random experiment, the outcomes may not always be numerical and we maybe interested in some consequences of its random outcome. These outcomes maybe associated with some numerical values of interest using the notation of a random variable. Definition 1 (Random variable) : A random variable is a function X : Ω → R X : \\Omega \\to \\mathbb{R} X : Ω → R with the property that { ω ∈ Ω : X ( ω ) ≤ x } ∈ F \\{ \\omega \\in \\Omega : X(\\omega) \\leq x \\} \\in \\mathcal{F} { ω ∈ Ω : X ( ω ) ≤ x } ∈ F for each x ∈ R x \\in \\mathbb{R} x ∈ R . Random variables map Ω \\Omega Ω into R \\mathbb{R} R . Figure 1: RV associated with a sample point Figure 2: RV associated with a coin toss exp A fair coin is tossed twice. The sample space can be written as Ω = { H H , H T , T H , T T } \\Omega = \\{HH, HT, TH, TT\\} Ω = { HH , H T , T H , TT } . For ω ∈ Ω \\omega \\in \\Omega ω ∈ Ω , let X ( ω ) X(\\omega) X ( ω ) be the number of heads in ω \\omega ω so X ( H H ) = 2 , X ( H T ) = X ( T H ) = 1 , X ( T T ) = 0 X(HH) = 2, X(HT) = X(TH) = 1, X(TT) = 0 X ( HH ) = 2 , X ( H T ) = X ( T H ) = 1 , X ( TT ) = 0 . This function X : Ω → ( R ) X : \\Omega \\rightarrow \\mathbb(R) X : Ω → ( R ) is a random variable with respect to the σ \\sigma σ algebra F = { ϕ , Ω , { T T } , { H H , H T , T H } , { H H } , { H T , T H , T T } } \\mathcal{F} = \\{ \\phi, \\Omega, \\{ TT \\}, \\{ HH, HT, TH \\}, \\{ HH \\}, \\{ HT, TH, TT \\} \\} F = { ϕ , Ω , { TT } , { HH , H T , T H } , { HH } , { H T , T H , TT }} , Let W W W be a random variable based on the experiment where a person A A A is gambling B B B rs amount on the",
+      "procedure": [
+        "Valid random variable",
+        "For each example, select the required sets from the pink tiles to form the smallest σ \\sigma σ algebra.",
+        "Selected tiles turn blue; click a blue tile to change your selection.",
+        "Click Submit to check your answer.",
+        "The minimum number of tiles to select is specified for each example.",
+        "Results are shown in the observation section.",
+        "Users first need to input a value for c c c .",
+        "We then generate random function values for f : Ω → R \\mathcal{f}: \\Omega \\to \\mathbb{R} f : Ω → R",
+        "Users select the subset of Ω \\Omega Ω that corresponds to the inverse image f − 1 ( c ) f^{-1}(c) f − 1 ( c ) from the given options.",
+        "Results are shown in the observation box once users press Submit button.",
+        "There are 4 images of different function mappings displayed to the user out of which one or more might be valid random variable mapping.",
+        "The user can choose any of the 4 images displayed."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Preliminaries Preliminaries Random Variables The aim of this experiment is to introduce students with the basics of random variables. The experiment would begin with an introduction to set theory, basics of probability, which will be useful for other experiments in this lab as well. We will then introduce the definition of random variables and also introduce various associated parameters such as sample space, event, and probability measure. The experiments include construting sigma algebra, inverse image of a function and identifying valid random variables. Constructing ",
+      "downloadedAt": "2026-12-12T07:56:34.261Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__2",
       "name": "Discrete and Continuous Random Variables",
       "url": "https://prp-iiith.vlabs.ac.in/exp/discrete-continuous-random-variables/",
       "extractedTitle": "Discrete and Continuous Random Variables",
-      "summary": "Discrete and Continuous Random Variables The aim of this experiment is to comprehensively study and analyze the properties and behaviors of both discrete and continuous random variables. We aim to explore their respective probability distributions, cumulative distribution functions (CDFs), and expected values. The experiments include: Visualizing Cumulative Distribution Function (CDF) Probability Distribution and Mass Functions (PDF and PMF)",
-      "downloadedAt": "2026-12-12T07:26:14.582Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Part 2 Modelling RV Part 2 Modelling RV Discrete and Continuous Random Variables The aim of this experiment is to comprehensively study and analyze the properties and behaviors of both discrete and continuous random variables. We aim to explore their respective probability distributions, cumulative distribution functions (CDFs), and expected values. The experiments include: Visualizing Cumulative Distribution Function (CDF) Properties of CDF Probability Distribution and Mass Functions (PDF and PMF) Modelling of various RV",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Part 2 Modelling RV Part 2 Modelling RV Discrete and Continuous Random Variables There are two important classes of random variables: discrete random variables and continuous random variables. 1 Discrete Random Variable A random variable is called discrete if its range (the set of values that it can take) is finite or at most countably infinite. A random variable that can take an uncountably infinite number of values is not discrete. For an example, consider the experiment of choosing a point a from the interval [−1, 1]. The random variable that associates the numerical value X ( a ) = a 2 X(a) = a^2 X ( a ) = a 2 to the outcome a is not discrete since the range is [0, 1]. On the other hand, the random variable that associates with a the numerical value X ( a ) = { 1 , a > 0 0 , a = 0 − 1 , a < 0 \\begin{equation} \\begin{cases} 1, & a > 0 \\\\ 0, & a = 0 \\\\ \\end{equation} X ( a ) = ⎩ ⎨ ⎧ ​ 1 , 0 , − 1 , ​ a > 0 a = 0 a < 0 ​ ​ ​ is discrete. For a discrete random variable X X X , we define the probability mass function (pmf) of X X X by p X ( a ) = P ( X = a ) = P ( { ω ∣ X ( ω ) = a } ) . \\begin{equation} p_X(a) = P(X = a) = P(\\{\\omega | X(\\omega) = a\\}). \\end{equation} p X ​ ( a ) = P ( X = a ) = P ({ ω ∣ X ( ω ) = a }) . ​ ​ Note that p X ( . ) p_X(.) p X ​ ( . ) is a valid pmf if and only if the following condition is satisfied. ∑ I = 1 ∞ p X ( x I ) = 1 , \\begin{equation} \\sum_{I=1}^{\\infty} p_X(x_I) = 1, \\end{equation} I = 1 ∑ ∞ ​ p X ​ ( x I ​ ) = 1 , ​ ​ where { x 1 , x 2 , … , } \\{x_1, x_2, \\dots, \\} { x 1 ​ , x 2 ​ , … , } is the range of the random variable X X X . The CDF of a random",
+      "procedure": [
+        "Click on the button to generate a random number \"c\".",
+        "Find the inverse image of the generated random number \"c\" for the given random variable X X X and select the appropriate inverse image.",
+        "Based on the inverse image calculated and the probabiliy measure given, find the CDF of the random variable X X X at \"c\" and enter the value in the input box and check your answer.",
+        "In this experiment, you will be shown 4 graphs of the cumulative distribution function (CDF) of 4 different random variables. You have to verify if the given plots satisfy all the properties of a CDF.",
+        "Select a graph by clicking on it first and then, select the Property of CDF that you think the graph does not satisfy. If it satisfies all the properties, select the last option.",
+        "Click on the button to randomly generate a plot of CDF of a valid RV. Note that the only types of RV used here are either continuous Uniform RV of a discrete RV with 5 non-zero point.",
+        "Identify the type of RV from the plot and select from the dropdown.",
+        "If you choose continuous RV, enter the PDF value and the range of values of RV in which the PDF is non-zero.",
+        "If you choose discrete RV, enter the PMF values in increasing order of value of RV.",
+        "Here, we are considering a coin toss experiment as a Bernoulli random variable X X X . Head is mapped to X = 1 X=1 X = 1 and Tail is mapped to X = 0 X=0 X = 0 .",
+        "Choose a value for the probability of getting a Head on tossing a coin, denoted by p p p .",
+        "Click on the \"TOSS\" button to simulate the coin toss experiment."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Part 2 Modelling RV Part 2 Modelling RV Discrete and Continuous Random Variables The aim of this experiment is to comprehensively study and analyze the properties and behaviors of both discrete and continuous random variables. We aim to explore their respective probability distributions, cumulative distribution functions (CDFs), and expected values. The experiments include: Visualizing Cumulative Distribution Function (CDF) Properties of CDF Probability Distribution and Mass Functions (PDF and PMF) Modelling of various RV",
+      "downloadedAt": "2026-12-12T07:56:33.910Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__3",
       "name": "Functions of Random Variables",
       "url": "https://prp-iiith.vlabs.ac.in/exp/functions-of-random-variables/",
       "extractedTitle": "Functions of a Random Variable",
-      "summary": "The goal of this experiment is to explore and understand the characteristics and behavior of functions of random variables. Specifically, the experiment aims to: Determine the Range and PMF of Transformed Variables: Utilize the Law of the Unconscious Statistician (LOTUS): Analyze Transformations of Two Random Variables:",
-      "downloadedAt": "2026-12-12T07:26:14.379Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Functions of a Random Variable The goal of this experiment is to explore and understand the characteristics and behavior of functions of random variables. Specifically, the experiment aims to: Determine the Range and PMF of Transformed Variables: Utilize the Law of the Unconscious Statistician (LOTUS): Analyze Transformations of Two Random Variables:",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Functions of a Random Variable If X X X is a random variable and Y = g ( X ) Y = g(X) Y = g ( X ) , then Y Y Y itself is a random variable. Consequently, we can discuss its PMF, CDF, and expected value. The range of Y Y Y can be written as: R Y = { g ( x ) ∣ x ∈ R X } where R x is the range of X \\begin{equation} R_Y = \\{g(x) | x \\in R_X\\} \\quad \\text{where $R_x$ is the range of $X$} \\end{equation} R Y ​ = { g ( x ) ∣ x ∈ R X ​ } where R x ​ is the range of X ​ ​ To find the PMF of Y = g ( X ) Y = g(X) Y = g ( X ) given the PMF of X X X , we can write: P Y ( y ) = P ( Y = y ) = P ( g ( X ) = y ) = ∑ x : g ( x ) = y P X ( x ) \\begin{equation} P_Y(y) = P(Y = y) = P(g(X) = y) = \\sum_{x:g(x) = y} P_X(x) \\end{equation} P Y ​ ( y ) = P ( Y = y ) = P ( g ( X ) = y ) = x : g ( x ) = y ∑ ​ P X ​ ( x ) ​ ​ 1 Expected Value of a Function of a Random Variable (LOTUS) Let X X X be a discrete random variable with PMF P X ( x ) P_X(x) P X ​ ( x ) , and let Y = g ( X ) Y = g(X) Y = g ( X ) . Suppose we want to find E [ Y ] E[Y] E [ Y ] . One approach is to first find the PMF of Y Y Y and then use the expectation formula E [ Y ] = E [ g ( X ) ] = ∑ y ∈ R Y y P Y ( y ) E[Y] = E[g(X)] = \\sum_{y \\in R_Y} y P_Y(y) E [ Y ] = E [ g ( X )] = ∑ y ∈ R Y ​ ​ y P Y ​ ( y ) . However, a more convenient method is the law of the unconscious statistician (LOTUS). Law of the Unconscious Statistician (LOTUS) for Discrete Random Variables: E [ g ( X ) ] = ∑ x k ∈ R X g ( x k ) P X ( x k ) \\begin{equation} E[g(X)] = \\sum_{x_k \\in R_X} g(x_k)P_X(x_k) \\end{equation} E [ g ( X )] = x k ​ ∈ R X ​ ∑ ​ g ( x k ​ ) P X ​ ( x k ​ ) ​ ​ This",
+      "procedure": [
+        "A graph of ( Y = g ( X ) ) (Y = g(X)) ( Y = g ( X )) is shown, and a random point ( y i ) (y_i) ( y i ​ ) is chosen on the y-axis.",
+        "Your goal is to construct the formula for the CDF of Y Y Y at that point, ( F Y ( y i ) = P ( Y ≤ y i ) ) (F_Y(y_i) = P(Y \\le y_i)) ( F Y ​ ( y i ​ ) = P ( Y ≤ y i ​ )) .",
+        "First, find the setofall x-values for which ( g ( X ) ≤ y i ) (g(X) \\le y_i) ( g ( X ) ≤ y i ​ ) .",
+        "Then, express the probability of this setusing the CDF of X X X , ( F X ( x ) ) (F_X(x)) ( F X ​ ( x )) .",
+        "Let X X X be a Uniform random variable on [-1, 1]. Its PDF is shown in the first graph.",
+        "Select a function to visualize: Quadratic ( Z = X 2 ) (Z = X^2) ( Z = X 2 ) or Exponential ( Z = e X ) (Z = e^X) ( Z = e X ) .",
+        "Three graphs will appear, the transformation function ( g ( X ) ) (g(X)) ( g ( X )) , the original PDF of X, and the resulting PDF of Z Z Z .",
+        "Click on the PDF of Z Z Z graph to highlight a region.",
+        "Alternatively, type a start and end value in the Highlight Z Z Z Range panel to see the charts update in real-time.",
+        "Two problems are provided. Use the Next and Prev buttons to switch between them.",
+        "Press START to begin. You will be prompted to enter the value of the PDF, ( f Z ( z ) ) (f_Z(z)) ( f Z ​ ( z )) , for 5 random values of ( z ) (z) ( z ) .",
+        "Submit each value by clicking the button or pressing Enter . Your point will be plotted on the graph."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Functions of a Random Variable The goal of this experiment is to explore and understand the characteristics and behavior of functions of random variables. Specifically, the experiment aims to: Determine the Range and PMF of Transformed Variables: Utilize the Law of the Unconscious Statistician (LOTUS): Analyze Transformations of Two Random Variables:",
+      "downloadedAt": "2026-12-12T07:56:33.922Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__4",
       "name": "Gaussian Random Vectors",
       "url": "https://prp-iiith.vlabs.ac.in/exp/gaussian-random-vectors/",
       "extractedTitle": "Gaussian Random Vectors",
-      "summary": "The aim of the experiment is to explore and understand 1D and 2D Gaussian Random Variables and learn some of their important properties. Specifically, the experiment aims to help understand: The meaning of mean and variance of Gaussian RVs visually The statistical properties of a Gaussian RV",
-      "downloadedAt": "2026-12-12T07:26:14.089Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Gaussian Random Vectors The aim of the experiment is to explore and understand 1D and 2D Gaussian Random Variables and learn some of their important properties. Specifically, the experiment aims to help understand: The meaning of mean and variance of Gaussian RVs visually The statistical properties of a Gaussian RV",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Gaussian Random Vectors A Gaussian random variable (or Normal random variable) is a continuous random variable with a bell-shaped probability distribution. It is one of the most widely used distributions in probability and statistics due to the **Central Limit Theorem , which states that the sum of many independent random variables tends to follow a normal distribution, regardless of the original distributions of the variables. Therefore, a simple Gaussian assumption for a naturally occuring distribution often tends to provide accurate analysis of the system. We define and study both 1-d and 2-d Gaussian Random Variables in this experiment. 1D (Univariate) Gaussian Random Variable 1 Definition A 1D Gaussian random variable X X X denoted as X ∼ N ( μ , σ 2 ) X \\sim N(\\mu, \\sigma^2) X ∼ N ( μ , σ 2 ) , is characterized by two parameters: Mean μ \\mu μ (center of the distribution) Variance σ 2 \\sigma^2 σ 2 (spread of the distribution) Figure 1: Probability Density Function of a 1D Gaussian Random Variable The probability density function (PDF) of X X X is given by: f X ( x ) = 1 2 π σ 2 exp ⁡ ( − ( x − μ ) 2 2 σ 2 ) \\begin{equation} f_X(x) = \\frac{1}{\\sqrt{2\\pi \\sigma^2}} \\exp\\left( -\\frac{(x - \\mu)^2}{2\\sigma^2} \\right) \\end{equation} f X ​ ( x ) = 2 π σ 2 ​ 1 ​ exp ( − 2 σ 2 ( x − μ ) 2 ​ ) ​ ​ 2 Properties Symmetry : The normal distribution is symmetric around its mean μ \\mu μ . Standard Normal Distribution: When μ = 0 \\mu = 0 μ = 0 and σ 2 = 1 \\sigma^2 = 1 σ 2 = 1 , the Gaussian random variable is called a **standard normal variable , denoted by Z ∼ N ( 0 , 1 ) Z \\sim N(0, 1) Z ∼ N ( 0 , 1 ) . Its",
+      "procedure": [
+        "Use the Mean (μ) and Variance (σ²) sliders to shape the Gaussian PDF curve.",
+        "Calculate the peak height for the current variance, enter it in the input box, and click Check Answer to verify.",
+        "Select the desired number of data points with the Number of Samples slider.",
+        "Click \"Generate Samples\" to draw random realizations from your configured distribution on the chart.",
+        "Observe the percentage of samples that fall within the two-sigma range ( [μ - 2σ, μ + 2σ] ), indicated by the green lines, and compare it to the theoretical value of 95.45%.",
+        "Input the desired center of the distribution into the two fields of the \"Mean Vector\" .",
+        "Input the four values for the 2x2 \"Covariance Matrix\" . Note that this matrix must be symmetric and positive-definite for a valid PDF.",
+        "Click the \"Update 2D Gaussian\" button to render the distribution.",
+        "Two plots are generated: a 3D surface plot and a 2D contour plot. The user can click and drag to rotate the 3D plot and use the scroll wheel to zoom.",
+        "Observe how changing the mean vector repositions the entire distribution, while adjusting the covariance matrix values changes its shape, spread, and orientation.",
+        "Any input errors or parameter observations will be displayed in the \"Observations\" section."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Gaussian Random Vectors The aim of the experiment is to explore and understand 1D and 2D Gaussian Random Variables and learn some of their important properties. Specifically, the experiment aims to help understand: The meaning of mean and variance of Gaussian RVs visually The statistical properties of a Gaussian RV",
+      "downloadedAt": "2026-12-12T07:56:34.257Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__5",
       "name": "Convergence of Random Variables",
       "url": "https://prp-iiith.vlabs.ac.in/exp/convergence-of-random-variables/",
       "extractedTitle": "Convergence of Random Variables",
-      "summary": "This experiment introduces students to the concept of convergence of sequences of random variables . Using intuitive explanations, mathematical definitions, and visual animations, the experiment illustrates how random variables evolve with increasing index or sample size and under what conditions they converge. The Experiments include: Visualization of different forms of Convergence Demonstration of Weak Law of Large Numbers (WLLN)",
-      "downloadedAt": "2026-12-12T07:26:14.120Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Convergence of Random Variables This experiment introduces students to the concept of convergence of sequences of random variables . Using intuitive explanations, mathematical definitions, and visual animations, the experiment illustrates how random variables evolve with increasing index or sample size and under what conditions they converge. The Experiments include: Visualization of different forms of Convergence Demonstration of Weak Law of Large Numbers (WLLN)",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Convergence of Random Variables In the realm of probability theory and statistical inference, it's common to encounter situations where we aim to estimate an unobservable random variable X X X through a sequence of approximations. Suppose we cannot observe X X X directly, but we can perform measurements or experiments to obtain estimates X 1 , X 2 , X 3 , … X_1, X_2, X_3, \\ldots X 1 ​ , X 2 ​ , X 3 ​ , … . Each subsequent estimate is derived from additional data or refined methodologies, with the hope that as n n n increases, X n X_n X n ​ provides a more accurate approximation of X X X . This leads us to the concept of convergence : we are interested in understanding whether and how the sequence { X n } \\{X_n\\} { X n ​ } approaches X X X as n → ∞ n \\to \\infty n → ∞ . In probability theory, convergence isn't a singular notion but encompasses various types, each capturing a different aspect of how X n X_n X n ​ may become \"close\" to X X X . These include: Almost Sure Convergence : X n X_n X n ​ converges to X X X with probability 1. Convergence in Probability : For any ϵ > 0 \\epsilon > 0 ϵ > 0 , the probability that ∣ X n − X ∣ > ϵ |X_n - X| > \\epsilon ∣ X n ​ − X ∣ > ϵ approaches zero as n → ∞ n \\to \\infty n → ∞ . Convergence in Distribution : The distribution functions of X n X_n X n ​ converge to the distribution function of X X X at all continuity points. Mean Square Convergence : The expected value of ∣ X n − X ∣ 2 |X_n - X|^2 ∣ X n ​ − X ∣ 2 approaches zero as n → ∞ n \\to \\infty n → ∞ . These are all different kinds of convergence. A sequence might converge in one sense but not another. Some of",
+      "procedure": [
+        "Read the experiment setting. The random variable X n X_n X n ​ is defined there.",
+        "Now enter a value of ω \\omega ω in the range [ 0 , 1 ] [0,1] [ 0 , 1 ] .",
+        "Enter a block number k k k",
+        "Observe how for any value of ω \\omega ω and any k k k , there will be a random variable X n X_n X n ​ in that block which has X n ( ω ) = 1 X_n(\\omega)=1 X n ​ ( ω ) = 1",
+        "Additionally, also see that how the sequence X n ( ω ) {X_n(\\omega)} X n ​ ( ω ) for n = 1 , 2 , 3... n=1,2,3... n = 1 , 2 , 3... does not converge almost surely and does not have a limit.",
+        "Select a distribution type from the dropdown menu",
+        "Adjust the parameters for your chosen distribution",
+        "Set the maximum number of samples (n) using the slider and run the experiment.",
+        "The red line shows the theoretical mean (µ) and the blue plot shows the sample mean.",
+        "Watch how the sample mean converges to µ as n increases"
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Convergence of Random Variables This experiment introduces students to the concept of convergence of sequences of random variables . Using intuitive explanations, mathematical definitions, and visual animations, the experiment illustrates how random variables evolve with increasing index or sample size and under what conditions they converge. The Experiments include: Visualization of different forms of Convergence Demonstration of Weak Law of Large Numbers (WLLN)",
+      "downloadedAt": "2026-12-12T07:56:34.061Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__6",
       "name": "Central Limit Theorem",
       "url": "https://prp-iiith.vlabs.ac.in/exp/central-limit-theorem/",
       "extractedTitle": "Central Limit Theorem",
-      "summary": "The experiment aims to provide the user an introduction to the Central Limit Theorem, its proof and how widely this theorem is applicable in real-life scenarios. More specifically, the experiment aims to: Illustrate the Central Limit Theorem Show the Application of the Central Limit Theorem in real world scenario",
-      "downloadedAt": "2026-12-12T07:26:14.603Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Central Limit Theorem The experiment aims to provide the user an introduction to the Central Limit Theorem, its proof and how widely this theorem is applicable in real-life scenarios. More specifically, the experiment aims to: Illustrate the Central Limit Theorem Show the Application of the Central Limit Theorem in real world scenario",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Central Limit Theorem The Central Limit Theorem (CLT) is one of the foundational results in probability theory and statistics. It explains how, under certain conditions, the distribution of the sample mean (or normalized sum) converges to a normal distribution, even if the original data is not normally distributed. 1 Statement of CLT Let X 1 , X 2 , … , X n X_1, X_2, \\ldots, X_n X 1 ​ , X 2 ​ , … , X n ​ be a sequence of independent and identically distributed (i.i.d.) random variables with mean μ \\mu μ and variance σ 2 \\sigma^2 σ 2 . Define the normalized sum: S n = 1 σ n ∑ i = 1 n ( X i − μ ) \\begin{equation} S_n = \\frac{1}{\\sigma\\sqrt{n}} \\sum_{i=1}^n \\left( X_i - \\mu \\right) \\end{equation} S n ​ = σ n ​ 1 ​ i = 1 ∑ n ​ ( X i ​ − μ ) ​ ​ As n → ∞ n \\to \\infty n → ∞ , the distribution of S n S_n S n ​ approaches a standard normal distribution N ( 0 , 1 ) N(0, 1) N ( 0 , 1 ) , regardless of the original distribution of X i X_i X i ​ (provided certain conditions, like finite mean and variance, are met): S n → d N ( 0 , 1 ) \\begin{equation} S_n \\xrightarrow{d} N(0, 1) \\end{equation} S n ​ d ​ N ( 0 , 1 ) ​ ​ 2 Properties of CLT Mean of Sample Means : The mean of the sample means is equal to the population mean μ \\mu μ . Variance of Sample Means : The variance of the sample means is σ 2 / n \\sigma^2 / n σ 2 / n , which decreases as the sample size increases. Normal Approximation : The approximation improves with larger sample sizes. Example: Rolling a Die Population: Outcomes of a fair six-sided die { 1 , 2 , 3 , 4 , 5 , 6 } \\{1, 2, 3, 4, 5, 6\\} { 1 , 2 , 3 , 4 , 5 , 6 } . Population Mean μ = 3.5 \\mu",
+      "procedure": [
+        "Choose a distribution from the list of uniform, exponential, normal, or poisson",
+        "Use the slider to choose a sample size. This determines how accurate the mean of a sample is.",
+        "Use the 2nd slider to choose the number of samples. This decides how many sample means we want to plot. Larger this value, more accurate the sample means distribution is to the Normal fit.",
+        "Refer to observations panel for comments about these parameters.",
+        "Notice that no-matter the distribution, the distribution of sample means converges to a Normal Distribution if the number of samples are sufficient.",
+        "Select the number of candidates and voters using the provided dropdowns.",
+        "Click on the candidates to cast votes.",
+        "The chart will dynamically update, showing the vote distribution.",
+        "Now fill the confidence required, and its corresponding critical value. Check the value to proceed further.",
+        "Find the standard error using standard deviation of the sampled population and compute margin of error using it."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Central Limit Theorem The experiment aims to provide the user an introduction to the Central Limit Theorem, its proof and how widely this theorem is applicable in real-life scenarios. More specifically, the experiment aims to: Illustrate the Central Limit Theorem Show the Application of the Central Limit Theorem in real world scenario",
+      "downloadedAt": "2026-12-12T07:56:35.612Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__7",
       "name": "Poisson Process",
       "url": "https://prp-iiith.vlabs.ac.in/exp/poisson-process/",
       "extractedTitle": "Poisson Process",
-      "summary": "The aim of this experiment is to provide students with a comprehensive understanding of the Poisson random process , a fundamental stochastic process widely used in modeling random events occurring over time or space. Through this experiment, students will: Visualize the emergence of Poisson Process form Bernoulli Process Analysis of Posisson Process and properties from real world phenomenon. Analysis of Inter-Arrival Times.",
-      "downloadedAt": "2026-12-12T07:26:14.143Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Poisson Process The Poisson distribution arises naturally as a limit of the binomial distribution when the number of trials becomes large and the success probability becomes small, such that the expected number of successes remains constant. This is a key idea in stochastic processes and models real-world arrivald such as radioactive decay, call arrivals, and queue arrivals. Let X n ∼ Bin ( n , p ) X_n \\sim \\text{Bin}(n, p) X n ​ ∼ Bin ( n , p ) denote a binomial random variable, where: n n n is the number of independent Bernoulli trials. p p p is the probability of succ",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Poisson Process The Poisson distribution arises naturally as a limit of the binomial distribution when the number of trials becomes large and the success probability becomes small, such that the expected number of successes remains constant. This is a key idea in stochastic processes and models real-world arrivald such as radioactive decay, call arrivals, and queue arrivals. Let X n ∼ Bin ( n , p ) X_n \\sim \\text{Bin}(n, p) X n ​ ∼ Bin ( n , p ) denote a binomial random variable, where: n n n is the number of independent Bernoulli trials. p p p is the probability of success. λ = n p \\lambda = np λ = n p is the expected number of successes. We are interested in the behavior of X n X_n X n ​ as n → ∞ n \\to \\infty n → ∞ , such that λ = n p \\lambda = np λ = n p is held constant. Let X n ∼ Bin ( n , λ / n ) X_n \\sim \\text{Bin}(n, \\lambda/n) X n ​ ∼ Bin ( n , λ / n ) . Then: lim ⁡ n → ∞ P ( X n = k ) = e − λ λ k k ! , for all k ∈ { 0 , 1 , 2 , . . . . } . \\begin{equation} \\lim_{n \\to \\infty} \\mathbb{P}(X_n = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}, \\quad \\text{for all } k \\in \\{0,1,2,....\\}. \\end{equation} n → ∞ lim ​ P ( X n ​ = k ) = k ! e − λ λ k ​ , for all k ∈ { 0 , 1 , 2 , .... } . ​ ​ P ( X n = k ) = ( n k ) ( λ n ) k ( 1 − λ n ) n − k = n ( n − 1 ) … ( n − k + 1 ) k ! ⋅ ( λ k n k ) ⋅ ( 1 − λ n ) n ⋅ ( 1 − λ n ) − k . \\begin{equation} \\begin{aligned} \\mathbb{P}(X_n = k) &= \\binom{n}{k} \\left(\\frac{\\lambda}{n}\\right)^k \\left(1 - \\frac{\\lambda}{n}\\right)^{n - k} \\\\ &= \\frac{n(n-1)\\dots(n-k+1)}{k!} \\cdot \\left(\\frac{\\lambda^k}{n^k}\\right) \\cdot \\left(1 - \\frac{\\lambda}{n}\\right)^n \\cdot \\left(1 -",
+      "procedure": [
+        "Start with a small value of ( n ) — the distribution should resemble a Bernoulli/Binomial behavior.",
+        "Gradually increase ( n ) while keeping ( λ λ λ ) fixed — observe how the two distributions on the chart begin to overlap.",
+        "Observe the decrease in the error metrics displayed below the chart as the value of ( n ) is increased, confirming the convergence.",
+        "Let two independent emitters have average rates ( λ 1 λ_1 λ 1 ​ ) and ( λ 2 λ_2 λ 2 ​ ).",
+        "Merging the two emitters results in a single Poisson process with a new rate: λ = λ 1 + λ 2 \\lambda = \\lambda_1 + \\lambda_2 λ = λ 1 ​ + λ 2 ​ .",
+        "Reset the process reverts to the two independent streams with their original rates.",
+        "Verify the merging phenomenon : Start the simulation and click \"Merge\". Observe in the \"Observations\" panel how the combined emission rate approaches the theoretical sum ( λ 1 + λ 2 \\lambda_1 + \\lambda_2 λ 1 ​ + λ 2 ​ ).",
+        "Change the rates : Adjust the sliders for λ₁ and λ₂ and repeat the process to see that the principle holds for different values.",
+        "If a Poisson process has rate ( λ λ λ ), the inter-arrival time ( T ) is an Exponential random variable with probability density: f ( t ) = λ e − λ t f(t) = \\lambda e^{-λt} f ( t ) = λ e − λ t .",
+        "The independence of inter-arrival times means that the time until the next event does not depend on when the last event occurred.",
+        "Set a rate (λ) using the slider, the inter arrival time you want to map and press Start .",
+        "Observe the Distribution Analysis chart : As events are recorded, watch the blue histogram of sampled inter-arrival times take the shape of the theoretical orange curve (the Exponential PDF)."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Poisson Process The Poisson distribution arises naturally as a limit of the binomial distribution when the number of trials becomes large and the success probability becomes small, such that the expected number of successes remains constant. This is a key idea in stochastic processes and models real-world arrivald such as radioactive decay, call arrivals, and queue arrivals. Let X n ∼ Bin ( n , p ) X_n \\sim \\text{Bin}(n, p) X n ​ ∼ Bin ( n , p ) denote a binomial random variable, where: n n n is the number of independent Bernoulli trials. p p p is the probability of succ",
+      "downloadedAt": "2026-12-12T07:56:35.967Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__8",
       "name": "Autocorrelation and Power Spectral Density",
       "url": "https://prp-iiith.vlabs.ac.in/exp/autocorrelation-power-spectral-density/",
       "extractedTitle": "Autocorrelation and Power Spectral Density",
-      "summary": "Autocorrelation and Power Spectral Density To help students develop an intuitive understanding of Wide-Sense Stationary (WSS) random processes through the visualization of their Autocorrelation functions and Power Spectral Densities (PSD) . This experiment highlights the relationship between time-domain and frequency-domain representations of second-order statistics in random processes. Through the simulations we aim that students will learn to: Distinguish between stationary and wide-sense stationary random processes. Visualize the autocorrelation function as a function of time-lag (τ) in WSS processes. Demonstrate how the power spectral den",
-      "downloadedAt": "2026-12-12T07:26:14.102Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Autocorrelation and Power Spectral Density To help students develop an intuitive understanding of Wide-Sense Stationary (WSS) random processes through the visualization of their Autocorrelation functions and Power Spectral Densities (PSD) . This experiment highlights the relationship between time-domain and frequency-domain representations of second-order statistics in random processes. Through the simulations we aim that students will learn to: Distinguish between stationary and wide-sense stationary random processes. Visualize the autocorrelation function as a function of time-lag (τ) in WSS processes. Demonstrate how the power spectral density is obtained as the Fourier Transform of the autocorrelation function.",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Autocorrelation and Power Spectral Density The Autocorrelation Function (ACF) , denoted R X ( τ ) R_X(\\tau) R X ​ ( τ ) quantifies how a random process X ( t ) X(t) X ( t ) correlates with a time-shifted version of itself: R X ( τ ) = E [ X ( t ) X ( t + τ ) ] \\begin{equation} R_X(\\tau) = \\mathbb{E}[X(t) \\, X(t + \\tau)] \\end{equation} R X ​ ( τ ) = E [ X ( t ) X ( t + τ )] ​ ​ If the process has a non-zero mean μ X = E [ X ( t ) ] \\mu_X = \\mathbb{E}[X(t)] μ X ​ = E [ X ( t )] , then: C X ( τ ) = E [ ( X ( t ) − μ X ) ( X ( t + τ ) − μ X ) ] = R X ( τ ) − μ X 2 \\begin{equation} C_X(\\tau) = \\mathbb{E}[(X(t) - \\mu_X)(X(t + \\tau) - \\mu_X)] = R_X(\\tau) - \\mu_X^2 \\end{equation} C X ​ ( τ ) = E [( X ( t ) − μ X ​ ) ( X ( t + τ ) − μ X ​ )] = R X ​ ( τ ) − μ X 2 ​ ​ ​ 1 Key Properties of a Valid ACF (for a real-valued WSS process): Maximum at Zero Lag: ∣ R X ( τ ) ∣ ≤ R X ( 0 ) \\begin{equation} |R_X(\\tau)| \\le R_X(0) \\end{equation} ∣ R X ​ ( τ ) ∣ ≤ R X ​ ( 0 ) ​ ​ Even Symmetry: R X ( τ ) = R X ( − τ ) \\begin{equation} R_X(\\tau) = R_X(-\\tau) \\end{equation} R X ​ ( τ ) = R X ​ ( − τ ) ​ ​ Non-Negative Power Spectrum: S X ( f ) ≥ 0 ∀ f \\begin{equation} S_X(f) \\ge 0 \\quad \\forall f \\end{equation} S X ​ ( f ) ≥ 0 ∀ f ​ ​ 2 Power Spectral Density (PSD) The Power Spectral Density (PSD) describes how the power of a random process is distributed over frequency. S X ( f ) = ∫ − ∞ ∞ R X ( τ ) e − j 2 π f τ d τ \\begin{equation} S_X(f) = \\int_{-\\infty}^{\\infty} R_X(\\tau) e^{-j 2\\pi f \\tau} \\, d\\tau \\end{equation} S X ​ ( f ) = ∫ − ∞ ∞ ​ R X ​ ( τ ) e − j 2 π f τ d τ ​ ​ Inverse relation: R X ( τ ) = ∫ − ∞ ∞ S X ( f )",
+      "procedure": [
+        "Press the \"Generate New Problem\" button to begin. This will display four different graphs.",
+        "Carefully analyze each of the four functions. Check if they satisfy the required properties of an ACF: Is the function symmetric about the y-axis (τ=0)?",
+        "Does the function have its maximum absolute value at the origin (τ=0)?",
+        "Click on the single graph that you believe represents a valid ACF.",
+        "The Observations panel will provide immediate feedback. If you are correct, it will confirm your choice.",
+        "If you are incorrect, it will explain why your selection was invalid and highlight the correct graph, explaining why it satisfies the ACF properties.",
+        "Press \"Generate New Problem\" to try again with a new set of functions.",
+        "Select a \"Mystery Process\" from the buttons at the top to load a problem.",
+        "The panel will display the mathematical equation for the random process X(t) or X[n] , along with definitions for all its variables (e.g., constants, random variables).",
+        "Analyze the equation and the properties of its components to determine the process's stationarity. Does the mean depend on time?",
+        "Does the autocorrelation depend on absolute time or only the time lag?",
+        "Are the underlying random variables Independent and Identically Distributed (IID)?"
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Autocorrelation and Power Spectral Density To help students develop an intuitive understanding of Wide-Sense Stationary (WSS) random processes through the visualization of their Autocorrelation functions and Power Spectral Densities (PSD) . This experiment highlights the relationship between time-domain and frequency-domain representations of second-order statistics in random processes. Through the simulations we aim that students will learn to: Distinguish between stationary and wide-sense stationary random processes. Visualize the autocorrelation function as a function",
+      "downloadedAt": "2026-12-12T07:56:34.263Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__9",
       "name": "Additive White Gaussian Noise",
       "url": "https://prp-iiith.vlabs.ac.in/exp/additive-white-gaussian-noise/",
       "extractedTitle": "Additive White Gaussian Noise",
-      "summary": "This experiment will introduce students to Additive White Gaussian Noise (AWGN). This involves the explanation using animation why the thermal noise generated as a result of the thermal agitation of the electrons inside an electrical conductor at non-zero temperatures. This experiment is divided into three parts - Thermal noise is additive white Gaussian Autocorrelation and power spectral density of AWGN",
-      "downloadedAt": "2026-12-12T07:26:14.121Z"
+      "aim": "Electronics and Communication Engineering Probability and Random Process Additive White Gaussian Noise This experiment will introduce students to Additive White Gaussian Noise (AWGN). This involves the explanation using animation why the thermal noise generated as a result of the thermal agitation of the electrons inside an electrical conductor at non-zero temperatures. This experiment is divided into three parts - Thermal noise is additive white Gaussian Autocorrelation and power spectral density of AWGN Additive nature of the noise",
+      "theory": "Electronics and Communication Engineering Probability and Random Process Additive White Gaussian Noise Additive White Gaussian Noise (AWGN) is a fundamental model used in information theory, signal processing, and communications engineering to represent the influence of random, unavoidable noise on a signal. Each component of its name Additive, White, and Gaussian describes a core mathematical property of the noise. 1) Properties of AWGN i. Additive: The Noise Combines by Addition The term \"additive\" implies that the noise, N ( t ) N(t) N ( t ) , is simply added to the original signal, S ( t ) S(t) S ( t ) , to produce the received signal, Y ( t ) Y(t) Y ( t ) . Y ( t ) = S ( t ) + N ( t ) \\begin{equation} Y(t) = S(t) + N(t) \\end{equation} Y ( t ) = S ( t ) + N ( t ) ​ ​ This linear combination is the simplest way a signal can be corrupted. The model assumes that the noise is independent of the signal and is not influenced by it in any multiplicative or more complex way. ii. Gaussian: The Amplitude Follows a Normal Distribution The \"Gaussian\" property describes the statistical distribution of the noise's amplitude in the time domain. At any given moment, the value of the noise voltage or current follows a Gaussian (or Normal) probability distribution. The Probability Density Function (PDF) for a Gaussian random variable with a mean ( μ \\mu μ ) of zero and a variance of σ 2 \\sigma^2 σ 2 is given by: f N ( n ) = 1 2 π σ 2 exp ⁡ ( − n 2 2 σ 2 ) \\begin{equation} f_N(n) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}} \\exp\\left(-\\frac{n^2}{2\\sigma^2}\\right) \\end{equation} f N ​ ( n ) = 2 π σ 2 ​ 1 ​ exp ( − 2 σ 2 n 2 ​ ) ​ ​ In this context: Mean ( μ = 0 \\mu = 0 μ = 0 ) : Since the noise is",
+      "procedure": [
+        "Navigate to the Sub Experiment - 1 tab.",
+        "Click the Start button to run the simulation.",
+        "Observe the blue histogram bars conforming to the orange theoretical curve.",
+        "Watch the Simulated Values in the Observations panel as they converge toward the Theoretical Values .",
+        "Use the Stop and Reset buttons to control the simulation.",
+        "Adjust the Number of Electrons (N) slider and click Reset to see its effect.",
+        "Navigate to the Sub Experiment - 2 tab.",
+        "Select the filter strength.",
+        "Observe the scatter plot (also the contours of Gaussian Distribution plotted).",
+        "If they lie exactly horizontally, they are uncorrelated and hence white.",
+        "Also observe the noise signal varriations with the filter strength.",
+        "Navigate to the Sub Experiment - 3 tab."
+      ],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Additive White Gaussian Noise This experiment will introduce students to Additive White Gaussian Noise (AWGN). This involves the explanation using animation why the thermal noise generated as a result of the thermal agitation of the electrons inside an electrical conductor at non-zero temperatures. This experiment is divided into three parts - Thermal noise is additive white Gaussian Autocorrelation and power spectral density of AWGN Additive nature of the noise",
+      "downloadedAt": "2026-12-12T07:56:34.607Z"
     }
   ]
 }

@@ -8,40 +8,79 @@
       "name": "Piezometer",
       "url": "https://fm-pm-iitb.vlabs.ac.in/exp/piezometer/",
       "extractedTitle": "Pressure and Pressure Measurement: Piezometer",
-      "summary": "Pressure and Pressure Measurement: Piezometer",
-      "downloadedAt": "2026-12-12T07:26:29.269Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Pressure and Pressure Measurement: Piezometer AIM: To study Piezometer.",
+      "theory": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Pressure and Pressure Measurement: Piezometer",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Enter the height in meters and calculate pressure",
+        "Step 2 : Calculate new height"
+      ],
+      "simulationUrl": "https://fm-pm-iitb.vlabs.ac.in/exp/piezometer/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Pressure and Pressure Measurement: Piezometer AIM: To study Piezometer.",
+      "downloadedAt": "2026-12-12T07:57:08.038Z"
     },
     {
       "id": "chemeng-pressure-and-its-measurement-virtual-lab-new__2",
       "name": "U-tube Manometer",
       "url": "https://fm-pm-iitb.vlabs.ac.in/exp/manometer/",
       "extractedTitle": "U-tube Manometer",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:29.301Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement U-tube Manometer AIM: To study U-tube Manometer.",
+      "theory": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement U-tube Manometer",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate the pressure",
+        "Step 3 : Calculate the pressure"
+      ],
+      "simulationUrl": "https://fm-pm-iitb.vlabs.ac.in/exp/manometer/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement U-tube Manometer AIM: To study U-tube Manometer.",
+      "downloadedAt": "2026-12-12T07:57:08.026Z"
     },
     {
       "id": "chemeng-pressure-and-its-measurement-virtual-lab-new__3",
       "name": "Single Column Manometer",
       "url": "https://fm-pm-iitb.vlabs.ac.in/exp/single-column-manometer/",
       "extractedTitle": "Pressure and Pressure Measurement: Single Column Manometer",
-      "summary": "Pressure and Pressure Measurement: Single Column Manometer",
-      "downloadedAt": "2026-12-12T07:26:29.278Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Pressure and Pressure Measurement: Single Column Manometer AIM: To study single column Manometer.",
+      "theory": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Pressure and Pressure Measurement: Single Column Manometer",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate the height in meters"
+      ],
+      "simulationUrl": "https://fm-pm-iitb.vlabs.ac.in/exp/single-column-manometer/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Pressure and Pressure Measurement: Single Column Manometer AIM: To study single column Manometer.",
+      "downloadedAt": "2026-12-12T07:57:08.307Z"
     },
     {
       "id": "chemeng-pressure-and-its-measurement-virtual-lab-new__4",
       "name": "U-tube Differential Manometer",
       "url": "https://fm-pm-iitb.vlabs.ac.in/exp/differential-manometer/",
       "extractedTitle": "U-tube Differential Manometer",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:29.570Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement U-tube Differential Manometer AIM: To study U-tube Differential Manometer.",
+      "theory": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement U-tube Differential Manometer",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate P A - P B",
+        "Step 3 : Calculate P A - P B"
+      ],
+      "simulationUrl": "https://fm-pm-iitb.vlabs.ac.in/exp/differential-manometer/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement U-tube Differential Manometer AIM: To study U-tube Differential Manometer.",
+      "downloadedAt": "2026-12-12T07:57:08.023Z"
     },
     {
       "id": "chemeng-pressure-and-its-measurement-virtual-lab-new__5",
       "name": "Inverted U-tube Differential Manometer",
       "url": "https://fm-pm-iitb.vlabs.ac.in/exp/inverted-differential-manometer/",
       "extractedTitle": "Inverted U-tube Differential Manaometer",
-      "summary": "Inverted U-tube Differential Manaometer",
-      "downloadedAt": "2026-12-12T07:26:29.327Z"
+      "aim": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Inverted U-tube Differential Manaometer AIM: To study inverted U-tube Differential Manaometer.",
+      "theory": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Inverted U-tube Differential Manaometer",
+      "procedure": [
+        "Step 1 : Click next to start.",
+        "Step 2 : Calculate P A - P B",
+        "Step 3 : Calculate P A - P B"
+      ],
+      "simulationUrl": "https://fm-pm-iitb.vlabs.ac.in/exp/inverted-differential-manometer/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics - Pressure and Its Measurement Inverted U-tube Differential Manaometer AIM: To study inverted U-tube Differential Manaometer.",
+      "downloadedAt": "2026-12-12T07:57:07.808Z"
     }
   ]
 }

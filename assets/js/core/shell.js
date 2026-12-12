@@ -20,7 +20,10 @@
       const st = ZCOER.storage ? ZCOER.storage.getState() : null;
       profileName = st && st.profile && st.profile.name ? st.profile.name.trim() : '';
     } catch (e) {}
-    return `<a href="login.html" class="pill-btn" aria-label="Open Portfolio and Lab Reports" title="Open Progress, Profile & Lab Attendance Log">
+    const isFile = global.location && global.location.protocol === 'file:';
+    const reportsHref = isFile ? 'login.html' : '/reports';
+    const reposHref = isFile ? 'zeal.html' : '/repos';
+    return `<a href="${reportsHref}" class="pill-btn" aria-label="Open Portfolio and Lab Reports" title="Open Progress, Profile & Lab Attendance Log">
       ${ZCOER.icon('fileText', 15)}
       <span>${profileName ? escapeHtml(profileName.split(/\s+/)[0]) : 'Reports'}</span>
     </a>`;
@@ -30,11 +33,12 @@
     const headerEl = document.getElementById('site-header');
     if (!headerEl) return;
 
+    const isFile = global.location && global.location.protocol === 'file:';
     const links = [
-      { id: 'home', href: 'index.html', label: 'Portal', icon: 'compass' },
-      { id: 'labs', href: 'labs.html', label: 'Directory', icon: 'layers' },
-      { id: 'lab', href: 'lab.html', label: 'Workbench', icon: 'flask' },
-      { id: 'zeal', href: 'zeal.html', label: 'Repos & Mirror', icon: 'code' }
+      { id: 'home', href: isFile ? 'index.html' : '/', label: 'Portal', icon: 'compass' },
+      { id: 'labs', href: isFile ? 'labs.html' : '/labs', label: 'Directory', icon: 'layers' },
+      { id: 'lab', href: isFile ? 'lab.html' : '/lab', label: 'Workbench', icon: 'flask' },
+      { id: 'zeal', href: isFile ? 'zeal.html' : '/repos', label: 'Repos & Mirror', icon: 'code' }
     ];
 
     headerEl.className = 'site-header';

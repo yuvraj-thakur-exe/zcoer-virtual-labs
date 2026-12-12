@@ -8,80 +8,234 @@
       "name": "Analyze the problem to identify the objects, classes and its attributes",
       "url": "https://oop-amrt.vlabs.ac.in/exp/objects-classes-attributes/",
       "extractedTitle": "Analyze the problem to identify the objects, classes and its attributes.",
-      "summary": "Analyze the problem to identify the objects, classes and its attributes. This experiment helps the students to perform object-oriented analysis for the given scenario using use case document and object domain model. The students have to identify the objects, its internals, and the relationship among them for a given real world scenario",
-      "downloadedAt": "2026-12-12T07:26:17.052Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Analyze the problem to identify the objects, classes and its attributes. Aim of the experiment This experiment helps the students to perform object-oriented analysis for the given scenario using use case document and object domain model. The students have to identify the objects, its internals, and the relationship among them for a given real world scenario",
+      "theory": "Computer Science and Engineering Object Oriented Programming Analyze the problem to identify the objects, classes and its attributes. Object Oriented Design Object-oriented analysis is a method of analysis that examines requirements from the perspective of the classes and objects found in the vocabulary of the problem domain. Steps in examining requirements are: Use Case Document preparation. Object Model preparation. Use Case Document A use case is a narrative description of a goal-oriented interaction between the system under development and an external agent. A use case is sort of like a dialog script written for two actors. Use cases capture requirements in the form of interactions with an end user. Use Cases Do Not Require Technical Knowledge Main sections of a use case document are: Use Case Name - Use Case naming is usually done based on an organization’s data standards. Actors - The actors in the use case are the people or elements who are involved in the process Primary Actor: person who is responsible for the event for which the Use Case exist Secondary Actor: person or group of people that is needed to complete the process successfully Trigger: A trigger simply defines the exact action which results in the Use Case External events are those started by an actor, either a person or another system requesting information. Temporal events are those that are triggered or started by time. Preconditions: The conditions that need to be met to ensure that the use case can be fulfilled. Types of flow Basic Flow: best case scenario of what should happen in the use case if all the conditions are met. Alternates: Are there any alternate routes that the action can be done?",
+      "procedure": [
+        "Introduction to the scenario",
+        "Scenario animation",
+        "Step 1: Arrange actions in the correct sequence",
+        "Animation for noun phrases",
+        "Step 2: Identify noun phrases",
+        "Step 3: Group conceptual classes and attributes",
+        "Step 4: View the object model or class diagram",
+        "Completion page",
+        "A short description of the car rental scenario",
+        "A video introducing the problem context",
+        "Read the description carefully",
+        "Watch the scenario video"
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/objects-classes-attributes/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Analyze the problem to identify the objects, classes and its attributes. Aim of the experiment This experiment helps the students to perform object-oriented analysis for the given scenario using use case document and object domain model. The students have to identify the objects, its internals, and the relationship among them for a given real world scenario",
+      "downloadedAt": "2026-12-12T07:56:40.954Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__2",
       "name": "Design the time sequence model from use case depicting the interaction of the objects",
       "url": "https://oop-amrt.vlabs.ac.in/exp/sequence-model/",
       "extractedTitle": "Design the time sequence model from use case depicting the interaction of the objects.",
-      "summary": "Design the time sequence model from use case depicting the interaction of the objects. This experiment helps the students to design the time sequence model for the given scenario using Unified Modelling Language (UML) from use case document. The students must identify how the objects are exchanging sequence of messages that are required to carry out the functionalities of the given scenario.",
-      "downloadedAt": "2026-12-12T07:26:17.312Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Design the time sequence model from use case depicting the interaction of the objects. Aim of the experiment This experiment helps the students to design the time sequence model for the given scenario using Unified Modelling Language (UML) from use case document. The students must identify how the objects are exchanging sequence of messages that are required to carry out the functionalities of the given scenario.",
+      "theory": "Computer Science and Engineering Object Oriented Programming Design the time sequence model from use case depicting the interaction of the objects. Object Oriented Design Design helps in specifying the structure of how a software system will be written and function, without writing the complete implementation. It is a transition from \"what\" the system must do, to \"how\" the system will do it, Designing Classes: class identification from project spec / requirements nouns are potential classes, objects, fields verbs are potential methods or responsibilities of a class Use Unified Modelling Language(UML) to represent the classes and objects UML is an open standard; lots of companies use it UML is a descriptive language: rigid formal syntax (like programming) UML is a prescriptive language: shaped by usage and convention it's okay to omit things from UML diagrams if they aren't needed by team/supervisor/instructor Beginning of software system design is depicted in the following picture: Time Sequence It describes the flow of messages, events, actions between objects. It shows concurrent processes and activations. It shows time sequences that are not easily depicted in other diagrams. It is typically used during analysis and design to document and understand the logical flow of your system Sequence diagram emphasized on time ordering! Sequence Diagram Key Parts: participant: an object or entity that acts in the sequence diagram. message: communication between participant objects The name of the service requested by the calling object. Copies of the information required to execute the service and the name of a holder for the result of the service. In practice, messages are",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Clerk, Customer",
+        "Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The clerk locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the clerk gives the keys to the vehicle.",
+        "The clerk then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department",
+        "Use Case Name : Release a Vehicle (to a customer)",
+        "Description : A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer."
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/sequence-model/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Design the time sequence model from use case depicting the interaction of the objects. Aim of the experiment This experiment helps the students to design the time sequence model for the given scenario using Unified Modelling Language (UML) from use case document. The students must identify how the objects are exchanging sequence of messages that are required to carry out the functionalities of the given scenario.",
+      "downloadedAt": "2026-12-12T07:56:41.195Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__3",
       "name": "Class Diagram using UML",
       "url": "https://oop-amrt.vlabs.ac.in/exp/uml-class-diagram/",
       "extractedTitle": "Class Diagram using UML",
-      "summary": "This experiment helps the students to design a class diagram for the given scenario using UML from the Object domain model and the time sequence diagram.",
-      "downloadedAt": "2026-12-12T07:26:17.054Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Class Diagram using UML Aim of the experiment This experiment helps the students to design a class diagram for the given scenario using UML from the Object domain model and the time sequence diagram.",
+      "theory": "Computer Science and Engineering Object Oriented Programming Class Diagram using UML Class diagram A class diagram depicts classes and their interrelationships. Used for describing structure and behavior in the use cases. Provide a conceptual model of the system in terms of entities and their relationships. Used for requirement capture, end-user interaction. Detailed class diagrams are used for developers. Design of a class in class diagram: A class is a description of a set of objects that share the same attributes, operations, relationships, and semantics. Graphically, a class is rendered as a rectangle, usually including its name, attributes, and operations in separate, designated compartments. The name of the class is the only required tag in the graphical representation of a class. It always appears in the top-most compartment. An attribute is a named property of a class that describes the object being modeled. In the class diagram, attributes appear in the second compartment just below the name-compartment. Attributes are usually listed in the form: attributeName : Type attributes (fields, instance variables) visibility name : type [count] = default_value visibility: + public ~ package (default) A derived attribute is one that can be computed from other attributes, but doesn’t actually exist. For example, a Person’s age can be computed from his birth date. A derived attribute is designated by a preceding ‘/’ as in: / age : Date operations / methods (optional) describe the class behavior and appear in the third compartment. You can specify an operation by stating its signature: listing the name, type, and default value of all parameters, and, in the case of",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Clerk, Customer",
+        "Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The clerk locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the clerk gives the keys to the vehicle.",
+        "The clerk then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department"
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/uml-class-diagram/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Class Diagram using UML Aim of the experiment This experiment helps the students to design a class diagram for the given scenario using UML from the Object domain model and the time sequence diagram.",
+      "downloadedAt": "2026-12-12T07:56:40.760Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__4",
       "name": "Implement concrete class model using C++ / Java",
       "url": "https://oop-amrt.vlabs.ac.in/exp/concrete-class-model/",
       "extractedTitle": "Implement concrete class model using C++ /Java",
-      "summary": "Implement concrete class model using C++ /Java This experiment helps the students to implement basic class structure and object creation of the given scenario for a single concrete class diagram in Java from the class diagram.",
-      "downloadedAt": "2026-12-12T07:26:17.075Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Implement concrete class model using C++ /Java This experiment helps the students to implement basic class structure and object creation of the given scenario for a single concrete class diagram in Java from the class diagram.",
+      "theory": "Computer Science and Engineering Object Oriented Programming Implement concrete class model using C++ /Java Data Types in Java Additional data Types in Java * Primitive : Boolean * Non-primitive : String, classes, interfaces Java is a statically-typed programming language. * It means, all variables must be declared before its use * Example: int a; float b; String c; boolean c; char d; byte e; Operators in Java Increment and Decrement Operators Conditional Operators Control Statements in Java The Java programming language has two decision-making statements: if-else and switch. Syntax of if statement Syntax of switch statement: Loops in Java Classes and Objects A class represents a set of objects that share a common structure and a common behaviour. Class = State + behaviour Data members member functions Syntax of a class in Java with main method: public class program-name{ //optional-variable-declarations-and-subroutines public static void main(String[] args){ //optional-variable-declarations-and -subroutines Writing to standard output System.out.println() System.out.print() System.out.printf() – System.out.println(“The value of x:”+ x) – System.out.print(“The value of x:”+ x) – System.out.println(x) – System.out.printf( \"%1.2f\", amount ); Reading from standard input First, you should add the following line to your program at the beginning of the source code file, before the \"public class...\": import java.util.Scanner; Then include the following statement at the beginning of your main() routine: Scanner stdin = new Scanner( System.in ); Reading from user using stdin – stdin.nextInt(), stdin.nextFloat(), stdin.nextDouble(), stdin.nextLong(), stdin.nextBoolean() Syntax of",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Clerk, Customer",
+        "Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The clerk locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the clerk gives the keys to the vehicle.",
+        "The clerk then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department"
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/concrete-class-model/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Implement concrete class model using C++ /Java This experiment helps the students to implement basic class structure and object creation of the given scenario for a single concrete class diagram in Java from the class diagram.",
+      "downloadedAt": "2026-12-12T07:56:40.497Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__5",
       "name": "Implement association relationship between classes using C++ / Java",
       "url": "https://oop-amrt.vlabs.ac.in/exp/association-relationship/",
       "extractedTitle": "Implement association relationship between classes using C++/Java",
-      "summary": "Implement association relationship between classes using C++/Java This experiment helps the students to implement aggregation and composition relationship of objects for the release vehicle use case in Java from the class diagram.",
-      "downloadedAt": "2026-12-12T07:26:17.343Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Implement association relationship between classes using C++/Java This experiment helps the students to implement aggregation and composition relationship of objects for the release vehicle use case in Java from the class diagram.",
+      "theory": "Computer Science and Engineering Object Oriented Programming Implement association relationship between classes using C++/Java Aggregation relationship: In Object-Oriented programming, an Object communicates to another object to use functionality and services provided by that object. If a class have an entity reference, it is known as Aggregation. Aggregation represents HAS-A relationship. It is a unidirectional association i.e. a one-way relationship. In Aggregation, both the entries can survive individually which means ending one entity will not affect the other entity. Consider the class diagram Student class public class Student public String name; // Student's name. public double test1, test2, test3; // Grades on three tests. public Student() System.out.printin(“ Creating Student 1! *); public double getAverage() { // compute average test grade return (test1 + test2 + test3) / 3; }// end of class Student Course Class public class Course{ private String courseName; private int courselevel; private final int courseCredits; public Course (String courseName, int courselevel, int courseCredits ) this.courseNeme= courseName; this.courselevel=courselevel; this. courseCredits=courseCredits; Course Registration public class CourseRegistartion private Course courseObj: private Student studentObj; public Course ( Course courseObj, Student studentObj) this.courseObj this. studentObj Composition relationship: Composition is a restricted form of Aggregation in which two entities are highly dependent on each other. It represents part-of relationship. In composition, both entities are dependent on each other. When there is a composition between two entities, the composed object",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Office Executive, Customer Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The Office Executive locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the Office Executive gives the keys to the vehicle.",
+        "The Office Executive then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department",
+        "The Vehicle class has a mandatory registration number set at creation and a key status field initialized to \"available\".",
+        "It includes a constructor to set the registration number and methods to update the key status to \"not available\" and retrieve the registration number.",
+        "The Customer class includes fields for customer ID (auto-incremented), email, name, phone, and city."
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/association-relationship/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Implement association relationship between classes using C++/Java This experiment helps the students to implement aggregation and composition relationship of objects for the release vehicle use case in Java from the class diagram.",
+      "downloadedAt": "2026-12-12T07:56:41.247Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__6",
       "name": "Implementing Inheritance Relationship",
       "url": "https://oop-amrt.vlabs.ac.in/exp/inheritance-relationship/",
       "extractedTitle": "Implementing Inheritance Relationship",
-      "summary": "Implementing Inheritance Relationship To implement inheritance relationship between classes in Java from the class diagram",
-      "downloadedAt": "2026-12-12T07:26:17.850Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Implementing Inheritance Relationship To implement inheritance relationship between classes in Java from the class diagram",
+      "theory": "Computer Science and Engineering Object Oriented Programming Implementing Inheritance Relationship Inheritance: Inheritance in Java describes IS-A relationship. It is a mechanism by which one object acquires all the properties and behaviors of parent object. Extends keyword is used to describe inheritance in Java. When a class extends another class it inherits all the non-private member functions and methods. Inheritance describes a parent-child or a super class-subclass relationship. Inheritance provides code reusability. Syntax of inheritance: Memory allocation for object of derived class: Concepts related to inheritance: Generalization: In OO models, some classes may have common characteristics. We extract these features into a new class and inherit original class from this new class. Consider the three classes: They have a common abstraction called the Shape. Apply generalization as follows: Subtyping: Subtyping means the derived class is behaviorally compatible with the base class. Behaviorally compatible means the base class can be replaced by derived class. Specialization: Specialization means the derived class is behaviorally incompatible with the base class. Behaviorally compatible means the base class cannot be replaced by derived class. Types of Inheritance: * Single inheritance: When a class extends one class only then we call it single inheritance. Multilevel inheritance Hierarchical inheritance: in this inheritance multiple classes inherits from a single class i.e there is one super class and multiple sub classes, As we can see from the below diagram when a same class is having more than one sub class (or) more than one sub class has the same parent is",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Office Executive, Customer Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The Office Executive locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the Office Executive gives the keys to the vehicle.",
+        "The Office Executive then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department"
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/inheritance-relationship/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Implementing Inheritance Relationship To implement inheritance relationship between classes in Java from the class diagram",
+      "downloadedAt": "2026-12-12T07:56:42.255Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__7",
       "name": "Understand subtype polymorphism in C++ / Java",
       "url": "https://oop-amrt.vlabs.ac.in/exp/subtype-polymorphism/",
       "extractedTitle": "Understand subtype polymorphism in C++/Java",
-      "summary": "Understand subtype polymorphism in C++/Java This experiment helps the students to implement subtype polymorphism relationship for the release vehicle use case in Java.",
-      "downloadedAt": "2026-12-12T07:26:17.335Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Understand subtype polymorphism in C++/Java Aim of the experiment This experiment helps the students to implement subtype polymorphism relationship for the release vehicle use case in Java.",
+      "theory": "Computer Science and Engineering Object Oriented Programming Understand subtype polymorphism in C++/Java Polymorphism: ability by which, we can create functions or reference variables which behaves differently in different programmatic context. Types of Polymorphism Coercion: a single abstraction serves several types through implicit type conversion (In Java, automatic conversion from say int to double , double to int, etc…) Overloading: a single identifier denotes several abstractions –Method and operator Overloading (Static Polymorphism in Java) Parametric: an abstraction operates uniformly across different types (Generics in Java) Subtype: a type can serve as another type's subtype (Runtime Polymorphism in Java) Subtype Polymorphism in Java: Subtype polymorphism, often referred to as simply polymorphism or run-time polymorphism in the context of object-oriented programming, is the ability to create a variable, a function, or an object that has more than one form.” – Wikipedia Subtyping is a relation on types allowing values of one type to be used in place of values of another. An instance of a subclass can appear wherever an instance of a superclass is expected. The conversion of a subtype to one of its supertypes is called widening. The conversioning of a supertype to one of its subtypes is called narrowing. Widening happens automatically during an assignment. Nothing special is required. This is also typically called upcasting. Narrowing requires a proper explicit cast, otherwise the compiler will complain. This is an example of Java’s very strong typing. It is your best friend. Narrowing is also known as “downcasting”. If the reference variable of Parent class",
+      "procedure": [
+        "Stage 10: Write the requestVehicle method in the Exec class.",
+        "Stage 11: Complete the reservation lookup method in the Reservation class.",
+        "Stage 12: Implement the contract signing logic.",
+        "Stage 13: Write code to release a reservation contract.",
+        "Stage 14: Update the key status in the Vehicle class.",
+        "Subtype Polymorphism: You store Customer and Exec objects in references of type Person .",
+        "Upcasting: Subclass objects are automatically assigned to superclass references.",
+        "Downcasting: You convert a superclass reference back to a subclass type when needed.",
+        "Static Binding: You observe how reference type determines accessible methods at compile time.",
+        "Abstract Classes: You learn why abstract classes serve as conceptual parents but cannot be instantiated directly.",
+        "Using the wrong array type.",
+        "Forgetting that subclass objects can be stored in superclass references."
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/subtype-polymorphism/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Understand subtype polymorphism in C++/Java Aim of the experiment This experiment helps the students to implement subtype polymorphism relationship for the release vehicle use case in Java.",
+      "downloadedAt": "2026-12-12T07:56:42.253Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__8",
       "name": "To implement standard patterns of object creation",
       "url": "https://oop-amrt.vlabs.ac.in/exp/standard-patterns-object-creation/",
       "extractedTitle": "To implement standard patterns of object creation",
-      "summary": "To implement standard patterns of object creation This experiment helps the students to implement standard patterns in Java.",
-      "downloadedAt": "2026-12-12T07:26:17.101Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation Creational Patterns provide object creation mechanisms that increase flexibility and reuse of existing code. Everyone knows that new keyword is used to create an object. Sometimes, the nature of the object must be changed according to the nature of the program. In such cases, we must get the help of creational design patterns to provide more general and flexible approach. Consider the following creational patterns: Factory Pattern Factory is a creational design pattern that provides an interface for creating objects in a superclass b",
+      "theory": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation Creational Patterns provide object creation mechanisms that increase flexibility and reuse of existing code. Everyone knows that new keyword is used to create an object. Sometimes, the nature of the object must be changed according to the nature of the program. In such cases, we must get the help of creational design patterns to provide more general and flexible approach. Consider the following creational patterns: Factory Pattern Factory is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. Need for Factory Pattern When a class doesn't know what sub-classes will be required to create When a class wants that its sub-classes specify the objects to be created When the parent classes choose the creation of objects to its sub-classes It promotes loose-coupling by eliminating the need to bind application-specific classes into the code. Say you have a class hierarchy of the form: Now creating objects through a factory class as follows: The demo class can be inserted to instantiate the different shapes: The class Shape , Circle and Square are designed as follows: The class ShapeFactory and ShapeDemo are designed as follows: Singleton Pattern Singleton pattern makes sure that there is only one instance of an object created at any point. Singleton Shape class provides a static method to get its static instance to the outside world. Builder Pattern Builder Pattern : A Builder class builds the final object step by step. This builder is independent of other",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Office Executive, Customer Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The Office Executive locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the Office Executive gives the keys to the vehicle.",
+        "The Office Executive then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department"
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/standard-patterns-object-creation/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation Creational Patterns provide object creation mechanisms that increase flexibility and reuse of existing code. Everyone knows that new keyword is used to create an object. Sometimes, the nature of the object must be changed according to the nature of the program. In such cases, we must get the help of creational design patterns to provide more general and flexible approach. Consider the following creational patterns: Factory Pattern Factory is a creational design pattern that provides an interface for creating objects in a superclass b",
+      "downloadedAt": "2026-12-12T07:56:42.762Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__9",
       "name": "Structural and Behavioural Patterns",
       "url": "https://oop-amrt.vlabs.ac.in/exp/structural-behavioral-patterns/",
       "extractedTitle": "Structural and Behavioural Patterns",
-      "summary": "Structural and Behavioural Patterns This experiment helps the students to implement structural and behavioural patterns of object creation for the release vehicle use case in Java.",
-      "downloadedAt": "2026-12-12T07:26:17.077Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Structural and Behavioural Patterns Aim of the experiment This experiment helps the students to implement structural and behavioural patterns of object creation for the release vehicle use case in Java.",
+      "theory": "Computer Science and Engineering Object Oriented Programming Structural and Behavioural Patterns Structural Pattern: Structural design patterns are concerned with how classes and objects can be composed, to form larger structures. Decorator pattern is a type of Structural pattern. Decorator Pattern: Decorator pattern allows a user to add new functionality to an existing object without altering its structure. This type of design pattern comes under structural pattern as this pattern acts as a wrapper to existing class. The shape like Circle and Rectangle can have red, blue or any other color based on the decorator applied. The ShapeDecorator and RedDecorator class implementation is as follows: public abstract class ShapeDecorator implements Shape protected Shape decoratedShape; public ShapeDecorator (Shape decoratedShape){ this.decoratedShape = decoratedShape; public void draw(){ decoratedShape.draw(); public class RedShapeDecorator extends ShapeDecorator { public RedShapeDecorator (Shape decoratedShape) { super(decoratedShape); public void draw() { decoratedShape.draw(); setRedBorder (decoratedShape); private void setRedBorder (Shape decoratedShape) { System.out.println(\"Border Color: Red\"); public class DecoratorPatternDemo { public static void main(String[] args) { Shape circle = new Circle(); Shape redCircle = new RedShapeDecorator (new Circle()); Shape redRectangle new RedShapeDecorator (new Rectangle()); System.out.println(\"Circle with normal border\"); circle.draw(); System.out.println(\"\\nCircle of red border\"); redCircle.draw(); System.out.println(\"\\nRectangle of red border\"); redRectangle.draw(); It displays the following output: Circle with normal border Shape:",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Office Executive, Customer Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The Office Executive locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the Office Executive gives the keys to the vehicle.",
+        "The Office Executive then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department"
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/structural-behavioral-patterns/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Structural and Behavioural Patterns Aim of the experiment This experiment helps the students to implement structural and behavioural patterns of object creation for the release vehicle use case in Java.",
+      "downloadedAt": "2026-12-12T07:56:42.251Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__10",
       "name": "Exception Handling and Parameterized Polymorphism",
       "url": "https://oop-amrt.vlabs.ac.in/exp/parameterized-polymorphism/",
       "extractedTitle": "Exception Handling and Parameterized Polymorphism",
-      "summary": "Exception Handling and Parameterized Polymorphism This experiment helps the students to implement exception handling and generic methods in the release vehicle use case in Java.",
-      "downloadedAt": "2026-12-12T07:26:17.355Z"
+      "aim": "Computer Science and Engineering Object Oriented Programming Exception Handling and Parameterized Polymorphism This experiment helps the students to implement exception handling and generic methods in the release vehicle use case in Java.",
+      "theory": "Computer Science and Engineering Object Oriented Programming Exception Handling and Parameterized Polymorphism Exception handling: Runtime Error: Runtime errors occur while a program is running if the JVM detects an operation that is impossible to carry out. Example: accessing an unavailable array index entering a double when program wants int When a program runs into a runtime error, the program terminates abnormally. Exception: An object representing an abnormal condition that prevents execution from proceeding normally. JVM or Java Programs – can throw an exception. Exception handling: enables a program to deal with the exceptional situations and continue its normal execution. Exceptions are thrown from a method definition. The caller of the method can catch and handle the exception. Syntax for throwing and handling of exception is as follows: Code to run: A statement or a method definition that may throw an exception. More code to run catch(type ex){ Code to process the exception System Errors: generated by JVM and represented by Error class Exceptions: caused by the java program and external circumstances represented by Exception class Runtime Exceptions: caused by programming errors, such as bad casting, accessing an out-of-bounds array, and numeric errors represented by RuntimeException class RuntimeException, Error and their subclasses are known as unchecked exceptions. Unchecked exceptions can occur anywhere in a program and are unrecoverable Java does not mandate that you write code to catch or declare unchecked exceptions. All other exceptions are known as checked exceptions - the compiler forces the programmer to check and deal with the exceptions. Checked",
+      "procedure": [
+        "Use Case Name: Release a Vehicle (to a customer)",
+        "Description: A customer arrives to acquire the vehicle and depart for desired destination. The vehicle reservation contract is signed and the vehicle is released to the customer.",
+        "Actors: Front-Desk Office Executive, Customer Basic Flow (\"Sunny Day Scenario\"): A customer comes to the office to acquire a vehicle.",
+        "The Office Executive locates the vehicle reservation contract by means of the reservation number and/or customer name. [Exception: Required vehicle type is not available due to late arrivals.]",
+        "The customer signs the contract and the Office Executive gives the keys to the vehicle.",
+        "The Office Executive then marks the contract active by entering the vehicle release date (today's date) onto the vehicle reservation contract. The use case terminates at this point.",
+        "Exceptions (\"Rainy Day Scenario\"): Required vehicle type is not available due to late arrivals:",
+        "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
+        "Stakeholder: Reservation department"
+      ],
+      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/parameterized-polymorphism/simulation/index.html",
+      "summary": "Computer Science and Engineering Object Oriented Programming Exception Handling and Parameterized Polymorphism This experiment helps the students to implement exception handling and generic methods in the release vehicle use case in Java.",
+      "downloadedAt": "2026-12-12T07:56:41.277Z"
     }
   ]
 }

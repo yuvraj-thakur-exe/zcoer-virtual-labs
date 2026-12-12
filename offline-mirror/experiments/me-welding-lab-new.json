@@ -8,88 +8,247 @@
       "name": "Types of Weld Joints and Weld Positions",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/weld-joints/",
       "extractedTitle": "Types of Weld Joints and Weld Positions",
-      "summary": "Types of Weld Joints and Weld Positions Study the different types of welds and weld positions. Understand weld symbols and their elements. Visualisation of various welds through simulation.",
-      "downloadedAt": "2026-12-12T07:26:24.090Z"
+      "aim": "Mechanical Engineering Types of Weld Joints and Weld Positions Study the different types of welds and weld positions. Understand weld symbols and their elements. Visualisation of various welds through simulation.",
+      "theory": "Mechanical Engineering Types of Weld Joints and Weld Positions Introduction: To manufacture different material parts into valuable shapes for various functions (industrial, commercial, residential, art, etc.), the parts must be joined. Different joining procedures, such as mechanical fastening, adhesive joining, and welding are used depending on the material and the application. Metals, the most prevalent engineering material, are frequently joined through different welding methods. This experiment will focus on various joint types depending on the design, types of weld bead , and the various welding symbols. These will be helpful in understanding various welding processes. Figure 1: Schematic representation of the welding setup Welding is a fabrication process that is used to join diverse materials together such as metals and polymers employing heat, pressure, or both. The pieces that are to be joined are known as workpieces. The workpieces are brought close together to form a coalescence with or without melting the faying surface which leads to the interatomic attraction between the atoms helping them to fuse. A complete and sound weld joint at this interface is known as a weldment. Understanding of the different types of weld joints is crucial knowledge that a skilled welder should have, as different welding interfaces require different types of welds and joints. According to the American Welding Society (AWS), there are five basic weld joints: Corner joint Tee joint and Figure 2 shows the types of the joint design commonly used in welding processes. Figure 2: Schematic representation of different types of weld joints A butt joint is the simplest and most used type of",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Press Start button to start the simulator.",
+        "Select the type of Weld joint",
+        "Select the Groove type of weld as per the requirement.",
+        "Select the Weld position from (1G, 2G, 3G, 4G) where you want to perform the welding operation..",
+        "Observe the image and its position as per your selcetion.",
+        "Click on the Stop button to stop the simulation.",
+        "Repeat the experiment by selcting a different Weld joint and Groove type."
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/weld-joints/simulation/index.html",
+      "summary": "Mechanical Engineering Types of Weld Joints and Weld Positions Study the different types of welds and weld positions. Understand weld symbols and their elements. Visualisation of various welds through simulation.",
+      "downloadedAt": "2026-12-12T07:56:58.848Z"
     },
     {
       "id": "me-welding-lab-new__2",
       "name": "Principles of Shielded Metal Arc Welding",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/shielded-metal-arc-welding/",
       "extractedTitle": "Principles of Shielded Metal Arc Welding",
-      "summary": "Principles of Shielded Metal Arc Welding To understand the basic principles of the Shielded metal arc welding process",
-      "downloadedAt": "2026-12-12T07:26:24.089Z"
+      "aim": "Mechanical Engineering Principles of Shielded Metal Arc Welding To understand the basic principles of the Shielded metal arc welding process",
+      "theory": "Mechanical Engineering Principles of Shielded Metal Arc Welding Introduction Shielded Metal Arc Welding (SMAW) , usually referred to as manual metal arc welding is widely used in structural connections, pressure vessels, and maintenance and repair activities. This process is employed in numerous industrial applications because it is flexible, easy to use, and can be administered indoors and outdoors. The weld bead produced by SMAW is highly effected by the skill of the operator. In addition, the quality of the weldment is heavily influenced by input process parameters like current, voltage, arc gap, welding speed, electrode orientation, etc. The electrode consists of a wire of the same composition as that of the workpiece and it is coated with a layer of flux. ##Working Principle: In a shielded metal arc welding process, an electric circuit that supports a welding arc is used to convert electrical power into heat. The intense and highly focused heat from the welding arc rapidly melts a section of the workpiece and the tip of the electrode. The electrode is gently touched to the workpiece and then slightly pulled back to start the arc. The welder controls the arc length by maintaining a consistent gap between the electrode and the workpiece. The heat generated by the arc leads to the melting of the electrode and workpiece and a weld pool is formed in the workpiece. The coated electrode melts during the welding process, the flux coating breaks down, releasing shielding gases and molten slag. The shielding gases and slag protect the weld area from airborne contaminants. After solidification of the slag, it has to be chipped away to expose the finished weld. Fig. 1 Schematic",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Press Start button to start the experiment procedure.",
+        "Select the Type of Operation of your choice.",
+        "Select the Type of Joint",
+        "Select the Type of Material",
+        "Press Start button to start the process of welding.",
+        "Observe the simulation. Mouse Controls Scroll for Zoom in and Zoom out",
+        "Left click and move mouse to rotate",
+        "Right click and move to move setup",
+        "Repeat the experiment"
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/shielded-metal-arc-welding/simulation/index.html",
+      "summary": "Mechanical Engineering Principles of Shielded Metal Arc Welding To understand the basic principles of the Shielded metal arc welding process",
+      "downloadedAt": "2026-12-12T07:56:58.627Z"
     },
     {
       "id": "me-welding-lab-new__3",
       "name": "Effect of Welding Parameters on the Weld Bead",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/effect-of-welding/",
       "extractedTitle": "Effect of welding parameters on the weld bead",
-      "summary": "Effect of welding parameters on the weld bead To understand the effect of different welding parameters on the weld bead profile.",
-      "downloadedAt": "2026-12-12T07:26:24.105Z"
+      "aim": "Mechanical Engineering Effect of welding parameters on the weld bead To understand the effect of different welding parameters on the weld bead profile.",
+      "theory": "Mechanical Engineering Effect of welding parameters on the weld bead Introduction In this experiment, we examine the impact of several welding parameters, such as welding current, speed, and voltage. These variables control the heat input rate, which melts the base metal and filler wire. The effect of weld parameters on the size and geometry of the weld bead will be studied in this experiment. A schematic diagram of the weld bead with the nomenclature of the bead geometry is given below in Figure 1. Fig. 1 : A schematic diagram of the weld bead geometry (i) Effect of Welding Current Welding current is an essential characteristic that influences the bead profile of the weld. In SMAW the current can be either AC or DC depending on the electrode that is used. The magnitude of the electric current will directly influence the melting rate of the electrode and the heat transferred to the workpiece. The electrode is usually connected to the positive terminal for consumable electrode welding process like SMAW. The heating rate of the electrode will be higher in DC than in AC due to the constant change is polarity for AC current. Welding current controls the quantity of melted base material, HAZ, and weld penetration depth. Increased welding current results in higher heating and melting rate of the electrode and workpiece. This results in increase in the width of the weld bead and weld penetration. Welding issues such as an unstable arc, and poor weld penetration are consequences of a low welding current. (ii) Effect of Welding Voltage The change in the welding voltage is usually determined by the length of the arc, i.e. the voltage increases with an increase in arc length. The",
+      "procedure": [
+        "Before starting the process read the instructions completely.",
+        "Choose the Arc Voltage (in Volts) of any Real Value between 16 and 21 .",
+        "Choose the Arc Speed (in mm/min) of any Real Value between 0.3 and 0.5 .",
+        "Choose the Arc Current (in Ampere) of any Real Value between 320 and 400 .",
+        "Click on Submit button.",
+        "Observe the plot and hover the mouse on plot for the weld bead dimensions i.e., reinforcement height, penetrationdepth, and bead width obtained, for the chosen weld parameters."
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/effect-of-welding/simulation/index.html",
+      "summary": "Mechanical Engineering Effect of welding parameters on the weld bead To understand the effect of different welding parameters on the weld bead profile.",
+      "downloadedAt": "2026-12-12T07:56:58.867Z"
     },
     {
       "id": "me-welding-lab-new__4",
       "name": "Heat Flow Across the Weld Bead",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/heat-flow-weld-bead/",
       "extractedTitle": "Heat flow across the weld bead",
-      "summary": "To study the heat flow through the welding and its effect across the weld bead.",
-      "downloadedAt": "2026-12-12T07:26:24.104Z"
+      "aim": "Mechanical Engineering Heat flow across the weld bead To study the heat flow through the welding and its effect across the weld bead.",
+      "theory": "Mechanical Engineering Heat flow across the weld bead Introduction Heat flow study is essential for welding applications to help us understand the importance of heat on the parent material and the welded joint. Heat flow in welding is primarily caused by heat input from the welding source in a specific zone. The added heat dissipates into the body of the parent material by thermal conduction. Usually, the heat source is able to melt the parent materials and the filler metal which solidifies and forms the welded joint. Despite the source's net energy is conducted to the parent material as heat, some of the heat is used to melt the metal and produce the weld. Some of heat is carried away from the deposition point, increasing the temperature of the material surrounding the fusion zone and producing undesirable metallurgical and geometrical changes. This zone where these changes take place is known as heat-affected zone. One of the most important aspects of welded joints is heat-affected zone in which microstructural changes takes place but melting of the workpiece doesn’t take place in this zone. Heat flow and temperature distribution analysis in welding has a vital part in understanding both the metallurgical and mechanical behaviour of welding joints. The rapid cooling rate experienced during welding causes various desired or undesired metallurgical changes. The non-uniform temperature field produced around the weld results in thermal stresses, plastic flow, consequential locked-up residual stresses, and distortion. During welding, the net heat input H net is calculated using the relationship shown below: $$ H_{net} = \\frac{\\eta VI}{S} $$ S=Welding speed (mm/s), η =",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Press Start button to start the simulator.",
+        "Select the type of welding speed 2 mm/s or 4 mm/s .",
+        "Observe the Temperature Vs Time plot.",
+        "Hover on the plot to see the temparature variation with time.",
+        "Below the plot observe the Peak temperature values.",
+        "Click on the Stop button to stop the simulation."
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/heat-flow-weld-bead/simulation/index.html",
+      "summary": "Mechanical Engineering Heat flow across the weld bead To study the heat flow through the welding and its effect across the weld bead.",
+      "downloadedAt": "2026-12-12T07:56:58.918Z"
     },
     {
       "id": "me-welding-lab-new__5",
       "name": "Principles of Gas Welding and Gas Cutting Processes",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/gas-cutting-processes/",
       "extractedTitle": "Principles of Gas Welding and Gas Cutting Processes",
-      "summary": "Principles of Gas Welding and Gas Cutting Processes To weld and cut metals using an oxyacetylene welding setup. To understand different types of flames in gas welding for different materials.",
-      "downloadedAt": "2026-12-12T07:26:24.113Z"
+      "aim": "Mechanical Engineering Principles of Gas Welding and Gas Cutting Processes Aim of the experiment To weld and cut metals using an oxyacetylene welding setup. To understand different types of flames in gas welding for different materials.",
+      "theory": "Mechanical Engineering Principles of Gas Welding and Gas Cutting Processes Introduction: This experiment will focus on gas welding and the gas-cutting process. Gas welding and gas cutting are metal-welding and metal-cutting processes that use acetylene as fuel gas along with oxygen. By using pure oxygen and fuel/gas, oxy-fuel welding joins metals such as alloy steels, carbon steel, aluminium, magnesium, and cast iron. Oxy-acetylene cutting is a type of thermal cutting that involves cutting materials with combustible gas (like MAPP, natural gas, propylene, and acetylene gas) and oxygen. Fig.1 below shows the setup of the Oxy-fuel welding. Fig.1. Oxyacetylene welding setup (i) Gas welding Oxy-fuel welding, popularly known as \"Gas Welding,\" is a heat-generating method that uses the combustion of oxygen and fuel. Proper oxygen and fuel ratio is passed through a hand-held torch to form a flame that is extremely hot measuring approximately 3200°C. Many fuel gas can be utilized in oxy-fuel welding such as propane, methane, hydrogen etc. However, an oxygen-acetylene mixture is the most common. By altering the volume ratio of oxygen to acetylene via the torch or blowpipe nozzles, the oxyacetylene flame's chemical reaction can be adjusted. The schematic diagram of the parts of a gas welding setup is shown in Fig. 2 below. Fig.2. Gas welding process ##(ii) Gas cutting The oxy-fuel process of cutting is entirely different from welding. In oxygen-fuel cutting, metal is heated to a red-hot temperature using an oxy-acetylene flame. This is followed by a delivery of a jet of pure oxygen that undergoes an exothermic reaction with the heated metal by oxidation. The high heat produced thus",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Click on Start button",
+        "Select the Type of Operation either Welding or Cutting If Welding is selected follow the below steps Select the Type of Joint",
+        "Select the Type of Material",
+        "Select the Type of Flame",
+        "If your selection is correct the simulation of welding starts otherwise it shows error for incorrect selection",
+        "Observe the welding process",
+        "Once welding is over press Stop button",
+        "Repeat the steps with different selction",
+        "If Cutting is selected follow the below steps Observe the Cutting process",
+        "Once cutting is over press Stop button",
+        "In simulation window you can zoom in or zoom out by scrolling your mouse"
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/gas-cutting-processes/simulation/index.html",
+      "summary": "Mechanical Engineering Principles of Gas Welding and Gas Cutting Processes Aim of the experiment To weld and cut metals using an oxyacetylene welding setup. To understand different types of flames in gas welding for different materials.",
+      "downloadedAt": "2026-12-12T07:56:58.728Z"
     },
     {
       "id": "me-welding-lab-new__6",
       "name": "Principles of Metal Inert Gas Welding",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/metal-inert-gas-welding/",
       "extractedTitle": "Principles of Metal Inert Gas Welding",
-      "summary": "Principles of Metal Inert Gas Welding To gain familiarity with the various GMAW welding parameters and metal transfer process.",
-      "downloadedAt": "2026-12-12T07:26:24.108Z"
+      "aim": "Mechanical Engineering Principles of Metal Inert Gas Welding To gain familiarity with the various GMAW welding parameters and metal transfer process.",
+      "theory": "Mechanical Engineering Principles of Metal Inert Gas Welding Introduction The welding procedure known as Metal Inert Gas welding, otherwise called as Gas Metal Arc Welding (GMAW), uses a constant feeding of wire as the electrode and an inert or semi-inert shielding gas to prevent the weld from outside contamination. In GMAW welding, the workpiece and the constantly supplied wire electrode form an arc that melts the filler metal and the base metal to form a weld pool. The gas protects the weld pool from air contamination, resulting in a high-quality weld. Due to its fast welding speeds, minimum workpiece preparation requirements, low spatter, and extensive application, GMAW welding is often employed in a variety of sectors, including the automotive, building, and shipbuilding industries. Fig. 1: The figure illustrates the process of GMAW welding Fig. 2: The figure illustrates the process of GMAW welding In GMAW (Gas Metal Arc Welding), DC current with reverse polarity is preferred for better arc stability and improved metal deposition. The consumable electrode is fed into the arc through the electrode holder, melting and depositing in the weld simultaneously. A motor with adjustable speed controls the wire feed from a spool into the arc. When it comes to the shielding gas, Argon, CO2 and argon/CO2 mixtures are commonly used for welding various carbon steel sheets. A GMAW welding setup consists of several important components that work together to create a strong, consistent weld. Some of the most important components include: Power source: This is the main source of electrical power for the welding process and can be either AC or DC, as well as either constant voltage",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Press Start button to start the experiment procedure.",
+        "Select the Type of Operation of your choice.",
+        "Select the Type of Joint",
+        "Select the Type of Material",
+        "Select the Type of Electrode",
+        "Press Start button to start the process of welding.",
+        "Observe the simulation. Mouse Controls Scroll for Zoom in and Zoom out",
+        "Left click and move mouse to rotate",
+        "Right click and move to move setup",
+        "Repeat the experiment"
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/metal-inert-gas-welding/simulation/index.html",
+      "summary": "Mechanical Engineering Principles of Metal Inert Gas Welding To gain familiarity with the various GMAW welding parameters and metal transfer process.",
+      "downloadedAt": "2026-12-12T07:56:58.808Z"
     },
     {
       "id": "me-welding-lab-new__7",
       "name": "Principles of Tungsten Inert Gas Welding",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/tungsten-inert-gas-welding/",
       "extractedTitle": "Principles of Tungsten Inert Gas Welding",
-      "summary": "Principles of Tungsten Inert Gas Welding To study the use of non- consumable electrodes in TIG welding and the effect of polarity on weld bead dimensions.",
-      "downloadedAt": "2026-12-12T07:26:24.106Z"
+      "aim": "Mechanical Engineering Principles of Tungsten Inert Gas Welding To study the use of non- consumable electrodes in TIG welding and the effect of polarity on weld bead dimensions.",
+      "theory": "Mechanical Engineering Principles of Tungsten Inert Gas Welding Introduction: Gas Tungsten Arc Welding (GTAW) is a method of electric arc welding process in which the energy of fusion is utilized by an electric arc between the tungsten electrode and workpiece, shielding gas is focused around the electric arc which helps in protecting the weld pool from oxidation from the atmospheric air. Shielding gas such as Ar, He and CO 2 are focused to the weld pool through a gas nozzle. The tungsten electrodes does not melt during welding is also termed as a non-consumable electrode. In GTAW welding arc is generated between the tungsten electrode and workpiece. A filler material will be added externally when it is required as shown in Figure 1. In other welding processes such as Shielded Metal Arc Welding (SMAW) and Gas Metal Arc Welding (GMAW) the electrode melts and is termed as consumable electrode. Figure 1. Gas Tungsten Arc Welding Gas Tungsten Arc Welding equipment The GTAW equipment chiefly consists of: GTAW torch used to control the arc. Power source that can give the current required for welding. GTAW unit is comprised of control systems that permit the adjustment of the welding current, arc initiation, etc. Gas cylinders are used for shielding with flow meter and pressure reducing valve. Figure 2. Experimental Setup of GTAW The primary function of GTAW torch is to get the shielding gas and welding current to the weld. GTAW torches are constructed from the welding handle and an electrically conductive collet that houses the tungsten electrode. A ceramic cup help in directing the shielding gas. The torch is designed so that current is transferred to the electrode at very",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Press Start button to start the experiment procedure.",
+        "Select the Material of your choice.",
+        "Select the Polarity .",
+        "Press Start button to start the experiment.",
+        "Observe the simulation.",
+        "Press Stop button to stop the experiment.",
+        "Repeat the experiment by selecting different material and polarity."
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/tungsten-inert-gas-welding/simulation/index.html",
+      "summary": "Mechanical Engineering Principles of Tungsten Inert Gas Welding To study the use of non- consumable electrodes in TIG welding and the effect of polarity on weld bead dimensions.",
+      "downloadedAt": "2026-12-12T07:56:58.759Z"
     },
     {
       "id": "me-welding-lab-new__8",
       "name": "Principles of Submerged Arc Welding (SAW)",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/submerged-arc-welding/",
       "extractedTitle": "Principles of Submerged Arc Welding (SAW)",
-      "summary": "Principles of Submerged Arc Welding (SAW) To understand the working principle of submerged arc welding and its various parameters.",
-      "downloadedAt": "2026-12-12T07:26:24.128Z"
+      "aim": "Mechanical Engineering Principles of Submerged Arc Welding (SAW) To understand the working principle of submerged arc welding and its various parameters.",
+      "theory": "Mechanical Engineering Principles of Submerged Arc Welding (SAW) Introduction Submerged arc welding (SAW) is a very effective welding process that joins two or more metal components in various industrial applications such as the Shipbuilding industry and the manufacturing of pressure vessels. It is an arc welding process in which an electric arc is generated by a continuously-fed wire electrode and the workpiece, while flux granules are fed constantly from the hopper which submerges the welding arc. The flux completely covers the arc and molten metal pool and melts to form a thick layer of slag. The slag in turn shields the molten metal from oxidation and other atmospheric contaminants. This method can join carbon steel, low alloy, stainless steel, and nickel-based alloys. Fig.1 below shows the schematic of the setup of SAW. Fig.1 Schematic of the setup of submerged arc welding Working principle: SAW works by creating an arc between the workpiece and the wire electrode. The wire electrode is fed constantly through a wire spool to the workpiece. Simultaneously, the arc and weld pool is protected from atmospheric contaminants by the slag, which forms by the melting of granular flux. The flux is a mixture of fine powders of materials such as silica, lime, alumina, etc. As the welding arc progresses, the flux surrounding the weld pool melts and flows over the weld pool. The molten flux (slag) protects the weld, retains the heat, and prevents spatter. Later, the molten flux cools and solidifies into a layer of slag that is easily removed after welding. Fig.2 below depicts the cross-sectional view of the workpiece during welding, showing the molten flux, slag, weld pool, etc.",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Press Start button to start the experiment procedure.",
+        "Select the Type of Operation of your choice.",
+        "Select the Type of Joint",
+        "Select the Type of Material",
+        "Select the Type of Electrode",
+        "Select the Type of Flux",
+        "Press Start button to start the Simulation.",
+        "Press Next button to start the process of welding.",
+        "Observe the simulation.",
+        "Repeat the experiment"
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/submerged-arc-welding/simulation/index.html",
+      "summary": "Mechanical Engineering Principles of Submerged Arc Welding (SAW) To understand the working principle of submerged arc welding and its various parameters.",
+      "downloadedAt": "2026-12-12T07:56:59.238Z"
     },
     {
       "id": "me-welding-lab-new__9",
       "name": "Weldzone Evaluation",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/weldzone-evaluation/",
       "extractedTitle": "Weldzone Evaluation",
-      "summary": "To study and understand the microstructural evolution and the formation of various zones along with the weld zone.",
-      "downloadedAt": "2026-12-12T07:26:24.127Z"
+      "aim": "Mechanical Engineering Weldzone Evaluation To study and understand the microstructural evolution and the formation of various zones along with the weld zone.",
+      "theory": "Mechanical Engineering Weldzone Evaluation Introduction: Microstructural evolution is very important during welding, the material will undergo different thermal cycles like intense heating and cooling that will lead to different zone formation in welded joints. Each zone will be subjected to different temperatures, and broadly divided into three different types of zones. Fusion zone, heat-affected zone, and unaffected base metal or parent metal. This zone can be observed by polishing and etching of the weld cross-section. In the fusion zone melting and solidification of the molten metal takes place. In the heat-affected zone, the microstructural changes from the parent metal with the absence of melting, and no microstructural changes occur in unaffected base metal or parent metal. Microstructural properties affect the mechanical properties of the welded joint after welding, such as tensile strength, toughness, and hardness. On presence of an electric arc, the parent metals undergo melting which starts solidifying after the arc moves away. The zone that melts fully and undergoes solidification is known as the weld zone or the fusion zone. It is obtained by the fusion of the parent metal with or without filler metal. The microstructure of the weld zone will be drastically different from the parent metal and is mostly columnar in nature. The shape of the weld zone will be different depending on the type of welding process, number of weld pass, material properties and material thickness. Heat Affected Zone (HAZ): As the name suggests this is a zone that is affected by the heat used for welding. It is the region that does not undergo melting and whose properties have changed",
+      "procedure": [
+        "Before starting the process read the instructions completely .",
+        "Select the Microstructure Simulation button to start the experiment procedure.",
+        "Select the Microstructure evaluation or Microstructure evolution with Fe-C diagram of your choice.",
+        "Press Start button to start the simulation.",
+        "Press Next button to initiate the simulation process.",
+        "Observe the simulation.",
+        "Repeat the experiment with different selection."
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/weldzone-evaluation/simulation/index.html",
+      "summary": "Mechanical Engineering Weldzone Evaluation To study and understand the microstructural evolution and the formation of various zones along with the weld zone.",
+      "downloadedAt": "2026-12-12T07:56:58.974Z"
     },
     {
       "id": "me-welding-lab-new__10",
       "name": "Non-Destructive Testing (NDT) of Welded Joint",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/ndt-welded-joint/",
       "extractedTitle": "Non-Destructive testing (NDT) of welded joint",
-      "summary": "Non-Destructive testing (NDT) of welded joint To study and understand the various non-destructive tests for welded joints.",
-      "downloadedAt": "2026-12-12T07:26:24.129Z"
+      "aim": "Mechanical Engineering Non-Destructive testing (NDT) of welded joint To study and understand the various non-destructive tests for welded joints.",
+      "theory": "Mechanical Engineering Non-Destructive testing (NDT) of welded joint Introduction: Non-destructive testing (NDT) is used to inspect the materials without causing any damage to the material. There are many non-destructive tests which work on various principles for detecting defects like cracks, voids and discontinuities of welded joints. NDT is mainly used in aerospace, automotive, manufacturing, and medical industries. NDT is the primary method for inspecting welded joints because it preserves the integrity and performance of the tested product. Different NDT techniques utilize diverse weld testing apparatus respectively. NDT technique can be selected depending on various factors like the type of welding, weld configuration and the surface quality of the joints. Dye Penetrant Test: Dye penetrant test is one of NDT that is widely used for welded samples to find surface discontinuities. It is useful for the non-destructive inspection of ferrous and non-ferrous metals. This method is useful for identifying surface flaws like cracks and porosities Dye Penetrant Test Principle: This test works on the principle of capillary action. The suitable liquid penetrant is added to the surface being examined and left there for adequate time to allow the liquid to penetrate into any open surface imperfections. After the penetrant has had enough time to penetrate through the surface imperfections, any extra penetrant present on the specimen is cleaned. After that, a powdered absorbent called a developer is spread across the surface. The penetrant that had penetrated into the surface openings is blotted to the surface using this developer. To achieve this, it extracts some of the",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Press Start button to start the experiment procedure.",
+        "Select the Non-Destructive Testing method of your choice.",
+        "If Ultrasonic Testing is selected. Observe the Transmission pulse flow in the Workpiece",
+        "Observe the Transmission pulse flow in the Ultrasonic Device Monitor",
+        "Press Next button to go for next Case",
+        "Repeat the steps again by clicking Restart",
+        "If Dye Penetrant Testing is selected. Observe the Welded Workpiece",
+        "Press Next button to go for next step",
+        "Click on Penetrant Bottle to go for next step",
+        "Observe the applying Penetrant on Welded Workpiece",
+        "Click on Cleaner/Remover Bottle to go for next step"
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/ndt-welded-joint/simulation/index.html",
+      "summary": "Mechanical Engineering Non-Destructive testing (NDT) of welded joint To study and understand the various non-destructive tests for welded joints.",
+      "downloadedAt": "2026-12-12T07:56:59.237Z"
     },
     {
       "id": "me-welding-lab-new__11",
       "name": "Advanced Welding Techniques",
       "url": "https://wl-iitkgp.vlabs.ac.in/exp/advanced-welding-techniques/",
       "extractedTitle": "Advanced Welding Techniques",
-      "summary": "To study the principle and dependent parameters of advanced welding processes like laser welding and friction stir welding.",
-      "downloadedAt": "2026-12-12T07:26:24.129Z"
+      "aim": "Mechanical Engineering Advanced Welding Techniques To study the principle and dependent parameters of advanced welding processes like laser welding and friction stir welding.",
+      "theory": "Mechanical Engineering Advanced Welding Techniques Introduction The Advanced Welding Techniques are as follows Laser Welding Friction Stir Welding (FSW) Laser Welding Introduction: Laser welding belongs to a class of welding processes that uses high-intensity collimated laser beams focused to very small spot diameters. The laser is monochromatic or coherent and is focused at the focal plane It is a highly precise and efficient welding process that has gained popularity in various industries. Laser beam welding offers numerous advantages over traditional welding methods, making it the preferred choice for applications requiring exceptional accuracy and quality. Modern laser welding operations integrate programmable robots with advanced sensors in order to precisely target a specific area on the workpiece. Fig. 1. Basic setup of laser welding Working Principle: The term “laser” stands for “Light Amplification by Stimulated Emission of Radiation.” In laser welding, a laser beam is generated by stimulating atoms or molecules to release photons, which are then amplified to create a coherent and concentrated beam of light. The beam is then focused onto the workpiece using specialized optics. When a laser beam interacts with the material, it rapidly heats the surface, causing it to rapidly melt (and evaporate in some cases), thus forming a localized molten pool. As the laser moves along the joint, the metal melts and solidifies, creating a strong weld. Based on the way that the laser interacts with the material, laser beam welding is mainly divided into two categories. Laser Conduction Welding The laser conduction welding mode operates based on the principle of thermal",
+      "procedure": [
+        "Before starting the process read the instructions completely",
+        "Select either Laser Welding or Friction Stir Welding",
+        "If Laser Welding is selected follow the below steps. Select either Meltpool and Temparature Evaluation or Laser Power Profile If Meltpool and Temparature Evaluation is selcted then follow the below dteps Select one Laser-Power (in Watts) value from 1000, 1500 or 2000 radio buttons",
+        "Select one Scan-speed (in mm/sec) value from 1200, 1300 or 1500 radio buttons",
+        "Click on Submit button and wait for the generation of the result",
+        "Observe the out put below and its result",
+        "Repeat the experiment by entering the different values and Submit",
+        "If Laser Power Profile is selcted then follow the below dteps Enter the value of Beam Diameter (cms)",
+        "Enter the value of Power (Watts)",
+        "Observe the Power Distribution on Focal Plane plot",
+        "Repeat the experiment by selecting the other tecnique.",
+        "If Friction Stir Welding is selected follow the below steps. Select the Rotation Speed (RPM) from dropdown list"
+      ],
+      "simulationUrl": "https://wl-iitkgp.vlabs.ac.in/exp/advanced-welding-techniques/simulation/index.html",
+      "summary": "Mechanical Engineering Advanced Welding Techniques To study the principle and dependent parameters of advanced welding processes like laser welding and friction stir welding.",
+      "downloadedAt": "2026-12-12T07:56:58.878Z"
     }
   ]
 }

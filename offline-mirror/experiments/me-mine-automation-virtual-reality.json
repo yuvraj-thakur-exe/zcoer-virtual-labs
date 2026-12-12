@@ -8,80 +8,208 @@
       "name": "Use of Assmann Psychrometer and estimation of Psychrometer properties",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/assmann-psychrometer/",
       "extractedTitle": "Use of Assmann Psychrometer and Estimation of Psychrometer Properties",
-      "summary": "Use of Assmann Psychrometer and Estimation of Psychrometer Properties Estimation of psychrometric properties of air relevant to climatic conditions of an environment and acquire skill for handling Assmann psychrometer.",
-      "downloadedAt": "2026-12-12T07:26:23.661Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Use of Assmann Psychrometer and Estimation of Psychrometer Properties Estimation of psychrometric properties of air relevant to climatic conditions of an environment and acquire skill for handling Assmann psychrometer.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Use of Assmann Psychrometer and Estimation of Psychrometer Properties Temperature and humidity of air determine the climatic condition of work environment. As the climatic condition becomes more hot and humid, the work efficiency of the workers reduces. More over workers may feel tired which may lead to accident occasionally, and in extreme cases fatality may occur due to heat stress. Hence determining the psychrometric properties of air which are related to heat and humidity condition is very important to assess the quality of work space environment. The following psychrometric properties are relevant for determining climatic conditions. Dry-bulb temperature Wet-bulb temperature Saturated Vapour Pressure Vapour Pressure Relative Humidity Specific Humidity Mixing Ratio Dew point temperature Dry Bulb Temperature T D The dry-bulb temperature is the temperature of air measured by a thermometer freely exposed to the air but shielded from radiation and moisture. Dry bulb temperature is the temperature that is usually thought of as air temperature, and it is the true thermodynamic temperature. It is the temperature measured by a regular thermometer exposed to the airstream. The dry-bulb temperature is an indicator of heat content in the air. Wet Bulb Temperature T W This is the temperature recorded by a thermometer whose bulb is covered with a thin cotton gauge which is dipped at the lower end into water so that the surface of the bulb is kept moist by capillary action. If such a thermometer is placed in unsaturated air, the wet bulb of the thermometer will lose latent heat in the process of evaporation of moisture",
+      "procedure": [
+        "The wet-bulb thermometer has a cloth wrapped around which is to be made wet with distilled water to get accurate result.",
+        "Before taking a reading, the key should be tightened to rotate the fan and the instrument is left for 3 minutes.",
+        "Then the wet-bulb and dry bulb temperature readings are taken.",
+        "Click on the \"Measure the Temperature\" button first, to measure the fortin barometric pressure and the wet bulb and dry bulb temperature.",
+        "Then click on the \"Calculate\" button to measure the Psychrometric Properties for the dry_bulb_temp and wet_bulb_temp and the barometric pressure.",
+        "After that reset all the fields for next measurement if you want to measure by clicking the button \"Reset\"."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/assmann-psychrometer/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Use of Assmann Psychrometer and Estimation of Psychrometer Properties Estimation of psychrometric properties of air relevant to climatic conditions of an environment and acquire skill for handling Assmann psychrometer.",
+      "downloadedAt": "2026-12-12T07:56:57.685Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__2",
       "name": "Determination of method factor of a duct",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/method-factor-duct/",
       "extractedTitle": "Determination of method factor of a duct",
-      "summary": "Determination of method factor of a duct",
-      "downloadedAt": "2026-12-12T07:26:23.677Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Determination of method factor of a duct Objective of this experiment is to find out the method factor of a duct so that from a single point measurement of velocity at the centre, average velocity of flow over the duct cross section can be obtained without traversing.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Determination of method factor of a duct The air velocity varies from point to point over a cross section of a duct. The velocity profile of air flow in a duct depends upon Reynolds Number, surface roughness of the duct. Typically for laminar flow, velocity profile resembles to parabolic shape and for turbulent flow, it takes ‘D’ shaped profile. Hence to estimate average flow velocity, traversing is usually carried out at a cross section of the duct. There are two types of traversing conducted to measure average velocity: continuous traversing and precise traversing. However, traversing is more time consuming. In order to obtain very rapid estimate of average air velocity, the point measurement of velocity may be obtained, which then be multiplied by a method factor to obtain average velocity. Hence, to do this the method factor of the duct is to be known in priori. The value of method factor decreases with decrease in Reynolds Number. For high Reynolds Number (in the order of 50,000 and above) the method factor can be taken to be constant. To determine method factor of a duct, both central velocity and average velocity may be taken, and then it can be calculated by the following expression. Method Factor = Average Velocity (V arg )/Central Velocity (V c ) The central velocity can be measured with the help of a pitot tube by placing it at the centre of the duct, and the average velocity can be measured with anemometer traversing. The average velocity can be estimated within ±5% of accuracy by this method. Apparatus Used: Inclined tube manometer",
+      "procedure": [
+        "Place the pitot tube at the centre of the duct and connect the total pressure and static pressure ends to an inclined tube manometer to obtain velocity pressure.",
+        "Start the fan.",
+        "Measure the average velocity by traversing the anemometer.",
+        "Find the central velocity from the velocity pressure measured with inclined tube manometer.",
+        "Estimate the method factor by dividing the average velocity and the central velocity.",
+        "Start the Experiment by click on the button \"Start Experiment\".",
+        "Put the diameter value in the given input box and then click on the button \"Yes\" (the range of the diameter value is 0.5m to 0.6m).",
+        "After that click on the flow control device to start the experiment and take the readings.",
+        "After that click on the button \"Anemometer Traversing\" measuring the air flow in the duct.",
+        "Then click on the button \"Measure\" to measure the average velocity and the pressure velocity.",
+        "After that click on the button \"Calculate\" to calculate the central velocity and the method factor of the duct.",
+        "Then for add the result to the observation table."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/method-factor-duct/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Determination of method factor of a duct Objective of this experiment is to find out the method factor of a duct so that from a single point measurement of velocity at the centre, average velocity of flow over the duct cross section can be obtained without traversing.",
+      "downloadedAt": "2026-12-12T07:56:57.742Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__3",
       "name": "Performance Evaluation of Mine Evasee Present in a Ventilation System",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/ventilation-system/",
       "extractedTitle": "Performance Evaluation of Mine Evasee Present in a Ventilation System",
-      "summary": "Performance Evaluation of Mine Evasee Present in a Ventilation System The objective of this experiment is to find out efficiency of an Evasee in terms of pressure recovery in a mine ventilation system.",
-      "downloadedAt": "2026-12-12T07:26:23.676Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Performance Evaluation of Mine Evasee Present in a Ventilation System The objective of this experiment is to find out efficiency of an Evasee in terms of pressure recovery in a mine ventilation system.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Performance Evaluation of Mine Evasee Present in a Ventilation System An Evasee is a device which is usually attached at the outlet of the mine fan to recover some of the wasteful energy to the useful pressure energy. This recovered pressure energy in turn increases the air flow rate in the mine ventilation system. Basically an Evasee is a gradually expanding conical frustum which converts a part of the kinetic energy to static energy by virtue of its area change (increase in area) between inlet to outlet. The functional benefit of an Evasee can be realized if the figure 1, which depicts performance characteristics curves of mine ventilation systems with and without Evasee, is consulted. In absence of Evasee, the fan operates at the static pressure P 1 and quantity Q 1 . When the Evasee is added to the system, the static pressure increases to P 2 and a result of which quantity increases to Q 2 . However, total pressure energy (static + kinetic) remains same for both of the cases. Therefore, with same power consumption extra quantity is added to the systems with the help of an Evasee. Ideally, full conversion of the expected kinetic pressure energy to static pressure energy is not achieved due to shock losses and friction losses (due to extra length of Evasee in the system). The increase in area should be gradual and symmetrical to minimize the shock losses. In this respect, a suitable angle of divergence of the sides of the Evasee is to be maintained. Smaller angle makes the Evasee too long and expensive as well as long Evasee increases frictional pressure losses. On the other hand, larger angle of divergence",
+      "procedure": [
+        "Measure the velocity and the static pressure in the duct without Evasee.",
+        "Measure the velocity and static pressure after putting the Evasee.",
+        "The velocity is measured using anemometer and static pressure using DPCal.",
+        "The performance is calculated using the following formula:",
+        "Enter the Radius of the Duct in the given box..the range is 0.5 to 0.6.",
+        "Then Press the button \"Yes\" if you input the radius of the duct in the given box.",
+        "Then click on the button \"Anemometer Traversing\" Traversing the anemometer and get the air velocity and static pressure from the pitot static tube without Evasee.",
+        "Then Click on the button \"Velocity Reading1\" to find out the 1st reading of the air velocity.",
+        "Then go for the second reading by clicking the button \"Velocity Reading2\"",
+        "Then go for the third one, same procedure.",
+        "After that click on the button \"Measure\" to calculate the static pressure, avg velocity and quantity of air.",
+        "Then press the button for measuring the air velocity, static pressure and quantity of air flow with evasee \"Measure with Evasee\"."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/ventilation-system/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Performance Evaluation of Mine Evasee Present in a Ventilation System The objective of this experiment is to find out efficiency of an Evasee in terms of pressure recovery in a mine ventilation system.",
+      "downloadedAt": "2026-12-12T07:56:57.556Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__4",
       "name": "Calibration of orifice plates",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/orifice-plates/",
       "extractedTitle": "Calibration of Orifice Plates",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:23.997Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Aim of the experiment Calibration of Orifice Plates",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Plate of orifice, containing a concentric circular cut, place into duct such that the plate of orifice is concentric with the duct (Figure1). Air quantity following through the duct with the presence of plate of orifice is formulated as $$ Q= \\alpha A_2 \\sqrt{\\frac{2(\\delta P)}{\\rho - (1-m^2)}} -------------------- (1) $$ α = coefficient of discharge A2 = Area of cross-section of the opening of the orifice plate ΔP = Static pressure difference of the two sides of orifice plate i.e. (P1−P2). In this case, P1 is the static pressure before the plate and P2 is the static pressure after the plate. ρ = Density of medium; in this case the medium is air so its value is 1. m = Cross-section area ratio of plate of orifice opening with the duct opening = A2/A1 where as A1 is the cross-section area of the opening of the duct. In this experiment the design is in such a way that the value of m is 0.5. In this experiment, the discharge coefficient will be determined from the equation1 with varying the air quantity by changing the throttling device at the end of the duct and calculating pressure difference by measuring pressures at the two sides of the plate of orifice. Air quantity will be determined by multiplying the area with air velocity measured by the anemometer. So from the equation1 the discharge coefficient α will be determined which is given below in equation2. $$ \\alpha = \\frac{Q}{A_2 \\sqrt{\\frac{2(\\delta P)}{\\rho - (1-m^2)}}} ----------------- (2) $$ Instruments: The required instruments in this experiment are given below. Orifice plate (Situated into the duct) Throttling devices U tube",
+      "procedure": [
+        "Fan in the duct will be started.",
+        "Speed of the air at another end of the duct will be measured by anemometer by traversing method.",
+        "Pressure difference will be taken at two places by the U tube manometer as described in Figure1. The places are before orifice plate and after orifice plate.",
+        "Area of the duct opening will be measured from the diameter of the duct by measuring tape.",
+        "The quantity of the air following through the duct will be varying by changing the throttling devices which are place at the side of the duct where the fan is situated into the duct.",
+        "Five reading i.e. air velocity and pressure different will be taken by varying air quantity with changing the throttling device."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/orifice-plates/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Aim of the experiment Calibration of Orifice Plates",
+      "downloadedAt": "2026-12-12T07:56:58.009Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__5",
       "name": "Calibration of Inclined Tube Manometer using Askania Minimeter",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/askania-minimeter/",
       "extractedTitle": "Calibration of Inclined Tube Manometer using Askania Minimeter",
-      "summary": "Calibration of Inclined Tube Manometer using Askania Minimeter To Calibrate Inclined Tube Manometer using Askania Minimeter",
-      "downloadedAt": "2026-12-12T07:26:23.706Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Inclined Tube Manometer using Askania Minimeter To Calibrate Inclined Tube Manometer using Askania Minimeter",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Inclined Tube Manometer using Askania Minimeter Inclined Tube Manometer: Inclined tube manometer is a simple and cheap instrument that is commonly used for measuring differential pressure in a mine. It resembles to a U-tube Manometer. One limb is a tube of uniform bore (6 mm internal diameter) which is kept inclined at a low angle to the horizontal line. The other limb is transformed to a large reservoir with cross-sectional area 300-400 times larger than that of the cross-sectional area of inclined limb. Any change in the level of manometer fluid in the reservoir can be neglected in comparison with the change in fluid level in the inclined tube. Hence, a scale along the inclined limb directly reads pressure difference. For greater sensitivity, the inclined tube manometers can be filled with alcohol which also gives better meniscus than water. The instrument can be made suitable to measure a wide range of pressures by changing the inclination of tube. Smaller angle of inclination can be used for measuring lower range of pressures. In order to make the instrument suitable for use over a large range of pressure, arrangement is made for varying the inclination of the tube. For low-pressure measurements, a low value for the angle of inclination θ is chosen, whereas for measurements in the high-pressure range, the value of θ is increased. The pressure measured by such a manometer is given by the equation: $$ P_1 = LP_2gsin \\theta $$ Where P 1 = Pressure in Pa, L= Scale reading in mm, P 2 =Specific gravity of the manometer liquid and θ= Angle of inclination of the tube. Figure: Inclined Manometer For the",
+      "procedure": [
+        "The inclined manometer should be levelled by adjusting the screws at the base of the manometer and with the help of a spirit level.",
+        "The inclination should be measured with respect to the horizontal line.",
+        "The Askania minimeter has to be levelled using the spherical spirit level at the base.",
+        "All have to be connected at the junction, as indicated.",
+        "The inverted funnel should be dipped into water in the water reservoir. Then water is to be added in steps and removed in steps for varying the pressure head.",
+        "The top knob should be turned appropriately so that the pin heads match in the Askania minimeter.",
+        "The readings from Asksnia minimeter, DPCalc (in kPa) and the inclined tube manometer (in mm) have to be noted under respective variable in the prescirbed table.",
+        "A plot of the readings taken from the Askania minimeter vs. the Inclined tube manometer ; and DPCalc vs. inclined tube manometer has to be plotted.",
+        "The equations of both the plots should be found out the calculated one and compared one."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/askania-minimeter/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Inclined Tube Manometer using Askania Minimeter To Calibrate Inclined Tube Manometer using Askania Minimeter",
+      "downloadedAt": "2026-12-12T07:56:57.567Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__6",
       "name": "Determination of Frictional Co-efficient of Mine Airways",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/mine-airways/",
       "extractedTitle": "Determination of Frictional Co-efficient of Mine Airway",
-      "summary": "Determination of Frictional Co-efficient of Mine Airway To determine the frictional coefficient of duct for mine airways.",
-      "downloadedAt": "2026-12-12T07:26:23.686Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Frictional Co-efficient of Mine Airway To determine the frictional coefficient of duct for mine airways.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Frictional Co-efficient of Mine Airway Mine airways can be considered as very rough conduits with incompressible flow so the frictional pressure drop is given as: $$ ΔPf= \\frac{fL \\rho v^2}{2D } $$ f = Resistance coefficient L = Length of the duct (m) ρ = Air density (Kg/m3) v = Air velocity (m/s) As D is taken as the equivalent diameter given by the below relation: $$ D= 4 \\frac{A}{P} $$ A= Cross-sectional area of duct(m2) P = Perimeter of the duct(m) So the above equation can be rewritten as: $$ ΔPf= \\frac{fLP \\rho v^2}{8A} $$ Flow of air in mine airways is rarely laminar (Re <= 2000) except for leakage through goaf or loose waste packs. So the above equation becomes, $$ ΔPf= \\frac{kLP v^2 }{A} $$ $$ = \\frac{k S v^2}{A} $$ $$ = \\frac{k S Q^2}{A^3} \\ ( \\ Pascal \\ ) $$ k = Coefficient of friction = f ρ / 8 (N s2 m - 4) S = Area of the rubbing surface = L P (m2) Q = Air flow rate = A v (M3/s) So, the graph of ΔPf with respect to SQ2 /A3 will be plotted and the slope of the curve will be drowned. The will be the coefficient of friction. Experimental duct setup. Measuring Tape Askania Minimeter Aneroid Barometer Inclined tube manometer Orifice plates",
+      "procedure": [
+        "Dimension of the duct are noted with a measuring tape (length, breadth and height).",
+        "Inclined tube manometer is leveled and connected to the duct so that the pressure drop will be recorded.",
+        "As the air is following with a speed, the pressure drop is noted from inclined tube manometer.",
+        "At the same time, velocity of air flow is measured by continuous traverse of vane anemometer at one end of the duct.",
+        "A graph has to be plotted for the ΔP vs. (S V2 / A) values recorded for different air flow rates. The frictional coefficient will be calculated from the slope of the grape. In this way the frictional coefficient will be determined graphically from the above experimented result."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/mine-airways/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Frictional Co-efficient of Mine Airway To determine the frictional coefficient of duct for mine airways.",
+      "downloadedAt": "2026-12-12T07:56:57.864Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__7",
       "name": "Precise Traversing in a Duct using Pitot Tube",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/pitot-tube/",
       "extractedTitle": "Precise Traversing in a Duct using Pitot Tube",
-      "summary": "Precise Traversing in a Duct using Pitot Tube The purpose of this experiment is to finding the velocity profile of air flow in a ventilation duct and estimation of average velocity of air from the different point measurements in a cross-section.",
-      "downloadedAt": "2026-12-12T07:26:23.696Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Precise Traversing in a Duct using Pitot Tube The purpose of this experiment is to finding the velocity profile of air flow in a ventilation duct and estimation of average velocity of air from the different point measurements in a cross-section.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Precise Traversing in a Duct using Pitot Tube The velocity of air flow varies from point to point over the cross-section of a duct airway and the variation is irregular in nature, particularly if the duct airway has rough sides and is not straight. The velocity profile of airway can change depending upon the Reynolds number of the flow, surface roughness, and the nature of the flow e.g. whether the flow is under developed or fully developed. The typical velocity profile of a circular duct for a fully developed flow is in parabolic shape for laminar flow and D-shaped for a turbulent flow. The nature of the velocity profile has been discussed in number text books (Misra, 1988; Harman and Mutmansky, 1997; McPherson, 1993). The nature of the velocity profile can be observed through a laboratory experiment. Besides the study of velocity profile, the average velocity can also be estimated by measuring the air velocity at the different points of the cross-section. In general, average air velocity can be measured by two methods: (i) continuous traversing, and (ii) precise traversing. The continuous traversing, although simple and rapid; it is not highly accurate (accuracy is almost 5%). Precise traversing is time consuming but very accurate. An accuracy of 2% can be achieved by this method. In order to conduct the precise traversing, the whole cross-section is divided into certain number of equal areas. The number of division depends upon the number of measuring points. The instrument measures the velocity at the midpoint of these equal areas. For a typical circular duct, these equal areas essentially become concentric",
+      "procedure": [
+        "Diameter of the duct is measured by measuring tape or scale.",
+        "The measuring distance from the walls for the respective measuring points are marked on the Pitot static tube.",
+        "Pitot tube is placed at respective location.",
+        "Two ends of DPCal are attached to the static pressure and total pressure end of the Pitot tube.",
+        "Velocity pressure is noted at the particular location.",
+        "The process is repeated to measure the velocity for all the measuring points.",
+        "Average velocity is calculated and the velocity profile is drawn using these data."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/pitot-tube/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Precise Traversing in a Duct using Pitot Tube The purpose of this experiment is to finding the velocity profile of air flow in a ventilation duct and estimation of average velocity of air from the different point measurements in a cross-section.",
+      "downloadedAt": "2026-12-12T07:56:58.088Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__8",
       "name": "Establishment of the Relationship between Kata Cooling Power and Air Velocity",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/air-velocity/",
       "extractedTitle": "Establishment of the Relationship between Kata Cooling Power and Air Velocity",
-      "summary": "Establishment of the Relationship between Kata Cooling Power and Air Velocity The purpose of this experiment is to get familiarized with Kata thermometer and its operation, and then estimation of cooling power of any working environment. In addition this experiment also addresses how the wet bulb temperature (T W ) and velocity of air (v) influence the cooling power of the air.",
-      "downloadedAt": "2026-12-12T07:26:23.696Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Establishment of the Relationship between Kata Cooling Power and Air Velocity The purpose of this experiment is to get familiarized with Kata thermometer and its operation, and then estimation of cooling power of any working environment. In addition this experiment also addresses how the wet bulb temperature (T W ) and velocity of air (v) influence the cooling power of the air.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Establishment of the Relationship between Kata Cooling Power and Air Velocity There are few heat stress indices found in the literature to assess the climatic condition of an working environment such as: Dry bulb temperature and Wet bulb temperature, Effective temperature, Air cooling power measured by Kata thermometer, wet bulb globe temperature, specific cooling power etc. In fact, sometimes wet bulb temperature alone is used as a heat stress indicator to assess the climatic condition. The cooling power of any mine air depends mainly on the wet bulb temperature (T W ) and the air velocity (v). The dry-bulb temperature (T D ) affects the cooling power only a little, except in cases of high dry bulb temperature coupled with low wet bulb temperature and high air velocity. So, the cooling power of mine air on the human body can be expressed in terms of wet bulb temperature and air velocity (Misra, 1985). The Kata thermometer is developed in early 1916 and used to estimate cooling power of air. A design aspect of Kata thermometer taken from Misra (1985) is given below Figure 1: Kata thermometer Kata thermometer (Figure 1) is a glass thermometer with a bulb of 40mm long and 20mm diameter filled with colored alcohol connected to a 200mm long stem having two smaller bulbs or reservoirs at the top and at the bottom ends. The stem has two marks one at 35° and another at 38°. When taking a reading with the Kata thermometer, the bulb is first heated by dipping it in hot water so the alcohol rises to the top reservoir. The bulb is then taken out of water and wiped with a dry cloth and is allowed to cool in the air. The time",
+      "procedure": [
+        "Measure the Wet-bulb temperature (TW) by Assmann Psychrometer.",
+        "Dip the bulb of Kata thermometer in hot water so that alcohol level rises above 38°C mark, and then wipe the bulb with a dry cloth.",
+        "Then place the Kata-thermometer in front of the duct. After few seconds, the alcohol will drop down from 38°C to 35°C. Note the time using stopwatch.",
+        "Note the air velocity reading given by vane anemometer.",
+        "Change the air velocity using flow regulator and note the time and find out the Kata cooling power.",
+        "Take the wet bulb temperature of air using Assmann Psychrometer.",
+        "Plot the graph between Kata cooling power and air velocity."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/air-velocity/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Establishment of the Relationship between Kata Cooling Power and Air Velocity The purpose of this experiment is to get familiarized with Kata thermometer and its operation, and then estimation of cooling power of any working environment. In addition this experiment also addresses how the wet bulb temperature (T W ) and velocity of air (v) influence the cooling power of the air.",
+      "downloadedAt": "2026-12-12T07:56:57.707Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__9",
       "name": "Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/drag-coefficient/",
       "extractedTitle": "Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient",
-      "summary": "Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient The purpose of this experiment is to find out the amount of shock pressure loss occurs when a tub is present in the path of air flow. This experiment will also allow to determine the drag co-efficient (C D ) of shock pressure losses in presence of a single tub.",
-      "downloadedAt": "2026-12-12T07:26:23.707Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient The purpose of this experiment is to find out the amount of shock pressure loss occurs when a tub is present in the path of air flow. This experiment will also allow to determine the drag co-efficient (C D ) of shock pressure losses in presence of a single tub.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient The pressure loss in fluid flow (P L ) has two components: the friction loss (P F ) and the shock loss (P X ). Friction losses occur due to shear resistance between boundary wall of the duct and fluid flow as well as individual layers of viscous fluid. While shock losses are resulted mainly due to expansion and contraction of the duct, change in flow direction and presence of the obstruction in the flow path. Shock losses also occur at the inlet and outlet of system and at the junction of any air currents. Although friction loss constitutes major component of the pressure loss in a ventilation system, the shock losses may reach up to 30% of the total pressure loss (McPherson, year). In presence of an obstruction in a fluid flow path, shock losses occur due to development of drag forces that acts in the direction opposite to the flow direction. Unlike frictional forces these losses are proportional to velocity. There are two types of drag forces: form drag and friction drag Form drag: These drag losses are due to the shape or formation of the object i.e. bodies with larger cross-section will have a higher drag loss than thin streamline bodies. Form drag losses follow the drag equation i.e. they are proportional to square of velocity. Friction drag: These drag losses are associated with the interaction of object surface with fluid, and thus arises from the Van-der-wall or adhesive forces acting on it (Banerjee, 2003). The mechanism of the formation of drag forces is explained in the different text books (Misra, 1985; Banerjee,",
+      "procedure": [
+        "The dimensions of the duct and tubs are taken.",
+        "The cover of the duct is closed and the duct is made air tight with the help of putty (after placing the tubs).",
+        "The two ends of the DP Calc. are connected to the pressure tapping ends of the duct.",
+        "Fan is started",
+        "The corresponding pressure loss reading is taken with the help of DP Calc.",
+        "Anemometer traversing is done to measure the air velocity at the end of the duct, three readings are taken from which average velocity is found out.",
+        "Step 5& 6 are repeated for certain number of times, maintaining different flow conditions each time with the help of flow regulator (throttling devices).",
+        "Shock pressure losses are determined for each flow condition. Finally, a graph is plotted between shock pressure losses vs. $$ (\\frac{1}{2} . \\rho . V^2. \\frac{S}{A}) $$ to find out the drag co-efficient."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/drag-coefficient/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient The purpose of this experiment is to find out the amount of shock pressure loss occurs when a tub is present in the path of air flow. This experiment will also allow to determine the drag co-efficient (C D ) of shock pressure losses in presence of a single tub.",
+      "downloadedAt": "2026-12-12T07:56:57.637Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__10",
       "name": "Fan Rating Test",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/fan-rating-test/",
       "extractedTitle": "Theory of Fan Rating Test",
-      "summary": "The objective of the experiment is the determination of fan characteristics such as finding out the fan static and total pressures, power input to the fan and total efficiency of the fan for various flow rates at the rated speed.",
-      "downloadedAt": "2026-12-12T07:26:23.711Z"
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Theory of Fan Rating Test The objective of the experiment is the determination of fan characteristics such as finding out the fan static and total pressures, power input to the fan and total efficiency of the fan for various flow rates at the rated speed.",
+      "theory": "Mechanical Engineering Mine Automation & Virtual Reality Theory of Fan Rating Test The standard test set-up suitable for fans with both inlet and outlet ducts or with outlet duct only. In the case of fans with inlet duct only, the set-up would be slightly modified with the test duct on the inlet of the fan. For fans with no inlets and outlet ducts, the test setup incorporates a chamber, but this test is not usually necessary for mine fans since most mine fans are installed with inlet and outlet ducts. The test duct has a minimum length of 10 diameters and is connected to the outlet of the fan by a connecting piece whose sides should not converge at an angle greater than 0.26 rad (15°) or diverge at an angle exceeding 0.123 rad (7°). The diameter of the duct should be such that its cross-sectional area does not exceed that of the fan outlet by more than 12.5% nor should it be less than the cross sectional area at the fan outlet by more than 7.5%. The duct should be straight and of perfect shape. The tolerable limit of roundness for circular ducts at the traverse section is ±0.5% of the diameter and this limit should hold good for a distance of at least D/2 on either side of the traverse plane. An egg-crate straightener (figure 2) is used in the duct for straightening air flow. A diffuser cone (as shown by dotted lines in figure 1) at the outlet end of the duct may be used in order to approach more nearly free delivery conditions. The dotted line at the fan inlet indicates an inlet bell which may be used to simulate inlet duct condition. The friction loss in the inlet bell however is not considered in test calculations. Variation of quantity circulated by the fan is done",
+      "procedure": [
+        "At the traversing section in the duct plane the Pitot static tube with the nose at center, facing the air in the air stream",
+        "To the Pitot tube connect the Askania to measure velocity pressure, and inclined tube manometer to measure the static pressure. Level these two instruments and take their initial reading.",
+        "Make wattmeter connections and start the fan. Use the symmetrical conical throttle provided at the duct outlet to vary the quantity in the duct.",
+        "For each throttle bottle measure the Motor input power",
+        "Static and velocity pressures at the traverse section",
+        "Measure the L and D values; obtain wet and dry bulb temperatures and barometric pressures at the fan inlet. Obtain a representative of dry bulb temperature inside the duct."
+      ],
+      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/fan-rating-test/simulation/index.html",
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Theory of Fan Rating Test The objective of the experiment is the determination of fan characteristics such as finding out the fan static and total pressures, power input to the fan and total efficiency of the fan for various flow rates at the rated speed.",
+      "downloadedAt": "2026-12-12T07:56:57.662Z"
     }
   ]
 }

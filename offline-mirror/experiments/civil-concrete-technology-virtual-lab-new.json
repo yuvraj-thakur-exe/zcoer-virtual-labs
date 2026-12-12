@@ -8,80 +8,226 @@
       "name": "To determine the compressive strength of standard cement mortar cubes",
       "url": "https://ct-dei.vlabs.ac.in/exp/cement-mortar-cubes/",
       "extractedTitle": "Compressive strength of standard cement mortar cubes",
-      "summary": "Compressive strength of standard cement mortar cubes",
-      "downloadedAt": "2026-12-12T07:26:24.592Z"
+      "aim": "Civil Engineering Concrete Technology Lab Compressive strength of standard cement mortar cubes To determine the compressive strength of standard cement mortar cubes.",
+      "theory": "Civil Engineering Concrete Technology Lab Compressive strength of standard cement mortar cubes Introduction Compressive strength is one of the most essential mechanical properties of cement and represents the maximum compressive stress that a hardened cementitious material can withstand before failure. Since mortar and concrete are primarily subjected to compressive stresses in structural applications, the compressive strength of cement serves as a direct indicator of its quality, performance, and suitability for construction . This property is of great importance because it ascertains the quality of cement which is quite useful in building structures. With the increase in compressive strength of cement, properties such as flexural strength, abrasion resistance, durability, and impermeability also increase. Therefore, by performing the compressive strength test of cement we can determine different characteristics of cement. Hydration Chemistry and Strength Development When cement is mixed with water, a complex series of hydration reactions begins. These reactions gradually convert the cement compounds into hardened crystalline and gel-like products. The most significant hydration reactions contributing to strength development are: 1. Hydration of Tricalcium Silicate (C3S): 2C_{3}S + 6H_{2}O \\longrightarrow C\\text{-}S\\text{-}H + 3Ca(OH)_{2} 2. Hydration of Dicalcium Silicate (C2S): 2C_{2}S + 4H_{2}O \\longrightarrow C\\text{-}S\\text{-}H + Ca(OH)_{2} $C_{3}S$ : Tricalcium silicate $C_{2}S$ : Dicalcium silicate $C\\text{-}S\\text{-}H$ : Calcium Silicate Hydrate (C‑S‑H gel) $Ca(OH)_{2}$ : Calcium hydroxide $H_{2}O$ : Water The C‑S‑H gel formed during hydration is the primary",
+      "procedure": [
+        "• Click on trays containing sand to measure 3 part of sand sample.",
+        "• Click on tray containing cement to measure 1 part of cement sample.",
+        "• Click on the tray containing sand and cement samples to transfer the material into the tub.",
+        "• Click on the empty beaker to put it on the weighing balance.",
+        "• Click on tare button to tare the weighing balance.",
+        "• Click on the measuring cylinder and enter appropriate value of the amount of water to be added.",
+        "• Click on the beaker to add water to the cement-sand sample and mix it.",
+        "• Click on the trowel to pour the mortar in the cube.",
+        "• Click on the rammer to compact the mortar mix in the mould.",
+        "• Again, click on the trowel to pour the mortar in the cube mould."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/cement-mortar-cubes/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Compressive strength of standard cement mortar cubes To determine the compressive strength of standard cement mortar cubes.",
+      "downloadedAt": "2026-12-12T07:57:00.057Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__2",
       "name": "To determine the tensile strength of standard cement mortar briquettes",
       "url": "https://ct-dei.vlabs.ac.in/exp/tensile-strength/",
       "extractedTitle": "Tensile Strength test of Cement Mortar",
-      "summary": "Tensile Strength test of Cement Mortar",
-      "downloadedAt": "2026-12-12T07:26:24.650Z"
+      "aim": "Civil Engineering Concrete Technology Lab Tensile Strength test of Cement Mortar To determine the tensile strength of standard cement mortar briquettes",
+      "theory": "Civil Engineering Concrete Technology Lab Tensile Strength test of Cement Mortar Introduction Tensile strength is the ability of a cement mortar or hardened cementitious material to resist cracking or failure when subjected to tension. Although concrete and cement-based materials are primarily designed to withstand compressive loads, their tensile strength plays an important role in evaluating material cohesion, crack resistance, and overall structural performance. Tensile strength is also essential in estimating the behavior of concrete under: Temperature changes Dynamic loading Since tensile strength and compressive strength are closely related, the tensile strength test is used to supplement or estimate compressive behavior. Test Procedure and Mechanism In a tensile strength test, a standardized mortar briquette specimen is subjected to a uniaxial pulling force at a constant rate until failure. The specimen is gripped at one end and pulled with a constant strain rate. Behavior during testing: Elastic elongation phase – Initially, the specimen undergoes elastic deformation where stress is proportional to strain Progressive deformation – Beyond the elastic limit, microcracking begins Fracture – Eventually, the specimen fractures at its weakest cross-section Based on the applied load at failure, the ultimate tensile stress is calculated using the equation: $$\\sigma_t = \\frac{P_{\\max}}{A}$$ $\\sigma_t$ = Tensile strength (MPa or N/mm²) $P_{\\max}$ = Maximum load at failure (N) $A$ = Minimum cross-sectional area of briquette specimen (mm²) Objectives and Significance The main aim of the tensile test is to determine the following properties of the material: Modulus of",
+      "procedure": [
+        "• Click on the trowel to take the sand and cement in the ratio 3:1 by weight to make standard mortar.",
+        "• Click on Next to proceed.",
+        "• Click on the tray to pour it in the vessel and mix it.",
+        "• Weigh the empty flask by clicking on the beaker.",
+        "• Click on the tare button to set the weight to zero.",
+        "• Click on the measuring cylinder to measure the quantity of water that is 10% by weight of cement and sand mix.",
+        "• Click on the beaker to add water to the cement-sand mix.",
+        "• Click on the trowel to prepare the mortar mix.",
+        "• Click on the briquette mould to place it on bottom plate.",
+        "• Click on the brush to apply thin layer of oil."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/tensile-strength/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Tensile Strength test of Cement Mortar To determine the tensile strength of standard cement mortar briquettes",
+      "downloadedAt": "2026-12-12T07:56:59.856Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__3",
       "name": "To determine the heat of hydration of a given sample of cement",
       "url": "https://ct-dei.vlabs.ac.in/exp/heat-of-hydration/",
       "extractedTitle": "Heat of Hydration of Cement",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:24.887Z"
+      "aim": "Civil Engineering Concrete Technology Lab Heat of Hydration of Cement To determine the heat of hydration of a given sample of cement",
+      "theory": "Civil Engineering Concrete Technology Lab Heat of Hydration of Cement Introduction Cement alone, in its powdered state, does not possess any binding property. When water is added, a complex chemical reaction known as hydration begins. This reaction leads to the formation of compounds such as Calcium Silicate Hydrate (C-S-H gel) and Calcium Hydroxide (Ca(OH)₂) , which are responsible for strength development in hardened cement paste. Hydration is an exothermic reaction , meaning it liberates heat as it progresses. The heat released during this process is known as the heat of hydration . In small quantities, this heat dissipates harmlessly. However, in large concrete structures such as dams, bridge piers, or thick foundation slabs, excessive heat accumulation can lead to thermal cracking . These cracks weaken the concrete, reducing its durability and mechanical strength. This is why it is important to measure the heat of hydration and control it during construction. Chemical Basis of Heat Generation The heat evolved is associated with the hydration of the major compounds in cement. The simplified reactions are given below: 1. Hydration of Tricalcium Silicate (C₃S): 2C_3S + 6H_2O \\rightarrow C_3S_2H_3 ;(\\text{C-S-H gel}) + 3Ca(OH)_2 + \\text{Heat} 2. Hydration of Dicalcium Silicate (C₂S): 2C_2S + 4H_2O \\rightarrow C_3S_2H_3 ;(\\text{C-S-H gel}) + Ca(OH)_2 + \\text{Heat} 3. Hydration of Tricalcium Aluminate (C₃A): C_3A + 6H_2O \\rightarrow C_3AH_6 + \\text{Heat (rapid, high heat)} 4. Hydration of Tetracalcium Aluminoferrite (C₄AF): C_4AF + 10H_2O \\rightarrow C_3AH_6 + CFH + \\text{Heat} The heat of hydration is determined calorimetrically . A known quantity of cement is mixed with",
+      "procedure": [
+        "• Inspect the wax lining of the calorimeter carefully by clicking on it and ensure it is free from faults.",
+        "• Click on the dropper and measure 9.6 ± 0.1 ml of hydrofluoric acid and add it to the calorimeter .",
+        "• Place the crucible containing zinc oxide inside the muffle furnace.",
+        "• Click on the bottle and measure 388.0 ± 0.1 ml of 2.0 N nitric acid and add it into the calorimeter using a standard flask.",
+        "• Close the muffle furnace door securely.",
+        "• Click on the bottle of zinc oxide and weigh a sufficient quantity for about six determinations into a clean crucible.",
+        "• Click on the muffle furnace door to open it .",
+        "• Click on the crucible to place zinc oxide in the muffle furnace.",
+        "• Set the temperature to 900–950 °C and ignite zinc oxide for one hour by clicking in the green button.",
+        "• After ignition, remove the crucible with zinc oxide from the furnace by clicking on the furnance door."
+      ],
+      "simulationUrl": "",
+      "summary": "Civil Engineering Concrete Technology Lab Heat of Hydration of Cement To determine the heat of hydration of a given sample of cement",
+      "downloadedAt": "2026-12-12T07:57:01.966Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__4",
       "name": "To determine the chemical composition of a given sample of cement",
       "url": "https://ct-dei.vlabs.ac.in/exp/chemical-composition/",
       "extractedTitle": "Chemical composition of cement",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:24.649Z"
+      "aim": "Civil Engineering Concrete Technology Lab Chemical composition of cement To determine the chemical composition of a given sample of cement",
+      "theory": "Civil Engineering Concrete Technology Lab Chemical composition of cement Introduction Cement is a key ingredient in the construction industry due to its ability to bind materials together, contributing to the strength and durability of concrete structures. Its primary chemical components include calcium, silicon, aluminum, iron, and other minor elements. The determination of these components provides essential information about the cement's quality, which affects its performance in construction applications. The chemical composition of cement directly influences critical properties such as strength, workability, setting time, and durability. Cement Composition and the Importance of Each Oxide Cement is a complex mixture of various compounds primarily composed of oxides that undergo intricate chemical transformations during hydration. Understanding these oxides and their reactions is fundamental to predicting and controlling cement performance. The following is a comprehensive description of each major oxide, its hydration mechanisms, and associated chemical reactions: 1. Calcium Oxide (CaO) Most abundant oxide in cement (typically 60--67% by mass). Reacts exothermically with water to form calcium hydroxide, which then participates in the formation of calcium silicate hydrates (C-S-H), the primary binding phase. Primary contributor to strength development through C-S-H gel formation. Excess free CaO (free lime) may lead to delayed expansive reactions, causing cracking and affecting long-term durability. The $\\text{CaO/SiO}_2$ ratio is a critical parameter in determining cement reactivity and strength characteristics. Key Reactions: Hydration of CaO: \\text{CaO} +",
+      "procedure": [
+        "Step 1: Click on the trowel to transfer cement onto the crucible.",
+        "Step 2: Click on the towel to weigh 1 gram of cement accurately using an analytical balance.",
+        "Step 3: Click on the crucible to transfer the cement sample to a beaker.",
+        "Step 4: Click on the HCl bottle to add 20 mL of dilute hydrochloric acid (HCl) to the beaker.",
+        "Step 5: Click on the beaker to heat the solution gently.",
+        "Step 6: Click on the Funnel to filter the solution to remove any undissolved particles.",
+        "Step 7: Click on the measuring cylinder to transfer the filtered solution to a clean container for further analysis.",
+        "• Click on the link to perform the test of Determination of Calcium Oxide.",
+        "Step 1: • Click on the pipette to add ammonium hydroxide (NH₄OH) dropwise to the filtrate until The solution is slightly alkaline (pH approximately 8–9).",
+        "Step 2: • Click on the measuring cylinder to add 10 mL of ammonium oxalate ((NH₄)₂C₂O₄) solution to precipitate calcium oxalate."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/chemical-composition/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Chemical composition of cement To determine the chemical composition of a given sample of cement",
+      "downloadedAt": "2026-12-12T07:57:00.108Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__5",
       "name": "To determine the soundness of the given sample of cement",
       "url": "https://ct-dei.vlabs.ac.in/exp/soundness-cement/",
       "extractedTitle": "Soundness of Cement",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:24.652Z"
+      "aim": "Civil Engineering Concrete Technology Lab Soundness of Cement To determine the soundness of a given sample of cement.",
+      "theory": "Civil Engineering Concrete Technology Lab Soundness of Cement Introduction Soundness of cement is defined as the property by virtue of which a cement paste maintains its volume stability and does not undergo any appreciable expansion after the setting and hardening process has been completed. It represents the ability of cement to resist volume changes that could lead to disruption of the hardened cement paste. The soundness test is critically important because unsound cement can cause: Development of cracks and fissures in hardened concrete Distortion and disruption of the set and hardened mass Disintegration of concrete structures Entry points for water and atmospheric gases (CO₂, SO₃) which are injurious to embedded reinforcement Severe compromise of structural durability and serviceability Potential structural failures over time Causes of Unsoundness Unsoundness in cement primarily results from: a) Excess Free Lime (CaO) When limestone is insufficiently burnt during clinker formation, unreacted free lime remains. This free lime hydrates very slowly after the cement has hardened, causing expansion. Chemical reaction: \\text{CaO} + H_2O \\rightarrow \\text{Ca(OH)}_2 + \\text{Heat} This delayed hydration is accompanied by significant volume increase (approximately 98% expansion). b) Excess Magnesia (MgO) Similar to free lime, excess magnesia hydrates slowly after hardening: \\text{MgO} + H_2O \\rightarrow \\text{Mg(OH)}_2 The permissible limit of MgO in cement is typically 5–6% by mass. c) Excess Calcium Sulphate (Gypsum) Added as a retarder during grinding, excess gypsum can react with tricalcium aluminate (C₃A) to form ettringite, causing expansion. Testing Principle Since",
+      "procedure": [
+        "• Click on the weighing plate to place it on the weighing machine. • Click on tare to set the reading to zero. • Using a spatula, accurately weigh 200 g of cement. • Click on Next to proceed.",
+        "• Click on the beaker to place it on the weighing machine. • Click on the Tare button to measure its weight. • Click on the measuring cylinder and weigh water equal to 0.78P × weight of cement. • After measuring the required quantity of water, click on Next.",
+        "• Click on the beaker to add water to the cement. • Click on the spatula and mix thoroughly to obtain a uniform and homogeneous paste. • After proper mixing, click on Next.",
+        "• Click on the Le Chatelier’s apparatus to immerse the complete assembly in the water tank. • After 24 hours, click on the apparatus to remove it from the water. • Click on the scale to measure the distance between the two indicator points of the mould. • Click on Next.",
+        "• Click on the setup to place the mould assembly into boiling water. • After boiling, click on the scale and measure the distance between the two indicator points again.",
+        "Finally, click on Post Test to evaluate your understanding of the experiment."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/soundness-cement/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Soundness of Cement To determine the soundness of a given sample of cement.",
+      "downloadedAt": "2026-12-12T07:56:59.877Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__6",
       "name": "To determine the soundness of the fine and coarse aggregate",
       "url": "https://ct-dei.vlabs.ac.in/exp/soundness-aggregate/",
       "extractedTitle": "Soundness test of aggregates",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:24.733Z"
+      "aim": "Civil Engineering Concrete Technology Lab Soundness test of aggregates To determine the soundness of fine and coarse aggregate.",
+      "theory": "Civil Engineering Concrete Technology Lab Soundness test of aggregates Introduction Soundness is the property of aggregates to resist excessive volume changes and disintegration when subjected to weathering conditions. This test determines the resistance to disintegration of aggregates caused by saturated solutions of sodium sulphate or magnesium sulphate. It furnishes information helpful in judging soundness when service records are not available. The test simulates weathering action through salt crystallization in aggregate pores: Process Steps Salt Penetration : Saturated sulfate solution penetrates aggregate pores during immersion Crystallization : During drying (105–110 °C), salt crystals form within pores Expansion : Upon re-immersion, salt crystals rehydrate and expand, creating internal pressure Disintegration : Repeated cycles cause cracking, splitting, and breakdown of weak aggregates Simulated Conditions This process simulates: Freezing and thawing cycles Wet-dry cycles Marine environment exposure Chemical attack from sulfate-bearing soils Individual Fraction Loss \\text{Percentage Loss} = \\frac{W_1 - W_2}{W_1} \\times 100 $W_1$ = Initial weight of fraction before test (g) $W_2$ = Final weight retained on specified sieve after test (g) Weighted Average Loss \\text{Weighted Average Loss} = \\frac{\\sum (P_i \\times L_i)}{100} $P_i$ = Percentage of each size fraction in original sample $L_i$ = Percentage loss of that size fraction Interpretation Lower percentage loss values indicate better soundness and greater resistance to weathering conditions. Specifications typically limit the weighted average loss to acceptable thresholds based on aggregate type and intended",
+      "procedure": [
+        "• Click on the link for the test of the coarse aggregate",
+        "• Click Assemble to arrange the sieves in descending order with pan at the bottom.",
+        "• Click the Tray to pour aggregates into the sieve stack.",
+        "• Click the Sieve stack to place it on the shaker.",
+        "• Click ON to start the sieve shaker and wait for the shaking to complete.",
+        "• Click on the lock to take out the sieve stack from the shaker.",
+        "• Click on the stack to remove the sieves from the stack.",
+        "• Click the Pan to place it on the weighing balance and tare it.",
+        "• Click on the sieves to pour the aggregate into the pan one by one and note the values.",
+        "• Click on the empty pan to place it on the weighing balance."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/soundness-aggregate/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Soundness test of aggregates To determine the soundness of fine and coarse aggregate.",
+      "downloadedAt": "2026-12-12T07:56:59.939Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__7",
       "name": "To determine bulking of a given sample of fine aggregate",
       "url": "https://ct-dei.vlabs.ac.in/exp/bulking-fine-aggregate/",
       "extractedTitle": "Bulking of Fine Aggregate",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:24.762Z"
+      "aim": "Civil Engineering Concrete Technology Lab Bulking of Fine Aggregate To determine bulking of a given sample of fine aggregate",
+      "theory": "Civil Engineering Concrete Technology Lab Bulking of Fine Aggregate Introduction Bulking of Fine Aggregate (sand) is a phenomenon in which the volume of sand increases when some amount of moisture is added to it. It depends upon the particle type, size and the amount of water content. When fine aggregates are damp or contain excess moisture, they tend to adhere to each other and increase in volume. This phenomenon can lead to inaccurate measurements and proportions in concrete mixtures if not accounted for. Finer is the sand, more will be the bulkage. The extent of bulking can vary depending on factors like the grading of the sand and the amount of moisture present. Maximum bulking occurs at moisture content of 4–6%, beyond which the bulking effect gradually decreases. When sand becomes completely saturated (inundated with water), the volume returns to its original dry volume as water fills all the voids between particles. This principle forms the basis of bulking determination tests. Practical Application To account for bulking in construction practices, engineers and concrete mix designers often adjust the proportions of fine aggregate in the mix based on its moisture content. This adjustment ensures that the correct volume of dry sand is used in the concrete mixture, preventing potential issues such as reduced concrete strength and workability. The measured volume of damp sand must be increased by the percentage bulking value to obtain the correct quantity of sand as per the nominal mix design (based on dry sand). The formula for calculating the bulking of sand is: 1. Percentage bulking of sand: \\text{Percentage bulking of sand} = \\frac{(H - H')}{H'} \\times 100 $H$ =",
+      "procedure": [
+        "• Click the Next button to begin the experiment.",
+        "• Click on the measuring cylinder.",
+        "• Click on the funnel placed over the cylinder. • Click on the sand container to fill sand into the cylinder.",
+        "• Click Next to proceed.",
+        "• Click on the scale/ruler to lift it.",
+        "• Click on the top surface of the sand to level it.",
+        "• Click Next to arrange the setup for pouring.",
+        "• Click on the measuring cylinder to pour sand into the beaker.",
+        "• Click on the water source to fill water into the measuring cylinder.",
+        "• Click on the beaker to move it to the correct position."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/bulking-fine-aggregate/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Bulking of Fine Aggregate To determine bulking of a given sample of fine aggregate",
+      "downloadedAt": "2026-12-12T07:56:59.926Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__8",
       "name": "To determine the flakiness index of the coarse aggregate",
       "url": "https://ct-dei.vlabs.ac.in/exp/flakiness-index/",
       "extractedTitle": "Flakiness Index",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:25.000Z"
+      "aim": "Civil Engineering Concrete Technology Lab Flakiness Index To determine the flakiness index of coarse aggregate",
+      "theory": "Civil Engineering Concrete Technology Lab Flakiness Index The flakiness index of aggregate is defined as the percentage by weight of the particles of aggregate whose least dimension (thickness) is less than 0.6 of their mean dimensions. Flakiness is a shape property of aggregates that directly influences their performance in concrete and pavement construction. Flaky particles are those aggregate pieces in which the thickness (smallest dimension) is substantially less than the width and length. When the minimum dimension is less than three-fifths (0.6 times) of the mean dimension, the particle is classified as flaky and considered undesirable for construction purposes. The flakiness test identifies problematic particle shapes through dimensional assessment: 1. Shape Assessment Aggregates are separated into size fractions based on their nominal dimensions determined by sieving through standard IS sieves. 2. Mean Dimension Calculation For each size fraction, the mean dimension is calculated as the average of the two sieve sizes between which particles are retained. This represents the characteristic size of particles in that fraction. 3. Critical Thickness Determination The gauge thickness (critical dimension) is established as 0.6 times the mean dimension. This 60% ratio represents the threshold below which particles are considered unacceptably flat. 4. Dimensional Gauging Each particle is tested by attempting to pass it through a slot of width equal to the critical thickness, with the particle oriented so its minimum dimension is perpendicular to the slot. Particles that pass through are classified as flaky. 5. Quantification The mass of flaky particles is expressed as a",
+      "procedure": [
+        "• Click on the tray to place the tray on the weighing balance.",
+        "• Click on the tare button to zero the weighing balance.",
+        "• Click on the tray again to measure the weight of the coarse aggregate sample.",
+        "• Click on the assemble button to assemble the sieves in descending order with the largest aperture sieve at the top and the smallest at the bottom. Place a pan at the bottom.",
+        "• Click on the aggregate to pour the aggregates into the sieve stack.",
+        "• Click on the lid to cover the sieve stack.",
+        "• Click on the sieve stack to place it on the sieve shaker.",
+        "• Click on the sieve shaker button to start shaking and wait for some time.",
+        "• Click on the holding rod to secure the sieve stack and remove it from the shaker.",
+        "• Click on the sieve stack and note down the aggregates retained on each sieve."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/flakiness-index/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Flakiness Index To determine the flakiness index of coarse aggregate",
+      "downloadedAt": "2026-12-12T07:56:59.978Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__9",
       "name": "To determine the elongation index of the coarse aggregate",
       "url": "https://ct-dei.vlabs.ac.in/exp/elongation-index/",
       "extractedTitle": "Elongation Index of the Coarse Aggregate",
-      "summary": "Elongation Index of the Coarse Aggregate",
-      "downloadedAt": "2026-12-12T07:26:24.672Z"
+      "aim": "Civil Engineering Concrete Technology Lab Elongation Index of the Coarse Aggregate To determine the elongation index of the coarse aggregate",
+      "theory": "Civil Engineering Concrete Technology Lab Elongation Index of the Coarse Aggregate Introduction The elongation index of an aggregate is the percentage by weight of particles whose greatest dimension (length) is greater than 1.8 times their mean dimension. It quantifies the proportion of needle-shaped or elongated particles in coarse aggregate samples. The test evaluates particle shape through dimensional comparison: 1. Dimensional Analysis Mean dimension represents average particle size for each sieve fraction Calculated as: Mean Dimension = (Passing Sieve + Retaining Sieve) ÷ 2 Critical length threshold = 1.8 × Mean Dimension 2. Elongation Criterion Particles with Length > 1.8 × Mean Dimension classified as elongated Represents significant deviation from equidimensional geometry Factor of 1.8 based on empirical studies correlating shape with performance 3. Mechanical Gauging Length gauge slots sized at 1.8 times mean dimension for each fraction Elongated particles cannot pass through corresponding slot when longest dimension oriented along slot length Non-elongated particles pass freely regardless of orientation 4. Physical Implications This assessment identifies particles that: Create bridging and arching during compaction Exhibit poor interlocking characteristics Require excessive matrix material for coating Demonstrate preferential fracture planes Reduce aggregate packing efficiency by 10–20% 1. Individual Fraction Elongation Index \\text{Elongation Index of Fraction} = \\frac{W_e}{W_t} \\times 100 $W_e$ = Weight of elongated particles retained on gauge (g) $W_t$ = Total weight of fraction tested (g) 2. Overall Elongation Index \\text{Overall Elongation Index} =",
+      "procedure": [
+        "• Click on the tray to place it on the weighing balance.",
+        "• Click the \"TARE\" button to zero the balance .",
+        "• Click on the coarse aggregate sample to measure its weight .",
+        "• Click the \"Next Step\" button.",
+        "• Click on the Assemble button to assemble sieves in descending order.",
+        "• Click on the aggregate sample to pour into the sieve stack .",
+        "• Click on the lid to cover the sieve stack",
+        "• Click on the sieve shaker to place it on the sieve shaker.",
+        "• Click on the Tare button to start shaking.",
+        "• Click on the lid to remove sieve from the shaker."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/elongation-index/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Elongation Index of the Coarse Aggregate To determine the elongation index of the coarse aggregate",
+      "downloadedAt": "2026-12-12T07:57:00.503Z"
     },
     {
       "id": "civil-concrete-technology-virtual-lab-new__10",
       "name": "To determine the angularity number of coarse aggregate",
       "url": "https://ct-dei.vlabs.ac.in/exp/angularity-number/",
       "extractedTitle": "Angularity Number of Coarse Aggregate",
-      "summary": "Angularity Number of Coarse Aggregate",
-      "downloadedAt": "2026-12-12T07:26:24.731Z"
+      "aim": "Civil Engineering Concrete Technology Lab Angularity Number of Coarse Aggregate To determine the angularity number of coarse aggregate",
+      "theory": "Civil Engineering Concrete Technology Lab Angularity Number of Coarse Aggregate Introduction The angularity number of an aggregate is defined as the amount by which the percentage of voids exceeds 33 after compacting the aggregate. Angularity refers to the lack of roundness of aggregate. This test is very important to conduct since it determines the shape of aggregates. More the angularity number, the better the interlocking and inter friction, therefore better structural stability. Angular aggregate is widely used in bituminous construction and flexible pavement because it provides a strong bond and good interlocking. These aggregates require more cement paste due to the presence of large number of voids. The angularity number shall be calculated by using the formula. From the solids: \\text{Angularity Number} = 67 - \\frac{100 \\times W}{C \\times G_a} $W$ = mean weight of aggregate in the cylinder (g) $C$ = weight of water required to fill the cylinder (g) $G_a$ = specific gravity of aggregate From the voids: \\text{Angularity Number} = \\frac{\\text{Volume of water added}}{\\text{Total volume of cylinder}} - 33",
+      "procedure": [
+        "• Click on the metal cylinder to place it on the weighing balance.",
+        "• Click TARE button to zero the reading",
+        "• Click on the metal cylinder to remove it from the weighing balance .",
+        "• Click NEXT to proceed",
+        "• Click on beaker to pour water into the metal cylinder carefully.",
+        "• Click on cylinder to note down the volume of water filled inside.",
+        "• Click on tray to place it on the balance.",
+        "• Click TARE button again to zero the balance.",
+        "• Click on tray to take sufficient quantity of aggregates and weigh them.",
+        "• Click on \"assemble\" to arrange sieves in descending order with largest aperture at top and pan at bottom."
+      ],
+      "simulationUrl": "https://ct-dei.vlabs.ac.in/exp/angularity-number/simulation/index.html",
+      "summary": "Civil Engineering Concrete Technology Lab Angularity Number of Coarse Aggregate To determine the angularity number of coarse aggregate",
+      "downloadedAt": "2026-12-12T07:57:00.018Z"
     }
   ]
 }

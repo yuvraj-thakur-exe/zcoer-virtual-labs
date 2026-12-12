@@ -8,80 +8,240 @@
       "name": "Types of oscillators: simple harmonic, damped and forced",
       "url": "https://woq-dei.vlabs.ac.in/exp/types-of-oscillators/",
       "extractedTitle": "Types of Oscillators: Simple Harmonic, Damped and Forced Oscillators",
-      "summary": "Types of Oscillators: Simple Harmonic, Damped and Forced Oscillators To study the types of oscillators: Simple harmonic, Damped and Forced oscillators.",
-      "downloadedAt": "2026-12-12T07:26:44.904Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Types of Oscillators: Simple Harmonic, Damped and Forced Oscillators To study the types of oscillators: Simple harmonic, Damped and Forced oscillators.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Types of Oscillators: Simple Harmonic, Damped and Forced Oscillators Simple harmonic oscillators exhibit periodic motion with constant amplitude, while damped and forced types introduce energy loss or external driving forces. Simple Harmonic Motion Simple harmonic motion (SHM) is a type of oscillating motion. A pendulum or an object hanging from a spring will oscillate harmonically when there is a small deviation from its equilibrium or rest state. A restoring force proportionate to x is created when slight displacement x occurs from the equilibrium position. This force always acts in the opposite direction of the displacement, towards the equilibrium position. F = − kx (1) where k is the spring constant (force constant). This motion is used to model many physical systems in the real world where a mass oscillates about an equilibrium position. Simple Pendulum A simple pendulum consists of a point mass (bob) suspended from a fixed support by a light, inextensible string of length L, free to oscillate in a vertical plane. Mass Attached to a Spring A mass attached to a spring fixed to a rigid wall executes SHM when displaced from equilibrium. Oscillations of a Liquid Column in a U-Tube The motion of an oscillating liquid column in a U-tube is SHM with time period: T = 2π √ h / g where h is the height of the liquid column in one arm at the equilibrium position of the liquid and g is the acceleration due to gravity. Therefore, the time period T is independent of the density of the liquid. LC Oscillator Another example is that of an LC electrical circuit — an inductance L connected across a capacitance C",
+      "procedure": [
+        "Step 1: Set the damping factor (b) = 0.",
+        "Step 2: Set v 0 = 0 m/s.",
+        "Step 3: Drag the ball to the maximum starting position, say x 0 = 10.0 m, and click the play animation button.",
+        "Step 4: Observe the position graph as shown in Fig. 1 and wait until the animation ends.",
+        "Step 5: To get the position and velocity graph as shown in Fig. 2, tick the velocity checkbox (V).",
+        "Step 1: Reset the simulation.",
+        "Step 2: Set v 0 = 0 m/sec.",
+        "Step 3: Change the damping factor (b) (for example, b = 0.5, 2.83 or 3).",
+        "Step 4: Drag the ball to the maximum initial position, say x 0 = 10.0 m and click the play button.",
+        "Step 5: Perform the experiment for three different values of the damping factor (b = 0.5, 2.83 and 3), resetting the simulation for each case.",
+        "Step 6: Repeat the entire procedure as done previously.",
+        "Case 1: Under-Damping"
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/types-of-oscillators/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Types of Oscillators: Simple Harmonic, Damped and Forced Oscillators To study the types of oscillators: Simple harmonic, Damped and Forced oscillators.",
+      "downloadedAt": "2026-12-12T07:57:25.363Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__2",
       "name": "Wave nature of light with Young’s double-slit experiment",
       "url": "https://woq-dei.vlabs.ac.in/exp/wave-nature-of-light/",
       "extractedTitle": "Wave Nature of Light with Young’s Double-Slit Experiment",
-      "summary": "Wave Nature of Light with Young’s Double-Slit Experiment To study the wave nature of light with Young's double slit experiment.",
-      "downloadedAt": "2026-12-12T07:26:44.666Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Wave Nature of Light with Young’s Double-Slit Experiment To study the wave nature of light with Young's double slit experiment.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Wave Nature of Light with Young’s Double-Slit Experiment A wave is a disturbance that propagates through space or a medium, transferring energy from one point to another without transporting matter. Example: When we make a sharp needle vibrate in a calm pool of water, a circular pattern spreads out from the point of impact. The vibrating needle creates a disturbance that propagates outwards. In this propagation, the water molecules do not move; instead, they move in nearly circular orbits about an equilibrium position. Once the disturbance has passed a certain region, every drop of water is left at its original position. Fig. 1. Ray diagram of Young's Double Slit interference. 2. Nature of Light Light exhibits wave-particle duality , meaning it behaves both as a wave and as a particle under different experimental conditions. (a) Particle Nature of Light A particle is a discrete portion of matter. We refer to light particles as photons because of their particle nature. In the 17th century, Sir Isaac Newton proposed the corpuscular theory of light , suggesting that light consists of a stream of particles. He supported this idea because when he used a prism to split sunlight into different colours, the periphery of the shadows created was extremely sharp and clear. (b) Wave Nature of Light A wave is a periodic disturbance that propagates through space or a medium, transferring energy without transporting matter. The wave nature of light states that light is a particular kind of electromagnetic wave . Humans can detect only a small portion of the electromagnetic spectrum, known as visible light . The",
+      "procedure": [
+        "Step 1: Set some value for D (distance from slits to the screen).",
+        "Step 2: Set value for d (distance between the slits).",
+        "Step 3: Set value for λ (wavelength) to observe β (fringe width).",
+        "Study the graph to understand fringe width, which is given by:",
+        "Set some value for D (distance from slits to the screen).",
+        "Set value of d (distance between the slits).",
+        "Set the value of λ or λ t (theoretical wavelength).",
+        "Measure the value of fringe width ( β ) from the scale on the screen.",
+        "Repeat the experiment 5–6 times; each time calculate the corresponding value of λ c using λ c = β·d / D .",
+        "Obtain the mean calculated value λ c .",
+        "Verify the values of λ c and λ t , and thereby calculate the percentage error.",
+        "Where: λ c = Measured value of wavelength. λ t = Theoretical value of wavelength."
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/wave-nature-of-light/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Wave Nature of Light with Young’s Double-Slit Experiment To study the wave nature of light with Young's double slit experiment.",
+      "downloadedAt": "2026-12-12T07:57:25.597Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__3",
       "name": "Fraunhofer diffraction from a single-slit and a circular aperture",
       "url": "https://woq-dei.vlabs.ac.in/exp/fraunhofer-diffraction/",
       "extractedTitle": "Fraunhofer Diffraction using Single-Slit and Circular Aperture",
-      "summary": "Fraunhofer Diffraction using Single-Slit and Circular Aperture To study Fraunhofer diffraction from a single slit and a circular aperture.",
-      "downloadedAt": "2026-12-12T07:26:44.676Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Fraunhofer Diffraction using Single-Slit and Circular Aperture To study Fraunhofer diffraction from a single slit and a circular aperture.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Fraunhofer Diffraction using Single-Slit and Circular Aperture Light exhibits both wave-like and particle-like properties. One important consequence of its wave nature is diffraction — a phenomenon in which light bends slightly and spreads when it passes around the edges of an object or through a small aperture. In Fraunhofer diffraction , both the source and the screen are at an infinite distance from the obstacle. As a result, the incident wavefront is plane. Fraunhofer diffraction is a specific type of diffraction that occurs when parallel light waves usually from a very distant source — pass through a narrow slit or diffracting object. The resulting pattern is observed on a screen at a far distance from the aperture, or at the focal plane of a converging lens. This far-field condition for a well-defined and stable diffraction pattern. Let a parallel beam of monochromatic light of wavelength λ be incident normally upon a narrow slit AB of width d. After passing through the slit, the light gets diffracted and spreads out as shown in Fig. 1. If a converging lens L is placed in the path of the diffracted beam, a real image of the diffraction pattern is formed on the screen SS′ at its focal plane. Fig. 1 — Fraunhofer Diffraction through a Single Slit Path Difference and Phase Difference The path difference between rays from opposite edges of the slit is: BD = AB sinθ = d sinθ …(1) The corresponding phase difference is: ϕ = (2π / λ) · d sinθ …(2) Resultant Amplitude Consider the width AB of the slit divided into n equal parts. Each part acts as an elementary source. The amplitude of vibration at point",
+      "procedure": [
+        "Step 1: Set the value of the wavelength (λ), angle (θ), and width of the slit (d) using the controls provided in the simulation.",
+        "Step 2: Click on either Diffraction Pattern or Intensity Profile to choose the display mode.",
+        "Step 3: When clicking on Diffraction Pattern , the pattern appearing on the screen is due to the single-slit aperture, as shown in Fig. 2.",
+        "Fig. 2 — Diffraction Pattern due to Single-Slit Aperture",
+        "Step 4: If Intensity Profile is clicked, the pattern observed is as shown in Fig. 3. When k is set to 1, it will display two intensity profiles (one on each side of the central maximum).",
+        "Fig. 3 — Intensity Profile due to Single-Slit Aperture",
+        "Step 5: Change the wavelength (λ) and the slit width (d) to observe different pattern formations. This provides an understanding of how the pattern varies with these parameters.",
+        "Step 6: Take 5–10 readings for different parameter values and record them in Table 1 and Table 2 below.",
+        "Fixed: Wavelength λ = 600 nm Formula: d sinθ = kλ ⟹ θ = arcsin(kλ / d)",
+        "Fixed: Slit width d = 1000 nm, Wavelength λ = 600 nm Formula: I/I₀ = (sinα / α)², where α = πd sinθ / λ"
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/fraunhofer-diffraction/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Fraunhofer Diffraction using Single-Slit and Circular Aperture To study Fraunhofer diffraction from a single slit and a circular aperture.",
+      "downloadedAt": "2026-12-12T07:57:25.139Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__4",
       "name": "Measurement of wavelength of a laser (He-Ne) light using single-slit diffraction",
       "url": "https://woq-dei.vlabs.ac.in/exp/measurement-of-wavelength/",
       "extractedTitle": "Measurement of Wavelength of a Laser (He-Ne) Light using Single-Slit Diffraction",
-      "summary": "Measurement of Wavelength of a Laser (He-Ne) Light using Single-Slit Diffraction To measure the wavelength of a laser (He-Ne) light using single-slit diffraction.",
-      "downloadedAt": "2026-12-12T07:26:44.726Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Measurement of Wavelength of a Laser (He-Ne) Light using Single-Slit Diffraction To measure the wavelength of a laser (He-Ne) light using single-slit diffraction.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Measurement of Wavelength of a Laser (He-Ne) Light using Single-Slit Diffraction Light exhibits wave nature, and one important consequence of this is diffraction — the bending and spreading of light when it passes through a narrow aperture. When a monochromatic source such as a He–Ne laser passes through a single narrow slit, a characteristic diffraction pattern is formed on a screen. The He–Ne laser emits nearly monochromatic red light of wavelength approximately 632.8 nm , making it ideal for diffraction experiments because it produces sharp and well-defined patterns. Let a parallel beam of monochromatic light of wavelength λ be incident normally upon a narrow slit AB of width d , where it gets diffracted as shown in Fig. 1. If a lens L is placed in the path of the diffracted beam, a real image of the diffraction pattern is formed on the screen SS′ in the focal plane of the lens. Fig. 1: Single-slit Fraunhofer diffraction setup Path Difference: BD = AB sinθ = d sinθ … (1) The corresponding phase difference: φ = (2π / λ) × path difference = (2π / λ) × d sinθ … (2) Now, consider the width AB of the slit divided into n equal parts. Each part forms an elementary source. The amplitude of vibration at P 0 due to the wave from each part will be the same, and the phase difference of waves from any two consecutive parts is: e = (1/n) × (2π / λ) × d sinθ Hence, the resultant amplitude at P 0 is given by: A = [ a × sin(ne/2) ] / sin(e/2) … (3) Since the magnitude of intensity at any point in the focal plane of the lens is a function of a and θ , we obtain a series of maxima and minima. Condition for a",
+      "procedure": [
+        "d — width of the slit",
+        "θ — angle of observation at k th minimum",
+        "k — order of minima (k = 1 for first-order minimum)",
+        "λ — wavelength to be calculated"
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/measurement-of-wavelength/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Measurement of Wavelength of a Laser (He-Ne) Light using Single-Slit Diffraction To measure the wavelength of a laser (He-Ne) light using single-slit diffraction.",
+      "downloadedAt": "2026-12-12T07:57:25.504Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__5",
       "name": "Quantum nature of light with Young’s double slit experiment",
       "url": "https://woq-dei.vlabs.ac.in/exp/youngs-double-slit-quantum/",
       "extractedTitle": "Quantum Nature of Light with Young’s Double-Slit Experiment",
-      "summary": "Quantum Nature of Light with Young’s Double-Slit Experiment To study the behaviour of classical particles, classical waves, and quantum objects towards the double slit by using the following three physical models: To observe how particles passing through a narrow opening form a spread-out pattern, illustrating the idea of diffraction in a classical context. To investigate how water waves passing through two slits interfere to form a pattern of alternating constructive and destructive interference. To explore how quantum particles such as electrons or photons exhibit wave–particle duality and reproduce interference patterns—even when fired one",
-      "downloadedAt": "2026-12-12T07:26:44.992Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Nature of Light with Young’s Double-Slit Experiment To study the behaviour of classical particles, classical waves, and quantum objects towards the double slit by using the following three physical models: 1. Double-Slit Diffraction (Classical Particles: Sand) To observe how particles passing through a narrow opening form a spread-out pattern, illustrating the idea of diffraction in a classical context. 2. Double-Slit (Young's) Interference (Classical Wave: Water) To investigate how water waves passing through two slits interfere to form a pattern of alternating constructive and destructive interference. 3. Quantum Interpretation (Quantum Object: Electron or Photon) To explore how quantum particles such as electrons or photons exhibit wave–particle duality an",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Nature of Light with Young’s Double-Slit Experiment Wave Nature of Light Light exhibits a dual nature — it behaves both as: Particle (photon) Wave (electromagnetic wave) When light interacts with obstacles or openings comparable to its wavelength ( λ ), it bends around the edges. This phenomenon is known as diffraction . Fig. 1 Diffraction Pattern by Single-Slit Phenomena explained through the wave nature of light: Interference Polarization 1. Single-Slit Diffraction When monochromatic light passes through a narrow slit of width a , it spreads out and forms a diffraction pattern on the screen. (i) Condition for Minima (Dark Fringes) a · sinθ = mλ (m = ±1, ±2, ±3, …) — (1) a → slit width λ → wavelength of light θ → angular position of minima m → diffraction order (ii) Linear Fringe Position on Screen If the screen is at distance D from the slit: y = mλD / a — (2) (iii) Key Observations Central maximum: Brightest and twice as wide as other maxima. Side maxima: Much weaker and decrease in intensity. Higher-order maxima: Spread further apart as m increases. Effect of Slit/Wavelength: Narrower slit → wider diffraction pattern. Longer wavelength → greater spreading. Note: This experiment demonstrates the wave nature of light. 2. Double-Slit Interference (Young's Experiment) When coherent light passes through two slits separated by distance d , the waves overlap and interfere. Fig. 2 Young's double slit interference 1. Fringe Width β = λx / d — (3) β → fringe width λ → wavelength x → screen distance d → distance between slits 2. Interference Pattern Bright Fringes (Constructive Interference) Δ",
+      "procedure": [
+        "Begin the Experiment: Select \"Experiment 1: Classical Particles – Sand\".",
+        "Observe the Setup: A sand container at the top.",
+        "Two slits ( Slit 1 and Slit 2 ).",
+        "A screen at the bottom.",
+        "Action: Click Start Sand Flow .",
+        "Observation: Sand begins to fall through both slits.",
+        "Watch: Observe how the sand accumulates on the screen.",
+        "Analyze: Click Show Graph to view the Intensity Distribution Graph. You will see two hump-shaped distributions .",
+        "There are no interference fringes because sand behaves like classical particles.",
+        "Controls: Click Stop Sand Flow to end.",
+        "Click Reset Simulation to run again.",
+        "Begin the Experiment: Select \"Experiment 2: Classical Wave – Water\"."
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/youngs-double-slit-quantum/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Nature of Light with Young’s Double-Slit Experiment To study the behaviour of classical particles, classical waves, and quantum objects towards the double slit by using the following three physical models: 1. Double-Slit Diffraction (Classical Particles: Sand) To observe how particles passing through a narrow opening form a spread-out pattern, illustrating the idea of diffraction in a classical context. 2. Double-Slit (Young's) Interference (Classical Wave: Water) To investigate how water waves passing through two slits interfere to form a pattern of alternating ",
+      "downloadedAt": "2026-12-12T07:57:25.505Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__6",
       "name": "Quantum mechanics of a particle in a potential well",
       "url": "https://woq-dei.vlabs.ac.in/exp/potential-well/",
       "extractedTitle": "Quantum Mechanics of a Particle in a Potential Well",
-      "summary": "Quantum Mechanics of a Particle in a Potential Well To study Quantum Mechanics of Particle in a Potential Well.",
-      "downloadedAt": "2026-12-12T07:26:44.727Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of a Particle in a Potential Well To study Quantum Mechanics of Particle in a Potential Well.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of a Particle in a Potential Well Theory: 1D Particle in a Box (Infinite Potential Well) In quantum mechanics, the behavior of particles confined to a one-dimensional box can be analyzed using the Schrödinger equation. This experiment provides an interactive visual simulation of a particle's wavefunction in a 1D infinite potential well using the time-dependent Schrödinger equation. Introduction The \"particle in a box\" model is one of the fundamental problems in quantum mechanics. It describes a particle that is free to move within a region of space (the \"box\") but is completely confined by infinite potential barriers at the boundaries. This simple yet powerful model helps illustrate key quantum mechanical concepts. Key Concepts 1. Wavefunction Ψ(x,t) The wavefunction describes the quantum state of the particle. In our simulation: The complete wavefunction is: Ψ(x,t) = A·sin(nπx/L)·cos(ωt) Spatial Component : sin(nπx/L) - describes the distribution within the box Time Component : cos(ωt) - describes how the wavefunction evolves over time 2. Quantum Number (n) The quantum number n = 1, 2, 3, ... determines: The energy level of the particle The number of nodes (n-1 nodes for quantum number n) The oscillation frequency of the wavefunction 3. Energy Levels The energy of each quantum state is given by: Eₙ = n²h²/(8mL²) h is the Planck's constant Eₙ represents the energy corresponding to quantum number n n is the quantum number (1, 2, 3, ...) L is the length of the box m is the mass of the particle 4. Probability Density |Ψ|² The probability of finding the particle at a given position is",
+      "procedure": [
+        "Left Panel (Control Panel) : Contains all adjustable parameters and controls",
+        "Center Area (Simulation Canvas) : Displays the animated wavefunction",
+        "Right Panel (Info Panel) : Shows procedure steps, equations, and observations",
+        "Set the Quantum Number (n) = 1 using the slider (this is the ground state)",
+        "Keep the Box Length (L) = 5 nm for initial observation",
+        "Set Wave Amplitude = 100 for clear visualization",
+        "Set Animation Speed = 5x for comfortable viewing",
+        "Click the ▶ Start button to begin the simulation",
+        "Observe the wavefunction oscillating in time",
+        "Notice the status badge changes to \"Running\"",
+        "Use ⏸ Pause to freeze the animation at any point",
+        "The wavefunction has 0 nodes (zero crossings inside the box)"
+      ],
+      "simulationUrl": "",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of a Particle in a Potential Well To study Quantum Mechanics of Particle in a Potential Well.",
+      "downloadedAt": "2026-12-12T07:57:27.363Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__7",
       "name": "Quantum mechanics of a linear harmonic oscillator",
       "url": "https://woq-dei.vlabs.ac.in/exp/linear-harmonic-oscillator/",
       "extractedTitle": "Quantum Mechanics of a Linear Harmonic Oscillator",
-      "summary": "Quantum Mechanics of a Linear Harmonic Oscillator To study Quantum Mechanics of Linear Harmonic Oscillator.",
-      "downloadedAt": "2026-12-12T07:26:44.698Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of a Linear Harmonic Oscillator To study Quantum Mechanics of Linear Harmonic Oscillator.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of a Linear Harmonic Oscillator Introduction Oscillations are a ubiquitous phenomenon observed in various natural systems, from vibrating molecules to celestial bodies. Understanding the behavior of oscillating systems is crucial in physics, as it provides insights into the fundamental principles governing the dynamics of particles and waves. The Quantum Harmonic Oscillator emerges as a fundamental concept in quantum mechanics. It represents a particle or system undergoing harmonic motion in the quantum realm, where classical mechanics no longer holds sway. The study of the quantum harmonic oscillator not only deepens our understanding of quantum mechanics but also finds applications in various fields, including molecular spectroscopy, solid-state physics, and quantum computing. 1. Classical Harmonic Oscillator Consider a particle of mass m moving back and forth along the x-direction about the equilibrium position x = 0. In classical mechanics, the particle experiences a linear restoring force: x is the displacement from equilibrium k is the force constant (spring constant) The motion of the particle is described by the equation: x(t) = A cos(ωt + φ) A is the amplitude ω = √(k/m) is the angular frequency φ is the phase angle The total energy E of the oscillator is the sum of kinetic and potential energy: E = K + U = ½mv² + ½kx² At the turning points x = ±A, the kinetic energy is zero, and the energy is solely potential energy. 2. Quantum Harmonic Oscillator The theoretical foundation of the quantum oscillator is rooted in the Schrödinger equation , which describes the behaviour of",
+      "procedure": [
+        "Locate the Speed slider in the Quantum Parameters section",
+        "Move the slider to adjust the time evolution rate",
+        "Set to 0 to freeze the animation",
+        "Observe how different energy states rotate at different frequencies",
+        "Use the Coherent State (α) slider to change the α value",
+        "Click the Coherent State preset button to apply",
+        "Larger α values create more classical-like behavior",
+        "Observe: α = 0: Ground state only",
+        "α = 1-2: Small oscillation",
+        "α = 3-4: Large classical-like oscillation",
+        "Click and drag inside any clock circle",
+        "Distance from center sets the amplitude |c n |"
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/linear-harmonic-oscillator/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of a Linear Harmonic Oscillator To study Quantum Mechanics of Linear Harmonic Oscillator.",
+      "downloadedAt": "2026-12-12T07:57:25.528Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__8",
       "name": "Quantum tunnelling through potential barriers",
       "url": "https://woq-dei.vlabs.ac.in/exp/quantum-tunnelling/",
-      "extractedTitle": "Quantum Tunnelling Through Potential Barrier",
-      "summary": "Quantum Tunnelling Through Potential Barrier To study quantum tunnelling through a potential barrier.",
-      "downloadedAt": "2026-12-12T07:26:44.744Z"
+      "extractedTitle": "Quantum tunnelling through potential barriers",
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Tunnelling Through Potential Barrier Quantum Tunnelling Through Potential Barriers Quantum tunneling, a fundamental phenomenon in quantum mechanics, challenges classical notions of particle behavior by allowing particles to traverse potential barriers that would be impassable according to classical laws. This phenomenon has profound implications across various scientific disciplines, from fundamental physics to technological advancements. In our experiment, we aim to investigate and quantify the process of quantum tunneling using an interactive simulation. By des",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Tunnelling Through Potential Barrier Quantum Tunnelling Through Potential Barriers Quantum tunneling, a fundamental phenomenon in quantum mechanics, challenges classical notions of particle behavior by allowing particles to traverse potential barriers that would be impassable according to classical laws. This phenomenon has profound implications across various scientific disciplines, from fundamental physics to technological advancements. In our experiment, we aim to investigate and quantify the process of quantum tunneling using an interactive simulation. By designing an experiment that demonstrates the principles of tunneling, we seek to deepen our understanding of quantum mechanics and provide valuable insights into the behavior of particles at the quantum level. Key Concepts 1. Quantum Tunneling Phenomenon Quantum tunneling occurs when a particle encounters a potential energy barrier that exceeds its total energy. In classical mechanics, such a barrier would prevent the particle from passing through. However, according to quantum mechanics, there is a non-zero probability that the particle will penetrate the barrier and emerge on the other side. 2. Schrödinger Equation and Wave Functions The behavior of particles in the presence of a potential barrier is described by the time-independent Schrödinger equation: $\\frac{d^2 \\psi}{dx^2} + \\frac{2m}{\\hbar^2}(E - Vo)\\psi = 0$ ℏ Reduced Planck constant (h/2π) m Mass of the particle E Energy eigenvalues (Particle Energy) Ψ(x) Wavefunction of the particle V₀ Height of the potential barrier L Width of the potential barrier 3. Transmission",
+      "procedure": [
+        "Left Panel : Wavepacket Parameters and Potential Barrier controls",
+        "Center : Visualization canvas showing the quantum wavefunction",
+        "Right Panel : Learning Scenarios and Physics Data",
+        "Click the ▶️ Play button to start the animation",
+        "Observe the wavepacket moving towards the barrier",
+        "Watch the Reflected % and Transmitted % values change in real-time.",
+        "🟢 Easy Tunnel - Observe high transmission",
+        "🟡 Balanced - See wave splitting",
+        "🔴 Hard Tunnel - Notice low transmission",
+        "📚 Classical - Compare with classical behavior",
+        "📏 Wide Barrier - Observe exponential decay",
+        "📶 Step Potential - Study step function behavior"
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/quantum-tunnelling/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Tunnelling Through Potential Barrier Quantum Tunnelling Through Potential Barriers Quantum tunneling, a fundamental phenomenon in quantum mechanics, challenges classical notions of particle behavior by allowing particles to traverse potential barriers that would be impassable according to classical laws. This phenomenon has profound implications across various scientific disciplines, from fundamental physics to technological advancements. In our experiment, we aim to investigate and quantify the process of quantum tunneling using an interactive simulation. By des",
+      "downloadedAt": "2026-12-12T07:57:27.450Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__9",
       "name": "Quantum mechanics of the hydrogen atom",
       "url": "https://woq-dei.vlabs.ac.in/exp/hydrogen-atom/",
       "extractedTitle": "Quantum Mechanics of the Hydrogen Atom",
-      "summary": "Quantum Mechanics of the Hydrogen Atom To study different orbital structures of hydrogen atoms.",
-      "downloadedAt": "2026-12-12T07:26:44.727Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of the Hydrogen Atom To study different orbital structures of hydrogen atoms.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of the Hydrogen Atom Introduction The hydrogen atom, being the simplest atom with only one proton and one electron, serves as the foundation for understanding quantum mechanics. This experiment explores the wave nature of electrons, the concept of orbitals, and the probabilistic nature of electron distribution within the atom. The Schrödinger Equation The behavior of electrons in a hydrogen atom is described by the Schrödinger equation , which governs the wave function of the electron. The time-independent Schrödinger equation for the hydrogen atom is: Ĥ is the Hamiltonian operator ψ is the wave function E is the total energy The complete form is: -ℏ²/2m ∇² + V(r)]ψ(r) = Eψ(r) ℏ is the reduced Planck constant (h/2π) m is the mass of the electron ∇² is the Laplacian operator V(r) is the electrostatic potential energy E is the total energy of the electron Quantum Numbers The solution to the Schrödinger equation yields wave functions characterized by three quantum numbers : Quantum Number Allowed Values Physical Significance Principal n 1, 2, 3, 4, ... Determines energy level and orbital size Azimuthal ℓ 0 to (n-1) Determines orbital shape (s, p, d, f) Magnetic mₗ -ℓ to +ℓ Determines orbital orientation in space Spin mₛ +½ or -½ Determines electron spin direction Orbital Types and Shapes Orbital Type Number of Orbitals Max Electrons s 0 Spherical 1 2 p 1 Dumbbell (two lobes) 3 6 d 2 Cloverleaf (four lobes) 5 10 f 3 Complex multi-lobed 7 14 Energy Levels The energy of an electron in a hydrogen atom is given by: Eₙ = -13.6 eV / n² n is the principal quantum number -13.6 eV is the ground",
+      "procedure": [
+        "Begin the Simulation - Access the Hydrogen Orbital Visualizer in your web browser",
+        "Familiarize with Controls : Principal Quantum Number (n) : Slider from 1 to 7",
+        "Azimuthal Quantum Number (ℓ) : Slider from 0 to (n-1)",
+        "Magnetic Quantum Number (mₗ) : Slider from -ℓ to +ℓ",
+        "Identify Display Sections : Left Panel: Quantum Controls and Preset Buttons",
+        "Center: Orbital Visualization Canvas",
+        "Right Panel: Orbital Information and Energy Display",
+        "Set n = 1, ℓ = 0, mₗ = 0 (1s orbital)",
+        "Observe the spherical shape",
+        "Note the energy value: -13.6 eV",
+        "Set n = 2, ℓ = 0, mₗ = 0 (2s orbital)",
+        "Compare size with 1s orbital"
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/hydrogen-atom/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Quantum Mechanics of the Hydrogen Atom To study different orbital structures of hydrogen atoms.",
+      "downloadedAt": "2026-12-12T07:57:25.394Z"
     },
     {
       "id": "phys-waves-optics-and-quantum-mechanics-virtual-laboratory-new__10",
       "name": "Kronig-Penney model and origin of energy bands",
       "url": "https://woq-dei.vlabs.ac.in/exp/kronig-penney-model/",
       "extractedTitle": "Kronig-Penney Model and Formation of Energy Bands",
-      "summary": "Kronig-Penney Model and Formation of Energy Bands To study Kronig-Penney model and formation of energy bands in solids.",
-      "downloadedAt": "2026-12-12T07:26:44.743Z"
+      "aim": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Kronig-Penney Model and Formation of Energy Bands To study Kronig-Penney model and formation of energy bands in solids.",
+      "theory": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Kronig-Penney Model and Formation of Energy Bands Introduction The Kronig-Penney model is a fundamental concept in solid-state physics that explains the behavior of electrons in a crystalline solid. It simplifies the complex periodic potential of a crystal lattice into a one-dimensional array of rectangular potential wells. This model is crucial for understanding the formation of energy bands and band gaps , which determine whether a material is a conductor, semiconductor, or insulator. Key Concepts Periodic Potential: In a crystal, atoms are arranged in a regular pattern, creating a periodic potential V(x) = V(x+a) , where a is the lattice constant. Schrödinger Equation: The behavior of an electron in this potential is described by the time-independent Schrödinger equation: -ℏ²/2m · d²ψ/dx² + V(x)ψ = Eψ Bloch's Theorem: The solution to the wave equation in a periodic potential is a plane wave modulated by a periodic function: ψ k (x) = e ikx u k (x) Formation of Band Gaps The mathematical solution to the Kronig-Penney model leads to a condition for allowed energy states: cos(ka) = cos(αa) + P · sin(αa)/(αa) Where P is related to the potential barrier strength. When the right-hand side of the equation is between -1 and +1, wave-like solutions exist ( Allowed Bands ). When the value is outside this range, no solutions exist ( Forbidden Gaps or Band Gaps ). Material Classification Materials are classified based on their band structure: Semiconductor Zero or very small (Overlapping) Small (~1 eV) Large (> 3 eV) Electron Flow Free movement Condition dependent (Temp/Doping) Copper, Aluminum Silicon,",
+      "procedure": [
+        "Open the simulation page.",
+        "You will see the Control Panel on the left, the Visualization Canvas in the center, and the Info Panel on the right.",
+        "By default, the \"Explore\" mode is active.",
+        "Go to the Material Presets section in the left panel.",
+        "Click on Conductor : Observe how the energy bands are wide and may overlap. The band gap is virtually non-existent.",
+        "Click on Semiconductor : Notice the appearance of distinct band gaps between the allowed energy bands.",
+        "Click on Insulator : Observe the very wide band gaps that form, preventing electron flow.",
+        "Select the Custom preset.",
+        "Vary Potential Depth (V 0 ): Use the slider to increase V 0 . Watch how the band gaps widen as the potential barrier increases.",
+        "Vary Well Width ( a ): Adjust the well width and observe changes in the wave functions and energy levels.",
+        "Vary Barrier Width ( b ): Adjust the barrier width slider. A wider barrier increases the effective confinement, which significantly widens the band gap even at the same V 0 and a .",
+        "Click on the Guided tab in the \"Learning Mode\" section."
+      ],
+      "simulationUrl": "https://woq-dei.vlabs.ac.in/exp/kronig-penney-model/simulation/index.html",
+      "summary": "Physical Sciences Waves, Optics and Quantum Mechanics Virtual Laboratory Kronig-Penney Model and Formation of Energy Bands To study Kronig-Penney model and formation of energy bands in solids.",
+      "downloadedAt": "2026-12-12T07:57:25.471Z"
     }
   ]
 }

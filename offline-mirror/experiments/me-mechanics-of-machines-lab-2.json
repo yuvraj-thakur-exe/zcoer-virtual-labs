@@ -8,80 +8,171 @@
       "name": "Hart Straight Line Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/hart-straight-line/",
       "extractedTitle": "Hart Straight Line Mechanism",
-      "summary": "Perform the simulation on the Hart straight line mechanism and understand its motion, in the simulation change the parameters under the variable section and find out the changes in location and length of the straight line motion.",
-      "downloadedAt": "2026-12-12T07:26:22.886Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Hart Straight Line Mechanism Perform the simulation on the Hart straight line mechanism and understand its motion, in the simulation change the parameters under the variable section and find out the changes in location and length of the straight line motion.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Hart Straight Line Mechanism Hart's Straight Line Mechanism also known as Hart's inversor is a mechanism developed by Harry Hart. It can draw a perfect straight line (unlike some mechanisms developed earlier which can only draw an approximate straight line).",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Trace icon to trace the path."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/hart-straight-line/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Hart Straight Line Mechanism Perform the simulation on the Hart straight line mechanism and understand its motion, in the simulation change the parameters under the variable section and find out the changes in location and length of the straight line motion.",
+      "downloadedAt": "2026-12-12T07:56:55.378Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__2",
       "name": "Peaucellier Straight Line Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/peaucellier-straight-line/",
       "extractedTitle": "Peaucellier Straight Line Mechanism",
-      "summary": "Peaucellier Straight Line Mechanism Perform the simulation experiment on Peaucellier Straight Line Mechanism, understand the motion of this mechanism. Change the parameter in simulation and find out the change in location and length of the straight line motion and also find the limit of the mechanism.",
-      "downloadedAt": "2026-12-12T07:26:22.887Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Peaucellier Straight Line Mechanism Perform the simulation experiment on Peaucellier Straight Line Mechanism, understand the motion of this mechanism. Change the parameter in simulation and find out the change in location and length of the straight line motion and also find the limit of the mechanism.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Peaucellier Straight Line Mechanism Peaucellier-Lipkin linkage was the first true planar straight line mechanism. It can draw a perfect straight line. Peaucellier Mechanism consists of 8 links. BPCQ in the figure forms a rhombus. AB=AC and AO=OQ. Point P traces a straight line path.",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Trace icon to trace the path."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/peaucellier-straight-line/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Peaucellier Straight Line Mechanism Perform the simulation experiment on Peaucellier Straight Line Mechanism, understand the motion of this mechanism. Change the parameter in simulation and find out the change in location and length of the straight line motion and also find the limit of the mechanism.",
+      "downloadedAt": "2026-12-12T07:56:55.895Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__3",
       "name": "Elliptical Cam Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/elliptical-cam-mechanism/",
       "extractedTitle": "Elliptical Cam Mechanism",
-      "summary": "Perform the simulation experiment on elliptical cam mechanism, thereby find out the position, velocity, acceleration and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position and speed on the position, velocity, acceleration and jerk of the follower.",
-      "downloadedAt": "2026-12-12T07:26:22.915Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Elliptical Cam Mechanism Perform the simulation experiment on elliptical cam mechanism, thereby find out the position, velocity, acceleration and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position and speed on the position, velocity, acceleration and jerk of the follower.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Elliptical Cam Mechanism Learning objectives After completing the simulation experiment on eccentric and elliptical cam one should be able to: To understand the position, velocity, acceleration and jerk of a cam with respect to time. To observe the effect of change in radius, eccentricity, angular position and speed on the position, velocity, acceleration and jerk of the follower. Introduction Cams are mechanical devices, used to generate the curvilinear or irregular motion of mechanical elements. Cams convert rotary motion into oscillatory motion or oscillatory motion into rotary motion. In general, cams have three elements, namely; cam, follower and the frame. The cam acts as an input member and the follower functions as an output member. The frame supports the cam and guides the follower. Transmission of motion from the cam to the follower is achieved by direct contact, where the rotation motion is converted into the translation motion. The cams are more advantageous in producing complicated output motions, which are otherwise difficult to achieve. Classification of Cams: The cams are classified based on the profile and its contour. The basic classification include, Wedge and Flat Cams: The cams are classified based on the profile and its contour. The basic classification include, A typical arrangement of wedge cam is shown in Figure 1a. A wedge cam has a wedge of specified contour and a follower. The follower can either translate or oscillate based on the translation motion of the cam. A spring is used to maintain the constant contact between the cam and the follower. The plate(or disc) cam (Figure 1b) is a flat disc",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Graph icon to view the graph."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/elliptical-cam-mechanism/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Elliptical Cam Mechanism Perform the simulation experiment on elliptical cam mechanism, thereby find out the position, velocity, acceleration and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position and speed on the position, velocity, acceleration and jerk of the follower.",
+      "downloadedAt": "2026-12-12T07:56:55.404Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__4",
       "name": "Eccentric Cam Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/eccentric-cam-mechanism/",
       "extractedTitle": "Eccentric Cam Mechanism",
-      "summary": "Perform the simulation experiment on eccentric cam mechanism, thereby finding out the position, velocity, acceleration, and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position, and speed on the position, velocity, acceleration and jerk of the follower.",
-      "downloadedAt": "2026-12-12T07:26:22.920Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Eccentric Cam Mechanism Perform the simulation experiment on eccentric cam mechanism, thereby finding out the position, velocity, acceleration, and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position, and speed on the position, velocity, acceleration and jerk of the follower.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Eccentric Cam Mechanism Learning objectives After completing the simulation experiment on eccentric and elliptical cam one should be able to: To understand the position, velocity, acceleration and jerk of a cam with respect to time. To observe the effect of change in radius, eccentricity, angular position and speed on the position, velocity, acceleration and jerk of the follower. Introduction Cams are mechanical devices, used to generate the curvilinear or irregular motion of mechanical elements. Cams convert rotary motion into oscillatory motion or oscillatory motion into rotary motion. In general, cams have three elements, namely; cam, follower and the frame. The cam acts as an input member and the follower functions as an output member. The frame supports the cam and guides the follower. Transmission of motion from the cam to the follower is achieved by direct contact, where the rotation motion is converted into the translation motion. The cams are more advantageous in producing complicated output motions, which are otherwise difficult to achieve. Classification of Cams: The cams are classified based on the profile and its contour. The basic classification include, Wedge and Flat Cams: The cams are classified based on the profile and its contour. The basic classification include, A typical arrangement of wedge cam is shown in Figure 1a. A wedge cam has a wedge of specified contour and a follower. The follower can either translate or oscillate based on the translation motion of the cam. A spring is used to maintain the constant contact between the cam and the follower. The plate(or disc) cam (Figure 1b) is a flat disc with",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Graph icon to view the graph."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/eccentric-cam-mechanism/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Eccentric Cam Mechanism Perform the simulation experiment on eccentric cam mechanism, thereby finding out the position, velocity, acceleration, and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position, and speed on the position, velocity, acceleration and jerk of the follower.",
+      "downloadedAt": "2026-12-12T07:56:55.664Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__5",
       "name": "Klann Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/klann-mechanism/",
       "extractedTitle": "Klann Mechanism",
-      "summary": "Perform the experiment on the klann mechanism and understand the simple one degree freedom walking mechanism and find out the applications of coupled four bar mechanisms.",
-      "downloadedAt": "2026-12-12T07:26:22.904Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Klann Mechanism Perform the experiment on the klann mechanism and understand the simple one degree freedom walking mechanism and find out the applications of coupled four bar mechanisms.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Klann Mechanism Objectives : After performing the Klann Mechanism Experiment students will be able to Gain an understanding of a simple 1 degree of freedom walking mechanism. Be able to grasp the applications of coupled 4 bar mechanisms. Prerequisites Knowledge of Kinematics of Four bar Mechanisms. The Klann Mechanism is a planar mechanism which is designed to simulate walking in animals. It was designed to navigate uneven terrain and can also be effective on flat surfaces, capable of replacing the wheel. It is a simple system with only one degree of freedom. It was developed by Joe Klann in 1994. It is classified as a Stephenson Type 3 mechanism. The proportions of the linkage was optimized such that for the first one and a half rotations the trajectory of the end link was linear as possible while for the rest of the rotation the trajectory of the end point causes the rise of the end point to a predetermined height. This mechanism consists of two conjoined four bar mechanism ie. the input of the second mechanism depends on the output of the first. This causes the system to be unstable if the proportion of the linkages are not constrained to a certain tolerance. It has many advantages of walking mechanisms while avoiding some of their shortcomings. Some of the advantages include the ability to traverse uneven terrain, step over stairs and obstructions and ability to have an efficient mechanism with only one degree of freedom. It does not, however, offer the control and precision that modern walking mechanisms do with higher degrees of freedom and the ability to dynamically modify its gait. Mathematical Model The system was",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Trace icon to trace the path."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/klann-mechanism/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Klann Mechanism Perform the experiment on the klann mechanism and understand the simple one degree freedom walking mechanism and find out the applications of coupled four bar mechanisms.",
+      "downloadedAt": "2026-12-12T07:56:55.399Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__6",
       "name": "Jansen Linkage Model",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/jansen-linkage-model/",
       "extractedTitle": "Jansen Linkage Model",
-      "summary": "Visualize a given jansen walking mechanism and identify the four bar mechanism present in it.",
-      "downloadedAt": "2026-12-12T07:26:22.905Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Jansen Linkage Model Visualize a given jansen walking mechanism and identify the four bar mechanism present in it.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Jansen Linkage Model To visualise Jansen walking mechanism and identify the four bar mechanisms present in it. Pre Requisites : Kinematic analysis of four bar mechanism Jansen mechanism consists of 11 links connected in tandem to each other to simulate a walking mechanism which is quite similar to that seen in crabs. It is a result of evolutionary computed models which Theo Jansen started to work upon in 1990. Out of all the links, one particular link acts as the rotational input which results in the walking motion of the entire linkage. The links synchronize together to trace an ecliptic trajectory which gets sharpened at the moment when the leg touches the ground. When two Jansen linkages are connected to each other by a rotating horizontal shaft, both the legs help the machine to move forward or backward depending on the clockwise or anticlockwise rotation of the shaft. This is closely comparable to a wheeled arrangement in cars where two wheels are connected on both sides of a rotating axle and the shaft rotates by 120 degrees per stride. Interestingly, the relationship of the hind limb with the fore limb is antiphase, thus helping them to move forward cooperatively. The parallel link in the Jansen linkage helps the linkage to attain the required step height by folding during the cycle angling of the leg. The central 'crank' link moves in circles as it is actuated by a rotary actuator such as an electric motor. All other links and pin joints are unactuated and move because of the motion imparted by the crank. Their positions and orientations are uniquely defined as shown in Fig 1 by specifying the crank angle and hence",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Trace icon to trace the path."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/jansen-linkage-model/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Jansen Linkage Model Visualize a given jansen walking mechanism and identify the four bar mechanism present in it.",
+      "downloadedAt": "2026-12-12T07:56:55.675Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__7",
       "name": "Chebyshev's Straight Line Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/tchebichev-straight-line/",
       "extractedTitle": "Chebyshev's Straight line Mechanism",
-      "summary": "Chebyshev's Straight line Mechanism Complete the experiment on Techbichev straight line mechanism and find out the position of the links using angles, thereby understanding the application of four bar mechanisms in the walking mechanism.",
-      "downloadedAt": "2026-12-12T07:26:22.964Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Chebyshev's Straight line Mechanism Complete the experiment on Techbichev straight line mechanism and find out the position of the links using angles, thereby understanding the application of four bar mechanisms in the walking",
+      "theory": "Mechanical Engineering Mechanics of Machine II Chebyshev's Straight line Mechanism After completing the experiments on Tchebichev’s Lambda Mechanism Students will be able to understand the application of four bar mechanism is walking mechanism Prerequisites Please go through the theory of the kinematic analysis of the four bar linkage before attempting this experiment The Tchebyshev's Lambda Mechanism is a four-bar mechanism that converts rotational motion to approximate straight-line motion with approximate constant velocity. The precise design trades off straightness, lack of acceleration, and the proportion of the driving rotation that is spent in the linear portion of the full curve. The Tchebyshev's Lambda Mechanism is a cognate linkage of the Tchebyshev linkage. The linkage was first shown in Paris on the Exposition Universelle (1878) as \"The Plantigrade Machine\". The Tchebyshev's Lambda Mechanism looks like the Greek letter lambda, therefore the linkage is also known as Lambda Mechanism. R1, R2,R3,R4 are lengths of link OQ, link OB, link BD and link CQ respectively k=(R22-R32+R42+R12)÷2 ka=k-R2(R1-R4)cos(BOQ)-(R4R1) kb=-2R2(R4)sin(BOQ) kc=k-R2(R1+R4)cos(BOQ)-(R4R1) det=kb2-4kakc Positions are found using the angles above with the given link lengths",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Trace icon to trace the path."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/tchebichev-straight-line/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Chebyshev's Straight line Mechanism Complete the experiment on Techbichev straight line mechanism and find out the position of the links using angles, thereby understanding the application of four bar mechanisms in the walking",
+      "downloadedAt": "2026-12-12T07:56:55.329Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__8",
       "name": "Whitworth Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/whitworth-mechanism/",
       "extractedTitle": "Whitworth Mechanism",
-      "summary": "Complete the simulation experiments on whitworth mechanism, thereby perform the kinematic analysis of the same and find out the position, velocity and acceleration analysis.",
-      "downloadedAt": "2026-12-12T07:26:22.920Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Whitworth Mechanism Complete the simulation experiments on whitworth mechanism, thereby perform the kinematic analysis of the same and find out the position, velocity and acceleration analysis.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Whitworth Mechanism The Whitworth quick return mechanism converts rotary motion into reciprocating motion, but unlike the crank and slider, the forward reciprocating motion is at a different rate than the backward stroke. At the bottom of the drive arm, the peg only has to move through a few degrees to sweep the arm from left to right, but it takes the remainder of the revolution to bring the arm back. This mechanism is most commonly seen as the drive for a shaping machine as shown in. The link POA rotates about O. The link r2 is the input link and rotates about C at constant angular velocity. The slider P slides along POA. When P is at P1, the slider S is at the outer end. When P is at P2, S is at the nearer end. Since PC rotates at constant speed, the time taken to go from P1 to P2 is lesser than from P2 to P1. However, the slider S moves the same distance both the times. Therefore the speed of S is different both the times. During the return stroke, the slider S has a larger speed. Fig 2 Whitworth Mechanism in Shaper Mathematical Model Position Analysis For the Whitworth Quick Return Mechanism shown in Figure 1, the displacement analysis can be formulated Similarly r6 and theta5 is calculated. Velocity Analysis Differentiating eq 1.1 and 1.2 with respect to time, Velocity of the ram is given by- Acceleration Analysis Differentiatin eq 1.5 and 1.6 with respect to time, The coriolis component is given by- Acceleration of the ram is given by-",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Next or Prev icon to cycle through different analysis.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Trace icon to trace the path."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/whitworth-mechanism/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Whitworth Mechanism Complete the simulation experiments on whitworth mechanism, thereby perform the kinematic analysis of the same and find out the position, velocity and acceleration analysis.",
+      "downloadedAt": "2026-12-12T07:56:55.578Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__9",
       "name": "Crank and Slotted Mechanism",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/crank-slotted-mechanism/",
       "extractedTitle": "Crank and Slotted Mechanism",
-      "summary": "To complete the experiment on kinematics of crank and slotted mechanism thereby to find out the position, velocity and acceleration analysis.",
-      "downloadedAt": "2026-12-12T07:26:22.921Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Crank and Slotted Mechanism To complete the experiment on kinematics of crank and slotted mechanism thereby to find out the position, velocity and acceleration",
+      "theory": "Mechanical Engineering Mechanics of Machine II Crank and Slotted Mechanism After completing the experiments on kinematics of crank and slotted mechanism Students will be comfortable with working with basic six link mechanisms Students will be able to perform position, velocity and acceleration analysis on the crank and slotted mechanism. Prerequisites Knowledge of kinematic analysis of a 4 bar mechanism Knowledge of various kinds of links. Knowledge of velocity and acceleration analysis The crank and slotted quick return mechanism converts rotatory motion into linear motion. It is extensively used in shaping and cutting machines and is particularly useful in cutting flat surfaces out of metal stock. The return stroke of the ram is faster than the advancing stroke. The mechanism consists of an arm attached to a rotating disc that moves at a controlled uniform speed. Unlike the crank, the arm of the mechanism runs at a different rate than the disc. By having the disc run at a different rate than the attached arm, productivity increases because the amount of time needed for a cut is reduced. The crank and slotted quick return mechanism was invented by Whitworth in the 1800s. It played an active role in increasing productivity by reducing cutting times in shaping machines. Applications As a quick return mechanism it finds applications in various fields. Its quick return action is used in shaping machines to reduce the total process time while its controlled forward action is used to give clean and defined cuts necessary for shaping. It also finds application in shaping machines, slotting machines, rotary internal combustion engines. Mathematical Model r1 = length of crank OA",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Next or Prev icon to cycle through different diagram.",
+        "Click on the Rotate icon to change the direction of rotation."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/crank-slotted-mechanism/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Crank and Slotted Mechanism To complete the experiment on kinematics of crank and slotted mechanism thereby to find out the position, velocity and acceleration",
+      "downloadedAt": "2026-12-12T07:56:55.259Z"
     },
     {
       "id": "me-mechanics-of-machines-lab-2__10",
       "name": "Universal Joint",
       "url": "https://mm2-nitk.vlabs.ac.in/exp/universal-joint/",
       "extractedTitle": "Universal Joint",
-      "summary": "To complete the simulation experiment on balancing multiple masses in a single plane by giving the input in driving yoke and to find the relative motion between the input and output shaft and find the variation angle output and input shaft of the universal joint.",
-      "downloadedAt": "2026-12-12T07:26:22.963Z"
+      "aim": "Mechanical Engineering Mechanics of Machine II Universal Joint To complete the simulation experiment on balancing multiple masses in a single plane by giving the input in driving yoke and to find the relative motion between the input and output shaft and find the variation angle output and input shaft of the universal joint.",
+      "theory": "Mechanical Engineering Mechanics of Machine II Universal Joint After completing the simulation experiments on balancing of multiple masses in single plane one should be able to To understand the relative motion between the output and the input shaft of the universal joint. To understand the variation of angle output shaft and input shaft. Introduction: Universal joint is a positive mechanical joint used for connecting shafts, whose axes are inclined at an angle to each other. It is also known as universal coupling, U-joint, Cardan Joint and Hooke's Joint. It compensates angular misalignment between the shafts in any direction. A universal joint is a joint or coupling in a rigid rod that allows the rod to 'bend' in any direction and is commonly used in shafts that transmit rotary motion. It consists of a pair of hinges located close together, oriented at 90° to each other, connected by a cross shaft. It is not a constant velocity joint. The universal joint suffers from one major problem: even when the input drive shaft axle rotates at a constant speed, the output drive shaft axle rotates at a variable speed, thus causing vibration and wear. You can understand the parts of a universal coupling clearly by taking a look at the exploded view shown below. To know more about the parts. Fig: Exploded view of a Universal Joint The two fork ends are assembled co-axially with respect to the centre block. The pins are assembled into the holes provided in the fork end. They are held in position by means of a collar and a collar pin. The assembled view of a universal joint is shown below. For a detailed understanding of the assembly of a typical universal joint. Impact testing machine",
+      "procedure": [
+        "In order to view the variable section click on the Variable icon.",
+        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
+        "Click on the Rotate icon to change the direction of rotation.",
+        "Click on the Graph icon to view the graph."
+      ],
+      "simulationUrl": "https://mm2-nitk.vlabs.ac.in/exp/universal-joint/simulation/index.html",
+      "summary": "Mechanical Engineering Mechanics of Machine II Universal Joint To complete the simulation experiment on balancing multiple masses in a single plane by giving the input in driving yoke and to find the relative motion between the input and output shaft and find the variation angle output and input shaft of the universal joint.",
+      "downloadedAt": "2026-12-12T07:56:55.330Z"
     }
   ]
 }

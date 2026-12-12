@@ -252,15 +252,26 @@
           <div>
             <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;">Downloaded Experiments (${expItems.length})</div>
             <div style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;">
-              ${expItems.map((ex, i) => `
+              ${expItems.map((ex, i) => {
+                const expSimUrl = ex.simulationUrl || (expDetails[(ex.url || '').trim().replace(/\/+$/, '').toLowerCase()] || {}).simUrl || '';
+                const matchedSim = ex.simId || labObj.defaultSim;
+                const wbHref = `lab.html?exp=${encodeURIComponent(matchedSim)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(labObj.name)}&refLabId=${encodeURIComponent(labObj.id)}&refPic=${encodeURIComponent(labObj.pic)}&refDisc=${encodeURIComponent(labObj.discName)}&refUrl=${encodeURIComponent(ex.url)}`;
+                return `
                 <div class="card" style="padding:10px 12px; background:var(--surface);">
-                  <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                  <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
                     <strong style="font-size:13px;">${i + 1}. ${esc(ex.name)}</strong>
-                    <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source ${ZCOER.icon('externalLink', 12)}</a>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                      ${expSimUrl ? '<span class="badge badge-success">Sim Ready</span>' : ''}
+                      ${ex.theory ? '<span class="badge badge-primary">Theory</span>' : ''}
+                      <a href="${esc(wbHref)}" class="btn btn-primary btn-sm">Launch Lab</a>
+                      ${expSimUrl ? `<a href="${esc(expSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Direct Sim ${ZCOER.icon('externalLink', 12)}</a>` : ''}
+                      <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source ${ZCOER.icon('externalLink', 12)}</a>
+                    </div>
                   </div>
                   ${ex.summary ? `<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.45;">${esc(ex.summary.slice(0, 220))}${ex.summary.length > 220 ? '...' : ''}</div>` : ''}
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         </div>

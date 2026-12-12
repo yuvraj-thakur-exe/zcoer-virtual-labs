@@ -8,80 +8,201 @@
       "name": "Data Transformation in the MD5 Hashing Algorithm",
       "url": "https://ics-amrt.vlabs.ac.in/exp/md5-data-transformation/",
       "extractedTitle": "Data transformation within the MD5 hashing algorithm",
-      "summary": "Data transformation within the MD5 hashing algorithm The primary aim of this exercise is to provide a hands-on understanding of how the MD5 hashing algorithm processes input data to generate a unique hash value. This experiment will help in grasping the concept of cryptographic hashing, including how small changes in input data lead to significantly different hash outputs.",
-      "downloadedAt": "2026-12-12T07:26:16.836Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Data transformation within the MD5 hashing algorithm The primary aim of this exercise is to provide a hands-on understanding of how the MD5 hashing algorithm processes input data to generate a unique hash value. This experiment will help in grasping the concept of cryptographic hashing, including how small changes in input data lead to significantly different hash outputs.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Data transformation within the MD5 hashing algorithm MD5 ( Message Digest Algorithm 5 ) is a cryptographic hash function that produces a fixed-size 128-bit hash value from an input of any length . It is widely used to verify data integrity by generating a unique hash that can be compared against an original reference. However, due to security vulnerabilities like collision attacks (where two different inputs produce the same hash), MD5 is no longer recommended for secure cryptographic applications. Working of MD5 Algorithm The MD5 algorithm works by processing the input data in 512-bit blocks and performs a series of transformations to generate a 128-bit hash . Padding the Input The message is padded so its length becomes congruent to 448 modulo 512. A single 1 bit is added followed by 0 s until the required length is reached. Appending Message Length The original length of the message (in bits) is appended as a 64-bit value to the padded message, forming a multiple of 512 bits . Initialize MD5 Buffer Four 32-bit variables are initialized: A = 0x67452301 B = 0xEFCDAB89 C = 0x98BADCFE D = 0x10325476 Processing Message in 512-bit Blocks Each 512-bit block is divided into 16 words of 32 bits each. The algorithm performs four rounds of operations, each involving 16 steps . Non-linear functions ( F , G , H , I ), bitwise operations, and predefined constants are applied in each step. Output Generation After all blocks are processed, the final hash is obtained by concatenating the variables: MD5 = A || B || C || D The result is a 128-bit hash represented as a 32-character hexadecimal string . Use of MD5 Algorithm",
+      "procedure": [
+        "Step 1: Click the padding button, add your value in the input field and click the generate button to start the MD5 hashing process.",
+        "Step 2. The message padding bits are displayed on the screen. Hover over the box to understand how the padding bits are added.",
+        "Step 3. Click the Initialization button to initialize the buffer variables A, B, C, and D.",
+        "Step 4. Follow the instructions and click all the other buttons to complete the message chunk processing.",
+        "Step 5. Click the Show MD5 Hash Value button to display the final hashing value."
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/md5-data-transformation/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Data transformation within the MD5 hashing algorithm The primary aim of this exercise is to provide a hands-on understanding of how the MD5 hashing algorithm processes input data to generate a unique hash value. This experiment will help in grasping the concept of cryptographic hashing, including how small changes in input data lead to significantly different hash outputs.",
+      "downloadedAt": "2026-12-12T07:56:40.206Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__2",
       "name": "Cryptographic Hash Function Properties",
       "url": "https://ics-amrt.vlabs.ac.in/exp/cryptographic-hash-properties/",
       "extractedTitle": "Cryptographic Hash Function Properties",
-      "summary": "Cryptographic Hash Function Properties The primary aim of this exercise is to provide students with a hands-on experience of message hashing and to showcase the important qualities of hash functions in ensuring data security and integrity.",
-      "downloadedAt": "2026-12-12T07:26:16.646Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Cryptographic Hash Function Properties The primary aim of this exercise is to provide students with a hands-on experience of message hashing and to showcase the important qualities of hash functions in ensuring data security and integrity.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Cryptographic Hash Function Properties Hash functions play a crucial role in various security applications, including password storage (hash values instead of passwords), digital signatures, and data integrity checks. Hash values, or message digests, are values that a hash function returns. The hash function is shown in the image below: Properties of hash functions Pre-Image Resistance A cryptographic hash function h is preimage resistant if it is computationally infeasible to determine the original input x given only the hash output h(x) . This means that even if h(x) is known, finding an x such that h(x) produces the given output is extremely difficult. Second Pre-Image Resistance A cryptographic hash function h satisfies second preimage resistance if: Given an input x₁ and its hash h(x₁) , it should be computationally infeasible to find another input x₂ such that h(x₁) = h(x₂) . In other words, an attacker should not be able to find a different input x₂ that produces the same hash as x₁ . This property ensures the integrity of digital signatures and stored passwords by preventing intentional collisions. Second preimage resistance is crucial in preventing forgery and tampering with hashed data. Collision Resistance A cryptographic hash function h satisfies collision resistance if: It is computationally infeasible to find two different inputs x₁ and x₂ such that h(x₁) = h(x₂) . In other words, no two distinct inputs should produce the same hash value. This property ensures the security of digital signatures, certificates, and cryptographic integrity checks by preventing attackers from generating fraudulent",
+      "procedure": [
+        "Click on the Hashing button from the left panel.",
+        "Enter the text you want to hash in the Enter Text input box.",
+        "(Optional) Click the Random Input button to generate a random message.",
+        "Select the hashing algorithm (e.g., SHA-256 , MD5, etc.) from the dropdown list.",
+        "The hashed value of the input will be displayed in the output section.",
+        "Click on the Preimage button from the left panel.",
+        "Step 1: A hidden input is hashed using the selected algorithm (e.g., SHA-256 ). Click Generate Hash to see the hash value.",
+        "Step 2: Try to guess the hidden input by entering your guess in the text box.",
+        "Click Submit Guess to check if your guess produces the same hash.",
+        "If the hash matches, the hidden input is correctly guessed. If not, it demonstrates Preimage Resistance – showing that it is computationally hard to recover the original input from its hash.",
+        "Click on the Second Preimage button from the left panel.",
+        "Step 1: Observe the Original Input and its corresponding hash generated using the selected algorithm (e.g., SHA-256 )."
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/cryptographic-hash-properties/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Cryptographic Hash Function Properties The primary aim of this exercise is to provide students with a hands-on experience of message hashing and to showcase the important qualities of hash functions in ensuring data security and integrity.",
+      "downloadedAt": "2026-12-12T07:56:39.964Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__3",
       "name": "Exploring Buffer Overflow Vulnerabilities and Exploits",
       "url": "https://ics-amrt.vlabs.ac.in/exp/buffer-overflow-vulnerabilities/",
       "extractedTitle": "Buffer Overflow Vulnerabilities and Exploits",
-      "summary": "Buffer Overflow Vulnerabilities and Exploits The primary aim of this exercise is to provide students with hands-on experience in understanding buffer overflow vulnerabilities, their impact, and the importance of secure coding practices. Additionally, this experiment will help students learn how to implement preventive measures to mitigate buffer overflow risks effectively.",
-      "downloadedAt": "2026-12-12T07:26:16.892Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits The primary aim of this exercise is to provide students with hands-on experience in understanding buffer overflow vulnerabilities, their impact, and the importance of secure coding practices. Additionally, this experiment will help students learn how to implement preventive measures to mitigate buffer overflow risks effectively.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits Buffer overflow is a common security vulnerability that occurs when more data is written to a buffer than it can hold. A buffer is a contiguous block of memory that is allocated to store data temporarily, such as a string of text or an array of integers. When a program writes data beyond the bounds of a buffer, it can overwrite adjacent memory locations, leading to unpredictable behavior. This vulnerability is particularly prevalent in languages like C and C++, where memory management is manual, and there are no built-in safeguards to prevent overwriting memory. Key Concepts of Buffer Overflow Memory Management: In programming languages like C and C++, memory management is handled manually. This means developers must allocate and deallocate memory as needed. If they allocate a buffer but don't ensure that the data written to it fits within its boundaries, a buffer overflow can occur. Stack: Buffers often reside in the stack, a memory region used for local variables and function call management. Stack-based buffer overflows are the most common because local variables are stored contiguously. When a buffer overflows, it can overwrite adjacent memory in the stack frame, including critical elements like return addresses and function pointers, leading to unpredictable behavior or exploitation. How Buffer Overflow Happens? Lack of Bounds Checking: Many standard C library functions, such as strcpy, gets, and scanf, do not check the size of the destination buffer. For instance, if a program uses strcpy to copy a 20-character string into a 10-character buffer, the extra",
+      "procedure": [
+        "Read the instructions and prepare input Enter your text into the input field.",
+        "Fill the buffer with 16 bytes and the EBP with 4 bytes .",
+        "Then, enter 4 bytes for the saved EIP in the specified format.",
+        "First 16 characters → buffer",
+        "Next 4 characters → saved EBP",
+        "Next 4 characters → saved EIP",
+        "Analyze the buffer overflow Enter more than 20 characters to observe how the buffer overflows.",
+        "Fix the code Correct the vulnerable code.",
+        "Click the Check button to verify your fix.",
+        "Re-test after fixing Submit the same input text again.",
+        "Analyze the buffer behavior.",
+        "This time, the buffer should not overflow."
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/buffer-overflow-vulnerabilities/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits The primary aim of this exercise is to provide students with hands-on experience in understanding buffer overflow vulnerabilities, their impact, and the importance of secure coding practices. Additionally, this experiment will help students learn how to implement preventive measures to mitigate buffer overflow risks effectively.",
+      "downloadedAt": "2026-12-12T07:56:41.533Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__4",
       "name": "Format String Vulnerabilities",
       "url": "https://ics-amrt.vlabs.ac.in/exp/format-string-vulnerabilities/",
       "extractedTitle": "Format String Vulnerabilities",
-      "summary": "Experiment to understand how format string vulnerabilities are caused and how they can be exploited",
-      "downloadedAt": "2026-12-12T07:26:16.652Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Format String Vulnerabilities Experiment to understand how format string vulnerabilities are caused and how they can be exploited",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Format String Vulnerabilities Format String Vulnerabilities: Format string vulnerabilities are a type of security flaw that occurs when a program uses user-supplied input as a format string in functions like printf, sprintf, or fprintf without proper validation. These vulnerabilities can allow attackers to manipulate the format string to access or modify arbitrary memory locations, potentially leading to unauthorized data access, system crashes, or arbitrary code execution. Understanding Format Strings: In C and similar languages, functions such as printf use format strings to specify how data should be formatted for output. A format string includes placeholders (e.g., %d, %s, %x) that are replaced with the values of subsequent arguments. When an attacker can control the format string, they can exploit this by inserting format specifiers that allow them to read from or write to arbitrary locations in memory. Common Format Specifiers: %x: Displays the value at a memory address as a hexadecimal number. %s: Treats the value at a memory address as a string and prints it. %n: Writes the number of characters printed so far into a variable. Preventing Format String Vulnerabilities: Avoid Direct Use of User Input: Never use user-controlled input directly as a format string. Input Validation: Sanitize and validate all user inputs to ensure they do not contain format specifiers or other harmful content. Use Safe Functions: Use functions that do not accept format strings from user input, or use safe variants like snprintf that limit the amount of data processed.",
+      "procedure": [
+        "Step 1: Identify the Vulnerable Code. The above code takes user input and uses it directly in printf, which is unsafe.",
+        "Step 2: Understand the Risk. If the user enters format specifiers (like %x), printf will treat them as instructions to read from the stack.",
+        "Step 3: Run the Code. Now, run the code and enter %x %x %s in the input field to see stack values and strings.",
+        "Enter format specifiers in the input field, such as `%x %x %d %s %d %s`,",
+        "Observe how the vulnerability happens.",
+        "Read the explanation carefully to understand the vulnerability and how to prevent the vulnerability"
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/format-string-vulnerabilities/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Format String Vulnerabilities Experiment to understand how format string vulnerabilities are caused and how they can be exploited",
+      "downloadedAt": "2026-12-12T07:56:40.462Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__5",
       "name": "SQL injection vulnerabilities",
       "url": "https://ics-amrt.vlabs.ac.in/exp/sql-injection-vulnerabilities/",
       "extractedTitle": "SQL injection vulnerabilities",
-      "summary": "The primary aim of this exercise is to familiarize students with SQL injection attacks, their consequences. Students will learn to recognize vulnerable SQL queries and understand how attackers exploit these weaknesses.",
-      "downloadedAt": "2026-12-12T07:26:16.934Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab SQL injection vulnerabilities The primary aim of this exercise is to familiarize students with SQL injection attacks, their consequences. Students will learn to recognize vulnerable SQL queries and understand how attackers exploit these weaknesses.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab SQL injection vulnerabilities SQL Injection (SQLi) is a code injection technique where malicious SQL queries are inserted into input fields, aiming to manipulate a web application’s database. This section explains the foundational theory behind SQL injection, its mechanisms, and its implications, providing students with the necessary context for the simulation. Understanding SQL and SQL Injection Structured Query Language (SQL) is used to interact with databases, performing tasks such as retrieving, updating, and deleting data. Web applications often use SQL queries to authenticate users, fetch records, or process data. SQL Injection exploits improperly sanitized inputs in SQL queries. When user input is directly embedded into a query without proper validation or parameterization, attackers can alter the query's logic, leading to unintended behavior. Consequences of SQL Injection SQL Injection can have severe repercussions, including: Unauthorized Access: Attackers can bypass authentication mechanisms. Data Exfiltration: Sensitive information like user credentials, financial data, or personal records can be stolen. Data Manipulation: Attackers can modify or delete records, potentially disrupting operations. Privilege Escalation: SQL Injection can be used to execute administrative commands, compromising the entire system.",
+      "procedure": [],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/sql-injection-vulnerabilities/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab SQL injection vulnerabilities The primary aim of this exercise is to familiarize students with SQL injection attacks, their consequences. Students will learn to recognize vulnerable SQL queries and understand how attackers exploit these weaknesses.",
+      "downloadedAt": "2026-12-12T07:56:39.744Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__6",
       "name": "Cross-Site Scripting Vulnerabilities",
       "url": "https://ics-amrt.vlabs.ac.in/exp/cross-site-scripting-vulnerabilities/",
       "extractedTitle": "Cross-Site Scripting Vulnerabilities",
-      "summary": "Cross-Site Scripting Vulnerabilities To understand how Stored Cross-Site Scripting (XSS) vulnerabilities occur by simulating an attack where a malicious script is injected into a blog. This experiment demonstrates how the script affects other users and highlights essential prevention techniques to secure web applications.",
-      "downloadedAt": "2026-12-12T07:26:17.183Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Cross-Site Scripting Vulnerabilities To understand how Stored Cross-Site Scripting (XSS) vulnerabilities occur by simulating an attack where a malicious script is injected into a blog. This experiment demonstrates how the script affects other users and highlights essential prevention techniques to secure web applications.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Cross-Site Scripting Vulnerabilities Stored Cross-Site Scripting (XSS) is a type of security vulnerability commonly found in web applications. It occurs when an attacker injects malicious scripts, typically in the form of HTML or JavaScript, into a web application's database or storage. These scripts are then retrieved and displayed to other users who access the affected web pages. How It Works: Injection: An attacker injects malicious scripts into input fields that are stored on the server's database, such as comment sections, forums, or user profiles. Storage: The injected scripts are saved alongside legitimate data entries in the database. Execution: When other users view the affected pages, the malicious scripts execute in their browsers, potentially compromising their sessions, stealing cookies, or even modifying the content of the page. Input Validation: Implement strict input validation to ensure that user-supplied data does not contain malicious scripts. Output Encoding: Encode user-generated content properly before displaying it on web pages to prevent scripts from being interpreted as executable code. Content Security Policy (CSP): Use CSP to specify which sources of content are allowed to be loaded, reducing the risk of executing injected scripts.",
+      "procedure": [
+        "You have two simulated browsers. One represents you (the user), and the other belongs to Alice.",
+        "Both browsers will load a blog page, which allows you to post comments.",
+        "navigate to the blog page",
+        "Observe the comments section where you can post your comments.",
+        "In your browser, type the following comment: <script>alert(\"This is an XSS attack!\")</script> Submit the comment.",
+        "In your browser, observe that as soon as you submit the comment, an alert with the message pops up.",
+        "When you inject the XSS script, the application becomes vulnerable, allowing the malicious code to execute. Observe the code section where user input is not sanitized, leading to the vulnerability not being handled properly.",
+        "Click the \"Fix Code\" button to correct the vulnerability by properly adding sanitization to the input field. Observe the changes in the code and how it prevents the XSS attack.",
+        "Implement input validation and sanitization on the server-side to filter out or escape potentially malicious content.",
+        "Now, try entering the XSS script again and observe how input sanitization prevents the attack, ensuring the script is no longer executed."
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/cross-site-scripting-vulnerabilities/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Cross-Site Scripting Vulnerabilities To understand how Stored Cross-Site Scripting (XSS) vulnerabilities occur by simulating an attack where a malicious script is injected into a blog. This experiment demonstrates how the script affects other users and highlights essential prevention techniques to secure web applications.",
+      "downloadedAt": "2026-12-12T07:56:39.780Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__7",
       "name": "OS Command Injection",
       "url": "https://ics-amrt.vlabs.ac.in/exp/os-command-injection/",
       "extractedTitle": "OS command injection",
-      "summary": "To understand how OS Command Injection vulnerabilities occur and how to mitigate them. This involves exploring how malicious users can inject arbitrary commands into a system and execute them with unintended privileges.",
-      "downloadedAt": "2026-12-12T07:26:16.668Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab OS command injection To understand how OS Command Injection vulnerabilities occur and how to mitigate them. This involves exploring how malicious users can inject arbitrary commands into a system and execute them with unintended privileges.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab OS command injection OS Command Injection is a vulnerability that occurs when an application improperly processes user input, allowing an attacker to execute arbitrary system commands. This happens when user input is passed directly into system commands without proper validation or sanitization, potentially enabling unauthorized access to files, system configurations, and sensitive data. Understanding OS Commands Used in Injection The ls command lists files and directories within a specified location. If an application is vulnerable to command injection, an attacker can use ls to view system files that should not be accessible through the application. Chaining Commands for Injection Attackers often exploit command injection by chaining multiple commands using operators like && , ; , or | . Example: && cat /etc/passwd – If injected into a vulnerable input field, this command first executes the intended operation and then runs cat /etc/passwd , displaying system user information. Example: ; rm -rf / – This could attempt to delete critical system files, potentially causing system failure. These examples demonstrate how improperly validated input fields can be used to execute harmful commands, highlighting the importance of input validation and secure coding practices.",
+      "procedure": [
+        "Step 1: Observe the instruction given in the simulation and click the arrow to move to the next step.",
+        "Step 2: Read the instruction. Here we are entering an IP address to check the device is Up or Down. Select any of the IP address and click the submit button.",
+        "Step 3: Observe the result and read the explanation to understand how it works.",
+        "Step 4: Read the instruction. Here we are going to inject an `ls` command. Enter the command into the input field, click the submit button, and observe the result.",
+        "Step 5: Read the instruction. Here we are going to inject OS commands. Enter the command into the input field, click the submit button, and observe the result."
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/os-command-injection/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab OS command injection To understand how OS Command Injection vulnerabilities occur and how to mitigate them. This involves exploring how malicious users can inject arbitrary commands into a system and execute them with unintended privileges.",
+      "downloadedAt": "2026-12-12T07:56:40.521Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__8",
       "name": "Broken Authentication Via Cookie Manipulation",
       "url": "https://ics-amrt.vlabs.ac.in/exp/broken-authentication-cookie-manipulation/",
       "extractedTitle": "Broken Authentication Via Cookie Manipulation",
-      "summary": "Broken Authentication Via Cookie Manipulation To understand how Broken Authentication via Cookie Manipulation works and how it can lead to unauthorized access. This experiment demonstrates how modifying session cookies can allow a user to escalate privileges. Users will learn how to identify and exploit such vulnerabilities.",
-      "downloadedAt": "2026-12-12T07:26:16.673Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation To understand how Broken Authentication via Cookie Manipulation works and how it can lead to unauthorized access. This experiment demonstrates how modifying session cookies can allow a user to escalate privileges. Users will learn how to identify and exploit such vulnerabilities.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation Overview of Broken Authentication Broken Authentication occurs when an application fails to correctly implement authentication or session management. This can allow attackers to bypass login mechanisms, hijack sessions, or gain access to sensitive accounts or functionality (like administrative dashboards). Common causes include: Weak or guessable passwords Exposed session IDs Reuse of credentials across multiple accounts Poorly implemented login mechanisms (e.g., no rate limiting) Key Concepts Session Management Refers to how applications handle user sessions after a successful login. Proper session management ensures that session IDs are unique, randomly generated, expire after inactivity, and are protected from interception or tampering. Example of poor session management: using predictable session IDs like user123 or session1 . Authentication The process of verifying a user’s identity. Methods include passwords, multi-factor authentication (MFA), and biometric verification. Weak authentication mechanisms make it easier for attackers to impersonate legitimate users. Authorization Determines what resources a user can access once authenticated. Broken authorization can allow normal users to perform administrative actions or access confidential data. Cookie-Based Authentication Cookies are commonly used to manage user sessions in web applications. When a user logs in: The server creates a session and generates a unique session ID . The session ID is stored in a cookie on the client-side. Every time the client makes a request, the cookie is sent to the server to",
+      "procedure": [
+        "Log in with any username and password using the form .",
+        "When you log in using the form, the application creates a Base64-encoded cookie that stores your username. This cookie is used to maintain your session, and it determines your access level within the application.",
+        "Your session cookie has been successfully created",
+        "After logging in, navigate to the Cookie Manipulation Tool, where your Base64-encoded session cookie is displayed. This cookie stores your username and determines your access level. We will use this tool to decode, modify, and re-encode the cookie to manipulate privileges and gain unauthorized access.",
+        "Click \"Decode Cookie\" in the toolbar on the right.",
+        "Click the \"Decode Cookie\" button to convert the Base64-encoded session cookie into a readable JSON format, revealing the stored username and privileges. This structure can be manipulated to escalate access.",
+        "Change your username to \"admin\" in the text box, then click \"Encode Cookie\".",
+        "Change the username to \"admin\" in the text box, then click \"Encode Cookie\" to convert the modified data back into Base64 format. This new encoded cookie can be used to escalate privileges.",
+        "Click \"Update Cookie\" to overwrite your session.",
+        "Click \"Update Cookie\" to overwrite your session with the modified Base64-encoded value, effectively changing your user privileges."
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/broken-authentication-cookie-manipulation/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation To understand how Broken Authentication via Cookie Manipulation works and how it can lead to unauthorized access. This experiment demonstrates how modifying session cookies can allow a user to escalate privileges. Users will learn how to identify and exploit such vulnerabilities.",
+      "downloadedAt": "2026-12-12T07:56:39.777Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__9",
       "name": "Identifying Libraries and Network Connections in Malicious Binaries",
       "url": "https://ics-amrt.vlabs.ac.in/exp/identify-libraries-network-malicious-binaries/",
       "extractedTitle": "Identifying Libraries and Network Connections in Malicious Binaries",
-      "summary": "Identifying Libraries and Network Connections in Malicious Binaries To understand how to analyze a binary by identifying libraries and network connections, particularly through examining the Import Table, and to identify potentially malicious behavior. This involves examining the imported functions and libraries to detect suspicious patterns or APIs commonly associated with malware, enhancing our ability to assess the binary's intent and potential security risks.",
-      "downloadedAt": "2026-12-12T07:26:16.693Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Identifying Libraries and Network Connections in Malicious Binaries To understand how to analyze a binary by identifying libraries and network connections, particularly through examining the Import Table, and to identify potentially malicious behavior. This involves examining the imported functions and libraries to detect suspicious patterns or APIs commonly associated with malware, enhancing our ability to assess the binary's intent and potential security risks.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Identifying Libraries and Network Connections in Malicious Binaries A binary file is a type of computer file that contains machine-readable code, which a computer can execute. These files are often programs (like .exe files on Windows) that tell the computer what to do. However, some binaries can be malicious, such as viruses or malware, designed to harm systems or steal data. Import Table The Import Table is a section in a binary file (specifically in the Portable Executable or PE format used by Windows) that lists all the external functions and libraries the binary needs to run. It details the tools the program uses from the operating system or other files (called Dynamic Link Libraries or DLLs). For example: KERNEL32.dll: Provides basic system functions like file operations. USER32.dll: Handles user interface elements like windows and buttons. WinINet.dll: Manages internet-related tasks like HTTP requests. By examining the Import Table, we can see what a binary is capable of doing, which helps us figure out if it might be dangerous. Why Analyze the Import Table? Malware often uses specific functions that legitimate programs don’t typically need. For instance: Network-related functions (e.g., InternetOpen or HttpSendRequest from WinINet.dll) might mean the binary communicates with a remote server, possibly to send stolen data or receive commands. System-modifying functions (e.g., WriteFile or CreateRemoteThread) could indicate the binary is trying to change files or inject code into other programs, a common malware trick. Analyzing the Import Table is a form of static analysis, where we study the binary",
+      "procedure": [
+        "Step 1: Read the instructions displayed in the simulation and click the Start button to proceed to the next step.",
+        "Step 2: Read the instructions carefully. Inspect the Import Table and navigate through the given directories as instructed.",
+        "Step 3: Select the given APIs, identify the suspicious APIs, and click the Check for Malicious APIs button. Observe the results and read the explanation to understand how it works.",
+        "Step 4: Read the instructions, copy the given command, paste it into the terminal, and run it.",
+        "Step 5: Observe the results from the previous step."
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/identify-libraries-network-malicious-binaries/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Identifying Libraries and Network Connections in Malicious Binaries To understand how to analyze a binary by identifying libraries and network connections, particularly through examining the Import Table, and to identify potentially malicious behavior. This involves examining the imported functions and libraries to detect suspicious patterns or APIs commonly associated with malware, enhancing our ability to assess the binary's intent and potential security risks.",
+      "downloadedAt": "2026-12-12T07:56:39.838Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__10",
       "name": "Malicious Traffic Detection via Log Analysis",
       "url": "https://ics-amrt.vlabs.ac.in/exp/malicious-traffic-detection-log-analysis/",
       "extractedTitle": "Malicious Traffic Detection via Log Analysis",
-      "summary": "Malicious Traffic Detection via Log Analysis The aim of this experiment is to analyze and detect malicious network traffic by examining network logs for potential security threats. Users will gain hands-on experience in identifying and differentiating between normal and malicious activity, with a specific focus on detecting SSH brute force attacks hidden within regular traffic and take appropriate measures to investigate and respond to security threats effectively.",
-      "downloadedAt": "2026-12-12T07:26:16.713Z"
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Malicious Traffic Detection via Log Analysis The aim of this experiment is to analyze and detect malicious network traffic by examining network logs for potential security threats. Users will gain hands-on experience in identifying and differentiating between normal and malicious activity, with a specific focus on detecting SSH brute force attacks hidden within regular traffic and take appropriate measures to investigate and respond to security threats effectively.",
+      "theory": "Computer Science and Engineering Introductory Cyber Security Lab Malicious Traffic Detection via Log Analysis Intrusion Detection System (IDS) A framework designed to monitor network traffic for suspicious activity and known threats, alerting system administrators to potential security breaches. Working of Intrusion Detection System(IDS) An IDS (Intrusion Detection System) monitors the traffic on a computer network to detect any suspicious activity. It analyzes the data flowing through the network to look for patterns and signs of abnormal behavior. The IDS compares the network activity to a set of predefined rules and patterns to identify any activity that might indicate an attack or intrusion. If the IDS detects something that matches one of these rules or patterns, it sends an alert to the system administrator. The system administrator can then investigate the alert and take action to prevent any damage or further intrusion. Pattern Recognition in Network Security: Understanding the typical patterns of benign traffic (e.g., HTTP requests, DNS queries) versus patterns associated with malicious activities (e.g., repeated failed login attempts). Introduction to Snort Snort operates as a NIDS, analyzing network traffic in real-time to identify suspicious activities and potential threats. Snort uses a signature-based detection approach where it matches network traffic against a set of predefined rules or signatures. Snort's detection capabilities are driven by a set of rules that specify what network traffic should be considered suspicious. When Snort detects traffic that matches a rule, it generates alerts and logs details about the potential security incident.",
+      "procedure": [
+        "Observe normal traffic patterns, such as HTTP requests, DNS queries. You can also use the filter option to view specific types of traffic based on protocol.",
+        "Click on the Save Log button to save the captured logs from the network traffic view, ensuring that the file is saved with a .pcap extension for proper analysis.",
+        "Follow the commands to analyze the network traffic",
+        "Click on the snort command , it will be copied to the clipboard , paste the command into the terminal",
+        "Observe the malicious logs , scroll down the logs to identify the continous alerts.",
+        "cat alert.txt is used to view the alerts that Snort has recorded in the alert.txt file.",
+        "Click on any highlighted log to investigate the malicious actor's IP address and gather more information, such assource and destination IPs, protocol,Payload,Flag,Severity"
+      ],
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/malicious-traffic-detection-log-analysis/simulation/index.html",
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Malicious Traffic Detection via Log Analysis The aim of this experiment is to analyze and detect malicious network traffic by examining network logs for potential security threats. Users will gain hands-on experience in identifying and differentiating between normal and malicious activity, with a specific focus on detecting SSH brute force attacks hidden within regular traffic and take appropriate measures to investigate and respond to security threats effectively.",
+      "downloadedAt": "2026-12-12T07:56:39.853Z"
     }
   ]
 }

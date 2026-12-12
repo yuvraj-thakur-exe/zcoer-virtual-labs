@@ -8,96 +8,220 @@
       "name": "Detection of both SAO and SA1 faults on a VLSI circuit that represents 3-input ODD function",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-odd-function/",
       "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function",
-      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function To understand stuck-at-0 and stuck-at-1 fault using 3-input ODD function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator.",
-      "downloadedAt": "2026-12-12T07:26:14.502Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function To understand stuck-at-0 and stuck-at-1 fault using 3-input ODD function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function Introduction Exclusive-OR (XOR) The XOR gate, also known as Exclusive OR (sometimes written as EOR or EXOR), is constructed using AND-OR-INVERT (AOI) logic. It produces a HIGH (1) output when the number of HIGH inputs is odd. This means the output is true only if exactly one of the inputs is true, and false if both inputs are the same (either both 0 or both 1). XOR essentially checks for inequality between inputs. A simple way to remember XOR is: \"one or the other, but not both.\" For three inputs, the XOR gate outputs 1 when either exactly one input is 1 or when all three inputs are 1. In general, for three or more inputs, the output is 1 if an odd number of the inputs are 1. Schematic symbols for XOR gates Faults in logical circuits A fault is a physical defect in a circuit or system that may lead to malfunction. It is typically represented at the logic level to simplify analysis, serving as an abstract model of how a physical defect alters the circuit’s logical behavior. To streamline error detection and reduce complexity, logical errors are used to represent physical faults. The most widely used model is the single stuck-at fault , where a fault causes a signal (input or output) to be permanently fixed at logic 0 (stuck-at-0 or s-a-0) or logic 1 (stuck-at-1 or s-a-1). Stuck-at fault (SAF) This model simulates manufacturing defects by assuming certain signals or pins are permanently stuck at a logical '1', '0', or 'X'. For instance, an input may be assumed stuck at logic 1 during test generation to ensure a",
+      "procedure": [
+        "Use the input switches to set the values of X, Y, and Z.",
+        "Select the desired switching points and fault types from the sidebar.",
+        "Click the \"Add\" button to log the input values, fault condition, and both faulty and fault-free outputs in the table.",
+        "Repeat the steps for different combinations of inputs and faults.",
+        "Click the \"Print\" button to either print the results or save them as a PDF."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-odd-function/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function To understand stuck-at-0 and stuck-at-1 fault using 3-input ODD function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator.",
+      "downloadedAt": "2026-12-12T07:56:34.080Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__2",
       "name": "Detection of both SAO and SA1 faults on a VLSI circuit that represents 3-input EVEN function",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-even-function/",
       "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function",
-      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function To understand stuck-at-0 and stuck-at-1 fault using 3-input EVEN function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator. Detection of both SA0 and SA1 faults on a 3–input EVEN function logic circuit.",
-      "downloadedAt": "2026-12-12T07:26:14.240Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function To understand stuck-at-0 and stuck-at-1 fault using 3-input EVEN function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator. Detection of both SA0 and SA1 faults on a 3–input EVEN function logic circuit.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function Introduction A fault model is an engineering model of something that could go wrong in the construction or operation of a piece of equipment, A stuck-at fault is a particular fault model used by fault simulators, Individual signals and pins are assumed to be stuck at Logical '1', '0' . For example, an input is tied to a logical 1 state during test generation to assure that a manufacturing defect with that type of behaviour can be found with a specific test pattern. The even function is equal to 1 when the number of 1’s in the input combination is even. The complement of an odd function is an even function. The complement of an odd function (an even function) is obtained by replacing the output gate with an Exclusive-NOR gate Combinational circuit is a circuit in which we combine the different gates in the circuit, for example encoder, decoder, multiplexer and demultiplexer. The characteristics of combinational circuits The output of combinational circuit at any instant of time, depends only on the levels present at input terminals. The combinational circuit do not use any memory. The previous state of input does not have any effect on the present state of the circuit. A combinational circuit can have an n number of inputs and m number of outputs. Various representations related to combinational circuits A truth table is a mathematical table used in logic—specifically in Boolean algebra, digital electronics, and computer science—to represent the outputs of a logic circuit or Boolean function for all possible",
+      "procedure": [
+        "For enabling fault position at the points a, b c or d, use the input switches.",
+        "Select the desired switching points and SA1 or SA0 tab.",
+        "Click the \"Add\" button to log the input values, fault, expected output and faulty output in the table.",
+        "Repeat the steps for different combinations of inputs and faults.",
+        "Click the \"Print\" button to either print the results or save them as a PDF."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-even-function/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function To understand stuck-at-0 and stuck-at-1 fault using 3-input EVEN function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator. Detection of both SA0 and SA1 faults on a 3–input EVEN function logic circuit.",
+      "downloadedAt": "2026-12-12T07:56:33.912Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__3",
       "name": "Detection of both SAO and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/3-bit-even-parity-generator-circuit/",
-      "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
-      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit To analyze and detect stuck-at faults and to determine the output of the 3-bit even parity generator by using 2-input Ex-OR gates",
-      "downloadedAt": "2026-12-12T07:26:14.242Z"
+      "extractedTitle": "Detection of both SAO and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit Introduction A Parity Generator is a combinational logic circuit that generates the parity bit in the transmitter. A parity generator adds an extra bit to the signal that is being transmitted, so the errors can be recognized and rectified by the machine to some extent. Parity generators are classified into two types: Even Parity Generator Odd Parity Generator Even Parity Generator: A 3-bit even parity generator takes 3 inputs and adds an extra bit to the data, which is known as",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit Introduction A Parity Generator is a combinational logic circuit that generates the parity bit in the transmitter. A parity generator adds an extra bit to the signal that is being transmitted, so the errors can be recognized and rectified by the machine to some extent. Parity generators are classified into two types: Even Parity Generator Odd Parity Generator Even Parity Generator: A 3-bit even parity generator takes 3 inputs and adds an extra bit to the data, which is known as the parity bit. Then the data is transferred as 4 bits and the extra bit is the parity bit. In the even parity generator, it generates the bit such that the number of 1's in the input transferred (including the parity bit) is even. The circuit keeps track of the number of 1's in the data, if the data has the odd number of 1's, then the circuit detects an error. Example : Let A, B, C be the inputs and P be the parity bit. Let A=1, B=1, C=0 Now, the parity bit would be 0 to make the number of 1's even. Table-1: Table For Even Bit Parity Generator Figure-1: K-map for the Even Bit Parity Generator P = AB'C' + A'B'C + ABC + A'BC P = A(B ⊙ C) + A'(B ⊕ C) P = A(⊕)B(⊕)C Figure-2: Circuit diagram of Even parity generator Note : With this parity generator, the errors in the data transmission cannot be detected to a complete extent. It can only detect the error when only one of the bits changes. If two bits get changed, then the system cannot detect the error. Since the number of 1's being even or odd will remain the same. Stuck-at Fault: A",
+      "procedure": [
+        "Select the desired option for fault from the dropdown under fault.",
+        "Select the desired option for wire from the dropdown under wire .",
+        "Give the binary values for each input wire.",
+        "Click on \"Submit\"",
+        "Equation used to detect the fault and the error table will be generated."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/3-bit-even-parity-generator-circuit/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit Introduction A Parity Generator is a combinational logic circuit that generates the parity bit in the transmitter. A parity generator adds an extra bit to the signal that is being transmitted, so the errors can be recognized and rectified by the machine to some extent. Parity generators are classified into two types: Even Parity Generator Odd Parity Generator Even Parity Generator: A 3-bit even parity generator takes 3 inputs and adds an extra bit to the data, which is known as",
+      "downloadedAt": "2026-12-12T07:56:36.001Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__4",
       "name": "Detection of both SAO and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/4-bit-even-parity-checker-circuit/",
       "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit",
-      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit To detect both SA0 (stuck-at-0) and SA1 (stuck-at-1) faults on a 4-bit EVEN parity checker circuit. To verify the truth table of a 4-bit EVEN parity checker circuit and observe the output of the circuit with faults set at required lines.",
-      "downloadedAt": "2026-12-12T07:26:14.752Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit To detect both SA0 (stuck-at-0) and SA1 (stuck-at-1) faults on a 4-bit EVEN parity checker circuit. To verify the truth table of a 4-bit EVEN parity checker circuit and observe the output of the circuit with faults set at required lines.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit INTRODUCTION One of the most widely used error detection techniques for transmission of data for sharing information between devices is Parity checking . The Parity Checker matches the number of 1s at the receiver's end with that of the transmitter's end to check for errors. If there is a change in the number of 1s at the receiving end, then that detects the presence of an error. Since the data is transmitted with even parity, there must be an even number of 1s. 4-Bit EVEN Parity Checker Consider that three input message along with even parity bit is generated at the transmitting end. These 4 bits are applied as input to the parity checker circuit, which checks the possibility of error on the data. Fig.1: Logic diagram of a 4-bit even parity checker. If any error occurs, the received message consists of odd number of 1s. The output of the parity checker is denoted by PEC (Parity Error Check). The below table shows the truth table for the Even Parity Checker in which PEC = 1 if the error occurs, i.e., the four bits received have odd number of 1s and PEC = 0 if no error occurs, i.e., if the 4-bit message has even number of 1s. Table 1: Truth Table of a 4-bit even parity checker. The boolean expression for the Parity Error Check, C is as follows: C = x y z P Stuck-at Fault The most common model used for logical faults is the single stuck-at fault. Here we assume that some of the circuit lines are permanently fixed at logic-0 or logic-1 due to some failures. This line may be an input or output to any gate.",
+      "procedure": [
+        "The inputs x, y, z and P are provided with switches, initially in OFF position.",
+        "The values of inputs x, y, z and P can be alternated between ON and OFF positions by clicking on the image of the switch.",
+        "Initially, all lines are set to \"No fault\" . To set a stuck-at fault on any line, press the respective button. The value at the respective lines alternates between , and .",
+        "Click on the \"Run\" button. The output will be displayed in the table given, along with the corresponding ideal output (displayed in red when there are faults, otherwise in green)."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/4-bit-even-parity-checker-circuit/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit To detect both SA0 (stuck-at-0) and SA1 (stuck-at-1) faults on a 4-bit EVEN parity checker circuit. To verify the truth table of a 4-bit EVEN parity checker circuit and observe the output of the circuit with faults set at required lines.",
+      "downloadedAt": "2026-12-12T07:56:33.915Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__5",
       "name": "Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sao-bcd-to-excess-3-code-converter/",
       "extractedTitle": "Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
-      "summary": "Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To analyse the truth table of BCD to Excess-3 converter. To analyse the working of BCD to Excess-3 converter. To construct BCD to Excess-3 converter using logic gates. Analysing all possible combinations of stuck-at-faults in BCD to Excess-3 converter at different input and output wires.",
-      "downloadedAt": "2026-12-12T07:26:14.271Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To analyse the truth table of BCD to Excess-3 converter. To analyse the working of BCD to Excess-3 converter. To construct BCD to Excess-3 converter using logic gates. Analysing all possible combinations of stuck-at-faults in BCD to Excess-3 converter at different input and output wires.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter Introduction BCD to Excess-3 As is clear by the name, a BCD digit can be converted to it’s corresponding Excess-3 code by simply adding 3 to it. Let A, B, C and D be the input bits and W, X, Y and Z be the output bits. Then the truth table for the conversion from BCD to Excess-3 is as follows: BCD Code (INPUT) Excess 3 Code (OUTPUT) A B C D W X Y Z 0 0 0 0 0 0 1 1 0 0 0 1 0 1 0 0 0 0 1 0 0 1 0 1 0 0 1 1 0 1 1 0 0 1 0 0 0 1 1 1 0 1 0 1 1 0 0 0 0 1 1 0 1 0 0 1 0 1 1 1 1 0 1 0 1 0 0 0 1 0 1 1 1 0 0 1 1 1 0 0 From the truth table above, we draw the K-Maps for each of the output variables W, X, Y and Z. Stuck At Faults A stuck-at fault (SAF) is a logic-level fault. Stuck at faults occur when a line is permanently stuck to Vdd or ground giving a faulty output. This line may be an input or output to any gate. Also this fault can be single or multiple stuck at faults. There are two kinds of SAF: When a signal, or gate output, is stuck at a 0 or 1 value, independent of the inputs to the circuit, the signal is said to be \"stuck at\" and the fault model used to describe this type error is called a \"stuck at fault model\". A circuit with n lines can have (3 n )-1 possible stuck line combinations. Each line can be Stuck At 0, Stuck At 1 or No Fault. Examples of Stuck At 1 Faults for XOR gate",
+      "procedure": [
+        "Enter the Boolean input \"A\", \"B\", \"C\" and \"D\".",
+        "Click the checkbox at the corresponding NODE number of the input or output wire to be declared at stuck at 0 for your inputs.",
+        "Click on \"RUN\" Button to print your output values in the truth table.",
+        "Click on \"RESET\" Button if you want to reset your input values and the stuck at fault checkboxes."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sao-bcd-to-excess-3-code-converter/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To analyse the truth table of BCD to Excess-3 converter. To analyse the working of BCD to Excess-3 converter. To construct BCD to Excess-3 converter using logic gates. Analysing all possible combinations of stuck-at-faults in BCD to Excess-3 converter at different input and output wires.",
+      "downloadedAt": "2026-12-12T07:56:35.663Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__6",
       "name": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-bcd-to-excess-3-code-converter/",
       "extractedTitle": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
-      "summary": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To detect SA1 faults on selected I/O wires of a BCD to excess-3 code converter. To detect the fault for each output function.",
-      "downloadedAt": "2026-12-12T07:26:14.262Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To detect SA1 faults on selected I/O wires of a BCD to excess-3 code converter. To detect the fault for each output function.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter Introduction Binary Coded Decimal (BCD) BCD stands for Binary Coded Decimal. It is a method to convert decimal numbers to a binary form. In this representation, each digit in the decimal number system is represented by a fixed number of bits (usually four or eight). It is weighted in the form of 8-4-2-1. Assuming four bit representation, the BCD code for each digit as shown in Table 1. Binary (BCD) Table 1 : Decimal to BCD conversion Excess-3 code (XS-3) The main advantage of the BCD system over regular binary code is that it is fast and efficient, as it is easier to encode and decode decimal values to BCD code. However, it occupies more memory as compared to binary code. The excess-3 code (XS-3) is a non-weighted code, used to represent decimal systems in binary forms. It is obtained by adding 011 (3) to each value in the BCD system. Assuming four-bit representation, the XS-3 code for each digit is shown in Table 2. Binary (BCD) Excess-3 Code Table 2 : Decimal to XS-3 conversion The most significant advantage of XS-3 code is that it is self-complementary i.e. the corresponding 9's complement in the decimal system can be obtained by interchanging the 0’s and 1's in the XS-3 code. This makes it easier to overcome the shortcomings encountered during arithmetic operations. Stuck At Faults A stuck-at fault (SAF) is a logic-level fault. Stuck at faults occur when a line is permanently stuck to Vdd or ground giving a faulty output. This line may be an input or output to any gate. Also this fault can be",
+      "procedure": [
+        "Enter the Boolean input \"A\", \"B\", \"C\" and \"D\".",
+        "Enter the Fault Position Number (FPN) of the input or output wire to be declared at stuck at 1 for your corresponding inputs.",
+        "In case of multiple Fault positions (FPN's), add the FPN's separating each FPN with a comma and without spaces. For example: (2,5,3,....).",
+        "Click on \"RUN\" Button to print your output values.",
+        "Click \"Print\" if you want to get print out of Truth Table."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-bcd-to-excess-3-code-converter/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To detect SA1 faults on selected I/O wires of a BCD to excess-3 code converter. To detect the fault for each output function.",
+      "downloadedAt": "2026-12-12T07:56:34.144Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__7",
       "name": "Detection of SAO faults on a VLSI circuit for 2x1 multiplexer (mux)",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-2x1-multiplexer/",
       "extractedTitle": "Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux)",
-      "summary": "Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of 2x1 Multiplexer and the concept of stuck at faults. To detect stuck at 0 fault at input lines. To analyze the truth table of 2x1 mux and compare the outputs with and without SA0 applied.",
-      "downloadedAt": "2026-12-12T07:26:14.262Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of 2x1 Multiplexer and the concept of stuck at faults. To detect stuck at 0 fault at input lines. To analyze the truth table of 2x1 mux and compare the outputs with and without SA0 applied.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux) Introduction Stuck At Faults Stuck at fault is an abstract fault model. It is considered as a logic level fault during a Boolean function implementation. It is basically used by the simulators to mimic manufacturing defects within an integrated circuit. Hence, SAF represents physical faults. There are two sorts of SAFs: SA0 (stuck-at-zero) and SA1 (stuck-at-one) faults. The signal is said to be \"stuck at fault\" when it is stuck at 0 or 1 value regardless of the inputs to the circuit, and the fault model used to represent this type of error is called a \"stuck at fault\" model. Stuck at fault refers to any terminal that is stuck at logic '0' or '1'. These faults are known as Stuck at 0 (SA0) and Stuck at 1 (SA1) respectively. It does not rely on input or output values at that terminal. A multiplexer is a circuit that combines numerous input lines with a single output line. It's a combinational circuit that has a single output line, n selection lines and a maximum of 2 n data inputs. These n selection lines form 2 n possible combinations which enable the selection of a single input line among 2 n data inputs. The binary data is collected from the input line and sent to the output line. One of these data inputs will be connected to the output based on the combination of the values of the selection lines. 2x1 Multiplexer (Mux) 2x1 mux is a multiplexer with 2 data inputs (I 0 and I 1 ), a selection line (S) and an output variable (Y). The output is linked to either of the inputs depending on the select signal. Since there are two input",
+      "procedure": [
+        "Choose 1 or 0 as the inputs for I 0 , I 1 and S in the given boxes.",
+        "For variables I 0 , I 1 and S, choose 0 to enable stuck at 0, else 'None'.",
+        "Click on 'Check' button.",
+        "Simulator will provide the expected output without considering the faults and also the actual output. Also, it helps us detect the locations of fault.",
+        "Click on 'Refresh' button to clear the truth table and continue the simulation again."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-2x1-multiplexer/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of 2x1 Multiplexer and the concept of stuck at faults. To detect stuck at 0 fault at input lines. To analyze the truth table of 2x1 mux and compare the outputs with and without SA0 applied.",
+      "downloadedAt": "2026-12-12T07:56:33.887Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__8",
       "name": "Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux)",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-2x1-multiplexer/",
       "extractedTitle": "Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux)",
-      "summary": "Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of a 2x1 Multiplexer. To comprehend and analyze the Stuck-At-Fault(s). To detect and verify SA1 faults on a 2x1 multiplexer.",
-      "downloadedAt": "2026-12-12T07:26:14.297Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of a 2x1 Multiplexer. To comprehend and analyze the Stuck-At-Fault(s). To detect and verify SA1 faults on a 2x1 multiplexer.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux) Introduction Multiplexing is the generic term used to describe the operation of sending one or more analogue or digital signals over a common transmission line at different times or speeds and as such, the device we use to do just that is called a Multiplexer. The multiplexer, shortened to \"MUX\", is a combinational logic circuit designed to switch one of several input lines through to a single common output line by the application of a control signal. Multiplexers operate like very fast acting multiple position rotary switches connecting or controlling multiple input lines called \"channels\" one at a time to the output. Multiplexers, or MUX's, can be either digital circuits made from high speed logic gates used to switch digital or binary data or they can be analogue types using transistors, MOSFET's or relays to switch one of the voltage or current inputs through to a single output. The most basic type of multiplexer device is that of a one-way rotary switch. Generally, the selection of each input line in a multiplexer is controlled by an additional set of inputs called control lines and according to the binary condition of these control inputs, either \"HIGH\" or \"LOW\" the appropriate data input is connected directly to the output. Normally, a multiplexer has an even number of 2n data input lines and a number of \"control\" inputs that correspond with the number of data inputs. There are many types of multiplexers. Here we will see the working of a 2x1 multiplexer and how it is different when any of the input/output line is stuck at",
+      "procedure": [
+        "Enter the input values of I 0 , I 1 and Select line(S).The inputs should be either 0 or 1.",
+        "We can choose the position of the fault. A,B,C,D,E,F,G,H are the eight positions where the fault can occur.",
+        "Select 'check' to run the simulation. The table gives the expected and final output.",
+        "If we want to enable faults in multiple places, input 1 should be given in those places.",
+        "For further tests, repeat the above steps.",
+        "'Reset' button resets the entire table. The simulation gives the expected and final output for the input combination entered by the user.",
+        "Enter the value of expected output Y.",
+        "Enter the value of final output Y'.",
+        "Select 'check' to run the simulation."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-2x1-multiplexer/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of a 2x1 Multiplexer. To comprehend and analyze the Stuck-At-Fault(s). To detect and verify SA1 faults on a 2x1 multiplexer.",
+      "downloadedAt": "2026-12-12T07:56:33.986Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__9",
       "name": "Detection of SAO faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-3x8-decoders/",
       "extractedTitle": "Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
-      "summary": "Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders To learn and understand the basic concepts of stuck-at-fault model. To detect and analyze SA0 on 4x16 decoder constructed as shown. To understand and analyze SA0 faults using the simulator.",
-      "downloadedAt": "2026-12-12T07:26:14.308Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders To learn and understand the basic concepts of stuck-at-fault model. To detect and analyze SA0 on 4x16 decoder constructed as shown. To understand and analyze SA0 faults using the simulator.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders Introduction Stuck-at-Fault A Stuck-at fault (SAF) is a logic-level fault that mimics a manufacturing defect on a digital device, circuits, etc. A Stuck-at-Fault is of two types: stuck-at-0 (SA0) and stuck-at-1 (SA1) fault. Stuck at faults occur when a line is permanently stuck to Vcc or ground giving a faulty output. This line may be an input or output to any gate. Also this fault can be single or multiple stuck at faults, Although in this experiment we will only talk about single stuck at faults. Figure 2.1: Example of stuck-at-0 fault. Figure 2.2: Example of stuck-at-1 fault. A fault model is an engineering model of something that could go wrong in the construction or operation of a piece of equipment. From the model, the designer or user can then predict the consequences of this particular fault. To detect such fault, a suitable fault model is used. The user deliberately make Vcc or grounded positions and checks output. The user checks all types of faults that may occur in the circuit. Basic fault models in digital circuits include the stuck-at fault model, the bridging fault model, the transistor faults, the open fault model, the delay fault model, etc. In the past several decades, the most popular fault model used in practice is the single stuck-at fault model. To use this fault model, each input pin on each gate in turn, is assumed to be grounded, and a test vector is developed to indicate the circuit is faulty. The test vector is a collection of bits to apply to the circuit's inputs, and a collection",
+      "procedure": [
+        "The circuit simulated is as shown in the below image.",
+        "Click the input switches to select the required inputs named \"x\", \"y\", \"z\" and \"w\". Switch in the \"ON\" state is and \"OFF\" state is .",
+        "The simulation will display corresponding output. Output is displayed as a glowing bulb.",
+        "Press the \"RUN\" button to display the output in the truth table. Verify the input values and corresponding output values from the truth table.",
+        "\"RESET\" button clears all entries of truth table and resets the simulator.",
+        "At specific positions, small switches make the lines stuck-at-0. Clicking them simulates SA0 faults at the said locations. Line is stuck-at-0 if . The line is normal if switch is green .",
+        "Repeat above steps for all possible inputs and verify the truth table."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-3x8-decoders/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders To learn and understand the basic concepts of stuck-at-fault model. To detect and analyze SA0 on 4x16 decoder constructed as shown. To understand and analyze SA0 faults using the simulator.",
+      "downloadedAt": "2026-12-12T07:56:33.954Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__10",
       "name": "Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-3x8-decoders/",
       "extractedTitle": "Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
-      "summary": "Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders Learn and understand concept of stuck-at-fault in digital circuit. Learn and analysis of SA1 fault in 4x16 decoder. Construction and analysis of 4x16 decoder using two 3x8 decoder.",
-      "downloadedAt": "2026-12-12T07:26:14.285Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders Learn and understand concept of stuck-at-fault in digital circuit. Learn and analysis of SA1 fault in 4x16 decoder. Construction and analysis of 4x16 decoder using two 3x8 decoder.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders Introduction Stuck at fault After a chip is manufactured, the number of possible physical defects can be extremely large—potentially even infinite. Because of this, identifying and analyzing every individual defect is impractical. To manage this complexity during testing, these physical defects are instead represented using logical fault models, which simplify the analysis. It helps in narrowing down the number of faults that need to be addressed. Enables the generation of tests and the simulation of faults. Allows for a quantitative comparison of test sets to minimize faults as much as possible. This approach offers several advantages: >Reduces the scope of faults that need to be analyzed. Facilitates test generation and fault simulation. Enables quantitative comparison between test sets to optimize fault coverage. Note: The use of fault models doesn't imply that the circuit actually contains these faults. Rather, it assumes such behavior to aid in the analysis. Fault modeling can be carried out at different levels of abstraction, including: Switch level Among these, the stuck-at fault model belongs to the structural level. It comes in two main types: Single stuck-at fault model Multiple stuck-at fault model The single stuck-at fault model is the most widely used because: Its simplicity makes it efficient and highly adopted in IC testing. Test sets designed for single stuck-at faults can detect over 95% of multiple stuck-at faults. In tree-structured circuits, it can even detect all multiple stuck-at",
+      "procedure": [
+        "Click on the \"input\" buttons A0, A1, A2 & A3 to give the input.",
+        "Now select the desired fault position marked at various positions. These are tiny blue buttons. If any blue buttons turns red that means that line is stuck at 1.",
+        "Now click on ADD button to add inputs and outputs to the truth table.(If the outputs are matched with normal truth table then corresponding row will be in green color. Otherwise it will be in pink color. Errors are highlighted and SA1 faults listed in last column.)",
+        "Click on the \"Refresh\" button to clear the table and reset the circuit."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-3x8-decoders/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders Learn and understand concept of stuck-at-fault in digital circuit. Learn and analysis of SA1 fault in 4x16 decoder. Construction and analysis of 4x16 decoder using two 3x8 decoder.",
+      "downloadedAt": "2026-12-12T07:56:34.752Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__11",
       "name": "Detection of SAO faults on a VLSI circuit for 4-input Priority Encoder circuit",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-4-input-priority-encoder-circuit/",
       "extractedTitle": "Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit",
-      "summary": "Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand how a 4-input priority encoder circuit is designed. Detecting SA0 faults on a 4-input priority encoder circuit. To analyze the truth table of a priority encoder circuit having SA0 faults at various points.",
-      "downloadedAt": "2026-12-12T07:26:14.284Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand how a 4-input priority encoder circuit is designed. To learn about stuck at faults. Detecting SA0 faults on a 4-input priority encoder circuit. To analyze the truth table of a priority encoder circuit having SA0 faults at various points.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit Introduction Encoders are devices that convert one of a maximum of 2n decimal input lines to an n bit binary output. This is because 2n different values can be translated to an n bit binary code. Priority encoder is an enhanced version of encoder that takes care of the case where multiple inputs are high at the same time. It is done by prioritizing certain input lines over the other, such that there is a precedence for the input lines. Now, if there are multiple high inputs, only the one occurring higher in the priority will be considered for conversion to binary. 4-input Priority Encoder A 4-input Priority Encoder takes one of 4 inputs and produces 2 outputs corresponding to the binary equivalent of the line selected. Its circuit diagram is shown below where D0, D1, D2 and D3 are the input lines, and O(1) and O(0) are the output lines corresponding to the given input. Here O(1) and O(0) correspond to the binary bits of the binary number generated by the priority encoder. E.g For the binary number 01, O(1) = 0 and O(0) = 1. We also have an additional output V that becomes high only if at least one of the input lines is high i.e. checks whether none of the input lines are high or not. Figure 1: Circuit Diagram of a Priority Encoder In this circuit, our priority order is D3, D2, D1, D0. So if D3 is high, then whatever be the value of D2, D1 and D0, O(0) and O(1) will output high. Similarly if D3 is low and D2 is high, then O(1) is high and O(0) is low. If D3 and D2 are low, and D1 is high, O(1) is low and O(0) is high. When",
+      "procedure": [
+        "Toggle the inputs to select a desired input combination and observe the outputs.",
+        "Toggle the switches numbered from 1 to 10 for SA0 faults at different locations and again observe the results.",
+        "Click on \"Add\" button to add the observations at each step to the truth table and to tabulate it.",
+        "Press the reset button to empty the truth table."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-4-input-priority-encoder-circuit/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand how a 4-input priority encoder circuit is designed. To learn about stuck at faults. Detecting SA0 faults on a 4-input priority encoder circuit. To analyze the truth table of a priority encoder circuit having SA0 faults at various points.",
+      "downloadedAt": "2026-12-12T07:56:34.494Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__12",
       "name": "Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-4-input-priority-encoder-circuit/",
       "extractedTitle": "Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit",
-      "summary": "Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand the stuck at fault model in digital circuits like AND, OR, NOT gates. To analyze the SA-1 faults in 4x2 Priority Encoder. To detect all the possible SA-1 faults in 4x2 Priority Encoder.",
-      "downloadedAt": "2026-12-12T07:26:14.309Z"
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand the stuck at fault model in digital circuits like AND, OR, NOT gates. To analyze the SA-1 faults in 4x2 Priority Encoder. To detect all the possible SA-1 faults in 4x2 Priority Encoder.",
+      "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit Introduction Priority Encoder In Digital Electronics, binary encoders are multi-input combinational logic circuits that process all input lines at once and convert them into a corresponding single encoded output. An n-bit digital encoder has 2^n input lines and n output lines. To address the limitations of binary encoders, priority encoders were introduced, which operate based on the highest priority input. These priority encoders are commonly used in digital applications to select the input with the highest priority. 4 to 2 priority encoder This is also known as a 4-bit priority encoder, which has 4 input lines and 2 output lines. Since an encoder typically has 2 n input lines and n output lines, the third output, labeled 'V', serves as a valid bit indicator. It is set to 1 when more than one input line is high (active, 1). If the valid bit is 0, it indicates that all input lines are low (0), and in this case, the other two output lines are treated as don't care conditions, represented by Fig 1: Circuit for 4x2 Priority Encoder A truth table for 4-input priority encoder with D0, D1, D2 and D3 as inputs and A0, A1 and V as the outputs is shown below. Fig 2: Truth Table for 4x2 Priority Encoder From the truth table, we observe that D0, D1, D2, and D3 are the input lines, while A and B are the output lines, and V is the valid indicator line. D3 has the highest priority, and D0 has the lowest priority. The output equations can be derived from the K-map as shown below. Fig 3: K map for a 4x2 Priority Encoder Equations derived",
+      "procedure": [
+        "Press the respective buttons of D0, D1, D2, D3 to send an input signal.",
+        "To add a SA1 fault in any wire, click on the toggle button for that wire.",
+        "Observe the LEDs for the corresponding output.",
+        "Press on \"Run\" button on top of the table to add that particular input and output set to the table.",
+        "Timing diagram and Table will be updated accordingly.",
+        "Repeat the experiment with different input values and faults.",
+        "Use \"Refresh\" button to clear the inputs, table and timing diagram."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-4-input-priority-encoder-circuit/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand the stuck at fault model in digital circuits like AND, OR, NOT gates. To analyze the SA-1 faults in 4x2 Priority Encoder. To detect all the possible SA-1 faults in 4x2 Priority Encoder.",
+      "downloadedAt": "2026-12-12T07:56:34.022Z"
     }
   ]
 }

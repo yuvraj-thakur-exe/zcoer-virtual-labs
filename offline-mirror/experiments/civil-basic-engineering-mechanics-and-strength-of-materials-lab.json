@@ -8,80 +8,238 @@
       "name": "Tensile Test Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/tensile-test-experiment/",
       "extractedTitle": "Tensile Test Experiment",
-      "summary": "To perform a tensile test on a standard test specimen using a Universal Testing Machine (UTM) and determine its mechanical properties such as Young’s Modulus, Yield Strength, Ultimate Tensile Strength, Percentage Elongation, and Percentage Reduction in Area from the stress–strain relationship.",
-      "downloadedAt": "2026-12-12T07:26:24.282Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Tensile Test Experiment To perform a tensile test on a standard test specimen using a Universal Testing Machine (UTM) and determine its mechanical properties such as Young’s Modulus, Yield Strength, Ultimate Tensile Strength, Percentage Elongation, and Percentage Reduction in Area from the stress–strain relationship.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Tensile Test Experiment Introduction A tensile test is one of the most fundamental mechanical tests used to determine the behaviour of a material when subjected to an axial tensile load. During the test, a standard specimen is gradually pulled until it deforms and eventually fractures. The tensile test provides important information about the strength, stiffness, ductility, and deformation characteristics of engineering materials. These properties are essential for material selection and structural design. The experiment is commonly performed using a Universal Testing Machine (UTM), which applies a controlled tensile force while measuring the corresponding elongation of the specimen. Physical Concept When a material is subjected to an axial tensile force, equal and opposite forces act along the longitudinal axis of the specimen. These external forces create internal resisting forces that are distributed over the cross-sectional area of the specimen, producing tensile stress. As the applied load increases, the specimen elongates and experiences tensile strain. Initially, the material behaves elastically and returns to its original dimensions when the load is removed. Beyond the elastic limit, permanent (plastic) deformation begins, and continued loading eventually causes fracture. The tensile test studies this complete load–deformation behaviour and provides the stress–strain relationship of the material. Figure 1. Concept of axial tensile loading acting on a specimen. Equal and opposite axial forces produce tensile stress within the specimen, causing it to elongate. In the",
+      "procedure": [
+        "Set the load pointer to zero using the initial adjustment setting.",
+        "Fix the dial gauge to measure small elongations in the specimen.",
+        "Measure the diameter of the test specimen using a vernier caliper and determine its mean value. Also, mark the gauge length on the specimen.",
+        "Grip the specimen securely between the upper and middle crosshead jaws of the Universal Testing Machine (UTM).",
+        "Start the machine and apply the load gradually to the specimen.",
+        "Record the applied load and the corresponding dial gauge readings at regular intervals.",
+        "Continue taking observations until the specimen fractures.",
+        "Calculate the stress and strain values from the recorded observations.",
+        "Plot the stress-strain curve using the calculated values.",
+        "Select the material of the specimen from the available options.",
+        "Start the experiment by clicking the Play button.",
+        "Observe the extension of the specimen in the simulation window."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/tensile-test-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Tensile Test Experiment To perform a tensile test on a standard test specimen using a Universal Testing Machine (UTM) and determine its mechanical properties such as Young’s Modulus, Yield Strength, Ultimate Tensile Strength, Percentage Elongation, and Percentage Reduction in Area from the stress–strain relationship.",
+      "downloadedAt": "2026-12-12T07:56:59.408Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__2",
       "name": "Compression Test Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-experiment/",
       "extractedTitle": "Compression Test Experiment",
-      "summary": "To perform a compression test on a standard test specimen using a Universal Testing Machine (UTM) and determine its compressive strength, proportional limit, elastic limit, yield strength (where applicable), and deformation characteristics from the load–deformation relationship.",
-      "downloadedAt": "2026-12-12T07:26:24.531Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test Experiment To perform a compression test on a standard test specimen using a Universal Testing Machine (UTM) and determine its compressive strength, proportional limit, elastic limit, yield strength (where applicable), and deformation characteristics from the load–deformation relationship.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test Experiment Introduction Many structural and machine components are subjected to compressive loads during service. Columns in buildings, bridge piers, machine supports, concrete blocks, and masonry structures are common examples of members that primarily resist compression. A compression test is performed to determine the behaviour of a material when subjected to gradually increasing compressive loads. The test provides information about the material's resistance to crushing, shortening, and deformation under compression. The experiment is commonly carried out using a Universal Testing Machine (UTM), where a specimen is compressed between two rigid platens until significant deformation or failure occurs. Physical Concept When a compressive force acts on a material, internal resisting forces are developed within the specimen. These forces oppose the applied load and produce compressive stress. As the load increases, the specimen shortens in the direction of loading and expands laterally. The amount of shortening depends on the material properties, specimen dimensions, and magnitude of the applied load. Figure 1. Compression Test Specimen Subjected to Axial Compressive Load A cylindrical specimen is placed between the compression platens of a testing machine and subjected to an axial compressive load P. The applied load reduces the specimen height H and causes lateral expansion represented by S. The resulting deformation is used to determine the compressive properties of the material. Everyday Intuition Compression is commonly observed in everyday life.",
+      "procedure": [
+        "Measure the dimensions of the test specimen at three different locations along its height to determine the average cross-sectional area.",
+        "Ensure that the ends of the specimen are flat and smooth so that they make proper contact with the compression plates.",
+        "Place the specimen centrally between the upper and lower compression plates of the testing machine.",
+        "Align the specimen such that the center of the moving head is vertically above the center of the specimen.",
+        "Apply the compressive load gradually by moving the movable head of the machine.",
+        "Record the applied load and the corresponding deformation at regular intervals.",
+        "Continue loading until the specimen fails or undergoes significant deformation.",
+        "Calculate the corresponding compressive stress and strain values.",
+        "Plot the stress-strain curve using the calculated values and study the compressive behaviour of the material.",
+        "Start the experiment by clicking the Play button.",
+        "Observe the compression of the specimen in the simulation window.",
+        "As the simulation progresses, observe the values of load, stress, strain, and deformation."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test Experiment To perform a compression test on a standard test specimen using a Universal Testing Machine (UTM) and determine its compressive strength, proportional limit, elastic limit, yield strength (where applicable), and deformation characteristics from the load–deformation relationship.",
+      "downloadedAt": "2026-12-12T07:56:59.503Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__3",
       "name": "Shear Test Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/shear-test-experiment/",
       "extractedTitle": "Shear Test Experiment",
-      "summary": "To perform a shear test on a standard test specimen using a Universal Testing Machine (UTM) with a shear test attachment and determine its shear strength from the load at shear failure.",
-      "downloadedAt": "2026-12-12T07:26:24.283Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Shear Test Experiment To perform a shear test on a standard test specimen using a Universal Testing Machine (UTM) with a shear test attachment and determine its shear strength from the load at shear failure.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Shear Test Experiment Introduction Many engineering components are subjected to forces that tend to make one part of the material slide relative to another. Such forces produce shear stresses within the material. Examples include bolts, rivets, pins, welded joints, structural connections, and machine components. The ability of a material to resist these sliding forces is measured by conducting a shear test. A shear test is performed to determine the shear strength of a material, which is defined as the maximum shear stress the material can withstand before failure. Physical Concept When equal and opposite forces act parallel to a surface, the material experiences shear stress. The applied force tends to cause adjacent layers of the material to slide past one another. In a direct shear test, the specimen is subjected to a load that produces shear across one or more planes until failure occurs. Figure 1. Lap Joint Subjected to Direct Shear Loading Two overlapping plates are subjected to equal and opposite forces. The load transfer occurs through the lapped area, producing shear stress along the contact plane. When the applied shear stress exceeds the shear strength of the material, failure occurs by shearing along the loaded plane. Everyday Intuition Shear action is commonly observed in everyday life. Examples include: Cutting paper with scissors. Punching holes in metal sheets. Failure of bolts and rivets in structural connections. Sliding of joined components under load. In each case, the applied force causes one portion of the material to move relative to another.",
+      "procedure": [
+        "Measure the dimensions of the test specimen accurately.",
+        "Place the specimen in the shear test attachment and secure one end in the upper grip and the other end in the lower grip.",
+        "Switch on the Universal Testing Machine (UTM).",
+        "Apply the load gradually by operating the head control lever.",
+        "Continue loading until the specimen fails in shear.",
+        "Record the failure load at which the specimen shears.",
+        "Stop the machine and remove the broken specimen.",
+        "Repeat the experiment for additional specimens and determine the average shear strength.",
+        "Start the experiment by clicking the Play button.",
+        "Observe the movement of the upper loading block and the shear force applied to the specimen.",
+        "As the load increases, observe the deformation of the specimen.",
+        "Continue the simulation until the specimen fails under double shear and the middle portion separates."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/shear-test-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Shear Test Experiment To perform a shear test on a standard test specimen using a Universal Testing Machine (UTM) with a shear test attachment and determine its shear strength from the load at shear failure.",
+      "downloadedAt": "2026-12-12T07:56:59.490Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__4",
       "name": "Torsion Test Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/torsion-test-experiment/",
       "extractedTitle": "Torsion Test Experiment",
-      "summary": "To perform a torsion test on a circular specimen using a torsion testing machine and determine its mechanical properties such as the Modulus of Rigidity (Shear Modulus), the relationship between applied torque and angle of twist, and the torsional behaviour of the material within its elastic limit.",
-      "downloadedAt": "2026-12-12T07:26:26.034Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Torsion Test Experiment To perform a torsion test on a circular specimen using a torsion testing machine and determine its mechanical properties such as the Modulus of Rigidity (Shear Modulus), the relationship between applied torque and angle of twist, and the torsional behaviour of the material within its elastic limit.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Torsion Test Experiment Introduction Many engineering components such as transmission shafts, axles, screwdrivers, drill bits, propeller shafts, and steering columns are subjected to twisting forces during operation. These twisting forces produce torque , which causes the member to rotate about its longitudinal axis and develop internal shear stresses. A torsion test is performed to study the behaviour of a material when subjected to torque. The test helps determine the relationship between the applied torque and the resulting angle of twist and is used to evaluate the Modulus of Rigidity (Shear Modulus) of the material. The experiment is carried out using a Torsion Testing Machine , which applies a gradually increasing torque while measuring the corresponding angle of twist. Physical Concept Consider a prismatic shaft fixed at one end and subjected to a torque at the other end. Figure 1. Twisting of a shaft due to an applied torque. When torque is applied, Every cross-section of the shaft rotates through a small angle. The free end twists relative to the fixed end. Internal resisting shear stresses develop throughout the shaft. The maximum shear stress occurs at the outer surface, while the stress at the centre is zero. Within the elastic limit, the angle of twist is directly proportional to the applied torque. Figure 2. Circular shaft used in the derivation of the torsion equation. Everyday Intuition Twisting action is commonly experienced in everyday life. Examples include: Tightening or loosening a bolt using a spanner. Turning a screwdriver. Rotating a door handle.",
+      "procedure": [
+        "Measure the overall length and the diameter of the test specimen at about three locations, and calculate the average diameter.",
+        "Draw a longitudinal line along the test section of the specimen using chalk. This serves as a visual aid to observe the degree of twist during loading.",
+        "Select the appropriate driving dogs to suit the size of the specimen and clamp the specimen securely in the machine using the sliding spindle.",
+        "Select the appropriate torque range using the capacity change lever.",
+        "Set the maximum load pointer to zero.",
+        "Set the protector to zero for convenience and secure it using the knurled screw.",
+        "Apply the load by rotating the hand wheel in either direction.",
+        "Increase the load in suitable increments, noting the applied torque and the corresponding angle of twist.",
+        "Plot a graph between the applied torque and the corresponding angle of twist, and calculate the Modulus of Rigidity ( G G G ) using the following relation:",
+        "T T T = Applied torque",
+        "J J J = Polar moment of inertia of the shaft,",
+        "G G G = Modulus of Rigidity (Shear Modulus) of the material"
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/torsion-test-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Torsion Test Experiment To perform a torsion test on a circular specimen using a torsion testing machine and determine its mechanical properties such as the Modulus of Rigidity (Shear Modulus), the relationship between applied torque and angle of twist, and the torsional behaviour of the material within its elastic limit.",
+      "downloadedAt": "2026-12-12T07:56:59.519Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__5",
       "name": "Impact Test Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/impact-test-experiment/",
       "extractedTitle": "Impact Test Experiment",
-      "summary": "To perform the Izod impact test on a standard notched specimen and determine the impact toughness (impact strength) of the material by measuring the energy absorbed during fracture under a sudden impact load.",
-      "downloadedAt": "2026-12-12T07:26:24.324Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Impact Test Experiment To perform the Izod impact test on a standard notched specimen and determine the impact toughness (impact strength) of the material by measuring the energy absorbed during fracture under a sudden impact load.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Impact Test Experiment Introduction Engineering materials are often subjected to sudden or rapidly applied loads during service. Unlike gradually applied static loads, impact loads act over a very short duration and may cause unexpected failure. Therefore, it is important to evaluate the ability of a material to absorb energy under impact loading. The Izod Impact Test is a standard method used to determine the impact toughness of a material. In this test, a standard notched specimen is fractured by a single blow from a swinging pendulum hammer. The energy absorbed in breaking the specimen is a measure of its resistance to impact. Physical Concept In the Izod impact test, a pendulum of known weight is released from a fixed height, as shown in Figure 1 . Figure 1. Schematic of the Izod impact testing machine. The pendulum swings downward under the action of gravity and strikes the notched specimen. A portion of the pendulum's potential energy is absorbed in fracturing the specimen, while the remaining energy carries the pendulum upward to a lower height. The difference between the initial and final potential energies represents the energy absorbed by the specimen during fracture. Everyday Intuition Impact loading is encountered in many practical situations, such as: A hammer striking a nail. Vehicle collisions. Falling rocks impacting structures. Railway wheels passing over rail joints. Machine components subjected to sudden shocks. In each case, the material must withstand rapidly applied loads without catastrophic failure. Experimental Relevance The Izod impact test is",
+      "procedure": [
+        "Measure the dimensions of the specimen, including the dimensions of the notch.",
+        "Raise the hammer and note the initial reading on the dial, which represents the initial energy of the pendulum before fracturing the specimen.",
+        "Place the specimen in the testing machine and ensure that it is centered with respect to the hammer. Check the position of the notch.",
+        "Release the hammer and note the final dial reading. The difference between the initial and final readings gives the energy required to fracture the specimen.",
+        "Calculate the energy of rupture of the specimen.",
+        "Start the experiment by clicking the Play button.",
+        "Observe the impact of the moving hammer on the test specimen.",
+        "Observe the specimen breaking into two pieces and the corresponding loss of energy.",
+        "Observe the observation table showing the results of different trials. The mean energy required for fracture of the specimen is calculated.",
+        "Use the Pause , Play , and Restart controls to view the simulation at different stages."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/impact-test-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Impact Test Experiment To perform the Izod impact test on a standard notched specimen and determine the impact toughness (impact strength) of the material by measuring the energy absorbed during fracture under a sudden impact load.",
+      "downloadedAt": "2026-12-12T07:56:59.322Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__6",
       "name": "Creep Test Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/creep-test-experiment/",
       "extractedTitle": "Creep Test Experiment",
-      "summary": "To perform the creep test on a lead specimen under a constant load and study its time-dependent deformation by measuring the extension at regular time intervals.",
-      "downloadedAt": "2026-12-12T07:26:24.304Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Creep Test Experiment To perform the creep test on a lead specimen under a constant load and study its time-dependent deformation by measuring the extension at regular time intervals.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Creep Test Experiment Introduction Many engineering components operate under loads that remain constant for long periods. Although these loads may be well below the ultimate strength of the material, some materials continue to deform gradually with time. This phenomenon is known as creep . Creep is the time-dependent permanent deformation of a material under a constant load or constant stress . It becomes particularly important for components operating at elevated temperatures, such as steam pipes, turbines, boilers, nuclear reactors, and jet engines. However, materials with low melting temperatures, such as lead, exhibit measurable creep even at room temperature. In this experiment, a lead specimen is subjected to a constant load, and its extension is measured at regular intervals to study its creep behaviour. Physical Concept When a constant load is applied to a material, an immediate elastic deformation occurs. If the load continues to act over time, the material may continue to deform gradually even though the applied load remains unchanged. This gradual increase in deformation is called creep . For many engineering materials, creep becomes significant only at high temperatures. However, lead has a relatively low melting point, making it suitable for demonstrating creep under laboratory conditions at room temperature. Figure 1. Creep testing apparatus showing a lead specimen subjected to a constant load. Everyday Intuition Examples of creep can be observed in daily life: Electrical wires sag gradually over many years. Plastic shelves bend permanently when overloaded.",
+      "procedure": [
+        "Measure the thickness of the wire at several locations and calculate its mean value.",
+        "Set the required temperature of the wire system using the apparatus.",
+        "Measure the mass and dimensions of the load box.",
+        "Measure the extension of the wire at one-minute intervals and record the corresponding time and extension values.",
+        "Plot the Extension–Time graph. The resulting graph represents the creep behaviour of the material.",
+        "Start the experiment by clicking the Play button.",
+        "Observe the extension of the specimen wire in the simulation window.",
+        "Record the extension values at regular time intervals.",
+        "Continue the simulation until the wire breaks and observe the final extension.",
+        "Observe the graph plotted between extension and time.",
+        "Use the Pause , Play , and Restart controls to view the values of different parameters at various stages of the simulation.",
+        "For better visualization in the virtual simulation, the specimen is displayed as a thicker rod. In an actual creep test, the specimen is a thin wire (thread-like) of the test material. This visual representation does not affect the experimental principle or the observed creep behaviour."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/creep-test-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Creep Test Experiment To perform the creep test on a lead specimen under a constant load and study its time-dependent deformation by measuring the extension at regular time intervals.",
+      "downloadedAt": "2026-12-12T07:56:59.579Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__7",
       "name": "Fatigue Test Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/fatigue-test-experiment/",
       "extractedTitle": "Fatigue Test Experiment",
-      "summary": "To determine the endurance limit of a given specimen by subjecting it to repeated cyclic loading and studying its fatigue behaviour.",
-      "downloadedAt": "2026-12-12T07:26:24.305Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Fatigue Test Experiment To determine the endurance limit of a given specimen by subjecting it to repeated cyclic loading and studying its fatigue behaviour.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Fatigue Test Experiment Physical Concept Many engineering components such as rotating shafts, gears, springs, crankshafts, railway axles, aircraft components, and bridges are subjected to repeated or fluctuating loads during service. Although the applied stress may be well below the yield strength of the material, repeated loading can eventually cause failure. This phenomenon is known as fatigue . Unlike static failure, fatigue failure occurs gradually through the formation and growth of microscopic cracks. Since these cracks are often invisible to the naked eye until final fracture, fatigue failure can occur suddenly and without significant prior deformation. Everyday Intuition Consider bending a paper clip back and forth repeatedly. Although each bend is relatively small, the paper clip eventually breaks after several cycles. This happens because repeated loading causes microscopic cracks to initiate and grow until the remaining cross-section can no longer support the load. Metallic components subjected to repeated loading behave in a similar manner. Types of Fatigue Testing Several experimental methods are used to study fatigue behaviour depending on the type of loading applied. Rotating Beam Fatigue Test – The specimen rotates while a constant bending load is applied, producing alternating tensile and compressive stresses. Axial Fatigue Test – The specimen is subjected to repeated axial tensile and/or compressive loads. Torsional Fatigue Test – The specimen experiences repeated twisting moments. Strain-Controlled Fatigue Test – The applied cyclic strain is controlled",
+      "procedure": [
+        "Select a circular specimen for the fatigue test.",
+        "Measure the dimensions of the specimen.",
+        "Mount the specimen in the fatigue testing machine and apply the required bending load using the loading arrangement.",
+        "The applied load produces tensile stress on one surface of the specimen and compressive stress on the opposite surface.",
+        "Start the machine so that the specimen rotates at the required speed. During rotation, each surface is subjected to alternating tensile and compressive stresses.",
+        "Continue the test until the specimen fails. Record the number of cycles to failure displayed by the machine.",
+        "Record the observations and calculate the required results.",
+        "Start the experiment by clicking the Play button.",
+        "Observe the rotating beam fatigue test, in which the circular specimen rotates under a constant bending load.",
+        "Notice that, during each rotation, the outer surface of the specimen experiences alternating tensile and compressive bending stresses.",
+        "Observe the live values of Number of Cycles , Force , and Stress in the Observations table.",
+        "Observe the Cycle Counter and Status shown in the Input Parameters panel."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/fatigue-test-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Fatigue Test Experiment To determine the endurance limit of a given specimen by subjecting it to repeated cyclic loading and studying its fatigue behaviour.",
+      "downloadedAt": "2026-12-12T07:56:59.614Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__8",
       "name": "Compression Test on Spring Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-spring-experiment/",
       "extractedTitle": "Compression Test on Spring Experiment",
-      "summary": "Compression Test on Spring Experiment To study the compression behaviour of a close-coiled helical spring under gradually increasing axial load and determine its stiffness (spring constant), deflection, and strain energy stored within the elastic limit.",
-      "downloadedAt": "2026-12-12T07:26:24.326Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test on Spring Experiment To study the compression behaviour of a close-coiled helical spring under gradually increasing axial load and determine its stiffness (spring constant), deflection, and strain energy stored within the elastic limit.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test on Spring Experiment Physical Concept A spring is an elastic machine element that deforms under an applied load and regains its original shape when the load is removed, provided the elastic limit is not exceeded. Compression springs are designed to resist compressive forces by storing mechanical energy in the form of elastic strain energy. When an axial compressive force acts on a close-coiled helical spring, each coil experiences twisting. Thus, although the external load is compressive, the spring wire is primarily subjected to torsional shear stress . Figure 1. Close-coiled helical compression spring subjected to an axial compressive load. Everyday Intuition Compression springs are commonly encountered in everyday engineering applications such as: Vehicle suspension systems Railway buffers Mechanical shock absorbers Ballpoint pens Weighing balances Mechanical valves Industrial vibration isolators In all these applications, the spring compresses under load, stores elastic energy, and returns to its original shape when the load is removed. Experimental Relevance The compression test is performed to study how a spring behaves under gradually increasing compressive loads. The experiment helps determine: Spring deflection under different loads Spring stiffness (spring constant) Strain energy stored within the elastic range Load–deflection relationship For an elastic spring, the applied load is directly proportional to the deflection, thereby verifying Hooke's law . A typical load–deflection relationship for a linear elastic spring is shown below. Figure 2.",
+      "procedure": [
+        "Measure the diameter of the spring wire using a micrometer.",
+        "Measure the mean diameter of the spring coils using a vernier caliper.",
+        "Count the number of active turns (coils) of the spring.",
+        "Place the spring in the spring testing machine. Apply a suitable axial load and record the corresponding compression (or extension) of the spring.",
+        "Increase the load gradually and record the corresponding deflection for each load increment.",
+        "Plot a graph between load and deflection. The slope of the graph represents the stiffness (spring constant) of the spring.",
+        "Start the experiment by clicking the Play button.",
+        "Observe the compression behaviour of the spring in the simulation window.",
+        "The observation table displays the spring deflection and calculated stiffness for the selected spring parameters.",
+        "Modify the spring parameters using the available sliders and observe the corresponding changes in the simulation and observation table.",
+        "Use the Pause , Play , and Restart controls to observe the effect of different spring parameters at various stages of the simulation."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-spring-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test on Spring Experiment To study the compression behaviour of a close-coiled helical spring under gradually increasing axial load and determine its stiffness (spring constant), deflection, and strain energy stored within the elastic limit.",
+      "downloadedAt": "2026-12-12T07:56:59.840Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__9",
       "name": "Principal Stresses Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/principal-stresses-experiment/",
       "extractedTitle": "Principal Stresses Experiment",
-      "summary": "To determine the principal stresses and principal planes for a member subjected to plane stress, and to compare the yielding behaviour predicted by the Tresca and Von Mises failure criteria for ductile materials.",
-      "downloadedAt": "2026-12-12T07:26:24.325Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Principal Stresses Experiment To determine the principal stresses and principal planes for a member subjected to plane stress, and to compare the yielding behaviour predicted by the Tresca and Von Mises failure criteria for ductile materials.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Principal Stresses Experiment Physical Concept Structural and machine components are often subjected to forces acting in multiple directions simultaneously. As a result, both normal and shear stresses may exist at a point within the material. Such a condition is known as a plane stress state when the stresses act in a two-dimensional plane. Although stresses may initially act on arbitrary planes, there always exists a particular orientation where the shear stress becomes zero. The normal stresses acting on these mutually perpendicular planes are called the principal stresses . These are the maximum and minimum normal stresses experienced by the material and are fundamental in predicting yielding and failure. Figure 1. Plane stress element subjected to normal and shear stresses. By rotating the stress element to the principal planes, the shear stress disappears and only the principal stresses remain. Figure 2. Stress element oriented along the principal planes showing the principal stresses \\(\\sigma_1\\) and \\(\\sigma_2\\). Shear stress is zero on these planes. Everyday Intuition Combined loading occurs in many engineering components, such as: Rotating shafts subjected to bending and torsion Pressure vessels under internal pressure Bridge members carrying moving loads Machine frames Aircraft structures Although these components experience complex combinations of stresses, engineers simplify the analysis by determining the principal stresses acting at critical locations. Experimental Relevance This experiment demonstrates how a general plane stress state can be transformed into",
+      "procedure": [
+        "Adjust the values of the applied stress components using the corresponding sliders.",
+        "Change the orientation angle ( θ \\theta θ ) of the stress element using the angle slider.",
+        "Observe the calculated principal stresses ( σ 1 \\sigma_1 σ 1 ​ and σ 2 \\sigma_2 σ 2 ​ ) displayed in the results table.",
+        "Compare the principal stresses for different combinations of applied stresses and orientations.",
+        "Repeat the procedure with different input values to study the effect of stress transformation."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/principal-stresses-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Principal Stresses Experiment To determine the principal stresses and principal planes for a member subjected to plane stress, and to compare the yielding behaviour predicted by the Tresca and Von Mises failure criteria for ductile materials.",
+      "downloadedAt": "2026-12-12T07:56:59.727Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__10",
       "name": "Rockwell Hardness Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/rockwell-hardness-experiment/",
       "extractedTitle": "Rockwell-Hardness",
-      "summary": "Structural elements and machine components made of a ductile material arc usually designed so that the ma¬terial will not yield under the expected loading conditions. When the element or component is under uniaxial stress (Fig. 1), the value of the normal stress σx, which will cause the material to yield, may be obtained readily from a tensile test conducted on a specimen of the same material, since the test specimen and the structural element or machine component are in the same state of stress. Thus, regardless of the actual mechanism which causes the mate¬rial to yield, we may state that the element or component will be safe as long as σx<",
-      "downloadedAt": "2026-12-12T07:26:24.370Z"
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Structural elements and machine components made of a ductile material arc usually designed so that the ma¬terial will not yield under the expected loading conditions. When the element or component is under uniaxial stress (Fig. 1), the value of the normal stress σx, which will cause the material to yield, may be obtained readily from a tensile test conducted on a specimen of the same material, since the test specimen and the structural element or machine component are in the same state of stress. Thus, regardless of the actual mechanism which causes the mate¬rial to yield, we may state that the element or component will be safe as long as σx<σY, where σY is the yield strength of the test specimen.",
+      "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Rockwell test was developed by the Wilson instrument co U.S.A in 1920. This test is an indentation test used for smaller specimens and harder materials. The test is subject of IS: 1586. The hardness of a material is resistance to penetration under a localized pressure or resistance to abrasion. Hardness tests provide an accurate, rapid and economical way of determining the resistance of materials to deformation. There are three general types of hardness measurements depending upon the manner in which the test is conducted: Scratch hardness measurement : The materials are rated on their ability to scratch one another and it is usually used by mineralogists only. Rebound hardness measurement : A standard body is usually dropped on to the material surface and the hardness is measured in terms of the height of its rebound. Indentation hardness measurement : The general means of judging the hardness is measuring the resistance of a material to indentation.",
+      "procedure": [
+        "Examine the hardness testing machine.",
+        "Place the specimen on platform of a machine. Using the elevating screw, raise the platform and bring the specimen just in contact with the ball. Apply an initial load until the small pointer points to the red mark.",
+        "Release the operating valve to apply additional load. Immediately after the additional load is applied, bring back operating valve to its position.",
+        "Read the position of the pointer on the C scale, which gives the hardness number.",
+        "Repeat the procedure five times on the specimen selecting different points for indentation.",
+        "Start the experiment by clicking the play button.",
+        "Observe the movement of top knob and pressure applied by it on the test specimen.",
+        "The top knob creates a hole in the test specimen and the load used is observed.",
+        "An observation table is provided with different trials and mean rockwell hardness number is calculated.",
+        "The experiment allows you to pause/play/restart the simulation to view the values of different parameters at every stage of simulation."
+      ],
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/rockwell-hardness-experiment/simulation/index.html",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Structural elements and machine components made of a ductile material arc usually designed so that the ma¬terial will not yield under the expected loading conditions. When the element or component is under uniaxial stress (Fig. 1), the value of the normal stress σx, which will cause the material to yield, may be obtained readily from a tensile test conducted on a specimen of the same material, since the test specimen and the structural element or machine component are in the same state of stress. Thus, regardless of the actual mechanism which causes the ",
+      "downloadedAt": "2026-12-12T07:56:59.384Z"
     }
   ]
 }

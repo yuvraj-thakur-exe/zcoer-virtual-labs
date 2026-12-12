@@ -1,0 +1,470 @@
+/* ====== Custom CSS Start ====== */
+
+/* ----- css for disciplines start ----- */
+#disciplines .container .title {
+   margin-bottom: 70px;
+}
+
+#disciplines .disciplines-icon {
+   margin-bottom: 30px;
+}
+
+.rounded-buttons .main-btn {
+   border-radius: 50px;
+}
+
+.rounded-buttons .rounded-one {
+   border-color: #0067f4;
+}
+
+.rounded-buttons .rounded-one:hover {
+   color: #0067f4;
+   background-color: rgba(0, 103, 244, 0.4);
+}
+
+.discipline-card a::before {
+   content: "";
+   position: absolute;
+   top: 0px;
+   right: 0px;
+   bottom: 0px;
+   left: 0px;
+}
+
+.discipline-card a {
+   text-align: center;
+}
+
+.discipline-card {
+   margin: 5px;
+}
+
+#disciplines .container .col-lg-4 {
+   flex: 0 0 28.333333%;
+}
+
+@media only screen and (min-width: 992px) {
+   .discipline-card {
+      width: 25%;
+   }
+
+   .more-content .disciplines-style {
+      padding-bottom: 20px;
+   }
+}
+
+/* ----- css for disciplines end ----- */
+
+/* ----- Media Query ----- */
+@media (max-width: 767px) {
+
+   #home .carousel-inner .col-lg-6,
+   #home .carousel-inner .col-lg-2 {
+      right: 0 !important;
+   }
+
+   .slider-content {
+      padding-top: 90px !important;
+      padding-bottom: 55vw !important;
+      /* margin-bottom: 95% !important; */
+      text-align: center;
+   }
+
+   /* #home .col-lg-2 .slider-content {
+      padding-top: 90px !important;
+      padding-bottom: 95% !important;
+      text-align: center;
+   } */
+
+   #home .carousel-item .col-lg-2 .title {
+      height: 90px !important;
+   }
+
+   .carousel-item .slider-image-box {
+      /* position: relative !important; */
+      width: 85% !important;
+      top: 50% !important;
+      left: 7%;
+   }
+
+   #map {
+      top: 40% !important;
+      left: 7% !important;
+      width: 85% !important;
+      height: 25vh !important;
+   }
+
+   #disciplines .container .col-lg-4 {
+      flex: 0 0 100%;
+   }
+
+   .disciplines-area {
+      padding-top: 70px !important;
+      padding-bottom: 50px !important;
+   }
+
+   #contact .container {
+      margin: 0 !important;
+   }
+
+   .ud-contact-form-wrapper {
+      padding: 20px 0 !important;
+   }
+
+   .ud-contact-form-wrapper .ud-contact-form-title {
+      text-align: center;
+   }
+
+   #contact .container .col-xl-5 {
+      padding: 0;
+   }
+
+   .container {
+      padding-left: 30px;
+      padding-right: 30px;
+   }
+
+}
+
+
+/* ----- Features css ----- */
+#features .row .col-lg-3 {
+   padding: 0 20px;
+}
+
+@media only screen and (max-width: 767px) {
+   .back-to-top {
+      bottom: 100px !important;
+   }
+}
+
+/* ----- About Us ----- */
+
+#about-read-more {
+   margin-top: 10px;
+}
+
+@media only screen and (max-width: 767px) {
+   #about-read-more {
+      margin-top: 10px;
+   }
+}
+
+
+/* ----- map css start ----- */
+
+
+#map {
+   position: absolute;
+   top: 17%;
+   left: 34%;
+   width: 58vw;
+   height: 65vh;
+}
+
+.mapboxgl-canvas {
+   width: 100% !important;
+   height: 100% !important;
+   border-radius: 5px;
+}
+
+/* ----- map css end ----- */
+@media (min-width: 1200px) {
+   .container {
+      max-width: 1240px;
+   }
+}
+
+
+/* ----- contact us css start ----- */
+#contact .container {
+   margin: 0 10%;
+   /* max-width: 1300px !important; */
+}
+
+/* ----- contact us css end ----- */
+
+/* ----- slider css start ----- */
+
+#home .carousel-inner .col-lg-6,
+#home .carousel-inner .col-lg-2 {
+   right: 3%;
+}
+
+.carousel-inner {
+   height: 100%;
+}
+
+.carousel-item {
+   background-color: #3056d3;
+   position: relative;
+
+}
+
+.carousel-item::before {
+   position: absolute;
+   content: '';
+   width: 33%;
+   height: 100%;
+   background: -webkit-linear-gradient(rgba(0, 103, 244, 0.3) 0%, rgba(43, 219, 220, 0.3) 100%);
+   background: -o-linear-gradient(rgba(0, 103, 244, 0.3) 0%, rgba(43, 219, 220, 0.3) 100%);
+   background: linear-gradient(rgba(0, 103, 244, 0.3) 0%, rgba(43, 219, 220, 0.3) 100%);
+   top: 0;
+   right: 15%;
+   -webkit-transform: skewX(20deg);
+   -moz-transform: skewX(20deg);
+   -ms-transform: skewX(20deg);
+   -o-transform: skewX(20deg);
+   transform: skewX(20deg);
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+   .carousel-item::before {
+      width: 40%;
+   }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+   .carousel-item::before {
+      width: 60%;
+   }
+}
+
+@media (max-width: 767px) {
+   .carousel-item::before {
+      width: 50%;
+      right: 45%;
+   }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 767px) {
+   .carousel-item::before {
+      right: 25%;
+   }
+}
+
+.carousel-item .slider-image-box {
+   position: absolute;
+   top: 20px;
+   right: 2vw;
+   width: 67%;
+   height: 100%;
+   z-index: 9;
+}
+
+.carousel-item .slider-image-box .slider-image {
+   max-width: 680px;
+   overflow: visible;
+   width: 100%;
+}
+
+.slider-content {
+   position: relative;
+   z-index: 9;
+   padding-top: 240px;
+   padding-bottom: 200px;
+}
+
+.slider-content .title {
+   font-size: 88px;
+   line-height: 96px;
+   color: #fff;
+   font-weight: 700;
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+   .slider-content .title {
+      font-size: 58px;
+      line-height: 80px;
+   }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+   .slider-content .title {
+      font-size: 72px;
+      line-height: 90px;
+   }
+}
+
+@media (max-width: 767px) {
+   .slider-content .title {
+      font-size: 34px;
+      line-height: 45px;
+   }
+}
+
+.slider-content .text {
+   color: #fff;
+   font-size: 16px;
+   line-height: 24px;
+   margin-top: 16px;
+}
+
+.slider-content .slider-btn {
+   padding-top: 16px;
+}
+
+.slider-content .slider-btn li {
+   display: inline-block;
+   margin: 16px 8px 0;
+}
+
+@media (max-width: 767px) {
+   .slider-content .slider-btn li {
+      margin: 16px 3px 0;
+   }
+}
+
+.slider-content .slider-btn li a.rounded-one {
+   background-color: #fff;
+   border-color: #fff;
+}
+
+.slider-content .slider-btn li a.rounded-one:hover {
+   background-color: transparent;
+   color: #fff;
+}
+
+.slider-content .slider-btn li a.rounded-two {
+   border-color: #fff;
+}
+
+.slider-content .slider-btn li a.rounded-two:hover {
+   background-color: #fff;
+   color: #0067f4;
+}
+
+.carousel-indicators {
+   margin-bottom: 50px;
+}
+
+.carousel-indicators li {
+   display: block;
+   width: 8px;
+   height: 8px;
+   background-color: rgba(255, 255, 255, 0.5);
+   border-radius: 50px;
+   border: 0;
+   margin: 0px 2px;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+   .carousel-indicators li {
+      width: 13px;
+      height: 13px;
+   }
+}
+
+@media (max-width: 767px) {
+   .carousel-indicators li {
+      width: 13px;
+      height: 13px;
+   }
+}
+
+.carousel-indicators li.active {
+   background-color: #fff;
+   width: 16px;
+   border-radius: 50px;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+   .carousel-indicators li.active {
+      width: 23px;
+   }
+}
+
+@media (max-width: 767px) {
+   .carousel-indicators li.active {
+      width: 23px;
+   }
+}
+
+.carousel .carousel-control-prev,
+.carousel .carousel-control-next {
+   top: 50%;
+   font-size: 32px;
+   color: #fff;
+   bottom: auto;
+   left: 20px;
+   right: auto;
+   opacity: 1;
+   -webkit-transform: translateY(-50%);
+   -moz-transform: translateY(-50%);
+   -ms-transform: translateY(-50%);
+   -o-transform: translateY(-50%);
+   transform: translateY(-50%);
+   z-index: 99;
+   width: 48px;
+   height: 48px;
+   line-height: 48px;
+   text-align: center;
+   border: 1px solid rgba(255, 255, 255, 0.3);
+   border-radius: 5px;
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+
+   .carousel .carousel-control-prev,
+   .carousel .carousel-control-next {
+      left: 30px;
+   }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+
+   .carousel .carousel-control-prev,
+   .carousel .carousel-control-next {
+      display: none;
+   }
+}
+
+@media (max-width: 767px) {
+
+   .carousel .carousel-control-prev,
+   .carousel .carousel-control-next {
+      display: none;
+   }
+}
+
+.carousel .carousel-control-next {
+   right: 20px;
+   left: auto;
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+   .carousel .carousel-control-next {
+      right: 30px;
+   }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+   .carousel .carousel-control-next {
+      right: 30px;
+   }
+}
+
+@media (max-width: 767px) {
+   .carousel .carousel-control-next {
+      right: 30px;
+   }
+}
+
+/* ----- slider css end ----- */
+
+/* ----- contact us css start ----- */
+.ud-contact {
+   padding: 80px 0;
+}
+
+.ud-contact-form-wrapper {
+   padding: 30px 20px 0;
+}
+
+.ud-contact-form-wrapper .ud-contact-form-title {
+   margin-bottom: 0;
+}
+
+/* ----- contact us css end ----- */
+
+/* ====== Custom CSS End ====== */

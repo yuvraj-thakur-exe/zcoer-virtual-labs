@@ -8,64 +8,169 @@
       "name": "Carrier Sense Multiple Access with Collision Detection (CSMA/CD)",
       "url": "https://cn-iiith.vlabs.ac.in/exp/csma-cd/",
       "extractedTitle": "CSMA/CD",
-      "summary": "To simulate the Carrier Sense Multiple Access with Collision Detection (CSMA/CD) networking technique in order to demonstrate the mechanisms of carrier sensing, data transmission, collision detection via voltage monitoring, and the propagation of jamming signals in a shared network medium.",
-      "downloadedAt": "2026-12-12T07:26:15.171Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab Aim of the experiment To simulate the Carrier Sense Multiple Access with Collision Detection (CSMA/CD) networking technique in order to demonstrate the mechanisms of carrier sensing, data transmission, collision detection via voltage monitoring, and the propagation of jamming signals in a shared network medium.",
+      "theory": "Computer Science and Engineering Computer Networks Lab Carrier Sense Multiple Access with Collision Detection (CSMA/CD) is a network protocol used in wired Ethernet to manage access to the transmission medium and handle data collisions. It ensures efficient use of the shared medium by detecting and resolving collisions. Below are key topics related to CSMA/CD: 1. Interference in CSMA/CD Interference in CSMA/CD occurs when multiple devices attempt to transmit data simultaneously on the same medium, leading to signal overlap and data corruption. This is commonly known as a collision . How Interference Occurs: Multiple stations sense that the channel is idle and begin transmission. If two or more devices transmit at the same time, their signals interfere with each other, causing data corruption . The network must detect this interference and take corrective measures. How CSMA/CD Handles Interference: Carrier Sense : Each device listens to the channel before transmitting. If it's busy , the device waits . Collision Detection : If interference ( collision ) occurs, the device detects it by monitoring voltage levels on the transmission medium. Jam Signal : A special signal is sent to notify all devices that a collision has occurred . 2. Backoff Algorithm in CSMA/CD The backoff algorithm is used to resolve collisions by introducing a random delay before retransmission. This helps prevent repeated collisions from occurring immediately after a previous one. How the Backoff Algorithm Works: If a collision is detected , the station stops transmitting and sends a jam signal to notify others. The station then waits for a random period before trying again. This waiting time is",
+      "procedure": [
+        "A device listens to the transmission medium (Ethernet cable).",
+        "If the medium is idle , the device starts transmitting.",
+        "If the medium is busy , the device waits until it becomes idle.",
+        "The device sends its data frame onto the network.",
+        "The frame travels across the Ethernet cable .",
+        "If two or more devices transmit at the same time, their signals interfere (voltage levels overlap).",
+        "Each device monitors the network voltage while transmitting.",
+        "If an unexpected voltage spike is detected, a collision has occurred .",
+        "Once a device detects a collision , it immediately stops transmission .",
+        "The device sends a jam signal (a short burst of data) to notify all other devices.",
+        "Each colliding device waits for a random delay before retrying.",
+        "Slot Time in Ethernet (10 Mbps) = 512 bits = 51.2 µs"
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/csma-cd/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab Aim of the experiment To simulate the Carrier Sense Multiple Access with Collision Detection (CSMA/CD) networking technique in order to demonstrate the mechanisms of carrier sensing, data transmission, collision detection via voltage monitoring, and the propagation of jamming signals in a shared network medium.",
+      "downloadedAt": "2026-12-12T07:56:37.050Z"
     },
     {
       "id": "cse-computer-networks-lab-new__2",
       "name": "Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA)",
       "url": "https://cn-iiith.vlabs.ac.in/exp/csma-ca/",
       "extractedTitle": "CSMA-CA",
-      "summary": "To demonstrate the Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA) networking technique by simulating its key mechanisms: carrier sensing, the random backoff algorithm for collision avoidance, and the RTS/CTS handshake to resolve the Hidden Node Problem.",
-      "downloadedAt": "2026-12-12T07:26:15.449Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab Aim of the experiment To demonstrate the Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA) networking technique by simulating its key mechanisms: carrier sensing, the random backoff algorithm for collision avoidance, and the RTS/CTS handshake to resolve the Hidden Node Problem.",
+      "theory": "Computer Science and Engineering Computer Networks Lab Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA) - Overview What is CSMA/CA? CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance) is a network protocol used in wireless communication to avoid data collisions. It is commonly used in Wi-Fi networks (IEEE 802.11) since, unlike wired networks, wireless devices cannot simultaneously send and listen for collisions (as in CSMA/CD used in Ethernet). How Does CSMA/CA Work? CSMA/CA follows these key steps: Listen to the Channel (Carrier Sensing): Before transmitting, the device checks whether the channel is free. If Channel is Busy → Backoff Mechanism: If another device is transmitting, the sender waits for a random backoff time before checking again. If Channel is Free → Request to Send (RTS) & Clear to Send (CTS) (Optional): Some networks use RTS/CTS to prevent collisions in hidden node scenarios. Transmit Data: The sender transmits the data. Receive Acknowledgment (ACK): If the receiver successfully gets the data, it sends an ACK. If no ACK is received, the sender assumes a collision happened and retries after a backoff. Why Use CSMA/CA Instead of CSMA/CD? In wireless networks, CSMA/CD (Collision Detection) doesn’t work effectively because a device cannot listen while transmitting. CSMA/CA prevents collisions instead of detecting them, reducing the need for retransmissions. Key Features of CSMA/CA Avoids collisions rather than detecting them Uses a backoff timer to reduce simultaneous transmissions Can include RTS/CTS handshaking to improve transmission reliability Used in Wi-Fi networks (802.11) and wireless communication",
+      "procedure": [
+        "Below is a structured explanation of key CSMA/CA mechanisms: Collision, Backoff, Hidden Node Problem, and RTS/CTS, along with their role in the CSMA/CA procedure.",
+        "Step 1: Carrier Sensing (Check if Channel is Free) Before transmitting, a device listens to the channel.",
+        "If the channel is free, it proceeds to transmit.",
+        "If the channel is busy, it triggers the backoff mechanism to avoid collision.",
+        "Step 2: Collision & Backoff Mechanism Collision happens when two or more devices transmit at the same time, causing interference and data loss.",
+        "Since CSMA/CA tries to avoid collisions instead of detecting them, it does not allow transmission on a busy channel.",
+        "If a device finds the channel occupied, it does not transmit immediately. Instead, it waits and uses the backoff mechanism.",
+        "The device generates a random backoff time within a set range (Contention Window).",
+        "It waits for this time before trying again.",
+        "If the channel is still busy after the backoff, it picks another random time and waits again."
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/csma-ca/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab Aim of the experiment To demonstrate the Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA) networking technique by simulating its key mechanisms: carrier sensing, the random backoff algorithm for collision avoidance, and the RTS/CTS handshake to resolve the Hidden Node Problem.",
+      "downloadedAt": "2026-12-12T07:56:36.861Z"
     },
     {
       "id": "cse-computer-networks-lab-new__3",
       "name": "Subnetting",
       "url": "https://cn-iiith.vlabs.ac.in/exp/subnetting/",
       "extractedTitle": "Subnetting",
-      "summary": "This module explains the working of Subnetting in Computer Networks. The aim of the experiment is to perform the following tasks: Convert decimal values to their 3-bit binary equivalents. Determine the required bit size for a Network ID. Calculate and apply a subnet mask based on a given subnet size.",
-      "downloadedAt": "2026-12-12T07:26:15.191Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab This module explains the working of Subnetting in Computer Networks. The aim of the experiment is to perform the following tasks: Convert decimal values to their 3-bit binary equivalents. Determine the required bit size for a Network ID. Fill in a 2-bit subnet mask. Calculate and apply a subnet mask based on a given subnet size.",
+      "theory": "Computer Science and Engineering Computer Networks Lab 1. IP Address An IP address is a unique numerical identifier assigned to every device on a network that uses the Internet Protocol. It serves to identify the device and its network location. The most common version, IPv4 , is a 32-bit number. For example, a web server might have the IP address 172.217.168.14 . 2. Dotted Decimal Notation To make the 32-bit binary IP address more readable for humans, it is converted into dotted decimal notation . This is done by dividing the 32 bits into four 8-bit sections, or octets , and then converting each octet's binary value into a decimal number separated by dots. Example: The binary IP address 10000000.11010000.00000010.10010111 is represented as 128.208.2.151 in dotted decimal notation. 3. Network ID and Host ID Every IP address is logically divided into two parts: the Network ID and the Host ID . The Network ID identifies the specific network, while the Host ID identifies the device within that network. Example: In the IP address 192.168.1.10 , if the Network ID is 192.168.1 , then 10 is the Host ID. All devices on the same network, such as 192.168.1.11 and 192.168.1.12 , share the same Network ID ( 192.168.1 ) but have unique Host IDs. 4. Subnet Mask A subnet mask is a 32-bit number used to determine which part of an IP address is reserved for Network ID and which is for the Host ID. It consists of 1 s for the network portion and 0 s for the host portion. Example: For a network, the subnet mask is 255.255.255.128 . In binary, this is 11111111.11111111.11111111.10000000 . Consider a IP address in this network - 192.168.1.16 ( 11000000.10101000.00000001.00010000 ) Network ID:",
+      "procedure": [
+        "Fill in the Binary representation of the decimal values in 3 bits only.",
+        "Then click on Submit to validate.",
+        "Fill in the number of bits in Subnet ID for given Network requirements.",
+        "Fill in the Subnet ID for the subnets.",
+        "Fill in the Subnet ID taking into consideration the subnet size."
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/subnetting/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab This module explains the working of Subnetting in Computer Networks. The aim of the experiment is to perform the following tasks: Convert decimal values to their 3-bit binary equivalents. Determine the required bit size for a Network ID. Fill in a 2-bit subnet mask. Calculate and apply a subnet mask based on a given subnet size.",
+      "downloadedAt": "2026-12-12T07:56:36.956Z"
     },
     {
       "id": "cse-computer-networks-lab-new__4",
       "name": "Distance Vector Routing Algorithm",
       "url": "https://cn-iiith.vlabs.ac.in/exp/distance-vector-routing/",
       "extractedTitle": "Distance-Vector Routing Algorithm",
-      "summary": "Distance-Vector Routing Algorithm This module explains the working of Distance-Vector (DV) Routing Algorithm in Computer Networks. It is a major routing algorithm which is iterative, asynchronous, and distributed in nature.",
-      "downloadedAt": "2026-12-12T07:26:15.949Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab Distance-Vector Routing Algorithm This module explains the working of Distance-Vector (DV) Routing Algorithm in Computer Networks. It is a major routing algorithm which is iterative, asynchronous, and distributed in nature.",
+      "theory": "Computer Science and Engineering Computer Networks Lab Distance-Vector Routing Algorithm Introduction The Distance Vector (DV) routing algorithm is a iterative, asynchronous, and distributed approach for computing shortest paths in a network. Each node maintains a distance vector , which estimates the cost to all other nodes in the network. Nodes exchange their distance vectors with neighbors to update and optimize routing paths dynamically. Routing Information Maintained by Each Node Neighbor Costs: Each node knows the cost to directly connected neighbors. Distance Vector: A table containing cost estimates to all destinations in the network. Distance Vector Update Process Each node periodically sends its distance vector to its directly connected neighbors. When a node receives a new distance vector from a neighbor, it updates its own vector using the Bellman-Ford equation : D x (y) = min v {c(x, v) + D v (y)} where: Dₓ(y) : Cost from node x to destination y c(x, v) : Cost to a directly connected neighbor v Dᵥ(y) : Neighbor v 's cost to destination y If a node's distance vector changes after an update, it propagates the updated vector to its neighbors. Characteristics of Distance Vector Routing Distributed and Asynchronous: Nodes update independently without centralized control. Iterative Process: Updates continue until all nodes have the best possible routes. Slow Convergence: The algorithm may take time to stabilize after network topology changes.",
+      "procedure": [
+        "Fill in the shortest distance of the nodes by observing the graph.",
+        "Then click on Submit to validate.",
+        "Calculate the Distance Vectors for each node.",
+        "Execute the entire Distance Vector Algorithm and calculate the Distance Vector for a node.",
+        "Calculate the updated distance vector after Link Failure."
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/distance-vector-routing/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab Distance-Vector Routing Algorithm This module explains the working of Distance-Vector (DV) Routing Algorithm in Computer Networks. It is a major routing algorithm which is iterative, asynchronous, and distributed in nature.",
+      "downloadedAt": "2026-12-12T07:56:36.874Z"
     },
     {
       "id": "cse-computer-networks-lab-new__5",
       "name": "Link State Routing Algorithm",
       "url": "https://cn-iiith.vlabs.ac.in/exp/link-state-routing/",
       "extractedTitle": "Link State Routing Algorithm",
-      "summary": "This module explains the working of Link State Routing Algorithm in Computer Networks. It is a major routing algorithm which uses global information for determining least-cost routes.",
-      "downloadedAt": "2026-12-12T07:26:15.472Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab Link State Routing Algorithm This module explains the working of Link State Routing Algorithm in Computer Networks. It is a major routing algorithm which uses global information for determining least-cost routes.",
+      "theory": "Computer Science and Engineering Computer Networks Lab Link State Routing Algorithm Introduction Link-State Routing is a dynamic routing algorithm that provides each node with a complete view of the network topology . It uses link-state packets (LSPs) to share information about directly connected neighbors and link costs. Each node independently computes the shortest path to all destinations using the Dijkstra algorithm . Link-State Packet (LSP) and Network View Each node broadcasts Link-State Packets containing: Its own identity . The cost of links to directly connected neighbors. The link-state broadcast algorithm ensures that all nodes receive identical LSPs, leading to a consistent view of the network. Shortest Path Calculation Each node runs the Link-State (LS) algorithm to compute the shortest path from itself to all other nodes. The key update step in the algorithm is: D(v) = min{D(v), D(w) + c(w,v)} D(v): Cost of the least-cost path from the source to destination v at this iteration. D(w): Cost of the least-cost path from the source to node w . c(w,v): Cost of the link between w and v . Forwarding Table Construction After running the algorithm, each node determines: The predecessor node along the least-cost path to each destination. Using this information, a forwarding table is created, mapping each destination to its next-hop node. Example (from Computer Networking: A Top-Down Approach - Chapter 5)",
+      "procedure": [
+        "Fill in the shortest distance of the nodes by observing the graph.",
+        "Then click on Submit to validate.",
+        "Calculate the Link State for the nodes.",
+        "Execute the entire Link State Algorithm and calculate the Least-Cost path for a node.",
+        "Practice to execute the entire Link State Algorithm and calculate the Least-Cost path for a node."
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/link-state-routing/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab Link State Routing Algorithm This module explains the working of Link State Routing Algorithm in Computer Networks. It is a major routing algorithm which uses global information for determining least-cost routes.",
+      "downloadedAt": "2026-12-12T07:56:37.066Z"
     },
     {
       "id": "cse-computer-networks-lab-new__6",
       "name": "Chat Application using UDP",
       "url": "https://cn-iiith.vlabs.ac.in/exp/udp-chat/",
       "extractedTitle": "User Datagram Protocol",
-      "summary": "This module explains the working of User Datagram Protocol in Computer Networks. It is a commonly used light-weight, connectionless transport protocol.",
-      "downloadedAt": "2026-12-12T07:26:15.193Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab User Datagram Protocol This module explains the working of User Datagram Protocol in Computer Networks. It is a commonly used light-weight, connectionless transport protocol.",
+      "theory": "Computer Science and Engineering Computer Networks Lab User Datagram Protocol What is UDP ? User Datagram Protocol (UDP) is a lightweight, connectionless transport protocol that provides minimal services. Unlike TCP, UDP does not require handshaking before communication begins. It is commonly used in applications where low latency and efficiency are more critical than reliability. UDP Packet Creation and Transmission UDP does not require a handshake before communication begins, unlike TCP. When an application sends data, UDP creates a packet called a datagram . This datagram includes a fixed 8-byte header and the data payload. The header contains essential information such as the source and destination port numbers. UDP sends this datagram directly to the destination IP address without any confirmation from the receiver. Unreliable and Connectionless Nature Datagrams are independent units and may arrive out of order, or not at all. UDP does not have built-in error recovery . If a packet is lost or corrupted, it is not retransmitted. This lack of guaranteed delivery and retransmission is why UDP is considered an unreliable protocol . UDP communication is connectionless , meaning it doesn't establish or maintain a connection. This reduces overhead and delay, which is ideal for time-sensitive applications. If reliability is a requirement, the application must handle packet loss and retransmission on its own. Key Characteristics: Unreliable data transfer : UDP does not guarantee delivery of data. No ordering of messages : Packets may arrive out of order . No error recovery : If a packet is lost or corrupted, it is not retransmitted . Connectionless communication : No need to",
+      "procedure": [
+        "Send PING messages.",
+        "On receiving the PING , the receiver sends a PONG message.",
+        "There is chance of failure in message transmission.",
+        "The aim is to receive a 3 PONG messages and fill in the number of PING messages required for this."
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/udp-chat/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab User Datagram Protocol This module explains the working of User Datagram Protocol in Computer Networks. It is a commonly used light-weight, connectionless transport protocol.",
+      "downloadedAt": "2026-12-12T07:56:36.990Z"
     },
     {
       "id": "cse-computer-networks-lab-new__7",
       "name": "File Transfer using TCP",
       "url": "https://cn-iiith.vlabs.ac.in/exp/tcp-file-transfer/",
       "extractedTitle": "Transmission Control Protocol",
-      "summary": "This module explains the working of Transmission Control Protocol in Computer Networks. It is Internet’s transport-layer, connection-oriented, reliable transport protocol.",
-      "downloadedAt": "2026-12-12T07:26:15.494Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab Transmission Control Protocol This module explains the working of Transmission Control Protocol in Computer Networks. It is Internet’s transport-layer, connection-oriented, reliable transport protocol.",
+      "theory": "Computer Science and Engineering Computer Networks Lab Transmission Control Protocol Introduction TCP (Transmission Control Protocol) is a connection-oriented protocol, meaning that a connection must be established before data transmission. It ensures reliable, ordered, and error-checked delivery of data between applications. TCP operates in full-duplex mode and supports point-to-point communication. TCP Connection Establishment 3-Way Handshake Before data transmission begins, TCP establishes a connection using a three-step process : SYN (Synchronize) → The client sends a SYN segment to the server, requesting a connection. SYN-ACK (Acknowledge) → The server responds with a SYN-ACK , acknowledging the request. ACK (Acknowledge) → The client sends an ACK , confirming the connection is established. After this handshake, data transmission begins. Stop-and-Wait vs. Pipelined Protocols Stop-and-Wait Protocol The sender transmits one packet at a time and waits for an acknowledgment (ACK) before sending the next packet. Simple but inefficient , especially for long-distance communication. Pipelined Protocols (Efficient Data Transmission) The sender transmits multiple packets before waiting for an acknowledgment. The Go-Back-N (GBN) Protocol The sender can have up to N unacknowledged packets in the pipeline. If a packet is lost, all subsequent packets must be retransmitted. TCP Congestion Control Slow-Start Phase Initially, TCP doubles the congestion window size with each round-trip time (RTT), allowing a quick increase in transmission speed. Additive Increase and Multiplicative Decrease (AIMD) Additive Increase : If there is no congestion, TCP gradually increases its congestion",
+      "procedure": [
+        "Execute the Stop and Wait protocol for 2 packets.",
+        "Use Re-Send to resend the last packet.",
+        "Use Send New to send the next packet.",
+        "Execute the Go-Back-N protocol for entire window.",
+        "Use Move Window to move sender window position by 1 to right.",
+        "Use Re-Send to resend a specific packet after the timeout .",
+        "Use Send New to send the next packet in the sequence.",
+        "Then click on Submit to validate.",
+        "Demonstrate the 3-Way-Handshake.",
+        "Send the SYN , SYN+ACK and ACK in appropriate order, and from appropriate user.",
+        "Begin from the Sender.",
+        "Use Move Window to move window position by 1 to right."
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/tcp-file-transfer/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab Transmission Control Protocol This module explains the working of Transmission Control Protocol in Computer Networks. It is Internet’s transport-layer, connection-oriented, reliable transport protocol.",
+      "downloadedAt": "2026-12-12T07:56:38.442Z"
     },
     {
       "id": "cse-computer-networks-lab-new__8",
       "name": "Domain Name System (DNS)",
       "url": "https://cn-iiith.vlabs.ac.in/exp/dns/",
       "extractedTitle": "Domain Name System",
-      "summary": "This module explains the working of Domain Name System in Computer Networks. It is an application layer protocol which provides directory service to translate hostnames to IP Addresses.",
-      "downloadedAt": "2026-12-12T07:26:15.217Z"
+      "aim": "Computer Science and Engineering Computer Networks Lab Domain Name System This module explains the working of Domain Name System in Computer Networks. It is an application layer protocol which provides directory service to translate hostnames to IP Addresses.",
+      "theory": "Computer Science and Engineering Computer Networks Lab Domain Name System The Domain Name System (DNS): Theory and Architecture Introduction to DNS In the vast landscape of the internet, humans and computers speak different languages regarding location. While people rely on easy-to-remember hostnames (like www.google.com ), computers communicate using numerical IP addresses . The Domain Name System (DNS) is the critical infrastructure responsible for bridging this gap by translating hostnames into IP addresses. DNS is not a single, isolated program. Instead, it operates as a sophisticated application-layer protocol that allows hosts to query a massive database. To handle the scale of the entire internet, this database is not stored on one computer; rather, it is a distributed database implemented across a global hierarchy of servers. The Distributed, Hierarchical Architecture If every computer on earth queried a single server for website addresses, that server would crash instantly. To solve this, DNS is distributed globally across many servers to ensure scalability. These servers are organized in a hierarchical fashion . This structure ensures that no single server needs to know every domain name; instead, they know who to ask next, creating an efficient path to resolution. The Hierarchy of DNS Servers The DNS hierarchy functions like a global directory assistance service, categorized into three distinct classes: Root DNS Servers: At the very top of the hierarchy sit the Root Servers. These are the starting point for resolving a domain name. When a request comes in, these servers direct queries to the appropriate Top-Level Domain (TLD) servers. There are 13 root server",
+      "procedure": [
+        "Select a task to begin with.",
+        "Aim is to find the IP Address of a hostname by recursively querying the DNS Servers.",
+        "Begin from the Requesting Host and following proper hierarchy of DNS Servers, find the IP Address of the required server.",
+        "Once the IP Address is found, return it back to the Requesting Host along the path in which IP Address was found.",
+        "Keep an eye on the Communication Log to know when IP Address is found.",
+        "Aim is to find the IP Address of a hostname by iteratively querying the DNS Servers.",
+        "Once the IP Address is found, directly query for the IP Address to reach the hostname server.",
+        "While creating a query: Default hostname is given.",
+        "Set appropriate value to Type .",
+        "Enter the IP Address to query for.",
+        "Submit to send the query.",
+        "Keep an eye on the DNS Reply Messages to know when IP Address is found."
+      ],
+      "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/dns/simulation/index.html",
+      "summary": "Computer Science and Engineering Computer Networks Lab Domain Name System This module explains the working of Domain Name System in Computer Networks. It is an application layer protocol which provides directory service to translate hostnames to IP Addresses.",
+      "downloadedAt": "2026-12-12T07:56:36.739Z"
     }
   ]
 }

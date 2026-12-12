@@ -8,80 +8,234 @@
       "name": "Design of Pressure Sensor and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/pressure-sensor-applications/",
       "extractedTitle": "Design of pressure sensor and its applications",
-      "summary": "Design of pressure sensor and its applications Design of diaphragm type pressure sensor and evaluate sensor performance Undersatand working of diaphragm pressure sensor Configure diaphragm design parameters Observe diaphragm displacement for change in pressure Calculate stress and strain for applied pressure Design signal conditioning and observe output voltage Evaluate sensor performance for applied pressure",
-      "downloadedAt": "2026-12-12T07:26:23.748Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of pressure sensor and its applications Design of diaphragm type pressure sensor and evaluate sensor performance Undersatand working of diaphragm pressure sensor Configure diaphragm design parameters Observe diaphragm displacement for change in pressure Calculate stress and strain for applied pressure Design signal conditioning and observe output voltage Evaluate sensor performance for applied pressure",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of pressure sensor and its applications Elastic elements, when subjected to pressure, get deformed. The deformation, when measured, gives an indication of the pressure. These elements may be in the form of diaphragms, capsules, bellows, bourdon tubes or helical tubes. The deformation may be measured by mechanical or electrical means. These devices are convenient to use and can cover a wide range of pressure, depending on the design of the elastic elements. It is known that an elastic diaphragm would remain linear for small deflections only and for this purpose, maximum deflection y should be < t/3, t being the diaphragm thickness. From strength and elasticity of materials, it is seen that deflection y at radius r of a circular diaphragm clamped at its outer periphery is given by P is the pressure on the diaphragm, t Thickness, E being Young's modulus of the diaphragm material = 2.07 X 10 5 and ν its Poisson's ratio = 0.25. A special purpose strain gauge rosette, which has been designed to take advantage of this strain distribution, is widely used in diaphragm type pressure transducers. Two strain gauges will be at the center of diaphragm where tangential strain will be maximum. Similarly, two strain gauges are installed at the edge of the diaphragm, where radial strain is maximum. Strain gauges R2 and R4 are oriented to read the radial strain and placed as close to the edge as possible, since the radial strain has maximum negative value at this point. Strain gauges R1 and R3 are installed as close to the center as possible and it will read tangential strain since it is maximum at this point. Signal",
+      "procedure": [
+        "Answer all the questions and click on next level",
+        "Select pressure, thickness of diaphragm , radius , Ri and Ro. Click on check configuration",
+        "Calculate Y and submit answer. Click on next level button",
+        "Calculate radial stress, tangential stress for inner and outer radius and submit answer",
+        "Calculate R1 and R2 and submit answer",
+        "Click on next level button",
+        "Select pressure, voltage and gauge factor",
+        "Calculate output voltage and submit answer",
+        "Click on next level",
+        "Select pressure",
+        "Calculate error from above table and submit answer",
+        "Calculate sensitivity and submit answer"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/pressure-sensor-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of pressure sensor and its applications Design of diaphragm type pressure sensor and evaluate sensor performance Undersatand working of diaphragm pressure sensor Configure diaphragm design parameters Observe diaphragm displacement for change in pressure Calculate stress and strain for applied pressure Design signal conditioning and observe output voltage Evaluate sensor performance for applied pressure",
+      "downloadedAt": "2026-12-12T07:56:58.055Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__2",
       "name": "Design of Load Cell and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/load-cell-applications/",
       "extractedTitle": "Design of load cell and its characterization",
-      "summary": "Design of load cell and its characterization Design of Load cell and its characterization Understand operation of load cell Validate stress and strain for change in pressure Design signal conditioning for load cell Observe performance of designed load cell",
-      "downloadedAt": "2026-12-12T07:26:23.769Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of load cell and its characterization Design of Load cell and its characterization Understand operation of load cell Configuration of load cell Validate stress and strain for change in pressure Design signal conditioning for load cell Observe performance of designed load cell",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of load cell and its characterization A load cell is a transducer that converts force into a measurable electrical output. Although there are many varieties of load cells, strain gauge-based load cells are the most commonly used type. Load cells are sensors that detect force (mass, torque, etc.). When force is applied to a load cell, it converts the force into an electrical signal. Load cells are also known as \"load transducers\" because they convert a load (force) into electrical signals. There are many different kinds of load cells. Resistive load cells Capacitive load cells Resistive load cells work on the principle of piezo-resistivity. When a load/force/stress is applied to the sensor, it changes its resistance. This change in resistance leads to a change in output voltage. Capacitive load cells work on the principle of change of capacitance, which is the ability of a system to hold a certain amount of charge when a voltage is applied to it. For common parallel plate capacitors, the capacitance is directly proportional to the amount of overlap of the plates and the dielectric between the plates and inversely proportional to the gap between the plates. Working Principle A load cell is made by using an elastic member (with a very highly repeatable deflection pattern) to which a number of strain gauges are attached. In this particular load cell shown in above figure, there are a total of four strain gauges that are bonded to the upper and lower surfaces of the load cell. When the load is applied to the body of a resistive load cell as shown above, the elastic member deflects as shown and creates a strain at",
+      "procedure": [
+        "Select the type of load cell from the options at the top",
+        "Answer all the questions and click on \"Submit Test\" button",
+        "Click on \"Next Level\"",
+        "Select the configuration parameters",
+        "If column type load cell selected then, calculate area and enter its value if the value is correct, click on Configure. If the entered value is incorrect then formula followed by correct answer will be displayed after 3 attempts",
+        "Click on a component from the left panel to select it. The selected component will appear on the right, where you can drag and drop the component to adjust its position",
+        "You can select any component or connection and click the delete button to modify it, if needed",
+        "Use drag-and-drop to connect the ports and construct the Wheatstone bridge",
+        "After completing the connections, click the \"Validate Connection\" button to check them. If the connections are incorrect three times, a popup will notify you, and on the fourth attempt, a hint will be displayed. Once the connections are correct, you'll be redirected to the next page",
+        "Enter a load between 1000 and 10000 N for the column-type load cell, and for the cantilever-type load cell, the load range is between 10 and 100 N",
+        "Calculate Axial Strain and enter it's value if the value is correct further calculations will be enabled and if the value is incorrect then formula followed by correct answer will be displayed after 3 attempts",
+        "Calculate transverse strain and enter it's value, if the value is correct further calculations will be enabled and if the value is incorrect then formula followed by correct answer will be displayed after 3 attempts"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/load-cell-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of load cell and its characterization Design of Load cell and its characterization Understand operation of load cell Configuration of load cell Validate stress and strain for change in pressure Design signal conditioning for load cell Observe performance of designed load cell",
+      "downloadedAt": "2026-12-12T07:56:58.329Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__3",
       "name": "Design of Speed Sensor and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/speed-sensor-applications/",
       "extractedTitle": "Design of speed sensor and its application",
-      "summary": "Design of speed sensor and its application Understand operation of speed sensor Understand working of photoelectric tachometer Configure tachometer for speed measurement Application of photoelectric tachometer Observe standard and actual output",
-      "downloadedAt": "2026-12-12T07:26:24.019Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Understand operation of speed sensor Understand working of photoelectric tachometer Configure tachometer for speed measurement Application of photoelectric tachometer Observe standard and actual output",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Photoelectric Tachometer Introduction : The tachometer, which uses the light for measuring the speed of rotation of a shaft or disc of machines is known as the photoelectric tachometer. The opaque disc with holes on its periphery, light source and laser are the essential parts of the photoelectric tachometer. The tachometer consists of the opaque disc, which is mounted on the shaft whose speed needs to be measured. The disc consists of the equivalent holes around the periphery. The light source is placed on one side of the disc and the light sensor on the other side. They are in line with each other. When the opaque portion comes in the line of light source and sensor, then the disc blocks the light source, and the output becomes zero. The production of pulses depends on the following factor- The number of holes on the disc The speed of rotation of the disc The holes are fixed, and hence the pulse generation depends on the speed of the rotation of the disc. The electronic counter is used for measuring the pulse rate. When the disc rotates their holes, and the opaque portion comes alternatively between the light source and light sensor. When the holes come in the line of the light source and the light sensor, then the light passes through the holes and collapses to the sensor. Hence the pulse is generated. These pulses are measured through the electric counter. Working Principle This method of measuring speed of rotation consists of mounting an opaque disc on the rotating shaft, as is shown in Fig. The disc has a number of equidistant holes on its periphery. On one side of",
+      "procedure": [
+        "Attempt all questions",
+        "Step 1 : Select number of holes on the disc",
+        "Step 2 : Select speed from drop-down menu",
+        "Step 3 : Calculate pulses for selected speed",
+        "Step 4 : Repeat steps 1 to 3 for different 5 readings",
+        "Step 5 : Go to next level",
+        "Step 6 : Click on start button and set RPM",
+        "Step 7 : Observe the pluses, then click on take reading button and calculate accuracy (%)",
+        "Step 8 : Repeat steps 6 and 7 for different 5 readings",
+        "Step 9 : Go to next level and observe graph"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/speed-sensor-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Understand operation of speed sensor Understand working of photoelectric tachometer Configure tachometer for speed measurement Application of photoelectric tachometer Observe standard and actual output",
+      "downloadedAt": "2026-12-12T07:56:57.813Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__4",
       "name": "Configuration of Proximity Sensors and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/proximity-sensors-applications/",
       "extractedTitle": "Configuration of proximity sensors and its application",
-      "summary": "Configuration of proximity sensors and its application Understand operation of proximity sensor Integrate complete wiring diagram for NPN and PNP type proximity sensor Observe proximity sensors output for different object",
-      "downloadedAt": "2026-12-12T07:26:24.263Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Configuration of proximity sensors and its application Understand operation of proximity sensor Understand operation of proximity sensor Configure sensor parameters Integrate complete wiring diagram for NPN and PNP type proximity sensor Observe proximity sensors output for different object",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Configuration of proximity sensors and its application Proximity sensors or switches are pilot devices that detect the presence of an object (usually called the target) without physical contact. They are solid-state electronic devices that are completely encapsulated to protect against excessive vibration, liquids, chemicals, and corrosive agents found in the industrial environment. Proximity sensors are used when: The object being detected is too small, too lightweight, or too soft to operate a mechanical switch Rapid response and high switching rates are required, as in counting or ejection control applications An object has to be sensed through non-metallic barriers such as glass, plastic, and paper cartons Hostile environments demand improved sealing properties, preventing proper operation of mechanical switches Long life and reliable service are required A fast electronic control system requires a bounce-free input signal An inductive proximity sensor is a sensing device that is actuated by a metal object. When energy is supplied, the oscillator operates to generate a high-frequency field. At this moment, there must not be any conductive material in the high-frequency field. When a metal object enters the high-frequency field, eddy currents are induced on the surface of the target. This results in a loss of energy in the oscillator circuit; consequently, this causes a smaller amplitude of oscillation. The detector circuit recognizes a specific change in amplitude and generates a signal that will turn the solid-state output ON or OFF. When the metal object leaves the sensing area, the oscillator regenerates,",
+      "procedure": [
+        "Answer all the questions and click on \"Submit Test\" button",
+        "Click on next level button which will appear in place of submit button below the test"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/proximity-sensors-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Configuration of proximity sensors and its application Understand operation of proximity sensor Understand operation of proximity sensor Configure sensor parameters Integrate complete wiring diagram for NPN and PNP type proximity sensor Observe proximity sensors output for different object",
+      "downloadedAt": "2026-12-12T07:56:58.379Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__5",
       "name": "Design of Piezoelectric Sensor and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/piezoelectric-sensor-applications/",
       "extractedTitle": "Design of Piezoelectric sensor and its application",
-      "summary": "Design of Piezoelectric sensor and its application Understand operation of piezoelectric sensor and its application Understand operation of piezoelectric sensor Configure sensor parameters based on material type Characterize piezoelectric sensor",
-      "downloadedAt": "2026-12-12T07:26:23.769Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of Piezoelectric sensor and its application Understand operation of piezoelectric sensor and its application Understand operation of piezoelectric sensor Configure sensor parameters based on material type Characterize piezoelectric sensor Identify suitability",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of Piezoelectric sensor and its application Piezoelectric transducer A piezoelectric transducer (also known as a piezoelectric sensor) is a device that uses the piezoelectric effect to measure changes in acceleration, pressure, strain, temperature or force by converting this energy into an electrical charge. A transducer can be anything that converts one form of energy to another. A piezoelectric material is one in which an electric potential appears across certain surfaces of a crystal if the dimensions of the crystal are changed by the application of a mechanical force. This potential is produced by the displacement of charges. The effect is reversible, i.e., conversely, if a varying potential is applied to the proper axis of the crystal, it will change the dimensions of the crystal thereby deforming it. This effect is known as piezoelectric effect. Elements exhibiting piezoelectric qualities are called as electro- resistive elements. Piezoelectric effect is the ability of certain materials to generate an electric charge in response to applied mechanical stress. The word piezoelectric is derived from the greek piezein, which means to squeeze or press, and piezo, which is greek for “push”. One of the unique characteristics of the piezoelectric effect is that it is reversible, meaning that materials exhibiting the direct piezoelectric effect (the generation of electricity when stress is applied) also exhibit the converse piezoelectric effect (the generation of stress when an electric field is applied). When piezoelectric material is placed under mechanical stress, a shifting of the positive and negative charge",
+      "procedure": [
+        "Answer all the questions and click on \"Submit Test\" button",
+        "Select the material",
+        "Select length, thickness, width of material and configure",
+        "Click on \"Next Level\"",
+        "Enter the force between 1 to 50 (N)",
+        "Calculate pressure and enter it's value. If the value is correct, further calculations will be enabled and if the value is incorrect, then formula followed by correct answer will be displayed after 3 attempts",
+        "Calculate output voltage and enter it's value, if the value is correct, further calculations will be enabled and if the value is incorrect, then the formula followed by correct answer will be displayed after 3 attempts",
+        "Calculate charge Q. After calculating correct answer click on \"Next Reading\" button and similarly calculate other 4 readings for the same material",
+        "After calculating 5 readings, select another material from the top and repeat the same process by selecting another material",
+        "After recording 5 readings for the new material, click the \"Compare with Previous Material\" button",
+        "Here, you can compare the difference between the standard calculations for both materials",
+        "Click \"Next Level\" at the top"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/piezoelectric-sensor-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of Piezoelectric sensor and its application Understand operation of piezoelectric sensor and its application Understand operation of piezoelectric sensor Configure sensor parameters based on material type Characterize piezoelectric sensor Identify suitability",
+      "downloadedAt": "2026-12-12T07:56:57.844Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__6",
       "name": "Design of Ultrasonic Sensors and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/ultrasonic-sensors-applications/",
       "extractedTitle": "Design of ultrasonic sensors and its application",
-      "summary": "Design of ultrasonic sensors and its application Understand working of ultrasonic sensor and its application for level measurement Understand working of ultrasonic sensor Configure ultrasonic sensor design parameters Calculate ultrasonic sensor time of flight Use ultrasonic sensor for level measurement application",
-      "downloadedAt": "2026-12-12T07:26:23.799Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of ultrasonic sensors and its application Understand working of ultrasonic sensor and its application for level measurement Understand working of ultrasonic sensor Configure ultrasonic sensor design parameters Calculate ultrasonic sensor time of flight Use ultrasonic sensor for level measurement application",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of ultrasonic sensors and its application An ultrasonic sensor is an instrument that measures the distance to an object using ultrasonic sound waves. As the name implies ultrasonic sensor operates on ultrasonic frequencies. Frequencies beyond our hearing range are known as ultrasonic frequencies. Those frequencies are above 20k Hertz. The transducer of the sensor acts as a microphone to receive and send the ultrasonic sound. Ultrasound travels faster than audible sound. An ultrasonic sensor consists of two main components: a transmitter and a receiver. In addition to sending a pulse, a transducer can receive an echo as well. The transmitter of the module transmits an ultrasonic sound. This sound will be reflected if an object (like solids, liquids, granules, and powders) is present in front of the ultrasonic sensor. The reflected sound is received by the receiver present in the same module. The sensor determines the distance to a target by measuring time lapses between the sending and receiving of the ultrasonic pulse. By calculating the travel time and the speed of sound, the distance can be calculated. Using the room-temperature speed of sound in air, 343 m/s, we can quickly find the distance, The noise travels in both directions, towards the target and away from it. As a result, we get the following velocity-time equation - Time = [(Distance * 2) /Speed of Sound] X 1000 An ultrasonic sensor type flow and level sensor is a non-contact sensor that uses ultrasonic waves to measure the level of liquid or solid materials in a container. Level Sensor An ultrasonic sensor type level sensor is a device that",
+      "procedure": [
+        "Answer all the questions and click on \"Submit Test\" button",
+        "Click on next level button which will appear in place of submit button below the test",
+        "Select frequency, distance, and medium",
+        "Click on \"CHECK CONFIGURATION\" button",
+        "Use the formula and calculate time of flight and click on submit button Time = [(Distance * 2) /Speed of Sound] X 1000",
+        "You need to take 6 readings (calculations) by selecting different configurations (frequency, distance)",
+        "After completing 6 readings, click on \"GO FOR LEVEL MEASUREMENT\" button",
+        "Select tank height (cm), and water level for level measurement",
+        "Click on \"Inlet\" valve to fill the water in tank",
+        "Click on \" START\" button",
+        "Enter calculated time in textbox and click on \"SUBMIT\" button",
+        "Click on \"STOP\" button given on mimic frame"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/ultrasonic-sensors-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of ultrasonic sensors and its application Understand working of ultrasonic sensor and its application for level measurement Understand working of ultrasonic sensor Configure ultrasonic sensor design parameters Calculate ultrasonic sensor time of flight Use ultrasonic sensor for level measurement application",
+      "downloadedAt": "2026-12-12T07:56:58.575Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__7",
       "name": "Design of Hall Sensors and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/hall-sensors-applications/",
       "extractedTitle": "Design of hall sensors and its applications",
-      "summary": "Design of hall sensors and its applications Understand working of Hall sensor Configure Hall sensor parameters like current,thickness and material Observe hall sensor output voltage for change in thickness Observe hall sensor output voltage for change in current Compare sensor output voltage for different material",
-      "downloadedAt": "2026-12-12T07:26:23.803Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of hall sensors and its applications Design of hall sensors and its applications Understand working of Hall sensor Configure Hall sensor parameters like current,thickness and material Observe hall sensor output voltage for change in thickness Observe hall sensor output voltage for change in current Compare sensor output voltage for different material",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of hall sensors and its applications HALL EFFECT TRANSDUCERS Hall element A number of transducers can be designed using a hall element. This hall effect is possessed by certain metals and certain semiconductor elements. When a hall element is subjected to a magnetic field in one direction, an electric current in another direction, which is perpendicular to the direction of the magnetic flux, then an electric potential is generated in a third direction, which is mutually perpendicular to the other two directions. The magnitude of the voltage generated depends on the strength of the magnetic field, the strength of the current and the property of the conductor. The nominal values of hall coefficients for different materials are given in Table hall coefficients. Hall effect transducer for flux measurement A semiconductor hall element can be used to transduce magnetic flux into a voltage. The flat surface of semiconductor plate is kept perpendicular to the magnetic field to be transduced. A known fixed current is passed through side of the plate as shown in fig. 1. Then the voltage generated across the mutually perpendicular surface is proportional to the flux density. This element gives a continuous output proportional to the magnetic flux variation. The disadvantages are - (i) this element is sensitive to temperature variations. (ii) The hall coefficient changes from element to element needing individual calibration. Hall displacement transducer Hall element can be used for the measurement of displacement of a structural element. A structural member whose displacement is to be measured is fixed with a permanent",
+      "procedure": [
+        "Attempt all questions.",
+        "Step 1 : Configure hall sensor parameters: material, flux density, current and thickness.",
+        "Step 2 : Click on \"Simulation\" button.",
+        "Step 3 : Click on green button to start mimic.",
+        "Step 4 : Calculate hall sensor output for change in current.",
+        "Step 5 : Enter the answer in textbox and click on \"Submit\" button.",
+        "Step 6 : Repeat the above steps for five readings.",
+        "Step 7 : Observe above sensor output for different material.",
+        "Step 8 : Select another application type for thickness.",
+        "Step 9 : Repeat Steps 1 to Step 5 for change in thickness.",
+        "Step 10 : To get observation table and graph, click on \"Result\" button."
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/hall-sensors-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of hall sensors and its applications Design of hall sensors and its applications Understand working of Hall sensor Configure Hall sensor parameters like current,thickness and material Observe hall sensor output voltage for change in thickness Observe hall sensor output voltage for change in current Compare sensor output voltage for different material",
+      "downloadedAt": "2026-12-12T07:56:57.866Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__8",
       "name": "Design of Capacitive Sensors and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/capacitive-sensors-applications/",
       "extractedTitle": "Design of capacitive sensors and its applications",
-      "summary": "Design of capacitive sensors and its applications Design of capacitive sensor and its application for thickness measurement Understand working of capacitive sensor Configure capacitive sensor parameters like length, width and thickness Observe capacitive sensor output for change in thickness Use capacitive sensor for thickness measurment of sample material sheet",
-      "downloadedAt": "2026-12-12T07:26:23.822Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications Design of capacitive sensor and its application for thickness measurement Understand working of capacitive sensor Configure capacitive sensor parameters like length, width and thickness Observe capacitive sensor output for change in thickness Use capacitive sensor for thickness measurment of sample material sheet",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications The capacitive transducer is used for measuring the displacement, pressure and other physical quantities. It is a passive transducer which means it requires external power for operation. The capacitive transducer works on the principle of variable capacitances. The capacitance of the capacitive transducer changes because of many reasons like overlapping plates, changes in distance between the plates and dielectric constants. The capacitive transducer contains two parallel metal plates. These plates are separated by the dielectric medium which is either air, material, gas or liquid. In a normal capacitor, the distance between the plates is fixed, but in a capacitive transducer, the distance between them is varied. The capacitive transducer uses the electrical quantity of capacitance for converting the mechanical movement into an electrical signal. The input quantity causes the change of the capacitance which is directly measured by the capacitive transducer. The capacitors measure both the static and dynamic changes. The displacement is also measured directly by connecting the measurable devices to the movable plate of the capacitor. It works with both the contacting and non-contacting modes. Principle of Operation The equations below express the capacitance between the plates of a capacitor A – overlapping area of plates in m 2 d – the distance between two plates in meter ε – permittivity of the medium in F/m ε r – relative permittivity ε 0 – the permittivity of free space The schematic diagram of a parallel plate capacitive transducer is shown in the figure below.",
+      "procedure": [
+        "Answer all the questions and click on next level",
+        "Configure the sensor parameters width , length ,thickness and dielctric material",
+        "Calculate the capacitance for change in thickness",
+        "Submit the answer to capacitance tab and validate",
+        "Repeat the steps 2 and 3 to get 5 readings",
+        "Observe sensor output for change in thickness",
+        "Select material of sample sheet",
+        "Set the output voltage for Air",
+        "Calculate thickness sensitivity factor for sensor",
+        "Click on \"SHEET\" button to place the sample sheet for thickness testing",
+        "Click on \"TEST\" button to observe output voltage",
+        "Calculate sample sheet thickness"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/capacitive-sensors-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications Design of capacitive sensor and its application for thickness measurement Understand working of capacitive sensor Configure capacitive sensor parameters like length, width and thickness Observe capacitive sensor output for change in thickness Use capacitive sensor for thickness measurment of sample material sheet",
+      "downloadedAt": "2026-12-12T07:56:57.936Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__9",
       "name": "Smoke Detectors and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/smoke-detectors-applications/",
       "extractedTitle": "Smoke detectors and its applications",
-      "summary": "Smoke detectors and its applications Understand operation of smoke detectors Configure different requirements Select smoke detectors as per requirements Review configuration and analyses output",
-      "downloadedAt": "2026-12-12T07:26:23.827Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Smoke detectors and its applications Understand operation of smoke detectors Understand operation of smoke detectors Configure different requirements Select smoke detectors as per requirements Review configuration and analyses output",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Smoke detectors and its applications A smoke detector is a device that senses smoke, typically as an indicator of fire. Household smoke detectors, also known as smoke alarms, generally issue an audible or visual alarm from the detector itself or several detectors if there are multiple devices interlinked. Smoke alarms detect particles in the air. Smoke detectors use a photoelectric beam between a receiving element and a light source. If smoke obscures the beam, an alarm is sounded. There are also refraction-type models that measure the light changes that occur within the instrument when smoke particles enter it. Area smoke detectors are generally installed in buildings and accommodation areas. Where this is not practical—say in the galley area—other types of fire detectors should be used. Actuation of a single smoke detector will initiate a fire alarm. If additional detectors sound an alarm, the equipment in the area of the fire and HVAC systems will be shut down. Types of smoke detectors There are two types of smoke detector. Ionization detectors Photoelectric detectors Ionization detectors First, there are ionization detectors. These use a small bit of safely shielded radioactive material that electrically charges, or ionizes, the air molecules between two metal plates. This produces a small electric current flowing from one plate to the other in the air. When particles enter the chamber, they attract the ions and carry them away, reducing the current. When the number of particles entering the chamber is enough to reduce that current below a certain amount, the device will register those particles as smoke and the",
+      "procedure": [
+        "Read and understand all instructions and questions provided",
+        "Answer all questions and click on the \"Submit Test\" button",
+        "Upon successful completion, click on the \"Next Level\" button which will appear in place of the \"Submit Test\" button",
+        "Select detector placement",
+        "Select parameter for detection and click on check configuration button",
+        "Calculate number of detectors and submit the answer",
+        "Repeat the same process for other two different types of placement detector",
+        "Click on \"GO TO APPLICATION level\" button",
+        "Select Location, particle size and Sensor type",
+        "Click on \"CHECK CONFIGURATION\" button",
+        "Click on \"STOP\" button",
+        "Repeat above steps for other applications"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/smoke-detectors-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Smoke detectors and its applications Understand operation of smoke detectors Understand operation of smoke detectors Configure different requirements Select smoke detectors as per requirements Review configuration and analyses output",
+      "downloadedAt": "2026-12-12T07:56:57.980Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__10",
       "name": "Sound Level Meter and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/sound-meter-applications/",
       "extractedTitle": "Sound level meter and its applications",
-      "summary": "Sound level meter and its applications Understand operation of sound level meter Understand working of sound level meter Calculate sound pressure level for different sound sources Observe sound pressure level for different sound sources",
-      "downloadedAt": "2026-12-12T07:26:23.844Z"
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Sound level meter and its applications Understand operation of sound level meter Understand working of sound level meter Calculate sound pressure level for different sound sources Observe sound pressure level for different sound sources",
+      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Sound level meter and its applications Sound waves or acoustic pulses are vibrations that consist of a succession of rapid variations in air pressure, usually of a small magnitude. These are transmitted through the fluid (liquid or gaseous medium) and produce the sensation of hearing in the hearing meachanism. Sound forms an important part of man's environment. In some ways, it is quite useful to us. It makes speech communication possible, warns a person of danger, enables a person to enjoy music, etc. However, much of the sound one encounters unfortunately is unwanted sound termed noise. Some of the detrimental effects of noise are that excessive noise causes irritation, distraction or annoyance i.e., it hurts people psychologically and physiologically and tends to reduce man's efficiency. Further, it interfere with the communication between people and tends to mask audible warning signals thereby reducing the safety in workshops. In addition, prolonged exposure to noise can cause noise-induced hearing loss. Characteristics of sound Sound is characterised by the following parameters: Its intensity in W/m² or its pressure in µbar Its frequency in cycles per second or Hz The nature of noise which may be either continuous or impulsive Its loudness or loudness level Its noise rating which is also called annoyance rating based on the sound pressure level and frequency Sound level meter Sound pressure levels are measured by sound level meters, which convert acoustic pressure into a directly proportional voltage indicated on a meter. The meter is positioned at the desired location with no obstruction from the sound source",
+      "procedure": [
+        "Observe frequency and reference sound pressure",
+        "Select the sound pressure and calculate sound pressure level",
+        "Repeat steps for all sound pressure",
+        "Click on \"GO TO NEXT LEVEL\" button for applications",
+        "Select source of sound and click on the \"MEASUREMENT OF SOUND LEVEL\" button",
+        "Press on \"START\" and observe sound pressure level",
+        "Repeat steps 5 and 6 for all applications",
+        "Click on \"GO TO NEXT LEVEL\" button for tables and graphs",
+        "Press the \"RESULT\" button for performance assessment"
+      ],
+      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/sound-meter-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Sound level meter and its applications Understand operation of sound level meter Understand working of sound level meter Calculate sound pressure level for different sound sources Observe sound pressure level for different sound sources",
+      "downloadedAt": "2026-12-12T07:56:58.770Z"
     }
   ]
 }

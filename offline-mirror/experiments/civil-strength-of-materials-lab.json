@@ -8,112 +8,320 @@
       "name": "Izod Impact Test",
       "url": "https://sm-nitk.vlabs.ac.in/exp/izod-impact-test/",
       "extractedTitle": "Izod Impact Test",
-      "summary": "To find the impact resistance of mild steel and cast iron.",
-      "downloadedAt": "2026-12-12T07:26:26.318Z"
+      "aim": "Civil Engineering Strength of Materials Lab Izod Impact Test To find the impact resistance of mild steel and cast iron.",
+      "theory": "Civil Engineering Strength of Materials Lab Izod Impact Test Impact test signifies toughness of material that is the ability of material to absorb energy during plastic deformation. Toughness takes into account both the strength and ductility of the material. There are two distinct type of toughness mechanism and in this case it is appropriate to consider notch as a very high local stress concentration. The first type of mechanism occurs in ductile material. This is because very high stresses at the end of the notch produce local yielding of the material and local plastic flow at the crack tip. This has a action of blunting the sharp tip of the notch and hence reduces the stress concentration effect. The second mechanism occurs in fibers, wood materials etc which have a weak interface. Local tensile stress developed at the front of a propagated crack opens up the interface and produces a crack sink i.e., blunts the crack by effectively increasing the radius of the crack tip. The stress-concentration at the notch increases with decreasing notch radius. Impact testing machine consists of a pendulum suspended from a short shaft that rotates in ball bearing and swings midway between two rigid upright stands supported on a rigid base near the bottom of which are the specimen supports anvils. The knife-edge or striking edge is slightly rounded. The pendulum can be raised to any desired height and rested at that position. It is supported in the starting position by a catch and can be released by a trigger. The mechanism is so designed that the pendulum is not disturbed when the catch is released. Impact strengths are generally lower as compared to strengths achieved under",
+      "procedure": [
+        "Click on the proc Test file, a window will open as shown below.",
+        "Click on the NEXT button to move to the next step.",
+        "Select the specimen to be placed in the machines anvil.",
+        "Click on hand lever to test for friction loss in the sample.",
+        "The value of friction loss will be obtained, then to move to the next step click on NEXT button.",
+        "The specimen is placed in the anvil click on the next button.",
+        "The pendulum is released to strike the specimen.",
+        "Observation of Trial 1 is as shown.",
+        "Change the specimen and repeat the above steps.",
+        "Observation of second trial.",
+        "Results of all the trial."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/izod-impact-test/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Izod Impact Test To find the impact resistance of mild steel and cast iron.",
+      "downloadedAt": "2026-12-12T07:57:03.210Z"
     },
     {
       "id": "civil-strength-of-materials-lab__2",
       "name": "Charpy Impact Test",
       "url": "https://sm-nitk.vlabs.ac.in/exp/charpy-impact-test/",
       "extractedTitle": "Charpy Impact Test",
-      "summary": "To find the impact resistance of mild steel.",
-      "downloadedAt": "2026-12-12T07:26:26.067Z"
+      "aim": "Civil Engineering Strength of Materials Lab Charpy Impact Test To find the impact resistance of mild steel.",
+      "theory": "Civil Engineering Strength of Materials Lab Charpy Impact Test Toughness is the ability of the material to withstand crack i.e., to prevent the transfer or propagation of the cracks across its section hence causing failure. Impact testing machine consists of a pendulum suspended from a short shaft that rotates in ball bearing and swings midway between two rigid upright stands supported on a rigid base. According to Indian Standard the speed of pendulum at the instant of striking shall be 4.5 - 7 m/s and the plane of swing of the striker shall be vertical and within 0.5 mm of the plane midway between the supports. The pendulum can be raised to any desired height and rested at that position. It is supported in the starting position by a catch and can be released by a trigger. The mechanism is so designed that the pendulum is not disturbed when the catch is released. The striking energy of the testing machine should be 300±10J for standard testing. In impact test a specially prepared notched specimen is fractured by a single blow from a hammer and energy required being a measure of resistance to impact. Impact load is produced by a swinging of an hammer weight W from a height h, release of the hammer from the height h swings the hammer through the arc of a circle, which strikes the specimen to fracture at the notch (Kinetic energy of the hammer at the time of impact is mv2/2), which is equal to the relative potential energy of the hammer before its release is mgh, Where, m is the mass of the hammer and v is its tangential velocity at impact=2gh, g is gravitational acceleration (9.806 m/s2) and h is the height through which hammer falls. The difference between potential",
+      "procedure": [
+        "When you click on charpy test file a window will open as shown below.",
+        "Click on the NEXT button to move to the next step.",
+        "Click on the hand lever to check for friction loss. Then click on NEXT button to move to next step.",
+        "Specifications of testing machine and standard specimen as per standard code will appear on a window. Click on the next button.",
+        "Click on material of the specimen to select the material to be tested.",
+        "Now the specimen is placed in the testing machine, click where the arrow is pointing and drag the specimen.",
+        "Click on the hand lever to obtain the total loss of energy during the transmit.",
+        "The final result will be obtained as follows.",
+        "The experiment is carried out for Two more trials and the final results are obtained."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/charpy-impact-test/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Charpy Impact Test To find the impact resistance of mild steel.",
+      "downloadedAt": "2026-12-12T07:57:04.689Z"
     },
     {
       "id": "civil-strength-of-materials-lab__3",
       "name": "Direct Shear Test on Mild Steel Rod",
       "url": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-rod/",
       "extractedTitle": "Direct Shear Test on Mild Steel Rod",
-      "summary": "Direct Shear Test on Mild Steel Rod To determine experimentally, the ultimate shear strength in double shear of mild steel rod.",
-      "downloadedAt": "2026-12-12T07:26:26.069Z"
+      "aim": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Rod To determine experimentally, the ultimate shear strength in double shear of mild steel rod.",
+      "theory": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Rod In direct shear test, the shearing stress is considered as uniformly distributed over the entire cross section. The shear force is applied by a suitable test rig, two different cases of shearing may arise; i.e., single shear and double shear. In single shear shearing occurs across a single surface and in double shear shearing occurs across two surfaces. Knowledge of shear failure is important while designing any structures or machine components. Shear force causes the surface to go out of the alignment with each other and thus the material fails. The shearing force P in each section is P = F/2, it can be concluded that the average shearing stress is the maximum load divided by the combined cross-sectional area of the two planes This shall be calculated from the following formula: Shear strength of the specimen is determined by inserting a cylindrical specimen through round holes in three hardened steel blocks, the centre of which shall be pulled (or pushed) between the other two so as to shear the specimen on two planes. In this test a suitable length of cylindrical specimen is subjected to double shear loading using a suitable test rig in a testing machine under a compressive load or tensile pull and recording the maximum load P to fracture. The speed of testing or the rate of separation of the cross-heads, at any moment during the test, shall not be greater than 10 mm/min. Shear stress : It is produced in a body when it is subjected to two equal and opposite forces spaced at an infinite decimal distance or tangentially across the resisting section. Generally it is difficult to produce",
+      "procedure": [
+        "Click on the direct shear test on mild steel rod file, a window will open as shown below.",
+        "Click on the next button to continue the experiment.",
+        "Now the diameter of the mild steel rod is determined using a vernier scale, and then click on NEXT button.",
+        "Here the shear attachment is placed in UTM, and after that move to the next step by clicking on NEXT button.",
+        "Now the machine is switched on and the load is applied gradually.",
+        "After failure of the specimen failure load is determined and the machine is switched off by clicking on the red button and then click on the NEXT button to check the results.",
+        "The results for the first trial are obtained as following.",
+        "Same steps are repeated for further trials."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-rod/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Rod To determine experimentally, the ultimate shear strength in double shear of mild steel rod.",
+      "downloadedAt": "2026-12-12T07:57:03.236Z"
     },
     {
       "id": "civil-strength-of-materials-lab__4",
       "name": "Direct Shear Test on Timber Specimen",
       "url": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-timber/",
       "extractedTitle": "Direct Shear Test on Timber Specimen",
-      "summary": "Direct Shear Test on Timber Specimen To determine experimentally, the ultimate shear strength of timber.",
-      "downloadedAt": "2026-12-12T07:26:26.342Z"
+      "aim": "Civil Engineering Strength of Materials Lab Direct Shear Test on Timber Specimen To determine experimentally, the ultimate shear strength of timber.",
+      "theory": "Civil Engineering Strength of Materials Lab Direct Shear Test on Timber Specimen Knowledge of shear failure is important while designing any structures or components. Whenever forces act upon a body in such a way that one portion tends to slide upon another adjacent to it the action is called a shear. In wood this shearing action may be along the grain, or across the grain. A tenon breaking out its mortise is a familiar example of shear along the grain, while the shoving off of the tenon itself would be shear across the grain. Knowledge of shear parallel to the grain is important, since wood frequently fails in that way. The value of shearing stress parallel to the grain is found by dividing the maximum load by the area of the cross section. The shear test shall be carried out on a suitable testing machine with the help of a shearing tool in a rig. The specimen shall be not to be shared off rests on the support throughout the test. The shearing tool shall rest on the notch. The direction of shearing shall be parallel to the longitudinal direction. The ratio of stress to strain in shear is known as the modulus of rigidity, or shear modulus. Shear failure may coincide with one of these planes; hence, six distinct modes of shear failure are possible: LR, RL TL, LT, RT, and TR.M Collectively, RT and TR shear are sometimes called rolling shear; Rolling shear is defined as shear stress leading to shear strains in a plane perpendicular to the grain direction. Due to the very low rolling shear stiffness of timber significant shear deformations may occur. LR and LT shear are the two kinds of longitudinal shear. Wood is generally more resistant to longitudinal shear than rolling",
+      "procedure": [
+        "Click on the direct shear test on timber file , a window will open as shown below.",
+        "Click on the NEXT button to move to the next step.",
+        "Here the width and depth of the specimen is determined, then click on NEXT button to see the placing of the test set up.",
+        "After placing the specimen in UTM move to next step by clicking on the NEXT button.",
+        "Switch on the machine and apply load gradually.",
+        "Load is applied till failure of the specimen and the machine is switched off.",
+        "The double shear strength on mild steel plate is shown in the tabular column.",
+        "Same step is repeated for different trails."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-timber/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Direct Shear Test on Timber Specimen To determine experimentally, the ultimate shear strength of timber.",
+      "downloadedAt": "2026-12-12T07:57:03.278Z"
     },
     {
       "id": "civil-strength-of-materials-lab__5",
       "name": "Direct Shear Test on Mild Steel Plate",
       "url": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-plate/",
       "extractedTitle": "Direct Shear Test on Mild Steel Plate",
-      "summary": "Direct Shear Test on Mild Steel Plate To determine experimentally, the ultimate shear strength in double shear of mild steel plate.",
-      "downloadedAt": "2026-12-12T07:26:26.118Z"
+      "aim": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Plate To determine experimentally, the ultimate shear strength in double shear of mild steel plate.",
+      "theory": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Plate Shear stress exists when two parts of a material tend to slide across each other in any typical plane of shear upon application of force parallel to that plane. In actual practice when a beam is loaded the shear force at a section always comes to play along with bending moment.The effect of shearing stresses is quite negligible compared to bending stress. But sometimes, the shearing stress at any section is to be given much importance in design calculations. Shear test is performed by using universal testing machine. There are two types of universal testing machines i.e., 1. Screw type 2. Hydraulic type. Hydraulic machines are easier to operate.They have a testing unit and control unit connected to each other with hydraulic pipes. It has a reservoir of oil, which is pumped into a cylinder and has a piston. By this arrangement the piston is made to move up. Same oil is taken in a tube to measure the pressure. This causes movement of the pointer which gives reading for the load applied. The test is conducted by placing the shear test attachment on the lower table, this attachment consist of a cutter. The load is applied such that the specimen breaks in two or three pieces. If the specimen breaks in two pieces then it will be in single shear & if it breaks in three pieces then it will be in double shear. If there is only one cross section which resist the failure, the material is said to be in single shear and the average ultimate strength in single shear will be equal to the failure load divided by the area of cross section. According to the standards the speed of testing or the rate of",
+      "procedure": [
+        "Click on the direct shear test on mild steel plate file, a window will open as shown below.",
+        "Click on the NEXT button to move to the next step.",
+        "Here click on vernier calliper to measure width and thickness of the mild steel plate, then click on NEXT button to see the placing of the test set up.",
+        "After placing the specimen in UTM move to next step by clicking on the NEXT button.",
+        "Switch on the machine by clicking on green button and apply load gradually.",
+        "Load is applied till failure of the specimen then click on the red button to stop the machine.",
+        "The double shear strength on mild steel plate is shown in the tabular column.",
+        "Same steps are repeated for further trials."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-plate/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Plate To determine experimentally, the ultimate shear strength in double shear of mild steel plate.",
+      "downloadedAt": "2026-12-12T07:57:03.223Z"
     },
     {
       "id": "civil-strength-of-materials-lab__6",
       "name": "Brinell Hardness Test",
       "url": "https://sm-nitk.vlabs.ac.in/exp/brinell-hardness-test/",
       "extractedTitle": "Brinell Hardness Test",
-      "summary": "To determine the indentation hardness of,",
-      "downloadedAt": "2026-12-12T07:26:26.082Z"
+      "aim": "Civil Engineering Strength of Materials Lab Brinell Hardness Test To determine the indentation hardness of, Mild steel specimen Cast iron specimen Brass specimen Aluminum specimen",
+      "theory": "Civil Engineering Strength of Materials Lab Brinell Hardness Test Brinell hardness test is most commonly used to test materials that have a structure that is too rough or too coarse to be tested using other test methods, e.g., castings and forgings. In brinell testing machine the load is applied by a lever mounted on knife edges and carrying a hanger for suspending the required load. The supporting table for spacing the specimen can be raised or lowered by a steel screw by operating a large hand wheel. When testing, the load is applied and removed by hydraulic power controlled by a hand lever. The indenter used is a hardened steel ball which will have a diameter of 10mm, 5mm or 2.5mm. The reading microscopic has a 25-fold magnification.The gap between successive graduations of the scale is 0.5mm and a micrometer is arranged sideways, the eye piece of the reading microscope may be turned up by 90 degree so that the impressions of the ball can be measured in two perpendicular directions. Brinell testing often use a test load of 500Kg for relatively soft materials such as copper, aluminium alloys and 3000kgf for harder material and a 10mm wide indenter so that the resulting indentation averages out of most surface and sub-surface inconsistencies. After the load is applied for a specific time (usually 10 to 15 sec for hard ferrous materials and about 30 sec for soft nonferrous materials) the recovered indentation diameter is measured in millimetre. This time period is required to ensure that plastic flow of the work metal has ceased. A well structured Brinell hardness number reveals the test conditions, i.e., \"70 HB 10/500/30\" which means that a Brinell Hardness of 70 was",
+      "procedure": [
+        "Mild steel specimen",
+        "Cast iron specimen",
+        "Brass specimen",
+        "Aluminum specimen",
+        "When you click on a brinell test file, a new window will open as shown below.",
+        "Click on the NEXT button at the bottom right corner to move to the next step.",
+        "Click on the material to select the required specimens and the load to be applied on that is shown, and then click on NEXT button.",
+        "The load to be applied on the selected specimen is displayed here, click NEXT button to mount the specimen on setup.",
+        "Click on hand wheel then move mouse pointer over the hand wheel to rotate it in clockwise direction till the specimen is in position, after adjusting the specimen in specified position then move to the next step by clicking on NEXT button.",
+        "Switch on the machine and click on hand lever to apply load, again click on unload after applying load of 10 to 15 sec for ferrous material and up to 30sec for nonferrous material.",
+        "Scroll mouse over the microscope adjusting screw to view the indentation, adjust the indentation corner to zero.",
+        "Click on hand lever again to stop the loading process."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/brinell-hardness-test/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Brinell Hardness Test To determine the indentation hardness of, Mild steel specimen Cast iron specimen Brass specimen Aluminum specimen",
+      "downloadedAt": "2026-12-12T07:57:03.008Z"
     },
     {
       "id": "civil-strength-of-materials-lab__7",
       "name": "Bending Test on Mild Steel",
       "url": "https://sm-nitk.vlabs.ac.in/exp/bending-test-mild-steel/",
       "extractedTitle": "Bending Test on Mild Steel",
-      "summary": "To study the behaviour of mild steel rod subjected to gradual increasing equal loads at 1/3rd span and to determine its mechanical properties.",
-      "downloadedAt": "2026-12-12T07:26:26.083Z"
+      "aim": "Civil Engineering Strength of Materials Lab Bending Test on Mild Steel To study the behaviour of mild steel rod subjected to gradual increasing equal loads at 1/3rd span and to determine its mechanical properties.",
+      "theory": "Civil Engineering Strength of Materials Lab Bending Test on Mild Steel Bending strength is defined as a material's ability to resist deformation under load, it represents the highest stress experienced within the material at its moment of rupture. There are two types of bending tests. Three point bending test and four point bending test. In a three point bending test the area of uniform stress is quite small and concentrated under the centre loading point. In a four point bending test, the area of uniform stress exists between the inner span loading points (typically half the outer span length). When a specimen is bent, it experiences a range of stresses across its depth. At the edge of the concave face the stress will be at its maximum compressive value. At the convex face of the specimen the stress will be at its maximum tensile value. Most materials fail under tensile stress before they fail under compressive stress, so the maximum tensile stress value that can be sustained before the specimen fails is its flexural strength. The flexural strength would be the same as the tensile strength if the material were homogeneous. Therefore the flexural properties of a specimen are the result of the combined effect of all three stresses as well as (though to a lesser extent) the geometry of the specimen and the rate the load applied. Bend testing provides insight into the modulus of elasticity and the bending strength of a material. From bending equation, Two point loads 'P/2' are applied at a distance of 1/3 L from the ends. The moment due to two point loads P/2 at 1/3rd span is and moment of inertia about the neutral axis is Then the yield stress is Then to determine the",
+      "procedure": [
+        "When you click on a Bending test on mild steel, a new window will open as shown below.",
+        "Click on the NEXT button at the bottom right corner to move to the next step.",
+        "Click on the specimen, then to measure the diameter click on vernier calliper, and then click on NEXT button.",
+        "Click on measuring scale to measure the length of the specimen.",
+        "Here, click on hand to mark center and 1/3rd points on the specimen to mount dial gauge.",
+        "Click on chalk marked specimen to keep it in experimental setup.",
+        "To start the loading click on GREEN button.",
+        "Click RED button to stop the loading process, click download data to download the test observations.",
+        "The failure pattern of the specimen is shown here, click NEXT button to view the graphs.",
+        "Click on VIEW DATA to view the test observations and VIEW SLOPE to view the slope drawn to the plot.",
+        "Click on VIEW DATA to view the test observations and VIEW SLOPE to view the slope drawn to the plot, then click NEXT button.",
+        "Enter the calculated value and then click CHECK to verify the result."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/bending-test-mild-steel/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Bending Test on Mild Steel To study the behaviour of mild steel rod subjected to gradual increasing equal loads at 1/3rd span and to determine its mechanical properties.",
+      "downloadedAt": "2026-12-12T07:57:03.524Z"
     },
     {
       "id": "civil-strength-of-materials-lab__8",
       "name": "Rockwell Hardness Test",
       "url": "https://sm-nitk.vlabs.ac.in/exp/rockwell-hardness-test/",
       "extractedTitle": "Rockwell Hardness Test",
-      "summary": "To find the Rockwell hardness number of mild steel, cast iron, brass, aluminium and spring steel etc.",
-      "downloadedAt": "2026-12-12T07:26:26.104Z"
+      "aim": "Civil Engineering Strength of Materials Lab Rockwell Hardness Test To find the Rockwell hardness number of mild steel, cast iron, brass, aluminium and spring steel etc.",
+      "theory": "Civil Engineering Strength of Materials Lab Rockwell Hardness Test Hardness represents the resistance of material surface to abrasion, scratching and cutting, hardness after gives clear indication of strength. In all hardness tests, a define force is mechanically applied on the piece, varies in size and shape for different tests. Common indenters are made of hardened steel or diamond. Rockwell hardness tester presents direct reading of hardness number on a dial provided with the machine. Principally this testing is similar to brinell hardness testing. It differs only in diameter and material of the indenter and the applied force. Although there are many scales having different combinations of load and size of indenter but commonly 'C' scale is used and hardness is presented as HRC. Here the indenter has a diamond cone at the tip and applied force is of 150 kgf. Soft materials are often tested in 'B' scale with a 1.6mm dia. Steel indenter at 60kgf. Types of Rockwell Test : Rockwell Test : In this minor load of 10kgf and major loads of 60, 100, 150kgf is applied. Superficial Rockwell Test : In this minor load of 3kgf and major loads of 15, 30, 45kgf is applied. Specification of Hardness Testing M/C and Indenters : Rockwell hardness testing machine essentially consist of a supporting table for placing the specimen, a hand wheel to raise or lower the supporting table, a Rockwell ball indenter which is a hardened steel ball 1/6'' in diameter, a Rockwell cone indenter which is a diamond cone of 120°. Apex angle: load stages adjustable by means of push button switches, a light signal to indicate the application of minor load of 10kg, a clamping sleeve to hold the specimen",
+      "procedure": [
+        "Click on the Rockwell Hardness Test file, a window will open as shown.",
+        "Click on the next step to continue.",
+        "Select the specimen and also the indenter to be used.",
+        "Move mouse pointer over the hand wheel to apply 10Kg minor load on the specimen.",
+        "The major load is set by rotating the knob, hand lever is pulled to load position.",
+        "Again click on hand lever to stop the loading process,then note down the reading.",
+        "The results of the first trial.",
+        "All the above steps are repeated for the second trial and the average Rockwell hardness number for the selected specimen is obtained."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/rockwell-hardness-test/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Rockwell Hardness Test To find the Rockwell hardness number of mild steel, cast iron, brass, aluminium and spring steel etc.",
+      "downloadedAt": "2026-12-12T07:57:02.994Z"
     },
     {
       "id": "civil-strength-of-materials-lab__9",
       "name": "Vickers Hardness Test",
       "url": "https://sm-nitk.vlabs.ac.in/exp/vickers-hardness-test/",
       "extractedTitle": "Vickers Hardness Test",
-      "summary": "To determine the indentation hardness of mild steel, brass, aluminium etc. using Vickers hardness testing machine.",
-      "downloadedAt": "2026-12-12T07:26:26.104Z"
+      "aim": "Civil Engineering Strength of Materials Lab Vickers Hardness Test To determine the indentation hardness of mild steel, brass, aluminium etc. using Vickers hardness testing machine.",
+      "theory": "Civil Engineering Strength of Materials Lab Vickers Hardness Test The Vickers hardness test was developed by RL. Smith and Sandland in 1921 at Vickers Ltd as an alternative to brinell hardness test method to measure the hardness of the material. The Vickers hardness test follows the brinell principle, in that an indenter of definite shape is pressed into the material to be tested, then the load is removed and the diagonals of the resulting indentation are measured from these the hardness number is calculated by dividing the load by the surface area of indentation. Vickers hardness testing machine The Vickers test is easier than other hardness tests since the required calculations are independent of the size of the indenter and the indenter can be used for all materials irrespective of hardness. The indenter is made of diamond and is in the form of a square-based pyramid with an angle of 1360 between faces. The faces of diamond indenter are highly polished, and the point is sharp. The loads applied vary from 1 to 120 kg; the standard loads are 5, 10, 20, 30, 50, 100, and 120 kg. For most hardness testing, 50 kg is maximum. The Vickers test can be used for all metals and is one of the widely used test among hardness tests. The unit of hardness is known as the VICKERS PYRAMID NUMBER (HV) or DIAMOND PYRAMID HARDNESS (DPH). The hardness number can be calculated by the load over the surface area of the indentation. Implementation The angle between the two faces of diamond indenter used in Vickers hardness test is 136° and the faces makes an angle 22° with the horizontal. The HV number is then determined by the ratio F/A, where F is the force applied to the diamond in",
+      "procedure": [
+        "When you click on a Vicker's Hardness test file, a new window will open as shown below.",
+        "Click on the NEXT button to move to the next step.",
+        "Click on the specimen to select the material for testing.",
+        "Move mouse over the rotating wheel to adjust the height of the specimen.",
+        "Standard load is applied on the specimen by clicking on the Knob.",
+        "Click on the time setting knob to adjust the time to apply load.",
+        "Loading on the specimen is done by pressing the green button for 2 to 3 seconds until the red light glows.",
+        "Impression of the specimen is available on the screen rotate the adjusting screw to adjust the corner of diagonal to zero.",
+        "Results of all the trial."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/vickers-hardness-test/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Vickers Hardness Test To determine the indentation hardness of mild steel, brass, aluminium etc. using Vickers hardness testing machine.",
+      "downloadedAt": "2026-12-12T07:57:03.054Z"
     },
     {
       "id": "civil-strength-of-materials-lab__10",
       "name": "Tensile Test on Mild Steel",
       "url": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-mild-steel/",
       "extractedTitle": "Tensile Test on Mild Steel",
-      "summary": "To study the mechanical properties of Mild Steel specimen under tension load.",
-      "downloadedAt": "2026-12-12T07:26:26.116Z"
+      "aim": "Civil Engineering Strength of Materials Lab Tensile Test on Mild Steel To study the mechanical properties of Mild Steel specimen under tension load.",
+      "theory": "Civil Engineering Strength of Materials Lab Tensile Test on Mild Steel In tension test ends of a test piece are fixed into grips connected to a straining device and to a load measuring device. The test involves straining a test piece by tensile force generally to fracture for the purpose of determining one or more of the mechanical properties. The straining unit of universal testing machine consists of main hydraulic cylinder with robust base inside and piston which moves up and down. The lower table connected to main piston through a ball & the ball seat is joined to ensure axial loading. There is a connection between lower table and upper head assembly that moves up and down with main piston. The control panel consists of a power pack complete with drive motor and an oil tank, control valves and an autographic recorder. Load Indicator system consists of a large dial and a pointer. A dummy pointer is provided to record the maximum load reached during the test. Load is applied by a hydrostatically lubricated ram. Main cylinder pressure is transmitted to the cylinder of the pendulum dynamometer system housed in the control panel.The cylinder of the dynamometer is also of self-lubricating design. The load transmitted to the cylinder of the dynamometer is transferred through a lever system to a pendulum.Displacement of the pendulum actuates the rack and pinion mechanism which operates the load indicator pointer and the autographic recorder. The deflection of the pendulum represents the absolute load applied on the test specimen. Return movement of the pendulum is effectively damped to absorb energy in the event of sudden breakage of a specimen. STRESS STRAIN GRAPH OF MILD",
+      "procedure": [
+        "Click on the Tensile Test on Mild Steel file, a window will open as shown",
+        "Click on the NEXT button to move to the next step.",
+        "To measure the diameter of the specimen using Vernier Caliper, click on the calliper knob to adjust to the diameter.",
+        "Click on the measuring scale to measure the length of the specimen between the grips",
+        "Click on hammer to make a punch mark at a distance of 2.5d, then click NEXT button.",
+        "Click on the roatating lever to lower the machine bottom part, drag the specimen and place it on the position where the arrow is pointing ,then again click on rotating lever to adjust the height and then the dial gauge is mounted.",
+        "Readings on the dials of extensometer are adjusted to zero by clicking on adjusting knob of extensometer.",
+        "Click on GREEN button to switch on the machine, the extensometer reading variation with load is observed and can be downloaded via Download Data",
+        "Here the stress strain graph of test is shown, click on View Data to view the data.",
+        "Click on View Data or View Slope to view test data or the slope drawn to the plot.",
+        "Click on Join the pieces of the specimen to join it to measure the change in diameter.",
+        "Join the two specimen to measure the change in specimen length."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-mild-steel/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Tensile Test on Mild Steel To study the mechanical properties of Mild Steel specimen under tension load.",
+      "downloadedAt": "2026-12-12T07:57:03.034Z"
     },
     {
       "id": "civil-strength-of-materials-lab__11",
       "name": "Tensile Test on Cast Iron",
       "url": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-cast-iron/",
       "extractedTitle": "Tensile Test on Cast Iron",
-      "summary": "To study the mechanical properties of cast iron specimen under tension load.",
-      "downloadedAt": "2026-12-12T07:26:26.390Z"
+      "aim": "Civil Engineering Strength of Materials Lab Tensile Test on Cast Iron To study the mechanical properties of cast iron specimen under tension load.",
+      "theory": "Civil Engineering Strength of Materials Lab Tensile Test on Cast Iron In this test ends of a test piece are fixed into grips connected to a straining device and to a load measuring device. The test involves straining a test piece by tensile force generally to fracture for the purpose of determining one or more of the mechanical properties. Brittle materials such as cast iron do not have a yield point, and do not strain-harden. Therefore, the ultimate strength and breaking strength are the same. The machine consists essentially of a Straining Unit, Control Panel, and Load Indicator System. Straining unit consists of main hydraulic cylinder with robust base inside and piston which moves up and down. The lower table connected to main piston through a ball & the ball seat is joined to ensure axial loading. There is a connection between lower table and upper head assembly that moves up and down with main piston. The control Panel consists of a power pack complete with drive motor and an oil tank, control valves and an autographic recorder. Load Indicator system consists of a large dial and a pointer. A dummy pointer is provided to register the maximum load reached during the test. Different measuring ranges can be selected by operating the range selection knob. Load is applied by a hydrostatically lubricated ram. Main cylinder pressure is transmitted to the cylinder of the pendulum dynamometer system housed in the control panel. The cylinder of the dynamometer is also of self-lubricating design. The load transmitted to the cylinder of the dynamometer is transferred through a lever system to a pendulum. Displacement of the pendulum actuates the rack and pinion mechanism which",
+      "procedure": [
+        "Click on the Tensile Test on Cast iron file, a window will open as shown.",
+        "Click on the NEXT button to move to the next step.",
+        "To measure the diameter of the specimen click on Vernier Caliper.",
+        "To measure the length of the specimen between the grips click on measuring scale.",
+        "Click on hammer to make punch mark at a distance of 2.5d.",
+        "Click on the roatating lever to lower the machine bottom part, drag the specimen and place it on the position where the arrow is pointing ,then again click on rotating lever to adjust the height and then the dial gauge is mounted.",
+        "Click on the green button to ON the Machine to get the extensometer readings for different load interval there is a option to download the dial gauge reading.",
+        "Graph of Load vs Dial Gauge Reading obtained, click on View Data or View Slope to view the test results.",
+        "Click on Join the pieces of the specimen to join it to measure the change in diameter.",
+        "Join the two specimen to measure the change in specimen length.",
+        "Input the calulated result and then click on Check to view the actual result."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-cast-iron/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Tensile Test on Cast Iron To study the mechanical properties of cast iron specimen under tension load.",
+      "downloadedAt": "2026-12-12T07:57:03.040Z"
     },
     {
       "id": "civil-strength-of-materials-lab__12",
       "name": "Compression Test on Mild Steel",
       "url": "https://sm-nitk.vlabs.ac.in/exp/compression-test-mild-steel/",
       "extractedTitle": "Compression Test on Mild Steel",
-      "summary": "To study the mechanical properties of Mild Steel specimen under compression.",
-      "downloadedAt": "2026-12-12T07:26:26.119Z"
+      "aim": "Civil Engineering Strength of Materials Lab Compression Test on Mild Steel To study the mechanical properties of Mild Steel specimen under compression.",
+      "theory": "Civil Engineering Strength of Materials Lab Compression Test on Mild Steel In compression test the material experiences opposing forces that push inward upon the specimen from opposite sides or is otherwise compressed, squashed, crushed, or flattened. The test sample is generally placed in between two hard metal bearing blocks that distribute the applied load across the entire surface area of two opposite faces of the test sample and then the plates are pushed together by a universal testing machine causing the sample to flatten. A sample will get shortened in the direction of the applied forces and expands in the direction perpendicular to the force. Certain materials subjected to a compressive force show initially a linear relationship between stress and strain. The Hooke's Law states that, E = Stress(s)/Strain(e) Where E is Young's modulus. This value represents how much the material will deform under applied compressive loading before plastic deformation occurs. A material's ability to return to its original shape after deformation has occurred is referred to as its elasticity. At certain force the permanent or plastic deformation will occur, this is known as proportional limit. At this point the linear behaviour of graph stops. The force at which the material begins exhibiting this behaviour is called the yield point or yield strength. A specimen will then exhibit one of two types of behaviour, either it will continue to deform until it eventually breaks or it will distort until flat. In either case a maximum stress or force will be evident providing its ultimate compressive strength value. In compression test the properties such as elastic limit, proportional",
+      "procedure": [
+        "When you click on Compression Test on cast iron file a window will open as shown below.",
+        "Click on the NEXT button to move to the next step.",
+        "Measure the Diameter of the test sample using vernier caliper.",
+        "Calculate the Moment of Inertia using average initial diameter.",
+        "Measure the length of the specimen.",
+        "Sample is dragged to be placed in the UTM and a dial gauge is mounted, click on dial gauge adjusting knob to set it to zero.",
+        "Start the loading process.",
+        "Note down the deflections using dial gauge for corresponding load intervals as the specimen fails the loading is stopped by clicking on the red button. There is option to download the dial gauge reading.",
+        "Calculate the result based on the test value and enter in the given box. To check the calculated value click on CHECK.",
+        "Observation of second trial."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/compression-test-mild-steel/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Compression Test on Mild Steel To study the mechanical properties of Mild Steel specimen under compression.",
+      "downloadedAt": "2026-12-12T07:57:03.812Z"
     },
     {
       "id": "civil-strength-of-materials-lab__13",
       "name": "Compression Test on Cast Iron",
       "url": "https://sm-nitk.vlabs.ac.in/exp/compression-test-cast-iron/",
       "extractedTitle": "Compression Test on Cast Iron",
-      "summary": "To study the mechanical properties of cast iron specimen under compression.",
-      "downloadedAt": "2026-12-12T07:26:26.119Z"
+      "aim": "Civil Engineering Strength of Materials Lab Compression Test on Cast Iron To study the mechanical properties of cast iron specimen under compression.",
+      "theory": "Civil Engineering Strength of Materials Lab Compression Test on Cast Iron A compression test is a method for determining the behaviour of materials under a compressive load. Compression tests are conducted by loading the test specimen between two plates and then applying a force to the specimen by moving the crossheads together. Here the test specimen is compressed and deformation versus the applied load is recorded. The compression test is used to determine elastic limit, proportional limit,yield point, yield strength, and (for some materials) compressive strength, modulus of elasticity, secant modulus, tangent modulus. Compression tests are of high importance because it helps to calculate the different material properties that are applicable to hot as well as cold metal forging employed for different metal forming applications. Brittle materials in compression will have an initial linear region followed by a region in which the shortening increases at a higher rate than does the load. Thus the compression stress-strain diagram has a shape that is similar to the shape of the tensile diagram. Test Specimen : In compression testing the material having constant cross sectional area throughout their full length will be used. The gaugelength of a sample in a compression test is its full length. A serious problem in compression testing is the possibility that the sample or load chain may buckle (form bulges or bend) prior to material failure. To prevent this specimens are kept short and stubby. The effect of buckling and friction can be minimized by selecting the length to diameter ratio of the specimen carefully. Several materials which are good in tension are poor in",
+      "procedure": [
+        "When you click on Compression Test on cast iron file a window will open as shown below.",
+        "Click on the NEXT button to move to the next step.",
+        "Measure the Diameter of the test sample using vernier caliper.",
+        "Calculate the Moment of Inertia using average initial diameter.",
+        "Measure the length of the specimen.",
+        "Sample is dragged to be placed in the UTM and a dial gauge is mounted. Click on the knob of dial gauge to adjust it to zero.",
+        "Start the loading process click ON the green button.",
+        "Note down the deflections using dial gauge for corresponding load intervals as the specimen fails the loading is stopped by clicking on the red button. There is option to download the dial gauge reading.",
+        "The graph of the experiment is shown here, Click on VIEW DATA or VIEW SLOPE to view test result or the slope drawn to the graph."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/compression-test-cast-iron/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Compression Test on Cast Iron To study the mechanical properties of cast iron specimen under compression.",
+      "downloadedAt": "2026-12-12T07:57:03.041Z"
     },
     {
       "id": "civil-strength-of-materials-lab__14",
       "name": "Torsion Test on Mild Steel",
       "url": "https://sm-nitk.vlabs.ac.in/exp/torsion-test-mild-steel/",
       "extractedTitle": "Torsion Test on Mild Steel",
-      "summary": "To study the mechanical properties of mild steel under torsion.",
-      "downloadedAt": "2026-12-12T07:26:26.127Z"
+      "aim": "Civil Engineering Strength of Materials Lab Torsion Test on Mild Steel To study the mechanical properties of mild steel under torsion.",
+      "theory": "Civil Engineering Strength of Materials Lab Torsion Test on Mild Steel In torsion testing the circular bar is placed in the machine such a way that its longitudinal axis coincides with the axis of the grips and so that it remains straight during the test. Then rotate one grip at a reasonable constant speed until the test piece breaks, here the shearing stresses will develop in any cross section of the bar whose value increases linearly from zero at the centre to a maximum at the outer periphery. Troptometer is used to measure the twist to an accuracy of one minute. Torsion testing machine TYPES OF TORSION TESTS : Types of torsion testing vary from product to product but can usually be classified as: i. Axial-Torsion: Applying both axial (tension or compression) and torsional forces to the test specimen. ii. Torsion Only: Applying only torsional loads to the test specimen iii. Failure Testing: Twisting the product, component, or specimen until failure. Failure can be classified as either a physical break or a kink/defect in the specimen. iv. Proof Testing: Applying a torsional load and holding this torque load for a fixed amount of time. Consider now the solid circular shaft of radius 'R' subjected to a torque 'T' at one end, the other end being fixed under the action of this torque. The length of the shaft is L. Imagine a horizontal radial line drawn on the end face. When the end is twisted the line rotates through an angle θ. The length of the arc produced is Rθ Now consider a line drawn along the length of the shaft. When twisted the lines moves through an angle ϒ. The length of the arc produced is Lϒ. If we assume that the two arcs are the same it follows that Rϴ= Lϒ",
+      "procedure": [
+        "Click on the Torsion test on Vertical Mild Steel file, a window will open as shown.",
+        "Click on the NEXT button to move to the next step.",
+        "Click on vernier calliper to measure the diameter of the specimen.",
+        "Click on measuring scale to measure the Length of the specimen between the grips.",
+        "Click on hand with chalk to mark a straight line between the gauge length on the specimen.",
+        "Specimen is dragged exactly to position where the arrow is pointing.",
+        "Click on Green button to ON the motor, the experiment starts and the specimen starts rotating.",
+        "Click on the RED button to stop the motor.",
+        "Graph is obtained, clck on the highlighted area to view the slope drawn to the plot.",
+        "Slope of the graph is obtained , then click NEXT button to move for calculation.",
+        "Enter the calculated value and then click on Check to get the actual test result."
+      ],
+      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/torsion-test-mild-steel/simulation/index.html",
+      "summary": "Civil Engineering Strength of Materials Lab Torsion Test on Mild Steel To study the mechanical properties of mild steel under torsion.",
+      "downloadedAt": "2026-12-12T07:57:03.847Z"
     }
   ]
 }

@@ -8,80 +8,190 @@
       "name": "Determination of percentage composition of sugar solution from viscosity measurement",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/viscosity-measurement/",
       "extractedTitle": "Determination of percentage composition of sugar solution from viscosity measurement",
-      "summary": "Determination of percentage composition of sugar solution from viscosity measurement To familiarize students with measurement of viscosity using Ostwald viscometer and determination the concentration of an unknown sugar solution by viscosity mearusrement and comparison.",
-      "downloadedAt": "2026-12-12T07:26:44.891Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Determination of percentage composition of sugar solution from viscosity measurement To familiarize students with measurement of viscosity using Ostwald viscometer and determination the concentration of an unknown sugar solution by viscosity mearusrement and comparison.",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Determination of percentage composition of sugar solution from viscosity measurement The coefficient of viscosity (η) of a liquid is defined as the tangential force per unit area required maintaining unit velocity gradient between two successive layers of a liquid, which are unit distance apart from each other. The unit of coefficient of viscosity is dyne-sec\\cm 2 (poise). The co-efficient of viscosity of liquid can be determined by comparing its coefficient of viscosity with the known coefficient of viscosity of a liquid. Generally, water is taken as the known liquid for comparison. As this method requires the comparison with another liquid, it is a relative method. In relative method for determination of coefficient of viscosity (η) of a liquid, Poiseuille’s equation can be used. Poiseuille’s equation η =πPr 4 t\\8vl Where v=volume of the liquid following through a capillary tube of length (l) in ‘t’ sec. The radius of the tube is ‘r’ cm and ‘P’ is the driving pressure in dyne\\cm 2 . P can be replaced by hρg, where h= difference in height between the levels of the liquid in the two limbs, g= acceleration due to gravity and ρ is the density of the liquid. Now if the same capillary and the same volume of liquids are used, then for the two liquids the following equation can be deduced. η 1 \\η 2 =ρ 1 t 1 \\ρ 2 t 2 Where, ρ 1 and ρ 2 are the densities and t 1 and t 2 are time of flow for the two liquids. So, if η 2 is known, then by determining t 1 and t 2 , ρ 1 and ρ 2 , η 1 can be calculated. η 1 =η 2 ρ 1 t 1 \\ρ 2 t 2 In the present study we are measuring the relative viscosity in comparison of viscosity of water. So as η 2 the",
+      "procedure": [
+        "Ostwald viscometer",
+        "Weighing balance",
+        "Volumetric flask (250 mL)",
+        "Glass beaker (100 mL)",
+        "Glass pipette (25 mL)",
+        "Distilled water"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/viscosity-measurement/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Determination of percentage composition of sugar solution from viscosity measurement To familiarize students with measurement of viscosity using Ostwald viscometer and determination the concentration of an unknown sugar solution by viscosity mearusrement and comparison.",
+      "downloadedAt": "2026-12-12T07:57:26.959Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__2",
       "name": "Thin layer chromatography of ink",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/thin-layer-chromatography/",
       "extractedTitle": "Thin layer chromatography of ink",
-      "summary": "Thin layer chromatography of ink To study Thin layer chromatography of ink",
-      "downloadedAt": "2026-12-12T07:26:46.681Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Thin layer chromatography of ink To study Thin layer chromatography of ink",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Thin layer chromatography of ink Chromatography is extensively used by the chemists to separate compounds in a mixture. Figure: Schematic diagram of an Ostwald viscometer. Although many types of chromatography have been developed, all methods use a mobile phase and a stationary phase. In this experiment, we will be using thin layer chromatography, or TLC. In TLC, a mobile phase (i.e. solvent) migrates up a thin layer of solid particles attached to a glass plate (called the stationary phase). Chromatography works because of the differences in polarity between the stationary phase, the solvent, and the components of the mixture being studied. While using a solvent with low polarity, the majority of the components of the mixture, if not all of them, will be held more strongly to the stationary phase than the solvent molecules, so the solvent will not displace them and carry them along with it. If a more polar solvent is chosen, it will displace the majority of the molecules in the sample. Depending on the polarity of each of the components, some may travel farther with the solvent than others, resulting in separation of each of the components (see Fig.). The solvent and solute travel certain distances along the glass plate and these distances are used to calculate the R f value as: R f =(Distance travelled by the solute)/(Distance travelled by the solvent) Different components of ink have own characteristic R f values in the solvent and this make identification possible. The choice of solvent is important for utility of chromatography. A solvent that is much more polar than the components of the mixture will displace all of the",
+      "procedure": [
+        "Materials & Reagents Required: 1 TLC chamber 2 Forceps(tweezers) 3 Micro capillary tubes 4 Ink sample 5 Mobile phase solvent: Ethyl acetate + Ethanol + distilled water (70:35:30) 6 TLC plates 7 Graphite pencils Procedure in laboratory (diagram) Procedure in laboratory Data and the analysis"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/thin-layer-chromatography/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Thin layer chromatography of ink To study Thin layer chromatography of ink",
+      "downloadedAt": "2026-12-12T07:57:26.812Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__3",
       "name": "Ion exchange column of removal of hardness of water",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/ion-exchange-column/",
       "extractedTitle": "Ion exchange column for removal of hardness of water",
-      "summary": "Ion exchange column for removal of hardness of water To study Ion exchange column method for removal of hardness of water.",
-      "downloadedAt": "2026-12-12T07:26:44.929Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Ion exchange column for removal of hardness of water To study Ion exchange column method for removal of hardness of water.",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Ion exchange column for removal of hardness of water The presence of calcium (Ca 2+ ) and/or magnesium (Mg 2+ ) in water results in water being considered “hard”. Calcium and magnesium ions in water react with soap to produce insoluble components and decrease the effectiveness of the soap for cleaning. Hard water can be softened using an ion exchange softening process. The ion exchange water softening process can remove nearly all calcium and magnesium from water. During ion exchange treatment, water is passed through a resin containing exchangeable ions. Stronger binding ions displace weaker binding ions in the resin and are removed from the water. There are two types of ion exchange – anion exchange and cation exchange. Anion exchange resins generally exchange chloride for anionic contaminants. Cationic ion exchange involves removing the calcium and magnesium ions and replacing them with soft ions, typically sodium, supplied by dissolved sodium chloride salt, or brine. The ion exchange column contains a microporous exchange resin, usually sulfonated polystyrene beads that are supersaturated with sodium to cover the bead surfaces. As water passes through this resin bed, calcium and magnesium ions attach to the resin beads and the loosely held sodium is released from the resin into the water. The softening process is illustrated in Fig. 1. After softening a large quantity of hard water, the column becomes saturated with calcium and magnesium ions. When this occurs, the exchange resin must be regenerated, or recharged. To regenerate, the ion exchange resin is flushed with a brine or sodium hydroxide solution. The sodium ions",
+      "procedure": [
+        "Tap water (100 mL)",
+        "Conical flask (250 mL)",
+        "Weighing balance",
+        "Measuring cylinder (10 mL)",
+        "Burette (50 mL)",
+        "Cation exchange resin",
+        "Ammonia buffer (pH 10)"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/ion-exchange-column/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Ion exchange column for removal of hardness of water To study Ion exchange column method for removal of hardness of water.",
+      "downloadedAt": "2026-12-12T07:57:28.291Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__4",
       "name": "Estimation of molecular weight from freezing point depression",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/freezing-point-depression/",
       "extractedTitle": "Estimation of molecular weight from freezing point depression",
-      "summary": "Estimation of molecular weight from freezing point depression To estimate molecular weight of a compound using freezing point depression method.",
-      "downloadedAt": "2026-12-12T07:26:44.913Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Estimation of molecular weight from freezing point depression To estimate molecular weight of a compound using freezing point depression method.",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Estimation of molecular weight from freezing point depression When some solute is added to a solvent, the freezing point of the resulting solution is found to be less than that of pure solvent. This is known as freezing point depression. It is a colligative property i.e. the extend of the dropping of the freezing point is proportional to the number of solute molecules present in the solution. The magnitude of the freezing-point depression (ΔTf) is directly proportional to the molality of the solution as ∆T f = i × K f x molality (1) where, K f is a parameter called the freezing-point depression constant or cryoscopic constant and i is the van 't Hoff factor, the number of particles the solute splits into or forms when dissolved. For a solute with i=1, the cryoscopic constant corresponds to the value of ΔTf when molality = 1, and is characteristic of the solvent. Molality of a solution is given by: molality=(moles of solute)/(Mass of the solvent in kg) (2) moles of solute = (weight of solute (w solute )) / (Molecular weight of solute (M)) (3) mass of the solvent in kg = (mass of the solvent in gm(w solvent )) / 1000 (4) Now plugging all the information into equation (1), we finally get (for i=1): M=(K f ×w_solute x 1000)/(ΔT f x w solvent ) (5) Using equation (5) we can calculate the molecular weight of the solute with known K f using provided a solution containing known masses of solute and solvent (wsolute and wsolvent), and measureing freezing-point depression of the solution. This is a fairly common method for determining the molecular weights of non-volatile substances and it forms the basis for this experiment. We will",
+      "procedure": [
+        "Apparatus A. Temperature-controlled magnetic stirrer B. Thermometer C. Beaker (500 mL) D. Test tube E. Naphthalene F. Sulfur powder G. Clamp Procedure in laboratory (diagram) Depression of freezing point, Depression of freezing point, ΔT f = -(T f1 - T f )"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/freezing-point-depression/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Estimation of molecular weight from freezing point depression To estimate molecular weight of a compound using freezing point depression method.",
+      "downloadedAt": "2026-12-12T07:57:26.537Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__5",
       "name": "Rate constant and activation energy of potassium permanganate and oxalic acid reaction",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/oxalic-acid-reaction/",
       "extractedTitle": "Rate constant and activation energy of potassium permanganate and oxalic acid reaction",
-      "summary": "Rate constant and activation energy of potassium permanganate and oxalic acid reaction To determine the rate constant and activation energy of potassium permanganate and oxalic acid reaction.",
-      "downloadedAt": "2026-12-12T07:26:44.992Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Rate constant and activation energy of potassium permanganate and oxalic acid reaction To determine the rate constant and activation energy of potassium permanganate and oxalic acid reaction.",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Rate constant and activation energy of potassium permanganate and oxalic acid reaction Theory of the Experiment: In 1889, Arrhenius demonstrated that the rate constant of a chemical reaction varies with temperature. For a given reaction, the rate constant k is related to the temperature of the system by the Arrhenius equation k=Ae -E a /RT (1) where R is the ideal gas constant, T is the temperature in Kelvin, E a is the activation energy and A is a constant called the frequency factor, which is related to the frequency of collisions between reactants. Taking natural logarithm of the above equation we get ln⁡k=-E a /RT+ ln ⁡A (2) Thus, a plot of ln k vs 1/T yiels a straight line with negative slope = –E a /R The activation energy of a reaction is the amount of energy required to initiate the reaction. It represents the minimum energy needed to form an activated complex during collisions between reactant molecules. The factor e^{-Ea/RT} represents the fraction of molecular collisions with the correct orientation that have sufficient energy to form the activated complex. In slow reactions, this fraction is low and most of the collisions are unsuccessful for the reaction. Increasing the temperature leads to an increase in this fraction and an increase in the rate constant. In this experiment, a reaction between potassium permanganate and dilute oxalic acid will be carried out at different temperatures. The permanganate ion is converted to MnO2 in this reaction. The rate constant (k) is measured at different temperatures and lnk is plotted against (1/T) to determine Activation energy (E a ). Given that the reaction is first order",
+      "procedure": [
+        "Prepare 0.5 M oxalic acid and 0.02 M KMnO4 in a cleaned suitable volumetric flask. Pipette out 20 mL of oxalic acid and 10 ml of KMnO4 in a conical flask and a test tube respectively.",
+        "Set the temperature of water bath up to the allowed range and place both the vessels into the water bath. Allow a 5 min equilibrium time for both of them.",
+        "Add the oxalic acid into the conical flask and start the stop watch to record time.",
+        "Swirl the reaction mixture regularly keeping it to the water bath.",
+        "Pause and record the time of the stop watch when the reaction mixture turned to purple from yellow/brown (completion of reaction).",
+        "Repeat the same procedure for 4 other temperatures and determine the activation energy of the reaction.",
+        "Temperature controlled water bath.",
+        "Volumetric flask (250 ml)",
+        "Conical flask (250 ml)",
+        "Micropipette (5 ml)"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/oxalic-acid-reaction/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Rate constant and activation energy of potassium permanganate and oxalic acid reaction To determine the rate constant and activation energy of potassium permanganate and oxalic acid reaction.",
+      "downloadedAt": "2026-12-12T07:57:26.586Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__6",
       "name": "Kinetics of iodide-hydrogen peroxide clock reaction",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/peroxide-clock-reaction/",
       "extractedTitle": "Kinetics of iodide-hydrogen peroxide clock reaction",
-      "summary": "Kinetics of iodide-hydrogen peroxide clock reaction To study Kinetics of iodide-hydrogen peroxide clock reaction",
-      "downloadedAt": "2026-12-12T07:26:44.930Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Kinetics of iodide-hydrogen peroxide clock reaction To study Kinetics of iodide-hydrogen peroxide clock reaction",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Kinetics of iodide-hydrogen peroxide clock reaction Theory of experiment When hydrogen peroxide is added to a solution of potassium iodide, the iodide ions are oxidized to form iodine. 2I - (aq) + 2H + (aq) + H 2 O 2 (aq) = I 2 (s) + 2H 2 O (l) The rate of the reaction can be expressed as Rate = k [I - ] n [H 2 O 2 ] m [H + ] p (1) where, k is the rate constant, n, m, and p are the order of the reaction with respect to iodide, hydrogen peroxide and acid, respectively. However, if the concentration of H + is held constant throughout the experiment then its effect will not appear in the rate law, which simplifies to Rate = k ' [I - ] n [H 2 O 2 ] m where k ' = k[H + ] p (2) The rate law for the reaction between iodide and hydrogen peroxide can be determined by carrying out experiments in which the initial concentrations of iodide and peroxide are varied. In this way we can measure the value of m and n once the initial rate for each experiment is known. The addition of thiosulfate ions (S 2 O 3 2– ) allows an accurate measurement of the rate at which the peroxide-iodide reaction is taking place. Suppose that a small and known amount of thiosulfate ion is added to the original mixture of peroxide and iodide. Iodine is produced slowly by the reaction between peroxide and iodide ions and the thiosulfate ions immediately consumes iodine via the reaction I 2 + 2S 2 O 3 2– = 2I - +S₄O₆²⁻ As long as excess thiosulfate ions are present in the solution, no free iodine can accumulate because it is immediately turned into iodide ions which are colourless. On the other hand, if thiosulfate is the limiting reagent, iodine starts to form in",
+      "procedure": [
+        "Conical Fluxes (250 mL)",
+        "Measuring Cylinder (25 mL)",
+        "Volumetric Fluxes (100mL)"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/peroxide-clock-reaction/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Kinetics of iodide-hydrogen peroxide clock reaction To study Kinetics of iodide-hydrogen peroxide clock reaction",
+      "downloadedAt": "2026-12-12T07:57:26.659Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__7",
       "name": "Measurement of electrical conductance to determine the dissociation constant of acetic acid",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/measurement-of-electrical-conductance/",
       "extractedTitle": "Measurement of electrical conductance to determine the dissociation constant of acetic acid",
-      "summary": "Measurement of electrical conductance to determine the dissociation constant of acetic acid To Measure the electrical conductance to determine the dissociation constant of acetic acid",
-      "downloadedAt": "2026-12-12T07:26:44.959Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Measurement of electrical conductance to determine the dissociation constant of acetic acid To Measure the electrical conductance to determine the dissociation constant of acetic acid",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Measurement of electrical conductance to determine the dissociation constant of acetic acid Conductance is the reciprocal of electrical resistance. Unit for conductance is mho or siemens (S) [1 S = 1 ohm -1 ]. Specific conductivity (κ) is defined conductance of solution of 1 cm length and having 1 cm 2 area or conductance of 1 cm 3 of the solution of electrolyte. Specific conductance = Measured conductance (ohm -1 ) × Cell constant (cm -1 ) -------------------- eq (i) Equivalent conductance at dilution V cm 3 is defined as the conductance of all ions produced from one-gram equivalent electrolyte dissolved in V cm 3 when the distance between the electrodes is one and electrodes are so large that the whole solution is contained between them. Molar conductivity of solution at dilution V cm 3 , is the conductance of all the ions from one mole of electrolyte dissolved in V cm 3 when the distance between the electrodes is one and electrodes are so large that the whole solution is contained between them. Λ m = κ × 1000 / Molarity -------------------- eq (ii) Λ eq = κ × 1000 / Normality -------------------- eq (iii) Degree of dissociation (α) is the ratio of equivalent conductance (Λ eq ) to the conductance at infinite dilution (Λ ∞ ). α = Λ eq / Λ ∞ -------------------- eq (iv) Λ ∞ = ν A Λ ∞ + + ν B Λ ∞ - (Kohlrausch’s law) -------------------- eq (v) Where ν A and ν B is the number of ions dissociated from molecule cation and anion respectively. Degree of dissociation α can be expressed as, α = Λ / Λ 0 Dissociation constant (K d ) for acetic acid could be given by the following formula K d = Cα 2 / (1 − α) -------------------- eq",
+      "procedure": [
+        "Make yourself familiar with the instruments by hovering over them, then click on the Start button to start the experiment.",
+        "Turn on the main switch.",
+        "Press the power button on the conductometer.",
+        "Rotate the FUNCTION knob and set it to CELL-CONST mode.",
+        "Rotate the CELL-CONST knob to set the cell constant.",
+        "Rotate the FUNCTION knob and set it back to MHOS mode.",
+        "Clean the conductivity cell with distilled water.",
+        "Note down every value shown on the conductivity meter screen.",
+        "Measure NaCl solution conductivity at different concentrations: 0.05 N, 0.025 N, 0.0125 N, 0.0062 N, 0.0031 N, 0.0016 N.",
+        "Dip the conductivity cell into each sodium chloride solution of different concentrations one by one.",
+        "Leave the conductivity cell dipped in the solution for some time to establish equilibrium for accurate measurement.",
+        "Note down every reading shown on the conductometer screen."
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/measurement-of-electrical-conductance/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Measurement of electrical conductance to determine the dissociation constant of acetic acid To Measure the electrical conductance to determine the dissociation constant of acetic acid",
+      "downloadedAt": "2026-12-12T07:57:27.171Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__8",
       "name": "Determination of saponification value of oil",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/saponification-value-of-oil/",
       "extractedTitle": "Determination of saponification value of oil",
-      "summary": "Determination of saponification value of oil To determine the saponification value of oil",
-      "downloadedAt": "2026-12-12T07:26:44.954Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Determination of saponification value of oil To determine the saponification value of oil",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Determination of saponification value of oil Saponification is a type of reaction in which ester molecules are broken to create carboxylic acids (-COOH) and alcohols (-OH), in presence of a base (e.g. KOH, NaOH, etc.). Vegetable oils and animal fats are triesters (also called triglycerides) as they have three ester groups derived from long chain fatty acids. These are the traditional materials for saponification and can be converted to soap in either a one- or a two-step process. In the traditional one-step process, the triglyceride is treated with a strong base (e.g. KOH), which cleaves the ester bond; releasing fatty acid salts (soaps) and poly-alcohol (glycerol) The saponification value is defined as the number of milligrams of KOH required to completely saponify one gram of the oil or fat. In this experiment we will take a known amount of oil and treat it with excess of a standard KOH solution. Then we will measure the amount of unreacted KOH by titrating the solution with a standard acid. An identical blank experiment will be performed where there is no oil.",
+      "procedure": [
+        "Fat/oil [e.g. coconut oil, sunflower oil]",
+        "Conical flask (100 mL)",
+        "Weighing balance",
+        "Glass pipette (25 mL)",
+        "Burette (50 mL)",
+        "Potassium hydroxide [~0.5 M] in ethanol",
+        "Hydrochloric acid (standardized and adjusted to 0.5 M)",
+        "Phenolphthalein indicator Laboratory Procedure Figure 1. Figure 2. Figure 3. Figure 4. Figure 5. Figure 6. Procedure in laboratory Figure 7."
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/saponification-value-of-oil/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Determination of saponification value of oil To determine the saponification value of oil",
+      "downloadedAt": "2026-12-12T07:57:26.627Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__9",
       "name": "Partition coefficient of acetic acid in water and butanol",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/partition-coefficient/",
       "extractedTitle": "Partition coefficient of acetic acid in water and butanol",
-      "summary": "Partition coefficient of acetic acid in water and butanol To determine partition coefficient of acetic acid in water and butanol",
-      "downloadedAt": "2026-12-12T07:26:44.954Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Partition coefficient of acetic acid in water and butanol To determine partition coefficient of acetic acid in water and butanol",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Partition coefficient of acetic acid in water and butanol Consider that a solute is allowed to distribute between two immiscible solvents in contact with each other at a given temperture. Then, Nernst distribution law states that, at equilibrium the ratio of the concentrations of the solute in the two solvent layers is fixed. This implies that, when a solute is shaken in two immiscible liquids, then the solute is found to be distributed between the liquids in a definite manner, provided the solute is soluble in each of the solvent. According to distribution law, the distribution co-efficient (k d ) at a particular temperature is given by k d =C 1 /C 2 (1) where C 1 and C 2 represent concentration of solute in the two immiscible liquids. If the solute exists in only one form in each of the solvents, the distribution coefficient is equal to the partition coefficient of the solute. The partition coefficient relates to the same molecular species in each phase i.e. the solute molecules in each solution phase are in the same state of association. In this experiment, acetic acid will be partitioned between butanol (organic solvent) and water. The concentration of the acid in both the phases will be determined by titrating against a standard base using an acid base indicator. The concentration of the solute is varied by adding additional equal quantities of fresh butanol and water and the partition coefficient is recalculated.",
+      "procedure": [
+        "Materials & Reagents Required A. Separating funnel (500 mL) B. Volumetric flask (250 mL) C. Measuring Cylinder (100mL) D. Burette (25 mL) E. Pipette (1mL & 5mL) F. Conical flask (250 mL) Procedure in laboratory diagram Procedure in laboratory",
+        "Calculation: Number of equivalents of NaOH = Number of equivalents of oxalic acid. M 1 V 1 = M 2 V 2"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/partition-coefficient/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Partition coefficient of acetic acid in water and butanol To determine partition coefficient of acetic acid in water and butanol",
+      "downloadedAt": "2026-12-12T07:57:26.743Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-i-new__10",
       "name": "Adsorption of Acetic acid by charcoal",
       "url": "https://bc1-iitk.vlabs.ac.in/exp/adsorption-of-acetic-acid/",
       "extractedTitle": "Adsorption of acetic acid by charcoal",
-      "summary": "Adsorption of acetic acid by charcoal To determine the parameters for adsorption of acetic acid on Charcoal",
-      "downloadedAt": "2026-12-12T07:26:44.991Z"
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-I Adsorption of acetic acid by charcoal To determine the parameters for adsorption of acetic acid on Charcoal",
+      "theory": "Chemical Sciences Basic Chemistry Laboratory-I Adsorption of acetic acid by charcoal Adsorption is a process that occurs when a gas or liquid solute (adsorbate) accumulates on the surface of a solid or a liquid (adsorbent), forming a molecular or atomic film. It is different from absorption, in which a substance diffuses into a liquid or solid to form a solution. The reverse process is called desorption. Like surface tension, adsorption is a consequence of surface energy. In a bulk material, all the bonding requirements of the constituent atoms of the material are satisfied. But atoms on the (clean) surface experience a bond deficiency, because they are not wholly surrounded by other atoms. Thus it is energetically favorable for them to bond with an adsorbate. The exact nature of the bonding depends on the nature of the species involved, and broadly classified as physisorption or chemisorption. Physisorption or physical adsorption is a type of adsorption in which the adsorbate adheres to the surface only through Van der Waals (weak intermolecular) interactions. Chemisorption is a type of adsorption whereby a molecule adheres to a surface through the formation of a chemical bond. Adsorption is usually described through adsorption isotherms, which are functions which connect the amount of adsorbate on the adsorbent, with its pressure (if gas) or concentration (if liquid) at constant temperature. Several isotherms are used to describe adsorption, such as Freundlich isotherm, Langmuir isotherm, BET isotherm, etc. Here we will use the Langmuir isotherm. For liquids (adsorbate) adsorbed on solids (adsorbent), the Langmuir isotherm can be expressed by: m = (A max K L c) / (1 +",
+      "procedure": [
+        "Activated Charcoal",
+        "Glacial Acetic Acid",
+        "Conical flask (100 mL)",
+        "Measuring Cylinder (10 mL)",
+        "Weighing balance",
+        "Macro pipette (5 mL)",
+        "Burette (50 mL)",
+        "Sodium hydroxide",
+        "Oxalic Acid (0.1 N)",
+        "Phenolphthalein indicator"
+      ],
+      "simulationUrl": "https://bc1-iitk.vlabs.ac.in/exp/adsorption-of-acetic-acid/simulation/index.html",
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-I Adsorption of acetic acid by charcoal To determine the parameters for adsorption of acetic acid on Charcoal",
+      "downloadedAt": "2026-12-12T07:57:26.706Z"
     }
   ]
 }

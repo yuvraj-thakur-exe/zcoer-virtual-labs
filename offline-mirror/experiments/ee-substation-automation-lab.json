@@ -8,88 +8,227 @@
       "name": "Circuit Breaker Status Indication from field input",
       "url": "https://sa-nitk.vlabs.ac.in/exp/circuit-breaker-status/",
       "extractedTitle": "Circuit Breaker Status Indication from field input",
-      "summary": "Circuit Breaker Status Indication from field input Indicating the status of the circuit breakers which is located in the field on a human machine interface of workstation with the help of DCS.",
-      "downloadedAt": "2026-12-12T07:26:20.142Z"
+      "aim": "Electrical Engineering Substation Automation Lab Circuit Breaker Status Indication from field input Indicating the status of the circuit breakers which is located in the field on a human machine interface of workstation with the help of DCS.",
+      "theory": "Electrical Engineering Substation Automation Lab Circuit Breaker Status Indication from field input Circuit Breaker Status Indication from field input In this experiment, we are indicating the status of the circuit breakers which is located in the field on a human machine interface of workstation with the help of DCS. So let us see the circuit breaker and its working in brief: Circuit breakers A circuit breaker is an automatically operated electrical switch designed for to protect an electrical circuit from damage caused by overload or short circuit. Or, in other words, the function of a circuit breaker is to isolate the faulty part of the power system in case of abnormal conditions. A protective relay detects abnormal conditions and sends a tripping signal to the circuit breaker. After receiving the trip command signal from the relay the circuit breaker isolates the faulty part of the power system. Separation of the contacts of the circuit breaker A circuit breaker has two contacts- a fixed contact and a moving contact.Under normal conditions these two contacts remain in closed position.When the circuit breaker is required to isolate the faulty part, the moving contact moves to interrupt the circuit. On the separation of the contacts,the flow of current is interrupted, resulting in the formation of an arc between the contacts. These contacts are placed in a closed chamber containing some insulating medium (like gas or liquid) which extinguish the arc. Insulating fluid is used for arc extension and the fluid chosen depends upon the rating and type of circuit breaker. The insulating fluids commonly used for circuit breaker are: Air at atmospheric pressure Compressed air",
+      "procedure": [
+        "Close switch connected to Digital Input1 (DI1) indicates CB1 is closed,Green color is displayed for CB1.",
+        "Open switch connected to Digital Input2 (DI2) indicates CB2 is open, Red color is displayed for CB2."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/circuit-breaker-status/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Circuit Breaker Status Indication from field input Indicating the status of the circuit breakers which is located in the field on a human machine interface of workstation with the help of DCS.",
+      "downloadedAt": "2026-12-12T07:56:47.554Z"
     },
     {
       "id": "ee-substation-automation-lab__2",
       "name": "Control of Group Operated Switches (GOS) from workstation",
       "url": "https://sa-nitk.vlabs.ac.in/exp/group-operated-switches/",
       "extractedTitle": "Control of Group Operated Switches (GOS) from workstation",
-      "summary": "Control of Group Operated Switches (GOS) from workstation Control of GOS from workstation using Status table.",
-      "downloadedAt": "2026-12-12T07:26:20.153Z"
+      "aim": "Electrical Engineering Substation Automation Lab Control of Group Operated Switches (GOS) from workstation Control of GOS from workstation using Status table.",
+      "theory": "Electrical Engineering Substation Automation Lab Control of Group Operated Switches (GOS) from workstation Control of Group Operated Switches (GOS) from workstation The group operated switches ( GOS ) located in the field can be monitored and remotely operated from the control centre. The GOS is coupled with a motor and this motor gets a command from the workstation and either opens or closes GOS accordingly. GOS is a part of switchgear. Let us see GOS and switchgear in detail : Isolator switch (Group operated switches) Isolators are known as disconnector or isolator switch. Isolator is used to make sure that anelectrical circuit can be completely de-energized for service or maintenance. Such switches are often found in electrical distribution and industrial applications where machinery must have its source of driving power removed for adjustment or repair. High-voltage isolation switches are used in electrical substations to allow isolation of apparatus such as circuit breakers and transformers, and transmission lines, for maintenance. Isolator switches have provisions for a padlock so that inadvertent operation is not possible . In high voltage or complex systems, these padlocks may be part of a trapped-key interlock system to ensure proper sequence of operation. In some designs the isolator switch has the additional ability to earth the isolated circuit thereby providing additional safety. Such an arrangement would apply to circuits which inter-connect power distribution systems where both end of the circuit need to be isolated. Isolators are manually operated or motorized. When the isolator is opened, it can be visually seen and hence service men are assured that is",
+      "procedure": [
+        "G.O.S Status table is present in the workstation indicating the current position of G.O.S and possible forced operation on it.",
+        "If a G.O.S is currently closed, By clicking on open Button on Forced operation column, corresponding G.O.S can be opened. Once open button is clicked, Digital output from DCS issue signal to motor for opening G.O.S.",
+        "Once G.O.S is opened the color of display of G.O.S changes and also status in G.O.S status table is indicated as open and forced operation is indicated as close.",
+        "This process is repeated for all G.O.S in the field."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/group-operated-switches/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Control of Group Operated Switches (GOS) from workstation Control of GOS from workstation using Status table.",
+      "downloadedAt": "2026-12-12T07:56:47.152Z"
     },
     {
       "id": "ee-substation-automation-lab__3",
       "name": "Monitoring Feeder parameter from workstation",
       "url": "https://sa-nitk.vlabs.ac.in/exp/monitoring-feeder-parameter/",
       "extractedTitle": "Monitoring Feeder parameter from workstation",
-      "summary": "Monitoring Feeder parameter from workstation To study indication of Full load as well as circuit breaker tripping during over load conditions.",
-      "downloadedAt": "2026-12-12T07:26:20.181Z"
+      "aim": "Electrical Engineering Substation Automation Lab Monitoring Feeder parameter from workstation To study indication of Full load as well as circuit breaker tripping during over load conditions.",
+      "theory": "Electrical Engineering Substation Automation Lab Monitoring Feeder parameter from workstation Feeders are line of conductors which connect the stations to the areas to be fed by those stations. Let us see transmission and distribution of electrical power in detail: Transmission and distribution of electrical power By transmission and distribution of electrical power is meant its conveyance from the central station where it is generated to the places where it is demanded by the consumers (like pumping stations, residential and commercial buildings, mills, factories etc.) The maximum generated voltage in advanced countries is 33kV while that in India is 11kV. The amount of power that has to be transmitted through transmission lines is very large and of this power is transmitted at 11kV (or 33kV) the line current and power loss would be very large. Therefore this voltage is stepped up to a higher value by using step up transformers located in sub-stations. The transmission voltages in India are 400 kV, 220 kV and 132 kV. The transmission lines and feeders are 3-phase 3-wire circuits. The distributors are 3-phase 4-wire circuits because a neutral wire is necessary to supply the single-phase loads of domestic and commercial consumers. The transmission network is commonly known as Grid. Electric supply system: An electric supply system comprises of the following three principle components: Power station. Transmission lines. Distribution lines. The electrical system is broadly classified as follows: D.C. or A.C. system. Overhead or underground system. The overhead system is less expensive than the underground one. In our country this system is mostly adopted for transmission",
+      "procedure": [
+        "Two feeders F1 and F2 are considered and data acquired from them is given to Analog Input Module of DCS.",
+        "To indicate increase in load current more bulbs in a particular feeder table is turned on by closing switches.",
+        "The current levels in feeders are",
+        "45A is Full Load of a feeder, and this message will be displayed in Pink color in workstation.",
+        "When 4th switch of a feeder is closed, crossing full load limit, then circuit breaker will be tripped. CB color changes to Blue. Feeder current becomes zero.",
+        "When a feeder circuit breaker trips, current in others settings changes accordingly."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/monitoring-feeder-parameter/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Monitoring Feeder parameter from workstation To study indication of Full load as well as circuit breaker tripping during over load conditions.",
+      "downloadedAt": "2026-12-12T07:56:47.117Z"
     },
     {
       "id": "ee-substation-automation-lab__4",
       "name": "Fault scenario simulation in a feeder",
       "url": "https://sa-nitk.vlabs.ac.in/exp/simulation-feeder/",
       "extractedTitle": "Fault scenario simulation in a feeder",
-      "summary": "Fault scenario simulation in a feeder To understand the fault scenario in feeder",
-      "downloadedAt": "2026-12-12T07:26:20.422Z"
+      "aim": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a feeder To understand the fault scenario in feeder",
+      "theory": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a feeder Feeders are line conductors which connect the stations to the areas to be fed by those stations. So when there is a fault in a feeder, there will be a surge in a current. So for the safety against such faults, circuit breakers are used. These conditions can be viewed in the work station with the help of DCS. Let us see feeders and circuit breakers in detail : Transmission and distribution of electrical power By transmission and distribution of electrical power is meant its conveyance from the central station where it is generated to the places where it is demanded by the consumers (like pumping stations, residential and commercial buildings, mills, factories etc.) The maximum generated voltage in advanced countries is 33kV while that in India is 11kV. The amount of power that has to be transmitted through transmission lines is very large and of this power is transmitted at 11kV (or 33kV) the line current and power loss would be very large. Therefore this voltage is stepped up to a higher value by using step up transformers located in sub-stations. The transmission voltages in India are 400 kV, 220 kV and 132 kV. The transmission lines and feeders are 3-phase 3-wire circuits. The distributors are 3-phase 4-wire circuits because a neutral wire is necessary to supply the single-phase loads of domestic and commercial consumers. The transmission network is commonly known as Grid. Electric supply system: An electric supply system comprises of the following three principle components: Power station. Transmission lines. Distribution lines. The electrical system is broadly classified as",
+      "procedure": [
+        "Prefault condition is taken as 45A flowing in Feeder 1(with 3 switches on) 30A flowing in Feeder 2(with 2 switches on)",
+        "Fault on feeder1 is simulated by short.",
+        "The circuit breaker CB6 opens, CB6 color changes to blue.",
+        "Alarm gets generated.",
+        "Fault on feeder2 is simulated by short.",
+        "The circuit breaker CB7 opens, CB7 color changes to blue."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/simulation-feeder/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a feeder To understand the fault scenario in feeder",
+      "downloadedAt": "2026-12-12T07:56:46.898Z"
     },
     {
       "id": "ee-substation-automation-lab__5",
       "name": "Fault scenario simulation in a Transformer /Bus",
       "url": "https://sa-nitk.vlabs.ac.in/exp/simulation-transformer/",
       "extractedTitle": "Fault scenario simulation in a Transformer /Bus",
-      "summary": "Fault scenario simulation in a Transformer /Bus Understand the fault scenario simulation in a Transformer / Bus",
-      "downloadedAt": "2026-12-12T07:26:20.687Z"
+      "aim": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a Transformer /Bus Understand the fault scenario simulation in a Transformer / Bus",
+      "theory": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a Transformer /Bus When there is a fault(short circuit current) in a transformer or bus, there will be a large amount of current flowing in the system and can cause damage to the instruments or system. So circuit breakers are used to protect the instrument or system by opening the circuit under such conditions. The working of the system is displayed in the workstation. The parameters like current or voltage or power in such system (substations) is measured using instrument transformers. Let us see power transformer, instrument transformer, circuit breaker and bus-bar in detail: Transformers The main advantage of alternating currents over direct currents is that, the alternative currents can be easily transferable from low voltage to high or high voltage to low. Alternating voltages can be raised or lowered as per requirements in the different stages of electrical networks as generation, transmission, distribution and utilization. This is possible with a state device called transformer. The transformer works on principle of mutual induction. It transfers an electrical energy from one circuit to other when there is no electrical connection between the two circuits. Thus we can define transformer as below: Key point: The transformer is a static piece of apparatus by means of which an electrical power is transferred from one alternating current circuit to another with the desired change in voltage and current without any change in frequency. As an example, see the fig below to see how transformers are used in transmission system: Use of transformers in transmission system Trivia :- DC supply cannot",
+      "procedure": [
+        "Prefault condition is taken as 45A flowing in Feeder 1(with 3 switches on) 30A flowing in Feeder 2(with 2 switches on)",
+        "Create fault on transformer 1. CB2 opens. CB2 Color changes to blue",
+        "Feeder1 supply is cut off.",
+        "Create fault on transformer 1. CB3 opens. CB3 Color changes to blue.",
+        "Feeder2 supply is cut off.",
+        "Create fault on 33 kV bus.",
+        "CB1 opens. CB1 Color changes to blue."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/simulation-transformer/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a Transformer /Bus Understand the fault scenario simulation in a Transformer / Bus",
+      "downloadedAt": "2026-12-12T07:56:46.932Z"
     },
     {
       "id": "ee-substation-automation-lab__6",
       "name": "Load Transfer from one Feeder to other during Transformer Maintenance",
       "url": "https://sa-nitk.vlabs.ac.in/exp/load-transfer/",
       "extractedTitle": "Load Transfer from one Feeder to other during Transformer Maintenance",
-      "summary": "Load Transfer from one Feeder to other during Transformer Maintenance To understand the load transfer from one Feeder to other during Transformer Maintenance.",
-      "downloadedAt": "2026-12-12T07:26:20.166Z"
+      "aim": "Electrical Engineering Substation Automation Lab Load Transfer from one Feeder to other during Transformer Maintenance To understand the load transfer from one Feeder to other during Transformer Maintenance.",
+      "theory": "Electrical Engineering Substation Automation Lab Load Transfer from one Feeder to other during Transformer Maintenance When transformer is to be taken out for service maintenance, the corresponding circuit breaker should be turned off and GOS has to be opened. But there is a requirement for constant power delivery to the feeder, so the bus coupler has to be closed, to route the current from one branch to another i.e. to the branch which was getting fed by the transformer which is taken out for maintenance. Let us see power transformer, circuit breaker, isolator, instrument transformer and bus coupler in detail : Transformers The main advantage of alternating currents over direct currents is that, the alternative currents can be easily transferable from low voltage to high or high voltage to low. Alternating voltages can be raised or lowered as per requirements in the different stages of electrical networks as generation, transmission, distribution and utilization. This is possible with a state device called transformer . The transformer works on principle of mutual induction. It transfers an electrical energy from one circuit to other when there is no electrical connection between the two circuits. Thus we can define transformer as below: Key point : The transformer is a static piece of apparatus by means of which an electrical power is transferred from one alternating current circuit to another with the desired change in voltage and current without any change in frequency. As an example, see the fig below to see how transformers are used in transmission system: Use of transformers in transmission system Trivia :- DC supply cannot be used for the transformers. Principle",
+      "procedure": [
+        "Initial condition is Both transformer1, transformer2 in service",
+        "Bus coupler (BC) is OFF.",
+        "Transformer1 supplying load on feeder1.",
+        "Transformer2 supplying load on feeder2.",
+        "Current breaker status table",
+        "GOS status table",
+        "Reading of meter",
+        "BC is changed from OFF to ON.",
+        "CB4 is changed from ON to OFF.",
+        "CB2 is changed from ON to OFF.",
+        "GOS3 is changed from close to open.",
+        "Color of GOS3, CB4, CB2 changes to red."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/load-transfer/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Load Transfer from one Feeder to other during Transformer Maintenance To understand the load transfer from one Feeder to other during Transformer Maintenance.",
+      "downloadedAt": "2026-12-12T07:56:46.938Z"
     },
     {
       "id": "ee-substation-automation-lab__7",
       "name": "Control Of Bus Voltages Through Onload Tap Changes",
       "url": "https://sa-nitk.vlabs.ac.in/exp/onload-tap-changes/",
       "extractedTitle": "Control of Bus Voltages Through Onload Tap Changes",
-      "summary": "Control of Bus Voltages Through Onload Tap Changes To understand the control of bus voltages through On-load Tap Changer.",
-      "downloadedAt": "2026-12-12T07:26:20.180Z"
+      "aim": "Electrical Engineering Substation Automation Lab Control of Bus Voltages Through Onload Tap Changes To understand the control of bus voltages through On-load Tap Changer.",
+      "theory": "Electrical Engineering Substation Automation Lab Control of Bus Voltages Through Onload Tap Changes There is a need for constant secondary from the transformers in substations. But when there is a change in the primary voltage of transformer, there will be a similar change in the secondary of the transformer. So the transformer is provided with on-load tap changer (OLTC) to provide constant secondary voltage. Let us see power transformer, On-load tap changer and instrument transformer in detail: Transformers The main advantage of alternating currents over direct currents is that, the alternative currents can be easily transferable from low voltage to high or high voltage to low. Alternating voltages can be raised or lowered as per requirements in the different stages of electrical networks as generation, transmission, distribution and utilization. This is possible with a state device called transformer . The transformer works on principle of mutual induction. It transfers an electrical energy from one circuit to other when there is no electrical connection between the two circuits. Thus we can define transformer as below: Key point : The transformer is a static piece of apparatus by means of which an electrical power is transferred from one alternating current circuit to another with the desired change in voltage and current without any change in frequency. As an example, see the fig below to see how transformers are used in transmission system: Use of transformers in transmission system Trivia :- DC supply cannot be used for the transformers. Principle of working It works on the principle of mutual induction, mutual induction states that when 2 coils are inductively",
+      "procedure": [
+        "The tap lower indicates raise in secondary bus voltage, Tap raise indicates decrease in secondary Bus voltage.",
+        "One click on lower or raise button changes tap by 1.25% and alters voltages correspondingly.",
+        "The taps are changed by observing the variation in 33KV incomer voltage. The lowest voltage on 11 kV side in set as 10.7 kV.",
+        "The following table shown below gives the number of times tap to be lowered to increase secondary voltage, when input voltage at 33 kV incomer is less than 33kV.",
+        "V1 is 33 kV incomer.",
+        "V2 is 11 kV with normal tap settings.",
+        "V2 T is 11 kV after tap changing.",
+        "if the incoming primary voltage(V1) = 32.5 kV.",
+        "if the incoming primary voltage(V1) = 33.5 kV."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/onload-tap-changes/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Control of Bus Voltages Through Onload Tap Changes To understand the control of bus voltages through On-load Tap Changer.",
+      "downloadedAt": "2026-12-12T07:56:46.977Z"
     },
     {
       "id": "ee-substation-automation-lab__8",
       "name": "Development of 11KV/433 volts substation automation scheme using PLC for normal load operation",
       "url": "https://sa-nitk.vlabs.ac.in/exp/plc-normal-load-operation/",
       "extractedTitle": "Development of 11KV/433 volts substation automation using PLC for normal load operation",
-      "summary": "Development of 11KV/433 volts substation automation using PLC for normal load operation Development of 11KV/433 Volts substation automation scheme using programmable logic controller for normal load operation and observe the working (Human machine interface) of substation.",
-      "downloadedAt": "2026-12-12T07:26:20.166Z"
+      "aim": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation using PLC for normal load operation Development of 11KV/433 Volts substation automation scheme using programmable logic controller for normal load operation and observe the working (Human machine interface) of substation.",
+      "theory": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation using PLC for normal load operation A substation is a part of an electrical generation, transmission and distribution system. The assembly of apparatus used to change some characteristics (e.g. voltage, frequency, p.f., A.C. to D.C. etc.) of an electrical supply is called a substation. Some of the main operations of substations are: To receive energy transmitted at high voltage from the generating stations. To decrease the voltage to a value appropriate for local distribution. To provide switching facilities. Electric power may flow through several substations between generating plant and consumer, and its voltage may change in several steps. Substations generally have switching, protection and control equipment, and transformers. In a large substation, circuit breakers are used to interrupt any short circuits or overload currents that may occur on the network. Smaller distribution stations may use recloser circuit breakers or fuses for protection of distribution circuits. Substations themselves do not usually have generators, although a power plant may have a substation nearby. Other devices such as capacitors and voltage regulators may also be located at a substation. Substations may be on the surface in fenced enclosures, underground, or located in special-purpose buildings. High-rise buildings may have several indoor substations. Indoor substations are usually found in urban areas to reduce the noise from the transformers, for reasons of appearance, or to protect switchgear from extreme climate or pollution conditions. Where a substation has a metallic fence, it must",
+      "procedure": [
+        "I:1/0 = Incomer1",
+        "I:1/1 = Incomer2",
+        "I:1/2 = IncomerDG",
+        "I:1/3 = Buscoupler",
+        "I:1/10 = Load7",
+        "O:2/1 = Incomer1 ON status",
+        "O:2/2 = Incomer1 OFF status",
+        "O:2/3 = Incomer1 Trip status",
+        "O:2/4 = Load1 ON status",
+        "O:2/5 = Load1 ON status",
+        "O:2/6 = Incomer2 ON status",
+        "O:2/7 = Incomer2 OFF status"
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/plc-normal-load-operation/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation using PLC for normal load operation Development of 11KV/433 Volts substation automation scheme using programmable logic controller for normal load operation and observe the working (Human machine interface) of substation.",
+      "downloadedAt": "2026-12-12T07:56:47.042Z"
     },
     {
       "id": "ee-substation-automation-lab__9",
       "name": "Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control",
       "url": "https://sa-nitk.vlabs.ac.in/exp/timer-load-control/",
       "extractedTitle": "Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control",
-      "summary": "Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for timer ON/OFF load operation and observe the working (Human machine interface) of substation.",
-      "downloadedAt": "2026-12-12T07:26:20.193Z"
+      "aim": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for timer ON/OFF load operation and observe the working (Human machine interface) of substation.",
+      "theory": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control A substation is a part of an electrical generation, transmission and distribution system. The assembly of apparatus used to change some characteristics (e.g. voltage, frequency, p.f., A.C. to D.C. etc.) of an electrical supply is called a substation. Some of the main operations of substations are: To receive energy transmitted at high voltage from the generating stations. To decrease the voltage to a value appropriate for local distribution. To provide switching facilities. Electric power may flow through several substations between generating plant and consumer, and its voltage may change in several steps. Substations generally have switching, protection and control equipment, and transformers. In a large substation, circuit breakers are used to interrupt any short circuits or overload currents that may occur on the network. Smaller distribution stations may use recloser circuit breakers or fuses for protection of distribution circuits. Substations themselves do not usually have generators, although a power plant may have a substation nearby. Other devices such as capacitors and voltage regulators may also be located at a substation. Substations may be on the surface in fenced enclosures, underground, or located in special-purpose buildings. High-rise buildings may have several indoor substations. Indoor substations are usually found in urban areas to reduce the noise from the transformers, for reasons of appearance, or to protect switchgear from extreme climate or pollution conditions. Where a substation has a metallic",
+      "procedure": [
+        "I:1/1 = Incomer2",
+        "I:1/0 = Incomer1",
+        "I:1/2 = IncomerDG",
+        "I:1/3 = Buscoupler",
+        "I:1/10 = Load7",
+        "O:2/1 = Incomer1 ON status",
+        "O:2/2 = Incomer1 OFF status",
+        "O:2/3 = Incomer1 Trip status",
+        "O:2/4 = Load1 ON status",
+        "O:2/5 = Load1 ON status",
+        "O:2/6 = Incomer2 ON status",
+        "O:2/7 = Incomer2 OFF status"
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/timer-load-control/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for timer ON/OFF load operation and observe the working (Human machine interface) of substation.",
+      "downloadedAt": "2026-12-12T07:56:47.004Z"
     },
     {
       "id": "ee-substation-automation-lab__10",
       "name": "Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control",
       "url": "https://sa-nitk.vlabs.ac.in/exp/cyclic-load-control/",
       "extractedTitle": "Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control",
-      "summary": "Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for cyclic ON/OFF load operation and observe the working (Human machine interface) of substation.",
-      "downloadedAt": "2026-12-12T07:26:20.182Z"
+      "aim": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for cyclic ON/OFF load operation and observe the working (Human machine interface) of substation.",
+      "theory": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control A substation is a part of an electrical generation, transmission and distribution system. The assembly of apparatus used to change some characteristics (e.g. voltage, frequency, p.f., A.C. to D.C. etc.) of an electrical supply is called a substation. Some of the main operations of substations are: To receive energy transmitted at high voltage from the generating stations. To decrease the voltage to a value appropriate for local distribution. To provide switching facilities. Electric power may flow through several substations between generating plant and consumer, and its voltage may change in several steps. Substations generally have switching, protection and control equipment, and transformers. In a large substation, circuit breakers are used to interrupt any short circuits or overload currents that may occur on the network. Smaller distribution stations may use recloser circuit breakers or fuses for protection of distribution circuits. Substations themselves do not usually have generators, although a power plant may have a substation nearby. Other devices such as capacitors and voltage regulators may also be located at a substation. Substations may be on the surface in fenced enclosures, underground, or located in special-purpose buildings. High-rise buildings may have several indoor substations. Indoor substations are usually found in urban areas to reduce the noise from the transformers, for reasons of appearance, or to protect switchgear from extreme climate or pollution conditions. Where a substation has a metallic",
+      "procedure": [
+        "I:1/1 = Incomer2",
+        "I:1/0 = Incomer1",
+        "I:1/2 = IncomerDG",
+        "I:1/3 = Buscoupler",
+        "I:1/10 = Load7",
+        "O:2/1 = Incomer1 ON status",
+        "O:2/2 = Incomer1 OFF status",
+        "O:2/3 = Incomer1 Trip status",
+        "O:2/4 = Load1 ON status",
+        "O:2/5 = Load1 ON status",
+        "O:2/6 = Incomer2 ON status",
+        "O:2/7 = Incomer2 OFF status"
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/cyclic-load-control/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for cyclic ON/OFF load operation and observe the working (Human machine interface) of substation.",
+      "downloadedAt": "2026-12-12T07:56:47.015Z"
     },
     {
       "id": "ee-substation-automation-lab__11",
       "name": "Autoreclosure And Sectionalizer Operation",
       "url": "https://sa-nitk.vlabs.ac.in/exp/autoreclosure-sectionalizer-operation/",
       "extractedTitle": "Autoreclosure And Sectionalizer Operation",
-      "summary": "Autoreclosure And Sectionalizer Operation The main objectives of this demonstration is to Simulate the successive operations of autorecloser and sectionaliser operations during different recloser shots. To simulate the isolation of faulty section and restoring supply to the healthy sections remotely from the substation control station using sectionalisers.",
-      "downloadedAt": "2026-12-12T07:26:20.201Z"
+      "aim": "Electrical Engineering Substation Automation Lab Autoreclosure And Sectionalizer Operation The main objectives of this demonstration is to Simulate the successive operations of autorecloser and sectionaliser operations during different recloser shots. To simulate the isolation of faulty section and restoring supply to the healthy sections remotely from the substation control station using sectionalisers.",
+      "theory": "Electrical Engineering Substation Automation Lab Autoreclosure And Sectionalizer Operation INTRODUCTION TO DISTRIBUTION PROTECTION Distribution system is the customer end servicing point which reflects the power utility’s overall performance to the customer. The distribution network must be robust enough to handle the load uncertainties and unexpected operating scenarios. Protection of distribution feeders is important task as large load isolation due to continuous persisting fault reflects to the loss in consumption of electrical power to the consumers and hence loss of revenue to the utility. Protection system for distribution network must be capable enough to operate and isolate only the faulted system elements at the earliest possible time without affecting the remaining system to maintain reliable power to the load. Generally utilities build ring feed network till the customer end point to ensure continuous delivery of quality power. Initially at normal conditions loads would be fed from certain source points and under certain contingency the other feed point which is normally open points (NOP) would be closed to feed power from alternate distribution feeder. These distribution feeders are protected with over current relays at substation end for phase and earth faults. Additionally, high-set element is used to clear the close-end feeder faults with lesser time delay. The high-set element also helps in preventing sympathetic tripping [3] along the multiple feeders when serving distribution loads (particularly while feeding low inertia motor loads). The distribution feeder planning process mainly concentrates on two aspects while giving connection to a new consumer.",
+      "procedure": [
+        "Simulate the successive operations of autorecloser and sectionaliser operations during different recloser shots.",
+        "To simulate the isolation of faulty section and restoring supply to the healthy sections remotely from the substation control station using sectionalisers."
+      ],
+      "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/autoreclosure-sectionalizer-operation/simulation/index.html",
+      "summary": "Electrical Engineering Substation Automation Lab Autoreclosure And Sectionalizer Operation The main objectives of this demonstration is to Simulate the successive operations of autorecloser and sectionaliser operations during different recloser shots. To simulate the isolation of faulty section and restoring supply to the healthy sections remotely from the substation control station using sectionalisers.",
+      "downloadedAt": "2026-12-12T07:56:47.137Z"
     }
   ]
 }

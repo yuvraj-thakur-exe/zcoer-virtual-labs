@@ -8,24 +8,62 @@
       "name": "Determine the workability of concrete using Slump Cone",
       "url": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-slump-cone/",
       "extractedTitle": "SLUMP CONE TEST",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:24.445Z"
+      "aim": "Civil Engineering Concrete-1 Early Age Properties SLUMP CONE TEST To determine the workability of concrete by performing slump cone test as per IS:1199.",
+      "theory": "Civil Engineering Concrete-1 Early Age Properties SLUMP CONE TEST IS 1199 talks about the methods of sampling and analysis of concrete that covers the one of the most important workability test on concrete- the slump cone test. Workability is the property of freshly prepared concrete which determines the amount of useful internal work necessary to produce complete compaction. The slump cone test specifies the procedure to be adopted either in the laboratory or during the progress of work in the field for determining the consistency of concrete where the nominal maximum size of aggregate does not exceed 38 mm. The slump cone test is based on the principle that the consistency of fresh concrete can be assessed by the behaviour of a concrete sample when it is subjected to controlled conditions of temperature and humidity. Based on the slump value obtained or the slump obtained, the behaviour of concrete mix can be predicted like a slump with very less slump value in mm or zero slump indicates a stiff mix with lower w/c ratio and similarly a comparatively high slump value indicates a mix with higher w/c ratio.",
+      "procedure": [],
+      "simulationUrl": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-slump-cone/simulation/index.html",
+      "summary": "Civil Engineering Concrete-1 Early Age Properties SLUMP CONE TEST To determine the workability of concrete by performing slump cone test as per IS:1199.",
+      "downloadedAt": "2026-12-12T07:56:59.676Z"
     },
     {
       "id": "civil-concrete-i-early-age-properties-virtual-lab-new__2",
       "name": "Determine the workability of concrete using Factor Test",
       "url": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-factor-test/",
       "extractedTitle": "COMPACTION FACTOR TEST",
-      "summary": "To determine the consistency of concrete by performing compaction factor test as per IS:1199.",
-      "downloadedAt": "2026-12-12T07:26:24.631Z"
+      "aim": "Civil Engineering Concrete-1 Early Age Properties COMPACTION FACTOR TEST Aim of the experiment To determine the consistency of concrete by performing compaction factor test as per IS:1199.",
+      "theory": "Civil Engineering Concrete-1 Early Age Properties COMPACTION FACTOR TEST As per IS 1199, workability is defined as the property of freshly mixed concrete that determines the ease and homogeneity with which it can be mixed, placed, compacted, and finished. Similarly, ASTM C125 defines workability as the effort required to manipulate a freshly mixed quantity of concrete with minimum loss of homogeneity. The term manipulate refers to early-age operations such as placing, compacting, and finishing. The effort required to place concrete largely depends on the total work needed to initiate and sustain flow. This, in turn, is influenced by: The rheological properties of the cement paste (acting as a lubricant), Internal friction between aggregate particles, and External friction between the concrete and formwork surfaces. Workability is a critical property in concrete technology as it directly affects constructability. It is a composite characteristic comprising two primary components: Consistency – representing ease of flow or mobility, and Cohesiveness – indicating stability against segregation and bleeding. The Compaction Factor Test is used to determine the consistency of fresh concrete, particularly for low-workability or stiff mixes where the slump test is not effective. The compaction factor test measures the consistency of concrete by assessing its ability to compact under a standard amount of energy. Based on the principle that higher consistency results in easier compaction, it calculates the ratio of the weight of partially compacted concrete to fully compacted concrete. In this test, concrete is allowed to fall freely under gravity from an upper hopper to a lower",
+      "procedure": [
+        "Preparation: Dampen the inside surfaces of the hoppers and cylinder with a moist cloth.",
+        "Filling Upper Hopper: Place the concrete sample gently into the upper hopper using a scoop. Fill it to the brim.",
+        "Transfer to Lower Hopper: Open the trap-door of the upper hopper to allow concrete to fall into the lower hopper. If concrete sticks, gently push it using a tamping rod. Keep the cylinder covered with trowels during this process.",
+        "Transfer to Cylinder: After the concrete comes to rest, uncover the cylinder. Open the trap-door of the lower hopper to allow concrete to fall into the cylinder.",
+        "Levelling the Surface: Remove excess concrete using two trowels moved horizontally across the top. Ensure the surface is level with the top of the cylinder. Clean the outside of the cylinder.",
+        "Weighing (Partially Compacted Concrete): Weigh the concrete in the cylinder to the nearest 50 g. Record as the weight of partially compacted concrete.",
+        "Refilling for Full Compaction: Refill the cylinder with concrete from the same sample in layers (~5 cm thick).",
+        "Full Compaction: Compact each layer thoroughly by tamping or preferably by vibration.",
+        "Final Leveling: Strike off the top surface level with the cylinder. Clean the outside of the cylinder.",
+        "Weighing (Fully Compacted Concrete): Weigh again to the nearest 50 g. Record as the weight of fully compacted concrete.",
+        "Calculation Compaction Factor = (Weight of partially compacted concrete) ÷ (Weight of fully compacted concrete)",
+        "Express the result to two decimal places."
+      ],
+      "simulationUrl": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-factor-test/simulation/index.html",
+      "summary": "Civil Engineering Concrete-1 Early Age Properties COMPACTION FACTOR TEST Aim of the experiment To determine the consistency of concrete by performing compaction factor test as per IS:1199.",
+      "downloadedAt": "2026-12-12T07:56:59.506Z"
     },
     {
       "id": "civil-concrete-i-early-age-properties-virtual-lab-new__3",
       "name": "Determine the workability of concrete using Vee Bee Test Method",
       "url": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-vee-bee/",
       "extractedTitle": "VEE BEE CONSISTOMETER TEST",
-      "summary": "To determine the consistency of concrete by performing Vee Bee Consistometer test as per IS:1199 2018.",
-      "downloadedAt": "2026-12-12T07:26:24.886Z"
+      "aim": "Civil Engineering Concrete-1 Early Age Properties VEE BEE CONSISTOMETER TEST Aim of the experiment To determine the consistency of concrete by performing Vee Bee Consistometer test as per IS:1199 2018.",
+      "theory": "Civil Engineering Concrete-1 Early Age Properties VEE BEE CONSISTOMETER TEST As per IS 1199, workability is defined as the property of freshly mixed concrete that determines the ease and homogeneity with which it can be mixed, placed, compacted, and finished. Similarly, ASTM C125 defines workability as the effort required to manipulate a freshly mixed quantity of concrete with minimum loss of homogeneity. The term manipulate refers to early-age operations such as placing, compacting, and finishing. The effort required to place concrete largely depends on the total work needed to initiate and sustain flow. This, in turn, is influenced by: The rheological properties of the cement paste (acting as a lubricant), Internal friction between aggregate particles, and External friction between the concrete and formwork surfaces. Workability is a critical property in concrete technology as it directly affects constructability. It is a composite characteristic comprising two primary components: Consistency – representing ease of flow or mobility, and Cohesiveness – indicating stability against segregation and bleeding. Consistency is commonly measured using the slump cone test or Vee Bee apparatus and serves as a simple index of flowability. The ease of compaction depends on the flow characteristics and the ability to reduce voids without compromising stability under applied pressure. The Vee-Bee test is a method used to determine the workability of concrete, particularly suitable for stiff mixes with low or very low workability. It operates on the principle of remoulding concrete under vibration, measuring the effort required to change its shape. In this test, the time taken for",
+      "procedure": [
+        "Preparation of Apparatus: Place the Vee-Bee consistometer on a rigid, horizontal base free from external vibrations. Ensure the container is firmly fixed to the vibrating table using wing nuts.",
+        "Positioning of Mould: Dampen the inside of the slump mould and place it inside the container. Swing the funnel over the mould, lower it into position, and tighten the screw to prevent movement.",
+        "Filling the Mould: Fill the mould with fresh concrete in three equal layers (each about one-third height), ensuring uniform and symmetrical distribution.",
+        "Compaction: Tamp each layer with 25 strokes of the tamping rod:",
+        "Bottom layer: strokes slightly inclined and spirally towards the center",
+        "Upper layers: strokes penetrate slightly into the previous layer",
+        "Leveling the Surface: After the top layer is tamped, remove excess concrete and level the surface using a sawing and rolling motion of the tamping rod.",
+        "Removing the Funnel and Mould: Loosen the screw, swing the funnel away, and carefully lift the mould vertically within 7 ± 2 seconds without disturbing the concrete. Note if the concrete collapses or touches the container walls.",
+        "Placing the Transparent Disc: Swing the transparent disc over the concrete and lower it gently until it just touches the highest point. Record the slump value, if applicable.",
+        "Start of Vibration: Loosen the screw to allow free movement of the disc. Start the vibrating table and stopwatch simultaneously.",
+        "Observation of Remoulding: Observe the concrete through the disc as it remoulds from a conical to a cylindrical shape under vibration.",
+        "Recording Vee-Bee Time: Stop the stopwatch when the underside of the disc fully contacts the cement paste. Record the time (in seconds) as the Vee-Bee time."
+      ],
+      "simulationUrl": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-vee-bee/simulation/index.html",
+      "summary": "Civil Engineering Concrete-1 Early Age Properties VEE BEE CONSISTOMETER TEST Aim of the experiment To determine the consistency of concrete by performing Vee Bee Consistometer test as per IS:1199 2018.",
+      "downloadedAt": "2026-12-12T07:56:59.470Z"
     }
   ]
 }

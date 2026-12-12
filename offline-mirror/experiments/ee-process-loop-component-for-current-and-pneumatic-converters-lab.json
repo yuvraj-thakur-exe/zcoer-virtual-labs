@@ -8,64 +8,200 @@
       "name": "Calibration and fault finding of I/P converter for level control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/ip-level-control/",
       "extractedTitle": "Calibration and fault finding of current to pneumatic converter for level control system",
-      "summary": "Calibration and fault finding of current to pneumatic converter for level control system Configure, and calibrate the I/P converter for level control system",
-      "downloadedAt": "2026-12-12T07:26:19.212Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for level control system Configure, and calibrate the I/P converter for level control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for level control system A current to pressure converter also known as current to pressure transducer converts 4 to 20 mA analog signal into proportional 0.2 to 1 Kg/cm^2 ( 3 to 15 psig) pneumatic signal. It is necessary to translate electrical output from control system into corresponding pressure signal to operate pneumatic actuators, pneumatic valves, dampers etc. It is a link between – electric controller ( which has a standard 4-20 mA current output ) – and pneumatic actuators which operate on air pressure Usually direct action and reverse action are the two types that are available. Selection of the action depends on the type of final control element I.e. control valve and actuator available in the process. The device can be wall mounted or pipe mounted or on the valve actuator depending upon the vibrations existing in the plant. Prerequisite: Basic block diagram of Feedback control system Working of flapper Nozzle sensor Working Principle: The input to the I/P converter is control signal from electronic controllers varying in the range of 4 mA to 20 mA. This input is connected to the voice coil assembly which consists of a permanent magnet and an electromagnetic coil. The name voice call is because of its resemblance with the audio amplifier circuit. A soft iron piece is attached to the flapper which is attracted towards coil due to magnetisation of the coil. The extent of pull towards coil depends on the magnitude of the current passing through the coil which is a control signal or output of the controller. As per",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select I/p converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected I/p converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/ip-level-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for level control system Configure, and calibrate the I/P converter for level control system",
+      "downloadedAt": "2026-12-12T07:56:45.949Z"
     },
     {
       "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__2",
       "name": "Calibration and fault finding of I/P converter for pressure control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/ip-pressure-control/",
       "extractedTitle": "Calibration and fault finding of current to pneumatic converter for pressure control system",
-      "summary": "Calibration and fault finding of current to pneumatic converter for pressure control system Configure, and calibrate the I/P converter for pressure control system",
-      "downloadedAt": "2026-12-12T07:26:19.489Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for pressure control system Configure, and calibrate the I/P converter for pressure control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for pressure control system A current to pressure converter also known as current to pressure transducer converts 4 to 20 mA analog signal into proportional 0.2 to 1 Kg/cm^2 ( 3 to 15 psig) pneumatic signal. It is necessary to translate electrical output from control system into corresponding pressure signal to operate pneumatic actuators, pneumatic valves, dampers etc. It is a link between – electric controller ( which has a standard 4-20 mA current output ) – and pneumatic actuators which operate on air pressure Usually direct action and reverse action are the two types that are available. Selection of the action depends on the type of final control element I.e. control valve and actuator available in the process. The device can be wall mounted or pipe mounted or on the valve actuator depending upon the vibrations existing in the plant. Prerequisite: Basic block diagram of Feedback control system Working of flapper Nozzle sensor Working Principle: The input to the I/P converter is control signal from electronic controllers varying in the range of 4 mA to 20 mA. This input is connected to the voice coil assembly which consists of a permanent magnet and an electromagnetic coil. The name voice call is because of its resemblance with the audio amplifier circuit. A soft iron piece is attached to the flapper which is attracted towards coil due to magnetisation of the coil. The extent of pull towards coil depends on the magnitude of the current passing through the coil which is a control signal or output of the controller. As",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select I/p converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected I/p converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/ip-pressure-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for pressure control system Configure, and calibrate the I/P converter for pressure control system",
+      "downloadedAt": "2026-12-12T07:56:45.489Z"
     },
     {
       "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__3",
       "name": "Calibration and fault finding of I/P converter for flow control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/ip-flow-control/",
       "extractedTitle": "Calibration and fault finding of current to pneumatic converter for flow control system",
-      "summary": "Calibration and fault finding of current to pneumatic converter for flow control system Configure, and calibrate the I/P converter for flow control system",
-      "downloadedAt": "2026-12-12T07:26:19.237Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for flow control system Configure, and calibrate the I/P converter for flow control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for flow control system A current to pressure converter also known as current to pressure transducer converts 4 to 20 mA analog signal into proportional 0.2 to 1 Kg/cm^2 ( 3 to 15 psig) pneumatic signal. It is necessary to translate electrical output from control system into corresponding pressure signal to operate pneumatic actuators, pneumatic valves, dampers etc. It is a link between – electric controller ( which has a standard 4-20 mA current output ) – and pneumatic actuators which operate on air pressure Usually direct action and reverse action are the two types that are available. Selection of the action depends on the type of final control element I.e. control valve and actuator available in the process. The device can be wall mounted or pipe mounted or on the valve actuator depending upon the vibrations existing in the plant. Prerequisite: Basic block diagram of Feedback control system Working of flapper Nozzle sensor Working Principle: The input to the I/P converter is control signal from electronic controllers varying in the range of 4 mA to 20 mA. This input is connected to the voice coil assembly which consists of a permanent magnet and an electromagnetic coil. The name voice call is because of its resemblance with the audio amplifier circuit. A soft iron piece is attached to the flapper which is attracted towards coil due to magnetisation of the coil. The extent of pull towards coil depends on the magnitude of the current passing through the coil which is a control signal or output of the controller. As per",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select I/p converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected I/p converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/ip-flow-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for flow control system Configure, and calibrate the I/P converter for flow control system",
+      "downloadedAt": "2026-12-12T07:56:45.742Z"
     },
     {
       "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__4",
       "name": "Calibration and fault finding of I/P converter for temperature control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/ip-temperature-control/",
       "extractedTitle": "Calibration and fault finding of current to pneumatic converter for temperature control system",
-      "summary": "Calibration and fault finding of current to pneumatic converter for temperature control system Configure, and calibrate the I/P converter for temperature control system",
-      "downloadedAt": "2026-12-12T07:26:19.507Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for temperature control system Configure, and calibrate the I/P converter for temperature control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for temperature control system A current to pressure converter also known as current to pressure transducer converts 4 to 20 mA analog signal into proportional 0.2 to 1 Kg/cm^2 ( 3 to 15 psig) pneumatic signal. It is necessary to translate electrical output from control system into corresponding pressure signal to operate pneumatic actuators, pneumatic valves, dampers etc. It is a link between – electric controller ( which has a standard 4-20 mA current output ) – and pneumatic actuators which operate on air pressure Usually direct action and reverse action are the two types that are available. Selection of the action depends on the type of final control element I.e. control valve and actuator available in the process. The device can be wall mounted or pipe mounted or on the valve actuator depending upon the vibrations existing in the plant. Prerequisite: Basic block diagram of Feedback control system Working of flapper Nozzle sensor Working Principle: The input to the I/P converter is control signal from electronic controllers varying in the range of 4 mA to 20 mA. This input is connected to the voice coil assembly which consists of a permanent magnet and an electromagnetic coil. The name voice call is because of its resemblance with the audio amplifier circuit. A soft iron piece is attached to the flapper which is attracted towards coil due to magnetisation of the coil. The extent of pull towards coil depends on the magnitude of the current passing through the coil which is a control signal or output of the controller.",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select I/p converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected I/p converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/ip-temperature-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of current to pneumatic converter for temperature control system Configure, and calibrate the I/P converter for temperature control system",
+      "downloadedAt": "2026-12-12T07:56:45.310Z"
     },
     {
       "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__5",
       "name": "Calibration and fault finding of P/E converter for level control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/pe-level-control/",
       "extractedTitle": "Calibration and fault finding of pneumatic to current converter for level control system",
-      "summary": "Calibration and fault finding of pneumatic to current converter for level control system Configure, and calibrate the P/I converter for level control system",
-      "downloadedAt": "2026-12-12T07:26:19.518Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for level control system Configure, and calibrate the P/I converter for level control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for level control system Prerequisite: Basic block diagram of Feedback control system Working of Piezo-resistive sensor Working of LVDT Working of voltage to current converter Necessity of P to E converter: In certain areas of process plants use of electrical transmitters are not recommended. The basic nature of process as unsafe for any spark or flash due to which the plant may be exposed to fire. Many other ways of mitigating this hazard are available like use of pneumatic transmitters, ex-proof housings, zener barriers etc. In most of the modern plants the control system is electronic due to its inherent strengths the sensing must be done using pneumatic principle. The P to E converter is used to interface these transmitters to electronic control systems. Hence it is essential to use these converters in process plants. The input signal which is air pressure in the range 0.2 to 1.0 kg/cm2 which is output of the pneumatic transmitter is applied to a solid-state piezo-resistive transducer/LVDT which converts the air pressure into corresponding resistance/voltage. This transducer is connected in Wheatstone's bridge circuit in case of a strain gauge. When there is no pressure the bridge is balanced. According to the variations in the input control signal, small output voltage is available as the bridge is unbalanced. The voltage obtained is amplified and further converted in mA current. When the input signal is 0.2 kg/cm2 the output is adjusted to 4 mA with zero adjustment and for 1.0 kg/cm2 the output is adjusted to 20 mA",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select P/I converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected P/I converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/pe-level-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for level control system Configure, and calibrate the P/I converter for level control system",
+      "downloadedAt": "2026-12-12T07:56:45.824Z"
     },
     {
       "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__6",
       "name": "Calibration and fault finding of P/E converter for pressure control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/pe-pressure-control/",
       "extractedTitle": "Calibration and fault finding of pneumatic to current converter for pressure control system",
-      "summary": "Calibration and fault finding of pneumatic to current converter for pressure control system Configure, and calibrate the P/I converter for pressure control system",
-      "downloadedAt": "2026-12-12T07:26:19.236Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for pressure control system Configure, and calibrate the P/I converter for pressure control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for pressure control system Prerequisite: Basic block diagram of Feedback control system Working of Piezo-resistive sensor Working of LVDT Working of voltage to current converter Necessity of P to E converter: In certain areas of process plants use of electrical transmitters are not recommended. The basic nature of process as unsafe for any spark or flash due to which the plant may be exposed to fire. Many other ways of mitigating this hazard are available like use of pneumatic transmitters, ex-proof housings, zener barriers etc. In most of the modern plants the control system is electronic due to its inherent strengths the sensing must be done using pneumatic principle. The P to E converter is used to interface these transmitters to electronic control systems. Hence it is essential to use these converters in process plants. The input signal which is air pressure in the range 0.2 to 1.0 kg/cm2 which is output of the pneumatic transmitter is applied to a solid-state piezo-resistive transducer/LVDT which converts the air pressure into corresponding resistance/voltage. This transducer is connected in Wheatstone's bridge circuit in case of a strain gauge. When there is no pressure the bridge is balanced. According to the variations in the input control signal, small output voltage is available as the bridge is unbalanced. The voltage obtained is amplified and further converted in mA current. When the input signal is 0.2 kg/cm2 the output is adjusted to 4 mA with zero adjustment and for 1.0 kg/cm2 the output is adjusted to 20",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select P/I converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected P/I converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/pe-pressure-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for pressure control system Configure, and calibrate the P/I converter for pressure control system",
+      "downloadedAt": "2026-12-12T07:56:45.825Z"
     },
     {
       "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__7",
       "name": "Calibration and fault finding of P/E converter for flow control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/pe-flow-control/",
       "extractedTitle": "Calibration and fault finding of pneumatic to current converter for flow control system",
-      "summary": "Calibration and fault finding of pneumatic to current converter for flow control system Configure, and calibrate the P/I converter for flow control system",
-      "downloadedAt": "2026-12-12T07:26:19.525Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for flow control system Configure, and calibrate the P/I converter for flow control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for flow control system Prerequisite: Basic block diagram of Feedback control system Working of Piezo-resistive sensor Working of LVDT Working of voltage to current converter Necessity of P to E converter: In certain areas of process plants use of electrical transmitters are not recommended. The basic nature of process as unsafe for any spark or flash due to which the plant may be exposed to fire. Many other ways of mitigating this hazard are available like use of pneumatic transmitters, ex-proof housings, zener barriers etc. In most of the modern plants the control system is electronic due to its inherent strengths the sensing must be done using pneumatic principle. The P to E converter is used to interface these transmitters to electronic control systems. Hence it is essential to use these converters in process plants. The input signal which is air pressure in the range 0.2 to 1.0 kg/cm2 which is output of the pneumatic transmitter is applied to a solid-state piezo-resistive transducer/LVDT which converts the air pressure into corresponding resistance/voltage. This transducer is connected in Wheatstone's bridge circuit in case of a strain gauge. When there is no pressure the bridge is balanced. According to the variations in the input control signal, small output voltage is available as the bridge is unbalanced. The voltage obtained is amplified and further converted in mA current. When the input signal is 0.2 kg/cm2 the output is adjusted to 4 mA with zero adjustment and for 1.0 kg/cm2 the output is adjusted to 20 mA",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select P/I converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected P/I converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/pe-flow-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for flow control system Configure, and calibrate the P/I converter for flow control system",
+      "downloadedAt": "2026-12-12T07:56:45.612Z"
     },
     {
       "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__8",
       "name": "Calibration and fault finding of P/E converter for temperature control system",
       "url": "https://plcip-coep.vlabs.ac.in/exp/pe-temperature-control/",
       "extractedTitle": "Calibration and fault finding of pneumatic to current converter for temperature control system",
-      "summary": "Calibration and fault finding of pneumatic to current converter for temperature control system Configure, and calibrate the P/I converter for temperature control system",
-      "downloadedAt": "2026-12-12T07:26:19.261Z"
+      "aim": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for temperature control system Configure, and calibrate the P/I converter for temperature control system",
+      "theory": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for temperature control system Prerequisite: Basic block diagram of Feedback control system Working of Piezo-resistive sensor Working of LVDT Working of voltage to current converter Necessity of P to E converter: In certain areas of process plants use of electrical transmitters are not recommended. The basic nature of process as unsafe for any spark or flash due to which the plant may be exposed to fire. Many other ways of mitigating this hazard are available like use of pneumatic transmitters, ex-proof housings, zener barriers etc. In most of the modern plants the control system is electronic due to its inherent strengths the sensing must be done using pneumatic principle. The P to E converter is used to interface these transmitters to electronic control systems. Hence it is essential to use these converters in process plants. The input signal which is air pressure in the range 0.2 to 1.0 kg/cm2 which is output of the pneumatic transmitter is applied to a solid-state piezo-resistive transducer/LVDT which converts the air pressure into corresponding resistance/voltage. This transducer is connected in Wheatstone's bridge circuit in case of a strain gauge. When there is no pressure the bridge is balanced. According to the variations in the input control signal, small output voltage is available as the bridge is unbalanced. The voltage obtained is amplified and further converted in mA current. When the input signal is 0.2 kg/cm2 the output is adjusted to 4 mA with zero adjustment and for 1.0 kg/cm2 the output is adjusted to",
+      "procedure": [
+        "Introduction \\",
+        "Configuration \\",
+        "Characterization \\",
+        "Fault Detection",
+        "Select the application.",
+        "Read the theory and start the test.",
+        "Attempt all the questions from the test and submit the test.",
+        "Click Next level.",
+        "Select P/I converter type and do necessary calculation to configure it.",
+        "After Successful configuration click Next Level.",
+        "According to selected P/I converter type, Select the require components from symbol library to do the connections.",
+        "Click check connection button."
+      ],
+      "simulationUrl": "https://plcip-coep.vlabs.ac.in/exp/pe-temperature-control/simulation/index.html",
+      "summary": "Electrical Engineering Process Loop Components for the Current and Pneumatic Converters Calibration and fault finding of pneumatic to current converter for temperature control system Configure, and calibrate the P/I converter for temperature control system",
+      "downloadedAt": "2026-12-12T07:56:45.638Z"
     }
   ]
 }

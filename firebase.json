@@ -6,11 +6,11 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "cleanUrls": true,
+    "cleanUrls": false,
     "trailingSlash": false,
     "redirects": [
-      { "source": "/developer", "destination": "/zeal.html?tab=developer", "type": 301 },
-      { "source": "/developer.html", "destination": "/zeal.html?tab=developer", "type": 301 }
+      { "source": "/developer", "destination": "/zeal.html?tab=platform", "type": 301 },
+      { "source": "/developer.html", "destination": "/zeal.html?tab=platform", "type": 301 }
     ],
     "rewrites": [
       {
@@ -26,8 +26,28 @@
         "destination": "/login.html"
       },
       {
+        "source": "/reports",
+        "destination": "/login.html"
+      },
+      {
         "source": "/zeal",
         "destination": "/zeal.html"
+      },
+      {
+        "source": "/repos",
+        "destination": "/zeal.html"
+      },
+      {
+        "source": "/mirrors",
+        "destination": "/zeal.html"
+      },
+      {
+        "source": "/api/sim-telemetry",
+        "destination": "/offline-mirror/manifest.json"
+      },
+      {
+        "source": "/api/sim-telemetry/**",
+        "destination": "/offline-mirror/manifest.json"
       },
       {
         "source": "/index.html/zeal",

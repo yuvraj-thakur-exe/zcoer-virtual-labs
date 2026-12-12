@@ -8,104 +8,182 @@
       "name": "Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT)",
       "url": "https://pe-iitr.vlabs.ac.in/exp/bipolar-transistor/",
       "extractedTitle": "Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT)",
-      "summary": "Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT)",
-      "downloadedAt": "2026-12-12T07:26:19.031Z"
+      "aim": "Electrical Engineering Power Electronics Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT) To study the voltage current characteristics of insulated gate bipolar transistor (IGBT).",
+      "theory": "Electrical Engineering Power Electronics Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT) Introduction The Insulated Gate Bipolar Transistor (IGBT) is a semiconductor device having three terminals – Gate (G), Emitter (E), and Collector (C) and is used mainly as an electronic switch. It is characterized by fast switching and high efficiency, which makes it a necessary component in modern appliances such as lamp ballasts, electric cars and variable frequency drives VFDs. Its ability to turn on and off, rapidly, makes it applicable in amplifiers to process complex wave-patterns with pulse width modulation. IGBT combines the characteristics of MOSFETs and BJTs to attain high current and low saturation voltage capacity respectively. It integrates an isolated gate using FET Field effect transistor to obtain a control input. IGBT is also known as Insulated Gate Transistor (IGT), Metal Oxide Insulated Gate Transistor (MOSIGT), Conductively Modulated Field Effect Transistor (COMFET) or Gain Modulated FET (GEMFET). Basic Structure And Working Of IGBT The IGBT is constructed by a p+ layer substrate from the collector. In the IGBT, the p+ substrate is called the injection layer since it injects holes into the N- layer (in between the P+ layer and P layer) is called drift region. The thickness of N- layer determines the voltage blocking capability of the IGBT. The P-layer is known as the body region of the IGBT and the body region serves to accommodate depletion of junction J2. Fig. 1 Structure of IGBT Fig. 2 Symbol of IGBT When collector is made positive with respect to the emitter, the IGBT is forward biased. When voltage is not applied between gate and",
+      "procedure": [
+        "Output Characteristics of Insulated Gate Bipolar Transistor (IGBT)",
+        "Transfer Characteristics of Insulated Gate Bipolar Transistor (IGBT)"
+      ],
+      "simulationUrl": "",
+      "summary": "Electrical Engineering Power Electronics Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT) To study the voltage current characteristics of insulated gate bipolar transistor (IGBT).",
+      "downloadedAt": "2026-12-12T07:56:46.812Z"
     },
     {
       "id": "ee-power-electronics-lab-new__2",
       "name": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/single-half-silicon/",
       "extractedTitle": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
-      "summary": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
-      "downloadedAt": "2026-12-12T07:26:19.271Z"
+      "aim": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To Study Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load.",
+      "theory": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction Single Phase Half Wave Controlled Rectifier is a rectifier circuit which converts AC input into DC output only for positive half cycle of the AC input supply. The word “controlled” means that, we can change the starting point of load current by controlling the firing angle of SCR, the SCR turn ON at certain point of time when it is forward biased. A Single Phase Half Wave Controlled Rectifier circuit consists of SCR / thyristor, an AC voltage source and load. The load may be purely resistive, Inductive or a combination of resistance and inductance. Following points must be kept in mind while discussing controlled rectifier: The necessary condition for turn ON of SCR is that, it should be forward biased and gate signal must be applied. In other words, an SCR will only get turned ON when it is forward biased and fired or gated. SCR will only turn off when current through it reaches below holding current and reverse voltage is applied for a time period more than the SCR turn off time. 1. Single Phase Half Wave Controlled Rectifier with Resistive Load A logarithmic amplifier is an electronic circuit that produces an output that is proportional to the logarithm of the applied input. An op-amp based logarithmic amplifier produces a voltage at the output, which is proportional to the logarithm of the voltage applied to the resistor connected to its inverting terminal. The circuit diagram of op-amp based logarithmic amplifier is shown in figure 1. Fig. 1 Single Phase Half Wave Controlled Rectifier Circuit with R load The circuit is energized",
+      "procedure": [
+        "Single Phase Half Wave SCR with R Load",
+        "Single Phase Half Wave SCR with RL Load",
+        "Single Phase Half Wave SCR with RLE Load"
+      ],
+      "simulationUrl": "",
+      "summary": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To Study Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load.",
+      "downloadedAt": "2026-12-12T07:56:46.814Z"
     },
     {
       "id": "ee-power-electronics-lab-new__3",
       "name": "Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/single-full-silicon/",
       "extractedTitle": "Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
-      "summary": "Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
-      "downloadedAt": "2026-12-12T07:26:19.545Z"
+      "aim": "Electrical Engineering Power Electronics Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To Study Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load.",
+      "theory": "Electrical Engineering Power Electronics Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction A controlled rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC). It consists of power electronic devices, typically thyristors or silicon-controlled rectifiers (SCRs), which are controlled to switch the flow of current in a desired manner. The main function of a controlled rectifier is to control the magnitude and polarity of the output DC voltage. It is commonly used in various applications where precise control over the rectification process is required such as power supplies, motor drives, battery chargers, and voltage regulators. The controlled rectifier operates by using a triggering mechanism to turn on the thyristors at specific points in the AC waveform. Once the thyristors are triggered, they conduct current until the AC voltage crosses zero or until the thyristor is turned off. By controlling the timing of thyristor firing, the rectifier can vary the average DC voltage output. Single Phase Full Wave Controlled Bridge Rectifier A single-phase controlled bridge rectifier converts alternating current (AC) input into a direct current (DC) output using a bridge configuration of thyristors (SCRs). It provides full-wave rectification and allows for control over the output voltage. Here's how a single-phase controlled bridge rectifier works: 1. Bridge Configuration: The bridge rectifier consists of four thyristors connected in a bridge configuration, along with a load resistor and a DC output terminal. The AC input voltage is connected across the two opposite corners of the bridge,",
+      "procedure": [
+        "Single Phase Full Wave SCR with R Load",
+        "Single Phase Full Wave SCR with RL Load",
+        "Single Phase Full Wave SCR with RLE Load"
+      ],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/single-full-silicon/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To Study Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load.",
+      "downloadedAt": "2026-12-12T07:56:44.948Z"
     },
     {
       "id": "ee-power-electronics-lab-new__4",
       "name": "Three Phase Half Wave Silicon Controlled Rectifier with R Load & RL Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/three-half-silicon/",
       "extractedTitle": "Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load",
-      "summary": "Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load",
-      "downloadedAt": "2026-12-12T07:26:19.055Z"
+      "aim": "Electrical Engineering Power Electronics Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load To study the three phase half wave silicon controlled rectifier with R load and RL load.",
+      "theory": "Electrical Engineering Power Electronics Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load Introduction A three-phase half-wave controlled rectifier is an electrical circuit used for converting alternating current (AC) into direct current (DC) by controlling the flow of current through a load. It is called a half-wave rectifier because it rectifies only one half of the input waveform. Here's an explanation of the working principle of a three-phase half-wave controlled rectifier: Input: The rectifier is connected to a three-phase AC power source. The AC voltage waveform consists of three phases: phase A, phase B, and phase C. Rectification: Each phase of the AC source is connected to a thyristor, forming a thyristor bridge. The diodes allow current flow in one direction and block it in the other direction. When the input voltage is positive in one phase, the corresponding thyristor conducts provided that gate trigger is given, allowing current to flow through the load connected to the output side of the bridge. Control: In a controlled rectifier, the current flow through the thyristor (also known as a silicon-controlled rectifier or SCR). The thyristor acts as a switch that can be turned on or off depending on the control signal applied to its gate. Triggering: To control the rectification process, the thyristors are triggered at specific points in the input waveform. Triggering is achieved by applying a pulse signal to the gate of the thyristor at the desired firing angle. The firing angle determines the portion of the input waveform during which the thyristor conducts current. Conduction: Once triggered, the thyristor turns on and allows current",
+      "procedure": [
+        "Three Phase Half Wave SCR with R Load",
+        "Three Phase Half Wave SCR with RL Load"
+      ],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-half-silicon/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load To study the three phase half wave silicon controlled rectifier with R load and RL load.",
+      "downloadedAt": "2026-12-12T07:56:46.421Z"
     },
     {
       "id": "ee-power-electronics-lab-new__5",
       "name": "Three Phase Full Wave Silicon Controlled Rectifier with R Load & RL Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/three-full-silicon/",
       "extractedTitle": "Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
-      "summary": "Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
-      "downloadedAt": "2026-12-12T07:26:19.062Z"
+      "aim": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To study the three phase full wave silicon controlled rectifier with R load, RL load and RLE load.",
+      "theory": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction A controlled rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC). It consists of power electronic devices, typically thyristors or silicon-controlled rectifiers (SCRs), which are controlled to switch the flow of current in a desired manner. The main function of a controlled rectifier is to control the magnitude and polarity of the output DC voltage. It is commonly used in various applications where precise control over the rectification process is required such as power supplies, motor drives, battery chargers, and voltage regulators. The controlled rectifier operates by using a triggering mechanism to turn on the thyristors at specific points in the AC waveform. Once the thyristors are triggered, they conduct current until the AC voltage crosses zero or until the thyristor is turned off. By controlling the timing of thyristor firing, the rectifier can vary the average DC output voltage. Three Phase Full Wave Controlled Bridge Rectifier Fig. 1 Three Phase Full Wave Silicon Controlled Rectifier A three-phase full-wave controlled rectifier, also known as a three-phase thyristor rectifier or six-pulse rectifier, is a type of rectifier circuit used to convert alternating current (AC) into direct current (DC). It utilizes six thyristors (also known as silicon-controlled rectifiers or SCR) to control the flow of current. Here's how a three-phase controlled rectifier works: Kirchhoff’s voltage law around any path shows that only one thyristor in the top half of the bridge may conduct at one time",
+      "procedure": [
+        "Three Phase Full Wave SCR with R Load",
+        "Three Phase Full Wave SCR with RL Load",
+        "Three Phase Full Wave SCR with RLE Load"
+      ],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-full-silicon/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To study the three phase full wave silicon controlled rectifier with R load, RL load and RLE load.",
+      "downloadedAt": "2026-12-12T07:56:44.654Z"
     },
     {
       "id": "ee-power-electronics-lab-new__6",
       "name": "Single Phase Full Wave Mid-Point Converter with R Load & RL Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/single-wave-mid/",
       "extractedTitle": "Single Phase Full Wave Mid-point Converter with R Load and RL Load",
-      "summary": "Single Phase Full Wave Mid-point Converter with R Load and RL Load",
-      "downloadedAt": "2026-12-12T07:26:19.291Z"
+      "aim": "Electrical Engineering Power Electronics Single Phase Full Wave Mid-point Converter with R Load and RL Load To study the single phase full wave mid-point converter with R load and RL load.",
+      "theory": "Electrical Engineering Power Electronics Single Phase Full Wave Mid-point Converter with R Load and RL Load Introduction A full-wave controlled mid-point converter is a power electronics circuit that is used to convert alternating current (AC) input voltage to a desired output voltage level. It is called a mid-point converter because it operates with a mid-point voltage, which is typically half of the input voltage. The full-wave controlled mid-point converter consists of a bridge rectifier, a center-tapped transformer and two thyristors (SCRs). The bridge rectifier is connected to the AC input voltage source, and its output is connected to the center-tapped transformer. The center tap of the transformer is connected to the ground or reference potential. The operation of the full-wave controlled mid-point converter can be divided into two modes: positive half-cycle mode and negative half-cycle mode. During the positive half-cycle mode: The thyristor connected to the positive terminal of the bridge rectifier is triggered and conducts current. This allows the positive half-cycle of the AC voltage to flow through the transformer. The mid-point voltage, which is half of the input voltage, is developed across the center tap of the transformer and is available for use. During the negative half-cycle mode: The thyristor connected to the negative terminal of the bridge rectifier is triggered and conducts current. This allows the negative half-cycle of the AC voltage to flow through the transformer. The same mid-point voltage is developed across the center tap of the transformer and is available for use. By controlling the triggering angles of the thyristors, the output voltage",
+      "procedure": [
+        "Single Phase Full Wave Mid-Point Converter with R Load",
+        "Single Phase Full Wave Mid-Point Converter with RL Load"
+      ],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/single-wave-mid/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Single Phase Full Wave Mid-point Converter with R Load and RL Load To study the single phase full wave mid-point converter with R load and RL load.",
+      "downloadedAt": "2026-12-12T07:56:44.922Z"
     },
     {
       "id": "ee-power-electronics-lab-new__7",
       "name": "Step-up Chopper with R Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/step-up-chopper/",
       "extractedTitle": "Step-up Chopper with R Load",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:19.120Z"
+      "aim": "Electrical Engineering Power Electronics Step-up Chopper with R Load To Study the Step-up Chopper with R Load.",
+      "theory": "Electrical Engineering Power Electronics Step-up Chopper with R Load Introduction A step-up chopper, also known as a boost chopper, is a type of DC-DC converter used to increase the output voltage of a DC source. It is commonly employed in various power electronic applications to boost the voltage level efficiently and is considered the counterpart of the step-down chopper, which reduces the output voltage.The step-up chopper operates based on the principle of energy storage and transfer. It includes a switch (usually a semiconductor device such as a MOSFET or IGBT), an inductor, a diode, and a capacitor. Fig. 1 Circuit diagram of Step-up chopper Working Principle of Step-up Chopper To understand the working principle, let us first have a look at an equivalent circuit diagram of step-up chopper. This is shown in Fig. 2. Chopper is shown as a switch CH. During the ON time of the switch, the inductor current increases, and energy is stored in the inductor. When the switch is turned OFF, the inductor releases the stored energy, and the output voltage is boosted through the diode and capacitor. We will understand the working of this chopper in two steps: Switch ON period and Switch OFF period of chopper. Switch ON Period: When chopper (CH) is switched ON, the current will flow through the closed path formed by supply source V s , inductor L and chopper CH. During this period, no current will flow through the load. Only source current i s will flow and the value of load current i o will be ZERO during the ON period. This case is depicted in figure below. Fig. 2 Equivalent circuit of Step-up Chopper during the T ON During the TON period, energy is stored in the inductor L.",
+      "procedure": [],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/step-up-chopper/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Step-up Chopper with R Load To Study the Step-up Chopper with R Load.",
+      "downloadedAt": "2026-12-12T07:56:45.508Z"
     },
     {
       "id": "ee-power-electronics-lab-new__8",
       "name": "Step-down Chopper with R Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/step-down-chopper/",
       "extractedTitle": "Step-down Chopper with R Load",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:19.140Z"
+      "aim": "Electrical Engineering Power Electronics Step-down Chopper with R Load To Study the Step-down Chopper with R Load.",
+      "theory": "Electrical Engineering Power Electronics Step-down Chopper with R Load Introduction A Step-down Chopper, also known as a Buck Chopper, is an electronic circuit used to control the output voltage of a DC power source to a lower level. It is commonly used in applications where a variable or reduced DC voltage is required, such as in battery charging systems, voltage regulators, or motor speed control. The basic working principle of a Step-down Chopper involves the periodic switching of a semiconductor switch (usually a transistor) to control the output voltage. The chopper operates in a time-varying ON-OFF mode, where the switch turns ON and OFF repeatedly at a certain frequency. Fig. 1 Circuit diagram of Step-down chopper Working Principle of Step-down Chopper To understand the working principle, let us first have a look at an equivalent circuit diagram of step-down chopper. This is shown in Fig. 1. The chopper is shown within a dotted line and assumed to be a switch. This circuit consists of inductor L, a free-wheeling diode, chopper CH, Source and Load. Fixed DC input voltage Vs is applied and our aim is to get the variable DC output voltage which is a function of chopper. To get the variable DC voltage, we will switch ON and OFF the chopper CH at some frequency called the chopping frequency (f). When Chopper CH is switched ON: When CH is switched ON, the source is directly connected to load and hence the output voltage V o becomes equal to V s . The time period for which chopper is kept ON is called ON Time of chopper and represented by T ON . Thus, V o will be equal to V s for time T ON . The waveform of output voltage and time is shown in figure below. Fig. 2 The",
+      "procedure": [],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/step-down-chopper/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Step-down Chopper with R Load To Study the Step-down Chopper with R Load.",
+      "downloadedAt": "2026-12-12T07:56:44.718Z"
     },
     {
       "id": "ee-power-electronics-lab-new__9",
       "name": "Bipolar PWM Single Phase Inverter with RL Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/bipolar-pwm/",
       "extractedTitle": "Bipolar PWM Single Phase Inverter with RL Load",
-      "summary": "Bipolar PWM Single Phase Inverter with RL Load",
-      "downloadedAt": "2026-12-12T07:26:19.055Z"
+      "aim": "Electrical Engineering Power Electronics Bipolar PWM Single Phase Inverter with RL Load To Study Bipolar PWM Single Phase Inverter with RL Load.",
+      "theory": "Electrical Engineering Power Electronics Bipolar PWM Single Phase Inverter with RL Load Introduction A bipolar PWM single-phase inverter is a type of power electronic device used to convert DC (direct current) power into AC (alternating current) power with a single-phase output. It utilizes a pulse width modulation (PWM) technique to control the switching of power semiconductor devices, typically insulated gate bipolar transistors (IGBTs) or MOSFETs (Metal-Oxide-Semiconductor Field-Effect Transistors). Fig. 1 Bipolar PWM inverter circuit The bipolar PWM inverter produces an AC output waveform by switching the DC input voltage between positive and negative polarities. It generates the desired AC output voltage by varying the width of the pulses while maintaining a fixed frequency. By adjusting the pulse width, the inverter can regulate the amplitude of the output voltage, the operation of a bipolar PWM single-phase inverter involves dividing the input DC voltage into several voltage levels and then applying suitable pulse width modulation techniques to obtain the desired AC output waveform. This is achieved by comparing a reference sinusoidal waveform with a triangular waveform generated by a carrier signal. The inverter generates the necessary pulses to approximate the reference waveform based on the comparison. Pulse-Width Modulated Inverters PWM Inverter uses PWM (Pulse Width Modulation) technique to control the output voltage of the inverter, this is done to fulfill the AC load requirements. In PWM inverter the controlled output is obtained by adjusting the ON and OFF period of the inverter components. Pulse-width modulation is used in inverters for the purpose of",
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Electrical Engineering Power Electronics Bipolar PWM Single Phase Inverter with RL Load To Study Bipolar PWM Single Phase Inverter with RL Load.",
+      "downloadedAt": "2026-12-12T07:56:46.877Z"
     },
     {
       "id": "ee-power-electronics-lab-new__10",
       "name": "Unipolar PWM Single Phase Inverter with RL Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/unipolar-pwm/",
       "extractedTitle": "Unipolar PWM Single Phase Inverter with RL Load",
-      "summary": "Unipolar PWM Single Phase Inverter with RL Load",
-      "downloadedAt": "2026-12-12T07:26:19.081Z"
+      "aim": "Electrical Engineering Power Electronics Unipolar PWM Single Phase Inverter with RL Load To Study Unipolar PWM Single Phase Inverter with RL Load.",
+      "theory": "Electrical Engineering Power Electronics Unipolar PWM Single Phase Inverter with RL Load Introduction SPWM or sinusoidal pulse width modulation is widely used in power electronics to initialize the power so that a sequence of voltage pulses can be generated by the on and off of the power switches. SPWM techniques are characterized by constant amplitude pulses with different duty cycle for each period. The width of these pulses are modulated to obtain inverter output voltage control and to reduce its harmonic content. Pulse-width modulation (PWM) is a method for reducing the overall harmonic distortion of load current. In general, a PWM inverter output with some filtering can more readily meet THD requirements than a square wave switching system. The unfiltered PWM output will have a reasonably large THD, but the harmonics will be at considerably higher frequencies than for a square wave, making filtering simpler. With PWM, the modulating waveforms can be used to alter the output voltage's amplitude. PWM has two key advantages: it requires fewer filters to reduce harmonics and lets you alter the output voltage's amplitude. The switches control circuits will need to be more intricate, and switching more frequently will result in higher losses. The reference signal, also known as a modulating or control signal, in this case a sinusoidal, and the carrier signal, a triangular wave that regulates the switching frequency, are needed to control the switches for sinusoidal PWM output. Fig. 1 Unipolar PWM Single Phase Inverter In a unipolar switching scheme for pulse-width modulation, the output is switched either from high to zero or from low to zero, rather than between high and",
+      "procedure": [],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/unipolar-pwm/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Unipolar PWM Single Phase Inverter with RL Load To Study Unipolar PWM Single Phase Inverter with RL Load.",
+      "downloadedAt": "2026-12-12T07:56:44.800Z"
     },
     {
       "id": "ee-power-electronics-lab-new__11",
       "name": "Three-Phase Voltage Source Inverter With 120° & 180° Conduction Mode",
       "url": "https://pe-iitr.vlabs.ac.in/exp/three-phase-conduction/",
-      "extractedTitle": "Three Phase VSI with 120° and 180° Conduction Mode",
-      "summary": "Three Phase VSI with 120° and 180° Conduction Mode",
-      "downloadedAt": "2026-12-12T07:26:19.076Z"
+      "extractedTitle": "Three-Phase Voltage Source Inverter With 120° & 180° Conduction Mode",
+      "aim": "Electrical Engineering Power Electronics Three Phase VSI with 120° and 180° Conduction Mode Introduction A three-phase inverter is a type of power electronic device that converts DC (Direct Current) power into AC (Alternating Current) power with three phases. It is widely used in various applications such as motor drives, renewable energy systems, and power transmission. The main function of a three-phase inverter is to control the switching of power electronic devices, typically transistors or IGBTs (Insulated Gate Bipolar Transistors), to generate three-phase AC output voltage. The three-phase inverter consists of six switches, typically ar",
+      "theory": "Electrical Engineering Power Electronics Three Phase VSI with 120° and 180° Conduction Mode Introduction A three-phase inverter is a type of power electronic device that converts DC (Direct Current) power into AC (Alternating Current) power with three phases. It is widely used in various applications such as motor drives, renewable energy systems, and power transmission. The main function of a three-phase inverter is to control the switching of power electronic devices, typically transistors or IGBTs (Insulated Gate Bipolar Transistors), to generate three-phase AC output voltage. The three-phase inverter consists of six switches, typically arranged in a bridge configuration, and each phase is connected to a load as shown in Figure 1. The switching patterns and timing of the switches determine the shape, magnitude, and frequency of the output voltage. Fig. 1 Three Phase Inverter Circuit (a) Thyristor (b) IGBTs 1. Three Phase 180° Mode Voltage Source Inverter In this conduction mode of three phase inverter, each thyristor conducts for 180°. Thyristor pair in each arm i.e. (T1, T4), (T3, T6) and (T5, T2) are turned on with a time interval of 180°. It means that T1 remains on for 180° and T4 conducts for the next 180° of a cycle. Thyristors in the upper group i.e., (T1, T3 & T5) conducts at an interval of 120°. It implies that if T1 is fired at ωt = 0° then T3 will be fired at 120° and T5 at 240°. Same is also true for lower group thyristors i.e., (T4, T6 & T2). On the basis of the above mentioned firing scheme, Below is a figure showing the conduction periods of various thyristors in a three-phase inverter. Fig. 2 Conduction periods of various thyristors in 180° conduction",
+      "procedure": [],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-phase-conduction/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Three Phase VSI with 120° and 180° Conduction Mode Introduction A three-phase inverter is a type of power electronic device that converts DC (Direct Current) power into AC (Alternating Current) power with three phases. It is widely used in various applications such as motor drives, renewable energy systems, and power transmission. The main function of a three-phase inverter is to control the switching of power electronic devices, typically transistors or IGBTs (Insulated Gate Bipolar Transistors), to generate three-phase AC output voltage. The three-phase inverter consists of six switches, typically ar",
+      "downloadedAt": "2026-12-12T07:56:46.990Z"
     },
     {
       "id": "ee-power-electronics-lab-new__12",
       "name": "Three-Phase Voltage Source Inverter with SPWM",
       "url": "https://pe-iitr.vlabs.ac.in/exp/three-phase-spwm/",
       "extractedTitle": "Three Phase Voltage Source Inverter with SPWM",
-      "summary": "Three Phase Voltage Source Inverter with SPWM",
-      "downloadedAt": "2026-12-12T07:26:19.102Z"
+      "aim": "Electrical Engineering Power Electronics Three Phase Voltage Source Inverter with SPWM To Study the three phase voltage source inverter with Sinusoidal Pulse Width Modulation.",
+      "theory": "Electrical Engineering Power Electronics Three Phase Voltage Source Inverter with SPWM Introduction A three-phase Voltage Source Inverter (VSI) with SPWM (Sinusoidal Pulse Width Modulation) is a type of inverter that converts DC voltage into three-phase AC voltage with sinusoidal waveforms. It works by varying the pulse width of a high-frequency carrier signal according to the instantaneous amplitude of a reference sinusoidal waveform. In a 3-phase inverter, three separate SPWM signals are generated for each phase, By comparing a high-frequency triangular waveform with three sinusoidal reference waveforms (one for each phase) to determine the pulse widths of the inverter's switching devices. Fig. 1 Three Phase Voltage Source Inverter with SPWM It is widely used in various applications, including motor drives, renewable energy systems, and grid-tied applications. The SPWM technique ensures that the output voltage closely follows the shape of the desired sinusoidal waveform. Sinusoidal Pulse Width Modulation Technique A three-phase VSI consists of six power semiconductor switches, typically insulated-gate bipolar transistors (IGBTs) or power MOSFETs, arranged in an H-bridge configuration. The switches are grouped into three pairs, each controlling one phase of the output voltage (Va, Vb, and Vc). To generate the desired three-phase sinusoidal output, three reference sinusoidal waveforms (Vra, Vrb, and Vrc) are generated. These reference waveforms have a fixed frequency (ω) and amplitude (V m ) and are phase-shifted by 120 degrees relative to each other. The reference waveform for each phase is given by: V ra(t) = V m * sin(ωt) V rb(t) = V m * sin(ωt - 2π/3) V rc(t) = V m *",
+      "procedure": [],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-phase-spwm/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Three Phase Voltage Source Inverter with SPWM To Study the three phase voltage source inverter with Sinusoidal Pulse Width Modulation.",
+      "downloadedAt": "2026-12-12T07:56:44.787Z"
     },
     {
       "id": "ee-power-electronics-lab-new__13",
       "name": "Single Phase semi-converter with R Load, RL Load & RLE Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/single-semi-converter/",
       "extractedTitle": "Single Phase Semi-Converter with R Load, RL Load and RLE Load",
-      "summary": "Single Phase Semi-Converter with R Load, RL Load and RLE Load",
-      "downloadedAt": "2026-12-12T07:26:19.079Z"
+      "aim": "Electrical Engineering Power Electronics Single Phase Semi-Converter with R Load, RL Load and RLE Load To study the single phase semi-converter with R load, RL load and RLE load.",
+      "theory": "Electrical Engineering Power Electronics Single Phase Semi-Converter with R Load, RL Load and RLE Load Introduction Single phase fully controlled bridge converters are two quadrant converters having unidirectional current with both positive and negative voltage polarity. Thus they can be operated either as a controlled rectifier or an inverter. But for some applications that do not utilize the inverter mode operation, a fully controlled converter with four thyristors and their associated control and gate drive circuit makes the system unnecessarily complicated. In such situations, two of the thyristors of a single phase fully controlled converter has to be replaced by diodes. The resulting converters are called single phase semi-converter or single phase half controlled converters. Semi-convertors quadrant converters having one polarity of voltage and current at the DC terminals. 1. Single Phase Semi-Converter - R Load Fig. 1 Single Phase Semi-converter with R Load Fig. 2 Waveforms of Single Phase Semi-converter with R Load In the figure, shows the circuit diagram of single phase semiconverter bridge rectifier with R load. In this rectifier two SCRs and two diodes are connected in symmetrical configuration. The operation of this converter mainly consists of three modes: Mode 1: (α to π) During positive half-cycle of AC input voltage, thyristor T 1 diode D 1 conduct and thyristor T 1 is fired at ωt = α. Therefore the average output voltage is equal to the instantaneous supply voltage and load current flows through T 1 , R, D 1 and back supply again. Mode 2: (π to π + α) At instant ωt = π, the supply goes through zero and after π supply voltage reverses its polarity. Due",
+      "procedure": [
+        "Single Phase Semi-Converter with R Load",
+        "Single Phase Semi-Converter with RL Load",
+        "STEP 1: Drag and drop the components in the workspace to create the circuit. Nos of required components: AC Source – 1, Thyristor – 2, Gate Pulse – 2, Diode - 3, Resistor - 1 Inductor - 1, Ammeter – 2, Voltmeter – 6, Ground - 2",
+        "Single Phase Semi-Converter with RLE Load"
+      ],
+      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/single-semi-converter/simulation/index.html",
+      "summary": "Electrical Engineering Power Electronics Single Phase Semi-Converter with R Load, RL Load and RLE Load To study the single phase semi-converter with R load, RL load and RLE load.",
+      "downloadedAt": "2026-12-12T07:56:45.049Z"
     }
   ]
 }

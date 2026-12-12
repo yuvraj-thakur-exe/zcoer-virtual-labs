@@ -8,96 +8,238 @@
       "name": "Writing and reading sequence data in R",
       "url": "https://bds-au.vlabs.ac.in/exp/sequence-data-r/",
       "extractedTitle": "Writing and Reading Sequence Data in R",
-      "summary": "Writing and Reading Sequence Data in R To teach R as a general programming language, rather than to focus on issues specific to computational biology. To teach users how to read and write data sequence using R programming. Users will be able to read and write any kind of sequence files in CSV format. To briefly introduce the use of R in data manipulation, statistics and graphical representations. To explore application of R software environment by statisticians and data miners for developing statistical software and data analysis.",
-      "downloadedAt": "2026-12-12T07:26:30.020Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Writing and Reading Sequence Data in R To teach R as a general programming language, rather than to focus on issues specific to computational biology. To teach users how to read and write data sequence using R programming. Users will be able to read and write any kind of sequence files in CSV format. To briefly introduce the use of R in data manipulation, statistics and graphical representations. To explore application of R software environment by statisticians and data miners for developing statistical software and data analysis.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Writing and Reading Sequence Data in R Introduction to R With the technological innovations that revolutionized biology, bioinformatics has become a scientific disciple in the last few decades. Popular programming languages such as Java and Python were the choice of programmers for working in bioinformatics and computational biology. R is a simple programming language, and a free software environment meant for statistical analyses such as linear and nonlinear modelling, time-series analysis, classification, clustering and for computing and other graphical representations. R was created by Ross Ihaka and Robert Gentleman at the University of Auckland, New Zealand, similar in nature to the S statistical environment developed at Bell Laboratories ( http://www.r-project.org/about.html ) and is currently developed and maintained by R-core developers in computational disciplines. It has been widely used by bioinformaticians, software programmers, statisticians and data miners for exploring the aspects of computational biology, functional genomics, dynamical systems, statistical genetics, and network biology. It is a free software, with GNU General Public License, and is now used in many areas of scientific computation. The main feature of R is, it allows rapid development of ideas with object-oriented features for software development. The inbuilt functions are ideal for statistical simulations an the code provided by others are shared easily. High quality graphical output for modelling and analysis is also a core feature of using R in biological scenario. R has also the ability to",
+      "procedure": [
+        "A default.CSV/FASTA file is available on the R platform.",
+        "User can choose their required sequence and can load the sequence.fasta file/sequence.csv file into the platform",
+        "Follow the code in the command window: dnaseq <- read.csv(\"sequence.fasta\") dnaseq write.csv(dnaseq,\"outputseq.fasta\")"
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/sequence-data-r/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Writing and Reading Sequence Data in R To teach R as a general programming language, rather than to focus on issues specific to computational biology. To teach users how to read and write data sequence using R programming. Users will be able to read and write any kind of sequence files in CSV format. To briefly introduce the use of R in data manipulation, statistics and graphical representations. To explore application of R software environment by statisticians and data miners for developing statistical software and data analysis.",
+      "downloadedAt": "2026-12-12T07:57:09.840Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__2",
       "name": "Guanine-Cytosine content analysis and basics of DNA sequence statistics",
       "url": "https://bds-au.vlabs.ac.in/exp/dna-sequence-statistics/",
       "extractedTitle": "Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics",
-      "summary": "Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics • To find guanine-cytosine content in a DNA sequence using R programming.",
-      "downloadedAt": "2026-12-12T07:26:30.018Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics • To find guanine-cytosine content in a DNA sequence using R programming.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics DNA sequences are the blueprint of genetic information consists of two strands that are complementary to each other and the strands are made of up four bases: adenine (A), cytosine (C), guanine (G), and thymine (T). Interesting feature of DNA is complementarity between nitrogen bases. Adenine always pairs with thymine to form a base pair with 2 hydrogen bonds (A=T), while Guanine pairs with the complementary Cytosine to form a base pair with three hydrogen bonds (G ≡ C). In a double stranded DNA, the frequency of Adenine and guanine on a single strand is approximately similar to Thymine and Cytosine on the same strand. In this way, DNA double strands are formed in accordance with the principle of complementarity. Due to the hydrogen bonding property, A and T forms the weakest bond and G and C forms the strongest bond. These interactions are important in providing thermal stability in higher order structures of DNA and RNA transcripts. Research community has been widely interested in studying the GC % (Total percentage of GC) of sequence for understanding the statistical significance of a DNA sequence. Studies indicated that genomic base composition (GC content) affect genome functioning and species ecology. GC % is specific feature for specific organisms. Bacteriophage viruses have low GC content as it require rapid denaturation for inserting genome of the bacteria. For thermophilic bacteria, GC content is high to keep their genome stable at very high temperature based environmental condition. GC Content",
+      "procedure": [
+        "Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2 ) to install R in personal computer.",
+        "Install sequinR package. Follow the code install.packages('seqinr') library('seqinr')",
+        "Follow the code in the command window: library(\"seqinr\") seq1<-s2c(\"atgcttaaagctagctagggcatggcatggctaggctatggagactgactacg\") GC(seq1)",
+        "Click execute button for output.",
+        "Paste any DNA sequence in the textbox provided. Click on “ Find GC” button",
+        "GC ratio will be displayed in the GUI."
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/dna-sequence-statistics/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics • To find guanine-cytosine content in a DNA sequence using R programming.",
+      "downloadedAt": "2026-12-12T07:57:09.628Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__3",
       "name": "Pairwise sequence alignment of Protein or DNA sequences",
       "url": "https://bds-au.vlabs.ac.in/exp/pairwise-sequence-alignment/",
       "extractedTitle": "Pairwise sequence alignment of Protein or DNA sequences",
-      "summary": "Pairwise sequence alignment of Protein or DNA sequences To understand how to perform pairwise sequence alignment using R programming. To study the pairwise sequence similarity search of biological sequences using R. To study functional and evolutionary relationships between different DNA or protein sequences.",
-      "downloadedAt": "2026-12-12T07:26:30.043Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Pairwise sequence alignment of Protein or DNA sequences To understand how to perform pairwise sequence alignment using R programming. To study the pairwise sequence similarity search of biological sequences using R. To study functional and evolutionary relationships between different DNA or protein sequences.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Pairwise sequence alignment of Protein or DNA sequences Biological sequences refer to sequences of nucleotides or amino acids. Nucleic acids (DNA and RNA) are polymers composed of four nucleotide bases adenine (A), cytosine (C), guanine (G), and thymine (T) for DNA and Uracil (U) instead of Thymine in RNA. Proteins are polymers composed of sequences of twenty amino acids. Biological sequence analysis methods analyses DNA, RNA and protein sequences by comparing, aligning and indexing with other sequences which is crucial in bioinformatics research. In biology, sequence comparison is essential to understand the evolutionary relationship and prediction of protein structure and function. It forms the basis towards structural and functional analysis of a newly determined sequence. Sequence alignment rely on the fact that all living organisms have a hierarchical origin. In bioinformatics, a sequence alignment implies lining up of biological sequences for retrieving maximal identity level which explains the degree of sequence similarity. Homologous sequences are those which share a common ancestor, so that degree of similarity between two sequences determines the possibility of homology. Generally there are two types of alignment for biological sequences, local alignment, where only portions of the sequences are aligned and global alignments, where the entire length of the sequences are aligned. Examples of Global Alignment tools EMBOSS Needle, Needleman-Wunch Examples of Local alignment tools BLAST, EMBOSS Water, LALIGN Pairwise sequence alignment methods identify the best-matching",
+      "procedure": [
+        "• Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2 ) to install R in personal computer.",
+        "• Install the Biostrings package with the commands.",
+        "• Load the package",
+        "Procedure to Work Simulator",
+        "Follow the command on R platform"
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/pairwise-sequence-alignment/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Pairwise sequence alignment of Protein or DNA sequences To understand how to perform pairwise sequence alignment using R programming. To study the pairwise sequence similarity search of biological sequences using R. To study functional and evolutionary relationships between different DNA or protein sequences.",
+      "downloadedAt": "2026-12-12T07:57:09.855Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__4",
       "name": "DNA sequence analysis and determining DNA open reading frames",
       "url": "https://bds-au.vlabs.ac.in/exp/open-reading-frames/",
       "extractedTitle": "DNA sequence analysis and determining DNA open reading frames",
-      "summary": "DNA sequence analysis and determining DNA open reading frames • To understand how to determine Open Reading Frame (ORF) of a nucleotide sequence using R programming. • To analyze ORF for predicting the amino acids that might be producing during translation process. • To apply ORF mapping methods to find gene location in a DNA sequence.",
-      "downloadedAt": "2026-12-12T07:26:30.543Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab DNA sequence analysis and determining DNA open reading frames • To understand how to determine Open Reading Frame (ORF) of a nucleotide sequence using R programming. • To analyze ORF for predicting the amino acids that might be producing during translation process. • To apply ORF mapping methods to find gene location in a DNA sequence.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab DNA sequence analysis and determining DNA open reading frames DNA (Deoxyribonucleic acid) is the genetic material that contains all the genetic information in a living organisms. The information is stored as genetic codes using adenine (A), guanine (G), cytosine(C) and thymine (T). During the transcription process, DNA is transcribed to mRNA. Each of these base pairs will bond with a sugar and phosphate molecule to form a nucleotide. Three nucleotides that codes for a particular amino acid during translation is called as a codon. The region of a nucleotide that starts from an initiation codon and ends with a stop codon is called an Open Reading Frame(ORF). Proteins are formed from ORF. By analyzing the ORF we can predict the possible amino acids that might be produced during translation. The ORF finder is a program available at NCBI website. It identifies all ORF or possible protein coding region from six different reading frame. DNA (Deoxyribonucleic acid) is the genetic material that contains the genetic information for development and helps in maintaining all the functions in a living organisms.The information is stored as genetic codes using four different bases. They are adenine (A), guanine (G), cytosine(C) and thymine (T). In two strands of DNA, adenine always pair with thymine and guanine pair with cytosine. Each of these base pairs will bond with a sugar and phosphate molecule to form a nucleotide. The base pairing of DNA will result in a ladder shape structure of these strands which is called a double helix. RNA is differs from DNA only in 1 base pair i.e. in RNA it is",
+      "procedure": [
+        "Import “stringr” library to R workspace",
+        "Create function for finding Start and Stop codon",
+        "Define a vector with the sequences of potential start and stop codons",
+        "Find the number of occurrences of each type of potential start or stop codon",
+        "Find all occurrences of codon \"codon\" in sequence \"sequence\"",
+        "Find the start positions of all occurrences of \"codon\" in sequence \"sequence\"",
+        "Find the total number of potential start and stop codons in sequence \"sequence\"",
+        "Make a copy of vector \"codonpositions\" called \"positions\"",
+        "Make a vector \"types\" containing \"numoccurrences\" copies of \"codon\"",
+        "Add the vector \"codonpositions\" to the end of vector \"positions\":"
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/open-reading-frames/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab DNA sequence analysis and determining DNA open reading frames • To understand how to determine Open Reading Frame (ORF) of a nucleotide sequence using R programming. • To analyze ORF for predicting the amino acids that might be producing during translation process. • To apply ORF mapping methods to find gene location in a DNA sequence.",
+      "downloadedAt": "2026-12-12T07:57:09.626Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__5",
       "name": "Reading Fasta using SequinR",
       "url": "https://bds-au.vlabs.ac.in/exp/sequinr/",
       "extractedTitle": "Reading FASTA using SequinR",
-      "summary": "Basic understanding of sequence alignment in bioinformatics. To understand how to read FASTA sequence file using R programming with \"seqinr\" library.",
-      "downloadedAt": "2026-12-12T07:26:30.545Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Reading FASTA using SequinR Basic understanding of sequence alignment in bioinformatics. To understand how to read FASTA sequence file using R programming with \"seqinr\" library.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Reading FASTA using SequinR A major goal in computational sequence analysis is to identify sequence similarities for understanding the structural and functional conservation and evolutionary relationships among the biological sequences of interest. Sequence analysis has become an indispensible element in scientific analysis; on the DNA level it identifies the functional genes in a newly sequenced genome with existing sequence in database. It helps in predicting the location and function of protein- coding and transcription regulation regions in genomic DNA. On a protein level, it functions in generating reasonable hypothesis related to structural and functional properties of particular proteins. A biological sequence is a continuous molecule of nucleotides or amino acid residues. A typical DNA has four nucleotides, namely adenine (A), guanine (G), cytosine (C), and thymine (T), however in RNA sequence thymine is replaced by the nucleotide uracil (U) as complementary to adenine nucleotide. A protein sequence is composed of amino acids, which determines the physiochemical properties of proteins and different conformations in a three-dimensional space. A Sequence Alignment in bioinformatics helps in investigating similarities and differences existing at a sequence levels in poly-nucleic acids or protein structures. The algorithm works as dynamic programming approach dividing a given problem into smaller independent sub problems and finding the alignment more quantitatively by assigning scores. Sequence Alignment Methods Sequence alignment is a method for arranging a known sequence",
+      "procedure": [
+        "Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2) to install R in personal computer.",
+        "Install the SeqinR package.",
+        "To load “SeqinR” R package follow > library(\"seqinr\")",
+        "To write a sequence to a FASTA-format file in R, use “write.fasta()”function from the SeqinR R package.",
+        "Name the output file using the “file.out” argument (input).",
+        "Read FASTA format file into R using the read.fasta() function from the SeqinR R package.",
+        "If a user stored DEN-1 Dengue virus sequence in a vector dengueseq, for writing the sequence to a FASTA-format file called “den1.fasta” that contains the sequence labelled as “DEN-1”, follow write.fasta(names=\"DEN-1\", sequences=dengueseq, file.out=\"den1.fasta\").",
+        "To read this FASTA format file follow library(\"seqinr\") dengue <- read.fasta(file = \"den1.fasta\")",
+        "“den1.fasta” must be saved in the “My Documents” folder of the user’s PC. Procedure to work the simulator",
+        "A default FASTA file is available on the R platform.",
+        "User can choose their required sequence and can load the sequence.fasta file into the platform.",
+        "In case of sequence files other than FASTA file, user have to upload the file and rewrite the name sequence.fasta\" into filename.fasta format."
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/sequinr/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Reading FASTA using SequinR Basic understanding of sequence alignment in bioinformatics. To understand how to read FASTA sequence file using R programming with \"seqinr\" library.",
+      "downloadedAt": "2026-12-12T07:57:11.391Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__6",
       "name": "Querying NCBI database in R",
       "url": "https://bds-au.vlabs.ac.in/exp/querying-ncbi/",
       "extractedTitle": "Querying NCBI database in R",
-      "summary": "Basic understanding of the importance of NCBI in biological sciences. To understand how to retrieve sequence data from NCBI using R programming.",
-      "downloadedAt": "2026-12-12T07:26:30.038Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Querying NCBI database in R Basic understanding of the importance of NCBI in biological sciences. To understand how to retrieve sequence data from NCBI using R programming.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Querying NCBI database in R Introduction There has been an increasing demand in biological sciences for deep understanding of biological data that were generated by the human genome project and other sequencing projects. Bioinformatics, an interdisciplinary field provides tools for computational analysis and interpretation of biological data especially in modern medicine and biology. Using complex computer software programs, DNA and protein sequence data of specific organisms were retrieved and sorted for analysis and predictions by molecular biologists. Pharmaceutical companies were also relying on constant input from bioinformatics experts for acquisition and analysis of biological data for large scale analysis. Biological data from genome projects put forward the need of algorithm software programs for storing the biological data in a usable format. Many databases exist through internet for retrieving information such as DNA sequence of species, genetic mutations and polymorphisms and so on. Understanding biological databases using search engines provide repositories of gene data for identifying and analyzing genetic data for biomedical research. National Center for Biotechnology Information (NCBI) NCBI ( https://www.ncbi.nlm.nih.gov/ ) was developed by National Library of Medicine (NLM) at the National Institutes of Health in 1988 for the purpose of developing information systems for molecular biology. It is a comprehensive website that has databases relevant for biotechnology and biomedicine. It provides retrieval sources for the data in GenBank, a comprehensive database",
+      "procedure": [
+        "Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2 ) to install R in personal computer.",
+        "Install the SeqinR package.",
+        "To load “SeqinR” R package follow > library(\"seqinr\")",
+        "For retrieving a specific sequence with particular NCBI accession, use R function “getncbiseq()”.",
+        "Follow the code in the command window:",
+        "Click Execute Button for output."
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/querying-ncbi/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Querying NCBI database in R Basic understanding of the importance of NCBI in biological sciences. To understand how to retrieve sequence data from NCBI using R programming.",
+      "downloadedAt": "2026-12-12T07:57:09.916Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__7",
       "name": "UniProt Protein Sequence Retrieval in R",
       "url": "https://bds-au.vlabs.ac.in/exp/sequence-retrieval/",
       "extractedTitle": "UniProt Protein Sequence Retrieval in R",
-      "summary": "UniProt Protein Sequence Retrieval in R To understand basics of protein sequence databases. To understand how to retrieve sequence data from UniProt database using R programming",
-      "downloadedAt": "2026-12-12T07:26:30.054Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab UniProt Protein Sequence Retrieval in R To understand basics of protein sequence databases. To understand how to retrieve sequence data from UniProt database using R programming",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab UniProt Protein Sequence Retrieval in R Prediction of protein sequences y high-throughput genome sequencing expands the large-scale need of proteomics. There has been a need for understanding protein sequence repository and systematic analysis of protein annotation and standardization of protein data from the existing resources. It has been noted that new data types have been introduced with high-throughput technologies in proteomics and genomics for providing opportunities in biomedical sciences and life sciences domain. Identifying experimental characterizations of proteins and integrating the knowledge with annotation approaches were of keen interest in bioinformatics applications. Such data integration method provides diverse information from different resources providing a comprehensive overview of the protein data to the scientific community. In a broader sense, the ability for storing and interconnecting the available protein data information is noted as crucial in modern biological research applications. The Universal Protein Resource (UniProt) is freely accessible central resource that provides stable and comprehensive details on protein sequences and functional annotation. It is of primarily important in scientific community as the protein sequences were fully classified accurately with extensive cross-referencing and maximum querying interfaces thereby providing interconnection with information from pool of disparate resources. UniProt Consortium is formed in 2002, which is collaboration between European Bioinformatics Institute (EBI), the Protein Information Resource",
+      "procedure": [
+        "Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2 ) to install R in personal computer.",
+        "Install the SeqinR package.",
+        "To load “SeqinR” R package follow the commands",
+        "Procedure to work simulator",
+        "Follow the code in the command window:"
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/sequence-retrieval/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab UniProt Protein Sequence Retrieval in R To understand basics of protein sequence databases. To understand how to retrieve sequence data from UniProt database using R programming",
+      "downloadedAt": "2026-12-12T07:57:09.658Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__8",
       "name": "Gene finding: Finding Start and Stop codons using R",
       "url": "https://bds-au.vlabs.ac.in/exp/gene-finding/",
       "extractedTitle": "Gene finding: Finding Start and Stop codons using R",
-      "summary": "Gene finding: Finding Start and Stop codons using R • To understand basics of translation process • To understand basics of genetic codes in translation • To understand how to find start codon and stop codon from a nucleotide sequence using R programming.",
-      "downloadedAt": "2026-12-12T07:26:30.030Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Gene finding: Finding Start and Stop codons using R • To understand basics of translation process • To understand basics of genetic codes in translation • To understand how to find start codon and stop codon from a nucleotide sequence using R programming.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Gene finding: Finding Start and Stop codons using R Genes in prokaryotes and eukaryotes were composed of DNA molecule which is linearly arranged on chromosomes. Such genes encode protein molecules that work to carry out the necessary functions of the cell. Such protein-encoding genes specify different amino acids sequences, which are the building blocks of proteins. Replication of DNA, Transcription and Translation are the main processes that were used by cells for maintaining genetic information and for converting the genetic information encoded in the DNA to genetic products such as RNAs, proteins depending on the nature of the gene. Identifying sequence of events in the cells was a major milestone in molecular biology and genetics, thus contributing to central dogma of molecular biology. Process involving in central dogma are transcription and translation. Transcription is the transfer of genetic information in DNA to mRNA that happens in the nucleus of the cell. During transcription, an mRNA strand is made that complementary to DNA strand called gene, which can be easily be identified from the DNA sequence. A gene has three basic regions; promoter, coding sequence and terminator. Transcription involves three steps, initiation, elongation, and termination. During initiation step, enzyme RNA polymerase binds to promoter region of the gene. During this DNA strand unwind so that the enzyme can read the bases on the DNA strand. Enzymes make mRNA strand with a complementary base sequence. During elongation step, nucleotides are added to the complementary mRNA strand. During",
+      "procedure": [
+        "Define a vector with the sequences of potential start and stop codons",
+        "Find the number of occurrences of each type of potential start or stop codon",
+        "Find all occurrences of codon \"codon\" in sequence \"sequence\"",
+        "Find the start positions of all occurrences of \"codon\" in sequence \"sequence\"",
+        "Find the total number of potential start and stop codons in sequence \"sequence\"",
+        "Make a copy of vector \"codonpositions\" called \"positions\"",
+        "Make a vector \"types\" containing \"numoccurrences\" copies of \"codon\"",
+        "Add the vector \"codonpositions\" to the end of vector \"positions\":",
+        "Add the vector \"rep(codon, numoccurrences)\" to the end of vector \"types\":",
+        "Sort the vectors \"positions\" and \"types\" in order of position along the input sequence:"
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/gene-finding/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Gene finding: Finding Start and Stop codons using R • To understand basics of translation process • To understand basics of genetic codes in translation • To understand how to find start codon and stop codon from a nucleotide sequence using R programming.",
+      "downloadedAt": "2026-12-12T07:57:09.671Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__9",
       "name": "Retrieving a list of sequences from UniProt",
       "url": "https://bds-au.vlabs.ac.in/exp/uniprot/",
       "extractedTitle": "Retrieving a list of sequences from UniProt",
-      "summary": "Retrieving a list of sequences from UniProt • To understand how to retrieve protein sequence data from Uniprot database using R programming. • Identifying the functional and evolutionary relationships between the sequences of interest with Uniprot database",
-      "downloadedAt": "2026-12-12T07:26:30.031Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Retrieving a list of sequences from UniProt • To understand how to retrieve protein sequence data from Uniprot database using R programming. • Identifying the functional and evolutionary relationships between the sequences of interest with Uniprot database",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Retrieving a list of sequences from UniProt Understanding the functional properties of proteins was of specific interest in the field of biological sciences. With the advancements in the molecular biology and genomic arena, the genomes that were completely sequenced were increasing day by day. Research communities have been dwelling to identify specific proteins encoded by the genomes. Scientific information regarding the genomes and encoded protein list were updated in multiple locations and biological databases for ease of access to the biological community. UniProt (Universal Protein Resource) provides an up-to-date, comprehensive overview of protein information at a single site which can be accessed o the users using URL http://www.uniprot.org/ (Fig.1). It has been adapting with user community for data gathering and processing for protein information utilization. UniProt is a consortium of Swiss Institute of Bioinformatics (SIB), the European Bioinformatics Institute (EBI) and the Protein Information Resource (PIR). The key UniProt datasets for searching functionality of data of user’s interest includes UniProt Knowledgebase (UniProtKB), the UniProt Reference Clusters (UniRef), and the UniProt Archive (UniParc). Also set of proteins with completely sequenced genomes (Proteomes) were also provided for fulfilling the requisites of scientific community. UniProtKB, the central access point for extensive curated protein information provides functions of the selected protein, and the UniProtKB entries were available in Flat Text, XML and RDF/XML file formats. UniRef provides",
+      "procedure": [
+        "To retrieve sequence information of a list of proteins, user can enter the known accession number of proteins of interest in the search box. List the accession numbers of proteins with a space in between the accession numbers.",
+        "For example, in this simulator accession numbers of some proteins are given. Q9CD83, P06747, O56773, Q5VKP1).",
+        "Provide the sample accession numbers and click on Run button to execute simulation.",
+        "The result page displays information of list of proteins related to the query search.",
+        "User can try to run the simulator with other accession numbers Q14533, Q9BYR3, P26371, Q07627, Q3TTY5.",
+        "Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2 ) to install R in personal computer.",
+        "Install the SeqinR package.",
+        "To load “SeqinR” R package follow > library(\"seqinr\")",
+        "Click Execute Button for output."
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/uniprot/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Retrieving a list of sequences from UniProt • To understand how to retrieve protein sequence data from Uniprot database using R programming. • Identifying the functional and evolutionary relationships between the sequences of interest with Uniprot database",
+      "downloadedAt": "2026-12-12T07:57:09.711Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__10",
       "name": "Computing scoring matrices for amino acids and long pairwise alignment in R",
       "url": "https://bds-au.vlabs.ac.in/exp/long-pairwise-alignment/",
       "extractedTitle": "Computing scoring matrices for amino acids and long pairwise alignment in R",
-      "summary": "Computing scoring matrices for amino acids and long pairwise alignment in R To understand basics of pairwise sequence alignment using R programming. To create scoring matrices for amino acids for determining relative score made by matching pairs in a sequence alignment. To study functional, structural and evolutionary relationships between different aminoacids sequences with the aid of scoring matrices.",
-      "downloadedAt": "2026-12-12T07:26:30.039Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Computing scoring matrices for amino acids and long pairwise alignment in R To understand basics of pairwise sequence alignment using R programming. To create scoring matrices for amino acids for determining relative score made by matching pairs in a sequence alignment. To study functional, structural and evolutionary relationships between different aminoacids sequences with the aid of scoring matrices.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Computing scoring matrices for amino acids and long pairwise alignment in R Genome sequence analysis of several organisms and high throughput screening of X-ray structure analysis provided scientific information about structural and sequence information of several proteins which are applicable in understanding fundamentals of evolution theories and structure predictions. In a broader sense, sequence analysis is the simplest approach for discovering structural, functional and evolutionary relationships of proteins. Alignment-based approaches for comparing protein sequence included algorithm to produce alignments and amino acid substitution matrices for scoring aligned amino acid residues. A biological sequence alignment represents relationship between a pair of deoxyribonucleic acid (DNA) or protein sequences. It compares two or more sequences by finding series of individual patterns in the same order of sequences of interest. In global sequence alignment, the entire sequence (end to end) is aligned in the given query or target sequence. Sequences having approximately same length or quite similar sequences, which is closely related sequences were suitable for global alignment. This includes comparison of homologous genes or proteins with similar function. A general global alignment technique is Needleman – Wunsch algorithm. In local alignment, distantly related sequences were aligned to find out regions with highest similarity in sequences identify conserved regions. The Smith- Waterman algorithm is a general local alignment algorithm. Needleman-Wunsch and Smith-Waterman",
+      "procedure": [
+        "User can enter the sequence to be compared in respective “ Sequence 1 and Sequence 2” boxes.",
+        "Retrieve sequence data in FASTA format from NCBI. Consider examples,",
+        "Then click on Align Seq tab to run simulator.",
+        "The alignment score for the given aminoacid sequence matrix is given as output which indicates the relative score obtained by matching two characters in a sequence alignment.",
+        "User can also download simple file given in the GUI and follow Steps 1 and 2 to get output.",
+        "Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2 ) to install R in personal computer.",
+        "Install the SeqinR package.",
+        "To load “SeqinR” R package follow library(\"seqinr\")"
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/long-pairwise-alignment/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Computing scoring matrices for amino acids and long pairwise alignment in R To understand basics of pairwise sequence alignment using R programming. To create scoring matrices for amino acids for determining relative score made by matching pairs in a sequence alignment. To study functional, structural and evolutionary relationships between different aminoacids sequences with the aid of scoring matrices.",
+      "downloadedAt": "2026-12-12T07:57:09.685Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__11",
       "name": "Calculating genetic distances between protein sequences",
       "url": "https://bds-au.vlabs.ac.in/exp/protein-sequences/",
       "extractedTitle": "Calculating Genetic Distances between Protein Sequences",
-      "summary": "Calculating Genetic Distances between Protein Sequences • To learn multiple sequence alignment of protein sequences having similar length. • Identify functional and structural similarities, conserved sequence homologies and evolutionary relationships among different protein sequences. • To learn domain analysis, motif findings and phylogenetic reconstruction for identifying ancestral linkages.",
-      "downloadedAt": "2026-12-12T07:26:30.044Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Calculating Genetic Distances between Protein Sequences • To learn multiple sequence alignment of protein sequences having similar length. • Identify functional and structural similarities, conserved sequence homologies and evolutionary relationships among different protein sequences. • To learn domain analysis, motif findings and phylogenetic reconstruction for identifying ancestral linkages.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Calculating Genetic Distances between Protein Sequences Sequence alignment is most interesting active area in the field of bioinformatics. An important step in the analysis of nucleotide or amino acid sequence alignment is calculation of the genetic distances or evolutionary distances matrix between the pair sequences. It has been noted that evolutionary changes act of DNA sequence and the sequence changes happens in the time course. Two sequences deriving from a common ancestor independently evolve and diverge later, and the measure of this divergence is termed as genetic distance and plays many roles in sequence analysis in bioinformatics and molecular biology. Genetic distances is linearly proportional to the elapsed time and measures sequence similarity. Estimating evolutionary distances between biological sequences is important to construct phylogenetic tress and understanding gene and protein evolution strategies. Considering evolutionary tree for sequences, length of the branch denotes distances between the sequences (nodes) in the tree and it has been noted that genetic divergence provides evolutionary tree relating to particular sequences. There are various computational approaches available to predict structural and functional properties of biological sequence. Generally two types of sequence alignment were performed namely pairwise sequence alignment (PSA) and multiple sequence alignment (MSA). Pairwise alignment considers comparing two sequences at a time while multiple sequence alignment focuses on aligning more than two related sequences that considers multiple",
+      "procedure": [
+        "Consider three random protein sequences: Protein Sequence 1, Protein Sequence 2, Protein Sequence 3.",
+        "Click on run button to execute simulator.",
+        "Follow ( https://vlab.amrita.edu/index.php?sub=3&brch=311&sim=1835&cnt=2 ) to install R in personal computer.",
+        "Install the SeqinR package. Import “seqinr” library to R workspace",
+        "Create a function() for retrieving multiple sequence from database Function 1 create a list to store sequences connect to the database for each element in the array query the sequence and assign to a variable append the data into a list end close the connection return list end of fuction 1",
+        "Create a vector of sequences",
+        "Retrieve the sequences from the database",
+        "Write the sequences into a file",
+        "Align the sequence and assign to a variable in phylip format"
+      ],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/protein-sequences/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Calculating Genetic Distances between Protein Sequences • To learn multiple sequence alignment of protein sequences having similar length. • Identify functional and structural similarities, conserved sequence homologies and evolutionary relationships among different protein sequences. • To learn domain analysis, motif findings and phylogenetic reconstruction for identifying ancestral linkages.",
+      "downloadedAt": "2026-12-12T07:57:09.708Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__12",
       "name": "Differential expression analyses of RNA-seq",
       "url": "https://bds-au.vlabs.ac.in/exp/rna-seq/",
       "extractedTitle": "Virtual Labs",
-      "summary": "Differential expression analyses of RNA-seq • Understand basics of RNA sequencing. • Determining gene expression at different levels between conditions. • To detect and quantify non-protein-coding transcripts, slice isoforms, novel transcripts and sites of protein-RNA interactions.",
-      "downloadedAt": "2026-12-12T07:26:30.063Z"
+      "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Differential expression analyses of RNA-seq • Understand basics of RNA sequencing. • Determining gene expression at different levels between conditions. • To detect and quantify non-protein-coding transcripts, slice isoforms, novel transcripts and sites of protein-RNA interactions.",
+      "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Differential expression analyses of RNA-seq RNA-Seq is a recently developed approach to transcriptome profiling that uses deep-sequencing technologies. Studies using this method have already altered the view of the extent and complexity of eukaryotic transcriptomes. Differential expression analysis denotes the calculation of the normalised read count data and performing statistical analysis to discover quantitative changes in expression levels between experimental groups. The detection of gene expression changes (i.e., mRNA levels) between different cell populations and/or experimental conditions remains the most common application of RNA-seq; yet even for that highly popular application, widely accepted and adopted standards are lacking and the RNA-seq field is only slowly coming to terms about best practices for differential gene expression analysis amid a myriad of available software. In Bioinformatics a differential gene expression analysis includes the following steps • Processing of sequencing reads (including alignment) • Estimation of individual gene expression levels • Normalization • Identification of differentially expressed (DE) genes Recently, the development of novel high-throughput DNA sequencing methods has provided a new method for both mapping and quantifying transcriptomes. This method, termed RNA-Seq (RNA sequencing), has clear advantages over existing approaches and is expected to revolutionize the manner in which eukaryotic transcriptomes are analysed. RNA-Seq uses recently developed deep-sequencing technologies. In general, a population of RNA (total or",
+      "procedure": [],
+      "simulationUrl": "https://bds-au.vlabs.ac.in/exp/rna-seq/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Differential expression analyses of RNA-seq • Understand basics of RNA sequencing. • Determining gene expression at different levels between conditions. • To detect and quantify non-protein-coding transcripts, slice isoforms, novel transcripts and sites of protein-RNA interactions.",
+      "downloadedAt": "2026-12-12T07:57:09.752Z"
     }
   ]
 }

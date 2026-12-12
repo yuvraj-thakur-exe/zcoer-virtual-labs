@@ -7,65 +7,186 @@
       "id": "ece-analog-and-digital-electronics-lab-i-new__1",
       "name": "Familiarisation with General Bread Board",
       "url": "https://ade-iitr.vlabs.ac.in/exp/general-bread-board/",
-      "extractedTitle": "Familiarization with general bread board.",
-      "summary": "Familiarization with general bread board.",
-      "downloadedAt": "2026-12-12T07:24:54.630Z"
+      "extractedTitle": "Familiarisation with General Bread Board",
+      "aim": "",
+      "theory": "",
+      "procedure": [
+        "Click on “Click Here” in Simulation tab.",
+        "Read every slide carefully to know about Breadboard connections.",
+        "For next slide click on > button and for previous slide click on < button.",
+        "Connect +5 V and ground terminals of the power supply to different power rails of one side of breadboard.",
+        "Connect the power rails on both sides by using jumper wires.",
+        "Connect horizontal rows by using jumper wires.",
+        "Thus, top and bottom rail sets of power rails become active which is shown by blue colour. Now, all holes of two sets of power rails are ready to use.",
+        "As different components are placed over breadboard, all the holes which are internally connected become active and are shown in red colour.",
+        "Click on the Component button to place components on the table.",
+        "Make connections as per the circuit diagram or connection table.",
+        "All five holes in a vertical column are electrically connected; hence two legs of LED and resistance should be in different vertical columns.",
+        "Click on Check Connections button. If connections are right, click on ‘OK’ , then Simulation will become active."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/general-bread-board/simulation/index.html",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:56:33.623Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__2",
       "name": "Familiarization of ICs",
       "url": "https://ade-iitr.vlabs.ac.in/exp/familiarization-of-ics/",
-      "extractedTitle": "Familiarisation of ICs.",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:24:55.709Z"
+      "extractedTitle": "Familiarization of ICs",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. Introduction List of logic gate ICs used in simulation: • IC-7404 (NOT Gate) • IC-7432 (2-Input OR Gate) • IC-7408 (2-Input AND Gate) • IC-7400 (2-Input NAND Gate) • IC-7402 (2-Input NOR Gate) • IC-7486 (2-Input EX-OR Gate) • IC-74266 (2-Input EX-NOR Gate) • IC-7411 (3-Input AND Gate) • IC-74HC4075 (3-Input OR Gate) • IC-7410 (3-Input NAND Gate) • IC-7427 (3-Input NOR Gate) A gate may be regarded as a barrier which when closed prevents the passage of information but if opened allows the signals to pass through freely. Logic gates are the buildin",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. Introduction List of logic gate ICs used in simulation: • IC-7404 (NOT Gate) • IC-7432 (2-Input OR Gate) • IC-7408 (2-Input AND Gate) • IC-7400 (2-Input NAND Gate) • IC-7402 (2-Input NOR Gate) • IC-7486 (2-Input EX-OR Gate) • IC-74266 (2-Input EX-NOR Gate) • IC-7411 (3-Input AND Gate) • IC-74HC4075 (3-Input OR Gate) • IC-7410 (3-Input NAND Gate) • IC-7427 (3-Input NOR Gate) A gate may be regarded as a barrier which when closed prevents the passage of information but if opened allows the signals to pass through freely. Logic gates are the building blocks of digital electronics. They are used in digital electronics to change one voltage level (input voltage) into another (output voltage) according to some logical statement relating them. ‘Thus, logic gate is a digital circuit which works according to some logical relationship between input and output voltages.’ A logic gate may have one or more inputs, but it has only one output. The relationship between the possible values of input and output voltages are expressed in the form of a table called truth table or table of combinations. Truth table of a logic gate is a table that shows all input and output possibilities for the logic gate. The basic logic gates are: • EX-OR gate • EX-NOR gate The logical statements that logic gates follow are called Boolean expressions. eg: Y = A + B, Y = A.B, Y = A’ are Boolean expressions for the OR, AND and NOT gates respectively. Logic functions can be implemented in several ways. In the past, vacuum tube and relay circuits performed logic functions. Now a days digital logic gates can be made",
+      "procedure": [
+        "Select an IC from the list.",
+        "Fill the Truth Table for the IC.",
+        "Select any one of the gates of the IC.",
+        "Click on the component button to place the component on the table.",
+        "Make connections as per the pin diagram of the IC.",
+        "Click on check button. If connections are right, verify the truth table.",
+        "Select other gate of the IC and repeat steps 4 to 7.",
+        "Click on Reset button to reset the page and repeat steps 1 to 8."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/familiarization-of-ics/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. Introduction List of logic gate ICs used in simulation: • IC-7404 (NOT Gate) • IC-7432 (2-Input OR Gate) • IC-7408 (2-Input AND Gate) • IC-7400 (2-Input NAND Gate) • IC-7402 (2-Input NOR Gate) • IC-7486 (2-Input EX-OR Gate) • IC-74266 (2-Input EX-NOR Gate) • IC-7411 (3-Input AND Gate) • IC-74HC4075 (3-Input OR Gate) • IC-7410 (3-Input NAND Gate) • IC-7427 (3-Input NOR Gate) A gate may be regarded as a barrier which when closed prevents the passage of information but if opened allows the signals to pass through freely. Logic gates are the buildin",
+      "downloadedAt": "2026-12-12T07:56:31.740Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__3",
       "name": "To verify De-Morgan's theorems",
       "url": "https://ade-iitr.vlabs.ac.in/exp/de-morgans-theorems/",
       "extractedTitle": "To verify De-Morgan's theorems.",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:12.615Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I To verify De-Morgan's theorems. To verify De-Morgan's theorems.",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I To verify De-Morgan's theorems. Introduction De-Morgan, a mathematician developed a pair of important rules regarding group complementation (complement of a group of terms) in Boolean algebra.These theorems state that “AND” and “OR” operations are interchangeable through negation. De-Morgan's Theorem 1: The complement of the sum of two or more variables is equal to the product of the complement of the variables. For two variables A and B this theorem is written in Boolean notation as follows :- (A+B)' = A'.B' De-Morgan's Theorem 2: The complement of the product of two or more variables is equal to the sum of the complements of the variables. For two variables A and B this theorem is written in Boolean notation as follows :- (A.B)' = A' + B' De-Morgan’s theorems describe the equivalence between gates with inverted inputs and gates with inverted outputs. Simply a 'NAND' gate is equivalent to a 'Negative-OR gate' and a 'NOR' gate is equivalent to a 'Negative-AND gate' (shown in fig. 1). Fig. 1 De-Morgan's theorems implemented with basic gates We can show this equivalence using the following truth tables :- De-Morgan's Theorem 1: Truth Table of De-Morgan's Theorem 1 De-Morgan's Theorem 2: Truth Table of De-Morgan's Theorem 2 The output values corresponding to each set of input values for both the Boolean expressions in the truth-tables are equal. Therefore, the expressions must be equal. Mathematical Proof of De-Morgan’s Theorems De-Morgan's Theorem 1: It states that (A + B)' = A'.B' Proof :- To prove this theorem, we need to recall complementarity laws, which state that X + X' = 1 and X.X' = 0 i.e. a",
+      "procedure": [
+        "Under Simulation, click Theorem 1 or Theorem 2 .",
+        "Click on the Component button to place components on the table.",
+        "Make connections as per the circuit diagram and pin diagrams of ICs or according to connection table.",
+        "Click on Check Connections button. If connections are right, click on ‘OK’ , then Simulation will become active.",
+        "Provide the input by clicking toggle switches A and B .",
+        "Fill the observed values in the Truth Table .",
+        "Verify Truth Table by clicking on Check button, if outputs are correct then click on OK .",
+        "Click on the Result button provided below the table."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/de-morgans-theorems/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I To verify De-Morgan's theorems. To verify De-Morgan's theorems.",
+      "downloadedAt": "2026-12-12T07:56:29.505Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__4",
+      "name": "4 to 16 decoder using 3 to 8 decoder IC",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/4-to-16/",
+      "extractedTitle": "4 to 16 decoder using 3 to 8 decoder IC",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I 4-to-16 decoder using 3-to-8 decoder (74138). Introduction A decoder is a combinational circuit that converts binary information from 'n' input lines to a maximum of 2 n unique output lines. If the n-bit coded information has unused or ‘don’t care’ combinations, the decoder may have fewer than 2 n output lines. As an illustration, if there are three input lines, it can have a maximum of eight unique output lines. If in the three-bit input code, the only used three-bit combinations are 000, 001, 010, 100, 110 and 111 (011 and 101 being either unused or don’t care combin",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I 4-to-16 decoder using 3-to-8 decoder (74138). Introduction A decoder is a combinational circuit that converts binary information from 'n' input lines to a maximum of 2 n unique output lines. If the n-bit coded information has unused or ‘don’t care’ combinations, the decoder may have fewer than 2 n output lines. As an illustration, if there are three input lines, it can have a maximum of eight unique output lines. If in the three-bit input code, the only used three-bit combinations are 000, 001, 010, 100, 110 and 111 (011 and 101 being either unused or don’t care combinations), then this decoder will have only six output lines. In general, if 'n' and 'm' are the numbers of input and output lines respectively then m ≤ 2 n . The decoders presented here are called n-to-m line decoders. The 'n' inputs are decoded into 'm' outputs, each representing one of the minterms of the 'n' input variables. As an example, consider the 3-to-8 line decoder circuit of Fig. 1. The three inputs are decoded into eight outputs, each representing one of the minterms of the three input variables. The three 'inverters' provide the complement of the input variables and each one of the eight 'AND' gates generate one of the minterms. A particular application of this decoder is binary-to-octal conversion. The input variables represent a binary number and the output variables represent the eight digits of a number in the octal number system. However, a 3-to-8 line decoder can be used for decoding any three-bit code to provide eight outputs, one for each element of the code. Fig 1: 3-to-8 line decoder The operation of the decoder",
+      "procedure": [
+        "Click on the Component button to place components on the table.",
+        "Make connections as per the circuit diagram and pin diagram of ICs or according to connection table.",
+        "Click on Check Connections button. If connections are right, click on ‘OK’ , then Simulation will become active.",
+        "Provide the input by clicking toggle switches A, B, C and D .",
+        "Fill the observed values in the Truth Table .",
+        "Verify Truth Table by clicking on Check button , if outputs are correct then click on OK .",
+        "Click on the Reset button to reset the page."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/4-to-16/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I 4-to-16 decoder using 3-to-8 decoder (74138). Introduction A decoder is a combinational circuit that converts binary information from 'n' input lines to a maximum of 2 n unique output lines. If the n-bit coded information has unused or ‘don’t care’ combinations, the decoder may have fewer than 2 n output lines. As an illustration, if there are three input lines, it can have a maximum of eight unique output lines. If in the three-bit input code, the only used three-bit combinations are 000, 001, 010, 100, 110 and 111 (011 and 101 being either unused or don’t care combin",
+      "downloadedAt": "2026-12-12T07:56:31.437Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__5",
       "name": "Full Subtractor using 4:1 MUX",
       "url": "https://ade-iitr.vlabs.ac.in/exp/full-subtractor/",
       "extractedTitle": "Full Subtractor using 4:1 MUX.",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:11.853Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Full Subtractor using 4:1 MUX. To design full subtractor using 74153 MUX IC and verify the truth table.",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I Full Subtractor using 4:1 MUX. Introduction Full Subtractor Different variants of an adder and a subtractor form an integral part of modern ICs and are found in Arithmetic Logic Units (ALUs) and the digital Signal Processing (DSP) units. A half subtractor is a combinational circuit that performs subtraction of two binary bits. It has two inputs (minuend and subtrahend) and two outputs Difference ( D ) and Borrow ( B out ). Half-subtractor is used to subtract the LSB of the subtrahend to the LSB of the minuend when one binary number is subtracted from another. Subtraction is done according to the rules of binary subtraction. A disadvantage of the Half Subtractor circuit is that there is no provision for a ‘Borrow-in’ from the previous circuit when subtracting multiple data bits from each other. A full subtractor circuit takes into account this borrow-in input from the previous circuit. In Full Subtractor circuit there are three inputs, A which is Minuend, B which is Subtrahend and Borrow in ( B in ) of the previous stage and two outputs Difference ( D ) and Borrow out ( B out ). The Boolean expressions for Difference and Borrow are Difference = A⊕B⊕B in Borrow = A'.B in + B.B in + B.A' The operations can be summarized in a truth table as, Table-1: Truth table of full subtractor Difference D Borrow B out Full subtractor can be implemented using a 4:1multiplexer. A multiplexer is a combinational circuit which selects binary information present on any one of the input lines, depending upon the logic status of the selection inputs, and routes it to the output line. If there are m selection lines, then",
+      "procedure": [
+        "Follow these steps to perform the experiment:",
+        "1. Fill the Truth Table. 2. Click on the component button to place the component.",
+        "Fig. 1: Components",
+        "3. To design the full subtractor circuit, use the circuit diagram and pin diagram of the IC or use connection table provided below. 4. Connect outputs D and B out to LEDs labelled D and B out respectively.",
+        "Fig. 2: Circuit diagram of full subtractor using 4:1 MUX. Fig. 3: Pin diagram of NOT-Gate IC-7404.",
+        "Table 1: Connection table",
+        "5. Once the connections are made, click on ' Check Connections ' button. If connections are right, the ' Start Simulation ' button will become active. Click on it to start the simulation and use the input toggle switches marked ' A ', ' B ' and ' B in ' and observe the output."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/full-subtractor/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Full Subtractor using 4:1 MUX. To design full subtractor using 74153 MUX IC and verify the truth table.",
+      "downloadedAt": "2026-12-12T07:56:29.522Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__6",
       "name": "To design a BCD to Decimal decoder",
       "url": "https://ade-iitr.vlabs.ac.in/exp/decimal-decoder/",
       "extractedTitle": "To design a BCD to Decimal decoder.",
-      "summary": "To design a BCD to Decimal decoder.",
-      "downloadedAt": "2026-12-12T07:24:55.766Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I To design a BCD to Decimal decoder. To study the operation of BCD to decimal decoder using IC-7442",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I To design a BCD to Decimal decoder. Introduction A decoder is a logic circuit that converts an n-bit binary input code (data) into 2 n output lines, such that each output line will be activated for only one of the possible combinations of the inputs. A decoder is similar to demultiplexer but without any data input. In a decoder the number of outputs is greater than the number of inputs. If the number of inputs and outputs are equal in a digital system then it can be called converter, e.g. BCD to Excess-3 code, Binary to Gray and Gray to Binary converters. Most digital systems require decoding of data. It is necessary in applications such as data multiplexing, digital display, digital to analog convertor and memory addressing. Basic Binary Decoder An AND gate can be used as the basic decoding element because its output is HIGH only when all the inputs are HIGH. For example, if the input binary number is 1001 then to make all the inputs of AND gate HIGH, the two middle bits (0s) must be inverted by using two NOT gates. (as shown in fig. 1) Fig 1: Basic binary decoder If a NAND gate is used in place of the AND gate then a LOW output is generated to indicate the presence of the proper binary code. Change of decimal into BCD form BCD is an abbreviation for binary coded decimal. The BCD codes express each digit in a decimal number by its nibble equivalent. For instance, Decimal number 429 is changed to its BCD form as follows– To anyone using the BCD code, 0100 0010 1001 is equivalent to 429. We have changed each decimal digit to its binary equivalent. Some early computers processed BCD numbers. This",
+      "procedure": [
+        "Click on the Component button to place components on the table.",
+        "Make connections as per the circuit diagram and pin diagram of IC or according to connection table.",
+        "Click on Check Connections button. If connections are right, click on 'OK' , then Simulation will become active.",
+        "Provide the input by clicking toggle switches A 0 , A 1 , A 2 and A 3 .",
+        "Fill the observed values in the Truth Table .",
+        "Verify Truth Table by clicking on Check button, if outputs are correct then click on 'OK' .",
+        "Click on the Reset button to reset the page."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/decimal-decoder/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I To design a BCD to Decimal decoder. To study the operation of BCD to decimal decoder using IC-7442",
+      "downloadedAt": "2026-12-12T07:56:30.025Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__7",
       "name": "Even/Odd Parity Generator",
       "url": "https://ade-iitr.vlabs.ac.in/exp/parity-generator/",
-      "extractedTitle": "Even/Odd Parity Generator.",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:12.622Z"
+      "extractedTitle": "Even/Odd Parity Generator",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Even/Odd Parity Generator. Introduction In digital electronic systems, during data transmission and processing, error may occur due to change of data bit (0 by 1 or vice versa). This change may be due to component malfunction or the electrical noise. One of the most widely used error detection techniques for transmission of data is Parity generating/checking. A parity bit is appended to the transmitted data by a parity generator and this bit is used to detect errors during the transmission of binary data. A parity bit is an extra bit included with a binary message to m",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I Even/Odd Parity Generator. Introduction In digital electronic systems, during data transmission and processing, error may occur due to change of data bit (0 by 1 or vice versa). This change may be due to component malfunction or the electrical noise. One of the most widely used error detection techniques for transmission of data is Parity generating/checking. A parity bit is appended to the transmitted data by a parity generator and this bit is used to detect errors during the transmission of binary data. A parity bit is an extra bit included with a binary message to make the number of 1’s either odd or even. We have an even parity, when the added bit is such that the total number of 1s in the data bit string becomes even, and an odd parity, when the added bit makes the total number of 1s in the data bit string odd. This added bit could be a ‘0’ or a ‘1’. Fig. 1: Data transmission. As an example, if we have to add an even parity bit to 01000001 (the eight-bit ASCII code for ‘A’), it will be a ‘0’ and the number will become 001000001. If we have to add an odd parity bit to the same number, it will be a ‘l’ and the number will become 101000001. The odd parity bit is a complement of the even parity bit. The message, including the parity bit, is transmitted and then checked at the receiving end for errors. An error is detected if the checked parity does not correspond to the one transmitted. The circuit that checks the parity in the receiver is called a paritychecker. A combined circuit or device consisting of parity generator and parity checker is commonly used in digital systems to detect the single",
+      "procedure": [
+        "Fig. 1: Components",
+        "1. Fill the truth table and click on ' CHECK ' button. 2. Click on the component button to place the component on the table. 3. Make connections as per the circuit diagram and pin diagram of the IC or according to connection table.",
+        "Fig. 2: Circuit diagram of even parity generator.",
+        "Fig. 3: Pin diagram of IC-7486.",
+        "Table 1: Connection table for even parity generator",
+        "4. Feed input A and B to one gate of IC and input C to another gate. 5. Click on ' Check Connections ' button. If connections are right, the ' Start Simulation ' button will become active. Click on it to start simulation. 6. Click on the toggle switches ' A ', ' B ' and ' C ' to perform simulation.",
+        "1. Fill the truth table and click on ' CHECK ' button. 2. Click on the component button to place the component on the table. 3. Make connections as per the circuit diagram and pin diagrams of the ICs or according to connection table.",
+        "Fig. 4: Circuit diagram of odd parity generator.",
+        "Fig. 5: Pin diagram of IC-7486.",
+        "Fig. 6: Pin diagram of IC-7404."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/parity-generator/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Even/Odd Parity Generator. Introduction In digital electronic systems, during data transmission and processing, error may occur due to change of data bit (0 by 1 or vice versa). This change may be due to component malfunction or the electrical noise. One of the most widely used error detection techniques for transmission of data is Parity generating/checking. A parity bit is appended to the transmitted data by a parity generator and this bit is used to detect errors during the transmission of binary data. A parity bit is an extra bit included with a binary message to m",
+      "downloadedAt": "2026-12-12T07:56:31.960Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__8",
       "name": "Generation of clock using NAND and NOR gate",
       "url": "https://ade-iitr.vlabs.ac.in/exp/generation-of-clock/",
-      "extractedTitle": "Generation of Clock Pulse using NAND gate.",
-      "summary": "Generation of Clock Pulse using NAND gate.",
-      "downloadedAt": "2026-12-12T07:24:54.626Z"
+      "extractedTitle": "Generation of clock using NAND and NOR gate",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Generation of Clock Pulse using NAND gate. Introduction Timing components are one of the most ubiquitous components in electronics. Since all logic operations in a synchronous machine occur in synchronism with a clock, the system clock becomes the basic timing unit. The system clock must provide a periodic wave form that can be used as a synchronous signal. The square waveform is a typical clock waveform used in a digital system. A clock generator is a circuit that produces a timing signal (known as a clock signal) for use in synchronizing a circuit's operation. The si",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I Generation of Clock Pulse using NAND gate. Introduction Timing components are one of the most ubiquitous components in electronics. Since all logic operations in a synchronous machine occur in synchronism with a clock, the system clock becomes the basic timing unit. The system clock must provide a periodic wave form that can be used as a synchronous signal. The square waveform is a typical clock waveform used in a digital system. A clock generator is a circuit that produces a timing signal (known as a clock signal) for use in synchronizing a circuit's operation. The signal can range from a simple symmetrical square wave to more complex arrangements. Clock signal is a periodic signal that oscillates between a high and a low state. It’s ON time and OFF time need not be the same. The signal acts like a metronome which the digital circuit follows in time to coordinate its sequence of actions. Digital circuits rely on clock signals to know when and how to execute the functions that are programmed. The clock signal can be represented as a square wave when both its ON time and OFF time are same (As shown in Fig. 1). This clock signal is shown in the following figure. Fig. 1 clock signal when both its ON time and OFF time are same This signal stays at logic High (5 V) for some time and stays at logic Low (0 V) for equal amount of time. This pattern repeats with some time period. In this case, the time period will be equal to either twice of ON time or twice of OFF time. The clock signal can be represented as train of pulses when ON time and OFF time are not same (As shown in Fig. 2). This clock signal is",
+      "procedure": [],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/generation-of-clock/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Generation of Clock Pulse using NAND gate. Introduction Timing components are one of the most ubiquitous components in electronics. Since all logic operations in a synchronous machine occur in synchronism with a clock, the system clock becomes the basic timing unit. The system clock must provide a periodic wave form that can be used as a synchronous signal. The square waveform is a typical clock waveform used in a digital system. A clock generator is a circuit that produces a timing signal (known as a clock signal) for use in synchronizing a circuit's operation. The si",
+      "downloadedAt": "2026-12-12T07:56:33.662Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__9",
       "name": "Application of basic logic gates in fire and burglar alarms",
       "url": "https://ade-iitr.vlabs.ac.in/exp/logic-gates/",
-      "extractedTitle": "Application of basic logic gates in fire and burglar alarms.",
-      "summary": "Application of basic logic gates in fire and burglar alarms. (i) Fire alarm system (ii) Burglar alarm system",
-      "downloadedAt": "2026-12-12T07:26:12.322Z"
+      "extractedTitle": "Application of basic logic gates in fire and burglar alarms",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Application of basic logic gates in fire and burglar alarms. Introduction Alarm system Alarm System is designed to alert us to an emergency through visual and audio appliances so that we can take action to protect ourselves. A. Fire alarm system Fire Alarm system detects the fire in ambiance at very early stage by sensing smoke or/and heat and raises an alarm which warns people about the fire and furnishes sufficient time to take preventive measures. It is composed of alarm initiating devices (smoke detectors and heat sensors), alarm notification appliances (sirens or ",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I Application of basic logic gates in fire and burglar alarms. Introduction Alarm system Alarm System is designed to alert us to an emergency through visual and audio appliances so that we can take action to protect ourselves. A. Fire alarm system Fire Alarm system detects the fire in ambiance at very early stage by sensing smoke or/and heat and raises an alarm which warns people about the fire and furnishes sufficient time to take preventive measures. It is composed of alarm initiating devices (smoke detectors and heat sensors), alarm notification appliances (sirens or devices that produce loud noises), fire control units (sprinkler systems or fire extinguisher systems), power supplies and wirings. Alarm may be activated by smoke detectors, and/or heat detectors. These sensors are set to detect certain levels of heat or smoke that could be an indication of fire. There are many expensive and sophisticated Fire Alarm Circuit in the form of stand-alone devices, but they can be designed using common components like Thermistor, LM358, Germanium Diode, LM341 and NE555.A fire alarm system can also be implemented using basic logic gates. The circuit diagram of fire alarm system using basic logic gates is shown in fig. 1 Fig.1-Circuit diagram of fire alarm system using basic logic gates Table 1: Truth table of fire alarm system Smoke sensor Extinguisher If the smoke detector senses smoke or/and the heat detector senses the temperature of the environment to be increasing above a given threshold, the output signals from either or both of these detectors will be high.This in turn will lead to the high output",
+      "procedure": [
+        "1. Fill the truth table and click on check button. 2. Click on the component button to place the component on the table.",
+        "Fig. 1: Components",
+        "3. Make connections as per the circuit diagram and pic diagrams of ICs or connection table.",
+        "Fig. 2: Circuit diagram of fire alarm using logic gate ICs.",
+        "Fig. 3: Pin diagram of IC-7408.",
+        "Fig. 4: Pin diagram of IC-7432.",
+        "Table 1: Connection table for fire alarm simulation.",
+        "4. Click on ' Check Connections ' button. If connections are right, the ' Start Simulation ' button will become active. Click on it to start simulation. 5. Click on the toggle switches ' A ' and ' B ' to perform simulation.",
+        "1. Fill the truth table and click on check button. 2. Click on the component button to place the component on the table. 3. Make connections as per the circuit diagram and pin diagram of the ICs or connection table.",
+        "Fig. 5: Circuit diagram of burglar alarm using logic gate ICs."
+      ],
+      "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/logic-gates/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Application of basic logic gates in fire and burglar alarms. Introduction Alarm system Alarm System is designed to alert us to an emergency through visual and audio appliances so that we can take action to protect ourselves. A. Fire alarm system Fire Alarm system detects the fire in ambiance at very early stage by sensing smoke or/and heat and raises an alarm which warns people about the fire and furnishes sufficient time to take preventive measures. It is composed of alarm initiating devices (smoke detectors and heat sensors), alarm notification appliances (sirens or ",
+      "downloadedAt": "2026-12-12T07:56:32.015Z"
     }
   ]
 }

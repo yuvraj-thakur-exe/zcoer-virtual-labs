@@ -8,80 +8,237 @@
       "name": "Determination of particle size distribution(finer than 75 micron) using density Hydrometer",
       "url": "https://gte-nitk.vlabs.ac.in/exp/particle-size-distribution/",
       "extractedTitle": "Determination of particle size distribution using Hydrometer",
-      "summary": "Determination of particle size distribution using Hydrometer To determine the particle size distribution, finer than 75-micron sieve, by sedimentation analysis using a density hydrometer and then plot the grain size distribution curve.",
-      "downloadedAt": "2026-12-12T07:26:25.396Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of particle size distribution using Hydrometer To determine the particle size distribution, finer than 75-micron sieve, by sedimentation analysis using a density hydrometer and then plot the grain size distribution curve.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of particle size distribution using Hydrometer INTRODUCTION Stoke's Law : Stoke's law states that the force that retards a sphere moving through a viscous fluid is directly proportional to the velocity and the radius of the sphere, and the viscosity of the fluid. F = Viscous drag force, η = Coefficient of viscosity, r = Radius of the sphere, v = Velocity of the object. Hydrometer : Hydrometer is an instrument used to determine the density or relative density of different fluids based on the concept of buoyancy. A hydrometer usually consists of a sealed hollow glass tube with a wider bottom portion for buoyancy, a ballast (inside liquid) such as lead or mercury for stability, and a narrow stem with graduations. The liquid to test is poured into a graduated cylinder, and the hydrometer is lowered into the liquid until the hydrometer floats freely. The point at which the surface of the liquid touches the stem of the hydrometer correlates to relative density. Typical hydrometer (Source : https://profilab24.com/bilder/produkte/gross/de-labor-analytische-geraete-ludwig-schneider-araeometer-fuer-salzsaeure.jpg ) Hydrometer Analysis : The hydrometer method of sedimentation analysis is used to determine the distribution of soil whose particle size is less than 75 micron. This test is based on stoke's law. The reading on the stem of the hydrometer gives density of the suspension at the center of the hydrometer bulb. The effective depth (He) corresponding to each of the major calibration marks is given by the following expression. He = Effective depth corresponding to each reading, H = Distance between neck and bottom of",
+      "procedure": [
+        "Click on the simulation tab of this experiment. The following window will be displayed. Place the cursor over description, the basic definition of experiment will be displayed.",
+        "Click on the glass containing water to add water to the 1000 ml measuring jar and water level reading is noted down.",
+        "Click on the hydrometer and immerse it into a measuring jar and note down the increase in water level.",
+        "Click on the measuring scale to measure the diameter of the measuring jar and calculate the area of the jar. Click on \"Check\" and \"Result\" to cross check the answer.",
+        "Click on the hydrometer and place it on the clean sheet to trace the instruments.",
+        "Click on the scale to measure the height of the bulb from the traced image and measure the height between hydrometer and neck.",
+        "Calculate the effective depth and enter the values. Click on the \"Check\" and \"Result\" button to verify the correct answer. Similarly other values are also calculated.",
+        "Plot the graph for Effective height Vs Hydrometer reading. Click on the next button to proceed further.",
+        "Weigh 50g of soil passing through 75 micron sieve.",
+        "Click on the pan to place it on the weighing machine and weigh 50g of soil.",
+        "Click on the trowel and mix the soil thoroughly.",
+        "Click on the pan to transfer the mixture into a blender jar."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/particle-size-distribution/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of particle size distribution using Hydrometer To determine the particle size distribution, finer than 75-micron sieve, by sedimentation analysis using a density hydrometer and then plot the grain size distribution curve.",
+      "downloadedAt": "2026-12-12T07:57:02.047Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__2",
       "name": "Determination of dry density by Sand Replacement method",
       "url": "https://gte-nitk.vlabs.ac.in/exp/sand-replacement-method/",
       "extractedTitle": "Determination of dry density by sand replacement method",
-      "summary": "Determination of dry density by sand replacement method To determine the field or in-situ density of soil by the sand replacement method.",
-      "downloadedAt": "2026-12-12T07:26:25.393Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of dry density by sand replacement method To determine the field or in-situ density of soil by the sand replacement method.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of dry density by sand replacement method INTRODUCTION Dry density of soil refers to the ratio of total mass of soil to that of its volume in its dry state. The in-situ density refers to the mass per unit volume of Soil in the undisturbed state or compacted soil in-place. The moisture content is likely to vary from time and hence the field density also. So it is required to report the test result in terms of dry density. Field density is used in finding the stress in the Soil due to its overburden pressure. Field density values have a very vast range of applications and play an important role in determining various parameters as mentioned below: Estimating the bearing capacity of soil foundation systems, settlement of footings, earth pressures behind the retaining walls and embankments. The stability of natural slopes, dams, embankments and cuts is checked with the help of the density of those soils. It is the density that controls the field compaction of soils. The permeability of soils depends upon their density. The relative density of cohesionless soils is found by knowing the dry density of Soil in natural, loosest and densest states. Void ratio, porosity and degree of saturation also can be calculated using the density of Soil. Sand Replacement method In the sand replacement method of determining field density, it consists of a cylindrical calibrating container, Sand Pouring Cylinder and a tray with hole as depicted in the image below. Sand Replacement Apparatus ( Source: https://i0.wp.com/civilblog.org/wp-content/uploads/2014/04/Sand-Replace-Method.jpg?ssl=1 ) Sand will be filled in the Sand Pouring Cylinder",
+      "procedure": [
+        "Click on the simulation button a new window will open as shown below. Hover on the description to view the definitions. Click on the \"Next Button\" on the bottom right corner to proceed further.",
+        "Click on the scale to measure the height of the calibrating container.",
+        "To measure the diameter of the calibrating container, click on the Vernier calliper then the diameter will be displayed.",
+        "Enter the calculated value of volume of calibrating container and click on \"Check\" and \"Result\" to check the correct answer.",
+        "Click on the sand to fill the sand pouring cylinder.",
+        "Click on the cylinder to measure the weight of the sand pouring cylinder with sand in it and note down the weight.",
+        "Now weigh the empty weight of the cylinder. Click on the cylinder to place it on the weighing machine and note down the weight.",
+        "Click on the trowel to excavate the circular hole on the ground which is of equal volume to that of the calibrating container.",
+        "Click on the knob of the sand pouring cylinder and allow the sand to fill the excavated hole in ground. Click on the sand pouring cylinder to measure the weight of sand remaining on the cylinder after pouring it into the excavated hole.",
+        "Click on the tray to measure the weight of soil excavated from ground and note down the reading. Enter the calculated value of bulk density of soil. Then click on \"Check\" and \"Result\" to check the result.",
+        "Click on the empty cylinder to measure the weight and note down the reading.",
+        "Click on the trowel to fill the soil into a cylinder."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/sand-replacement-method/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of dry density by sand replacement method To determine the field or in-situ density of soil by the sand replacement method.",
+      "downloadedAt": "2026-12-12T07:57:02.046Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__3",
       "name": "Determination of Insitu density by Core cutter method",
       "url": "https://gte-nitk.vlabs.ac.in/exp/core-cutter-method/",
       "extractedTitle": "Determination of in-situ density by core cutter method",
-      "summary": "Determination of in-situ density by core cutter method To determine the field or in-situ density of soil by the core cutter method.",
-      "downloadedAt": "2026-12-12T07:26:25.410Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of in-situ density by core cutter method To determine the field or in-situ density of soil by the core cutter method.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of in-situ density by core cutter method INTRODUCTION The in-situ density refers to the mass per unit volume of soil in the undisturbed state or compacted soil in-place. The moisture content will vary from time and hence the in-situ density also. So it is required to present the test result in terms of dry density. Field density is used in finding the stress in the soil due to its overburden pressure. Field density values have a very vast range of applications and play an important role in determining various parameters as mentioned below. Estimating the bearing capacity of soil foundation systems, settlement of footings, earth pressures behind the retaining walls and embankments. The stability of natural slopes, dams, embankments and cuts is checked with the help of the density of those soils. It is the density that controls the field compaction of soils. The permeability of soils depends upon their density. The relative density of cohesionless soils is found by knowing the dry density of Soil in natural, loosest and densest states. Void ratio, porosity and degree of saturation also can be calculated using the density of Soil. Core Cutter Method : Core cutter is suitable for soft to medium cohesive soils, in which the cutter can be driven. It is not possible to drive the cutter into hard, boulder or murrum soils. In such a case, other methods are adopted. In this method the core cutter is taken to the field and the area is cleared for any debris Now the cutter is inserted into the ground, and then taken out without disturbing the soil collected inside the core cutter mould. The core cutter is then brought back to",
+      "procedure": [
+        "Click on the simulation button a new window will open as shown below. Hover on the description to view the definitions.",
+        "Click on the measuring scale and then on the vernier calliper to measure the height and weight of the core cutter respectively. Then calculate the volume of the core cutter and click on the \"Next Button\" at the bottom right corner to move to the next step.",
+        "Click on the core cutter to keep it over the weighing balance and measure its empty weight. Answer the formative question to move forward in the simulation.",
+        "Click on the shovel to level the surface of the soil to be tested, and click on the core cutter to keep it over the soil surface.",
+        "Click on the rammer to insert the core cutter inside the soil surface.",
+        "Click on the core cutter to remove it from the soil without disturbing the sample collected within it.",
+        "Measure the weight of the core cutter along with the soil sample and click on the \"Next Button\".",
+        "Calculate the value of the bulk density of the soil sample using the formula and click on the \"Next Button\".",
+        "Click on the empty container to keep it over the weighing balance to record its weight, and click on the \"Next Button\".",
+        "Click on the core cutter to remove all the soil collected, then put a sample of wet soil into the empty container and determine its weight.",
+        "Place the container with wet soil in the oven for 24 hours.",
+        "Take out the soil sample out of oven after 24 hours. Then determine the weight of the container along with the oven dried soil sample."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/core-cutter-method/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of in-situ density by core cutter method To determine the field or in-situ density of soil by the core cutter method.",
+      "downloadedAt": "2026-12-12T07:57:02.313Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__4",
       "name": "Determination of Liquid limit and Plastic limit for cohesive soils",
       "url": "https://gte-nitk.vlabs.ac.in/exp/liquid-plastic-limit/",
       "extractedTitle": "Determination liquid limit and plastic limit for cohesive soils",
-      "summary": "Determination liquid limit and plastic limit for cohesive soils To determine the liquid limit and plastic limit of the given soil sample.",
-      "downloadedAt": "2026-12-12T07:26:25.424Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination liquid limit and plastic limit for cohesive soils To determine the liquid limit and plastic limit of the given soil sample.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination liquid limit and plastic limit for cohesive soils INTRODUCTION Atterberg limits : The Atterberg limit is the measure of the critical water content of any fine-grained soil. Mainly there are three Atterberg limits namely: Liquid limit Plastic limit Shrinkage limit These limits help us to differentiate between the 4 states of soil i.e. solid, semi-solid, plastic and liquid and their behaviour in each of these states are different and are explained through these limits. The Atterberg limits are mainly used to distinguish between different types of silt and clay. The water content at which the soil changes from one state to another state is known as the Atterberg limit or consistency limit . Graph depicting Atterberg limits (Source: https://www.globalgilson.com/Content/Images/uploaded/blog/soils/state-of-soils-graph.jpg ) Liquid limit : Liquid limit is the minimum moisture content at which the soil tends to flow like a liquid and which is, the arbitrary limit of the content of water at the point where the soil is just about to pass from the plastic state into the liquid state. At this state, the soil possesses a small value of shear strength, losing its ability to flow like a liquid. It is important to know the stress history and general properties of the soil met with construction. From the results of the liquid limit, the compression index may be estimated. The compression index value will help us in settlement analysis. Suppose the natural moisture content of the soil is closer to the liquid limit. In that case, the soil can be considered as soft if the moisture content is lesser than the liquids limit. The soil is",
+      "procedure": [
+        "Click on the Liquid Limit Test icon to open the liquid limit test simulation. Hover on the description icon to see a brief information about the experiment.",
+        "Click on the soil sample to measure 120g of soil and then click on the \"Next Button\".",
+        "Click on the soil sample to pour it into the sieves and place it inside the sieve shaker and sieve for 10 mins. Then click on the \"Next Button\".",
+        "Remove the sieves from the sieve shaker and collect the sample retained on the 425 micron sieve.",
+        "Answer the formative questions that have popped up to move forward in the simulation.",
+        "Create a smooth paste by mixing the soil sample and distilled water together.",
+        "Spread the prepared sample on the casagrande apparatus cup creating a uniform layer throughout.",
+        "Click on the grooving tool to create a separation line at the center of the cup and click on the \"Next Button\".",
+        "Click on the crank to lift and drop the cup until the two parts join at any portion inside the cup and click on the \"Next Button\".",
+        "Click on the empty container to measure its empty weight and click on the \"Next Button\".",
+        "Add some portion of soil sample into the container and again measure its weight and click on the \"Next Button\".",
+        "Place this container inside the heating oven and then measure its weight after 24 hours of drying."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/liquid-plastic-limit/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination liquid limit and plastic limit for cohesive soils To determine the liquid limit and plastic limit of the given soil sample.",
+      "downloadedAt": "2026-12-12T07:57:01.794Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__5",
       "name": "Determination of Shrinkage limit for cohesive soils",
       "url": "https://gte-nitk.vlabs.ac.in/exp/shrinkage-limit/",
       "extractedTitle": "Determination of shrinkage limit for cohesive soils",
-      "summary": "Determination of shrinkage limit for cohesive soils To determine the shrinkage limit of the given soil sample.",
-      "downloadedAt": "2026-12-12T07:26:25.432Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of shrinkage limit for cohesive soils To determine the shrinkage limit of the given soil sample.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of shrinkage limit for cohesive soils INTRODUCTION Atterberg limits : The Atterberg limit is the measure of the critical water content of any fine-grained soil. Mainly there are three Atterberg limits namely: Liquid limit Plastic limit Shrinkage limit These limits help us to differentiate between the 4 states of soil i.e. solid, semi-solid, plastic and liquid and their behaviour in each of these states are different and are explained through these limits. The Atterberg limits are mainly used to distinguish between different types of silt and clay. The water content at which the soil changes from one state to another state is known as the Atterberg limit or consistency limit . Graph depicting Atterberg limits (Source: https://www.globalgilson.com/Content/Images/uploaded/blog/soils/state-of-soils-graph.jpg ) Liquid limit : Liquid limit (W l ) is defined as the water content corresponding to the arbitrary limit between liquid and plastic states of consistency of soil. It is the maximum water content at which the soil is still in the liquid state but has a small shearing strength against flow. Plastic limit : Plastic limit (W p ) is the water content corresponding to an arbitrary limit between the plastic and semi-solid states of consistency of soil. It is the minimum water content at which a soil will just begin to crumble when rolled into a thread approximately 3 mm in diameter. Shrinkage limit : Shrinkage limit (W s ) is defined as the maximum water content at which a reduction in water content will not cause a reduction in volume of a soil mass. It is the lowest water content at which a soil can still be completely",
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of shrinkage limit for cohesive soils To determine the shrinkage limit of the given soil sample.",
+      "downloadedAt": "2026-12-12T07:57:03.945Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__6",
       "name": "Determination of MDD & OMC by Standard Proctor test",
       "url": "https://gte-nitk.vlabs.ac.in/exp/standard-proctor-test/",
       "extractedTitle": "Determination of MDD and OMC by standard proctor test",
-      "summary": "Determination of MDD and OMC by standard proctor test To determine Optimum Moisture Content (OMC) and Maximum Dry Density (MDD) for soil by conducting a standard proctor compaction test.",
-      "downloadedAt": "2026-12-12T07:26:25.407Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of MDD and OMC by standard proctor test To determine Optimum Moisture Content (OMC) and Maximum Dry Density (MDD) for soil by conducting a standard proctor compaction test.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of MDD and OMC by standard proctor test INTRODUCTION When a compressive load is applied over a soil mass, a decrease in volume takes place due to the presence of voids in the soil mass. This decrease in volume can take place by two ways: 1. Due to the expulsion of air voids. This kind of decrease in volume under stress or pressure is known as the compressibility of soil and is a quick process. Here the air voids present in the soil mass gets expelled due to the pressure over it. This phenomenon is called compaction. 2. Due to the expulsion of water voids. This is a very gradual process where the water from the voids present in the soil sample gets expelled. Such a compression resulting from long time static load applied over a saturated soil mass and consequent escape of pore water is termed consolidation. Consolidation of soil only takes place when the compression of soil has already taken place. When pore water is present in the soil, some of the stress is taken by it thus decreasing the load on the soil particles. But as the water begins escaping from the voids, the hydrostatic pressure in the soil slowly gets dissipated thus shifting the load to the soil particle increasing the effective stress on the soil particles as a result soil mass decreases in volume. The rate of escape of pore water from the soil mass completely depends upon the permeability of the soil. If the permeability is high, the rate of consolidation is also high and vice versa. Compaction can be generally defined as the densification of soil by removing air and rearrangement of soil particles through the addition of mechanical energy. The",
+      "procedure": [
+        "When you click on the standard proctor compaction file, a new window will open as shown below. Hover on the Description to view the definitions. Click on the Next button at the bottom right corner to move to the next step.",
+        "Place the pan over the weighing balance by clicking on the pan and take 2kg of air-dried soil sample and click on the next button to move to the next step.",
+        "Click on the 20µm sieve to place on the pan and pour weighed quantity of air-dried soil (fine aggregate) into the sieve, then close the lid.",
+        "Click on the sieve set to place it in the mechanical shaker and allow to shake it for 10 minutes. Then click on the next button to proceed.",
+        "Click on the 20 micron sieve to collect the residue left over it in a pan.",
+        "Click on the measuring jar to measure the required quantity of water, then add it to the soil and mix it thoroughly and uniformly.",
+        "Click on the mould to measure the weight of the empty mould along with the base plate and click on the Next button.",
+        "By clicking the trowel to fill the mould in 3 layers with the soil sample. Each layer is compacted by giving 25 evenly distributed blows using the rammer and press the next button.",
+        "Click on the collar to remove it and then remove extra soil from the mould using edge steel and click on the Next button.",
+        "Click on the mould containing the soil sample along with the base plate to weigh it.",
+        "Place the empty container by Clicking on the arrow to measure its weight.",
+        "Take some soil sample in a container for water content determination by clicking on the trowel."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/standard-proctor-test/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of MDD and OMC by standard proctor test To determine Optimum Moisture Content (OMC) and Maximum Dry Density (MDD) for soil by conducting a standard proctor compaction test.",
+      "downloadedAt": "2026-12-12T07:57:01.812Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__7",
       "name": "Determination of Coefficient of Consolidation by Oedometer test",
       "url": "https://gte-nitk.vlabs.ac.in/exp/oedometer-test/",
       "extractedTitle": "Determination of coefficient of consolidation by oedometer test",
-      "summary": "Determination of coefficient of consolidation by oedometer test To determine the coefficient of consolidation of a soil sample by conducting one dimensional consolidation test using a fixed ring type consolidometer.",
-      "downloadedAt": "2026-12-12T07:26:25.434Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of coefficient of consolidation by oedometer test To determine the coefficient of consolidation of a soil sample by conducting one dimensional consolidation test using a fixed ring type consolidometer.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of coefficient of consolidation by oedometer test INTRODUCTION When a compressive load is applied over a soil mass, a decrease in volume takes place due to the presence of voids in the soil mass. This decrease in volume can take place by two ways : 1. Due to the expulsion of air voids This kind of decrease in volume under stress or pressure is known as the compressibility of soil and is a quick process. Here the air voids present in the soil mass gets expelled due to the pressure over it. This phenomenon is called compression. 2. Due to the expulsion of water voids This is a very gradual process where the water from the voids present in the soil sample gets expelled. Such a compression resulting from long time static load applied over a saturated soil mass and consequent escape of pore water is termed consolidation. Consolidation of soil only takes place when the compression of soil has already taken place. When pore water is present in the soil, some of the stress is taken by it thus decreasing the load on the soil particles. But as the water begins escaping from the voids, the hydrostatic pressure in the soil slowly gets dissipated thus shifting the load to the soil particle increasing the effective stress on the soil particles as a result soil mass decreases in volume. The rate of escape of pore water from the soil mass completely depends upon the permeability of the soil. If the permeability is high, the rate of consolidation is also high and vice versa. Consolidation : When external stress / load / pressure is applied over a soil mass, the pressure is initially taken up by the water in the pores thereby",
+      "procedure": [
+        "Click on the simulation tab of the experiment. The following window will be displayed. Hover on the description icon to see a brief information about the experiment.",
+        "Click on the measuring jar to add water to the soil sample. After the water is added click on the trowel to mix the soil with water until a fine paste is formed.",
+        "Click on the porous stone to submerge them in distilled water prior to conduction of experiment. Saturate the porous stone for 4-8 hours. Click on the \"Next Button\" to proceed further.",
+        "Click on the spatula to fill the wet soil sample to the specimen ring.",
+        "Click on the ON and TARE button of the weighing machine. Then click on the specimen ring to place it on the weighing machine.",
+        "Click on the apparatus arranged in order to place it on the consolidometer.",
+        "After placing all the apparatus click on the lid to close the consolidometer.",
+        "Click on the pressure pad to place centrally on porous stone.",
+        "After the pressure pad is placed, click on the mould assembly to place it on the loading frame.",
+        "Connect the mould assembly to the water reservoir by clicking on the tip of the pipe.",
+        "Click on the dial gauge to place it at the proper position in the consolidation apparatus.",
+        "Now apply the load on the assembly by clicking on the load."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/oedometer-test/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of coefficient of consolidation by oedometer test To determine the coefficient of consolidation of a soil sample by conducting one dimensional consolidation test using a fixed ring type consolidometer.",
+      "downloadedAt": "2026-12-12T07:57:02.605Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__8",
       "name": "Determination of Uniaxial Compression Strength of soil by unconfined compression test",
       "url": "https://gte-nitk.vlabs.ac.in/exp/unconfined-compression-test/",
       "extractedTitle": "Determination of Uniaxial Compression Strength of soil by unconfined compression test",
-      "summary": "Determination of Uniaxial Compression Strength of soil by unconfined compression test To determine Unconfined Compressive Strength and Shear Strength of the given soil sample.",
-      "downloadedAt": "2026-12-12T07:26:25.411Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of Uniaxial Compression Strength of soil by unconfined compression test To determine Unconfined Compressive Strength and Shear Strength of the given soil sample.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of Uniaxial Compression Strength of soil by unconfined compression test INTRODUCTION Shear strength of soil Shear strength is the capacity of soil to withstand the external and internal pressure which acts on the soil. The resistance of soil to any deformation is due to the friction and interlocking between the particles and the bonding of particles with each other. These are known as the shear parameters. The shear strength parameters are namely: 1. Cohesion (C): This parameter includes the shear strength of the soil or rock which is independent of any interparticle interlocking or friction and is purely due to the electrostatic forces or cementing property between the particles. 2. Angle of internal friction (Φ): Angle of internal friction is a shear strength parameter which deals with the friction and interlocking behaviour of the soil. This is the angle measured between normal force (N) and resultant force (R) that occurs during the time of failure due to exceeding shearing stress. Graphically, the angle of internal friction for any given soil is the angle of the shear stress and normal effective stress at which shear stress occurs. Types of soil based on Shear parameters : 1. Cohesive soil (C soil) : Cohesive soils are fine grained, low strength and easily deformable spills which have a tendency for particles to adhere, i.e., The strength property of this type of soil is purely based on the bonding between particles due to electrostatic forces or cementing and is not related to the interlocking of the particles. Therefore in cohesive soils the strength is purely due to cohesion and angle of internal friction",
+      "procedure": [
+        "Open the Unconfined compression test. This window will be displayed.",
+        "Click on description to know the basic definition of the experiment. Click the next button on the right bottom corner to proceed further.",
+        "Click on scale to measure diameter and height of the mould.",
+        "Calculate the parameters required and enter the values. Click on “Check” to verify answer and \"Result\" to obtain correct answer",
+        "Click on the trowel to add soil to the container.",
+        "Now add measured quantity of water using measuring jar. Mix it thoroughly using straight edge.",
+        "Click on the bottom collar and fix the collar on the bottom of the mould.",
+        "Apply the oil on the inner surface of the mould before filling the soil.",
+        "Click on the bowl containing soil to fill the mould.",
+        "After the mould is filled with soil, click on the top collar to fix it on the top of mould.",
+        "Click on the mould to place it on the load frame, to compact the sample by applying compressive load.",
+        "Switch ON the load frame machine to start the compaction of the mould"
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/unconfined-compression-test/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of Uniaxial Compression Strength of soil by unconfined compression test To determine Unconfined Compressive Strength and Shear Strength of the given soil sample.",
+      "downloadedAt": "2026-12-12T07:57:02.107Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__9",
       "name": "Determination of undrained shear strength of soil by Vane Shear test",
       "url": "https://gte-nitk.vlabs.ac.in/exp/vane-shear-test/",
       "extractedTitle": "Determination of undrained shear strength of soil by Vane Shear test",
-      "summary": "Determination of undrained shear strength of soil by Vane Shear test To determine the shear strength of soft sensitive clay by using the Vane Shear test.",
-      "downloadedAt": "2026-12-12T07:26:25.421Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of undrained shear strength of soil by Vane Shear test To determine the shear strength of soft sensitive clay by using the Vane Shear test.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of undrained shear strength of soil by Vane Shear test INTRODUCTION One of the major strength parameters studied for the soil is its shear strength. It symbolizes the amount of shear stress i.e., the load that the soil can withstand at any given time with respect to different environmental conditions. Thus shear strength of soil may be explained as the maximum shear stress that the soil can withstand without undergoing any structural damage or any failure. The drainage path of the water plays an important role in the shear tests performed. The various drainage paths employed while performing the tests are: Drained: In this method the water is allowed to pass through both the sides of the soil sample. In field conditions this happens when the soil has been sandwiched between two sand or any other highly permeable layers. Partially drained: In this type of drainage path, water is allowed to pass only through one side of the soil sample. In field conditions this happens when the soil is sandwiched between one hard rock layer and a permeable layer. Undrained: Here the water is not allowed to pass through the soil sample. In field conditions this situation occurs when the soil is sandwiched between two hard rock layers. Shear strength tests The different types of tests employed to quantify the shear strength of soil are: Direct shear test or shear box test Triaxial compression test Unconfined compression test Vane shear test Borehole shear test Direct shear test, triaxial compression test and unconfined compression tests are purely lab tests that are performed on the collected soil sample whereas vane shear test and",
+      "procedure": [
+        "Click on the simulation button and this page will be displayed. Hover over the \"Description\" button to get a brief explanation about the experiment. Then click on Next button to proceed.",
+        "Click on the measuring jar to add water to the clay sample.",
+        "Click on the trowel to mix water with a clay sample until a fine paste is formed.",
+        "Click on the ON and TARE button of the weighing machine. Then click on the empty metal tube to place it on the weighing machine.",
+        "Click on the spatula to fill the soil sample to empty the metal tube.",
+        "Click on the straight edge tool to remove the extra soil and level the top surface.",
+        "Click on the scale to measure the height and diameter of the vane.",
+        "To lower the shear vane click on the clamp screw so that the shear vane is 1cm below the top surface of the specimen.",
+        "Click on the marked portion, a zoomed image will be displayed which shows the initial reading. Then click on the next button to proceed further.",
+        "Click on the handle, a zoomed image will be displayed and rotate at a uniform speed until the specimen fails.",
+        "When the specimen fails the point indicator will move backward. Then enter the calculated value for angle of twist. Click on \"Check\" and \"Result\" to evaluate.",
+        "The observation table with calculated value for angle of twist will be displayed. Then click on the next button."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/vane-shear-test/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of undrained shear strength of soil by Vane Shear test To determine the shear strength of soft sensitive clay by using the Vane Shear test.",
+      "downloadedAt": "2026-12-12T07:57:01.836Z"
     },
     {
       "id": "civil-geotechnical-engineering-lab-new__10",
       "name": "Determination of Coefficient of Permeability of Soil by Constant Head Permeability test",
       "url": "https://gte-nitk.vlabs.ac.in/exp/constant-head-permeability/",
       "extractedTitle": "Determination of coefficient of permeability of soil by constant head permeability test",
-      "summary": "Determination of coefficient of permeability of soil by constant head permeability test To determine coefficient of permeability of given soil sample by constant head permeability test.",
-      "downloadedAt": "2026-12-12T07:26:25.432Z"
+      "aim": "Civil Engineering Geotechnical Engineering Determination of coefficient of permeability of soil by constant head permeability test To determine coefficient of permeability of given soil sample by constant head permeability test.",
+      "theory": "Civil Engineering Geotechnical Engineering Determination of coefficient of permeability of soil by constant head permeability test INTRODUCTION Darcy’s Law: Darcy showed experimentally that the rate of flow of water flowing through a soil medium of unit cross sectional area is directly proportional to the imposed hydraulic gradient. q = Rate of flow of water A = Cross sectional area of soil i = Hydraulic gradient Therefore, the rate of flow of water divided by cross sectional area is directly proportional to hydraulic gradient. To take out the proportionality from the equation, a constant is inserted into the equation which is called 'Darcy's coefficient of permeability' or 'coefficient of permeability' or 'permeability' . Therefore permeability can be defined as the property of soil which indicates the ease through which the water will flow / percolate through the continuously linked pore spaces of the soil. Or, Permeability can also be defined as the ratio between rate of flow of water to that of the product of cross sectional area and hydraulic gradient. The major factors on which permeability depends are the grain size of the soil particles, the properties of the pore fluid, the void ratio of soil, the shapes and arrangement of pores and the degree of saturation. In laboratory, permeability of soil is found by any of the following two experiments: 1. Constant head permeability: In this experiment, a constant head of water is maintained in the overhead tank so that the pressure of water remains constant at all times. This experiment is usually carried out for coarse grained soils where the permeability of the soils are higher. 2. Variable head permeability: In this",
+      "procedure": [
+        "Click on the simulation button and following page will be displayed. Hover over the description button to get a brief explanation about the experiment. Then click on \"Next Button\" to proceed.",
+        "Click on the scale to measure the diameter and height of the mould. Then determine the area and volume of the mould and click on the \"Next Button\".",
+        "Click on the sealing gasket and the porous stone to place it inside the base plate and click on the \"Next Button\".",
+        "Click on the mould and fix it by bolt and nut mechanism.",
+        "Click on the filter paper to place it inside the permeameter and click on the \"Next Button\".",
+        "Click on the trowel to collect the soil sample and pour into the mould, and click on the tamping rod to compact the soil and continue the same for the 3 layers and click on the \"Next Button\".",
+        "Click on the filter paper and the porous stone to place it above the permeameter and click on the \"Next Button\".",
+        "Click on the top plate and tighten the screws.",
+        "Answer the formative questions to move forward in the simulation and click on the \"Next Button\".",
+        "Click on the pipe to connect it to the outlet of the permeameter, click on the air release valve to open it.",
+        "Click on the water valve to allow the water to flow inside the permeameter. Click on the water valve again to stop the water flow once water flows out of the air release valve.",
+        "Click on the water valve and allow the water to flow inside the permeameter keeping a constant head of water."
+      ],
+      "simulationUrl": "https://gte-nitk.vlabs.ac.in/exp/constant-head-permeability/simulation/index.html",
+      "summary": "Civil Engineering Geotechnical Engineering Determination of coefficient of permeability of soil by constant head permeability test To determine coefficient of permeability of given soil sample by constant head permeability test.",
+      "downloadedAt": "2026-12-12T07:57:01.870Z"
     }
   ]
 }

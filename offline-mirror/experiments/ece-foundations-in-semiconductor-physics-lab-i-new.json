@@ -8,64 +8,200 @@
       "name": "Schrodinger Wave Equation",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/schrodinger-wave-equation/",
       "extractedTitle": "Schrodinger Wave Equation and Solution",
-      "summary": "Schrodinger Wave Equation and Solution This lab introduces the Schordinger wave equation (SWE) and solution of SWE for special cases of free space, infinite potential well and finite potential well",
-      "downloadedAt": "2026-12-12T07:26:13.522Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Schrodinger Wave Equation and Solution This lab introduces the Schordinger wave equation (SWE) and solution of SWE for special cases of free space, infinite potential well and finite potential well",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Schrodinger Wave Equation and Solution Wave Equation In quantum mechanics, a small particle like electron, is known to exist both as a particle and as a wave (wave particle duality). The wave equation describes the movement of energy and is expressed in form of amplitude or energy with respect to location and time In quantum mechanics, the wave equation is known as the Schrödinger equation, which represents the probability of finding the particles in space. Schrödinger Wave Equation The Schrödinger equation is a fundamental equation in quantum mechanics that describes how the quantum state of a physical system changes with time. For a particle of mass m m m in a potential V ( x ) V(x) V ( x ) , the time-independent Schrödinger equation is given by Equation 1 . By using variable separation, location ( x x x ) and time ( t t t ) can be separated out into the time-independent SWE ( Equation 2 ) and the time-based equation with exponential solution as shown ( Equation 3 ). − ℏ 2 2 m ∇ 2 ψ + V ( x ) ψ = E ψ -\\frac{\\hbar^2}{2m}\\nabla^2\\psi + V(x)\\psi = E\\psi − 2 m ℏ 2 ​ ∇ 2 ψ + V ( x ) ψ = E ψ d 2 ψ d x 2 + 2 m ℏ 2 [ E − U ( x ) ] ψ = 0 \\frac{d^2\\psi}{dx^2} + \\frac{2m}{\\hbar^2}[E - U(x)]\\psi = 0 d x 2 d 2 ψ ​ + ℏ 2 2 m ​ [ E − U ( x )] ψ = 0 i ℏ ∂ Ψ ∂ t = E Ψ i\\hbar\\frac{\\partial\\Psi}{\\partial t} = E\\Psi i ℏ ∂ t ∂ Ψ ​ = E Ψ Ψ ( x , t ) = ψ ( x ) e − i E t / ℏ \\Psi(x,t) = \\psi(x)e^{-iEt/\\hbar} Ψ ( x , t ) = ψ ( x ) e − i Et /ℏ The wave function is finite. If wave function is ψ ( x ) \\psi(x) ψ ( x ) then at x = − ∞ x = -\\infty x = − ∞ and x = + ∞ x = +\\infty x = + ∞ , ψ ( x ) = 0 \\psi(x) = 0 ψ (",
+      "procedure": [
+        "Two wavefunction plots with different potential shapes labeled \"infinite well\" and \"harmonic oscillator\"",
+        "Energy eigenstate solutions showing distinct probability density distributions",
+        "Quantum number dependencies with different n-values for each potential type",
+        "Interactive 3D visualization of wavefunction evolution and probability clouds",
+        "Energy Level Adjustment : Modify quantum energy from 0.1-5.0 eV to see eigenstate changes",
+        "Potential Width Control : Vary potential well width to study confinement effects",
+        "Potential Depth Variation : Adjust potential barrier height to observe bound state formation",
+        "Quantum Number Selection : Change principal quantum numbers to explore different eigenstates",
+        "Probability Density Visualization : Toggle between wavefunction amplitude and probability density views",
+        "Position Uncertainty : Measure position spreads and uncertainty principle demonstrations",
+        "Momentum Distribution : Analyze momentum space representations and Fourier transforms",
+        "Energy Eigenvalue Calculation : Study energy quantization and level spacing"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/schrodinger-wave-equation/simulation/main/html/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Schrodinger Wave Equation and Solution This lab introduces the Schordinger wave equation (SWE) and solution of SWE for special cases of free space, infinite potential well and finite potential well",
+      "downloadedAt": "2026-12-12T07:56:32.775Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__2",
       "name": "Carrier Mobility",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/carrier-mobility/",
       "extractedTitle": "Carrier Transport",
-      "summary": "Carrier motion under non-equilibrium conditions in the semiconductor is determined by carrier concentration gradient as well as applied electric field. Current flow in semiconductor is a function of material property (carrier concentration, mobility, diffusivity) as well as externally applied voltage/electric field and carrier concentration gradient. This set of virtual labs will help the student learn- how current is affected if any of the input or external parameters is changed. Students will learn about the carrier drift and diffusion current in semiconductor including small minority carrier injection.",
-      "downloadedAt": "2026-12-12T07:26:13.770Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Transport Carrier motion under non-equilibrium conditions in the semiconductor is determined by carrier concentration gradient as well as applied electric field. Current flow in semiconductor is a function of material property (carrier concentration, mobility, diffusivity) as well as externally applied voltage/electric field and carrier concentration gradient. This set of virtual labs will help the student learn- how current is affected if any of the input or external parameters is changed. Students will learn about the carrier drift and diffusion current in semiconductor including small minority carrier injection.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Transport In a semiconductor at room temperature, there are electrons and holes (there are more carriers in extrinsic semiconductor) moving around due to thermal energy. In a semiconductor devices, the device is designed to control the flow of carriers. The motion of the carriers is called transport. Here we will learn about the two transport mechanisms Drift and Diffusion which together make the electronic devices behave the way they behave. Electrons in a semiconductor, move in the direction opposite to that of applied electric field E (force F= qE). Holes move in the direction of the applied electric field. As they are moving, they undergo collisions with vibrating Si atoms. This makes their movement unpredictable and random (similar to Brownian motion of gas particles). However, the net displacemnet of each charge carrier is along the electric field.The corresponding velocity (Drift velocity), which is the average velocity of the carrier, can be modeled as given below. Note: Subscript n is used for electrons and p for holes in this experiment Drift Velocity Formulas for electrons: v d , n ⃗ = − μ n ⋅ E ⃗ \\vec{v_{d,n}} = -\\mu _{n} \\cdot \\vec{E} v d , n ​ ​ = − μ n ​ ⋅ E v d , p ⃗ = μ p ⋅ E ⃗ \\vec{v_{d,p}} = \\mu _{p} \\cdot \\vec{E} v d , p ​ ​ = μ p ​ ⋅ E v d ⃗ i s t h e d r i f t v e l o c i t y i n c m s \\vec{v_{d}} \\quad is \\quad the \\quad drift \\quad velocity \\quad in \\quad \\frac{cm}{s} v d ​ ​ i s t h e d r i f t v e l oc i t y in s c m ​ μ i s t h e m o b i l i t y o f t h e c h a r g e c a r r i e r s ( e l e c t r o n s o r h o l e s ) i n c m 2 V ⋅ s \\mu \\quad is \\quad",
+      "procedure": [
+        "Device Container : Shows a semiconductor device with: Gold electrodes on left and right sides",
+        "Blue semiconductor region in the center",
+        "Moving charge carriers (blue dots = electrons, red dots = holes)",
+        "Green electric field lines when voltage is applied",
+        "Electron Drift Current (mA/cm²)",
+        "Electron Diffusion Current (mA/cm²)",
+        "Hole Drift Current (mA/cm²)",
+        "Hole Diffusion Current (mA/cm²)",
+        "Silicon (Si) - Default material",
+        "Germanium (Ge) - Higher mobility than Si",
+        "Gallium Arsenide (GaAs) - Highest electron mobility",
+        "Temperature : 250-400 K (affects mobility and carrier concentration)"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/carrier-mobility/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Transport Carrier motion under non-equilibrium conditions in the semiconductor is determined by carrier concentration gradient as well as applied electric field. Current flow in semiconductor is a function of material property (carrier concentration, mobility, diffusivity) as well as externally applied voltage/electric field and carrier concentration gradient. This set of virtual labs will help the student learn- how current is affected if any of the input or external parameters is changed. Students will learn about the carrier drift and diffusion curr",
+      "downloadedAt": "2026-12-12T07:56:33.071Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__3",
       "name": "PN Junction Diode",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/pn-junction-diode/",
       "extractedTitle": "PN Junction Diode",
-      "summary": "This experiment aims to understand and visualize the fundamental mechanisms of carrier transport in a PN junction semiconductor device under different biasing conditions. Specifically, the objectives are: To demonstrate the two primary carrier transport mechanisms in a PN junction: Diffusion current due to concentration gradient Drift current due to electric field To understand how these mechanisms interact under: Zero bias (equilibrium) condition To visualize and comprehend: The movement of majority and minority carriers The formation and modulation of the depletion region The effect of applied voltage on carrier flow The relationship betwee",
-      "downloadedAt": "2026-12-12T07:26:14.031Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I PN Junction Diode This experiment aims to understand and visualize the fundamental mechanisms of carrier transport in a PN junction semiconductor device under different biasing conditions. Specifically, the objectives are: To demonstrate the two primary carrier transport mechanisms in a PN junction: Diffusion current due to concentration gradient Drift current due to electric field To understand how these mechanisms interact under: Zero bias (equilibrium) condition Forward bias condition Reverse bias condition To visualize and comprehend: The movement of majority and minority carriers The formation and modulation of the depletion region The effect of applied voltage on carrier flow The relationship between drift and diffusion currents To develop a practica",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I PN Junction Diode A PN junction is formed by bringing together p-type and n-type semiconductor materials. These semiconductors have distinct properties due to their doping: P-Type: Contains an excess of holes (majority carriers) and a few electrons (minority carriers) due to trivalent impurities (e.g., boron in silicon). N-Type: Contains an excess of electrons (majority carriers) and a few holes (minority carriers) due to pentavalent impurities (e.g., phosphorus in silicon). When these materials join, two fundamental processes occur: Diffusion: Majority carriers diffuse across the junction due to concentration gradients. Drift: An electric field develops that causes drift of carriers in the opposite direction. Important: At thermal equilibrium (zero external bias), the drift current exactly balances the diffusion current, resulting in zero net current. Under forward or reverse bias conditions, these currents do not cancel, leading to a net current flow. The hole current density Jp is given by: J p = q μ p p E − q D p d p d x J_p = q\\mu_p p E - qD_p \\frac{dp}{dx} J p ​ = q μ p ​ pE − q D p ​ d x d p ​ The electron current density Jn is given by: J n = q μ n n E + q D n d n d x J_n = q\\mu_n n E + qD_n \\frac{dn}{dx} J n ​ = q μ n ​ n E + q D n ​ d x d n ​ q = electronic charge μp, μn = hole and electron mobilities p, n = hole and electron concentrations E = electric field Dp, Dn = hole and electron diffusion coefficients The first term represents drift current (due to electric field) and the second term represents diffusion current (due to concentration gradients). The total current is the",
+      "procedure": [
+        "Open the simulation and observe the visual representation of the PN junction diode.",
+        "Identify the P-region (shown in one color) on the left side of the junction.",
+        "Identify the N-region (shown in a different color) on the right side of the junction.",
+        "Locate the depletion region in the center, marked with dashed borders.",
+        "Observe the charge indicators: Note the positive charges in the depletion region near the N-side",
+        "Note the negative charges in the depletion region near the P-side",
+        "Select the breakdown preset from the available options.",
+        "Watch the diode visualization animate with sparks and observe the warning message.",
+        "Locate the interactive controls panel on the simulation interface.",
+        "Set the initial voltage to 0V (zero bias condition).",
+        "Note the initial electric field distribution shown by animated lines and arrows.",
+        "Gradually increase the voltage in positive direction (forward bias): Observe how the electric field lines change"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/pn-junction-diode/simulation/test.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I PN Junction Diode This experiment aims to understand and visualize the fundamental mechanisms of carrier transport in a PN junction semiconductor device under different biasing conditions. Specifically, the objectives are: To demonstrate the two primary carrier transport mechanisms in a PN junction: Diffusion current due to concentration gradient Drift current due to electric field To understand how these mechanisms interact under: Zero bias (equilibrium) condition Forward bias condition Reverse bias condition To visualize and comprehend: The movement of major",
+      "downloadedAt": "2026-12-12T07:56:32.802Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__4",
       "name": "Non-Uniform Doping in Semiconductor",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/non-uniform-doping-semiconductor/",
       "extractedTitle": "Non Uniform Doping Of Semiconductor",
-      "summary": "Non Uniform Doping Of Semiconductor In this section we will understand that in semiconductors when the doping varies with position (i.e. non-uniformly doped semiconductor), internal electric fields and internal electrostatic potentials arise after initial drift and diffusion currents.",
-      "downloadedAt": "2026-12-12T07:26:13.535Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Non Uniform Doping Of Semiconductor In this section we will understand that in semiconductors when the doping varies with position (i.e. non-uniformly doped semiconductor), internal electric fields and internal electrostatic potentials arise after initial drift and diffusion currents.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Non Uniform Doping Of Semiconductor Thermal Voltage The term kT/q is known as the Thermal Voltage (V T ) and is a fundamental parameter in semiconductor physics. At room temperature (300K), its value is approximately: V T = k T q ≈ 0.026 V = 26 mV V_{T} = \\frac{kT}{q} \\approx 0.026 \\text{ V} = 26 \\text{ mV} V T ​ = q k T ​ ≈ 0.026 V = 26 mV k is the Boltzmann's constant = 1.38×10 -23 J/K T is the absolute temperature in Kelvin q is the electronic charge = 1.6×10 -19 Coulombs The thermal voltage is used extensively in semiconductor device analysis, numeric solving, and understanding carrier behavior under various conditions. It represents the voltage equivalent of thermal energy and plays a crucial role in determining carrier distributions and current flow. Einstein's Relationship This equation relates the diffusivity and mobility together. D n = k T q μ n = V T μ n D_{n} = \\frac{kT}{q} \\mu _{n} = V_{T}\\mu _{n} D n ​ = q k T ​ μ n ​ = V T ​ μ n ​ Non-uniformly Doped Junctions Assume a semiconductor bar divided into two parts (say, part 1 & part 2) such that each part is doped with n type of dopant ( or both with p type) but at different concentrations: lets say, N D1 and N D2 respectively such that N D1 >N D2 . Whole silicon as well as each individual part is neutral (has no net charge) right after doping. As part1 has higher concentration of mobile electrons than part 2, the mobile electrons from part 1 will diffuse to part 2 (diffusion from higher gradient to lower gradient). Now, part 1 will become positively charged as it has lost electrons, and part 2 will gain some electrons. Since",
+      "procedure": [
+        "Click on the \"Simulation\" tab if not already active",
+        "The interface displays four main plot areas: Carrier Concentration Plot (top, spanning full width)",
+        "Drift Current Plot (bottom left)",
+        "Diffusion Current Plot (bottom right)",
+        "Electric Field Plot (additional visualization)",
+        "Doping Type : Select from dropdown (Uniform, Linear, Exponential, Gaussian, Step)",
+        "Peak Concentration : Adjust using slider (affects maximum doping level)",
+        "Background Concentration : Set base doping level",
+        "Junction Width : Control the spatial extent of doping variation",
+        "Temperature : Modify operating temperature (affects carrier mobility)",
+        "Electric Field : Apply external electric field",
+        "Material Properties : Select different semiconductor materials"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/non-uniform-doping-semiconductor/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Non Uniform Doping Of Semiconductor In this section we will understand that in semiconductors when the doping varies with position (i.e. non-uniformly doped semiconductor), internal electric fields and internal electrostatic potentials arise after initial drift and diffusion currents.",
+      "downloadedAt": "2026-12-12T07:56:33.168Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__5",
       "name": "Density of States & Fermi Level",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/density-of-states-fermi-level/",
       "extractedTitle": "Density of States",
-      "summary": "The objective is to simulate the output for DOS and Fermi Level vs Energy for a given system (known semiconductor Si or Ge). The concept of DOS and Fermi Energy Level are usually explained theoretically to the students, leaving them with somewhat unappreciative of the concept and its importance. Using the virtual lab experiment on this topic, we hope to make this concept more comprehensible as well easy to understand how various parameters affect the DOS and Fermi level.",
-      "downloadedAt": "2026-12-12T07:26:13.535Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Density of States The objective is to simulate the output for DOS and Fermi Level vs Energy for a given system (known semiconductor Si or Ge). The concept of DOS and Fermi Energy Level are usually explained theoretically to the students, leaving them with somewhat unappreciative of the concept and its importance. Using the virtual lab experiment on this topic, we hope to make this concept more comprehensible as well easy to understand how various parameters affect the DOS and Fermi level.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Density of States The Quantum Free Electron Model In 1928, Sommerfield proposed the quantum free electron theory. This theory comes from applying the principles of Quantum Mechanics to the electron. According to this theory, valence electrons can move freely in a metal and are prevented from escaping the metal at its high potential boundaries. This idea can be applied to valence electrons in the semiconductor as well. The energy of the electron(E) is related to its momentum (k) by the following equation E = ℏ 2 k 2 2 m ∗ E = \\frac{\\hbar^{2} k^{2}}{2m^{*}} E = 2 m ∗ ℏ 2 k 2 ​ m* is the effective mass and ℏ is the reduced Planck's constant Electrons enclosed in Potential Energy boundaries For a pure metal conductor, the ends of a metal act like a finite potential well (see link ). For a crystal lattice the potential barrier (dispersion of energy) is periodic. The solution of the Schrodinger equation is of the form - ψ ( x ) = u k ( r ) e i k r \\psi (x) = u_{k}(r) e^{ikr} ψ ( x ) = u k ​ ( r ) e ik r Where u k ( r + a ) = u k ( r ) u_{k}(r+a) = u_{k}(r) u k ​ ( r + a ) = u k ​ ( r ) is used to represent the periodic potential barrier. This is also called the Bloch wave. Because of the periodic nature dispersion of energy, only the energy between -π/a and π/a is analyzed as the function follows the same pattern for the rest of its values. Also note that just like in metals, quantum wells can be observed in semiconductors. The boundaries are, however, linear functions of x rather than a constant. Schrodinger Equation in a Periodic Lattice The Schrodinger equation for a particle of mass m in",
+      "procedure": [
+        "Click on the \"Simulation\" tab if not already active",
+        "The main visualization area displays: DOS Plot : Real-time density of states visualization",
+        "Energy Band Diagram : Conduction and valence bands",
+        "Fermi Level Indicator : Dynamic Fermi level position",
+        "Filled States Visualization : Electron occupation probability",
+        "Material Type : Use the dropdown to select different semiconductor materials: Silicon (Si)",
+        "Germanium (Ge)",
+        "Gallium Arsenide (GaAs)",
+        "Other compound semiconductors",
+        "Temperature Control : Adjust temperature using the slider (typically 0K to 600K)",
+        "Observe how thermal energy affects the Fermi-Dirac distribution",
+        "Note the broadening of the distribution function at higher temperatures"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/density-of-states-fermi-level/simulation/test.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Density of States The objective is to simulate the output for DOS and Fermi Level vs Energy for a given system (known semiconductor Si or Ge). The concept of DOS and Fermi Energy Level are usually explained theoretically to the students, leaving them with somewhat unappreciative of the concept and its importance. Using the virtual lab experiment on this topic, we hope to make this concept more comprehensible as well easy to understand how various parameters affect the DOS and Fermi level.",
+      "downloadedAt": "2026-12-12T07:56:32.882Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__6",
       "name": "Carrier Density in Semiconductors",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/carrier-density-semiconductors/",
       "extractedTitle": "Carrier Density",
-      "summary": "To understand and visualize equilibrium carrier concentration in semiconductors, and explore how it is affected by various factors such as doping, temperature, and material properties. This experiment will also introduce related concepts like Fermi level, effective density of states, extrinsic semiconductors, degenerate semiconductors, and ionization.",
-      "downloadedAt": "2026-12-12T07:26:13.559Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Density To understand and visualize equilibrium carrier concentration in semiconductors, and explore how it is affected by various factors such as doping, temperature, and material properties. This experiment will also introduce related concepts like Fermi level, effective density of states, extrinsic semiconductors, degenerate semiconductors, and ionization.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Density The fermi function gives the probability of a state being occupied at equilibrium by an electron. The equation defining the probability vs energy at temperature T is given by the equation, f o ( E ) = 1 1 + e E − E f / k B T f_o(E) = \\frac{1}{1+e^{E-E_{f}/k_{B}T}} f o ​ ( E ) = 1 + e E − E f ​ / k B ​ T 1 ​ f o (E) is the fermi function for a given energy level, E f is the fermi level, k B is the Boltzmann's constant whose value is 1.38* 10 -23 J/K and T is the temperature. The fermi level is the energy for which the probability of electron occupying the state is 1/2 f o ( E ) = 1 2 f_{o}(E) = \\frac{1}{2} f o ​ ( E ) = 2 1 ​ In other words, states above the fermi level have a low probability of being empty and the states below the fermi level have a high probability of being filled. At 0 K, the particles (electrons) are at the lowest energy state. Hence, all states with energy below Fermi Level (E < E f ) are completely occupied (Probability = f(E) = 1). All states with E > E f are unoccupied (f(E)=0). With increase in temperature, thermal energy is gained by the particles. Hence, particles move from states below the fermi level to the states above the fermi level. As a result the Fermi level function plot 'spreads' out more and more as the temperature increases. Electron Density and Hole Density Number of electrons per c.c. in the conduction band at energy E ( i . e . b e t w e e n E a n d E + d E ) = g c ( E ) f ( E ) d E E \\quad (i.e. \\quad between \\quad E \\quad and \\quad E+dE) \\quad = g_{c}(E)f(E)dE E ( i . e . b e tw ee n E an d E + d E ) = g c ​ ( E ) f ( E ) d E E",
+      "procedure": [
+        "Click on the \"Simulation\" tab if not already active",
+        "The main visualization displays: DOS Plot : Density of states function with energy bands",
+        "Carrier Distribution : Real-time carrier concentration visualization",
+        "Fermi Level Indicator : Dynamic Fermi level position marker",
+        "Energy Band Diagram : Conduction and valence band edges",
+        "Material Selection : Choose semiconductor material from dropdown (Si, Ge, GaAs)",
+        "Each material has different band gap and effective masses",
+        "Observe how material properties affect DOS shape",
+        "Doping Type Analysis : Intrinsic Semiconductor : Set doping concentration to minimum",
+        "Observe Fermi level near midgap",
+        "Note symmetric carrier distribution",
+        "n-type Doping : Select n-type from doping type dropdown"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/carrier-density-semiconductors/simulation/test.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Density To understand and visualize equilibrium carrier concentration in semiconductors, and explore how it is affected by various factors such as doping, temperature, and material properties. This experiment will also introduce related concepts like Fermi level, effective density of states, extrinsic semiconductors, degenerate semiconductors, and ionization.",
+      "downloadedAt": "2026-12-12T07:56:33.398Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__7",
       "name": "Group Velocity, Momentum, Effective Mass & Bandgap Energy",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/group-velocity-momentum-effective-mass-bandgap/",
       "extractedTitle": "Carrier Dynamics in Energy Wavevector Space",
-      "summary": "Carrier Dynamics in Energy Wavevector Space To visualize and analyze the energy–wavevector (E–k) relationship in semiconductors by calculating group velocity, momentum, and effective mass, and to explore variations in bandgap energy across different materials to understand charge carrier dynamics.",
-      "downloadedAt": "2026-12-12T07:26:13.545Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Dynamics in Energy Wavevector Space To visualize and analyze the energy–wavevector (E–k) relationship in semiconductors by calculating group velocity, momentum, and effective mass, and to explore variations in bandgap energy across different materials to understand charge carrier dynamics.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Dynamics in Energy Wavevector Space In crystalline solids, the motion of charge carriers can be conveniently described using the relationship between their energy (E) and wavevector (k) , commonly depicted in the E–k diagram . This approach helps determine important physical parameters such as group velocity , momentum , effective mass , and the energy band gap , all of which are crucial in semiconductor physics. Pre-text (room temperature bandgaps): At 300 K the approximate bandgap energies are: Silicon (Si) — 1.12 eV (indirect), Gallium Arsenide (GaAs) — 1.42 eV (direct), and Germanium (Ge) — 0.66 eV (indirect). Germanium therefore has the smallest bandgap at room temperature. Group Velocity and Momentum from the E–k Diagram Group velocity is the velocity of a wave packet. A wave packet is a linear combination of constant energy (E) wave function solutions around energy E with unity probability of finding the particle in the packet. The group velocity of an electron wave packet in a crystal is obtained from the slope of the E–k curve: v g = 1 ℏ d E d k v_g = \\frac{1}{\\hbar} \\frac{dE}{dk} v g ​ = ℏ 1 ​ d k d E ​ v g v_g v g ​ → Group velocity ℏ \\hbar ℏ → Reduced Planck's constant d E d k \\frac{dE}{dk} d k d E ​ → Slope of the E–k curve Interpretation of the slope: A steep slope ⇒ high group velocity A flat slope ⇒ low or zero group velocity (e.g., at the top of the valence band or bottom of the conduction band) The crystal momentum ( p p p is momentum of carrier in the crystal) is related to the wavevector k k k by: Electrons occupy states in the conduction band above the",
+      "procedure": [
+        "Click on the \"Band Structure\" tab if not already active",
+        "The main visualization displays: E-k Diagram : Interactive energy vs momentum plot",
+        "Band Curvature Visualization : Real-time curvature analysis",
+        "Effective Mass Calculator : Dynamic effective mass computation",
+        "Material Property Panel : Key semiconductor parameters",
+        "Material Selection : Choose from dropdown: Silicon (Si), Germanium (Ge), or Gallium Arsenide (GaAs)",
+        "Each material shows different band structures and effective masses",
+        "Observe characteristic differences in band curvature",
+        "K-point Navigation : Use the k-vector slider to move along the band structure",
+        "Click on specific points in the E-k diagram for detailed analysis",
+        "Watch real-time updates of energy, momentum, and velocity values",
+        "Band Structure Features : Identify conduction band minimum and valence band maximum"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/group-velocity-momentum-effective-mass-bandgap/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Dynamics in Energy Wavevector Space To visualize and analyze the energy–wavevector (E–k) relationship in semiconductors by calculating group velocity, momentum, and effective mass, and to explore variations in bandgap energy across different materials to understand charge carrier dynamics.",
+      "downloadedAt": "2026-12-12T07:56:32.699Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__8",
       "name": "Temperature Dependence of Carrier Concentration & Fermi Level Position",
       "url": "https://fsp1-iiith.vlabs.ac.in/exp/temperature-dependence-carrier-fermi-level/",
       "extractedTitle": "Carrier Concentration and Energy Level Concepts in Semiconductors",
-      "summary": "Carrier Concentration and Energy Level Concepts in Semiconductors To understand how carrier concentration, Fermi energy levels, and equilibrium relationships in semiconductors vary with temperature, doping concentration, and intrinsic material properties, and to analyze their impact on semiconductor device behavior using theoretical models and energy band concepts.",
-      "downloadedAt": "2026-12-12T07:26:13.558Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Concentration and Energy Level Concepts in Semiconductors To understand how carrier concentration, Fermi energy levels, and equilibrium relationships in semiconductors vary with temperature, doping concentration, and intrinsic material properties, and to analyze their impact on semiconductor device behavior using theoretical models and energy band concepts.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Concentration and Energy Level Concepts in Semiconductors In semiconductors, the carrier concentration and the position of energy levels depend strongly on temperature , doping concentration , and intrinsic material properties . Understanding these variations is crucial for analyzing and designing semiconductor devices. Temperature Dependence of Carrier Concentration In a semiconductor, the free carrier concentration changes significantly with temperature due to the ionization of dopants and the generation of intrinsic carriers . The variation can be divided into three distinct regions : Freeze-out Region → At low temperatures, donor or acceptor atoms are not fully ionized . Carrier concentration is much smaller than the doping level. Extrinsic Region → At moderate temperatures, dopants are fully ionized and carrier concentration remains nearly constant, determined by the doping concentration . Intrinsic Region → At high temperatures, thermally generated intrinsic carriers dominate over dopant-generated carriers. The normalized carrier concentration ( n / N_D ) is approximately: n N D ≈ { small , Freeze-out region 1 , Extrinsic region n i N D , Intrinsic region \\frac{n}{N_D} \\approx \\begin{cases} \\text{small}, & \\text{Freeze-out region} \\\\\\\\ 1, & \\text{Extrinsic region} \\\\\\\\ \\frac{n_i}{N_D}, & \\text{Intrinsic region} N D ​ n ​ ≈ ⎩ ⎨ ⎧ ​ small , 1 , N D ​ n i ​ ​ , ​ Freeze-out region Extrinsic region Intrinsic region ​ where the intrinsic carrier concentration ( n_i ) is given by: n i = N C N V e − E g 2 k T n_i = \\sqrt{N_C N_V} \\; e^{-\\frac{E_g}{2kT}} n i ​ = N C ​ N V ​ ​ e − 2",
+      "procedure": [
+        "Click on the \"Carrier Dynamics\" tab if not already active",
+        "The main visualization displays: Carrier Concentration vs Temperature Plot : Log-scale plot showing n(T) and p(T)",
+        "Temperature Regime Indicators : Visual markers for freeze-out, extrinsic, and intrinsic regions",
+        "Real-time Data Display : Current temperature and carrier concentration values",
+        "Material Property Panel : Key semiconductor parameters",
+        "Material Selection : Choose from dropdown: Silicon (Si), Germanium (Ge), or Gallium Arsenide (GaAs)",
+        "Each material shows different temperature characteristics",
+        "Observe material-specific activation energies and band gaps",
+        "Doping Configuration : Doping Type : Select n-type or p-type from dropdown",
+        "Doping Concentration : Adjust using slider (10^14 to 10^18 cm^-3)",
+        "Compensation : Set compensating dopant concentration if applicable",
+        "Temperature Range : Use temperature slider to manually control temperature (77K to 500K)"
+      ],
+      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/temperature-dependence-carrier-fermi-level/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Concentration and Energy Level Concepts in Semiconductors To understand how carrier concentration, Fermi energy levels, and equilibrium relationships in semiconductors vary with temperature, doping concentration, and intrinsic material properties, and to analyze their impact on semiconductor device behavior using theoretical models and energy band concepts.",
+      "downloadedAt": "2026-12-12T07:56:32.804Z"
     }
   ]
 }

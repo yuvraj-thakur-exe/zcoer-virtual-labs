@@ -8,64 +8,172 @@
       "name": "Polyacrylamide Gel Electrophoresis",
       "url": "https://mbvii-au.vlabs.ac.in/exp/polyacrylamide-gel-electrophoresis/",
       "extractedTitle": "Polyacrylamide Gel Electrophoresis",
-      "summary": "Polyacrylamide Gel Electrophoresis PAGE (Polyacrylamide Gel Electrophoresis) , is the most widely used analytical method to resolve separate components of a protein mixture based on their size.",
-      "downloadedAt": "2026-12-12T07:26:37.168Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Polyacrylamide Gel Electrophoresis PAGE (Polyacrylamide Gel Electrophoresis) , is the most widely used analytical method to resolve separate components of a protein mixture based on their size.",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Polyacrylamide Gel Electrophoresis PAGE (Polyacrylamide Gel Electrophoresis), is an analytical method used to separate components of a protein mixture based on their size. The technique is based upon the principle that a charged molecule will migrate in an electric field towards an electrode with opposite sign.The general electrophoresis techniques cannot be used to determine the molecular weight of biological molecules because the mobility of a substance in the gel depends on both charge and size. To overcome this, the biological samples needs to be treated so that they acquire uniform charge, then the electrophoretic mobility depends primarily on size. For this different protein molecules with different shapes and sizes, needs to be denatured(done with the aid of SDS) so that the proteins lost their secondary, tertiary or quaternary structure .The proteins being covered by SDS are negatively charged and when loaded onto a gel and placed in an electric field, it will migrate towards the anode (positively charged electrode) are separated by a molecular sieving effect based on size. After the visualization by a staining (protein-specific) technique, the size of a protein can be calculated by comparing its migration distance with that of a known molecular weight ladder(marker). Principle behind separation: Separation of charged molecules in an electric field is based on the relative mobility of charged species which is related to frictional resistance. Charge of the species: PAGE is working upon the principle in which, the charged molecule will migrate towards the oppositive charged electrode through",
+      "procedure": [
+        "Assemble the glass plate on a clean surface. Lay the longer glass plate(the one with spacer) down first, then place the shorter glass plate on top of it.",
+        "Embed them into the casting frame and clamp them properly Make sure that the that the bottom ends of the glass plates are properly aligned.",
+        "Then place it on the casting stand.",
+        "Prepare the separating gel solution by combining all reagents. Do not add Ammonium per sulfate and TEMED.",
+        "Add APS and TEMED to the monomer solution(just before pouring ) and mix well by swirling gently. Pour the solution till the mark. (It is ok if you introduce air bubbles, add a layer of isopropanol or distilled water on top of the gel so as to level the poured gel.)",
+        "Allow the gel to polymerize for 20-30 minutes .",
+        "Prepare stacking gel. Mix all reagents except APS and TEMED. Drain the isopropanol with strips of filter paper .",
+        "Add APS and TEMED to the monomer solution(just before pouring ) and mix well by swirling gently. (Make sure you keep the comb ready by the side.)",
+        "Place a comb in the stacking gel sandwich. Allow it to polymerize for 10 minutes.",
+        "To assemble, take out the gels from the casting frame and clamp them in the gel apparatus.( Make sure that the short plate always faces inside and if you have got only one gel to run use the dummy plate that is available to balance).",
+        "When the plates are secured, place them in the cassette and then lock it.",
+        "Place them in the gel running tank."
+      ],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Polyacrylamide Gel Electrophoresis PAGE (Polyacrylamide Gel Electrophoresis) , is the most widely used analytical method to resolve separate components of a protein mixture based on their size.",
+      "downloadedAt": "2026-12-12T07:57:15.919Z"
     },
     {
       "id": "bio-molecular-biology-virtual-lab-ii__2",
       "name": "Polymerase Chain Reaction (PCR)",
       "url": "https://mbvii-au.vlabs.ac.in/exp/polymerase-chain-reaction/",
       "extractedTitle": "Polymerase Chain Reaction (PCR)",
-      "summary": "Polymerase chain reaction is one of the technologies that not only made a tremendous impact on the scientific community, but also affected many aspects of our everyday lives.This experiment helps to understand amplification a given region of DNA(region of interest).",
-      "downloadedAt": "2026-12-12T07:26:37.188Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Polymerase Chain Reaction (PCR) Polymerase chain reaction is one of the technologies that not only made a tremendous impact on the scientific community, but also affected many aspects of our everyday lives.This experiment helps to understand amplification a given region of DNA(region of interest).",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Polymerase Chain Reaction (PCR) Polymerase chain reaction, better known as PCR, is one of the technologies that not only made a tremendous impact on the scientific community, but also affected many aspects of our everyday lives. More than 30 years ago, the introduction of recombinant DNA technology as a tool for the biological sciences revolutionized the study of life. Molecular cloning allowed the study of individual genes of living organisms; however this technique was dependent on obtaining a relatively large quantity of pure DNA. This depended on the replication of the DNA of plasmids or other vectors during cell division of microorganisms. Researchers found it extremely laborious and difficult to obtain a specific DNA in quantity from the mass of genes present in a biological sample. A technique that amplifies DNA through a simple enzymatic reaction, was developed by Karry Mullis at that time which enabled scientists to make millions - or even billions - of copies of a DNA molecule in a very short time. PCR has transformed the way that almost all studies requiring the manipulation of DNA fragments may be performed as a results of its simplicity and usefulness. In 1993, Mullis got Nobel Prize in Chemistry for his dedicated work on PCR. It has been used to detect DNA sequences, to diagnose genetic diseases, to carry out DNA fingerprinting, to detect bacteria or viruses (particularly the AIDS virus), and to research human evolution. Previous techniques for isolating a specific piece of DNA relied on gene cloning - a tedious and slow procedure. PCR, on the other hand we pick the piece of DNA we're",
+      "procedure": [
+        "The protocol describes how to amplify a segment of double-stranded DNA in a chain reaction catalyzed by a thermostable DNA polymerase. It is the foundation for all subsequent variations of the polymerase chain reaction.",
+        "10x Amplification buffer",
+        "dNTP solution (20 mM) containing all four dNTPs (pH 8.0)",
+        "Thermostable DNA polymerase",
+        "Nucleic Acids and Oligonucleotides",
+        "Forward primer (20 µM) in H₂O",
+        "Reverse primer (20 µM) in H₂O",
+        "Dissolve template DNA in 10 mM Tris-Cl (pH 7.6) containing a low concentration of EDTA (<0.1 mM) at the following concentrations:",
+        "Mammalian genomic DNA: 100 µg/mL",
+        "Yeast genomic DNA: 1 µg/mL"
+      ],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Polymerase Chain Reaction (PCR) Polymerase chain reaction is one of the technologies that not only made a tremendous impact on the scientific community, but also affected many aspects of our everyday lives.This experiment helps to understand amplification a given region of DNA(region of interest).",
+      "downloadedAt": "2026-12-12T07:57:15.980Z"
     },
     {
       "id": "bio-molecular-biology-virtual-lab-ii__3",
       "name": "Electroblotting",
       "url": "https://mbvii-au.vlabs.ac.in/exp/electroblotting/",
       "extractedTitle": "Electroblotting",
-      "summary": "To familiarize the user with the technique of Electroblotting",
-      "downloadedAt": "2026-12-12T07:26:37.223Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Electroblotting To familiarize the user with the technique of Electroblotting",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Electroblotting To transfer protein samples electrophoretically from polyacrylamide gel to PVDF membrane Blotting is a technique for the electrophoretic transfer of DNA, RNA or protein to a suitable membrane. The method most commonly used for the electrotransfer of proteins to nitrocellulose is that reported by Towbin et al. (1979). This technique was patented in 1989 by William J. Littlehales under the title \"Electroblotting technique for transferring specimens from a polyacrylamide electrophoresis or like gel onto a membrane.\" Transfer of the proteins can be carried out using several methods such as vacuum, capillary or electric field. Electroblotting is by far the most wide-spread technique which utilizes either vertical buffer tanks or semi-dry blotting. In order to take advantage of this technique for the purpose of amino acid analysis or N-terminal sequencing, the proteins must be transferred to a membrane that is stable to the chemicals used in these analytical procedures. For protein sequencing and amino acid analysis the proteins are transferred to a chemically stable membrane, polyvinylidene difluoride (PVDF). PVDF membranes bind proteins primarily through hydrophobic interactions and are commonly used for their chemical resistance as well as physical stability. Electrophoretic transfer is performed by placing the gel next to the membrane in a special cassette that, inturn, is placed in a tank of electrophoretic buffer (tank electroblotting). Proteins are first separated by SDS-PAGE, the gel is removed from the electrophoresis cassette (do not stain the gel before blotting) and",
+      "procedure": [
+        "Wet PVDF with Methanol for a few seconds.",
+        "Transfer the PVDF membrane from the methanol to a dish containing 1x electroblotting transfer buffer and keeps for 5 minutes.",
+        "Dip two pieces of filter paper in 1x Electroblotting transfer buffer (above the PVDF membrane).",
+        "Soak the fiber pads in blotting buffer.",
+        "Remove gel for the electrophoresis cell and soak in Electroblotting buffer (above the fiber pad) for 15 minutes.",
+        "Begin assembling the transblot unit.",
+        "Place the opened gel holder cassette on a clean, flat surface. Place one transfer bufferwetted fiber pad on the top surface, followed by the filter paper.",
+        "Place the gel face down on the support, so that the cut edge is now on the right-handside.",
+        "Remove wet PVDF membrane from the tray containing transfer buffer and place above the gel. Roll a test tube across the membrane to avoid air bubbles between membrane and gel.",
+        "Place the other wetted filter paper above the PVDF membrane.",
+        "Place the other fiber pad on top of the membrane and close the holder.",
+        "Slide the assembled transfer cassette into the tank with the gel on the cathode side and the membrane on the anode side."
+      ],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Electroblotting To familiarize the user with the technique of Electroblotting",
+      "downloadedAt": "2026-12-12T07:57:15.980Z"
     },
     {
       "id": "bio-molecular-biology-virtual-lab-ii__4",
       "name": "Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS",
       "url": "https://mbvii-au.vlabs.ac.in/exp/bacteriophage-dna-extraction/",
       "extractedTitle": "Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS",
-      "summary": "Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS To extract genomic DNA from The bacteriophage In a lysate.",
-      "downloadedAt": "2026-12-12T07:26:37.494Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS To extract genomic DNA from The bacteriophage In a lysate.",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS Viruses are very small infectious agents and can only be visible by electron microscope. They have an approximate size range of 20 to 300nm ie, 10 to 100 times smaller than most bacteria. Bacteriophage is a virus which infects bacteria by integrating its DNA into the host bacterial chromosome. Different types of bacteriophages are there in the environment each of them can infect a single or limited number of Bacteria. It is difficult to resolve viruses under light microscope. But we can count them using some microbiology culture techniques and the most common method used for counting bacteriophage is Plaque assay. Virus that infects bacteria is called a bacteriophage (literally \"bacteria eater\"). There are many different kinds of bacteriophages, and each can only infect a single or limited number of bacterial types. Like all viruses bacteriophages have nucleic acids surrounded by a protein coat. The elaborating structure of bacteriophages makes them easy for attaching to the bacterial surface and injecting its nucleic acid to the host cell cytoplasm. Bacteriophages are highly specific in infecting the bacteria. They cause host lysis at the final step of their infection. When the bacterial cells in a broth culture are lysed by a bacteriophage, the turbidity of medium become changes to clear. This is a better indication of host specificity and can be determined by inoculating the bacteriophage into different bacterial culture and then checking for clearing of the media. DNA isolation from bacteriophages begins by",
+      "procedure": [],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS To extract genomic DNA from The bacteriophage In a lysate.",
+      "downloadedAt": "2026-12-12T07:57:17.941Z"
     },
     {
       "id": "bio-molecular-biology-virtual-lab-ii__5",
       "name": "Ligation (Using T4 DNA Ligase)",
       "url": "https://mbvii-au.vlabs.ac.in/exp/ligation/",
       "extractedTitle": "Ligation ( Using T4 DNA Ligase)",
-      "summary": "To perform ligation reaction using T4 DNA ligase.",
-      "downloadedAt": "2026-12-12T07:26:37.209Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Ligation ( Using T4 DNA Ligase) To perform ligation reaction using T4 DNA ligase.",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Ligation ( Using T4 DNA Ligase) Genetic engineering is a modern biotechnology technique which is used to modify the genetic makeup of an organism by adding new traits in to it and there by produce new variety of organisms. The desired trait or gene is cut from the donor gene and pasted to the carrying vector. Thus formed recombinant DNA is transferred into the host organism which has to be modified genetically. The process of Genetic engineering is made effective by the action of two enzymes namely, Restriction enzymes and ligases. Restriction enzymes, called molecular scissors are precisely cut the desired DNA and its carrying vector, at specific sites , whereas the ligase enzyme, called Molecular glue are pasted these DNA fragments into the carrying vector. The process of ligase enzyme for joining the two ends of DNA strands is called ligation. In this process, there occurs a synthesis of phosphodiester bond between the 3'hydroxyl of one nucleotide and 5'phosphate of another. In this situation we need to discuss about DNA and its structure. Structure of DNA: DNA is made up of nucleotides which are composed of a nitrogenous base, sugar (ribose) and phosphate group. The structure thus formed is called as Double helix. The sugar and the phosphate group form the backbone of this helix. The sugar is attached to one of the four bases namely adenine, thymine, guanine and cytosine. The sugar is a pentose sugar called as the 2-deoxyribose. This sugar is connected to the carbon atoms of the adjacent sugars by phosphate groups that make the phosphodiester bonds between the third carbon atoms of one sugar to",
+      "procedure": [
+        "Take one clean fresh microfuge tube(Sample) from the rack.",
+        "In this microfuge tube(Vial), add 5µL water, 1µL Vector, 2.5µL insert and 1µL T4 DNA ligase buffer.",
+        "0.5 µL of T4 DNA Ligase enzyme was added to the sample tube ( total reaction volume is 10 µl).",
+        "The vial is kept in the micro centrifuge and just spin for a few seconds.",
+        "Incubate the vial at room temperature (22C ) for 2 hours.",
+        "After 2 hours, the ligated mixture is taken for doing transformation.",
+        "T4 DNA Ligase Buffer contains ATP, so repeated freeze thaw cycles can degrade ATP, thereby decreasing the efficiency of Ligation.",
+        "It is better to vortex or spin the T4 DNA ligase enzyme before pipetting to ensure that it is mixed well."
+      ],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Ligation ( Using T4 DNA Ligase) To perform ligation reaction using T4 DNA ligase.",
+      "downloadedAt": "2026-12-12T07:57:15.796Z"
     },
     {
       "id": "bio-molecular-biology-virtual-lab-ii__6",
       "name": "Plasmid Curing",
       "url": "https://mbvii-au.vlabs.ac.in/exp/plasmid-curing/",
       "extractedTitle": "Plasmid Curing",
-      "summary": "Plasmids are extrachromasomally replicating molecules of DNA present in bacteria.Plasmid curing is a process of completely removing plasmids of bacteria by means of chemical agents such as Acriflavin ,acridine orange,SDS, etc. The objectives of the experiment include To obtain plasmid cured bacteria. To determine the effect of Acridine orange as plasmid curing agent.",
-      "downloadedAt": "2026-12-12T07:26:37.222Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Plasmid Curing Plasmids are extrachromasomally replicating molecules of DNA present in bacteria.Plasmid curing is a process of completely removing plasmids of bacteria by means of chemical agents such as Acriflavin ,acridine orange,SDS, etc. The objectives of the experiment include To obtain plasmid cured bacteria. To determine the effect of Acridine orange as plasmid curing agent.",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Plasmid Curing Plasmids are defined as extrachromasomally replicating molecules of DNA. They are different from the chromosomal DNA and are present in bacteria. Bacteria are a large group of single-celled microorganisms, many of which cause infections and disease in animals and humans. For example, the Enterobacteriaceae are a large family of bacteria, which occur both commensally and pathogenically in the intestines, causing wide-spread disease. Most of the essential genes in a bacterium that are required for survival under normal or optimum conditions are contained in the chromosome. However, many bacteria also carry a variety of Mobile Genetic Elements (MGE) that can contribute significantly to their diversity and adaptability. These MGEs do not carry anything essential for the survival under non-stressful circumstances, but may be important for specialized functions, such as the ability of the bacterium to form biofilms or to be resistant to antibiotics. Plasmids are the most easily identified MGE, because they are physically separate from the chromosome and can be the visualized by lysis and electrophoretic separation of the released DNA molecules. It is expected, therefore, that in any growing population of plasmid carrying bacteria, plasmidless segregants will occasionally be produced as the result of an error in the process of plasmid replication or partitioning to daughter bacteria. The survival of such bacteria indicated that the plasmid lost does not encode functions vital for growth under the prevailing environmental conditions. Furthermore the bacteria can only regain the lost",
+      "procedure": [
+        "Add 50µl of Acridine orange (0.10 mg/ml) to 5ml of LB broth.",
+        "Antibiotic resistant S.aureus culture is inoculated to LB broth having acridine orange.",
+        "Keep it for incubation (24 hrs) in a shaker incubator.",
+        "After incubation, this culture is swabbed in to the MHA Plates.",
+        "Put the Penicillin and Ciprofloxacin discs in to the plate.",
+        "Plates are incubated for 24 hrs at 37oC.",
+        "Before starting the experiment in the laminar air flow, sterilize it by wiping with ethanol or other disinfectants.",
+        "While inoculating agar media (plates and agar slants), make sure not to gouge or tear the surface of the agar with the loop.",
+        "Always label all tubes and plates with: a. Name of the organism b. Name of the media c. The date",
+        "Make sure that all the media used are sterilized.",
+        "Make sure that the Microfuge tube containing Acridine orange is covered with aluminium foil because Acridine orange is light sensitive.",
+        "Make sure to place agar plates in the incubator upside down. This prevents water condensation from dripping onto the agar surface and spreading over the colonies. This will also prevent contamination and aid in the formation of isolated colonies."
+      ],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Plasmid Curing Plasmids are extrachromasomally replicating molecules of DNA present in bacteria.Plasmid curing is a process of completely removing plasmids of bacteria by means of chemical agents such as Acriflavin ,acridine orange,SDS, etc. The objectives of the experiment include To obtain plasmid cured bacteria. To determine the effect of Acridine orange as plasmid curing agent.",
+      "downloadedAt": "2026-12-12T07:57:15.783Z"
     },
     {
       "id": "bio-molecular-biology-virtual-lab-ii__7",
       "name": "Plating of the Bacteriophage",
       "url": "https://mbvii-au.vlabs.ac.in/exp/bacteriophage-plating/",
       "extractedTitle": "Plating of the Bacteriophage",
-      "summary": "To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell and to determine the concentration of phage particles in a suspension.",
-      "downloadedAt": "2026-12-12T07:26:37.235Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Plating of the Bacteriophage To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell and to determine the concentration of phage particles in a suspension.",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Plating of the Bacteriophage Bacteriophage is a virus which infects bacteria.These are obligate intracellular parasites that multiply inside bacteria by making use of some or all of the host biosynthetic machinery. Like all viruses, phages are simple organisms that consist of a core of genetic material (nucleic acid) surrounded by a protein capsid. The nucleic acid may be either DNA or RNA and may be double-stranded or single-stranded. They enter the bacterial cell by landing on the cell wall and injecting their DNA into the bacterial cytoplasm. After entry, the phage DNA acts as a template for production of phage proteins. These proteins replicate the phage and subjugate the cell, eventually causing lysis and death of the host cell. IPTG (isopropyl-beta-D-thiogalactopyranoside) is a highly stable synthetic analog of lactose. It inactivates the lac repressor and induces synthesis of beta-galactosidase, an enzyme that promotes lactose utilization. X-Gal (5-bromo-4-chloro-3-indolyl-beta-D-galacto-pyranoside) is an inert chromogenic substrate for beta-galactosidase which hydrolyzes X-Gal into colorless galactose and 4-chloro-3-brom-indigo, forming an intense blue precipitate. Induction of the lacZ gene with IPTG leads to the hydrolysis of X-Gal and to the development of blue colonies. The number of phage particles contained in the original stock phage culture is determined by counting the number of plaques formed on the seeded agar plate and multiplying this by the dilution factor. For a valid phage count, the number of plaques per plate should not exceed 300 nor be less than 30. Plates showing",
+      "procedure": [
+        "Streak a master culture of a bacterial strain carrying an F'plasmid onto either a supplemented minimal (M9) agar plate (JM109) or an LB plate containing tetracycline (XLI-Blue). Incubate the plate for 24-36 hours at 37°C.",
+        "Prepare sterile tubes containing 3 ml of melted LB or YT medium top agar or agarose, supplemented with 5 mM MgCl 2. Allow the tubes to equilibrate to 47°C in a heating block or water bath. Add 40µl of 2% X-gal solution and 40µl of 2,4% IPTG solution to each of the tubes containing top agar.",
+        "Label a series of sterile tubes according to the dilution factor and amount of bacteriophage stock to be added (please see Step 5), and deliver 100µl of plating bacteria from Step 2 into each of these tubes."
+      ],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Plating of the Bacteriophage To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell and to determine the concentration of phage particles in a suspension.",
+      "downloadedAt": "2026-12-12T07:57:15.775Z"
     },
     {
       "id": "bio-molecular-biology-virtual-lab-ii__8",
       "name": "Preparation of Stocks of Bacteriophage Lambda by Plate Lysis and Elution",
       "url": "https://mbvii-au.vlabs.ac.in/exp/bacteriophage-lambda/",
       "extractedTitle": "Preparation of stocks of bacteriophage lambda by plate lysis and elution",
-      "summary": "Preparation of stocks of bacteriophage lambda by plate lysis and elution To prepare the stocks of bacteriophage by plate lysis and elution method.",
-      "downloadedAt": "2026-12-12T07:26:37.244Z"
+      "aim": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Preparation of stocks of bacteriophage lambda by plate lysis and elution To prepare the stocks of bacteriophage by plate lysis and elution method.",
+      "theory": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Preparation of stocks of bacteriophage lambda by plate lysis and elution Bacteriophages, the viruses that infect bacteria, were discovered independently by Frederick W. Twort in 1915 and Félix d’Hérelle in 1917. The word bacteriophage was first coined by d’Hérelle, meaning \"bacteria eater.\" Phages are typically composed of a nucleic acid core (either DNA or RNA) surrounded by a protein coat that protects the genetic material. Bacteriophages exist in two forms: lytic and lysogenic. In the lytic cycle, phages multiply within the host cell and eventually cause its death by lysis. In the lysogenic cycle, the phage DNA integrates into the host genome and remains dormant, without causing immediate harm to the host cell. Preparation of phage stocks is a vital step in Phage biology. In a bacterial culture, the phage suspension multiplies by taking bacterial cell machinery and lyse the cells eventually by releasing new phage particles. As a result, the medium contains a high concentration of phage particles. Lysed bacterial cell debris and unlysed cells are removed by centrifugation. Chloroform is also used along with phage dilution buffer to lyse the remaining cells and finally getting a solution of phage called phage lysate. Like preparation, conservation of bacteriophage stock is also a crucial step in phage biology. The most applicable method for long term storage of phage stock is placing them in SM buffer at 4oC. SM buffer or SM phage diluents which contains gelatin, Chloroform and Mg2+ are used for routine manipulation of phage stocks. The gelatin used in SM buffer helps to stabilize the phage",
+      "procedure": [
+        "Prepare infected cultures of bacteria by adding bacteriophage suspension. (Note:- For a 10-cm diameter Petri dish: Mix 105 pfu of bacteriophage. For a 15-cm Petri dish: Mix 2 x 105 pfu with 0.2ml of plating cells).",
+        "Add the infected culture into molten top agarose (3ml for 10-cm plate or 7ml for 15-cm plate).",
+        "Mix well the contents in the tube by vortexing or tapping.",
+        "Pour the mixed contents into a labeled agar plate without making air bubbles. Then swirl the plate for uniform distribution of bacteria and top agarose in it.",
+        "Incubate the plate (without inversion) for 12-19hrs at 37°C.",
+        "Remove the plate from the incubator and add SM buffer in to it (5ml for 10-cm plate or 10ml for 15-cm plate).",
+        "Store the plates as such on a shaking platform at 4°C for several hrs.",
+        "Transfer the entire possible amount of SM buffer from the plate into a sterile screw- or snap-cap polypropylene tube using a Pasteur pipette.",
+        "Again add 1ml of fresh SM buffer to the same plate, swirl it and store in a tilted position for 15 minutes to allow entire buffer to drain into one area.",
+        "Remove the SM buffer and combine it with first harvest.",
+        "Add 0.1ml of chloroform to the tube containing solution and vortex the tube and then remove the bacterial debris by centrifugation at 4000g for 10 minutes at 4°C.",
+        "Transfer the supernatant obtained to a fresh polypropylene tube."
+      ],
+      "simulationUrl": "https://mbvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Molecular Biology Virtual Lab II Preparation of stocks of bacteriophage lambda by plate lysis and elution To prepare the stocks of bacteriophage by plate lysis and elution method.",
+      "downloadedAt": "2026-12-12T07:57:15.854Z"
     }
   ]
 }

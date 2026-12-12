@@ -8,80 +8,239 @@
       "name": "Determination of Chloride Content in Water by Mohr’s Method",
       "url": "https://ec-iitr.vlabs.ac.in/exp/chloride-content-mohrs/",
       "extractedTitle": "Determination of chloride content in water by Mohr’s method",
-      "summary": "Determination of chloride content in water by Mohr’s method",
-      "downloadedAt": "2026-12-12T07:26:45.296Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of chloride content in water by Mohr’s method To determine the chloride content of water by Mohr’s method using an external indicator.",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of chloride content in water by Mohr’s method Introduction Apart from hardness causing ions, water has a lot of other ions mixed in it, for example, chlorides, sulphates, phosphates, nitrates, flurides, ions,etc., which add to the impurity of water. In order to check the purity of water, a range of experiments are carried our, among which hereby we are measuring the chloride content. Generally water contains chloride ions (Cl – ) in the form of NaCl, KCl, CaCl 2 and MgCl 2 . The concentration of chloride ion in water >250 ppm, is not desirable for drinpurpose. The total chloride ion can be determined by argentometric method (Mohr’s Method). In this meCl – ion solution is directly titrated against AgNO3 using potassium chromate (K 2 CrO ) as an indicator. The reaction involved in the titration is given below: AgNO 3 + NaCl → AgCl (white ppt) ↓ + NaNO 3 Eqn. (1) 2AgNO 3 + K 2 CrO 4 → Ag 2 CrO 4 (Reddish brown ppt) ↓ + 2KNO 3 Eqn. (2) According to the above mentioned reactions, when all the Cl – ions are removed as AgCl, at the same point yellow color of chromate ions changes to reddish brown color, and at the end point no further change is observed in color of solution. Fig. 1 Before Titration Fig. 2 After Titration — Brick Red Colour Applications Water Quality Monitoring Environmental Monitoring Industrial Processes Desalination Processes Corrosion Control",
+      "procedure": [
+        "Follow these steps to determine the concentration of chloride ions in a sample:",
+        "1.Add few drops of potassium Chromate indicator into sample water. 2.The colour changes to yellow.",
+        "1.Set the normality of titrate(Silver Nitrate solution) and volume of titrant(Sample water solution) start button. 2.Fix the nozzle opening size by nozzle open slider.Shake the flask while Titrating. 3.Titrate the solution till it turn to brick-red colour."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/chloride-content-mohrs/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of chloride content in water by Mohr’s method To determine the chloride content of water by Mohr’s method using an external indicator.",
+      "downloadedAt": "2026-12-12T07:57:28.816Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__2",
       "name": "Determination of Temporary and Permanent Hardness of Water",
       "url": "https://ec-iitr.vlabs.ac.in/exp/water-hardness/",
       "extractedTitle": "Determination of temporary and permanent hardness of water",
-      "summary": "Determination of temporary and permanent hardness of water",
-      "downloadedAt": "2026-12-12T07:26:45.588Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of temporary and permanent hardness of water To determine the temporary and permanent hardness of water by complexometric titration.",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of temporary and permanent hardness of water Introduction Hardness of water is a measure of amount of calcium (Ca 2+ ) and magnesium (Mg 2+ ) salts dissolved in water.Hardness has also been discussed in terms of carbonate (temporary) and non-carbonate (permanent) hardness. Carbonate hardness refers to the amount of carbonates and bicarbonates present in water that can be precipitated or removed simply by boiling and therefore termed as temporary hardness. This type of hardness is responsible for the deposition of scale in boilers and pipes for hot water. Non-carbonate hardness is caused by salts of calcium and magnesium with sulphate, chloride or nitrate ions this type of hardness can’t be removed by boiling therefore, referred as permanent hardness. Though there is no health hazards associated with hardness of water but it causes scale and reduces the lathering of soaps. Hardness of water is expressed in term of CaCO 3 in ppm (i.e., mg/L). On the scale of CaCO 3 equivalent concentration (in ppm), drinking water has been classified as soft water (0-60 ppm), medium 60-120 ppm, hard 120-180 ppm and very hard > 180 ppm. Among various methods for determining the hardness of water complexometric titration method is easy to perform in the laboratory. In this method disodium salt of EDTA (Ethylenediaminetetraaceticacid) forms colorless stable complexes with Ca 2+ and Mg 2+ ions present in the water sample. Eriochrome Black-T (EBT), a dye is used as an internal indicator, when 2-3 drops of EBT are added to the hard water it forms wine red colored unstable complex with Ca +2 and Mg +2 ions around pH-10 (see reaction",
+      "procedure": [
+        "Add few drops of Erichrome Black T to conical flask.",
+        "The colour of solution turns wine red.",
+        "Add 5 ML Ammonium Buffer Solution.",
+        "Set the normality of titrate(EDTA solution) and volume of titrant(Sample water solution) according to you, click start button.",
+        "Fix the nozzle opening size by the nozzle open slider and shake it.",
+        "Titrate it till the colour changes to peacock blue.",
+        "Add few drops of Erichrome Black T to Sample2.",
+        "Click start button.",
+        "Fix the nozzle opening size by nozzle open slider.Shake the flask while Titrating.",
+        "Titrate the solution till it turn to orange-red."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/water-hardness/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of temporary and permanent hardness of water To determine the temporary and permanent hardness of water by complexometric titration.",
+      "downloadedAt": "2026-12-12T07:57:28.487Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__3",
       "name": "Removal of Hardness of Water using Ion Exchange Column",
       "url": "https://ec-iitr.vlabs.ac.in/exp/hardness-removal/",
       "extractedTitle": "Removal of Hardness of Water by Ion Exchange Column",
-      "summary": "Removal of Hardness of Water by Ion Exchange Column",
-      "downloadedAt": "2026-12-12T07:26:45.825Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Removal of Hardness of Water by Ion Exchange Column The aim of this experiment is to remove hardness from water using an ion exchange column.",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Removal of Hardness of Water by Ion Exchange Column Introduction The water containing dissolved calcium and magnesium salts more than the permissible limit i.e., more than 60 ppm than such water is called hard water. If the hardness is in larger quantity then the water has to be treated to remove the hardness causing salts from it. There are various methods available to remove the hardness from water such as soda-lime process, zeolite process, reverse osmosis process and ion-exchange method, etc. Ion exchange water treatment method involves the exchange of positively or negatively charged ions between solid resin and the come in contact with it with the water passing through it. Ion exchange resins are of two types namely cation exchange resin and anion exchange resins e.g., phenolic resins and resins consisting of polystyrene with sulphonic/ carboxylic acid attached to the polymeric backbone form cation exchange resins and with amine groups form anion exchange resins that are used commonly. In case of softening of water ion exchange process targets the removal of calcium and magnesium ions that are responsible for causing hardness to the water. These ion-exchange resins are generally insoluble, cross linking polymers with porous spherical polymeric bed with specific functional groups. On passing the solution through column packed with the resin bed, the water sample come in intimate contact with the exchange sites and the hardness causing salts calcium/ magnesium ions get attached to the resin leaving the Na+/H+ ions in the solution. That are more soluble and do not cause sludge and scale. The basic principle is electrostatic",
+      "procedure": [
+        "Ion Exchange Column: Pass the water sample through the ion exchange column containing cation exchange resin, discard the first few milliliters of water, then collect the water sample",
+        "Determination of Total Hardness: Repeat the above method for hard water sample before and after passing through the column and note the initial and final burette readings.",
+        "Add few drops of Erichrome Black T indicator to conical flask.",
+        "The colour of solution turns wine red.",
+        "Set the normality of titrate(EDTA solution) and volume of titrant(Sample water solution) according to you, click start button.",
+        "Fix the nozzle opening size by the nozzle open slider and shake it",
+        "Titrate it till the colour changes to peacock blue",
+        "Set the normality of titrate(EDTA solution) and volume of titrant(Sample water solution after ion exchange) according to you, click start button.",
+        "Clamp the burette perfect vertically, so that it is easy to read the scale properly.",
+        "Before use rinse the burette thoroughly, while filling the burette no air bubble should be present in the burette and dispense off working solution from the burette.",
+        "Remove funnel after filling burette upto mark zero. Read the lower meniscus of the burette.",
+        "Add basic buffer (NH4Cl + NH4OH) to maintain the pH =10 during titration. Add ammonia buffer just before starting the titration if you add long before the titration pH of the solution may vary due to evolution of NH3(g) from the solution."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/hardness-removal/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Removal of Hardness of Water by Ion Exchange Column The aim of this experiment is to remove hardness from water using an ion exchange column.",
+      "downloadedAt": "2026-12-12T07:57:29.006Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__4",
       "name": "Determination of Constituents and Amount of Alkalinity in Water Sample",
       "url": "https://ec-iitr.vlabs.ac.in/exp/water-alkalinity/",
       "extractedTitle": "Determination of constituents and amount of alkalinity in the supplied water sample",
-      "summary": "Determination of constituents and amount of alkalinity in the supplied water sample",
-      "downloadedAt": "2026-12-12T07:26:45.326Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of constituents and amount of alkalinity in the supplied water sample To determine the constituents and amount of alkalinity in the supplied water sample",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of constituents and amount of alkalinity in the supplied water sample Introduction Pure water is neutral in nature with pH 7. Due to the presence of dissolved minerals in rainwater, the pH increases and becomes alkaline. The alkaline nature of water is due to the presence of hydroxide (OH⁻), carbonate (CO₃²⁻) and bicarbonate (HCO₃⁻) ions. The alkalinity contributed by these ions is estimated by titrating the water sample against a standard acid solution using phenolphthalein and methyl orange indicators successively.On reaction with acid, hydroxide ions are completely neutralized to water, and the endpoint for this reaction is determined by the phenolphthalein indicator (one-step neutralization): OH − + H + → H 2 O Eqn. (1) Since neutralization of carbonate ions is a two-step reaction, in the first step, carbonate ions are neutralized to bicarbonate ions and completion of this step is indicated by phenolphthalein (pH 8.3–10). The bicarbonates formed further react with acid in a second step to form water and CO₂, and this endpoint is determined by the methyl orange indicator (pH 3.1–4.4): CO 3 2− + H + → HCO 3 − Eqn. (2) HCO 3 − + H + → H 2 O + CO 2 ↑ Eqn. (3) Further, alkalinity due to bicarbonate ions is neutralized completely in a single step, and the endpoint is determined by the methyl orange indicator: HCO 3 − + H + → H 2 O + CO 2 ↑ Eqn. (4) These three reactions can be summarized as shown below: Here P and M represents alkalinity determined by phenolphthalein and methyl orange indicators, respectively. It is important to note that in water hydroxide and bicarbonate ions cannot exist together because both",
+      "procedure": [
+        "Pipette out 20 mL of the water sample into a clean and dry conical flask.",
+        "Fill the burette with … N sulphuric acid after rinsing, and note the initial reading by observing the lower meniscus.",
+        "Add 2–3 drops of phenolphthalein indicator to the water sample in the conical flask and shake well before titrating with … N H₂SO₄.",
+        "At the end point pink color disappears (Fig. 1), note the reading of burette as final reading for P-alkalinity.",
+        "To the same solution (solution of step 4) add 2-3 drops of methyl orange indicator and shake well before titration. Now titrate this solution against the ….N H2SO4 and the titration is continued until the color of the solution becomes orange (Fig. 1). The burette reading at this point is noted as final reading for M-alkalinity.",
+        "The titration is repeated for concordant value.",
+        "Add few drops of phenolphthalein into sample water.",
+        "The colour changes to pink.",
+        "Set the normality of titrate(Sulphuric Acid) and volume of titrant(Sample water solution) according to you, click start button.",
+        "Fix the nozzle opening size by nozzle open slider.Shake the flask while Titrating.",
+        "Titrate the solution till it turn to transparent.",
+        "Add few drops of Methyl Orange into sample water."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/water-alkalinity/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of constituents and amount of alkalinity in the supplied water sample To determine the constituents and amount of alkalinity in the supplied water sample",
+      "downloadedAt": "2026-12-12T07:57:28.476Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__5",
       "name": "Determination of Ferrous Content in Iron Ore Sample",
       "url": "https://ec-iitr.vlabs.ac.in/exp/ferrous-content/",
       "extractedTitle": "Determination of Ferrous Content in the Supplied Iron Ore Sample",
-      "summary": "Determination of Ferrous Content in the Supplied Iron Ore Sample",
-      "downloadedAt": "2026-12-12T07:26:45.320Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of Ferrous Content in the Supplied Iron Ore Sample To determine the Ferrous Content in the Supplied Iron Ore Sample",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of Ferrous Content in the Supplied Iron Ore Sample Introduction Potassium dichromate acts as an oxidizing agent (E⁰_red = +1.33 V) in the presence of an acid, and each molecule of it gives up three atoms of oxygen available for oxidation of the reducing agent. Potassium dichromate is a primary standard and is less powerful as an oxidizing agent than KMnO₄ (E⁰_red = +1.33 V). The oxidizing character of these species depends on the pH of the solution. KMnO₄ acts as an oxidizing agent in acidic, basic, and neutral media, but has the strongest oxidizing character in acidic medium. Unlike KMnO₄, K₂Cr₂O₇ behaves as an oxidizing agent only in acidic medium according to the following reaction: K 2 Cr 2 O 7 + 4H 2 SO 4 → K 2 SO 4 + Cr(SO 4 ) 3 + 4H 2 O + 3[O] When acidic K₂Cr₂O₇ is added an iron ore sample containing Fe²⁺ ions, Fe²⁺ gets oxidized to Fe³⁺ ions according to the following reaction: K 2 Cr 2 O 7 + 4H 2 SO 4 → K 2 SO 4 + Cr(SO 4 ) 3 + 4H 2 O + 3[O] In this titration, K₃Fe(CN)₆ is used as an external indicator. It gives a blue color upon reaction. If ferrous ions (Fe²⁺) are present, a strong blue color is developed due to: 2K 3 [Fe(CN) 6 ] + FeSO 4 → Fe 3 [Fe(CN) 6 ] 2 + 3K 2 SO 4 At the end point, no Fe²⁺ ions are present in the solution, so the indicator fails to produce a blue color. Fig. 1 Titration of FAS solution against K₂Cr₂O₇ solution Fig. 2 K₃Fe(CN)₆ as an External Indicator Applications of Determination of Ferrous Content 1.Quality Control in Iron and Steel Production 2.Metallurgical Process Optimization 3.Environmental Monitoring and Compliance 4.Research in Ore Characterization 5.Educational",
+      "procedure": [
+        "Fill the burette with N/20 K₂Cr₂O₇.",
+        "Take 25 ml of ferrous ammonium sulphate solution.",
+        "Add 5 ml H₂SO₄.",
+        "Place a small drop of the indicator on a white glazed tile.",
+        "Run into dichromate from the burette into the titration flask, 1 ml at a time with constant shaking/swirling.",
+        "Now withdraw a drop at mixture from the flask with a thin glass rod and mix it with one drop of indicator on the tile (i.e., outside the titration flask).",
+        "If a blue color appears, it means the end point has not yet been reached.",
+        "Now add another 1 ml dichromate and again test it with the indicator until no blue color is obtained. The reading of the burette at this point will give the volume required for oxidation.",
+        "Repeat the titration for concordant readings.",
+        "Click on the tap to open it and titrate it.",
+        "Drop a few drops of indicator on the petri dish with dropper.",
+        "Then touch the glass rod to it."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/ferrous-content/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of Ferrous Content in the Supplied Iron Ore Sample To determine the Ferrous Content in the Supplied Iron Ore Sample",
+      "downloadedAt": "2026-12-12T07:57:28.839Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__6",
       "name": "Determination of Surface Tension using a Stalagmometer",
       "url": "https://ec-iitr.vlabs.ac.in/exp/surface-tension/",
       "extractedTitle": "Determination of surface tension of liquid using a stalagmometer.",
-      "summary": "Determination of surface tension of liquid using a stalagmometer.",
-      "downloadedAt": "2026-12-12T07:26:45.603Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of surface tension of liquid using a stalagmometer. To determine the surface tension of liquid by Stalagmometer.",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of surface tension of liquid using a stalagmometer. Introduction For a liquid, surface tension is defined as the force acting at right angles to the line of length one centimeter drawn on the surface of the liquid. It is usually represented by the Greek letter γ and its unit is dynes/cm. The surface tension may be measured relative to the pure liquid by using a stalagmometer, which operates on the “drop weight” principle. Stalagmometer has a bulb with an attached capillary and marks on both sides of the capillary. Suck the volume of liquid up to the upper mark and allow it to release drop-wise up to the lower mark. In this manner, the volume of liquid is fixed. The size of the drop forming at the end of the capillary depends upon the surface tension of the liquid. The drop falls when the total surface force (i.e., 2πrγ) of the drop is equal to its weight (i.e. w = mg = 2πrγ). For liquids, Since the volume is fixed and n1 and n2 is the number of drops formed by volume v of the two liquids, their surface tensions are related as: Fig. 1: Working principle of stalagmometer Fig. 2: Apparatus of stalagmometer Fig. 3: Spherical shape of drops, surface tension on the molecules of the liquid inside the solution and on surface Applications 1.Residential Water Softening 2.Laundry Facilities 3.Dishwashing 4.Boiler Feedwater Treatment 5.Cooling Tower Water Treatment",
+      "procedure": [
+        "Clean the stalagmometer with chromic acid and then wash with water. Note the room temperature.",
+        "Suck the liquid above the upper mark on the stalagmometer and adjust the flow with a pinch cork so that 10–15 drops fall per minute, and set it vertically to the clamp.",
+        "Release the liquid and (i) Start counting the drops from upper mark of the stalagmometer till the lower meniscus of the liquid touches the lower end, or (ii) Collect 10 drops of liquid in dry and pre-weight pycnometer and measure the weight of the liquid.",
+        "Repeat the experiment for the unknown liquid and for concordant readings.",
+        "Drag the water sample to the nozzle of stalagmomenter.",
+        "Click on the toggle switch to open the pump.(Green light will lit up).",
+        "Then rotate the knob towards the left to suck water in and fill it it upto the mark.",
+        "Then drag the pycnometer to the weighing machine. On it by ON/OFF button.",
+        "Put on the cap and then tare it.",
+        "Remove the cap.",
+        "Now without opening the pump rotate the knob towards left(Steps 1-4) so water starts dropping.",
+        "Start the drop count to measure number of drops."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/surface-tension/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of surface tension of liquid using a stalagmometer. To determine the surface tension of liquid by Stalagmometer.",
+      "downloadedAt": "2026-12-12T07:57:28.508Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__7",
       "name": "Determination of Adsorption of Acetic Acid by Charcoal",
       "url": "https://ec-iitr.vlabs.ac.in/exp/acid-adsorption/",
       "extractedTitle": "Determination of absorption of acetic acid by Charcoal",
-      "summary": "Determination of absorption of acetic acid by Charcoal",
-      "downloadedAt": "2026-12-12T07:26:45.350Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of absorption of acetic acid by Charcoal The aim of this experiment is to determine the adsorption of acetic acid by charcoal.",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of absorption of acetic acid by Charcoal Introduction Adsorption is a surface phenomenon of solids. It occurs due to the presence of residual or unbalanced forces associated with the surface molecules of solids. These surface molecules attract the molecules/ions of other species that come in contact with them, either in the gas or solution phase. This adhesion of molecules/ions to the surface is known as adsorption,it is of two types one is physical adsorption and the other one is chemical adsorption based on the forces that bind these foreign species to the surfaces molecules. It depends on following factor: i) Specific area of the solid ii) Solute concentration in solution at equilibrium iii) Pressure in case of gaseous adsorption iv) Nature of adsorbent v) Temperature There is a greater concentration of the adsorbed molecules at the solid surface compared to the gas phase or solution phase.The adsorption of a solute from a solution generally follows the Freundlich empirical adsorption isotherm, given by formula: On taking logarithm on both sides: x = weight of adsorbate m = mass of adsorbent k = proportionality constant representing the capacity of the adsorbent c = equilibrium concentration of the solution If we draw the plots for Eq. 1 and Eq. 2, we get the following graphs: Fig. 1: x/m vs p graph Fig. 2: log(x/m) vs log(p) graph Applications Water Treatment Optimization Environmental Monitoring Industrial Processes Drinking Water Quality Research and Education",
+      "procedure": [
+        "Take standard 0.1N NaOH and 0.5N acetic acid solutions.",
+        "Take five cleaned and dried reagent bottles with stoppers and number them 1–5.",
+        "To the reagent bottles add 1g each, activated charcoal.",
+        "Add 50 ml of 0.5 N acetic acid in the reagent bottle labeled as No. 1, similarly add 40 ml, 30 ml, 20 and 10 ml of acetic acid to the bottles labeled as No.2-4, respectively and make up the solution up to 50 ml by adding distilled water.",
+        "Stopper the bottles tightly and shake them for 40 minutes in the shaker.",
+        "After shaking for 40 min keep the bottles in a thermostat maintained at 25°C for at least one hour or leave them at room temperature.",
+        "The solutions from each bottle are filtered in separate beaker (labeled as No. 1-5) through a clean and dry filter paper. After rejecting the first 5ml of the filtrate collect it.",
+        "Titrate 10 ml of filtrate of each beaker separately against 0.1N solution of NaOH using phenolphthalein as an indicator till the end point (appearance of pink color) is reached.",
+        "Repeat the process for concordant reading. The time for which charcoal remains in contact with acetic acid in different bottles is kept constant.",
+        "Click start button.",
+        "Fix the nozzle opening size by nozzle open slider. Shake the flask while Titrating.",
+        "Titrate the solution till it turn to orange-red."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/acid-adsorption/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of absorption of acetic acid by Charcoal The aim of this experiment is to determine the adsorption of acetic acid by charcoal.",
+      "downloadedAt": "2026-12-12T07:57:28.400Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__8",
       "name": "Study of the Kinetics of Saponification of an Ester by Titrimetric Method",
       "url": "https://ec-iitr.vlabs.ac.in/exp/ester-kinetics/",
       "extractedTitle": "Study of the kinetics of saponification of an ester by titrimetric mathod",
-      "summary": "Study of the kinetics of saponification of an ester by titrimetric mathod",
-      "downloadedAt": "2026-12-12T07:26:45.348Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Study of the kinetics of saponification of an ester by titrimetric mathod To Study of the kinetics of saponification of an ester by titrimetric method",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Study of the kinetics of saponification of an ester by titrimetric mathod Introduction The saponification value (SV) is a measure of the amount of alkali (usually potassium hydroxide, KOH) required to hydrolyze (saponify) one gram of fat or oil. It reflects the average molecular weight (or chain length) of the fatty acids present in the fat or oil. The saponification value is inversely proportional to the molecular weight of the fatty acids: shorter chain fatty acids yield a higher saponification value, while longer chain fatty acids yield a lower saponification value. When an ester (fat or oil) undergoes hydrolysis in the presence of a strong base such as KOH, it produces glycerol and soap (the salts of fatty acids). In this experiment, an excess of alcoholic KOH is added to a known quantity of oil or fat and heated to ensure complete saponification. After the reaction, the unreacted KOH is titrated against a standard acid (hydrochloric acid, HCl) to determine how much of the KOH was consumed in the saponification reaction. The difference between the added and the titrated KOH gives the amount of KOH that reacted with the oil/fat. Saponification Reaction: Fat(or/Oil)+KOH =Glycerol +soap(Potassium salt of fatty acid) Titration Reaction (between unreacted KOH and HCl): KOH(unreacted)+HCl = KCl + H2O Applications: This method is commonly used in the soap industry to characterize oils and fats. It is also used in the food industry to assess the quality and purity of edible fats and oils.",
+      "procedure": [
+        "Preparation of sample: Weigh a known amount of oil/fat into a flask.",
+        "Hydrolysis: Add a known volume of alcoholic KOH solution to the flask and heat the mixture under reflux for 30 minutes to ensure complete saponification.",
+        "Titration: After hydrolysis, titrate the remaining (unreacted) KOH with a standard solution of HCl using phenolphthalein as an indicator. The appearance of a color change from pink to colorless marks the endpoint.",
+        "Blank titration: A blank titration is performed using the same procedure without the oil/fat to account for the KOH that does not react with the fat.",
+        "Calculation: The saponification value is calculated using the formula: Saponification Value=((B-S) * N * 56.1) / W Where: B = Volume of HCl used for blank titration (mL) S = Volume of HCl used for sample titration (mL) N = Normality of HCl W = Weight of the oil/fat sample (g) 56.1 = Molecular weight of KOH",
+        "The Blank Round-Bottom flask and Fat Round-Bottom flask containing 25 ml only alcholic KOH solution",
+        "After adding (Fat/oil) Alcholic KOH solution color will be colorless.",
+        "Reflux both flask(Round-Bottom ) for 30 Mint on Reflux machine",
+        "Take 20 ml of fat solution into the Sample2 conical flask, with the help of droper.",
+        "Then lets go for ading phenoptaline in both solution.",
+        "Add few drops of phenolphthalein into sample1(Blank) solution water.",
+        "The colour changes to pink."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/ester-kinetics/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Study of the kinetics of saponification of an ester by titrimetric mathod To Study of the kinetics of saponification of an ester by titrimetric method",
+      "downloadedAt": "2026-12-12T07:57:28.607Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__9",
       "name": "Determination of the Strength of an Unknown CuSO4 Solution",
       "url": "https://ec-iitr.vlabs.ac.in/exp/cuso4-strength/",
       "extractedTitle": "Determination of the strength of an unknown CuSO₄ solution",
-      "summary": "Determination of the strength of an unknown CuSO₄ solution",
-      "downloadedAt": "2026-12-12T07:26:45.348Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of an unknown CuSO₄ solution To determine the strength of an unknown solution of CuSO₄ with the help of Sodium thiosulphate (hypo) solution and determine the amount of Cu in the copper ore.",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of an unknown CuSO₄ solution Introduction It is redox iodometric titration (double titration). Analytical reactions using iodine as the oxidizing agent are called iodimetric titration, while procedures using iodide ion as the reducing agent are called iodometric titration. When a measured quantity of CuSO₄ is treated with KI, the Cu²⁺ present in the CuSO₄ oxidizes the corresponding amount of KI to iodine. The liberated iodine is estimated by titrating against hypo solution, using starch as an indicator. Known CuSO₄ solution is used to standardize hypo solution. The reactions involved are as follows: 2CuSO₄ + 4KI → Cu₂I₂ + 2K₂SO₄ + I₂ I₂ + 2Na₂S₂O₃ → 2NaI + Na₂S₄O₆ I₂ + Starch → Starch-iodo complex Iodine is slightly soluble in water but it is soluble in solutions containing iodide ion. Iodine forms the triiodide complex with iodide. Excess potassium iodide is added to the reaction mixture to increase the solubility of iodine and to decrease its volatility. I₂ + KI → KI₃",
+      "procedure": [
+        "Take a clean and dry conical flask.",
+        "Pipette out 10 ml CuSO₄ into a clean, dry conical flask.",
+        "Add 5 ml of KI solution; a dark yellowish-brown color appears.",
+        "Titrate this solution against hypo until it becomes light yellow.",
+        "Add 1–2 drops of starch indicator (blue color appears).",
+        "Continue titration until the color changes to milky white (endpoint).",
+        "Repeat the titration to obtain concordant readings.",
+        "In the conical flask already containing Copper sulphate (CuSO 4 ) solution.",
+        "The colour of solution turns brown colour.",
+        "Set the normality of copper sulphate (CuSO4) solution, To start titration click on the start button.",
+        "Fix the nozzle opening size by nozzle open slider.Shake the flask while Titrating.",
+        "Titrate the solution till it turn to light yellowish colour."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/cuso4-strength/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of an unknown CuSO₄ solution To determine the strength of an unknown solution of CuSO₄ with the help of Sodium thiosulphate (hypo) solution and determine the amount of Cu in the copper ore.",
+      "downloadedAt": "2026-12-12T07:57:28.386Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__10",
       "name": "Determination of the Strength of Ferrous Ammonium Sulphate Solution",
       "url": "https://ec-iitr.vlabs.ac.in/exp/ferrous-ammonium-strength/",
       "extractedTitle": "Determination of the strength of ferrous ammonium sulphate solution",
-      "summary": "Determination of the strength of ferrous ammonium sulphate solution",
-      "downloadedAt": "2026-12-12T07:26:45.399Z"
+      "aim": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of ferrous ammonium sulphate solution Determination of the strength of Ferrous Ammonium sulphate solution with the help of K₂Cr₂O₇ solution",
+      "theory": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of ferrous ammonium sulphate solution Introduction This is a redox titration. In this reaction potassium dichromate acts as an oxidizing agent in acidic medium. It oxidizes FAS (Fe²⁺) in Ferric sulphate (Fe³⁺). As the K₂Cr₂O₇ is added in FAS, inintially green color appears due to the formation of the reduction product Cr₂(SO₄)₃ , (Cr³⁺) which on further addition of K₂Cr₂O₇ changes to a purple color. The reactions involved are as follows: K₂Cr₂O₇ + 4H₂SO₄ → K₂SO₄ + Cr₂(SO₄)₃ + 4H₂O + 3[O] 6FeSO₄ + 3H₂SO₄ + 3[O] → 3Fe₂(SO₂)₄ + 3H₂O The complete reaction is: 6[FeSO₄ (NH₄)₂SO₄·6H₂O] + 7H₂SO₄ + K₂Cr₂O₇ → 3Fe₂(SO₄)₃ + 6(NH₄)₂SO₄ + Cr₂(SO₄) + K₂SO₄ + 4H₂O",
+      "procedure": [
+        "Rinse and fill the burette with K₂Cr₂O₇ solution.",
+        "Take 10 ml of standard FAS solution in a conical flask.",
+        "Add 5–10 ml of dilute H₂SO₄ solution in above flask.",
+        "Now add 2–3 drops of N-phenyl anthranilic acid indicator.",
+        "Titrate it against K₂Cr₂O₇ solution till the color changes from green to purple-red.",
+        "Note this reading from burette.",
+        "Repeat the same procedure and get the concordant readings.",
+        "Take 10 ml of sample FAS solution in a conical flask.",
+        "Add few drops of N-PAA (N-phenyle anthranilic acid) indicator in the conical flask",
+        "The colour of solution does not change.",
+        "Set the normality of K2Cr2O7 and volume of FAS solution using slide bar, To start titration click on the start button.",
+        "Fix the nozzle opening size by nozzle open slider.Shake the flask while Titrating."
+      ],
+      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/ferrous-ammonium-strength/simulation/index.html",
+      "summary": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of ferrous ammonium sulphate solution Determination of the strength of Ferrous Ammonium sulphate solution with the help of K₂Cr₂O₇ solution",
+      "downloadedAt": "2026-12-12T07:57:28.649Z"
     }
   ]
 }

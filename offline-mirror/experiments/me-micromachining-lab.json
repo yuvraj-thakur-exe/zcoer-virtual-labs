@@ -8,64 +8,163 @@
       "name": "To study pulsed-heating of materials",
       "url": "https://mm-coep.vlabs.ac.in/exp/pulsed-heating/",
       "extractedTitle": "To study pulsed-heating of materials",
-      "summary": "To study pulsed-heating of materials To study the Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output To acquire knowledge regarding erosion characteristics in EDM",
-      "downloadedAt": "2026-12-12T07:26:23.577Z"
+      "aim": "Mechanical Engineering Micromachining lab To study pulsed-heating of materials To acquaint the user to pulsed-heating technique and its implications, using conduction mode of heat transfer, differing from continuous conventional heating. To study the Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output To acquire knowledge regarding erosion characteristics in EDM",
+      "theory": "Mechanical Engineering Micromachining lab To study pulsed-heating of materials Pre-requisite For better understanding of the experiment a candidate should acquire following knowledge Modes of heat transfer Basic knowledge of electrical discharge machining Various terminologies related to pulse Understanding of various relevant terms viz. latent heat of melting, latent heat of vaporization, latent heat of evaporation Some hands on experience for MATLAB programming 1. Heat Conduction Heat is defined as energy transferred by virtue of a temperature difference. It flows from regions of higher temperature to regions of lower temperature. It is customary to refer to different types of heat transfer mechanisms as modes. The basic modes of heat transfer are conduction, radiation, and convection. 1.1 Conduction Conduction is the transfer of heat from one part of a body at a higher temperature to another part of the same body at a lower temperature, or from one body at a higher temperature to another body in physical contact with it at a lower temperature. The conduction process takes place at the molecular level and involves the transfer of energy from the more energetic molecules to those with a lower energy level. This can be easily visualized within gases, where we note that the average kinetic energy of molecules in the higher-temperature regions is greater than that of those in the lower-temperature regions. The more energetic molecules, being in constant and random motion, periodically collide with molecules of a lower energy level and exchange energy and momentum. In this manner there is a continuous transport of energy from the high-temperature regions to those of lower",
+      "procedure": [
+        "Ruffle - Flash Emulator",
+        "The experiment can be performed in three different modes viz. considering solid state heating, melting and evaporation.",
+        "One can determine heated volume in solid state, melt state and evaporation state (crater volume).",
+        "User needs to select the state as well as material.",
+        "A range of energy values is given and needs to be selected in order to perform the experiment.",
+        "After performing the experiment graph can be plotted in order to understand the response over a set of values"
+      ],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/pulsed-heating/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab To study pulsed-heating of materials To acquaint the user to pulsed-heating technique and its implications, using conduction mode of heat transfer, differing from continuous conventional heating. To study the Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output To acquire knowledge regarding erosion characteristics in EDM",
+      "downloadedAt": "2026-12-12T07:56:57.374Z"
     },
     {
       "id": "me-micromachining-lab__2",
       "name": "To study erosion mechanism from Lazarenko's model",
       "url": "https://mm-coep.vlabs.ac.in/exp/lazarenko-model/",
       "extractedTitle": "To study erosion mechanism from Lazarenko's model",
-      "summary": "To study erosion mechanism from Lazarenko's model To estimate the effect of pulse energy and pulse width on crater depth, crater volume assuming bulk boiling using Lazeranko's model To understand the phenomenon of over cut, taper and surface finish as a result of variation in pulse energy",
-      "downloadedAt": "2026-12-12T07:26:23.596Z"
+      "aim": "Mechanical Engineering Micromachining lab To study erosion mechanism from Lazarenko's model To quantify the stock removal rate from basic concept of bulk boiling for metals using Lazeranko's model To estimate the effect of pulse energy and pulse width on crater depth, crater volume assuming bulk boiling using Lazeranko's model To understand the phenomenon of over cut, taper and surface finish as a result of variation in pulse energy",
+      "theory": "Mechanical Engineering Micromachining lab To study erosion mechanism from Lazarenko's model Prerequisite For better understanding of the experiment a candidate should acquire following knowledge Modes of Heat transfer. Basic knowledge of Electrical Discharge Machining Various terminologies related to pulse. Understanding of various relevant terms viz. latent heat of melting, latent heat of vaporization, latent heat of evaporation. Some hands on experience for MATLAB programming. Erosion in EDM One of the most promising new methods of advanced manufacturing is electrical discharge machining, which uses the basic principle of spark erosion caused due to pulsed heating. Electrical discharge machining (EDM) is a non-traditional manufacturing process based on removing material from a part, by means of a series of repeated unipolar electrical discharges (created by electric pulse generators at short intervals) between a tool called electrode, and the part being machined, in the presence of a dielectric fluid. Thus, EDM uses the principle of spark erosion to machine the components. The dielectric fluid which is flushed in between the two electrodes also provides a medium for spark. At the present time, EDM is a widespread technique used in industry for high-precision machining of all types of electrically conductive materials such as: metals, metallic alloys, graphite, or even some conductive ceramic materials, irrespective of the hardness. A simple block diagram as shown in the Figure 2.1 represents the basics of EDM. Material removal takes place as a result of the generation of extremely high temperatures due to the high-intensity discharges that melt and evaporate the",
+      "procedure": [
+        "Ruffle - Flash Emulator",
+        "To gather basic knowledge of Wire cut Electrical Discharge Machining.",
+        "To determine heated volume in solid state, melt state and evaporation state (crater volume) using MATLAB.",
+        "In second stage of experiments to correlate/ compare results obtained experimentally with the theoretical ones."
+      ],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/lazarenko-model/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab To study erosion mechanism from Lazarenko's model To quantify the stock removal rate from basic concept of bulk boiling for metals using Lazeranko's model To estimate the effect of pulse energy and pulse width on crater depth, crater volume assuming bulk boiling using Lazeranko's model To understand the phenomenon of over cut, taper and surface finish as a result of variation in pulse energy",
+      "downloadedAt": "2026-12-12T07:56:57.421Z"
     },
     {
       "id": "me-micromachining-lab__3",
       "name": "To study various thermal models for EDM",
       "url": "https://mm-coep.vlabs.ac.in/exp/thermal-models-edm/",
       "extractedTitle": "To study various thermal models for EDM",
-      "summary": "To study various thermal models for EDM To study various accepted thermal models in Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output in context with various thermal models To acquire knowledge regarding erosion characteristics in EDM To study the temperature distribution along the crater depth",
-      "downloadedAt": "2026-12-12T07:26:23.618Z"
+      "aim": "Mechanical Engineering Micromachining lab To study various thermal models for EDM To acquaint the knowledge of various thermal models considering conduction mode of heat transfer; and a comparative study to estimate crater depth, profile due to heat source To study various accepted thermal models in Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output in context with various thermal models To acquire knowledge regarding erosion characteristics in EDM To study the temperature distribution along the crater depth",
+      "theory": "Mechanical Engineering Micromachining lab To study various thermal models for EDM Prerequisite For better understanding of the experiment a candidate should acquire following knowledge Modes of Heat transfer Basic knowledge of Electrical Discharge Machining Various terminologies related to pulse Understanding of various relevant terms viz. latent heat of melting, latent heat of vaporization, latent heat of evaporation Some hands on experience for MATLAB programming Among the various models developed by different researchers, the basic accepted Thermal models are represented here along with assumptions. Snoeys's Model (1971) Snoeys proposed a first ever widely acknowledged thermal model for EDM process and Figure 3.1 shows graphically representation of the model. Heat source is assumed to be of disk shape on the surface of electrode. Cathode surface is assumed to be insulated at the outer area. Radius at insulated surface is assumed 100 times, the radius of disk heat source. Heat source assumed to be existent for the pulse-on-time with the gradually increasing and then decreasing heat source radius. Fig. 3.1 Snoeys's model Fraction of discharge energy transferred to cathode is assumed to be 50% (Fc = 0.5). Based on the assumptions used, the temperature distribution at the cathode is given as equation ------- (3.1) Van Dijck's Model (1974) the model which accounts for the two-dimensional nature of the heat flow is solved for two cases, finite and infinite dimension in the z direction. However, the latter case is similar to Snoeys's model. The first case of a finite dimension in the z direction is simplified than infinite case. The fraction of the energy transferred to the",
+      "procedure": [
+        "Ruffle - Flash Emulator",
+        "Samples of copper were cut to a length of 7.0 mm with each cut 2 mm apart. The cut was set by manual programming.",
+        "Electronic balance was set up for stabilization nearly 30 minutes before the operation. After the cut, the workpiece was properly dried and weighed on the balance to find out mass of machined material.",
+        "Digital oscilloscope was connected to the machine wire and machine ground to measure number of pulses using sampling method.",
+        "Machine settings were changed after every cut to observe effect on performance and all the relevant factors were noted down.",
+        "For the measurement of pulses, Techtronix oscilloscope is used. Probes are connected to anode (wire electrode) and cathode (work piece- table) and voltage pulse train is captured.",
+        "Number of pulses is counted on the horizontal scale adjusting it to 1000. Five such readings are taken for each cut and then average is found out.",
+        "Total machining time is counted using a stop watch. From this, number of pulses for total machining time is found out using following formula -"
+      ],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/thermal-models-edm/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab To study various thermal models for EDM To acquaint the knowledge of various thermal models considering conduction mode of heat transfer; and a comparative study to estimate crater depth, profile due to heat source To study various accepted thermal models in Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output in context with various thermal models To acquire knowledge regarding erosion characteristics in EDM To study the temperature distribution along the crater depth",
+      "downloadedAt": "2026-12-12T07:56:57.254Z"
     },
     {
       "id": "me-micromachining-lab__4",
       "name": "To study the influence of process parameters on the Wire EDM",
       "url": "https://mm-coep.vlabs.ac.in/exp/wire-edm/",
       "extractedTitle": "To study influence of process parameters on the Wire EDM",
-      "summary": "To study influence of process parameters on the Wire EDM To study the Wire Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output. To acquire knowledge regarding effect of voltage and current on the Material removal rate in WEDM",
-      "downloadedAt": "2026-12-12T07:26:23.867Z"
+      "aim": "Mechanical Engineering Micromachining lab To study influence of process parameters on the Wire EDM To study the significance of process parameters viz., voltage, current and pulse on, off time; on Wire EDM process. To study the Wire Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output. To acquire knowledge regarding effect of voltage and current on the Material removal rate in WEDM",
+      "theory": "Mechanical Engineering Micromachining lab To study influence of process parameters on the Wire EDM Prerequisite For better understanding of the experiment a candidate should acquire following knowledge Basic knowledge of Wire Electrical Discharge Machining Various terminologies related to pulse Influence of Process parameters on the Wire EDM process:- The main goal of WEDM manufacturers and users is to achieve a better stability of the process and higher productivity. As newer, more exotic materials are developed, and more complex shapes are presented, conventional machining operations reach their limitations; hence the increased use of WEDM in manufacturing continues to grow at an accelerated rate. Wire electrical discharge machining manufacturers and user emphasize on achievement of higher machining productivity with a desired accuracy and surface finish. However, due to a large number of variables even a highly skilled operator with a state-of the art WEDM is rarely able to achieve the optimal performance. The optimum utilization of the capacity of WEDM process requires proper selection of machining parameters. This part of literature review aims to investigate the effect of various process parameters on desirable output. WEDM is complex in nature and is controlled by large number of parameter as shown in Figure 1.1. Influence of pulse parameter In most of the commonly used wire-cut EDM, the pulse on time is the switch-on period of electrical charge to the capacitor bank and the peak current actually the charging current. Before, the capacitor has been charged to the peak voltage, a driving pulse with the preset on and off- time, switches on and off the transistors",
+      "procedure": [
+        "Ruffle - Flash Emulator",
+        "ECOCUT : 7.5 KVA, @415 V line to line",
+        "Input voltage : 310 V to 416 V line to line, i.e. 180-270 V/phase",
+        "Output voltage : 415 V line to line, i.e. 240 V phase to neutral",
+        "Output voltage regulation : ± 1%/ phase of output voltage",
+        "Voltage correction rate : 35 V/ sec",
+        "Termination : 5 ways socket on rear door (20 A)",
+        "Overload protection : With SIEMENS contractor and 3 phase thermal overload relay",
+        "Other protection : Single phasing pre-setter, over-voltage trip"
+      ],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/wire-edm/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab To study influence of process parameters on the Wire EDM To study the significance of process parameters viz., voltage, current and pulse on, off time; on Wire EDM process. To study the Wire Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output. To acquire knowledge regarding effect of voltage and current on the Material removal rate in WEDM",
+      "downloadedAt": "2026-12-12T07:56:57.484Z"
     },
     {
       "id": "me-micromachining-lab__5",
       "name": "Laser hardening using NdYAG laser system",
       "url": "https://mm-coep.vlabs.ac.in/exp/hardening-ndyag-laser/",
       "extractedTitle": "Laser hardening using NdYAG laser system",
-      "summary": "Laser hardening using NdYAG laser system To study the Laser Hardening process To understand the effect of variation of Beam power, Beam spot diameter leading towards variation in desired output",
-      "downloadedAt": "2026-12-12T07:26:23.596Z"
+      "aim": "Mechanical Engineering Micromachining lab Laser hardening using NdYAG laser system To acquaint the user to the phenomenon of laser hardening; differing from conventional heating To study the Laser Hardening process To understand the effect of variation of Beam power, Beam spot diameter leading towards variation in desired output",
+      "theory": "Mechanical Engineering Micromachining lab Laser hardening using NdYAG laser system Prerequisite For better understanding of the experiment a candidate should acquire following knowledge Formation of laser and related phenomenon Basic knowledge of Laser Machining process and related terminology Understanding of various relevant terms viz. transformation hardening/ case hardening The use of electron beams and laser beams in surface treatment have opened up new industrial possibilities that can lead to finished product quality improvement. These beams, which can concentrate energy on very small area, produce power densities three to four times the order of magnitude higher than conventional processes. This results in special interactions between the beam and the workpiece leading to thermal cycles and consequently to metallurgical characteristics those are difficult to produce with conventional processes. High energy density infrared light beams complement advantageously the conventional process of treatment. A large number of applications to complex geometrical forms, which are difficult to treat by conventional means can be handled successfully with beam techniques [2]. The use of high power density heating sources for the localized surface treatment of components offers the potential for energy efficiency, low distortion and higher rates of self-quenching which yield useful metallurgical microstructures [3]. Laser transformation surface hardening or laser hardening is an autogenous method of producing wear-resistant patterns on discrete surface regions of the components. A shaped laser beam is scanned across the surface of component to heat without any melt. A",
+      "procedure": [
+        "Sorption of laser beam and conservation of its energy to thermal lattice vibrations;",
+        "Heating without material damage;",
+        "Onset of vaporization in the interaction region and scatter of disintegration products",
+        "Cooling (quenching) after the laser interaction ceases.",
+        "Laser head specifications",
+        "Laser type - Pulsed Nd: YAG",
+        "Wavelength - 1.06μm",
+        "Maximum average output power-200 watts",
+        "Pulse repetition rate - 1~200Hz",
+        "Maximum power per pulse @20msec pulse width - 80Joules",
+        "Pulse width - 100µsec to 20msec",
+        "Beam divergence - 20mrad"
+      ],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/hardening-ndyag-laser/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab Laser hardening using NdYAG laser system To acquaint the user to the phenomenon of laser hardening; differing from conventional heating To study the Laser Hardening process To understand the effect of variation of Beam power, Beam spot diameter leading towards variation in desired output",
+      "downloadedAt": "2026-12-12T07:56:57.305Z"
     },
     {
       "id": "me-micromachining-lab__6",
       "name": "Laser spot welding using NdYAG laser system",
       "url": "https://mm-coep.vlabs.ac.in/exp/welding-ndyag-laser/",
       "extractedTitle": "Laser spot welding using NdYAG laser system",
-      "summary": "Laser spot welding using NdYAG laser system To study the laser welding process To understand the effect of variation of Beam power/density, leading towards variation in case depth, weld strength To understand significance of laser welding in comparison with other welding techniques",
-      "downloadedAt": "2026-12-12T07:26:23.887Z"
+      "aim": "Mechanical Engineering Micromachining lab Laser spot welding using NdYAG laser system To acquaint the user to significance of laser welding and its importance in context with typical applications To study the laser welding process To understand the effect of variation of Beam power/density, leading towards variation in case depth, weld strength To understand significance of laser welding in comparison with other welding techniques",
+      "theory": "Mechanical Engineering Micromachining lab Laser spot welding using NdYAG laser system Prerequisite For better understanding of the experiment a candidate should acquire following knowledge Basic knowledge of LASER Laser formation and important terminologies Various input parameters and their significance Orthogonal array, Design of experiments Laser spot welding [3, 4] Advances in manufacturing technology and the trends for smaller part geometry have opened the door for new metal-joining applications where traditional TIG and resistance welding methods no longer meet precision, quality, or productivity requirements. Pulsed Nd:YAG laser spot welding technology is now being used to replace these processes, often with increased productivity and lower overall cost. Moreover, the demand for greater precision in high-performance assemblies has favoured the use of these lasers as a more cost-effective alternative to the resistance welding that has been used for decades. Nd:YAG laser spot welding eliminates problems associated with resistance welding, including electrode sticking, and cleaning or replacement. Also, since laser welding is a non contact process, there is no metal deformation of the component parts. Spot welding is the simplest form of laser welding. There are two types of spot welding modes: conduction and penetration. The conduction welding mode is employed for micro-joining purposes. Penetration welding permits aspect ratios (ratio of depth to width) much higher than unity. Related to the process are parameters such as the welding speed, the focal length of the beam, focusing lens, the work piece position relative to the beam focal point and the shielding gas",
+      "procedure": [
+        "Laser head specifications",
+        "Laser type - Pulsed Nd: YAG",
+        "Wavelength - 1.06μm",
+        "Maximum average output power - 200 watts",
+        "Pulse repetition rate - 1~200Hz",
+        "Maximum power per pulse @20msec pulse width - 80Joules",
+        "Pulse width - 100μsec to 20msec",
+        "Beam divergence – 20mrad",
+        "Maximum Beam diameter - 8mm",
+        "Beam expander - 2X to 8X with input aperture of maximum 20mm",
+        "Power supply - 3 phase 440 V AC mains input power supply with 32 Amp of current",
+        "Pulse shaping - increasing and decreasing steps for welding"
+      ],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/welding-ndyag-laser/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab Laser spot welding using NdYAG laser system To acquaint the user to significance of laser welding and its importance in context with typical applications To study the laser welding process To understand the effect of variation of Beam power/density, leading towards variation in case depth, weld strength To understand significance of laser welding in comparison with other welding techniques",
+      "downloadedAt": "2026-12-12T07:56:57.405Z"
     },
     {
       "id": "me-micromachining-lab__7",
       "name": "Study of Electrochemical machining process",
       "url": "https://mm-coep.vlabs.ac.in/exp/electrochemical-machining-process/",
       "extractedTitle": "Study of Electrochemical machining process",
-      "summary": "Study of Electrochemical machining process To understand the operating principle of electro chemical machining process To understand the process parameters affecting the machining process To understand the significance of governing equation for estimation of Material Removal Rate",
-      "downloadedAt": "2026-12-12T07:26:23.619Z"
+      "aim": "Mechanical Engineering Micromachining lab Study of Electrochemical machining process To study the electrochemical machining Process To understand the operating principle of electro chemical machining process To understand the process parameters affecting the machining process To understand the significance of governing equation for estimation of Material Removal Rate",
+      "theory": "Mechanical Engineering Micromachining lab Study of Electrochemical machining process Prerequisite The user is required to have knowledge of few important concepts in order to understand the experiment. Electrolysis process Faraday's laws of electrolysis Ohm's law and related concepts 1. Electrolysis Electrolysis is a chemical process, which occurs when an electric current is passed between two conductors (electrodes having different potentials) dipped into a liquid solution (electrolyte). The conductor connected to positive terminal is referred as anode and another connected to negative terminal is called as cathode. The system of electrodes and electrolyte is referred as electrolytic cell, whilst the chemical reactions, which occur at the electrodes, are called as the anodic or cathodic reactions. Electrolytes are different than metallic conductors of electricity, in that the current is carried not by electrons but by atoms (ions) or group of atoms. For Example: Electrolysis of an Aqueous Copper Sulphate Solution using Copper Electrodes. The electrolysis of an aqueous solution of copper sulphate using copper electrodes (i.e. using active electrodes) results in transfer of copper metal from the anode to the cathode during electrolysis. The copper sulphate is ionized in aqueous solution. CuSO 4 ==> Cu (++) + SO 4 (-.-) ........................(1) The positively charged copper ions migrate to the cathode, where each gains two electrons to become copper atoms that are deposited on the cathode. Cu (++) + 2e (-) ==> Cu ...........................(2) At the anode, each copper atom loses two electrons to become copper ions, which go into solution. Cu ==> Cu (++) + 2e (-)",
+      "procedure": [],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/electrochemical-machining-process/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab Study of Electrochemical machining process To study the electrochemical machining Process To understand the operating principle of electro chemical machining process To understand the process parameters affecting the machining process To understand the significance of governing equation for estimation of Material Removal Rate",
+      "downloadedAt": "2026-12-12T07:56:57.338Z"
     },
     {
       "id": "me-micromachining-lab__8",
       "name": "Study the effect of process parameters in electrochemical grinding",
       "url": "https://mm-coep.vlabs.ac.in/exp/electrochemical-grinding/",
       "extractedTitle": "Study the effect of process parameters in electrochemical grinding",
-      "summary": "Study the effect of process parameters in electrochemical grinding To understand the operating principle of electro chemical grinding process. To understand the process parameters affecting the process.",
-      "downloadedAt": "2026-12-12T07:26:23.620Z"
+      "aim": "Mechanical Engineering Micromachining lab Study the effect of process parameters in electrochemical grinding To study the influence of process parameters in electrochemical grinding process To understand the operating principle of electro chemical grinding process. To understand the process parameters affecting the process.",
+      "theory": "Mechanical Engineering Micromachining lab Study the effect of process parameters in electrochemical grinding Working principle of Electrochemical machining Electrochemical machining is based on the electrolysis process as outlined in Fig. 1, the workpiece and tool are the anode and cathode respectively, of the electrolytic cell, and a potential difference, usually about 10 V, is applied across them. A suitable electrolyte, for example aqueous sodium chloride solution is chosen so that the cathode shape remains unchanged during electrolysis. The electrolyte is pumped at a rate 3 to 30 m/sec through the gap between electrodes to remove the products of machining and to diminish unwanted effects, such as those that arise with cathodic gas generation and electric heating. The rate at which metal is then removed from the anode is approximately in inverse proportion to the distance between the electrodes. As machining proceeds and with the simultaneous movement of the cathode at a typical tool feed rate, for example, 0.02 mm/sec towards the anode, the gap width along the electrode length will gradually tend to a steady-state value. Under these conditions, a shape, roughly complementary to that of cathode, will be produced on the anode. A typical gap width then should be about 0.4 mm. Development of characteristic equaweightstion of ECM: 1. Faraday's laws of electrolysis The results of electrolysis are embodied in Faraday's two laws of electrolysis as below The amount of any substance dissolved or deposited is directly proportional to the amount of electricity which has flowed; and The amounts of different substances deposited or dissolved by the same quantity of electricity are",
+      "procedure": [
+        "Type of abrasive, grain size, grain concentration, profile of the grinding wheel and bonding material used.",
+        "Shape of work material, pretreatment process involved and surface topography and",
+        "Machining conditions such as feed rate, wheel speed, depth of cut etc. The aim of adopting electrochemical grinding (ECG) process is to attain higher material removal rate than conventional grinding. Also the important parameters such as dimensional control and surface integrity are better addressed by ECG. The significant parameters are listed below.",
+        "Input voltage across the two electrodes",
+        "Equivalence of atomic weight and valency of elements of work material",
+        "Conductivity and strength of electrolyte",
+        "Degree of polarization or passivationprinciple",
+        "Presence of gas in the machining gap",
+        "Process durability."
+      ],
+      "simulationUrl": "https://mm-coep.vlabs.ac.in/exp/electrochemical-grinding/simulation/index.html",
+      "summary": "Mechanical Engineering Micromachining lab Study the effect of process parameters in electrochemical grinding To study the influence of process parameters in electrochemical grinding process To understand the operating principle of electro chemical grinding process. To understand the process parameters affecting the process.",
+      "downloadedAt": "2026-12-12T07:56:57.426Z"
     }
   ]
 }

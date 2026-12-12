@@ -333,7 +333,7 @@ top:180;}
 {
   position: absolute;
   height:50px;
-  background-image: url('../images/footer_s.png');
+  background-image: none;
   bottom: 0;
 }
 
@@ -377,7 +377,7 @@ top:180;}
 .art-rss-tag-icon
 {
   display: block;
-  background-image: url('../images/rssicon.png');
+  background-image: none;
   background-position: center right;
   background-repeat: no-repeat;
   height: 25px;
@@ -388,7 +388,7 @@ top:180;}
 .art-rss-feedback-icon
 {
   display: block;
-  background-image: url('../images/feedback.png');
+  background-image: none;
   background-position: center right;
   background-repeat: no-repeat;
   height: 30px;

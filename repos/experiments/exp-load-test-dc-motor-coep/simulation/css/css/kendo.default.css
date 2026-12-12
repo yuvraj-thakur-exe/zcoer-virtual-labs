@@ -149,7 +149,7 @@ span.k-numeric-wrap.k-state-active,
 .k-state-selected,
 .k-state-focused,
 .k-tabstrip-items .k-item {
-  background-image: url("textures/highlight.png");
+  background-image: none;
 }
 .k-header,
 .k-grid-header,
@@ -178,13 +178,13 @@ span.k-numeric-wrap.k-state-active,
 .k-callout,
 .k-progress,
 .k-progress-status {
-  background-image: url('Default/sprite.png');
+  background-image: none;
 }
 .k-loading {
-  background-image: url('Default/loading.gif');
+  background-image: none;
 }
 .k-loading-image {
-  background-image: url('Default/loading-image.gif');
+  background-image: none;
 }
 .k-loading-color {
   background-color: #ffffff;
@@ -278,10 +278,10 @@ span.k-numeric-wrap.k-state-active,
   background-color: #f0713a;
 }
 .k-slider-horizontal .k-tick {
-  background-image: url('Default/slider-h.gif');
+  background-image: none;
 }
 .k-slider-vertical .k-tick {
-  background-image: url('Default/slider-v.gif');
+  background-image: none;
 }
 /* Tooltip */
 .k-tooltip {
@@ -316,7 +316,7 @@ span.k-numeric-wrap.k-state-active,
   border-color: #f0713a;
 }
 .k-tile .k-folder {
-  background-image: url('Default/imagebrowser.png');
+  background-image: none;
 }
 /* Shadows */
 .k-popup,

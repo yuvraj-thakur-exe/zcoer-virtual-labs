@@ -9,7 +9,7 @@ body {
  *	PANES & CONTENT-DIVs
  */
 .ui-layout-pane { /* all 'panes' */
-	background:	url(../images/ui-bg_gloss-wave_35_f6a828_500x100.png) repeat; 
+	background:	none repeat; 
 	border:		1px solid #BBB;
 	/* DO NOT add scrolling (or padding) to 'panes' that have a content-div,
 	   otherwise you may get double-scrollbars - on the pane AND on the content-div

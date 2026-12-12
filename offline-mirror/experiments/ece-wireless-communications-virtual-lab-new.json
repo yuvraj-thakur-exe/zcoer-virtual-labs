@@ -8,72 +8,185 @@
       "name": "Pathloss and Shadowing",
       "url": "https://wc-iiith.vlabs.ac.in/exp/pathloss-shadowing/",
       "extractedTitle": "Pathloss and Shadowing",
-      "summary": "The objectives of this experiment are to understand the following: Pathloss and its dependence on factors such as distance between the transmitter T x Tx T x and reciever R x Rx R x , carrier frequency f c f_c f c ​ , antenna gains, etc.",
-      "downloadedAt": "2026-12-12T07:26:14.944Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Pathloss and Shadowing The objectives of this experiment are to understand the following: Pathloss and its dependence on factors such as distance between the transmitter T x Tx T x and reciever R x Rx R x , carrier frequency f c f_c f c ​ , antenna gains, etc. Impact of shadow fading.",
+      "theory": "Electronics and Communication Engineering Wireless Communications Pathloss and Shadowing Link budget is an important aspect of wireless communication systems design. It accounts for all gains and losses. Two major factors that cause a variation in the received signal(loss) are Pathloss and shadowing. Thus, an accurate characterization of these two effects is crucial for planning the link budget. Let us now understand these effects in detail. In wireless propagation analysis, variations in received signal power are broadly categorized into large-scale fading and small-scale fading . Large-scale fading refers to the slow variation of the average received power over long distances and is primarily governed by pathloss and shadowing . Small-scale fading, on the other hand, is caused by multipath interference due to reflections, scattering, and diffraction, leading to rapid fluctuations in signal amplitude over distances comparable to the signal wavelength. Since link budget planning depends mainly on the average received power , this experiment focuses on large-scale fading effects , namely pathloss and shadowing. Pathloss is a measure of signal attenuation (i.e. reduction in received signal power) along its path from the T x Tx T x to R x Rx R x . Mathematically, linear pathloss is defined as the ratio of the transmit power to received power given as P L = P t P r \\begin{aligned} PL = \\frac{P_{t}}{P_{r}} \\end{aligned} P L = P r ​ P t ​ ​ ​ P L ( in dB ) = 10 log ⁡ 10 P t P r \\begin{aligned} PL(\\text{in dB}) = 10~ \\log_{10} \\frac{P_t}{P_{r}} \\end{aligned} P L ( in dB ) = 10 lo g 10 ​ P r ​ P t ​ ​ ​ The decibel (dB) scale is widely used in wireless communications because it",
+      "procedure": [
+        "Enter the input parameters Antenna gain G, Carrier frequency fc, Height of the transmitter Ht, Height of the receiver Hr.",
+        "To gain a deeper understanding of how pathloss varies, you can repeat the process by adjusting the receiver position to different distances and modifying the the other parameters.",
+        "The relationship between pathloss and distance: Typically, as distance increases, pathloss also increases, indicating a weaker signal.",
+        "The impact of antenna gain on pathloss: Higher antenna gain can reduce the pathloss, as it focuses more energy in the desired direction.",
+        "The effect of transmitter and receiver height: The height of both antennas can influence the signal's propagation, with higher antennas generally reducing pathloss due to a clearer line of sight.",
+        "Imagine that there is a transmitter located at the center of the simulation area. This transmitter sends out signals in all directions.The aim is to observe how obstacles interfere with the signal propagation and affect signal strength.",
+        "Enter the input system parameters.",
+        "Use the distance slider to vary the position of the reciever from the transmitter.",
+        "Vary reciever angle and observe that pathloss at a given distance can vary depending on the obstacles due to the effect of shadowing.",
+        "Record points for different input configurations and observe how the total pathloss including shadowing varies with distance."
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/pathloss-shadowing/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Pathloss and Shadowing The objectives of this experiment are to understand the following: Pathloss and its dependence on factors such as distance between the transmitter T x Tx T x and reciever R x Rx R x , carrier frequency f c f_c f c ​ , antenna gains, etc. Impact of shadow fading.",
+      "downloadedAt": "2026-12-12T07:56:36.110Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__2",
       "name": "Outage probability and cell coverage",
       "url": "https://wc-iiith.vlabs.ac.in/exp/outage-probability-cell-coverage/",
       "extractedTitle": "Outage Probability and Cell Coverage",
-      "summary": "Outage Probability and Cell Coverage The objective of this experiment is to understand the concept of the outage probability and the cell coverage area and how they are affected by the obstacles in the propogation environment and configuration of system parameters such as carrier frequency, transmit power.",
-      "downloadedAt": "2026-12-12T07:26:14.686Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Outage Probability and Cell Coverage The objective of this experiment is to understand the concept of the outage probability and the cell coverage area and how they are affected by the obstacles in the propogation environment and configuration of system parameters such as carrier frequency, transmit power.",
+      "theory": "Electronics and Communication Engineering Wireless Communications Outage Probability and Cell Coverage In previous experiment, we explored fundamental concepts like pathloss and shadowing, which significantly influence wireless system design. In wireless communication, maintaining a minimum level of received power is crucial—for instance, for ensuring cellular voice quality remains above a specific threshold, we need to recieve a certain amount of power. However, pathloss and shadowing introduce attenuation effects that impact received power. To effectively characterize this fading phenomenon, a comprehensive understanding of outage and coverage becomes essential. More generally, wireless link reliability is determined not only by received power but by the signal-to-noise ratio (SNR) . Thus, outage probability is formally defined as the probability that the instantaneous SNR falls below a required threshold for reliable communication. Outage Probability, P o u t P_{out} P o u t ​ Outage probability is a critical metric in wireless communication systems, representing the likelihood that the received signal power at a certain distance falls below a specified threshold, making the communication link unreliable. In practical terms, it quantifies the probability that a user will experience poor connectivity or dropped calls. Formally, outage can be expressed as: P o u t = P ( SNR < β ) , P_{out} = P(\\text{SNR} < \\beta), P o u t ​ = P ( SNR < β ) , where β \\beta β is the minimum SINR required for acceptable quality of service. Mathematically, it is a function of the target minimum received power, P m i n P_{min} P min ​ (threshold) and the received power at a distance d d d ,",
+      "procedure": [
+        "Enter the input values total transmit power ( P t P_t P t ​ ), minimum power threshold ( P min ⁡ P_{\\min} P m i n ​ ), environment type, and carrier frequency ( f c f_c f c ​ ).",
+        "Select mode to choose the type of obstacle.",
+        "Click on any place on the grid to place an obstacle.",
+        "Observe the following results by moving the cursor on the grid: If the recieved power is below the threshold, the cell is in outage.",
+        "Increasing transmit power ( P t ) (P_t) ( P t ​ ) raises the received signal level, thereby reducing outage probability and improving coverage area.",
+        "Increasing distance from the transmitter increases pathloss, which reduces received power and shrinks the coverage region.",
+        "Stronger shadowing or denser obstacles introduce larger signal variations, which can increase outage probability even within the nominal coverage distance.",
+        "Repeat the experiment for different values of input parameters to systematically analyze how transmit power, carrier frequency, environment type, and shadowing jointly influence outage probability and achievable coverage."
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/outage-probability-cell-coverage/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Outage Probability and Cell Coverage The objective of this experiment is to understand the concept of the outage probability and the cell coverage area and how they are affected by the obstacles in the propogation environment and configuration of system parameters such as carrier frequency, transmit power.",
+      "downloadedAt": "2026-12-12T07:56:34.724Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__3",
       "name": "Two ray model based wireless channels",
       "url": "https://wc-iiith.vlabs.ac.in/exp/two-ray-model-wireless/",
       "extractedTitle": "Illustrative Scenarios of Wireless Channels",
-      "summary": "Illustrative Scenarios of Wireless Channels This experiment provides basic understanding of multi-paths of wireless channel and how they effect the received signal using two ray model. The objective is to characterize the various properties of wireless channel including Doppler spread, coherence time, delay spread, coherence bandwidth for a two-ray model via the examples of the following scenarios: Free space with moving receive antenna Reflecting wall with fixed receive antenna Reflecting wall with moving receive antenna",
-      "downloadedAt": "2026-12-12T07:26:16.196Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Illustrative Scenarios of Wireless Channels This experiment provides basic understanding of multi-paths of wireless channel and how they effect the received signal using two ray model. The objective is to characterize the various properties of wireless channel including Doppler spread, coherence time, delay spread, coherence bandwidth for a two-ray model via the examples of the following scenarios: Free space with moving receive antenna Reflecting wall with fixed receive antenna Reflecting wall with moving receive antenna",
+      "theory": "Electronics and Communication Engineering Wireless Communications Illustrative Scenarios of Wireless Channels Wireless channels operate through electromagnetic radiation from the transmitter to the receiver. In practical wireless communication, the received signal is influenced not only by distance but also by motion, reflections, and environmental geometry . Understanding these physical effects intuitively helps connect mathematical channel models to real system design considerations such as reliability, data rate, and coverage. In response to the transmission of sinusoid cos ⁡ ( 2 π f t ) \\cos(2\\pi ft) cos ( 2 π f t ) , the received signal in free space with fixed antenna can be expressed as E ( f , t , ( r , θ , ψ ) ) = α ( θ , ψ , f ) cos ⁡ 2 π f ( t − r c ) r , E(f,t,(r,\\theta,\\psi)) = \\frac{\\alpha\\left(\\theta,\\psi,f\\right)\\cos{2\\pi f(t-\\frac{r}{c})}}{r}, E ( f , t , ( r , θ , ψ )) = r α ( θ , ψ , f ) cos 2 π f ( t − c r ​ ) ​ , where c c c is the speed of light, and α \\alpha α is the radiation pattern of the transmitting antenna at frequency f f f in the direction ( θ , ψ ) (\\theta,\\psi) ( θ , ψ ) as shown in the figure. It can be observed that as the distance increases, the electric field decreases resulting in the decline of received power with the increase in the distance between transmitting and receiving antennas. Physically, this decay occurs because electromagnetic energy spreads over a larger spherical surface as distance increases, which directly leads to pathloss in wireless links. However, it is not practical to consider that the receiver is always in a fixed position. Thus, let us consider that the receiver is moving away from transmitter with a",
+      "procedure": [
+        "Input the distance between the transmitter and the receiver ( r r r ), velocity of the receiver ( v v v ) (can be negative if moving away), and the carrier frequency ( f c f_c f c ​ ).",
+        "Observe the changes in Doppler shift and coherence time with change in the input parameters. Increasing receiver velocity increases Doppler shift and reduces coherence time, indicating faster channel variation and the need for more frequent channel estimation.",
+        "Higher carrier frequency also increases the Doppler shift, further reducing channel stability.",
+        "Input the Distance between transmitter and receiver ( r r r ), distance between the transmitter and the obstacle ( d d d ), and the carrier frequency ( f c f_c f c ​ ).",
+        "Observe the changes in delay spread and coherence bandwidth with a change in the input parameters. Larger separation between direct and reflected paths increases delay spread, reducing coherence bandwidth and introducing frequency-selective fading.",
+        "Smaller delay spread leads to a wider coherence bandwidth, indicating a flatter channel that is easier to equalize.",
+        "Repeat the above steps for a different set of inputs for both Doppler shift and delay spread.",
+        "Compare and analyze the results by observing how mobility and multipath affect wireless performance. High mobility primarily impacts time variation (Doppler shift and coherence time), while strong multipath primarily impacts frequency selectivity (delay spread and coherence bandwidth).",
+        "Interpreting these trends helps relate simulation outcomes to practical system design choices such as pilot spacing, modulation scheme selection, and equalization requirements."
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/two-ray-model-wireless/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Illustrative Scenarios of Wireless Channels This experiment provides basic understanding of multi-paths of wireless channel and how they effect the received signal using two ray model. The objective is to characterize the various properties of wireless channel including Doppler spread, coherence time, delay spread, coherence bandwidth for a two-ray model via the examples of the following scenarios: Free space with moving receive antenna Reflecting wall with fixed receive antenna Reflecting wall with moving receive antenna",
+      "downloadedAt": "2026-12-12T07:56:34.445Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__4",
       "name": "Wireless Fading Channel: Clarke’s Model",
       "url": "https://wc-iiith.vlabs.ac.in/exp/clarke-fading-model/",
       "extractedTitle": "Wireless Fading Channel : Clarke's Model",
-      "summary": "Wireless Fading Channel : Clarke's Model The objective of this experiment is to understand the following through Clarke's model: How to model the multipath channel by a random time-varying impulse response. To study and analyse the statistical characteristics of the channel, including coherence time, autocorrelation function, and power spectral density.",
-      "downloadedAt": "2026-12-12T07:26:15.192Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Wireless Fading Channel : Clarke's Model The objective of this experiment is to understand the following through Clarke's model: How to model the multipath channel by a random time-varying impulse response. To study and analyse the statistical characteristics of the channel, including coherence time, autocorrelation function, and power spectral density.",
+      "theory": "Electronics and Communication Engineering Wireless Communications Wireless Fading Channel : Clarke's Model Imagine the scenario where a moving reciever is recieving pulses transmitted by a fixed reciever. At the receiver, the observed signal undergoes variations in amplitude, delay, and the number of multipath components due to mobility and scattering. The corresponding low pass equivalent of the signal recieved over a narrowband channel can be modeled as r ( t ) = c ( t ) ∗ u ( t ) , \\begin{equation} r(t) = c(t) * u(t), \\end{equation} r ( t ) = c ( t ) ∗ u ( t ) , ​ ​ where ∗ * ∗ represents the convolution operation, u ( t ) u(t) u ( t ) is the lowpass equivalent of the transmitted signal and c ( t ) c(t) c ( t ) is the lowppass equiavalent of the channel given by c ( t ) = ∑ n = 0 N ( t ) α n ( t ) e j 2 π f c τ n ( t ) + Φ D n ( t ) , \\begin{equation} c(t) = \\sum_{n=0}^{N(t)} \\alpha_n(t) e^{j2\\pi f_c\\tau_n(t) + \\Phi_{D_n}(t)}, \\end{equation} c ( t ) = n = 0 ∑ N ( t ) ​ α n ​ ( t ) e j 2 π f c ​ τ n ​ ( t ) + Φ D n ​ ​ ( t ) , ​ ​ such that N ( t ) N(t) N ( t ) is the number of resolvable multipath components, α n ( t ) \\alpha_n(t) α n ​ ( t ) and τ n ( t ) \\tau_n(t) τ n ​ ( t ) are the amplitudes and delays respectively corresponding to the n n n -th path and Φ D n ( t ) = ∫ 2 π f D n ( t ) d t \\Phi_{D_n}(t) = \\int 2\\pi f_{D_n}(t)dt Φ D n ​ ​ ( t ) = ∫ 2 π f D n ​ ​ ( t ) d t is the doppler phase shift and f D n ( t ) f_{D_n}(t) f D n ​ ​ ( t ) is the doppler frequency. Since the parameters α n ( t ) \\alpha_n(t) α n ​ ( t ) , τ n ( t ) \\tau_n(t) τ n ​ ( t ) and Φ D n ( t ) \\Phi_{D_n}(t) Φ D n ​ ​ ( t ) associated with each resolvable multipath component change over",
+      "procedure": [
+        "Velocities of upto 3 vehicles These parameters can take any positive value. Vehicle here refers to the receiver, which has a ring of scatterers surrounding it (direction of the velocity does not matter since it is a radially symmetric setting). You can add or remove vehicles to compare the autocorrelation and power spectral density in different settings.",
+        "Carrier frequency",
+        "Vehicle velocity The velocity at which the receiver is moving",
+        "Signal Frequency This is the frequency (in Hz) of the sinusoid we are transmitting as the message",
+        "Carrier Frequency This is the frequency (in MHz) of the carrier used for communication",
+        "No. of multipaths How many multipath components are considered in the simulation. This is same as the no. of scatterers considered (considering more paths will give more accurate results)",
+        "No. of samples This is another simulation parameter (a larger value will give more accurate results)"
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/clarke-fading-model/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Wireless Fading Channel : Clarke's Model The objective of this experiment is to understand the following through Clarke's model: How to model the multipath channel by a random time-varying impulse response. To study and analyse the statistical characteristics of the channel, including coherence time, autocorrelation function, and power spectral density.",
+      "downloadedAt": "2026-12-12T07:56:34.905Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__5",
       "name": "Spatial diversity (SIMO, MISO)",
       "url": "https://wc-iiith.vlabs.ac.in/exp/spatial-diversity/",
       "extractedTitle": "Spatial Diversity",
-      "summary": "The aim of this experiment is to provide the basic understanding of the spatial diversity of wireless channel. The objectives are as follows : To study the working principle of spatial diversity Single input multiple output (SIMO) system, and Multiple input single output (MISO) system Analyze the different combining techniques and their performance gains.",
-      "downloadedAt": "2026-12-12T07:26:14.679Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Spatial Diversity The aim of this experiment is to provide the basic understanding of the spatial diversity of wireless channel. The objectives are as follows : To study the working principle of spatial diversity Single input multiple output (SIMO) system, and Multiple input single output (MISO) system Analyze the different combining techniques and their performance gains.",
+      "theory": "Electronics and Communication Engineering Wireless Communications Spatial Diversity Spatial diversity is a crucial technique in telecommunications aimed at reducing signal fading and improving overall system performance. By deploying multiple antennas at either the transmitter (MISO), receiver (SIMO), or both (MIMO), spatial diversity enhances signal strength and reliability in wireless communication networks. A fundamental aspect of spatial diversity is the careful consideration of antenna spacing to ensure that the fading observed by each antenna is independent. This independence is essential for effectively combining the signals to avoid deep fade instances and thereby improve the communication reliability. Typically, antennas are spaced at intervals of λ 4 \\frac{\\lambda}{4} 4 λ ​ , where λ \\lambda λ represents the wavelength of the transmitted signal. To harness the spatial diversity via multiple antennas, it is crucial to employ an efficient combining technique at the receiver for SIMO system and beamforming technique at the transmitter for MISO system. These combining/beamforming techniques play a crucial role for exploiting spatial diversity, however they require the knowledge of the channel state information (CSI) and noise power. In the following, we provide a brief background on the various combining/beamforming techniques for SIMO and MISO systems. Receiver Diversity: SIMO The recieve combining can be done in several ways which vary in terms of design complexity and performance gain. Most combining techniques are linear: the output of the combiner is just a weighted sum of the different (independent) fading paths or branches as shown in the figure below. The",
+      "procedure": [
+        "Begin by choosing the diversity type for your experiment. You can either select: SIMO (Single Input, Multiple Output): In this configuration, there is a single transmitter (single input) and multiple receivers (multiple outputs), allowing for the use of multiple antennas at the receiver to improve signal reception.",
+        "MISO (Multiple Input, Single Output): In this configuration, there are multiple transmitters (multiple inputs) and a single receiver (single output), using multiple antennas at the transmitter side for transmission diversity.",
+        "Next, enter the number of antennas you want to use for spatial diversity at either the transmitter or receiver (depending on whether you chose SIMO or MISO) and maximum value is limited to 10.",
+        "After entering the desired number of antennas, click on the \"Generate Diagram\" button. This will display a diagram showing the antennas and the channel coefficients (the parameters that define the propagation between antennas). The channel coefficients provide information about the strength and quality of the links between the different antennas.",
+        "Select a combinng technique and click on \"Apply Diversity\" to apply the chosen technique and see the effects.",
+        "After applying the diversity technique, observe the weights assigned to each transmitter and receiver antenna. These weights reflect how the signals from each antenna are combined based on the selected combining technique.",
+        "EGC : You should see equal weights applied to each antenna after cophasing all signals.",
+        "MRT : The weights will vary according to the channel conditions. Stronger channel is given higher weight after cophasing.",
+        "SC : Here, only the best antenna’s weight will be selected."
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/spatial-diversity/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Spatial Diversity The aim of this experiment is to provide the basic understanding of the spatial diversity of wireless channel. The objectives are as follows : To study the working principle of spatial diversity Single input multiple output (SIMO) system, and Multiple input single output (MISO) system Analyze the different combining techniques and their performance gains.",
+      "downloadedAt": "2026-12-12T07:56:34.841Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__6",
       "name": "Spatial multiplexing (MIMO)",
       "url": "https://wc-iiith.vlabs.ac.in/exp/spatial-multiplexing/",
       "extractedTitle": "Spatial Multiplexing",
-      "summary": "The objective of this experiment is to understand: SVD-based spatial multiplexing scheme for MIMO System Analyze the capacity performance of the MIMO system",
-      "downloadedAt": "2026-12-12T07:26:16.208Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Spatial Multiplexing The objective of this experiment is to understand: SVD-based spatial multiplexing scheme for MIMO System Analyze the capacity performance of the MIMO system",
+      "theory": "Electronics and Communication Engineering Wireless Communications Spatial Multiplexing Spatial multiplexing is a technique used in wireless communication systems to transmit multiple data streams simultaneously over the same radio frequency channel. Instead of using different frequencies or time slots, spatial multiplexing equips multiple antennas at both the transmitter and receiver to create independent communication links. By exploiting the spatial dimension of the wireless channel, spatial multiplexing significantly increases data throughput and spectral efficiency. It is a fundamental component of modern wireless standards, particularly in Multiple Input Multiple Output (MIMO) systems. Assuming the knowledge of the channel state information (CSI) at the transmitter, we can convert the MIMO channel into multiple non-interfering parallel SISO channels via singular value decomposition (SVD) based pre-processing and post-processing at the transmitter and receiver, respectively. Consider a MIMO system with N t N_t N t ​ antennas at the transmitter and N r N_r N r ​ antennas at the receiver. Let the signal received at the receiver be y = H x + n \\mathbf{y} = \\mathbf{Hx} + \\mathbf{n} y = Hx + n where x ∈ C N t × 1 \\mathbf{x}\\in\\mathbb{C}^{N_t\\times1} x ∈ C N t ​ × 1 is the transmitted signal vector, H ∈ C N r × N t \\mathbf{H}\\in\\mathbb{C}^{N_r\\times N_t} H ∈ C N r ​ × N t ​ is the MIMO channel matrix, and n ∈ C N r × 1 \\mathbf{n}\\in\\mathbb{C}^{N_r\\times1} n ∈ C N r ​ × 1 is the AWGN noise with variance σ N 2 \\sigma_N^2 σ N 2 ​ . Without loss of generality, we assume unit transmission power, i.e. E [ x T x ] = 1 \\mathbb{E}[\\mathbf{x}^T\\mathbf{x}]=1 E [ x T x ] = 1 .",
+      "procedure": [
+        "Enter the number of transmit and recieve antennas.",
+        "Click on Simulate Channel.",
+        "The system automatically geneates the antennas and displays the channel matrix.",
+        "Click on perform SVD to visualize the singular value decomposition of the channel matrix.",
+        "Click on visualize eigenbeams to see the parallel channels and their strengths.",
+        "Repeat the experiment with different values of and analyze the changes in capacity."
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/spatial-multiplexing/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Spatial Multiplexing The objective of this experiment is to understand: SVD-based spatial multiplexing scheme for MIMO System Analyze the capacity performance of the MIMO system",
+      "downloadedAt": "2026-12-12T07:56:34.680Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__7",
       "name": "Multiplexing vs. Diversity",
       "url": "https://wc-iiith.vlabs.ac.in/exp/multiplexing-vs-diversity/",
       "extractedTitle": "Multiplexing vs. Diversity",
-      "summary": "This experiment aims to understand the trade-offs between the spatial diversity and spatial multiplexing in MIMO communication systems.",
-      "downloadedAt": "2026-12-12T07:26:14.440Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Multiplexing vs. Diversity This experiment aims to understand the trade-offs between the spatial diversity and spatial multiplexing in MIMO communication systems.",
+      "theory": "Electronics and Communication Engineering Wireless Communications Multiplexing vs. Diversity In the previous two experiments, we have learned about spatial diversity and multiplexing techniques separately. It is understood that the diversity improves the received SNR which helps to reduce the bit error rate (BER), whereas the spatial multiplexing enables the transmission of parallel data streams so that the transmission capacity can be improved. While spatial diversity and spatial multiplexing serve different performance objectives, they both utilize the same spatial Degrees of Freedom (DoF) offered by the MIMO channel. Diversity techniques exploit the spatial dimension to improve reliability, whereas multiplexing techniques exploit it to increase transmission rate. Since the total available DoF is limited by the rank of the channel matrix, a fundamental trade-off arises between reliability and data rate. In multiplexing, we decompose the MIMO channel into parallel SISO channels. The SNRs associated with these parallel streams depend on the eigenvalues of channel covariance matrix. Thus, there is a possibility that the SNR of a particular stream is poor which may result in its poor BER performance. To overcome this, the spatial degree of freedom offered by the channel can be partially used for diversity gain with some reduction in the multiplexing gain. This will improve SNR performance at the cost of the reduced number of parallel streams, which essentially leads to \"diversity vs. multiplexing trade-off\". The choice of diversity and multiplexing orders will depend on the application. For instance, a higher multiplexing order will provide a high transmission rate but",
+      "procedure": [
+        "Enter the input values for number of transmit antennas (maximum value is 6), number of recieve antennas (maximum value is 6), SNR.",
+        "Select the optimization mode : Fox the multiplexing or diversity and enter its value. This value should be less than min ⁡ ( N t , N r ) \\min(N_t, N_r) min ( N t ​ , N r ​ ) .",
+        "The system automatically assigns the remaining antennas for diversity (in the case of fixed multiplexing) and for multiplexing (in the case of fixed diversity).",
+        "Repeat the experiment with different values of and analyze the changes in multiplexing and diversity. If r increases, diversity d decreases, reducing resilience to fading.",
+        "If r decreases, diversity d increases, improving reliability."
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/multiplexing-vs-diversity/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Multiplexing vs. Diversity This experiment aims to understand the trade-offs between the spatial diversity and spatial multiplexing in MIMO communication systems.",
+      "downloadedAt": "2026-12-12T07:56:34.406Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__8",
       "name": "Receiver architecture: ZF and MMSE",
       "url": "https://wc-iiith.vlabs.ac.in/exp/receiver-architecture-zf-mmse/",
       "extractedTitle": "Receiver Architecture : ZF, MMSE",
-      "summary": "Receiver Architecture : ZF, MMSE The objective is to demonstrate the working operation and analyze the performance of the following equalizers Minimum mean square error (MMSE)",
-      "downloadedAt": "2026-12-12T07:26:14.698Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Receiver Architecture : ZF, MMSE The objective is to demonstrate the working operation and analyze the performance of the following equalizers Zero forcing (ZF) and Minimum mean square error (MMSE)",
+      "theory": "Electronics and Communication Engineering Wireless Communications Receiver Architecture : ZF, MMSE Imagine transmitting a signal x \\mathbf{x} x over an additive white Gaussian noise (AWGN) channel. Here, the channel only adds noise, without distorting the signal’s amplitude or phase. The received signal here is y = x + n \\mathbf{y} = \\mathbf{x}+\\mathbf{n} y = x + n . As a result, detection is relatively straightforward. The receiver’s task is simply to handle the noise during detection. However, in wireless channels, signals do not just see noise but they pass through a fading channel H \\mathbf{H} H resulting in the received signal y = H x + n \\mathbf{y} = \\mathbf{Hx}+\\mathbf{n} y = Hx + n . The channel response H \\mathbf{H} H is generally complex and thus induces magnitude and phase shifts. Due to this, the constellation points will be shifted and rotated. These distortions must be compensated before decoding. Thus, we need to remove the effect of H \\mathbf{H} H before decoding. To facilitate this, the receiver employs channel equalizers, which act like inverse filters that attempt to cancel out the channel’s effects. In a narrowband fading channel, the bandwidth of the transmitted signal is small compared to the channel’s coherence bandwidth. This means the channel appears as a single complex gain across the entire signal (i.e. flat fading) — effectively, the same attenuation and phase shift is applied to all frequencies. Equalization in this case is relatively straightforward, since the receiver only needs to invert H \\mathbf{H} H to restore both the amplitude and phase of the transmitted signal. In contrast, in wideband wireless communication, a fundamental challenge",
+      "procedure": [
+        "Modulation scheme: You can choose from among BPSK, QPSK, 16-QAM and 64-QAM y clicking on the box comtaining the scheme",
+        "No. of transmit and receive antennas: This experiment uses a MIMO system for communication and you are allowed to choose the no. of antennas in the T X T_X T X ​ and R X R_X R X ​",
+        "SNR (dB): You can adjust the signal-to-noise ratio to analyse the performance of the receivers under different noise powers.",
+        "Equaliser type: You can choose which equaliser you want to use for the current simulation"
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/receiver-architecture-zf-mmse/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Receiver Architecture : ZF, MMSE The objective is to demonstrate the working operation and analyze the performance of the following equalizers Zero forcing (ZF) and Minimum mean square error (MMSE)",
+      "downloadedAt": "2026-12-12T07:56:34.863Z"
     },
     {
       "id": "ece-wireless-communications-virtual-lab-new__9",
       "name": "Orthogonal frequency division multiplexing",
       "url": "https://wc-iiith.vlabs.ac.in/exp/ofdm/",
       "extractedTitle": "Orthogonal Frequency Division Multiplexing",
-      "summary": "Orthogonal Frequency Division Multiplexing In this experiment, we will look at a multi-carrier modulation scheme for frequency selective fading channel. The objective of this experiment is to understand: Modulation and demodulation in this scheme How it overcomes the effect of intersymbol interference caused by the frequency-selective channel",
-      "downloadedAt": "2026-12-12T07:26:14.945Z"
+      "aim": "Electronics and Communication Engineering Wireless Communications Orthogonal Frequency Division Multiplexing In this experiment, we will look at a multi-carrier modulation scheme for frequency selective fading channel. The objective of this experiment is to understand: The working principle of OFDM Modulation and demodulation in this scheme How it overcomes the effect of intersymbol interference caused by the frequency-selective channel",
+      "theory": "Electronics and Communication Engineering Wireless Communications Orthogonal Frequency Division Multiplexing We first motivate the use of OFDM by a discussion on inter-symbol interference in frequency-selective fading channels and how multi-carrier modulation can be used to overcome it. As the bandwidth of the signal used for communication increases, it becomes impractical to assume that the channel has a constant (flat) frequency response for the entire bandwidth of the signal. We will therefore have to account for the frequency-selective nature of the channel (i.e multi-tap delay fading channel). One of the major consequences of this multi-tap delay channel is intersymbol interference (ISI), caused by distortion (spreading) of the transmitted pulses. In practical wireless systems, such as broadband mobile communication and wireless local area networks, delay spread caused by multipath propagation results in overlapping of adjacent symbols. When the delay spread becomes comparable to or larger than the symbol duration, severe ISI occurs, significantly degrading detection performance. Multicarrier modulation is one method of mitigating ISI. In this scheme, the channel is divided into multiple subcarriers which individually can be modulated using independent parallel data streams. Each modulated subcarrier occupies the frequency band B N = 1 T B_N = \\frac{1}{T} B N ​ = T 1 ​ where T T T is the duration of each data stream. The channel fading effect on each subcarrier can be assumed to be flat. Multicarrier modulated signal can be written as s ( t ) = ∑ i = 0 N − 1 s i g ( t ) cos ⁡ ( 2 π f i t + ϕ i ) s(t) = \\sum_{i=0}^{N-1} s_i g(t) \\cos(2\\pi f_i t + \\phi_i) s ( t ) = i",
+      "procedure": [
+        "FFT Size (N): This determines the size of the IDFT and DFT operations at the transmitter and receiver, respectively.",
+        "No. of subcarriers (N): This is the number of frequency carriers in each OFDM time slot.",
+        "Modulation scheme: You can choose from BPSK , QPSK , 16-QAM , and 64-QAM .",
+        "Cyclic prefix length ((L_{cp})): This is the number of symbols in the cyclic prefix added to the signal before transmission.",
+        "SNR (dB): You also get to decide at which SNR the system is operating.",
+        "Equalization method: You can choose between ZF and MMSE as the equalization method at the receiver.",
+        "Data symbol length L",
+        "Cyclic prefix length",
+        "Modulation scheme",
+        "Increment in SNR (this determines the resolution of the BER vs SNR plot)"
+      ],
+      "simulationUrl": "https://wc-iiith.vlabs.ac.in/exp/ofdm/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Wireless Communications Orthogonal Frequency Division Multiplexing In this experiment, we will look at a multi-carrier modulation scheme for frequency selective fading channel. The objective of this experiment is to understand: The working principle of OFDM Modulation and demodulation in this scheme How it overcomes the effect of intersymbol interference caused by the frequency-selective channel",
+      "downloadedAt": "2026-12-12T07:56:35.176Z"
     }
   ]
 }

@@ -8,80 +8,231 @@
       "name": "Voges-Proskauer Test",
       "url": "https://mvii-au.vlabs.ac.in/exp/voges-proskauer-test/",
       "extractedTitle": "Voges-Proskauer Test",
-      "summary": "To differentiate among the enteric organisms such as Escherichia coli, Enterobacter aerogenes and Klebsiella pneumoniae.",
-      "downloadedAt": "2026-12-12T07:26:37.068Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Voges-Proskauer Test To differentiate among the enteric organisms such as Escherichia coli, Enterobacter aerogenes and Klebsiella pneumoniae.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Voges-Proskauer Test Differentiation of the principal groups of Enterobacteriaceae can be accomplished on the basis of their biochemical properties and enzymatic reactions in the presence of specific substrates. The IMViC series of tests (indole, methyl red, voges-proskauer, and citrate utilization )can be used. The enteric organisms are subdivided as lactose fermenters and nonfermenters. Escherichia coli, Enterobacter aerogenes, Klebsiella pneumoniae are lactose fermenters. Salmonella typhimurium, Shigella dysenteriae, Proteus vulgaris, Pseudomonas aeruginosa, Alcaligenes faecalis etc are non lactose fermenters. The Voges-Proskauer (VP) test has found wide acceptance in clinical laboratories as a means of classifying strains of Enterobacteriaceae, based on acetoin production. The Voges-Proskauer test determines the capability of some organisms to produce non acidic or neutral end products, such as acetyl methyl carbinol, from the organic acids that result from glucose metabolism. The reagent used in this test is Barritt's reagent, consists of a mixture of alcoholic a-naphthol and 40% potassium hydroxide solution. Detection of acetyl methyl carbinol requires this end product to be oxidized to a diacety compound. This reaction will occur in the presence of the a-naphthol catalyst and a guanidine group that is present in the peptone of the MR-VP medium. As a result, a pink complex is formed, imparting a rose color to the medium. Development of a deep rose color in the culture 15 minutes following the addition of Barritt's reagent is indicative of the presence of acetyl methyl carbinol and represents a",
+      "procedure": [
+        "Solution A is prepared by dissolving 6 grams of a-naphtholin in 100 ml of 95% ethyl alcohol.",
+        "Solution B is prepared by dissolving 16 grams of potassium hydroxide in 100 ml of water.",
+        "Sterilize the loop vertically in the blue flame of the Bunsen burner till red hot. Heat from the base of the wire first and slowly move towards the loop (tip). Heat the wire until it is red-hot.",
+        "From the rack, take the test tube containing the Tryptic Soy Broth(TSB) cultures that has been kept for 24 - 48 hours.",
+        "Remove the cap from the TSB tube and flame the neck of the tube.",
+        "Using aseptic technique take a loop full of the organism from the TSB (tryptic soy broth).",
+        "Again flame the neck of the tube and replace the cap and place the tube in the test tube rack.",
+        "Take two sterile MR-VP broth tubes, one named Test and the other Control.",
+        "Remove the cap of the MR-VP broth tube named 'Test' and flame the neck of the tube.",
+        "Inoculate the MR-VP broth with the inoculation loop containing the inoculum from the TSB.",
+        "Again flame the neck of the MR-VP tube and place it in the test tube rack. Inoculate only the broth in the tube named 'Test' using aseptic technique. Leave the broth in the tube named 'Control' uninoculated.",
+        "Incubate both the tubes (Test and Control) for 24 to 48 hours at 37°C."
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Voges-Proskauer Test To differentiate among the enteric organisms such as Escherichia coli, Enterobacter aerogenes and Klebsiella pneumoniae.",
+      "downloadedAt": "2026-12-12T07:57:15.881Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__2",
       "name": "Triple Sugar Iron Agar",
       "url": "https://mvii-au.vlabs.ac.in/exp/triple-sugar-iron-agar/",
       "extractedTitle": "Triple Sugar Iron Agar",
-      "summary": "To differentiate among members of the Enterobacteriaceae. To distinguish between the gram-negative enteric bacilli from other groups of intestinal bacilli based on carbohydrate fermentation and the production of hydrogen sulfide.",
-      "downloadedAt": "2026-12-12T07:26:37.328Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Triple Sugar Iron Agar To differentiate among members of the Enterobacteriaceae. To distinguish between the gram-negative enteric bacilli from other groups of intestinal bacilli based on carbohydrate fermentation and the production of hydrogen sulfide.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Triple Sugar Iron Agar The triple sugar- iron agar test is designed to differentiate among the different groups or genera of the Enterobacteriaceae, which are all gram negative bacilli capable of fermenting glucose with the production of acid, and to distinguish them from other gram negative intestinal bacilli. This differentiation is based on the differences in carbohydrate fermentation patterns and hydrogen sulfide production by the various groups of intestinal organisms. Carbohydrate fermentation is indicated by the presence of gas and a visible color change of the pH indicator, phenol red. The production of hydrogen sulphide in the medium is indicated by the formation of a black precipitate that will blacken the medium in the butt of the tube. To facilitate the observation of carbohydrate utilization patterns, TSI Agar contains three fermentative sugars, lactose and sucrose in 1% concentrations and glucose in 0.1% concentration. Due to the building of acid during fermentation, the pH falls. The acid base indicator Phenol red is incorporated for detecting carbohydrate fermentation that is indicated by the change in color of the carbohydrate medium from orange red to yellow in the presence of acids. In case of oxidative decarboxylation of peptone, alkaline products are built and the pH rises. This is indicated by the change in colour of the medium from orange red to deep red. Sodium thiosulfate and ferrous ammonium sulfate present in the medium detects the production of hydrogen sulfide and is indicated by the black color in the butt of the tube. Carbohydrate fermentation is indicated by the",
+      "procedure": [
+        "Inoculating needle",
+        "Sterilize the inoculating needle in the blue flame of the bunsen burner till red hot and then allowed to cool.",
+        "From the rack, take the Trypticase soy broth tube containing the 24-48 hour culture, remove the cap and flame the neck of the tube.",
+        "Using aseptic technique, take the culture of the organism from the TSB (tryptic soy broth) tube with the needle.",
+        "Again flame the neck of the tube and replace the tube in the test tube rack.",
+        "Take a sterile TSI slant tube from the rack, remove the cap and flame the neck of the tube.",
+        "Stab the needle containing the pure culture into the medium, upto the butt of the TSI tube, and then streak the needle back and forth along the surface of the slant.",
+        "Again flame the neck of the TSI tube, cap it and place it in the test tube rack.",
+        "Incubate at 37oc for 18 to 24 hours.",
+        "Alkaline slant (red) and acid butt (yellow) with or without gas production (breaks in the agar butt):",
+        "Acid slant (yellow) and acid butt (yellow) with or without gas production:",
+        "Alkaline slant (red) and alkaline butt (red) or no change (orange-red) butt:"
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Triple Sugar Iron Agar To differentiate among members of the Enterobacteriaceae. To distinguish between the gram-negative enteric bacilli from other groups of intestinal bacilli based on carbohydrate fermentation and the production of hydrogen sulfide.",
+      "downloadedAt": "2026-12-12T07:57:15.358Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__3",
       "name": "Urease Test",
       "url": "https://mvii-au.vlabs.ac.in/exp/urease-test/",
       "extractedTitle": "Urease Test",
-      "summary": "To determine the ability of microorganisms to degrade urea by means of the enzyme urease.",
-      "downloadedAt": "2026-12-12T07:26:37.103Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II To determine the ability of microorganisms to degrade urea by means of the enzyme urease.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Urea is a nitrogen containing compound that is produced during decarboxylation of the amino acid arginine in the urea cycle. Urea is highly soluble in water and is therefore an efficient way for the human body to discharge excess nitrogen. This excess urea is then taken out of the body through the kidneys as a component of urine. Some bacteria have the ability to produce an enzyme urease as part of its metabolism to break down urea to ammonia and carbon dioxide. While many enteric bacteria have the ability to hydrolyze urea as part of their metabolism, members of the genus Proteus are considered rapid urease producers due their efficiency in carrying out this process. Therefore, this experiment is useful in distinguishing members of Proteus, a urinary tract pathogen, from other enterics based on their ability to rapidly hydrolyze urea. Many enterics can hydrolyze urea but only a few can degrade it rapidly. These are commonly referred as \"rapid urease-positive\" organisms. Members of the genus Proteus have the ability to hydrolyze urea rapidly. Rapid Urease Test: Also known as the CLO test (Campylobacter-like organism test), is a rapid test for diagnosis of Helicobacter pylori. The basis of the test is the ability of H. pylori to secrete the urease enzyme, which catalyzes the conversion of urea to ammonia and bicarbonate. Urea Hydrolysis: Urea is waste product excreted in urine by animals. Some enteric bacteria produce the enzyme urease, which splits the urea molecule into carbon dioxide and ammonia. The urease test is useful in identifying the genera Proteus, Providentia, and Morganella, which liberate",
+      "procedure": [
+        "Sterilize the loop in the blue flame of the Bunsen burner till red hot. Heat from the base of the wire first and slowly move towards the loop (tip). Heat the wire until it is red-hot and then allowed to cool.",
+        "Take out a loopful organism from the tryptic broth culture tube with the cooled loop aseptically.",
+        "Again flame the neck of the tube and replace the tube in the test tube rack.",
+        "Take a sterile urea broth tube, remove the cap and flame the neck of the tube.",
+        "Inoculate the urea broth with the inoculation loop containing the organism from the tryptic soy broth culture.",
+        "Again flame the neck of the urea tube and place it in the test tube rack.",
+        "Incubate for 24-48 hours at 37°C.",
+        "Obtain the broths from the incubator and observe the colour.",
+        "Sterilize the loop in the blue flame of the Bunsen burner till red hot and then allowed to cool.",
+        "Take a sterile urea slant tube remove the cap and flame the neck of the tube.",
+        "Inoculate the entire surface of the urea slant (slope) with the provided growth from the tryptic broth culture using the inoculating loop (do not stab the butt). The slant of the medium is inoculated by streaking the surface of the agar in a zigzag manner.",
+        "Tighten the cap and incubate at 37°C for 24-48 hours."
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II To determine the ability of microorganisms to degrade urea by means of the enzyme urease.",
+      "downloadedAt": "2026-12-12T07:57:15.617Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__4",
       "name": "Litmus Milk Test",
       "url": "https://mvii-au.vlabs.ac.in/exp/litmus-milk-test/",
       "extractedTitle": "Litmus Milk Test",
-      "summary": "To differentiate among microorganisms that enzymatically transforms different milk substrates into varied metabolic end products.",
-      "downloadedAt": "2026-12-12T07:26:36.878Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Litmus Milk Test To differentiate among microorganisms that enzymatically transforms different milk substrates into varied metabolic end products.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Litmus Milk Test Milk is an excellent medium for the growth of microorganisms because it contains the milk protein casein, the milk sugar lactose, vitamins, minerals and water. Litmus, a pH indicator is incorporated in the medium for the detection of production of acid or alkali and oxidation-reduction activities. A variety of different chemical changes occur in milk, depending upon which milk ingredients are utilized by the bacteria and is dependent upon the types of enzymes that the organism is able to produce. Litmus milk medium consists of 10% powdered skim milk and the dye molecule litmus. Litmus, upon addition to rehydrated skim milk, changes the colloidal milk suspension from white to lavender (pale bluish purple). Characteristic reactions observed with litmus milk are: Lactose Fermentation Alkaline reaction Curd Formation (acid curd and rennin curd) Litmus reduction Proteolysis (Peptonization) Gas formation Acid Production 1. Lactose Fermentation: Organisms capable of using lactose as a carbon source for energy production utilize the inducible enzyme β-galactosidase and degrade lactose as follows The presence of lactic acid is easily detected because litmus is purple at a neutral pH and turns pink when the medium is acidified to an appropriate pH of 4. 2. Alkaline Reaction: An alkaline reaction is evident when the colour of the medium remains unchanged or changes to a deeper blue. This reaction is indicative of the partial degradation of casein into shorter polypeptide chains, with the simultaneous release of alkaline end products that are responsible for the observable color change. 3. Curd",
+      "procedure": [
+        "Using sterile technique, inoculate each experimental organism into its appropriately labeled tube by means of a loop inoculation. The last tube will serve as a control.",
+        "Incubate all cultures for 24 to 48 hours at 37˚C.",
+        "Litmus milk is a complex medium that can produce a diversity of results. Because of this, litmus milk can give quite unreliable results (i.e., the results often give negative results when something positive should happen). Thus, you would be advised to use litmus milk as a confirmatory test but not a definitive test (except as a last resort).",
+        "A clot formation is simply recorded as “clot” and cannot clearly differentiate between a clot and curd formation in this medium."
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Litmus Milk Test To differentiate among microorganisms that enzymatically transforms different milk substrates into varied metabolic end products.",
+      "downloadedAt": "2026-12-12T07:57:15.395Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__5",
       "name": "Slide Culture Technique for Fungi",
       "url": "https://mvii-au.vlabs.ac.in/exp/slide-culture-technique/",
       "extractedTitle": "Slide Culture Technique for Fungi",
-      "summary": "Slide Culture Technique for Fungi To become familiar with mycological culture techniques. To visualize and identify the structural components of fungi.",
-      "downloadedAt": "2026-12-12T07:26:36.901Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Slide Culture Technique for Fungi To become familiar with mycological culture techniques. To visualize and identify the structural components of fungi.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Slide Culture Technique for Fungi The fungi are a group of eukaryotic protists that lack chlorophyll. We have seen the velvety blue and green growth on rotting oranges and lemons as well as on stale cheeses, the whitish –gray furry outgrowth on bread and jam and the mushrooms in the fields. These are the bodies of various fungi. Thus, fungi have a diversity of morphological appearances, depending on the species. Fungi comprise molds and yeasts. Molds are filamentous and multi cellular whereas yeasts are usually unicellular. The fungi possess rigid cell walls containing chitin, mannan and other polysaccharides. The cytoplasmic membrane contains sterols. They possess true nuclei with nuclear membrane and paired chromosomes. They divide asexually, sexually or by both processes. They reproduce by means of spores. Fungi that reproduce by asexual spores and sexual pores are called perfect fungi and the fungi that reproduce only by asexual spores are called imperfect fungi (deuteromycetes) Most fungi are saprophytes, securing their nutrients from dead organic materials. Like many bacteria, fungi release hydrolytic exoenzymes that digest external substrates. They then absorb the soluble products. They are Most fungi are saprophytes, securing their nutrients from dead organic materials. Like many bacteria, fungi release hydrolytic exoenzymes that digest external substrates. They then absorb the soluble products. They are chemoorganoheterotrophs and use organic compounds as a source of carbon, electrons, and energy. Glycogen is the primary storage polysaccharide in fungi. Most fungi use carbohydrates (preferably",
+      "procedure": [
+        "7-10 day old fungal culture",
+        "Sabouraud agar supplemented with aureomycin*",
+        "Dextrose-40g/liter",
+        "*Aseptically add aureomycin ,10µg per ml, to the sterile, molten and cooled medium",
+        "Sterile Petri dish",
+        "Filter paper (9cm diameter)",
+        "U-shaped glass rod",
+        "Microscope slides and coverslips (Sterile)",
+        "Sabouraud’s plate with mixed culture of fungi",
+        "Sterile Sabouraud’s agar plate"
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Slide Culture Technique for Fungi To become familiar with mycological culture techniques. To visualize and identify the structural components of fungi.",
+      "downloadedAt": "2026-12-12T07:57:15.435Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__6",
       "name": "Bacteriophage Plaque Assay for Phage Titer",
       "url": "https://mvii-au.vlabs.ac.in/exp/bacteriophage-plaque-assay/",
       "extractedTitle": "Bacteriophage Plaque Assay for Phage Titer",
-      "summary": "Bacteriophage Plaque Assay for Phage Titer To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell. To determine the concentration of phage particles in a suspension.",
-      "downloadedAt": "2026-12-12T07:26:36.890Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Bacteriophage Plaque Assay for Phage Titer To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell. To determine the concentration of phage particles in a suspension.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Bacteriophage Plaque Assay for Phage Titer Bacteriophages (phage) are obligate intracellular parasites. They multiply inside a bacterium by making use of some or all of the host (ie., bacteria) biosynthetic machinery (viruses that infect bacteria are known as bacteriophage). They enter the bacterial cell by ‘landing’ on the cell wall and injecting their DNA into the bacterial cytoplasm. After entry, the phage DNA acts as a template for production of phage proteins. These proteins replicate the phage and subjugate the cell, eventually causing lysis and death of the host cell. A bacteriophage particle is even harder to see than a bacterium. Viruses are beyond the limits of resolution of the light microscope and can be seen only with electron microscopes. Fortunately, we can use a technique very similar to the colony-counting technique used to measure the number of bacteria to count phage particles, known as the plaque assay. Lytic phages are enumerated by this method. Fig:- A typical phage The plaque assay is originally a virological assay employed to count and measure the infectivity level of the bacteriophages. But later, it was applied to measure and count the mammalian viruses as well. This assay is the most widely used technique for the isolation of virus and its purification, and to optimize the viral titers. The basis of plaque assay is to measure the ability of a single infectious virus to form a “plaque” on a concurrent monolayer culture cells. A plaque is developed as a part of infection of one cell by a single virus particle that is followed by the replication of that virus, and finally, the",
+      "procedure": [
+        "24- hour nutrient broth cultures of Escheria coli B and T2 coli phage.",
+        "Tryptone agar plates, Tryptone soft agar tubes (2ml/tube) and tryptone broth tubes (9ml/tube)",
+        "1-ml sterile pipettes",
+        "Sterile Pasteur pipettes",
+        "Mechanical pipetting devices",
+        "Glassware marking pencil",
+        "a) Tryptone agar:- Add 10g Tryptone, 0.01-0.03M Calcium chloride (reagent), 5g Sodium chloride and 11g agar in 1L of water. Heat with frequent agitation and boil for 1 minute to completely dissolve the powder. Autoclave at 121°C for 15 minutes.",
+        "b) Tryptone Broth:- Prepared as above without the addition of agar in the medium.",
+        "c) Tryptone soft agar:- Add 10g Tryptone, 5ml Potassium chloride and 9g Agar in 1L of water. Heat with frequent agitation and boil for 1 minute to completely dissolve the powder. Autoclave at 121°C for 15 minutes.",
+        "Since viruses can grow to incredibly high concentrations, we need to dilute them in order to count them effectively. Perform dilution of the bacteriophage culture . Label all dilution tubes and media as follows. Each tube represents a ten-fold dilution of the virus"
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Bacteriophage Plaque Assay for Phage Titer To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell. To determine the concentration of phage particles in a suspension.",
+      "downloadedAt": "2026-12-12T07:57:15.260Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__7",
       "name": "Isolation and Identification of Auxotrophic and Drug Resistant Mutants",
       "url": "https://mvii-au.vlabs.ac.in/exp/drug-resistant-mutants/",
       "extractedTitle": "Isolation and Identification of Auxotrophic and Drug Resistant Mutants",
-      "summary": "Isolation and Identification of Auxotrophic and Drug Resistant Mutants To determine the ability of microorganisms to produce mutants. To become familiar with gradient plate method for isolating antibiotic resistant mutants. To perform replica plating procedure for isolating and identifying Auxotrophic mutants.",
-      "downloadedAt": "2026-12-12T07:26:36.901Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Isolation and Identification of Auxotrophic and Drug Resistant Mutants To determine the ability of microorganisms to produce mutants. To become familiar with gradient plate method for isolating antibiotic resistant mutants. To perform replica plating procedure for isolating and identifying Auxotrophic mutants.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Isolation and Identification of Auxotrophic and Drug Resistant Mutants Mutation is a heritable change in the nucleotide sequence of DNA. Mutations may be characterized according to either the kind of genotypic change that has occurred or their phenotypic consequences. Mutations can alter the phenotype of a microorganism in several different ways. Morphological mutations change the microorganism’s colonial or cellular morphology. Nutritional or biochemical variation may occur in a gene that encodes an enzyme involved in a metabolic pathway of amino acid synthesis. Changes in gene regulation occurs when mutation occur in a gene encoding a transcription factor. Lethal mutations prevent the reproducing capability of the organism, and when expressed, it results in the death of the microorganism. Mutations often inactivate a biosynthetic pathway of the microorganism, and frequently make a microorganism unable to grow on a medium lacking an adequate supply of the pathway’s end product. Based on this principle microorganism are classified as Prototrophic and Auxotrophic. Prototrophic organisms (wild type) have the same nutritional requirements as that of their ancestors. They need only inorganic salts, an organic energy source such as sugar, fat, protein and water to survive and grow. That is, the Prototroph’s need only \"Minimal medium\" for their growth and survival. Auxotrophic mutants are unable to grow without one or more essential nutrients. Auxotrophs are mutant for particular nutrient synthesis pathway enzymes. Such an error is known as an inborn error of metabolism, whether it occurs in a bacterium or a",
+      "procedure": [
+        "24 hour old nutrient broth culture of Escherichia coli.",
+        "Two nutrient agar deep tubes (10 ml per tube/culture).",
+        "1% Streptomycin sulphate solution (100 µg/ml).",
+        "A beaker with 90% ethanol.",
+        "Sterile Petri plates.",
+        "Sterile 1 ml pipette.",
+        "Glass rod spreader.",
+        "Melt two nutrient agar plates maintained at 960C and cool to 550 C",
+        "Pour the contents of one agar tube into a sterile petriplate. Allow the medium to solidify in a slanting position by placing either a glass rod under one side.",
+        "After the agar medium is solidified remove the glass rod and place the plate in the horizontal position.",
+        "Pipette out 0.1mL of 1% Streptomycin solution into the second tube of the second nutrient agar medium.",
+        "Rotate the tube between the palms and pour contents to cover the gradient layer agar and allow to the medium to solidify on a level table."
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Isolation and Identification of Auxotrophic and Drug Resistant Mutants To determine the ability of microorganisms to produce mutants. To become familiar with gradient plate method for isolating antibiotic resistant mutants. To perform replica plating procedure for isolating and identifying Auxotrophic mutants.",
+      "downloadedAt": "2026-12-12T07:57:15.262Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__8",
       "name": "Isolation and Identification of Two Bacterial Unknowns",
       "url": "https://mvii-au.vlabs.ac.in/exp/two-bacterial-unknowns/",
       "extractedTitle": "Isolation and Identification of Two Bacterial Unknowns",
-      "summary": "Isolation and Identification of Two Bacterial Unknowns To identify the bacterial unknowns in a mixed culture by morphological and biochemical methods.",
-      "downloadedAt": "2026-12-12T07:26:36.925Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Isolation and Identification of Two Bacterial Unknowns To identify the bacterial unknowns in a mixed culture by morphological and biochemical methods.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Isolation and Identification of Two Bacterial Unknowns The identification of bacteria is a careful and systematic process that uses many different techniques to narrow down the types of bacteria that are present in an unknown bacterial culture. It produces benefits for many aspects of the research of microorganisms and helps physicians correctly treat patients. Multiple tests were performed to provide the fermentation abilities, presence of certain enzymes, and certain biochemical reactions. Qualitative observations were made on the tests, which were compared to unknown bacteria identification key to aid with the identification process. Various steps involved in the identification of unknown bacteria are: The importance of this step is to isolate pure colonies of bacteria. The streak plate is a qualitative isolation method; quadrant streaking is mostly done to obtain pure colonies. The inoculation of the culture is made on the agar surface by back and forth streaking with the inoculation loop over the solid agar surface. This will make a dilution gradient across the agar plate. Upon incubation, individual colonies will arise from the biomass. The characteristics features of the colonies on solid agar media are then noted. This include . Shape : circular, irregular or rhizoid. . Size: small, medium, large( or in millimetres). . Elevation: elevated, convex, concave, umbonate/umbilicate. . Surface: Smooth, wavy, rough, granular, papillate or glistening. . Edges: entire, undulate, crenated, fimbriate or curled. . Colour: Yelow, green etc.( Note the colour of the colony). . Structure: opaque, translucent or",
+      "procedure": [
+        "Mixed culture of organism.",
+        "Inoculation loop",
+        "Nutrient agar plate.",
+        "Sterilize the loop vertically in the blue flame of the Bunsen burner till red hot.",
+        "Take the test tube containing the nutrient broth with mixed culture of organism that has been kept for 24 - 48 hours.",
+        "Using aseptic technique loopful of organism from the broth.",
+        "Quadrant streak the culture on the nutrient agar surface.",
+        "Incubate the plates at 37 degree celcius for 24 hours.",
+        "After incubation the isolated colonies are streaked aseptically on to nutrient agar slant for further studies",
+        "Culture:24-48 hour bacterial culture.",
+        "Media: Peptone water",
+        "Take the test tube containing the nutrient broth culture of organism that has been kept for 24 - 48 hours."
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Isolation and Identification of Two Bacterial Unknowns To identify the bacterial unknowns in a mixed culture by morphological and biochemical methods.",
+      "downloadedAt": "2026-12-12T07:57:15.332Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__9",
       "name": "Routes of Viral Inoculation in Embryonated Eggs",
       "url": "https://mvii-au.vlabs.ac.in/exp/embryonated-eggs/",
       "extractedTitle": "Routes of Viral Inoculation in Embryonated Eggs",
-      "summary": "Routes of Viral Inoculation in Embryonated Eggs To study the different routes of viral inoculation in the embryonated eggs.",
-      "downloadedAt": "2026-12-12T07:26:36.927Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Routes of Viral Inoculation in Embryonated Eggs To study the different routes of viral inoculation in the embryonated eggs.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Routes of Viral Inoculation in Embryonated Eggs General Properties of Virus: Viruses do not fall in the category of unicellular microorganism. They lack cellular organizations and contain only one type nucleic acids, either DNA or RNA.Viruses are obligate intracellular parasites and lack the enzyme necessary for protein and nucleic acid synthesis. They depend on the host machinery for their growth and survival. Unlike other microorganism, complex processes are involved in their multiplication. Outside of the host cells, viruses are inactive. However, inside living cells, viruses show some of the characteristics of living things. Viruses are of medical importance because they have the ability to cause a very large number of human diseases. Virus diseases range from the minor common cold to sporadic and endemic diseases such as mumps, hepatitis and so on. The extracellular infectious virus particle is called “virion”. Unlike bacteria, viruses are much smaller and are too small to be seen the light microscope, so they were called as “ultramicroscopic”. The size of the virus varies widely; the largest virus is pox virus (300 nm) and the smallest is parvovirus (20 nm).The size of the virus can be measured directly with the aid of electron microscopy. The virion consists of a nucleic acid surrounded by a protein coat, the capsid. Capsid introduces the viral genome into host cells by adsorbing to cell surfaces of the host. A capsid is made up of protein subunits called capsomers. Capsomers determine antigenicity of the virion. The capsid with the enclosed nucleic acid is called as nucleocapsid. The",
+      "procedure": [
+        "Eggs: 9-day old or 10-day old embryonated eggs.",
+        "Egg shell punch/Carborundum disc",
+        "1ml disposable syringe",
+        "Stationery tape (also called cello or sticky tape)",
+        "Viral suspension in Beijenox bottle"
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II Routes of Viral Inoculation in Embryonated Eggs To study the different routes of viral inoculation in the embryonated eggs.",
+      "downloadedAt": "2026-12-12T07:57:15.388Z"
     },
     {
       "id": "bio-microbiology-virtual-lab-ii__10",
       "name": "16S Ribosomal RNA Sequencing",
       "url": "https://mvii-au.vlabs.ac.in/exp/ribosomal-rna-sequencing/",
       "extractedTitle": "16S Ribosomal RNA Sequencing",
-      "summary": "To study the techniques involved in the sequencing of a gene. To learn the importance of 16S ribosomal RNA in the identification of bacteria.",
-      "downloadedAt": "2026-12-12T07:26:36.938Z"
+      "aim": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II 16S Ribosomal RNA Sequencing To study the techniques involved in the sequencing of a gene. To learn the importance of 16S ribosomal RNA in the identification of bacteria.",
+      "theory": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II 16S Ribosomal RNA Sequencing Ribosomes are complex structures found in all living cells which functions in protein synthesis machinery. Basically ribosome’s consists of two subunits, each of which is composed of protein and a type of RNA, known as ribosomal RNA (rRNA). Prokaryotic ribosomes consist of 30S subunit (small sub unit) and 50S subunit (large sub unit) which together make up the complete 70S ribosome, where S stands for Svedberg unit non-SI unit for sedimentation rate. 30S subunit is composed of 16S ribosomal RNA and 21 polynucleotide chains while 50S subunit is composed of two rRNA species, the 5S and 23S rRNAs. The presence of hyper variable regions in the 16S rRNA gene provides a species specific signature sequence which is useful for bacterial identification process. 16S Ribosomal RNA sequencing is widely used in microbiology studies to identify the diversities in prokaryotic organisms as well as other organisms and thereby studying the phylogenetic relationships between them. The advantages of using ribosomal RNA in molecular techniques are as follows: Ribosomes and ribosomal RNA are present in all cells. RNA genes are highly conserved in nature. Culturing of microbial cells is absent in the sequencing techniques. Signature sequences are some specific base sequences which are always found in all groups of organisms. These unique DNA sequences are about 5–10 bases long and found specifically in the 16S rRNA location, and are unique to many major groups of prokaryotic organisms, archaea and Eukarya. The average lengths of the structural rRNA genes are 1,522 bp, 2,971 bp, and 120 bp",
+      "procedure": [
+        "Bacterial culture",
+        "Lysozyme solution",
+        "SDS (10% and 1%)",
+        "Isoamyl alcohol",
+        "Sodium acetate",
+        "Absolute ethanol",
+        "Centrifuge the bacterial culture at 5000 rpm for 10 minutes.",
+        "After centrifugation, add 5.6ml of TE buffer into the pellet.",
+        "Add 100ul of lysozyme solution into the pellet and keep it in the water bath for 1.5 hours at 370C.",
+        "Again add 1000ul of 10% SDS and 2.5ul of Proteinase K to the tube with pellet solution and in water bath for 1hour at 370C.",
+        "Then add 3.5 ml of phenol to the microfuge tube. Centrifuge at 1000 rpm for 15 minutes.",
+        "After centrifugation, 2.5ml of phenol, 2.4ml of Chloroform and 100ul of isoamyl alcohol is added to the new tube containing the supernatant. Centrifuge at 1000 rpm for 15 minutes."
+      ],
+      "simulationUrl": "https://mvii-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Microbiology Virtual Lab II 16S Ribosomal RNA Sequencing To study the techniques involved in the sequencing of a gene. To learn the importance of 16S ribosomal RNA in the identification of bacteria.",
+      "downloadedAt": "2026-12-12T07:57:15.822Z"
     }
   ]
 }

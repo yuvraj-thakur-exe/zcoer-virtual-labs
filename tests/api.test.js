@@ -132,7 +132,7 @@ test('POST /api/observations and /api/telemetry/launch persist and track activit
 });
 
 test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and block /server', async () => {
-  for (const route of ['/', '/labs', '/lab']) {
+  for (const route of ['/', '/labs', '/lab', '/reports', '/repos', '/mirrors']) {
     const res = await fetch(`${baseUrl}${route}`);
     assert.equal(res.status, 200, `Expected 200 for ${route}`);
     const text = await res.text();

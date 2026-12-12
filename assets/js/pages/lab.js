@@ -91,6 +91,69 @@
     return (ZCOER.vlabExpDetails && ZCOER.vlabExpDetails[norm]) || null;
   }
 
+  function findLabIdByRef(refMeta) {
+    if (refMeta && refMeta.labId) return refMeta.labId;
+    const normUrl = String((refMeta && refMeta.url) || '').trim().replace(/\/+$/, '').toLowerCase();
+    const labNameLower = String((refMeta && refMeta.lab) || '').trim().toLowerCase();
+    const catalog = Array.isArray(ZCOER.vlabCatalog) ? ZCOER.vlabCatalog : [];
+    for (const d of catalog) {
+      for (const lab of (d.labs || [])) {
+        if (normUrl && (lab.experiments || []).some((e) => String(e.url || '').trim().replace(/\/+$/, '').toLowerCase() === normUrl)) {
+          return lab.id;
+        }
+        if (labNameLower && String(lab.name || '').trim().toLowerCase() === labNameLower) {
+          return lab.id;
+        }
+      }
+    }
+    return '';
+  }
+
+  function buildTailoredTheoryHtml(baseExp, opts, escFn) {
+    const safe = escFn || ((s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
+    const displayTitle = opts.displayTitle || baseExp.title;
+    const lab = opts.lab || baseExp.labName;
+    const pic = opts.pic || 'Virtual Labs';
+    const discName = opts.discName || '';
+    const refUrl = opts.refUrl || '';
+    const mirroredTheory = opts.mirroredTheory || '';
+    const expSummary = opts.expSummary || '';
+    const labIntro = opts.labIntro || '';
+    const labObj = opts.labObjective || '';
+
+    const officialTheoryHtml = mirroredTheory
+      ? `<div style="margin:12px 0; padding:14px 16px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Experiment Theory (${safe(pic)}):</strong><p style="margin-top:8px; margin-bottom:0; white-space:pre-line;">${safe(mirroredTheory)}</p></div>`
+      : '';
+    const officialExpHtml = !mirroredTheory && expSummary
+      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Experiment Overview (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(expSummary)}</p></div>`
+      : '';
+    const officialIntroHtml = labIntro
+      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--bg-subtle);"><strong style="color:var(--ink);">Downloaded Lab Introduction (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labIntro)}</p></div>`
+      : '';
+    const officialObjHtml = labObj
+      ? `<div style="margin:10px 0 12px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Learning Objective:</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labObj)}</p></div>`
+      : '';
+    const refLinkHtml = refUrl
+      ? `<p style="margin-top:8px;"><a href="${safe(refUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Official ${safe(pic)} Experiment Portal</a></p>`
+      : '';
+
+    return `
+      <div class="formula-box" style="margin-top:0;">
+        <strong>Subject Module:</strong> ${safe(displayTitle)}<br/>
+        <strong>Laboratory:</strong> ${safe(lab)} (${safe(pic)})${discName ? ` &middot; ${safe(discName)}` : ''}<br/>
+        <strong>Offline Analytical Engine:</strong> ${safe(baseExp.title)}
+      </div>
+      ${officialTheoryHtml}
+      ${officialExpHtml}
+      ${officialIntroHtml}
+      ${officialObjHtml}
+      ${refLinkHtml}
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+      <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">Analytical Engine Reference (${safe(baseExp.title)})</div>
+      ${baseExp.theory}
+    `;
+  }
+
   function resolveTailoredExp(baseExp, refMeta, escFn) {
     const title = refMeta.title || '';
     const lab = refMeta.lab || '';
@@ -101,22 +164,22 @@
     const preset = fn ? fn(text) : {};
     if (!title && !lab) return { exp: baseExp, preset };
 
-    const safe = escFn || ((s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
     const displayTitle = title || `${lab} — Interactive Practical`;
     const labDetails = findLabDetails(refMeta);
     const expDetails = findExpDetails(refMeta);
-    const officialExpHtml = expDetails && expDetails.summary
-      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Experiment Overview (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(expDetails.summary)}</p></div>`
-      : '';
-    const officialIntroHtml = labDetails && labDetails.intro
-      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--bg-subtle);"><strong style="color:var(--ink);">Downloaded Lab Introduction (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labDetails.intro)}</p></div>`
-      : '';
-    const officialObjHtml = labDetails && labDetails.objective
-      ? `<div style="margin:10px 0 12px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Learning Objective:</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labDetails.objective)}</p></div>`
-      : '';
-    const refLinkHtml = refMeta.url
-      ? `<p style="margin-top:8px;"><a href="${safe(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Official ${safe(pic)} Experiment Portal</a></p>`
-      : '';
+    const officialSimUrl = (expDetails && expDetails.simUrl) || refMeta.url || '';
+    const hasOfficialSim = !!(expDetails && expDetails.simUrl);
+    const theoryOpts = {
+      displayTitle,
+      lab: lab || baseExp.labName,
+      pic,
+      discName,
+      refUrl: refMeta.url || '',
+      expSummary: (expDetails && expDetails.summary) || '',
+      labIntro: (labDetails && labDetails.intro) || '',
+      labObjective: (labDetails && labDetails.objective) || ''
+    };
+
     return {
       preset,
       exp: {
@@ -126,29 +189,20 @@
         department: discName || baseExp.department,
         labName: lab ? `${lab} (${pic})` : baseExp.labName,
         matchedEngineTitle: baseExp.title,
+        officialSimUrl,
+        hasOfficialSim,
+        baseEngineExp: baseExp,
+        theoryOpts,
         aim: (expDetails && expDetails.summary)
           ? `${expDetails.summary} (${lab || baseExp.labName}, ${pic}).`
           : ((labDetails && labDetails.objective)
             ? `${labDetails.objective} (Practical: "${displayTitle}" — ${lab || baseExp.labName}, ${pic}).`
             : `To study and model "${displayTitle}" under ${lab || baseExp.labName} (${pic})${discName ? ` — ${discName}` : ''} using the matched ${baseExp.title} analytical workbench.`),
-        theory: `
-          <div class="formula-box" style="margin-top:0;">
-            <strong>Subject Module:</strong> ${safe(displayTitle)}<br/>
-            <strong>Laboratory:</strong> ${safe(lab || baseExp.labName)} (${safe(pic)})${discName ? ` &middot; ${safe(discName)}` : ''}<br/>
-            <strong>Local Analytical Engine:</strong> ${safe(baseExp.title)}
-          </div>
-          ${officialExpHtml}
-          ${officialIntroHtml}
-          ${officialObjHtml}
-          ${refLinkHtml}
-          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">Analytical Engine Reference (${safe(baseExp.title)})</div>
-          ${baseExp.theory}
-        `,
+        theory: buildTailoredTheoryHtml(baseExp, theoryOpts, escFn),
         procedure: [
           `Review the theoretical background and parameters for "${displayTitle}" (${pic}).`,
-          `Operate the pre-configured interactive instrument controls (${baseExp.title} engine) across 3+ trials or open the official ${pic} simulator portal.`,
-          'Click Log inside the simulator after each trial and export your completed Observation Table & Lab Report.'
+          `Run the Interactive Official Simulation or operate the offline ${baseExp.title} bench across 3+ trials.`,
+          'Click Log Row inside the Observation Recorder after each trial and export your completed Observation Table & Lab Report.'
         ],
         references: [
           `${pic} — ${lab || 'Virtual Labs Consortium Module'}.`,
@@ -156,6 +210,53 @@
         ]
       }
     };
+  }
+
+  async function loadMirroredExpDetails(refMeta, targetExp, escFn, onHydrated) {
+    if (!targetExp || targetExp.isLocalRepo || (!refMeta.title && !refMeta.lab && !refMeta.url)) return;
+    const lid = findLabIdByRef(refMeta);
+    if (!lid) return;
+    try {
+      const res = await fetch(`/offline-mirror/experiments/${encodeURIComponent(lid)}.json`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const exps = Array.isArray(data.experiments) ? data.experiments : [];
+      if (!exps.length) return;
+      const normUrl = String(refMeta.url || '').trim().replace(/\/+$/, '').toLowerCase();
+      const normName = String(refMeta.title || '').trim().toLowerCase();
+      const hit = exps.find((e) => normUrl && String(e.url || '').trim().replace(/\/+$/, '').toLowerCase() === normUrl)
+        || exps.find((e) => normName && String(e.name || '').trim().toLowerCase() === normName)
+        || exps[0];
+      if (!hit) return;
+
+      const prevSimUrl = targetExp.officialSimUrl;
+      const hadOfficial = !!targetExp.hasOfficialSim;
+      if (hit.aim && hit.aim.length >= 30) {
+        targetExp.mirroredAim = hit.aim;
+        targetExp.aim = hit.aim;
+      }
+      if (hit.theory && hit.theory.length >= 40) {
+        targetExp.mirroredTheory = hit.theory;
+        if (targetExp.baseEngineExp && targetExp.theoryOpts) {
+          targetExp.theoryOpts.mirroredTheory = hit.theory;
+          targetExp.theory = buildTailoredTheoryHtml(targetExp.baseEngineExp, targetExp.theoryOpts, escFn);
+        }
+      }
+      if (Array.isArray(hit.procedure) && hit.procedure.length) {
+        targetExp.procedure = [
+          ...hit.procedure,
+          'Record your readings in the Observation Table and export your HTML or CSV Lab Report.'
+        ];
+        targetExp.hasMirroredProcedure = true;
+      }
+      if (hit.simulationUrl) {
+        targetExp.officialSimUrl = hit.simulationUrl;
+        targetExp.hasOfficialSim = true;
+      }
+      targetExp.mirroredLoaded = true;
+      const simUrlChanged = (prevSimUrl !== targetExp.officialSimUrl) || (!hadOfficial && !!targetExp.hasOfficialSim);
+      if (typeof onHydrated === 'function') onHydrated(targetExp, { simUrlChanged });
+    } catch (e) {}
   }
 
   function buildRepoExp(u) {
@@ -225,6 +326,11 @@
     let current = initResolved;
     let activeSection = params.get('tab') || 'simulation';
     if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'simulation';
+    const simParam = params.get('sim');
+    let simMode = (simParam === 'local' || simParam === 'official')
+      ? simParam
+      : ((current.exp.hasOfficialSim && navigator.onLine !== false) ? 'official' : 'local');
+    let userSelectedSimMode = !!simParam;
     let simCleanup = null;
 
     const expSwitcher = document.getElementById('wsExpSelect');
@@ -380,47 +486,115 @@
             renderSidebar(); renderSection();
           });
         } else {
+          const canShowOfficial = !!(exp.officialSimUrl && (refMeta.title || exp.hasOfficialSim));
+          const useOfficial = canShowOfficial && simMode === 'official';
           const refBanner = (refMeta.title || refMeta.lab) ? `
             <div class="card" style="padding:12px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:3px solid var(--primary);">
               <div>
                 <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Verified Subject Workbench &middot; ${esc(refMeta.pic || 'Virtual Labs')}${refMeta.disc ? ` &middot; ${esc(refMeta.disc)}` : ''}</div>
                 <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(refMeta.title || refMeta.lab)}</div>
-                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}${current.exp.matchedEngineTitle ? ` &middot; Instrument Engine: ${esc(current.exp.matchedEngineTitle)}` : ''}</div>` : ''}
+                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}${current.exp.matchedEngineTitle ? ` &middot; Offline Engine: ${esc(current.exp.matchedEngineTitle)}` : ''}</div>` : ''}
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <span class="badge badge-success"><span class="dot"></span> Running on PC</span>
+                <span class="badge ${useOfficial ? 'badge-primary' : 'badge-success'}"><span class="dot"></span> ${useOfficial ? 'Official Simulation Live' : 'Running 100% Offline'}</span>
                 ${refMeta.url ? `<a href="${esc(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Official Portal ${ZCOER.icon('externalLink', 13)}</a>` : ''}
               </div>
             </div>
           ` : '';
-          mainEl.innerHTML = `
-            ${refBanner}
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
-              <div>
-                <span class="badge badge-accent" style="margin-bottom:6px;">HiDPI Interactive Bench (Offline Ready)</span>
-                <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
+
+          const modeBar = canShowOfficial ? `
+            <div class="sim-mode-bar" role="region" aria-label="Simulation engine selector">
+              <div class="sim-mode-tabs">
+                <button type="button" class="sim-mode-tab ${useOfficial ? 'active' : ''}" data-sim-mode="official">
+                  ${ZCOER.icon('sliders', 14)} Official Interactive Simulation
+                </button>
+                <button type="button" class="sim-mode-tab ${!useOfficial ? 'active' : ''}" data-sim-mode="local">
+                  ${ZCOER.icon('cpu', 14)} Offline PC Bench (${esc(exp.matchedEngineTitle || exp.title)})
+                </button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>
+                ${useOfficial ? `<a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
                 <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
               </div>
             </div>
-            <div id="simMount"></div>
-          `;
-          mainEl.querySelector('#wsResetSimBtn').addEventListener('click', () => { renderSection(); showToast('Workbench parameters reset'); });
-          mainEl.querySelector('#viewObsBtn').addEventListener('click', () => { activeSection = 'procedure'; renderSidebar(); renderSection(); });
-          const fn = ZCOER.simulations[exp.simModule];
-          if (typeof fn === 'function') {
-            simCleanup = fn(mainEl.querySelector('#simMount'), (row) => {
+          ` : '';
+
+          if (useOfficial) {
+            mainEl.innerHTML = `
+              ${refBanner}
+              ${modeBar}
+              <p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:12px;">${esc(exp.aim)}</p>
+              <div class="repo-iframe-wrap">
+                <iframe src="${esc(exp.officialSimUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
+              </div>
+              <div class="card" style="padding:14px; margin-top:14px; background:var(--bg);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                  <strong style="font-size:13.5px;">Observation Recorder (${observations.length} saved on PC)</strong>
+                  <span style="font-size:12px; color:var(--muted);">Offline or behind a strict proxy? Switch to Offline PC Bench above anytime.</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input id="cObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Trial Parameter" aria-label="Input or Trial Parameter" />
+                  <input id="cObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Observed Output" aria-label="Observed Output" />
+                  <button id="cObsAdd" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Row</button>
+                </div>
+              </div>
+            `;
+            mainEl.querySelector('#cObsAdd').addEventListener('click', () => {
+              const p = mainEl.querySelector('#cObsParam').value.trim(), v = mainEl.querySelector('#cObsVal').value.trim();
+              if (!p && !v) return;
+              const row = { Parameter: p || '-', ObservedValue: v || '-' };
               const updated = ZCOER.storage.addObservation(exp.id, row);
               if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
               if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
-              renderSidebar();
-              const sp = mainEl.querySelector('#viewObsBtn span');
-              if (sp) sp.textContent = `Observations (${updated.length})`;
               showToast(`Observation #${updated.length} saved on PC`);
-            }, current.preset || {});
+              renderSidebar(); renderSection();
+            });
+          } else {
+            mainEl.innerHTML = `
+              ${refBanner}
+              ${modeBar}
+              ${!canShowOfficial ? `
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+                <div>
+                  <span class="badge badge-accent" style="margin-bottom:6px;">HiDPI Interactive Bench (Offline Ready)</span>
+                  <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>
+                  <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
+                </div>
+              </div>
+              ` : ''}
+              <div id="simMount"></div>
+            `;
+            const resetBtn = mainEl.querySelector('#wsResetSimBtn');
+            if (resetBtn) resetBtn.addEventListener('click', () => { renderSection(); showToast('Workbench parameters reset'); });
+            const fn = ZCOER.simulations[exp.simModule];
+            if (typeof fn === 'function') {
+              simCleanup = fn(mainEl.querySelector('#simMount'), (row) => {
+                const updated = ZCOER.storage.addObservation(exp.id, row);
+                if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+                if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
+                renderSidebar();
+                const sp = mainEl.querySelector('#viewObsBtn span');
+                if (sp) sp.textContent = `Observations (${updated.length})`;
+                showToast(`Observation #${updated.length} saved on PC`);
+              }, current.preset || {});
+            }
           }
+
+          const obsBtn = mainEl.querySelector('#viewObsBtn');
+          if (obsBtn) obsBtn.addEventListener('click', () => { activeSection = 'procedure'; renderSidebar(); renderSection(); });
+          mainEl.querySelectorAll('[data-sim-mode]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nextMode = btn.getAttribute('data-sim-mode');
+              if (nextMode && nextMode !== simMode) {
+                simMode = nextMode;
+                userSelectedSimMode = true;
+                renderSection();
+              }
+            });
+          });
         }
       } else if (activeSection === 'procedure') {
         mainEl.innerHTML = `<div class="ws-prose">
@@ -532,6 +706,8 @@
       refMeta.title = ''; refMeta.lab = ''; refMeta.labId = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
       if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
       else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
+      simMode = 'local';
+      userSelectedSimMode = true;
       global.history.replaceState({}, '', u.toString());
       renderSidebar(); renderSection(); recordVisit();
       if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
@@ -581,10 +757,34 @@
       });
     }
 
+    const focusBtn = document.getElementById('wsFocusBtn');
+    const layoutEl = document.querySelector('.ws-layout');
+    if (focusBtn && layoutEl) {
+      focusBtn.addEventListener('click', () => {
+        const isWide = layoutEl.classList.toggle('ws-focus');
+        focusBtn.className = isWide ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+        focusBtn.textContent = isWide ? 'Show Sidebar' : 'Wide View';
+        global.dispatchEvent(new Event('resize'));
+      });
+    }
+
     populateSwitcher();
     renderSidebar();
     renderSection();
     recordVisit();
+    loadMirroredExpDetails(refMeta, current.exp, esc, (hydratedExp, info) => {
+      if (hydratedExp !== current.exp) return;
+      const prevMode = simMode;
+      if (!userSelectedSimMode && hydratedExp.hasOfficialSim && navigator.onLine !== false) {
+        simMode = 'official';
+      }
+      const aimLeadEl = mainEl.querySelector('#wsSimAimLead');
+      if (aimLeadEl) aimLeadEl.textContent = hydratedExp.aim;
+      const shouldReloadSim = activeSection === 'simulation' && ((info && info.simUrlChanged) || prevMode !== simMode);
+      if (activeSection === 'aim' || activeSection === 'theory' || activeSection === 'procedure' || shouldReloadSim) {
+        renderSection();
+      }
+    });
     if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
   });
 })(window);

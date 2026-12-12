@@ -8,72 +8,193 @@
       "name": "Image Arithmetic",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/image-arithmetic/",
       "extractedTitle": "Image Arithmetic",
-      "summary": "The aim of this experiment is to study pixel-wise arithmetic operations such as addition, subtraction, difference, multiplication, and division on digital images, and to understand their effect on the resulting image and its pixel-value range.",
-      "downloadedAt": "2026-12-12T07:26:16.988Z"
+      "aim": "Computer Science and Engineering Image processing Image Arithmetic The aim of this experiment is to study pixel-wise arithmetic operations such as addition, subtraction, difference, multiplication, and division on digital images, and to understand their effect on the resulting image and its pixel-value range.",
+      "theory": "Computer Science and Engineering Image processing Image Arithmetic Image arithmetic refers to performing arithmetic operations on the pixel values of one or more images. These operations are useful for combining images, comparing images, and modifying or analysing image information. Let A ( x , y ) A(x,y) A ( x , y ) and B ( x , y ) B(x,y) B ( x , y ) represent two input images, where x x x and y y y denote the pixel coordinates. An arithmetic operation between the two images can be represented as I ( x , y ) = A ( x , y ) o B ( x , y ) I(x,y) = A(x,y) \\; o \\; B(x,y) I ( x , y ) = A ( x , y ) o B ( x , y ) where o o o represents an arithmetic operation and I ( x , y ) I(x,y) I ( x , y ) is the resulting image. For image arithmetic, the input images should generally have the same dimensions, M × N M \\times N M × N , so that corresponding pixels can be operated on directly. Pixel-wise Arithmetic Operations Arithmetic operations are performed independently on corresponding pixels of the input images. Let p = A ( x , y ) p = A ( x , y ) q = B ( x , y ) q = B ( x , y ) be the pixel values at the same location in the two input images. Let ( r = I ( x , y ) ) (r = I(x,y)) ( r = I ( x , y )) be the corresponding pixel value in the output image. The basic arithmetic operations are addition, subtraction, difference, multiplication, and division. Figure 1: Pixel-wise arithmetic operations on two input images. I ( x , y ) = A ( x , y ) + B ( x , y ) I(x,y) = A(x,y) + B(x,y) I ( x , y ) = A ( x , y ) + B ( x , y ) Addition combines the intensity values of corresponding pixels of the two images. It can be used, for example, to combine image information or to model the addition of",
+      "procedure": [
+        "Image addition",
+        "Image subtraction",
+        "Image difference",
+        "Image multiplication",
+        "Image division",
+        "Click Select Image and drag over the mosaic to choose a region. On small screens, use a drag or touch-drag gesture directly on the mosaic image.",
+        "The selected region appears in the Input Image panel.",
+        "Choose one of the images in the Second Operand Picker . Dull image gives a darker operand.",
+        "Bright image gives a brighter operand.",
+        "Gradient image gives a smooth intensity ramp.",
+        "Mosaic crop preview uses the selected crop as the second operand.",
+        "Select an operation from Addition , Subtraction , Difference , Multiplication , or Division ."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/image-arithmetic/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Image Arithmetic The aim of this experiment is to study pixel-wise arithmetic operations such as addition, subtraction, difference, multiplication, and division on digital images, and to understand their effect on the resulting image and its pixel-value range.",
+      "downloadedAt": "2026-12-12T07:56:39.944Z"
     },
     {
       "id": "cse-image-processing-lab__2",
       "name": "Affine Transformation",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/affine-transformation/",
       "extractedTitle": "Affine Transformation",
-      "summary": "The aim of this experiment is to study basic image transformations such as translation, rotation, and scaling, and to understand the role of interpolation and the order of multiple transformations in obtaining the transformed image.",
-      "downloadedAt": "2026-12-12T07:26:17.002Z"
+      "aim": "Computer Science and Engineering Image processing Affine Transformation The aim of this experiment is to study basic image transformations such as translation, rotation, and scaling, and to understand the role of interpolation and the order of multiple transformations in obtaining the transformed image.",
+      "theory": "Computer Science and Engineering Image processing Affine Transformation An image transformation changes the position, orientation, or size of an image by changing the coordinates of its pixels. Such transformations are useful in image processing when an image needs to be shifted, rotated, resized, or aligned with another image. For example, in analysing an image of a cricket match, a region containing the stumps and crease may need to be moved, rotated, or resized so that it can be viewed in a suitable orientation and scale. These operations can be performed using geometric transformations. Basic Image Transformations The three basic image transformations studied in this experiment are translation, rotation, and scaling. Translation moves an image from one position to another without changing its orientation or size. If a point has coordinates ( x , y ) (x,y) ( x , y ) , its translated coordinates ( x ′ , y ′ ) (x',y') ( x ′ , y ′ ) are given by: x ′ = x + t x x' = x + t_x x ′ = x + t x ​ y ′ = y + t y y' = y + t_y y ′ = y + t y ​ where t x t_x t x ​ and t y t_y t y ​ represent the amount of translation along the horizontal and vertical directions, respectively. Thus, translation changes the position of an image while preserving its shape, orientation, and size. Rotation changes the orientation of an image by rotating it through a specified angle. For a rotation by an angle θ \\theta θ about the origin, the transformed coordinates are given by: [ x ′ y ′ ] = [ cos ⁡ θ − sin ⁡ θ sin ⁡ θ cos ⁡ θ ] [ x y ] \\begin{bmatrix} \\end{bmatrix} \\begin{bmatrix} \\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix} \\begin{bmatrix} \\end{bmatrix} [ x ′ y ′ ​ ] = [ cos θ sin θ",
+      "procedure": [
+        "Single transformation among three is allowed.",
+        "Multiple transformations are allowed.",
+        "Select image from the mosaic using select image option a. Select region of the image to load it in the input image panel. b. Select appropriate parameters to see the effect.",
+        "Select single choice option a. Only one transformation is available at a time. b. Select one choice among three choices: scaling, rotation, and translation. c. For rotation and scaling, select interpolation function to see the difference in the output. The default choice for interpolation function is nearest neighbor.",
+        "Select run option to see the output under the selected parameters.",
+        "Select appropriate parameters a. In case you do not want any particular transformation, do not change the parameter of the respective choice.",
+        "Select the run option to perform operations",
+        "Output panel and intermediate results panel will display the obtained output."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/affine-transformation/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Affine Transformation The aim of this experiment is to study basic image transformations such as translation, rotation, and scaling, and to understand the role of interpolation and the order of multiple transformations in obtaining the transformed image.",
+      "downloadedAt": "2026-12-12T07:56:40.265Z"
     },
     {
       "id": "cse-image-processing-lab__3",
       "name": "Point Operations",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/point-operations/",
       "extractedTitle": "Point Operations",
-      "summary": "The aim of this experiment is to study point transformations for modifying the intensity values of individual pixels, using linear, non-linear, clipping, and gray-level windowing transformations, and to understand their effect on the visual appearance of an image.",
-      "downloadedAt": "2026-12-12T07:26:16.506Z"
+      "aim": "Computer Science and Engineering Image processing Point Operations The aim of this experiment is to study point transformations for modifying the intensity values of individual pixels, using linear, non-linear, clipping, and gray-level windowing transformations, and to understand their effect on the visual appearance of an image.",
+      "theory": "Computer Science and Engineering Image processing Point Operations Point operations are basic image processing techniques in which the value of each output pixel is determined directly from the corresponding pixel value in the input image. Since each pixel is processed independently, point operations can be used to modify the intensity or gray level of an image without considering the values of neighbouring pixels. Point operations are commonly used to change the visual appearance of an image, for example, by improving contrast, changing the range of gray levels, or emphasizing particular intensity ranges. They are useful in applications such as medical imaging, remote sensing, and image display, where the original image may not provide sufficient visual distinction between important regions. In the Point Operations experiment , different transformation functions are applied to the pixel values of a grayscale image. By changing the transformation function, the same input image can produce different output appearances. Pixel Value Transformation Let f ( x , y ) f(x,y) f ( x , y ) represent the input image and g ( x , y ) g(x,y) g ( x , y ) represent the output image at pixel location ( x , y ) (x,y) ( x , y ) . If the input pixel value at ( x , y ) (x,y) ( x , y ) is p p p and the corresponding output pixel value is q q q , then a point operation can be represented as where T T T is the transformation function that maps the input pixel value p p p to the output pixel value q q q . The important feature of a point operation is that the output value depends only on the corresponding input pixel value. The values of neighbouring pixels do not directly affect the",
+      "procedure": [
+        "Select image from the mosaic using 'select image' option Select region of the image to load it in the input image panel",
+        "Select appropriate parameters to see the effect",
+        "Select one option from 'linear', 'non-linear', 'clipping' and 'window' For linear option, select the value of slope and offset",
+        "For non-linear option, select the value of c .",
+        "For clipping and window option, select values for paraemeters a (start), b (end) and the slope",
+        "With the change in the parameters, the corresponding transformation function will be display in the left below panel",
+        "Select Run option to perform the operations Output result will be displayed in the output panel along with intermediate results"
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/point-operations/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Point Operations The aim of this experiment is to study point transformations for modifying the intensity values of individual pixels, using linear, non-linear, clipping, and gray-level windowing transformations, and to understand their effect on the visual appearance of an image.",
+      "downloadedAt": "2026-12-12T07:56:40.273Z"
     },
     {
       "id": "cse-image-processing-lab__4",
       "name": "Neighbourhood Operations",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/neighbourhood-operations/",
       "extractedTitle": "Neighbourhood Operations",
-      "summary": "The aim of this experiment is to study neighbourhood-based image processing using linear and non-linear filtering, and to understand how the neighbourhood size and the rule used to combine neighbouring pixel values affect the resulting image.",
-      "downloadedAt": "2026-12-12T07:24:58.086Z"
+      "aim": "Computer Science and Engineering Image processing Neighbourhood Operations The aim of this experiment is to study neighbourhood-based image processing using linear and non-linear filtering, and to understand how the neighbourhood size and the rule used to combine neighbouring pixel values affect the resulting image.",
+      "theory": "Computer Science and Engineering Image processing Neighbourhood Operations Neighbourhood operations are image processing techniques in which the value of an output pixel depends not only on the corresponding pixel in the input image but also on the values of pixels in its local neighbourhood. They therefore extend the idea of point operations, where each pixel is processed independently. Neighbourhood operations are useful for modifying and analysing local image characteristics. For example, smoothing operations can reduce fine details and noise, while other operations can enhance edges or emphasize local changes in intensity. Such operations are useful in applications such as image enhancement, image denoising, and feature extraction. In the Neighbourhood Operations experiment , you will study how the size of a neighbourhood and the rule used to combine the pixel values within that neighbourhood affect the resulting image. The experiment considers both linear and nonlinear neighbourhood operations. Local Neighbourhood and Mask Let f ( x , y ) f(x,y) f ( x , y ) represent the input image and g ( x , y ) g(x,y) g ( x , y ) represent the output image. For a pixel at location ( x , y ) (x,y) ( x , y ) , a neighbourhood N N N consists of the pixels surrounding the current pixel along with the current pixel itself. A neighbourhood operation can be represented as g ( x , y ) = H N ( f ( x , y ) ) g(x,y)=H_N\\left(f(x,y)\\right) g ( x , y ) = H N ​ ( f ( x , y ) ) where H N H_N H N ​ represents the neighbourhood operator. In practice, a small window or mask is placed over a local region of the input image. The pixel values covered by the mask are combined according to a specified",
+      "procedure": [
+        "Linear filtering",
+        "Non-linear filtering",
+        "Select an image from the mosaic using the 'select image' option. Select a region of the image to load it in the input image panel.",
+        "Select one option from 'Linear filtering' or 'Non-linear filtering'. For linear filtering, select one option: Straight average",
+        "Triangular average",
+        "Gaussian average",
+        "For non-linear filtering, select one option: Median filter",
+        "Unsharp filter",
+        "Select one option from 'Neighborhood size'.",
+        "Select the 'run' option to perform the operations. The output result will be displayed in the output panel.",
+        "Try any filtering option with different neighborhood sizes and compare the results.",
+        "Try straight average and Gaussian average on the same image and neighborhood size, and compare the results."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/neighbourhood-operations/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Neighbourhood Operations The aim of this experiment is to study neighbourhood-based image processing using linear and non-linear filtering, and to understand how the neighbourhood size and the rule used to combine neighbouring pixel values affect the resulting image.",
+      "downloadedAt": "2026-12-12T07:56:40.313Z"
     },
     {
       "id": "cse-image-processing-lab__5",
       "name": "Image Histogram",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/image-histogram/",
       "extractedTitle": "Image Histogram",
-      "summary": "The aim of this experiment is to study the histogram of a digital image as a representation of its pixel-intensity distribution, and to understand how the histogram can be used to analyse and improve the visual quality of an image.",
-      "downloadedAt": "2026-12-12T07:26:17.026Z"
+      "aim": "Computer Science and Engineering Image processing Image Histogram The aim of this experiment is to study the histogram of a digital image as a representation of its pixel-intensity distribution, and to understand how the histogram can be used to analyse and improve the visual quality of an image.",
+      "theory": "Computer Science and Engineering Image processing Image Histogram An image histogram represents the distribution of pixel intensities in an image. It provides statistical information about how frequently different intensity values occur. Histograms are useful in image processing applications such as image enhancement, image analysis, compression, and segmentation. For a grayscale image, the histogram shows the number of pixels having each possible gray-level value. By studying the shape and distribution of a histogram, useful information about the brightness, contrast, and intensity distribution of an image can be obtained. In the Image Histogram experiment , you will study how the pixel intensities of an image are distributed, how the number of histogram bins affects the appearance of the histogram, and how histogram information can be used for image enhancement. Image Histogram Let (A) represent a grayscale image. The histogram (H(k)) is obtained by counting the number of pixels having gray-level value (k). H ( k ) = N k H ( k ) = N k ​ where (N_k) is the number of pixels having gray-level value (k). If the image contains (K) possible gray levels, then k = 0 , 1 , 2 , … , K − 1 k=0,1,2,\\ldots,K-1 k = 0 , 1 , 2 , … , K − 1 and the histogram contains (K) bins. For an (M)-bit grayscale image, the maximum number of distinct intensity values is Therefore, when every possible intensity value is represented by a separate bin, For an 8-bit grayscale image, K = 2 8 = 256 K = 2 8 = 256 and the gray-level values range from 0\\leq k\\leq255 For a binary image with one bit per pixel, there are only two possible intensity values, so the histogram contains two bins. The total number of",
+      "procedure": [
+        "Select image from the mosaic using 'select image' option",
+        "Select region of the image to load it in the input image panel",
+        "Select one option from 'Full Image Histogram' and 'Divided Histogram'",
+        "Select run option to perform the operations",
+        "Output result will be displayed in the output panel",
+        "Select one option from Global histogram equalization, Local histogram equalization and Filtering on histogram",
+        "Try Global histogram equalization and local histogram equalization on same image and observe the result."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/image-histogram/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Image Histogram The aim of this experiment is to study the histogram of a digital image as a representation of its pixel-intensity distribution, and to understand how the histogram can be used to analyse and improve the visual quality of an image.",
+      "downloadedAt": "2026-12-12T07:56:41.297Z"
     },
     {
       "id": "cse-image-processing-lab__6",
       "name": "Fourier Transform",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/fourier-transform/",
       "extractedTitle": "Fourier Transform",
-      "summary": "The aim of this experiment is to study the Fourier transform as a representation of an image in the frequency domain, and to understand the relationship between the spatial-domain image and its spatial-frequency representation.",
-      "downloadedAt": "2026-12-12T07:26:16.768Z"
+      "aim": "Computer Science and Engineering Image processing Fourier Transform The aim of this experiment is to study the Fourier transform as a representation of an image in the frequency domain, and to understand the relationship between the spatial-domain image and its spatial-frequency representation.",
+      "theory": "Computer Science and Engineering Image processing Fourier Transform The Fourier Transform provides a way to represent an image in terms of its frequency components. Just as a number can be represented in different forms such as decimal, binary, or hexadecimal depending on the type of analysis being performed, an image can also be represented in different domains. The most common representation of an image is the spatial domain , where the image is described by its pixel intensities at different spatial locations. The Fourier Transform provides another representation, called the frequency domain , where the image is described in terms of its spatial-frequency components. This representation is useful because different characteristics of an image are associated with different spatial frequencies. Slowly varying regions of an image are mainly associated with low frequencies, while rapid changes such as edges, fine details, and some types of noise are associated with higher frequencies. In the Fourier Transform experiment , you will study how a digital image is represented in the frequency domain, understand the magnitude and phase of its Fourier Transform, observe the relationship between spatial and frequency-domain representations, and study how frequency-domain filtering affects an image. Spatial Domain and Frequency Domain In the spatial domain , an image is represented directly by its pixel values. Let f ( x , y ) f(x,y) f ( x , y ) represent an image, where x x x and y y y denote the spatial coordinates and f ( x , y ) f(x,y) f ( x , y ) represents the intensity at that location. In the frequency domain , the same image is represented using its spatial-frequency",
+      "procedure": [
+        "Select image from the mosaic using 'select image' option. Select a region of the image to load it in the input image panel",
+        "Select 'Forward Fourier Transform' and press 'Run'.",
+        "Output result will be displayed in the output panel."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/fourier-transform/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Fourier Transform The aim of this experiment is to study the Fourier transform as a representation of an image in the frequency domain, and to understand the relationship between the spatial-domain image and its spatial-frequency representation.",
+      "downloadedAt": "2026-12-12T07:56:39.785Z"
     },
     {
       "id": "cse-image-processing-lab__7",
       "name": "Morphological Operations",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/morphological-operations/",
       "extractedTitle": "Morphological Operations",
-      "summary": "The aim of this experiment is to study morphological operations for analysing and modifying the shape and structure of objects in an image, and to understand how the size and shape of the structuring element affect the resulting image.",
-      "downloadedAt": "2026-12-12T07:26:17.051Z"
+      "aim": "Computer Science and Engineering Image processing Morphological Operations The aim of this experiment is to study morphological operations for analysing and modifying the shape and structure of objects in an image, and to understand how the size and shape of the structuring element affect the resulting image.",
+      "theory": "Computer Science and Engineering Image processing Morphological Operations Mathematical morphology is an area of image processing concerned with analysing and modifying the shape, structure, and spatial relationships of objects in an image. Morphological operations are especially useful when the information of interest is related to the form of objects rather than only their individual pixel intensities. In the Morphological Operations experiment , you will study how a small pattern called a structuring element interacts with an image to modify object shapes. The experiment focuses on the fundamental morphological operations of dilation, erosion, opening, and closing , and on understanding how the shape and size of the structuring element affect their results. Morphological operations were originally developed for binary images, where an image can be viewed as a set of foreground pixels. They were later extended to grayscale images, where the operations are defined using local maximum and minimum values. Structuring Element A structuring element is a small matrix or pattern that is used to examine the neighbourhood of each pixel or location in an image. It is similar in appearance to a mask used in neighbourhood operations, but morphological operations are based on the geometric relationship between the structuring element and the image. The shape , size , and spatial arrangement of the structuring element determine how the objects in the image are modified. For example, a square structuring element can be used when the features of interest have approximately square or general shapes, while circular or oriented structuring elements may be more suitable when the geometry",
+      "procedure": [
+        "Select image from the mosaic using 'select image' option",
+        "Select one option from 'Dilation', 'Erosion', 'Closing' and 'Opening'",
+        "Select options from 'Shape' and 'Size' of structuring elements properties",
+        "Select run option to perform the operations.",
+        "Select different size of structuring elements and observe the change in final output."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/morphological-operations/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Morphological Operations The aim of this experiment is to study morphological operations for analysing and modifying the shape and structure of objects in an image, and to understand how the size and shape of the structuring element affect the resulting image.",
+      "downloadedAt": "2026-12-12T07:56:40.029Z"
     },
     {
       "id": "cse-image-processing-lab__8",
       "name": "Image Segmentation",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/image-segmentation/",
       "extractedTitle": "Image Segmentation",
-      "summary": "The aim of this experiment is to study image segmentation for separating foreground objects or regions of interest from the background using histogram-based thresholding and region growing, and to understand how threshold selection and seed selection affect the segmentation result.",
-      "downloadedAt": "2026-12-12T07:26:16.530Z"
+      "aim": "Computer Science and Engineering Image processing Image Segmentation The aim of this experiment is to study image segmentation for separating foreground objects or regions of interest from the background using histogram-based thresholding and region growing, and to understand how threshold selection and seed selection affect the segmentation result.",
+      "theory": "Computer Science and Engineering Image processing Image Segmentation Image segmentation is the process of dividing an image into meaningful regions so that the pixels belonging to an object or region of interest can be distinguished from the rest of the image. It is an important step in many image processing applications because subsequent analysis often needs to operate on a particular object or region rather than on the complete image. For example, segmentation can be used to separate a character from a document, isolate an object from its background, or identify a region with a particular intensity characteristic. The central idea of image segmentation is to assign pixels to different regions according to some property that distinguishes one region from another. Depending on the application, this property may be intensity, colour, texture, or another image feature. In the Image Segmentation experiment , the focus is on segmentation based primarily on pixel intensity . Two approaches are studied: Histogram-based thresholding Region growing The purpose of the Image Segmentation experiment is therefore to understand how an image can be divided into meaningful regions using intensity information, how different segmentation parameters affect the result, and why the characteristics of the input image influence the choice of segmentation technique. Basic Terminology Before studying the segmentation techniques, it is useful to understand a few basic terms. A digital image can be represented as a two-dimensional function where (x) and (y) represent the pixel coordinates and (I(x,y)) represents the intensity value at that location. A region is a set of connected pixels having",
+      "procedure": [
+        "Select an image from the mosaic using the 'select image' option.",
+        "Select a region of the image to load it into the input image panel.",
+        "Select one option from Histogram-based Segmentation or Region-growing. For Histogram-based Segmentation: Select one of the options: Manual Threshold or Automatic Threshold. Manual Thresholding: a. Select Single threshold or Double threshold and press Run. b. Adjust the threshold on the image histogram space and press Proceed.",
+        "Automatic Threshold: a. Press Run.",
+        "For Region-growing: Select a seed point on the image panel and choose one of the following options: Mean-based: a. Select the range for different underlying parameters.",
+        "Variance-based: a. Select the range for different underlying parameters.",
+        "Press the Run option to perform the operations.",
+        "The output result will be displayed in the output panel.",
+        "Try using different seed point locations for the region-growing method.",
+        "Compare results obtained from two different thresholding methods, particularly on the tiger image."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/image-segmentation/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Image Segmentation The aim of this experiment is to study image segmentation for separating foreground objects or regions of interest from the background using histogram-based thresholding and region growing, and to understand how threshold selection and seed selection affect the segmentation result.",
+      "downloadedAt": "2026-12-12T07:56:40.100Z"
     },
     {
       "id": "cse-image-processing-lab__9",
       "name": "Image Processing Test Bench",
       "url": "https://cse19-iiith.vlabs.ac.in/exp/image-processing-test-bench/",
       "extractedTitle": "Image Processing Test Bench",
-      "summary": "The aim of this experiment is to study how a sequence of image processing modules can be combined to solve an image processing problem, and to understand how a modular, step-by-step approach can be used to develop and evaluate a solution.",
-      "downloadedAt": "2026-12-12T07:26:16.570Z"
+      "aim": "Computer Science and Engineering Image processing Image Processing Test Bench The aim of this experiment is to study how a sequence of image processing modules can be combined to solve an image processing problem, and to understand how a modular, step-by-step approach can be used to develop and evaluate a solution.",
+      "theory": "Computer Science and Engineering Image processing Image Processing Test Bench Image processing problems often cannot be solved effectively using a single operation. A practical image processing task may require several operations to be performed in a particular sequence. For example, an image may first need to be enhanced, followed by segmentation to isolate the required region. The result of one operation then becomes the input to the next operation. This experiment provides a modular environment in which different image processing operations can be combined as a sequence of processing steps. The purpose of this experiment is to understand how individual image processing techniques can work together to solve a given image processing problem. In this experiment, an image processing problem is treated as a sequence of smaller processing tasks. Each task applies a particular operation to the image and produces an intermediate result. These intermediate results can then be passed to subsequent operations until the required output is obtained. The important idea is that an image processing solution is not always a single operation. Instead, an appropriate sequence of operations can be designed according to the characteristics of the input image and the desired output. Image Processing Modules A module is an individual image processing operation that performs a specific task on an image. A module receives an input image, processes it according to its operation, and produces an output image. Different modules can perform different types of processing. Depending on the image processing problem, a solution may use operations such as point operations, histogram operations,",
+      "procedure": [
+        "Select the starting image: Choose a mosaic ( Standard , Segmentation , Morphology or Colour ) from the list above the mosaic.",
+        "Drag (or touch-drag) over the mosaic to select a region. It becomes stage 0 of the pipeline.",
+        "Add a processing step: Choose a module: colour → single channel, point operation, arithmetic / combine, affine transformation, histogram equalization, neighbourhood filter, Fourier spectrum, morphological operation or segmentation.",
+        "A region from the Colour mosaic stays in colour. Convert it with Colour → single channel first, because the other modules work on gray images.",
+        "Set its parameters and click Preview Step to see the result in the Step Output panel.",
+        "Click Add to Pipeline to keep the step. Its output becomes the input of the next step.",
+        "Example workflow: First, apply contrast stretching (point operation) to enhance the image.",
+        "Next, apply filtering (neighbourhood filter) to the enhanced image.",
+        "Finally, perform segmentation using thresholding.",
+        "Combine stages: Use Arithmetic / combine to bring in the original image or the output of an earlier step, for example Cut out the original image where a segmentation mask is white.",
+        "Experiment with the order of operations: Each step in the pipeline shows its intermediate result. Use the ↑ / ↓ buttons to change the order, Edit to change a step's parameters, or ✕ to remove it; the pipeline re-runs from the start.",
+        "Analyse how changing the sequence of steps impacts the final result."
+      ],
+      "simulationUrl": "https://cse19-iiith.vlabs.ac.in/exp/image-processing-test-bench/simulation/index.html",
+      "summary": "Computer Science and Engineering Image processing Image Processing Test Bench The aim of this experiment is to study how a sequence of image processing modules can be combined to solve an image processing problem, and to understand how a modular, step-by-step approach can be used to develop and evaluate a solution.",
+      "downloadedAt": "2026-12-12T07:56:40.382Z"
     }
   ]
 }

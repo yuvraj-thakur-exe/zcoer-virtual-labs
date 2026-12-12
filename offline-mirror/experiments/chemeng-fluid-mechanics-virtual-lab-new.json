@@ -8,56 +8,141 @@
       "name": "To determine the local point pressure with the help of pitot tube",
       "url": "https://fmce-iitk.vlabs.ac.in/exp/local-point-pressure-pitot-tube/",
       "extractedTitle": "Determine the co-efficient of pitot tube",
-      "summary": "Determine the co-efficient of pitot tube To determine the local point pressure with the help of pitot tube",
-      "downloadedAt": "2026-12-12T07:26:28.171Z"
+      "aim": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determine the co-efficient of pitot tube To determine the local point pressure with the help of pitot tube",
+      "theory": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determine the co-efficient of pitot tube Pitot tube is a flow-measuring device which is used to measure the flow velocity at any chosen point in the flow-field. It works on the principle that if the flow velocity at any point is brought to rest, there will be an increase in pressure at the point because of the conversion of kinetic energy into pressure energy. The pitot tube is a capillary tube bent at right angle. The lower end of the tube is placed in flow such that it faces the upstream direction and the fluid rises in the tube because of change in kinetic energy into pressure energy. By measuring the height of the fluid which has risen in the tube, one can calculate flow velocity. Pitot static tube is one of the applications of Bernoulli’s Theorem which is valid in regions of steady, incompressible flow where net frictional forces are negligible. With the help of Pitot static tube, we can find the actual velocity at different points of a cross-section. However, mean velocity will be same across the cross-section. Since a Pitot tube measures the stagnation pressure head (or the total head) at its dipped end. The pressure head may be determined directly by connecting a differential manometer between the Pitot tube and pressure taping at the pipe surface. The pitot tube can measure the stagnation pressure head (or total head) using a differential manometer connected between the open end of the pitot tube and the pressure taping which is present at the pipe surface. Consider two points 1 and 2 at the same level in such a way that point 1 is at the inlet of the pitot tube and point 2 is at the outlet. At",
+      "procedure": [
+        "Ensure that the power panel is at OFF position and all the drain valves are closed.",
+        "Fill ¾ of sump tank with clean water and open the by-pass valve V 2 .",
+        "Switch on the power supply to the experimental setup and the centrifugal pump.",
+        "Open valve V 1 and allow water to flow through test section by partially closing valve V 2 .",
+        "The air release valve V 5 present on the manometer should be slowly opened to release the air from it. This valve shall be closed when no more air is present in the manometer.",
+        "Using the knob provided with the pitot tube, position it at the centre of the test section by adjusting its pointer to zero.",
+        "The water flow rate shall be adjusted using the control valve V 1 and the bypass valve V 2 .",
+        "Record the manometer reading.",
+        "Measure the discharge using measuring tank and the stop watch.",
+        "Using the knob, change the position of the pitot tube and record the manometer reading for the discharge (calculated in step 9). Repeat this for different positions of the pitot tube in order to obtain the velocity profile.",
+        "Now, vary the flow rate through the use of control valve V 1 and the bypass valve V 2 and repeat step 7 to 10.",
+        "Turn OFF the pump and power supply."
+      ],
+      "simulationUrl": "https://fmce-iitk.vlabs.ac.in/exp/local-point-pressure-pitot-tube/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determine the co-efficient of pitot tube To determine the local point pressure with the help of pitot tube",
+      "downloadedAt": "2026-12-12T07:57:06.087Z"
     },
     {
       "id": "chemeng-fluid-mechanics-virtual-lab-new__2",
       "name": "To find out the terminal velocity of a spherical body in water",
       "url": "https://fmce-iitk.vlabs.ac.in/exp/terminal-velocity-spherical-body/",
       "extractedTitle": "To find out the terminal velocity of a spherical body in water.",
-      "summary": "To find out the terminal velocity of a spherical body in water. To find out the terminal velocity of a spherical body in water",
-      "downloadedAt": "2026-12-12T07:26:28.195Z"
+      "aim": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To find out the terminal velocity of a spherical body in water. To find out the terminal velocity of a spherical body in water",
+      "theory": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To find out the terminal velocity of a spherical body in water. When a spherical ball of (radius r) is dropped in a viscous field it moves in it with certain velocity ‘ν’ (say) it experiences an opposing force (viscous force F d ). According to Stoke’s law this viscous force is given by Simultaneously it experiences an upthrust (or buoyant force) 𝐹𝑏 and gravitational force 𝐹 𝑔 . 𝐹 𝑔 tries to increase the velocity of ball whereas F d decreases the velocity. After some time the ball will move with a steady velocity, called the terminal velocity. Under the steady condition.",
+      "procedure": [
+        "Select three sets of balls; measure the diameter (2r) and hence the radius (r) of each ball by screw gauge. If the balls are very small, use a microscope for the measurement of the radius.",
+        "Set the cylinder vertically on a stand and pour the experimental liquid (water) slowly.",
+        "Measure the height H of the liquid column by a meter scale.",
+        "Put horizontal marks Y and Z on the outer surface of the cylinder.",
+        "Wet the balls thoroughly in the experimental liquid and then drop one ball from each set gently one by one starting from the largest size with the help of a spatula into the liquid in the cylinder so that they fall centrally.",
+        "For each ball, note the times of crossing of the distances Y and Z by a stop watch. Note the reading in Table.",
+        "After adjusting the positions of the markings Y and Z, drop the balls of one set gently again one by one and note by a stop watch the time taken by each ball in crossing the marks Y and Z. Measure the distance YZ by a meter scale and obtain the terminal velocity ( v' ) by dividing the distance by the mean time for a set of balls"
+      ],
+      "simulationUrl": "https://fmce-iitk.vlabs.ac.in/exp/terminal-velocity-spherical-body/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To find out the terminal velocity of a spherical body in water. To find out the terminal velocity of a spherical body in water",
+      "downloadedAt": "2026-12-12T07:57:06.047Z"
     },
     {
       "id": "chemeng-fluid-mechanics-virtual-lab-new__3",
       "name": "Determination of Cc, Cv, Cd of orifices",
       "url": "https://fmce-iitk.vlabs.ac.in/exp/cc-cv-cd-of-orifices/",
       "extractedTitle": "Determination of Cc, Cv, Cd of orifices",
-      "summary": "Determination of Cc, Cv, Cd of orifices",
-      "downloadedAt": "2026-12-12T07:26:28.225Z"
+      "aim": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determination of Cc, Cv, Cd of orifices Determination of Cc, Cv, Cd of orifices",
+      "theory": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determination of Cc, Cv, Cd of orifices Orificemeter are devices used for measurement of rate of flow of fluid through a pipe. The basic principle on which orificemeter works is that by reducing the cross- sectional area of flow passage, a pressure difference is created and the measurement of the pressure difference enables the determination of the discharge through the pipe. An orificemeter is a cheaper arrangement for measurement of discharge through pipes and its installation requires a smaller length as compared with other flow. The opening in the form of orifice is provided at the centre of the plate. An orifice meter consists of a flat circular plate with a circular hole called orifice with is concentric with the pipe axis. The upstream face of the plate is be leveled at an angle lying between 300 and 450. The plate is clamped between the two pipe flanges with be leveled surface facing downstream. Two pressure tappings are provided one on the upstream side of plate and other on the downstream side of the orifice plate. The pressure difference exists between two sections which, can be measured by connecting a differential manometer to the two pressure taps. The discharge coefficient (Cd) can be calculated using formula: Where C d is coefficient of orifice, a 0 is cross- sectional area of orifice, a 1 is cross-sectional area of pipe, g is the acceleration due to the gravity and ∆h is the difference of head in terms of water. The value of C d , in general, depends on the shape of the orifice, d/D, location of pressure tappings (1) and (2), and the Reynolds number, R e . Since the first three parameters",
+      "procedure": [
+        "Ensure valves of inlet pipe (main valve), Orifice meter pipe line and manometer are closed.",
+        "Check whether the water level in the main tank is sufficient for the suction pipe of pump to be completely immersed.",
+        "The main valve of the pipeline selected for the experimentation is opened.",
+        "The ball valves of the corresponding manometer & Orifice meter are opened.",
+        "Now switch on the pump.",
+        "Adjust the control valve kept at the exit side of the Orifice to a desired flow rate and maintain the flow.",
+        "Wait till the flow attains a steady state.",
+        "Note down the readings of manometer & time for 10cm rise in measuring tank."
+      ],
+      "simulationUrl": "https://fmce-iitk.vlabs.ac.in/exp/cc-cv-cd-of-orifices/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determination of Cc, Cv, Cd of orifices Determination of Cc, Cv, Cd of orifices",
+      "downloadedAt": "2026-12-12T07:57:06.680Z"
     },
     {
       "id": "chemeng-fluid-mechanics-virtual-lab-new__4",
       "name": "Verification of impulse momentum principle",
       "url": "https://fmce-iitk.vlabs.ac.in/exp/impulse-momentum-principle/",
       "extractedTitle": "Verification of impulse momentum principle",
-      "summary": "Verification of impulse momentum principle",
-      "downloadedAt": "2026-12-12T07:26:28.206Z"
+      "aim": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Verification of impulse momentum principle Verification of impulse momentum principle",
+      "theory": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Verification of impulse momentum principle Many problems cannot be easily solved by consideration of energy principle (Bernoulli's equation) alone due to complicated geometry of flow in some situations. Examples of such flows are in pumps, turbines, vanes, pipe bends & enlargements etc. In such cases impulse momentum principle can be conveniently used. It states that the impulse of the force or product of the force and the time increment during which it acts is equal to the change in the momentum of the body i.e. product of the mass of the body on which the force acts and the velocity of the body.",
+      "procedure": [
+        "Note down the relevant dimensions as area of collecting tank and diameter of nozzle.",
+        "When jet is not running, note down the position of upper disc or plate.",
+        "Admit water supply to the nozzle. iv. As the jet strikes the disc, the disc moves upward, now place the weights to bring back the upper disc to its original position.",
+        "At this position find out the discharge and note down the weights placed above the disc.",
+        "The procedure is repeated for different values of flow rate by reducing the water supply in steps."
+      ],
+      "simulationUrl": "https://fmce-iitk.vlabs.ac.in/exp/impulse-momentum-principle/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Verification of impulse momentum principle Verification of impulse momentum principle",
+      "downloadedAt": "2026-12-12T07:57:06.388Z"
     },
     {
       "id": "chemeng-fluid-mechanics-virtual-lab-new__5",
       "name": "To study the characteristics of a centrifugal pump",
       "url": "https://fmce-iitk.vlabs.ac.in/exp/characteristics-of-centrifugal-pump/",
       "extractedTitle": "To determine performance characteristics of centrifugal pump",
-      "summary": "To determine performance characteristics of centrifugal pump",
-      "downloadedAt": "2026-12-12T07:26:28.215Z"
+      "aim": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To determine performance characteristics of centrifugal pump To determine performance characteristics of centrifugal pump",
+      "theory": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To determine performance characteristics of centrifugal pump Centrifugal pump is a roto-dynamic machine that imparts energy to fluid by rotating impeller to increase the pressure of a fluid. These pumps are commonly used to move liquids through a piping system. When the fluid enters the pump impeller along or near to the rotating axis it is accelerated by the impeller, flowing radially outward into a diffuser or volute chamber (casing), from where it exits into the downstream piping system. Centrifugal pumps are used for large discharge through smaller heads. The fluid enters the inlet of the centrifugal pump under atmospheric pressure, and flows into the eye of the impeller. The Centrifugal force exerted on the liquid by the rotating impeller, moves the liquid away from the impeller eye and out along the impeller vanes to their extreme tip where the liquid is then forced against the inside walls of the volute and out through the discharge of the pump.",
+      "procedure": [
+        "Requirements (Instruments, Chemicals & Other) : • Centrifugal pump • Volumetric tank • Stop watch • Pressure gauge • Thermometer • Energy meter • Gate valve"
+      ],
+      "simulationUrl": "https://fmce-iitk.vlabs.ac.in/exp/characteristics-of-centrifugal-pump/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To determine performance characteristics of centrifugal pump To determine performance characteristics of centrifugal pump",
+      "downloadedAt": "2026-12-12T07:57:05.922Z"
     },
     {
       "id": "chemeng-fluid-mechanics-virtual-lab-new__6",
       "name": "Determination of metacentric height",
       "url": "https://fmce-iitk.vlabs.ac.in/exp/determination-of-metacentric-height/",
       "extractedTitle": "Determination of metacentric height",
-      "summary": "Determination of metacentric height To determine determine Metacentric Height of a given body",
-      "downloadedAt": "2026-12-12T07:26:28.203Z"
+      "aim": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determination of metacentric height To determine determine Metacentric Height of a given body",
+      "theory": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determination of metacentric height For a body to be in equilibrium on the liquid surface the two forces gravity force (F g ) and buoyant force (F b ) must lie in the same vertical line. If the point M is above G, the floating body will be in stable equilibrium. If slight angular displacement is given to the floating body in clockwise direction, the center of buoyancy shifts from B to B1 such that the line of action of F b through B1 cuts the axis at M, which is called the meta – center and the distance GM is called the meta-centric height. The buoyant force F b through B1 and weight w through G constitute a couple acting in anti- clockwise direction and thus bringing the floating body in the original position Metacentre is the point, where the line of buoyant force and the perpendicular passing through the centre of gravity intersect. Formula used is: GM = metacentric height in mm, w is the mass of the slider in kg, x is the distance to the movable weight from the central position in mm, W is the mass of the trough and the slider in kg, θ is the angle of inclination",
+      "procedure": [
+        "Make the tank free from dust.",
+        "Fill tank ¾ with clean water and ensure that no foreign particles are there.",
+        "Weigh the ship model to find W.",
+        "Float the ship model in water and ensure that it is in stable equilibrium.",
+        "Apply the known weight (w) at the center of model.",
+        "Give the model a small angular displacement in clockwise direction.",
+        "Measure the distance moved by the weight applied with the help of scale.",
+        "Measure the angle of tilt on the graduated arc",
+        "Repeat the experiment for different weights."
+      ],
+      "simulationUrl": "https://fmce-iitk.vlabs.ac.in/exp/determination-of-metacentric-height/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab Determination of metacentric height To determine determine Metacentric Height of a given body",
+      "downloadedAt": "2026-12-12T07:57:06.097Z"
     },
     {
       "id": "chemeng-fluid-mechanics-virtual-lab-new__7",
       "name": "To find out the pressure drop when a fluid is flowing through a packed bed",
       "url": "https://fmce-iitk.vlabs.ac.in/exp/pressure-drop-packed-bed/",
       "extractedTitle": "To find out the pressure drop when a fluid is flowing through a packed bed",
-      "summary": "To find out the pressure drop when a fluid is flowing through a packed bed",
-      "downloadedAt": "2026-12-12T07:26:28.222Z"
+      "aim": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To find out the pressure drop when a fluid is flowing through a packed bed To find out the pressure drop when a fluid is flowing through a packed bed",
+      "theory": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To find out the pressure drop when a fluid is flowing through a packed bed Fluids are forced to flow through stationary beds of particulate or porous solids in a wide range of particle situations including moisture assimilation by soils, adsorption, ion exchange, and many of the examples noted in the introductory section. Packed beds are used extensively in absorption, distillation and liquid extraction process where large surface area is necessary to provide intimate contact between two phases – gas-liquid or solid-liquid. As the fluid passes through the bed, it does so through empty spaces (Voids) in the bed. The voids form continuous channels through the bed. These channels need not be of same length and diameter. While the flow may be laminar through some channels, it may be turbulent in other channels. The resistance due to friction per unit length of the bed can be the sum of two terms: 1. Viscous drag force which is proportional to the first power of fluid velocity, V. & 2. Inertial force which is proportional to the square of the fluid velocity, V. Since V, velocity in the channel is difficult to estimate, V is substituted by Vo, the Velocity through the empty cross section of the column. Vo is related to V by the expression Vo = ϵ V where ϵ is the bed void age or porosity. The total surface area of the particles in the bed which come in contact with the fluid is a function of specific surface of the particle and its sphericity and the voids in the bed. Taking all these facts into considerations ERGUNS EQUATION has been derived to estimate the pressure drop for flow of fluid through a packed bed. {",
+      "procedure": [
+        "The motor is started and water is pumped into the arrangement. The bypass may be used for better control of flow.",
+        "The rate of flow in the tower can be controlled by a valve in the inlet pipe.",
+        "The inlet valve is maintained in such a way that level of water in manometric tubes are equal.",
+        "The water is allowed to flow through the packing in the tower. All the air pockets in the tower and in the manometer are removed.",
+        "The distance between the pressure taps is noted as height of the tower(L).",
+        "The outlet valve is opened.",
+        "Time taken to collect the water is noted.",
+        "The flow rate is calculated from the volume of water collected."
+      ],
+      "simulationUrl": "https://fmce-iitk.vlabs.ac.in/exp/pressure-drop-packed-bed/simulation/index.html",
+      "summary": "Chemical Engineering Fluid Mechanics (Chemical Engineering) Lab To find out the pressure drop when a fluid is flowing through a packed bed To find out the pressure drop when a fluid is flowing through a packed bed",
+      "downloadedAt": "2026-12-12T07:57:07.677Z"
     }
   ]
 }

@@ -8,48 +8,123 @@
       "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient under laminar flow conditions",
       "url": "https://ht-iitb.vlabs.ac.in/exp/laminar-flow/",
       "extractedTitle": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow con",
-      "summary": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow conditions",
-      "downloadedAt": "2026-12-12T07:26:28.420Z"
+      "aim": "Chemical Engineering Heat Transfer Lab To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow conditions To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow conditions.",
+      "theory": "Chemical Engineering Heat Transfer Lab To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow conditions In a heat exchanger, heat is transferred from hot fluid to cold fluid through metal wall, which generally separates these two fluids. Heat transfer through metal wall is always by conduction while on both sides of metal wall it is by convection. Generally, resistance offered to heat transfer by the metal wall is negligible as compared to resistance offered by convection. The wall temperature is always between local temperatures of the two fluids. The actual value depends upon the individual film heat transfer coefficient on either sides. At low Reynolds number (Re < 2100), the flow pattern is laminar and the fluid flows in an ordered manner along generally parallel “Filament like” streams which do not mix. It follows that in this type of flow that the heat transferred to and through the fluid is essentially by conduction. When heat is transferred through resistances in series, the total resistance to heat transfer is the sum of individual resistances in series. Thus, for heat exchanger, one can write, \\begin{equation} \\frac{1}{U_iA_i} = \\frac{1}{h_iA_i} + \\frac{Δx}{KA_{lm}} + \\frac{1}{h_oA_o} \\tag{1} \\end{equation} \\begin{equation} \\frac{1}{U_i} = \\frac{1}{h_i} + \\frac{\\Delta xA_i}{KA_{lm}} + \\frac{A_i}{h_oA_o} \\tag{2} \\end{equation} Once the heat exchanger material and its geometry are fixed, then the metal wall resistance [Δx/KA lm ] becomes constant. Similarly, if the flow rate of cold fluid is fixed and its mean temperature does not differ much for different flow rates of hot fluid, then the resistance",
+      "procedure": [
+        "The components of the experimental set-up will be displayed on the screen. Based on the item displayed as ‘text’ click on the correct component. Hints will be provided for wrong selection. Points will be deducted for the hints provided.",
+        "The components of the experimental set-up will be displayed on the screen. They have to be dragged and dropped at the requisite locations to assemble the experimental set-up. Hints will be provided for wrong selection. Points will be deducted for the hints provided.",
+        "A new screen with the dimensions of the heat exchanger will appear. Based on these, the user should calculate the inside heat transfer area, equivalent diameter of annulus, cross-sectional area of inner tube and annulus respectively. Points will be deducted for the hints provided.",
+        "Click on the C.W. valve to open it fully.",
+        "Click on the glass section valve to open it.",
+        "Move the slider to the first division.",
+        "Click on the Power Button ‘P’ to switch on the pump.",
+        "Click on Power Button ‘H’ to switch on the heater.",
+        "Click on Set Temperature to select the temperature.",
+        "Click on the GREEN Button of the Timer to start and wait for 15 min (900 s) to attain steady state.",
+        "Click on the RED Button to stop the timer when the Timer shows 900 s.",
+        "Click on the Glass Section valve to close it and immediately click on the GREEN Button of the timer to start it."
+      ],
+      "simulationUrl": "https://ht-iitb.vlabs.ac.in/exp/laminar-flow/simulation/index.html",
+      "summary": "Chemical Engineering Heat Transfer Lab To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow conditions To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow conditions.",
+      "downloadedAt": "2026-12-12T07:57:07.009Z"
     },
     {
       "id": "chemeng-heat-transfer-lab-new__2",
       "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient under turbulent flow conditions",
       "url": "https://ht-iitb.vlabs.ac.in/exp/turbulent-flow/",
       "extractedTitle": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow c",
-      "summary": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow conditions",
-      "downloadedAt": "2026-12-12T07:26:28.431Z"
+      "aim": "Chemical Engineering Heat Transfer Lab To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow conditions To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow conditions",
+      "theory": "Chemical Engineering Heat Transfer Lab To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow conditions In a heat exchanger, heat is transferred from hot fluid to cold fluid through metal wall which generally separates these two fluids. Heat transfer through metal wall is always by conduction while on both sides of metal wall it is generally by convection. Generally resistance offered to heat transfer by the metal wall is negligible as compared to resistance offered by convection. The wall temperature is always between local temperatures of the two fluids. The actual value depends upon individual film heat transfer coefficient on either sides. At higher Reynolds number (Re > 10,000), the ordered flow pattern of laminar flow regime is replaced by randomly moving eddies thoroughly mixing the fluid and greatly assisting heat transfer. However, this enhancement of film heat transfer coefficient is accompanied by much higher pressure drop which demands higher pumping power. Thus, although desirable, turbulent flow is usually restricted to fluids of low viscosity. When heat is transferred through resistances in series, the total resistance to heat transfer is the sum of individual resistances in series. Thus, for heat exchanger, one can write, \\begin{equation} \\frac{1}{U_iA_i} = \\frac{1}{h_iA_i} + \\frac{ΔX}{KA_{lm}} + \\frac{1}{h_oA_o} \\tag{1} \\end{equation} \\begin{equation} \\frac{1}{U_i} = \\frac{1}{h_i} + \\frac{ΔXA_i}{KA_{lm}} + \\frac{A_i}{h_oA_o} \\tag{2} \\end{equation} Once the heat exchanger material and its geometry is fixed, then the metal wall resistance [ΔX / K × A lm ] becomes constant. Similarly, if the",
+      "procedure": [
+        "The components of the experimental set-up will be displayed on the screen. Based on the item displayed as ‘text’ click on the correct component. Hints will be provided for wrong selection. Points will be deducted for the hints provided.",
+        "Attempt the Quiz and click NEXT.",
+        "The screen will display the experimental set-up. The user should carefully observe the same.",
+        "The components of the experimental set-up will be displayed on the screen. They have to be dragged and dropped at the requisite locations to assemble the experimental set-up. Hints will be provided for wrong selection. Points will be deducted for the hints provided.",
+        "A new screen will appear prompting to select the dimensions of the heat exchanger. Based on these, the user should calculate the inside heat transfer area, equivalent diameter of annulus, cross-sectional area of inner tube and annulus respectively. Points will be deducted for the hints provided.",
+        "Instructions will be displayed on the right hand side for the actions required from the user.",
+        "Click on the C.W. valve to open it fully.",
+        "Move the slider to the first division.",
+        "Click on the Power Button ‘P’ to switch on the pump.",
+        "Click on Power Button ‘H’ to switch on the heater.",
+        "Click on Set Temperature to select the temperature.",
+        "Click on the GREEN Button of the Timer to start and wait for 15 min (900 s) to attain steady state."
+      ],
+      "simulationUrl": "https://ht-iitb.vlabs.ac.in/exp/turbulent-flow/simulation/index.html",
+      "summary": "Chemical Engineering Heat Transfer Lab To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow conditions To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow conditions",
+      "downloadedAt": "2026-12-12T07:57:06.331Z"
     },
     {
       "id": "chemeng-heat-transfer-lab-new__3",
       "name": "To determine the thermal conductivity of metals and study the effect of temperature",
       "url": "https://ht-iitb.vlabs.ac.in/exp/thermal-conductivity-metals/",
       "extractedTitle": "To determine the thermal conductivity of metals and study the effect of temperature",
-      "summary": "To determine the thermal conductivity of metals and study the effect of temperature",
-      "downloadedAt": "2026-12-12T07:26:28.684Z"
+      "aim": "Chemical Engineering Heat Transfer Lab To determine the thermal conductivity of metals and study the effect of temperature To determine the thermal conductivity of metals and study the effect of temperature",
+      "theory": "Chemical Engineering Heat Transfer Lab To determine the thermal conductivity of metals and study the effect of temperature Thermal conductivity (k) is a material property that quantifies the ability of a substance to conduct heat. It is defined as the amount of heat transferred through a unit thickness of the material per unit time per unit area, for a given temperature gradient. In metals, thermal conductivity is primarily governed by the movement of free electrons, which are highly effective in transferring thermal energy. Metals typically have high thermal conductivities compared to non-metals because of this free electron movement. Thermal conductivity in metals is influenced by temperature. The relationship between temperature and thermal conductivity can be understood as follows: At Low Temperatures: Thermal conductivity generally increases with decreasing temperature. This is because fewer phonons are excited, reducing scattering and allowing electrons to conduct heat more effectively. At Moderate to High Temperatures: Thermal conductivity tends to decrease as temperature rises. This decrease is primarily due to increased phonon-electron interactions and increased scattering of free electrons. At higher temperatures, increased phonon activity disrupts the flow of electrons, reducing thermal conductivity. The temperature dependence of thermal conductivity (kkk) can be expressed approximately as: k(T) = k 0 (1-αT) k(T) = Thermal conductivity at temperature T k 0 = Thermal conductivity at a reference temperature α = Temperature coefficient of thermal conductivity T =Absolute temperature (K) Practical Considerations: Understanding the thermal conductivity of metals",
+      "procedure": [
+        "Allow at least half an hour for steady state conditions to be attained.[Steady state condition is indicated by constant temperatures in the hot oil bath and constant temperature difference in the inlet and outlet temperatures of cooling water.]",
+        "Note down the hot oil bath and cooling water inlet & outlet temperatures. Also note down the flow rate of cooling water by collecting it in a measuring cylinder over a known period of time.",
+        "Repeat 4 & 5 for different hot oil bath temperatures."
+      ],
+      "simulationUrl": "https://ht-iitb.vlabs.ac.in/exp/thermal-conductivity-metals/simulation/index.html",
+      "summary": "Chemical Engineering Heat Transfer Lab To determine the thermal conductivity of metals and study the effect of temperature To determine the thermal conductivity of metals and study the effect of temperature",
+      "downloadedAt": "2026-12-12T07:57:06.496Z"
     },
     {
       "id": "chemeng-heat-transfer-lab-new__4",
       "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger",
       "url": "https://ht-iitb.vlabs.ac.in/exp/shell-tube-heat-exchanger/",
       "extractedTitle": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat e",
-      "summary": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger",
-      "downloadedAt": "2026-12-12T07:26:28.431Z"
+      "aim": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger\"",
+      "theory": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger The shell and tube heat exchanger is a versatile and ubiquitous equipment for heat transfer. They are widely used as oil coolers, power condensers, preheaters in power plants, steam generators in nuclear power plants, in process applications, and in chemical industry. A large cylindrical shell houses a collection (bank) of tubes. Fluid motion occurs both on the shell (external flow) and the tube side (confined or internal flow). A common terminology in heat exchangers is “passes”, Eg. 1-shell pass, 2-tube passes. A pass is the number of times the fluid transverses from one end to another. This is achieved using a 180C bend in direction of flow. Calculations: There are also two commonly used algorithms to solve heat transfer problems in a shell and tube heat exchanger: LMTD method: This is used mainly for the design problem. For the performance problem this needs an iterative solution. ε-NTU method: The effectiveness (ε) and number of transfer units (NTU) can also be used to solve both the problems. Though this method is not as simple as the LMTD method, it can be used to solve both the problems in a non-iterative sequence of steps. Heat exchangers involve transport of heat through multiple resistances, and the local resistance depends on various factors such as the local boundary layer thickness, presence of fouling, and the thermal conductivity of the wall that separates the shell-side fluid from the tube-side fluid. A macroscopic heat balance across the heat exchanger leads to the definition of an",
+      "procedure": [
+        "Connect 15 ampere and 5 ampere plug pins to stable 230 V A.C. supply. Care should be taken to connect these two pins in different phases of the power supply.",
+        "Connect the suction line of cold fluid circulation pump to cold water supply line. Adjust the cooling water flow rate to its maximum possible rate through the heat exchanger in order to make the cooling water side resistance to heat transfer negligible. Keep this flow rate of cooling water constant throughout the experiment.",
+        "Switch on the heater of the hot fluid tank.",
+        "Adjust the flow rate of hot fluid through the heat exchanger by adjusting the speed of hot fluid circulation pump. Initially adjust the flow rate of hot fluid to about 5 - 6 cm3/s through the heat exchanger. Measure the flow rate by noting the time required for the hot fluid to attain the prescribed height in the glass section.",
+        "Note down the inlet and outlet temperatures of hot as well as cold fluid indicated by digital thermometers on the control panel after steady state is reached.",
+        "Repeat steps 5 and 6 for at least six different flow rates of hot fluid."
+      ],
+      "simulationUrl": "https://ht-iitb.vlabs.ac.in/exp/shell-tube-heat-exchanger/simulation/index.html",
+      "summary": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger\"",
+      "downloadedAt": "2026-12-12T07:57:06.810Z"
     },
     {
       "id": "chemeng-heat-transfer-lab-new__5",
       "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger",
       "url": "https://ht-iitb.vlabs.ac.in/exp/plate-heat-exchanger/",
       "extractedTitle": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchange",
-      "summary": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger",
-      "downloadedAt": "2026-12-12T07:26:28.708Z"
+      "aim": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger.",
+      "theory": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger The Plate Heat Exchanger consists of a stack of cold pressed, corrugated metal plates clamped together in a frame. The fluids are spread out over the plates and thus exposed to a much larger surface area. This makes plate heat exchanger more advantageous compared to the conventional heat exchanger. The gap between two plates varies from 2 - 5 mm. Each plate has four corner ports which, in pairs, provide access to the flow passages on either side of the plate. The frame consists of an upper and lower carrying bar that supports and aligns the plates and two covers (pressure plates- one fixed and the other movable) that compress the corrugated plates. All wetted parts are accessible for inspection by removing the clamping bolts and rolling back the movable cover. Sealing of the gap between two plates is accomplished by means of elastomeric gaskets (made of Nitrile rubber, EPDM, butyl rubber, PTFE etc.) which direct the two streams exchanging heat into their proper flow paths. The gaskets are usually designed with a double seal to prevent intermixing of fluids. The fluid flow between the successive pairs of plates in countercurrent/co-current mode. Successive plates are assembled with their patterns pointing in opposite directions, thereby producing a complex three dimensional flow passage of almost constant cross-sectional flow area. The corrugations increase the plate rigidity, increase the effective surface area and promote turbulence. The smaller hydraulic diameter of the flow path provides efficiencies of up to",
+      "procedure": [
+        "Connect 15 ampere and 5 ampere plug pins to stable 230 V A.C. supply. Care should be taken to connect these two pins in different phases of the power supply.",
+        "Connect the suction line of cold fluid circulation pump to cold water supply line. Adjust the cooling water flow rate to its maximum possible rate through the heat exchanger in order to make the cooling water side resistance to heat transfer negligible. Keep this flow rate of cooling water constant throughout the experiment.",
+        "Switch on the heater of the hot fluid tank.",
+        "Adjust the flow rate of hot fluid through the heat exchanger by adjusting the speed of hot fluid circulation pump. Initially adjust the flow rate of hot fluid to about 5 - 6 cm3/s through the heat exchanger. Measure the flow rate by noting the time required for the hot fluid to attain the prescribed height in the glass section.",
+        "Note down the inlet and outlet temperatures of hot as well as cold fluid indicated by digital thermometers on the control panel after steady state is reached.",
+        "Repeat steps 5 and 6 for at least six different flow rates of hot fluid."
+      ],
+      "simulationUrl": "https://ht-iitb.vlabs.ac.in/exp/plate-heat-exchanger/simulation/index.html",
+      "summary": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger.",
+      "downloadedAt": "2026-12-12T07:57:06.622Z"
     },
     {
       "id": "chemeng-heat-transfer-lab-new__6",
       "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell &amp; Tube heat exchanger",
       "url": "https://ht-iitb.vlabs.ac.in/exp/shell-tube-heat-exchanger/",
       "extractedTitle": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat e",
-      "summary": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger",
-      "downloadedAt": "2026-12-12T07:26:28.431Z"
+      "aim": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger\"",
+      "theory": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger The shell and tube heat exchanger is a versatile and ubiquitous equipment for heat transfer. They are widely used as oil coolers, power condensers, preheaters in power plants, steam generators in nuclear power plants, in process applications, and in chemical industry. A large cylindrical shell houses a collection (bank) of tubes. Fluid motion occurs both on the shell (external flow) and the tube side (confined or internal flow). A common terminology in heat exchangers is “passes”, Eg. 1-shell pass, 2-tube passes. A pass is the number of times the fluid transverses from one end to another. This is achieved using a 180C bend in direction of flow. Calculations: There are also two commonly used algorithms to solve heat transfer problems in a shell and tube heat exchanger: LMTD method: This is used mainly for the design problem. For the performance problem this needs an iterative solution. ε-NTU method: The effectiveness (ε) and number of transfer units (NTU) can also be used to solve both the problems. Though this method is not as simple as the LMTD method, it can be used to solve both the problems in a non-iterative sequence of steps. Heat exchangers involve transport of heat through multiple resistances, and the local resistance depends on various factors such as the local boundary layer thickness, presence of fouling, and the thermal conductivity of the wall that separates the shell-side fluid from the tube-side fluid. A macroscopic heat balance across the heat exchanger leads to the definition of an",
+      "procedure": [
+        "Connect 15 ampere and 5 ampere plug pins to stable 230 V A.C. supply. Care should be taken to connect these two pins in different phases of the power supply.",
+        "Connect the suction line of cold fluid circulation pump to cold water supply line. Adjust the cooling water flow rate to its maximum possible rate through the heat exchanger in order to make the cooling water side resistance to heat transfer negligible. Keep this flow rate of cooling water constant throughout the experiment.",
+        "Switch on the heater of the hot fluid tank.",
+        "Adjust the flow rate of hot fluid through the heat exchanger by adjusting the speed of hot fluid circulation pump. Initially adjust the flow rate of hot fluid to about 5 - 6 cm3/s through the heat exchanger. Measure the flow rate by noting the time required for the hot fluid to attain the prescribed height in the glass section.",
+        "Note down the inlet and outlet temperatures of hot as well as cold fluid indicated by digital thermometers on the control panel after steady state is reached.",
+        "Repeat steps 5 and 6 for at least six different flow rates of hot fluid."
+      ],
+      "simulationUrl": "https://ht-iitb.vlabs.ac.in/exp/shell-tube-heat-exchanger/simulation/index.html",
+      "summary": "Chemical Engineering Heat Transfer Lab To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger\"",
+      "downloadedAt": "2026-12-12T07:57:06.810Z"
     }
   ]
 }

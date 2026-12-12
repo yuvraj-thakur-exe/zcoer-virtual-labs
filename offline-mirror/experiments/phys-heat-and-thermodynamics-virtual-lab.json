@@ -8,64 +8,182 @@
       "name": "Heat Transfer by Radiation",
       "url": "https://ht-amrt.vlabs.ac.in/exp/heat-transfer-radiation/",
       "extractedTitle": "Heat Transfer by Radiation",
-      "summary": "To compare heat transfer between different material surface and the black body surface by radiation. To find the emissivity of different material surface.",
-      "downloadedAt": "2026-12-12T07:26:42.919Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat Transfer by Radiation Aim of the experiment To compare heat transfer between different material surface and the black body surface by radiation. To find the emissivity of different material surface.",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat Transfer by Radiation In radiation, energy is carried by the electromagnetic waves emitted by every object. In general, radiation is a volumetric phenomenon. This is because the electrons, atoms and molecules of all solids, liquids and gases above absolute zero temperature are in constant motion and hence energy is constantly emitted, absorbed and transmitted throughout the entire volume of the matter. The radiation from a surface is emitted in all possible directions. A body at a temperature above absolute zero emits radiation in all directions over a wide range of wavelength. The amount of radiation from the surface of a body at a given temperature and at a given wavelength depends on the material of the body and nature of its surface. A concept of an idealized surface has been made which are perfect emitter and absorber of radiation. This ideal surface is known as a black body. A black body or ideal radiator is a body that emits and absorbs at any temperature the maximum possible radiation at any given wavelength. A black body has the following features At a specified temperature and wavelength a black body emits more radiation energy than the real one. It absorbs all incident radiation regardless of wavelength and direction It emits radiation energy uniformly in all direction. That is black body is a diffuse emitter the term \"diffuse\" means independent of direction. Depending on type of surface, the reflected radiation is specular or diffuse. A smooth and polished surface is more specular while the rough surface is more diffuse. The fraction of incident energy absorbed by the surface is called the",
+      "procedure": [
+        "Choose material - This can be used to select the specimen plate.",
+        "Diameter of the specimen - Used to vary the diameter of the specimen in centimeter.",
+        "Thickness of the specimen - Used to change the thickness of the specimen in centimeter.",
+        "Chamber temperature - This is used to change the temperature in the evacuated chamber in degree Celsius.",
+        "From the Choose Material drop-down menu, select the material whose emissivity is to be determined (e.g., Brass).",
+        "Adjust the Diameter of the Plates slider to set the required diameter of the plates.",
+        "Adjust the Thickness of the Plates slider to set the required thickness of the plates.",
+        "Set the desired Chamber Temperature (°C) using the Chamber Temperature slider.",
+        "Use the BP (Black Plate) Selector Switch to select the Black Plate . Rotate the BP Knob to set the desired voltage and note the corresponding current displayed on the meter.",
+        "Change the BP Selector Switch to the Test Plate position. Adjust the TP Knob until the same voltage as that applied to the Black Plate is obtained. Ensure that both the Black Plate and the Test Plate are maintained at the same applied voltage before proceeding with the experiment.",
+        "Click the POWER ON button to switch on the emissivity measurement apparatus.",
+        "After the apparatus is powered on, the Show Result checkbox becomes active. Keep it unchecked while performing the experiment. It can be selected after completing the experiment to verify the calculated result."
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat Transfer by Radiation Aim of the experiment To compare heat transfer between different material surface and the black body surface by radiation. To find the emissivity of different material surface.",
+      "downloadedAt": "2026-12-12T07:57:21.491Z"
     },
     {
       "id": "phys-heat-and-thermodynamics-virtual-lab__2",
       "name": "Heat transfer by Conduction",
       "url": "https://ht-amrt.vlabs.ac.in/exp/heat-transfer-conduction/",
       "extractedTitle": "Heat transfer by Conduction",
-      "summary": "To find the thermal conductivity of a material by the two slabs guarded hot plate method. To find the thermal resistance of the sample.",
-      "downloadedAt": "2026-12-12T07:26:43.184Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat transfer by Conduction Aim of the experiment To find the thermal conductivity of a material by the two slabs guarded hot plate method. To find the thermal resistance of the sample.",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat transfer by Conduction The theory of heat transfer seeks to predict the energy transfer that may take place between material bodies as a result of temperature difference. This energy transfer is defined as heat. The three modes by which heat can be transferred from one place to another are conduction, convection and radiation. In conduction, heat is carried by means of collisions between rapidly moving molecules closer to the hot end of a body of matter and the slower molecules closer to the cold end. Some of the kinetic energy of the fast molecules passes to the slow molecules, and as a result of successive collisions, heat flows through the body of matter from the hot end to the cold end. Solids, liquids, and gases all conduct heat. Conduction is poorest in gases because their molecules are relatively far apart and so interact less frequently than in solids and liquids. Metals are the best conductors of heat because some of their electrons are able to move about relatively freely and can interact frequently by collisions. Without the guard heater, cooler air surrounding the edge of the main heater would be heated by conduction and convection. Thus some of the heat supplied to the main heater would be carried away by the surrounding air. With the guard heater in place and adjusted to the same temperature as the main heater, the air in the gap between is maintained at the temperature of the main heater, so no heat is lost at the edge of the main heater. All heat lost from the main heater must flow into the test slabs. Figure 2:Heat conducted through a slab Consider one dimensional heat conduction (Fig 2). The",
+      "procedure": [
+        "Choose the material from combo box.",
+        "Using the sliders, fix a particular diameter for the portion of the test slab in contact with the main heater, and a thickness for the entire slab.",
+        "Adjust the cold water temperature using the slider.",
+        "Click the Power On switch to power the unit on.",
+        "After a steady state is reached (20 minutes in the timer), use the temperature indicator to read and note down T 1 , T 2 , T 3 , T 4 , T 5 , T 6 , T 7 and T 8 .",
+        "Using the work sheet and the equations from the theory page, calculate the thermal conductivity of the test slab. Note: since the main heater is in contact with a test slab on both sides, the area A in equation"
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat transfer by Conduction Aim of the experiment To find the thermal conductivity of a material by the two slabs guarded hot plate method. To find the thermal resistance of the sample.",
+      "downloadedAt": "2026-12-12T07:57:22.236Z"
     },
     {
       "id": "phys-heat-and-thermodynamics-virtual-lab__3",
       "name": "Heat Transfer by Natural Convection",
       "url": "https://ht-amrt.vlabs.ac.in/exp/heat-transfer-natural-convection/",
       "extractedTitle": "Heat Transfer by Natural Convection",
-      "summary": "Heat Transfer by Natural Convection To determine the overall heat transfer coefficient at the surface of a given vertical metal cylinder by the natural convection method. To determine the value of Nusselt number.",
-      "downloadedAt": "2026-12-12T07:26:42.940Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat Transfer by Natural Convection Aim of the experiment To determine the overall heat transfer coefficient at the surface of a given vertical metal cylinder by the natural convection method. To determine the value of Nusselt number.",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat Transfer by Natural Convection Heat transfer theory seeks to predict the energy transfer that takes place between material bodies as a result of temperature difference. This energy transfer is defined as heat. The three modes by which heat can be transferred from one place to another are conduction, convection and radiation. It is well known that a hot plate of metal will cool faster when placed in front of a fan than when placed in still air. With the fan, we say that the heat is convected away, and we call the process convection heat transfer. Convection involves the transfer of heat by motion and mixing of a fluid. Forced convection happens when the fluid is kept in motion by an external means, such as a turbine or a fan. Some examples of forced convection are stirring a mixture of ice and water, blowing on the surface of coffee in a cup, orienting a car radiator to face airflow, etc. Convection is called natural convection when motion and mixing of fluid is caused by density variation resulting from temperature differences within the fluid. The density of fluid near the hot surface is less than that of the colder fluid away from the heated surface, and gravity creates a buoyant force which lifts the heated fluid upward. In the case of conduction through a solid of area A and thickness L, heat flow is given by Q t = k A Δ T L . . . . . . . . . . . . . ( 1 ) \\frac{Q}{t}=\\frac{kA\\Delta T}{L}.............(1) t Q ​ = L k A Δ T ​ ............. ( 1 ) Where Δ T \\Delta T Δ T is the temperature difference across the thickness L, and k is the thermal conductivity of the object. In the case of convection, the heat flow",
+      "procedure": [
+        "Figure 1: Description of the figure",
+        "Power input to the heater,",
+        "Q t = V × I = . . . . . . . . . . . . W \\frac{Q}{t}=V\\times I = ............W t Q ​ = V × I = ............ W",
+        "Area of heat transfer, A = π × d × L = . . . . . . . . . . . . . m 2 A=\\pi \\times d\\times L= .............m^{2} A = π × d × L = ............. m 2",
+        "Δ T \\Delta T Δ T =Average temperature of the tube - Average temperature of the air",
+        "Δ T = ( T 2 + T 3 + T 4 + T 5 ) 4 − ( T 1 + T 6 ) 2 = . . . . . . . . . 0 C \\Delta T=\\frac{(T_{2}+T_{3}+T_{4}+T_{5})}{4}-\\frac{(T_{1}+T_{6})}{2}=......... ^{0}C Δ T = 4 ( T 2 ​ + T 3 ​ + T 4 ​ + T 5 ​ ) ​ − 2 ( T 1 ​ + T 6 ​ ) ​ = ........ . 0 C",
+        "We hav Q / t = V × I Q/t=V\\times I Q / t = V × I , and by definition",
+        "h = V I A Δ T = . . . . . . . . . W m − 2 K − 1 h=\\frac{VI}{A\\Delta T}= .........Wm^{-2}K^{-1} h = A Δ T V I ​ = ......... W m − 2 K − 1",
+        "N = h L k = . . . . . . . . . . . . . . N=\\frac{hL}{k}= .............. N = k h L ​ = ..............",
+        "Where k = 0.024 Wm -1 K -1 is the thermal conductivity of air, and L is the length of the cylinder, set by the slider (be sure to convert cm to meters)."
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab Heat Transfer by Natural Convection Aim of the experiment To determine the overall heat transfer coefficient at the surface of a given vertical metal cylinder by the natural convection method. To determine the value of Nusselt number.",
+      "downloadedAt": "2026-12-12T07:57:21.743Z"
     },
     {
       "id": "phys-heat-and-thermodynamics-virtual-lab__4",
       "name": "The Study of Phase Change",
       "url": "https://ht-amrt.vlabs.ac.in/exp/study-phase-change/",
       "extractedTitle": "The Study of Phase Change",
-      "summary": "To study the phase change of a substance from liquid to solid by plotting the cooling curve. To determine the melting point of the given substance and to find out the transition time.",
-      "downloadedAt": "2026-12-12T07:26:42.961Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab The Study of Phase Change Aim of the experiment To study the phase change of a substance from liquid to solid by plotting the cooling curve. To determine the melting point of the given substance and to find out the transition time.",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab The Study of Phase Change The term phase change—also known as change of state—refers to the transformation of a substance from one physical state (solid, liquid, or gas) to another. This process always involves the transfer of heat energy, but interestingly, the temperature of the substance remains constant during the transition. When a solid is heated, the supplied thermal energy increases the kinetic energy of its molecules, raising its temperature. However, at the melting point, additional heat energy is no longer used to increase kinetic energy. Instead, it is used to partially overcome the cohesive forces between molecules, enabling the transition from solid to liquid. A similar mechanism occurs when a liquid transitions to a gas during vaporization, requiring energy to overcome intermolecular attractions. During a phase change, the temperature of the substance remains constant because the energy supplied is entirely used for altering the molecular arrangement—not for increasing molecular motion. As a result, there is no rise in temperature until the entire substance has completed the phase transition. The amount of heat energy absorbed or released during a phase change at constant temperature is referred to as the latent heat. When this energy is measured per unit mass of the substance, it is known as the specific latent heat. The specific temperature at which a phase change occurs—such as the melting point (solid to liquid) or boiling point (liquid to gas)—is characteristic of the substance and remains constant during the transition. The process, phase transition is governed by Newton's law of cooling, which",
+      "procedure": [
+        "The cooling region PQ for the liquid",
+        "QR for the phase change",
+        "RS for the solid The temperature corresponding to the horizontal region QR of the cooling curve gives the transition temperature. The time for phase change is noted from the graph. It is given by the interval for the horizontal region QR of the graph. The rate of cooling r = d T / d t r=dT/dt r = d T / d t in the region RS is also calculated.",
+        "From the combo box Select Substance select the desired sample.",
+        "The mass of the substance can be varied by using the slider Mass of the substance .",
+        "The temperature of the surrounding can be selected by using the slider Surrounding Temperature .",
+        "The mass, radius and thickness of the boiling tube can be varied by using the sliders given under the heading Boiling tube .",
+        "The experiment can be started by clicking on the Start the Experiment button.",
+        "Then the sample in the boiling tube begins to melt.",
+        "The temperature of the sample can be noted from the digital thermometer given in the simulator.",
+        "Also time can be noted from the stop-watch given in the simulator.",
+        "The time-temperature observation is also plotted there."
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab The Study of Phase Change Aim of the experiment To study the phase change of a substance from liquid to solid by plotting the cooling curve. To determine the melting point of the given substance and to find out the transition time.",
+      "downloadedAt": "2026-12-12T07:57:22.018Z"
     },
     {
       "id": "phys-heat-and-thermodynamics-virtual-lab__5",
       "name": "Black Body Radiation: Determination of Stefan's Constant",
       "url": "https://ht-amrt.vlabs.ac.in/exp/black-body-radiation-stefans/",
       "extractedTitle": "Black Body Radiation: Determination of Stefan's Constant",
-      "summary": "Black Body Radiation: Determination of Stefan's Constant Determination of Stefan- Boltzmann constant ( σ ) (\\sigma) ( σ ) .",
-      "downloadedAt": "2026-12-12T07:26:43.236Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab Black Body Radiation: Determination of Stefan's Constant Aim of the experiment Determination of Stefan- Boltzmann constant ( σ ) (\\sigma) ( σ ) .",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab Black Body Radiation: Determination of Stefan's Constant A black body is an ideal body which absorbs or emits all types of electromagnetic radiation. The term “black body\" was first coined by the German physicist Kirchhoff during 1860. Black body radiation is the type of electromagnetic radiation emitted by a black body at constant temperature. The spectrum of this radiation is specific and its intensity depends only on the temperature of the black body. It was the study of this phenomenon which led to a new branch of physics called Quantum mechanics. Josef Stefan Ludwig Boltzmann According to Stefan-Boltzmann law (formulated by the Austrian physicists, Stefan and Boltzmann), energy radiated per unit area per unit time by a body is given by, R = ε σ T 4 . . . . . . . . . . . . . . . . . ( 1 ) R=\\varepsilon \\sigma T^{4}.................(1) R = ε σ T 4 ................. ( 1 ) Where R R R = energy radiated per area per time, ε \\varepsilon ε = emissivity of the material of the body, σ \\sigma σ = Stefan's constant = 5.67 × 1 0 − 8 W m − 2 K − 4 5.67\\times 10^{-8}Wm^{-2}K^{-4} 5.67 × 1 0 − 8 W m − 2 K − 4 , and T T T is the temperature in Kelvin scale. For an ideal black body, emissivity ε = 1 \\varepsilon =1 ε = 1 , and equation (1) becomes, R = σ T 4 . . . . . . . . . . . . . . . . . . . . ( 2 ) R=\\sigma T^{4}....................(2) R = σ T 4 .................... ( 2 ) Figure 1: The block diagram of experimental set up to study the blackbody radiation This setup uses a copper disc as an approximation to the black body disc which absorbs radiation from the metallic hemisphere as shown in fig (1). Let T d and T h is the",
+      "procedure": [
+        "Remove the disc from the bottom of the hemisphere and switch on the heater and allow the water to flow through it.",
+        "Allow the hemisphere to reach the steady state and note down the temperature T 1 , T 2 , T 3 .",
+        "Fit the disc (black body) at the bottom of the hemisphere and note down its rise in temperature with respect to time till steady state is reached.",
+        "A graph is plotted with temperature of disc along Y-axis and time along X-axis as shown.",
+        "Find out the slope dT/dt from the graph.",
+        "Choose desirable values of water temperature, surrounding temperature, mass and radius of the disc using the sliders.",
+        "Click the \"Power ON\" button and wait till T 1 , T 2 ,T 3 reach steady state. Note down its values.",
+        "Putting T 4 button, click \"Fit the disc'' option.",
+        "Note down T 4 at different intervals of time till it reaches steady state.",
+        "Plot Temperature-Time graph and determine its slope d T d t \\frac{dT}{dt} d t d T ​ .",
+        "Determine Stefan's constant σ \\sigma σ using the given formula."
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab Black Body Radiation: Determination of Stefan's Constant Aim of the experiment Determination of Stefan- Boltzmann constant ( σ ) (\\sigma) ( σ ) .",
+      "downloadedAt": "2026-12-12T07:57:21.523Z"
     },
     {
       "id": "phys-heat-and-thermodynamics-virtual-lab__6",
       "name": "Newton's Law of Cooling",
       "url": "https://ht-amrt.vlabs.ac.in/exp/newtons-law-cooling/",
       "extractedTitle": "Newton's Law of Cooling",
-      "summary": "The aim of the experiment is to verify Newton's Law of Cooling of different materials and different liquids.",
-      "downloadedAt": "2026-12-12T07:26:43.464Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab Newton's Law of Cooling Aim of the experiment The aim of the experiment is to verify Newton's Law of Cooling of different materials and different liquids. To draw the cooling curve.",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab Newton's Law of Cooling Temperature difference in any situation results from energy flow into a system or energy flow from a system to surroundings. The former leads to heating, whereas latter leads to cooling of an object. Newton's Law of Cooling states that the rate of temperature of the body is proportional to the difference between the temperature of the body and that of the surrounding medium. This statement leads to the classic equation of exponential decline over time which can be applied to many phenomena in science and engineering, including the discharge of a capacitor and the decay in radioactivity. Newton's Law of Cooling is useful for studying water heating because it can tell us how fast the hot water in pipes cools off. A practical application is that it can tell us how fast a water heater cools down if you turn off the breaker when you go on vacation. Suppose that a body with initial temperature T 1 °C, is allowed to cool in air which is maintained at a constant temperature T 2 °C. Let the temperature of the body be T°C at time t. Then by Newton's Law of Cooling, d T d t = − l ( T − T 2 ) . . . . . . . . . . . . . . . . ( 1 ) \\frac{dT}{dt}=-l(T-T_{2})................(1) d t d T ​ = − l ( T − T 2 ​ ) ................ ( 1 ) Where k is a positive proportionality constant. Since the temperature of the body is higher than the temperature of the surroundings then T-T 2 is positive. Also the temperature of the body is decreasing i.e. it is cooling down and rate of change of temperature is negative. d T d t < 0 \\frac{dT}{dt}\\lt 0 d t d T ​ < 0 The constant k k k depends upon the surface properties of the",
+      "procedure": [
+        "Experimental setup",
+        "Experimental set up that the user can see on the simulator",
+        "The simulator consists of three regions:",
+        "The graph is shown below. The next is the reset button. It resets the simulator to its default values. Example :",
+        "The user can repeat the experiment to change the material, liquid and temperature T H from the \"Variables\" section in the simulator.",
+        "In the measurement menu the user can view the measured temperature reading and the time for cooling.",
+        "Slop d T / d t dT/dt d T / d t = .......................",
+        "Newton's Law of Cooling is verified."
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab Newton's Law of Cooling Aim of the experiment The aim of the experiment is to verify Newton's Law of Cooling of different materials and different liquids. To draw the cooling curve.",
+      "downloadedAt": "2026-12-12T07:57:21.528Z"
     },
     {
       "id": "phys-heat-and-thermodynamics-virtual-lab__7",
       "name": "Thermo Couple-Seebeck Effect",
       "url": "https://ht-amrt.vlabs.ac.in/exp/thermo-couple-seebeck-effect/",
       "extractedTitle": "Thermocouple-Seebeck Effect",
-      "summary": "To verify the relation between thermo emf of a thermocouple and temperature difference between two hot junctions.",
-      "downloadedAt": "2026-12-12T07:26:42.963Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab Thermocouple-Seebeck Effect Aim of the experiment To verify the relation between thermo emf of a thermocouple and temperature difference between two hot junctions.",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab Thermocouple-Seebeck Effect The conversion of temperature difference to electric current and vice-versa is termed as thermoelectric effect. In 1821, Thomas Johann Seebeck discovered that a circuit made of two dissimilar metals, when subjected to a temperature difference at their junctions, could cause a nearby compass needle to deflect. He realized that an electric current was induced in the circuit, which, according to Ampère's law, produced a magnetic field that deflected the magnet. This phenomenon demonstrated that a temperature difference can generate an electric potential (voltage), which in turn can drive an electric current in a closed circuit. This effect is now known as the Seebeck effect, a fundamental component of the thermoelectric effect. To measure this voltage, one must use a second conductor material which generates a different voltage under the same temperature gradient. Otherwise, if the same material is used for measurement, the voltage generated by the measuring conductor would simply cancel that of the first conductor. The voltage difference generated by the two materials can then be measured and related to the corresponding temperature gradient. It is thus clear that, based on Seebeck's principle; thermocouples can only measure temperature differences and need a known reference temperature to yield the absolute readings. The principle behind it states that V = a ( T h − T c ) V=a(T_{h}-T_{c}) V = a ( T h ​ − T c ​ ) V- Voltage difference between two dissimilar metals a- Seebeck coefficient T h - T c - Temperature difference between hot and cold junctions There are three major effects involved in",
+      "procedure": [
+        "The user has to select the type of thermocouple from the 'Choose ThermoCouple Type' combo box.",
+        "Adjust the temperature slider to a specific temperature.",
+        "The emf generated can be viewed through the voltmeter.",
+        "The temperature versus emf graph can be analyzed.",
+        "Choose ThermoCouple Type : The user can select different kinds of thermocouple with this combo box.",
+        "Hot Temperature Slider : This slider is used to change the temperature of the hot junction.",
+        "Reference Temperature Slide r: This slider is used to change the reference temperature."
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab Thermocouple-Seebeck Effect Aim of the experiment To verify the relation between thermo emf of a thermocouple and temperature difference between two hot junctions.",
+      "downloadedAt": "2026-12-12T07:57:21.831Z"
     },
     {
       "id": "phys-heat-and-thermodynamics-virtual-lab__8",
       "name": "Lee's Disc Apparatus",
       "url": "https://ht-amrt.vlabs.ac.in/exp/lees-disc-apparatus/",
       "extractedTitle": "Lee's Disc Apparatus",
-      "summary": "To determine the coefficient of thermal conductivity of a bad conductor using Lee's disc apparatus.",
-      "downloadedAt": "2026-12-12T07:26:42.960Z"
+      "aim": "Physical Sciences Heat and Thermodynamics Virtual Lab Lee's Disc Apparatus Aim of the experiment To determine the coefficient of thermal conductivity of a bad conductor using Lee's disc apparatus.",
+      "theory": "Physical Sciences Heat and Thermodynamics Virtual Lab Lee's Disc Apparatus The Lee’s Disc experiment determines an approximate value for the thermal conductivity k of a poor conductor like glass, cardboard, etc. The procedure is to place a disc made of the poor conductor, radius r and thickness x , between a steam chamber and two good conductivity metal discs (of the same metal) and allow the setup to come to equilibrium, so that the heat lost by the lower disc to convection is the same as the heat flow through the poorly conducting disc. The upper disc temperature T 2 and the lower disc temperature T 1 are recorded. The poor conductor is removed and the lower metal disc is allowed to heat up to the upper disc temperature T 2 . Finally, the steam chamber and upper disc are removed and replaced by a disc made of a good insulator. The metal disc is then allowed to cool through T 1 < T 2 and toward room temperature T 0 . The temperature of the metal disc is recorded as it cools so a cooling curve can be plotted. Then the slope s 1 = ΔT⁄Δt of the cooling curve is measured graphically where the curve passes through temperature T 1 . Figure 1: Arrangement of conductor and disc in the Lee's Disc experiment At the steady state, rate of heat transfer (H) by conduction is given by; H = k A [ T 2 − T 1 x ] H = kA \\left[ \\frac{T_2 - T_1}{x} \\right] H = k A [ x T 2 ​ − T 1 ​ ​ ] k – Thermal conductivity of the sample A – Cross-sectional area T 2 - T 1 – Temperature difference across the sample x – Thickness of the bad conductor (see figure 1) The sample is an insulator. It is in the form of a thin disc with large cross-sectional area ( A = πr² ) compared to the area exposed at the",
+      "procedure": [
+        "Select the disc material from the drop-down combo box.",
+        "Adjust the disc's mass, height, and radius using the sliders.",
+        "Select the insulator from the drop-down combo box.",
+        "Adjust the thickness of the insulator.",
+        "Place the insulator by clicking the 'Place Insulator' button.",
+        "After placing the insulator, start the steamer by clicking the 'Start Steam' button.",
+        "After some time, the heat chamber temperature ( T 1 ) and the Lee's disc temperature ( T 2 ) will become steady.",
+        "Remove the object from the Lee's disc by clicking the 'Remove Insulator' button (the 'Place Insulator' button changes to 'Remove Insulator' after step 5).",
+        "When T 2 rises to 10°C above the steady temperature, stop the heater using the 'Stop Steam' button.",
+        "The temperature at the Lee's disc will start to drop. Start the stopwatch and note the temperature at T 2 from 5°C above to 5°C below the steady temperature at 30-second intervals. Plot a graph using these points to find dT/dt and calculate the k value.",
+        "Click on the 'Show Graph' checkbox to view the graph.",
+        "Determine the mean thickness of the metal disc and bad conductor using a screw gauge."
+      ],
+      "simulationUrl": "https://ht-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Heat and Thermodynamics Virtual Lab Lee's Disc Apparatus Aim of the experiment To determine the coefficient of thermal conductivity of a bad conductor using Lee's disc apparatus.",
+      "downloadedAt": "2026-12-12T07:57:21.596Z"
     }
   ]
 }

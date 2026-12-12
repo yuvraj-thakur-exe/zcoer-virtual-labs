@@ -8,64 +8,193 @@
       "name": "Virtual experiments to study characteristics of plant cells and genomes",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/plant-cells-genomes/",
       "extractedTitle": "Virtual experiments to study characteristics of plant cells and genomes",
-      "summary": "Virtual experiments to study characteristics of plant cells and genomes Part A: To study characteristics of plant cells. Part B: To study characteristics of plant genome.",
-      "downloadedAt": "2026-12-12T07:26:37.725Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Plant Genome Plant Genome Virtual experiments to study characteristics of plant cells and genomes Aim of the experiment Part A: To study characteristics of plant cells. Part B: To study characteristics of plant genome.",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Plant Genome Plant Genome Virtual experiments to study characteristics of plant cells and genomes Microscopic study of leaf cells is a fundamental component of plant biology education. It provides students with hands-on experience in observing biological structures and processes, fostering a deeper appreciation and understanding of plant anatomy and physiology. Anatomy on leaf cells under the microscope can have practical applications in agriculture, forestry, and environmental science. For example, understanding how different plant species or cultivars respond to environmental stress can inform crop breeding and management strategies. Leaf cells are diverse and specialized to perform various functions essential for plant growth, development, and survival. Plant leaf cells are crucial for photosynthesis, gas exchange, water regulation, protection, structural integrity, nutrient storage, production of metabolites, environmental interaction. Their functions assist in the growth, survival, and reproduction of plants. Another unique aspect of leaves is that they support the ecological chain and form an important part of consumption. Leafy vegetable are an important source of nutrition. Some facts about leaf cells: Spinach is rich in vitamins A, C, K, and folate. It also provides minerals like iron, calcium, and magnesium. Spinach is known for its antioxidant properties due to high levels of lutein and zeaxanthin, which promote eye health and reduce the risk of chronic diseases. Cacti have adapted to arid environments by transforming their leaves into spines, which serve to conserve water and protect the",
+      "procedure": [
+        "A healthy leaf",
+        "Single edged Sharp blades",
+        "Fine detail paint brush",
+        "Beaker with distilled water and tap water",
+        "Microscope glass slides",
+        "Blotting paper",
+        "Select a healthy leaf from the plant (e.g. Hibiscus, Petunia)",
+        "Cut the leaf from the selected plant",
+        "Use a single edge blade to cut the leaf transversely around the middle portion. Take a small portion of leaf area between veins and place it in the cork material.",
+        "It's often best to choose a thin part of the leaf, such as the area between veins. Hold the cork material with the inserted leaf portion between your thumb and index finger, such that the blade edge is parallel to the leaf’s longitudinal axis. Make very thin slices",
+        "Using the edge of the blade, transfer these slices that carry the thin leaf section with the help of a brush into watch glass containing water. This helps maintain turgidity and prevents wilting during the observation.",
+        "Use a pair of fine-pointed forceps to transfer the leaf section onto a glass microscope slide."
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/plant-cells-genomes/leaf/simulation/indexleaf.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Plant Genome Plant Genome Virtual experiments to study characteristics of plant cells and genomes Aim of the experiment Part A: To study characteristics of plant cells. Part B: To study characteristics of plant genome.",
+      "downloadedAt": "2026-12-12T07:57:16.720Z"
     },
     {
       "id": "bio-plant-metabolic-engineering-virtual-lab-new__2",
       "name": "Gene isolation and characterisation, gene expression, gene regulation in plants",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/gene-isolation/",
       "extractedTitle": "Gene isolation and characterisation, gene expression, gene regulation in plants",
-      "summary": "Gene isolation and characterisation, gene expression, gene regulation in plants The aim of this experiment is to understand, apply, and analyse the principles of gene isolation, cloning, and characterization in plants through the use of recombinant DNA technology. This includes the identification and isolation of a gene of interest, its insertion into a suitable cloning vector, and the introduction of the recombinant DNA molecule into a host cell for replication and study. The experiment also aims to explain the structural organization of genes such as promoter regions, coding sequences, and untranslated regions and to analyse their roles in ",
-      "downloadedAt": "2026-12-12T07:26:37.452Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene Cloning Method Gene Characterization Gene Expression Gene Regulation Gene Cloning Method Gene Characterization Gene Expression Gene Regulation Gene isolation and characterisation, gene expression, gene regulation in plants Aim of the experiment The aim of this experiment is to understand, apply, and analyse the principles of gene isolation, cloning, and characterization in plants through the use of recombinant DNA technology. This includes the identification and isolation of a gene of interest, its insertion into a suitable cloning vector, and the introduction of the recombinant DNA molecule into a host cell for replication and study. The experiment also aims to explain the structural organization of genes such as promoter regions, coding sequences, and untransl",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene Cloning Method Gene Characterization Gene Expression Gene Regulation Gene Cloning Method Gene Characterization Gene Expression Gene Regulation Gene isolation and characterisation, gene expression, gene regulation in plants What is Gene cloning? Gene cloning can be defined as isolating and amplifying the gene of interest which is achieved by insertion of gene into a bacterium where it can be replicated. Thus, by using Cloning Technology we are constructing a novel DNA molecule by joining DNA sequences from different sources. The product formed through this technology is described as recombinant DNA. The easiest way to explain is by understanding how it is done Isolating the gene of interest (fragment of DNA) This fragment of DNA is inserted into a DNA molecule called a vector. The vector with incorporated gene of interest is called “recombinant vector or molecule” This recombinant vector is introduced into a host cell. The recombinant vector multiplies in the host cell, producing numerous identical copies of the cloned genes. Gene cloning experiment has 4 essential components- Enzymes for cutting & joining the DNA fragments into vector molecules. (to transfer the DNA fragments into the vectors) Cloning vehicles or vectors. DNA fragments i.e. gene libraries. Selection of a clone of transformed cells that have acquired the recombinant chimeric DNA molecule. Before understanding the details of different aspects of gene cloning, examining the significance of gene cloning is important. Let’s start by saying that have you heard the name “Bt Cotton”? As you might know that Bt Cotton is the genes from",
+      "procedure": [
+        "Restriction Enzyme",
+        "Extract the DNA from the organism containing the gene of interest.",
+        "Use specific restriction enzymes (restriction enzyme digestion or PCR) to cut the DNA into fragments, including the desired gene.",
+        "Take a Petri dish containing bacterial plasmids (circular DNA molecules) that will serve as vectors.",
+        "Mix the cut DNA fragments with the plasmids. The gene of interest is inserted into the plasmid using the same restriction enzyme, followed by the enzyme DNA ligase to seal the gaps, forming recombinant DNA.",
+        "The result is a test tube containing recombinant DNA molecules (plasmids carrying the gene of interest).",
+        "Introduce the recombinant plasmids into competent bacterial cells, usually by heat shock or electroporation.",
+        "Plate the transformed bacteria onto a nutrient agar medium. Allow the bacteria to grow and form colonies.",
+        "Identify colonies that contain the gene of interest by one or more methods: - Checking the DNA sequence of the insert - Detecting the protein product encoded by the gene - Using a DNA marker closely linked to the gene of interest"
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/gene-isolation/genecloningmethod/simulation/indexgclm.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene Cloning Method Gene Characterization Gene Expression Gene Regulation Gene Cloning Method Gene Characterization Gene Expression Gene Regulation Gene isolation and characterisation, gene expression, gene regulation in plants Aim of the experiment The aim of this experiment is to understand, apply, and analyse the principles of gene isolation, cloning, and characterization in plants through the use of recombinant DNA technology. This includes the identification and isolation of a gene of interest, its insertion into a suitable cloning vector, and the introduction of th",
+      "downloadedAt": "2026-12-12T07:57:16.973Z"
     },
     {
       "id": "bio-plant-metabolic-engineering-virtual-lab-new__3",
       "name": "Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense expression (in model as well as crop plants)",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/genetic-transformation-techniques/",
       "extractedTitle": "Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense ",
-      "summary": "Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense expression (in model as well as crop plants) The objective of this study is to understand the fundamental principles and practical workflow of Agrobacterium-mediated and gene gunâ€“mediated genetic transformation in plants. It aims to examine how these methods enable gene overexpression and antisense gene silencing for functional genomics. The study further seeks to compare their applicability in model plants .",
-      "downloadedAt": "2026-12-12T07:26:37.471Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Agrobacterium mediated transformation Particle bombardment method Agrobacterium mediated transformation Particle bombardment method Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense expression (in model as well as crop plants) Aim of the experiment The objective of this study is to understand the fundamental principles and practical workflow of Agrobacterium-mediated and gene gunâ€“mediated genetic transformation in plants. It aims to examine how these methods enable gene overexpression and antisense gene silencing for functional genomics. The study further seeks to compare their applicability in model plants .",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Agrobacterium mediated transformation Particle bombardment method Agrobacterium mediated transformation Particle bombardment method Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense expression (in model as well as crop plants) Agrobacterium-mediated transformation is a technique used to introduce new genes into plants. Agrobacterium tumefaciens is a soil bacterium that causes a plant disease known as crown gall. This disease affects plants such as roses, grapes, and others by causing tumour-like growths called galls on the stems or at the crown (the base where the plant meets the soil). The unique feature of Agrobacterium is its ability to naturally insert its DNA into plant cells, earning it the title \"natural plant genetic engineer.\" Agrobacterium transfers a specific piece of DNA, called T-DNA, from its own genome into the plant's DNA. The T-DNA is part of a larger structure called the Ti plasmid, which originally caused tumours in plants. Scientists have modified the Ti plasmid to remove the tumour-causing ability but still allow the T-DNA to transfer into plants. This method has become the preferred way of introducing new genes into plants because it is simpler and less expensive than other techniques, such as direct DNA transfer methods that require costly equipment. Agrobacterium is easy to grow and can be applied directly to plant tissues, making the process more convenient. Unlike direct DNA delivery methods, where DNA is forced into the plant cell's nucleus, the T-DNA from Agrobacterium naturally includes signals that",
+      "procedure": [
+        "LB Medium â€“ For Growing Agrobacterium This medium helps grow the Agrobacterium bacteria.",
+        "5 grams yeast extract (for nutrients)",
+        "10 grams tryptone (a protein source)",
+        "5 grams sodium chloride (common salt)",
+        "Mix everything in 1 liter of distilled water",
+        "Add 50 Âµl of rifampicin (100 mg/ml stock)",
+        "Add 50 Âµl of kanamycin (50 mg/ml stock) These antibiotics help select the right strain of Agrobacterium.",
+        "MS Medium â€“ For Seed Germination This medium is used to grow seeds into small plants.",
+        "4.43 grams MS powder (contains nutrients for plant growth)",
+        "3 grams sucrose (sugar for energy)",
+        "Mix in 1 liter of distilled water",
+        "Add 2.5 grams of gellan gum (to make it gel)"
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/genetic-transformation-techniques/amtransform/simulation/indexamt.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Agrobacterium mediated transformation Particle bombardment method Agrobacterium mediated transformation Particle bombardment method Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense expression (in model as well as crop plants) Aim of the experiment The objective of this study is to understand the fundamental principles and practical workflow of Agrobacterium-mediated and gene gunâ€“mediated genetic transformation in plants. It aims to examine how these methods enable gene overexpression and antisense g",
+      "downloadedAt": "2026-12-12T07:57:16.817Z"
     },
     {
       "id": "bio-plant-metabolic-engineering-virtual-lab-new__4",
       "name": "Genome sequencing in crop plants",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/genome-sequencing/",
       "extractedTitle": "Genome sequencing in crop plants",
-      "summary": "Genome sequencing in crop plants The study of genome sequencing in crop plants enables the understanding of the entire DNA sequence. This provides an opportunity to understand genetic variations. It also serves the purpose of determining how site-specific changes could be done to enhance qualitative as well as quantitative traits in plants.",
-      "downloadedAt": "2026-12-12T07:26:37.482Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Genome sequencing in crop plants Aim of the experiment The study of genome sequencing in crop plants enables the understanding of the entire DNA sequence. This provides an opportunity to understand genetic variations. It also serves the purpose of determining how site-specific changes could be done to enhance qualitative as well as quantitative traits in plants.",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Genome sequencing in crop plants What is genome sequencing? Genome sequencing refers to sequencing the entire genome of an organism. It is the procedure of ascertaining the entire DNA sequence of an organism's genome at a specific moment. This involves determining the exact sequence of nucleotides (adenine [A], cytosine [C], guanine [G], and thymine [T]) in the DNA molecules that make up the genome. It involves sequencing the entire genetic material of an organism, whether it is a bacterium, plant, animal or human. The foundation of all biological existence is the genetic code. Consequently, access to the core DNA sequence, namely the genome, and the encoding of genes within it, has become an essential resource in biology. In some cases, only specific regions of the genome (such as exomes, which contain protein-coding genes) are sequenced. The first plant genome that was sequenced was of Arabidopsis thaliana, was completed and published in Nature on December 14, 2000. Whole-genome sequencing (WGS) is a comprehensive method for analyzing entire genomes. Genomic information has been instrumental in identifying inherited disorders, characterizing the mutations that drive cancer progression, and tracking disease outbreaks. Rapidly dropping sequencing costs and the ability to produce large volumes of data with today’s sequencers make whole-genome sequencing a powerful tool for genomics research [1]. Types of genome sequencing There are multiple methods of genome sequencing. One of the oldest yet most important type of genome or gene sequencing is Sanger sequencing, developed by Sanger and Coulson in",
+      "procedure": [
+        "Sample Preparation DNA Extraction: Isolate high-quality genomic DNA from the sample (e.g., blood, tissue, or bacterial culture). Quality Control (QC): Assess DNA integrity and concentration using spectrophotometry (NanoDrop), fluorometry (Qubit), and electrophoresis (Bioanalyzer).",
+        "Sequencing Loading the Library: Prepare and load the library onto the sequencing platform (e.g., Illumina, PacBio, Oxford Nanopore). Sequencing Run: Generate raw reads using next-generation sequencing (NGS) or third-generation sequencing (long-read sequencing).",
+        "Genome Assembly & Alignment Reference-Based Alignment: Map reads to a reference genome using tools like BWA or Bowtie2. De Novo Assembly (if no reference is available): Assemble the genome using tools like SPAdes (Genome assembly tool https://github.com/ablab/spades ) or Canu (Genome assembly tool https://canu.readthedocs.io/en/latest/index.html ).",
+        "Data Interpretation & Reporting Comparative Genomics: Compare the genome with other species or populations. Functional Analysis: Identify genes and pathways affected by variants. Report Generation: Summarize findings for clinical, research, or industrial applications",
+        "Provides a high-resolution, base-by-base view of the genome",
+        "Captures both large and small variants that might be missed with targeted approaches",
+        "Identifies potential causative variants for further follow-up studies of gene expression and regulation mechanisms",
+        "Delivers large volumes of data in a short amount of time to support assembly of novel genomes"
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/genome-sequencing/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Genome sequencing in crop plants Aim of the experiment The study of genome sequencing in crop plants enables the understanding of the entire DNA sequence. This provides an opportunity to understand genetic variations. It also serves the purpose of determining how site-specific changes could be done to enhance qualitative as well as quantitative traits in plants.",
+      "downloadedAt": "2026-12-12T07:57:17.120Z"
     },
     {
       "id": "bio-plant-metabolic-engineering-virtual-lab-new__5",
       "name": "Gene stacking- Improved trait introduction into local cultivars",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/gene-stacking/",
       "extractedTitle": "Gene Stacking – Improved Trait Introduction in Local Cultivars",
-      "summary": "Gene Stacking – Improved Trait Introduction in Local Cultivars To study and implement the concept of gene stacking in local crop cultivars for better desired phenotypes and traits.",
-      "downloadedAt": "2026-12-12T07:26:37.494Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene Stacking – Improved Trait Introduction in Local Cultivars Aim of the experiment To study and implement the concept of gene stacking in local crop cultivars for better desired phenotypes and traits.",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene Stacking – Improved Trait Introduction in Local Cultivars What is Gene Stacking? Gene stacking refers to the process of introducing multiple genes into a plant to express several desirable traits simultaneously. It involves introducing multiple transgenes (genes transferred from one organism to another) into a plant, creating a \"stacked\" or \"pyramided\" trait [1]. Hence, it is also known as gene pyramiding. It can be done via conventional breeding, genetic engineering , or newer techniques like CRISPR/Cas9 . The combined traits resulting from this process are called stacked traits. A biotech crop variety that bears stacked traits is called a biotech stack or simply stack. An example of a stack is a plant transformed with two or more genes that code for Bacillus thuringiensis (Bt) proteins having different modes of action. It is a hybrid plant expressing both insect resistance and herbicide tolerance genes derived from two parent plants [1]. In general, the choice of the best method varies according to the species of interest and the availability of genetic constructions and pre-existing transgenic events. Commonly used to combine traits such as disease resistance, drought tolerance, pest resistance, and nutritional enhancement. In the earlier days, gene stacking was done by the conventional method of plant crossing (plant breeding). Two plant lines having a different beneficial phenotype/trait were crossed with each other to bring both the traits in a single plant line. Figure 1: Gene stacking by plant breeding. Source: [1] Importance in Local Cultivars Helps enhance local varieties without",
+      "procedure": [
+        "Identification of the traits for improvements (e.g., drought tolerance, pest resistance, nutrient efficiency).",
+        "Selection of corresponding genes/QTLs associated with each trait.",
+        "Cloning of a single or multiple gene(s) into the multiple cloning site of the T-DNA or vector.",
+        "Using of compatible promoters , terminators , and marker genes for each gene in the stack.",
+        "Choosing of an appropriate transformation method: Agrobacterium-mediated (commonly for dicots)",
+        "Biolistics (gene gun) (used for monocots like maize)",
+        "Transformation into target crop.",
+        "Growing of the transformants on selection media with antibiotics/herbicides.",
+        "Regeneration of full plants from transformed tissues (callus → shoot → root).",
+        "Confirmation of the presence and expression of all stacked genes using: PCR / qPCR (for gene presence and copy number)",
+        "RT-PCR / qRT-PCR (for expression)",
+        "Southern blot (integration pattern)"
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/gene-stacking/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene Stacking – Improved Trait Introduction in Local Cultivars Aim of the experiment To study and implement the concept of gene stacking in local crop cultivars for better desired phenotypes and traits.",
+      "downloadedAt": "2026-12-12T07:57:16.658Z"
     },
     {
       "id": "bio-plant-metabolic-engineering-virtual-lab-new__6",
       "name": "Metabolic flux determination, pathway engineering in plants",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/metabolic-flux/",
       "extractedTitle": "Metabolic flux determination, pathway engineering in plants",
-      "summary": "Metabolic flux determination, pathway engineering in plants Metabolic flux analysis (MFA) integrated with pathway engineering in a crop plant is conducted not merely to observe existing pathways, but to comprehend regulatory mechanisms and then intentionally modify metabolic processes. The primary potential objectives can be categorised as follows: Determine the rate-limiting steps in central or specialised metabolic pathways. Differentiate between parallel or competing paths. Comprehend the alterations in fluxes resulting from stress, development, or nutritional scarcity. This frequently uncovers unexpected findings—elevated transcript level",
-      "downloadedAt": "2026-12-12T07:26:37.516Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Metabolic flux determination, pathway engineering in plants Aim of the experiment Metabolic flux analysis (MFA) integrated with pathway engineering in a crop plant is conducted not merely to observe existing pathways, but to comprehend regulatory mechanisms and then intentionally modify metabolic processes. The primary potential objectives can be categorised as follows: 1. Comprehending the true flow of carbon and energy: A primary objective of MFA is to measure actual in vivo fluxes, rather than merely metabolite concentrations or gene expression levels. This facilitates: Determine the rate-limiting steps in central or specialised metabolic pathways. Differentiate between parallel or competing paths. Comprehend the alterations in fluxes resulting from stress, develo",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Metabolic flux determination, pathway engineering in plants Metabolic Flux Analysis (MFA) in Plants Metabolic flux refers to the rate at which metabolites (the intermediates and products of metabolism) are converted through a metabolic pathway within a biological system. It is a quantitative measure of the flow of biochemical substances through metabolic networks, reflecting the dynamic state of cellular metabolism. Metabolic flux is expressed in terms of concentration per unit time (e.g., mmol/gDW/h, where gDW = grams of dry weight of cells per hour). It provides a rate, not just a static snapshot, indicating how active a particular pathway or reaction is under specific conditions. It is defined for individual reactions or entire pathways within the metabolic network. Metabolic fluxes are influenced by nutrient availability, genetic regulation, enzyme activity, energy status, and environmental factors (e.g., oxygen levels, pH). In systems biology, fluxes help model and understand the overall behaviour of metabolic networks. In metabolic engineering, controlling or rerouting fluxes is key to optimizing production of desired metabolites (e.g., pharmaceuticals, biofuels). Let us consider an example of riding a bicycle. The goal here is to move forward. There are multiple control points in a bicycle, which controls its overall function, the forward motion – the pedals, the handle and the brakes. The pedals are controlled by the mechanical force applied by the human legs – a higher force on the pedals results in a faster forward motion. This could be imagined as an overexpression of a gene coding for an",
+      "procedure": [
+        "Choosing the plant species and tissue (e.g., leaf, root, seed).",
+        "Defining the experimental goal : e.g., understanding carbon partitioning, nitrogen metabolism, or stress adaptation.",
+        "Selection of developmental stage and growth conditions (light, temperature, nutrient availability).",
+        "Deciding on the labelling strategy: Common isotopes: 13 C (Carbon-13), 15 N (Nitrogen-15), 2 H (Deuterium) .",
+        "Choosing of a suitable labelled substrate (e.g., 13 CO 2 for photosynthetic fluxes, 13 C-glucose for heterotrophic tissues).",
+        "Determining the labelling duration: Short-term pulse for transient labelling (for dynamic flux analysis).",
+        "Long-term labelling until isotopic steady state (for steady-state MFA).",
+        "Growing the plants under controlled conditions in growth chambers or greenhouses.",
+        "Introduction of the labelled compound: For 13 CO 2 labelling: use gas-tight chambers with controlled atmospheric composition.",
+        "For root-feeding: introduce labelled nutrients via hydroponics or media.",
+        "Monitoring the labelling progress through time-course sampling.",
+        "Harvesting of the tissues at specific time points."
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/metabolic-flux/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Metabolic flux determination, pathway engineering in plants Aim of the experiment Metabolic flux analysis (MFA) integrated with pathway engineering in a crop plant is conducted not merely to observe existing pathways, but to comprehend regulatory mechanisms and then intentionally modify metabolic processes. The primary potential objectives can be categorised as follows: 1. Comprehending the true flow of carbon and energy: A primary objective of MFA is to measure actual in vivo fluxes, rather than merely metabolite concentrations or gene expression levels. This facilitate",
+      "downloadedAt": "2026-12-12T07:57:16.671Z"
     },
     {
       "id": "bio-plant-metabolic-engineering-virtual-lab-new__7",
       "name": "Gene editing methods in plants",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/gene-editing-plants/",
       "extractedTitle": "Gene editing methods in plants",
-      "summary": "Gene editing in plants seeks to accurately alter specific genes to enhance agronomic and qualitative characteristics in a deliberate and foreseeable way. The primary objectives encompass augmenting crop production, nutritional quality, and resilience to biotic and abiotic challenges, optimising resource utilisation, altering metabolic pathways to elevate helpful molecules, and diminishing undesirable or anti-nutritional elements. The anticipated results of gene editing include stable and inheritable trait enhancements, accelerated crop development relative to traditional breeding methods, minimal unintended genetic alterations, and the creati",
-      "downloadedAt": "2026-12-12T07:26:37.544Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene editing methods in plants Aim of the experiment Gene editing in plants seeks to accurately alter specific genes to enhance agronomic and qualitative characteristics in a deliberate and foreseeable way. The primary objectives encompass augmenting crop production, nutritional quality, and resilience to biotic and abiotic challenges, optimising resource utilisation, altering metabolic pathways to elevate helpful molecules, and diminishing undesirable or anti-nutritional elements. The anticipated results of gene editing include stable and inheritable trait enhancements, accelerated crop development relative to traditional breeding methods, minimal unintended genetic alterations, and the creation of superior plant varieties that are more suited to fluctuating climate",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene editing methods in plants Gene editing in plants is a revolutionary domain of biotechnology that facilitates exact, targeted alterations of plant genomes to augment characteristics, bolster tolerance to biotic and abiotic challenges, and expedite crop enhancement. In contrast to conventional breeding techniques, which depend on random genetic recombination and often require extensive time, gene editing enables scientists to implement targeted modifications at specific genomic locations, providing unparalleled control over plant characteristics. This technology offers significant potential for tackling global issues like food security, climate change, and sustainable agriculture. The emergence of sophisticated tools like as CRISPR-Cas systems, TALENs, and zinc finger nucleases enables researchers to modify genes with exceptional efficiency and precision, resulting in the creation of crops with enhanced yield, nutritional value, and environmental resilience. Gene editing is transforming contemporary agriculture and offering robust tools for functional genomics and the investigation of gene regulation in plant biology. With the evolution of regulatory frameworks and public acceptance, gene-edited plants are set to assume a crucial role in the future of sustainable and precision agriculture. 1. CRISPR-Cas Systems (Clustered Regularly Interspaced Short Palindromic Repeats) The CRISPR-Cas system is the preeminent and transformative gene editing instrument in plant biotechnology, owing to its simplicity, efficiency, and adaptability. CRISPR-Cas, first sourced from the adaptive immune systems of",
+      "procedure": [
+        "Functional studies , transcriptomic or proteomic data.",
+        "Phenotypic traits (e.g., drought resistance, disease susceptibility).",
+        "Bioinformatic analysis to predict gene functions or pathways. Once selected, a reference genome of the plant species is consulted to locate the exact sequence.",
+        "Bioinformatics tools (e.g., CRISPR-P, Benchling, CHOPCHOP) are used to design sgRNAs that: Are 20 nucleotides long.",
+        "Are adjacent to a PAM sequence (usually NGG for SpCas9).",
+        "Minimize off-target binding.",
+        "Multiple sgRNAs may be designed to increase editing efficiency or target multiple loci.",
+        "Cas9 gene under a plant-compatible promoter (e.g., CaMV 35S, Ubiquitin).",
+        "sgRNA cassette driven by a Pol III promoter (e.g., U6 promoter).",
+        "Selectable marker (e.g., antibiotic or herbicide resistance gene).",
+        "Optional: Reporter gene (e.g., GFP) for tracking transformation. This construct is often assembled using Golden Gate , Gibson Assembly, or restriction enzyme cloning.",
+        "Most common for dicots (e.g., tomato, tobacco)."
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/gene-editing-plants/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Gene editing methods in plants Aim of the experiment Gene editing in plants seeks to accurately alter specific genes to enhance agronomic and qualitative characteristics in a deliberate and foreseeable way. The primary objectives encompass augmenting crop production, nutritional quality, and resilience to biotic and abiotic challenges, optimising resource utilisation, altering metabolic pathways to elevate helpful molecules, and diminishing undesirable or anti-nutritional elements. The anticipated results of gene editing include stable and inheritable trait enhancements,",
+      "downloadedAt": "2026-12-12T07:57:16.744Z"
     },
     {
       "id": "bio-plant-metabolic-engineering-virtual-lab-new__8",
       "name": "Synthetic Biology techniques",
       "url": "https://pme-iitkgp.vlabs.ac.in/exp/synthetic-biology-techniques/",
       "extractedTitle": "Synthetic biology in crop plants",
-      "summary": "Synthetic biology in crop plants",
-      "downloadedAt": "2026-12-12T07:26:37.564Z"
+      "aim": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Synthetic biology in crop plants Aim of the experiment Aims and Outcomes of Synthetic Biology in Plants Aligned to Bloom’s Taxonomy Bloom’s Level Cognitive Focus Cognitive Focus Possible Outcomes Recall, define Learn key terms such as promoters, chassis, gene circuits, biosensors Ability to define synthetic biology concepts and list plant synbio tools Explain, interpret Understand how synthetic gene circuits function in plants Explain inducible promoters, toggle switches, and reporter systems Use, implement Apply DNA assembly and plant transformation methods Successful cloning and expression of synthetic constructs Compare, troubleshoot Analyze performance of promoters and gene circuits Quantitative comparison and identification of expression bottlenecks Judge, justi",
+      "theory": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Synthetic biology in crop plants Synthetic biology is an interdisciplinary domain that employs engineering ideas to biology to design, create, and reprogram biological systems for beneficial applications. Synthetic biology, in contrast to conventional genetic engineering that usually alters a limited number of genes, emphasises standardisation, modularity, and abstraction, regarding DNA sequences and genetic components as programmable entities akin to electronic circuits. The process employs an iterative Design–Build–Test–Learn (DBTL) cycle, facilitating the development of gene circuits, metabolic pathways, minimum genomes, and fully synthetic creatures. Methods encompass metabolic engineering for the synthesis of fuels, bioplastics, or pharmaceuticals; gene circuit engineering for the construction of biosensors or logic gates; genome editing and synthesis utilising CRISPR and synthetic DNA; and orthogonal systems that operate independently of native cellular mechanisms. Applications encompass healthcare (engineered microorganisms for pharmaceutical production or oncological treatment), agriculture (stress-resistant crops and plant-derived bioproducts), energy and environment (biofuels, bioremediation, and carbon sequestration), and industry (enzymes, biomaterials, fragrances, and DNA-based data storage). The domain elicits apprehensions surrounding biosafety, biosecurity, and ethics, particularly with the hazards of inadvertent release, possible exploitation, and the overarching consequences of \"creating life.\" Synthetic biology is emerging as a transformative discipline due to rapid advancements",
+      "procedure": [
+        "The bacterial genes phaA, phaB, and phaC were selected and codon-optimized for tobacco plastids.",
+        "These genes were arranged in order: phaC–phaA–phaB with short spacers.",
+        "A T7g10 5′ UTR was placed before the gene phaC to increase protein translation.",
+        "The entire gene cluster was incorporated just after the psbA gene in the chloroplast genome.",
+        "A selectable marker aadA coding for spectinomycin resistance was included.",
+        "The final construct (pCAB) was verified by DNA sequencing.",
+        "Seeds of Nicotiana tabacum cv. Petite Havana SR1 were sterilized and germinated on MS medium with 2% sucrose.",
+        "Seedlings were grown under 16-hour light / 8-hour dark cycles at 23°C.",
+        "Leaf explants were cut and placed on MS plates.",
+        "DNA-coated 0.6 µm gold particles are bombarded onto leaves using a PDS-1000/He biolistic device.",
+        "Bombarded leaves were transferred to selection medium containing 500 mg/L spectinomycin.",
+        "Resistant shoots were regenerated and transferred to fresh selective medium."
+      ],
+      "simulationUrl": "https://pme-iitkgp.vlabs.ac.in/exp/synthetic-biology-techniques/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Plant Metabolic Engineering Lab Synthetic biology in crop plants Aim of the experiment Aims and Outcomes of Synthetic Biology in Plants Aligned to Bloom’s Taxonomy Bloom’s Level Cognitive Focus Cognitive Focus Possible Outcomes Recall, define Learn key terms such as promoters, chassis, gene circuits, biosensors Ability to define synthetic biology concepts and list plant synbio tools Explain, interpret Understand how synthetic gene circuits function in plants Explain inducible promoters, toggle switches, and reporter systems Use, implement Apply DNA assembly and plant transformation methods Successful c",
+      "downloadedAt": "2026-12-12T07:57:17.307Z"
     }
   ]
 }

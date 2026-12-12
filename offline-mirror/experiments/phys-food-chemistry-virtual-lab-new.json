@@ -8,80 +8,238 @@
       "name": "Analysis of water for potable and food purposes",
       "url": "https://fc-iitk.vlabs.ac.in/exp/food-purposes/",
       "extractedTitle": "Analysis of water for potable and food purposes",
-      "summary": "Analysis of water for potable and food purposes This experiment aims for the analysis of water particularly the hardness of water for its further use as potable and food purposes. The water is also valuable part of many food processes and also used for direct consumption. Thus, the analysis of its quality in terms of hardness is important.",
-      "downloadedAt": "2026-12-12T07:26:40.873Z"
+      "aim": "Physical Sciences Food Chemistry Lab Analysis of water for potable and food purposes This experiment aims for the analysis of water particularly the hardness of water for its further use as potable and food purposes. The water is also valuable part of many food processes and also used for direct consumption. Thus, the analysis of its quality in terms of hardness is important.",
+      "theory": "Physical Sciences Food Chemistry Lab Analysis of water for potable and food purposes Water is an important ingredient used for drinking purpose and also in preparation of various food products. Quality of water plays important role in imparting desired properties to the processed products. Also, the drinking water is a good source of minerals but a limited amount is desired. The presence of different ions in water and their level affect the quality of water. Water quality is analysed in different terms like hardness, chlorine content, chloride residue etc. Hardness of water is no specific constituent but is a variable and complex mixture of cations and anions. It is caused by dissolved polyvalent metallic ions. In fresh water, the principle hardness causing ions are calcium and magnesium. The other ions like Strontium, Iron, Barium and Manganese also contribute. Hardness is commonly expressed as CaCO3 in mg/L. The water can be classified into soft, medium hard and very hard water based on the concentration of CaCo3 as shown in the following diagram. Ethylene diamine tetraacetic acid (EDTA) forms stable chelate complexes with calcium (Ca²⁺) and magnesium (Mg²⁺) ions in an alkaline medium (pH ≈ 10). In this titration, Eriochrome Black T (EBT) is used as a metal ion indicator. In the presence of free Ca²⁺ or Mg²⁺ ions, EBT forms a weak, wine-red (pink) colored complex. Since EDTA has a stronger affinity for these metal ions than the indicator, the metal ions preferentially bind to EDTA during titration. As EDTA is gradually added to the sample solution, it complexes with the free Ca²⁺ and Mg²⁺ ions, releasing the indicator into its unbound form. Once all the metal ions have",
+      "procedure": [
+        "Pipette out 25 ml water in a conical flask.",
+        "Add 1 ml ammonia buffer solution to adjust pH of around 10 of the sample.",
+        "Confirm the pH of water sample using pH meter.",
+        "Add 2-3 drops of EBT indicator in the sample conical flask.",
+        "Titrate the sample with 0.01M standard EDTA solution until the wine red color changes permanently into blue color",
+        "Record the volume of EDTA solution used for each titration.",
+        "Calculate the hardness of sample as per the following equation:"
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/food-purposes/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Analysis of water for potable and food purposes This experiment aims for the analysis of water particularly the hardness of water for its further use as potable and food purposes. The water is also valuable part of many food processes and also used for direct consumption. Thus, the analysis of its quality in terms of hardness is important.",
+      "downloadedAt": "2026-12-12T07:57:21.004Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__2",
       "name": "Moisture content in foods in relation to their stability",
       "url": "https://fc-iitk.vlabs.ac.in/exp/moisture-content/",
       "extractedTitle": "Moisture content in foods in relation to their stability",
-      "summary": "Moisture content in foods in relation to their stability To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
-      "downloadedAt": "2026-12-12T07:26:41.148Z"
+      "aim": "Physical Sciences Food Chemistry Lab Moisture content in foods in relation to their stability To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "theory": "Physical Sciences Food Chemistry Lab Moisture content in foods in relation to their stability Moisture content is one of the most critical factors influencing food stability, shelf life, texture, safety, and overall quality. Water present in food exists in different forms—free water, immobilized water, and bound water. However, it is not merely the total moisture content but the availability of water, expressed as water activity (aw), that determines microbial growth and the rate of chemical and biochemical reactions. Water activity (aw) is defined as the ratio of the vapor pressure of water in a food system to that of pure water at the same temperature. It ranges from 0 (completely dry) to 1.0 (pure water). Most bacteria require aw > 0.90 for growth, yeasts generally grow above 0.85, and molds can grow at aw as low as 0.70. Therefore, foods with high moisture content and high aw are more susceptible to microbial spoilage, whereas low-moisture foods such as cereals and dried products are comparatively stable. The relationship between moisture content and water activity is described using a Moisture Sorption Isotherm. This curve represents the equilibrium relationship between moisture content (y-axis) and water activity or relative humidity (x-axis) at a constant temperature. The typical sigmoidal (Type II) shape of the curve can be divided into three regions: Region I (Low aw): Strongly bound water; minimal microbial activity and high stability. Region II (Intermediate aw): Multilayer adsorption; moderate reaction rates. Region III (High aw): Free water availability; rapid microbial growth and increased spoilage. The monolayer moisture content (in Region I) is",
+      "procedure": [
+        "Analytical Balance",
+        "Sulphuric acid",
+        "Measuring cylinder",
+        "Distilled water",
+        "Prepare 0%, 10%, 30%, 50% and 70% solutions of sulphuric acid and pour it in five different desiccators.",
+        "Weigh 10 g bread sample and place in each desiccator.",
+        "Weigh and observe the sample after 3 days.",
+        "Weigh and observe the sample after 6 days.",
+        "Weigh and observe the sample after 9 days.",
+        "Record the final weight change and observe the microbial growth in the samples."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/moisture-content/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Moisture content in foods in relation to their stability To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "downloadedAt": "2026-12-12T07:57:20.757Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__3",
       "name": "Non-enzymatic browning reactions and its determination",
       "url": "https://fc-iitk.vlabs.ac.in/exp/non-enzymatic-browning/",
       "extractedTitle": "Non-enzymatic browning reactions and its determination",
-      "summary": "Non-enzymatic browning reactions and its determination This experiment aims to determine Non-enzymatic browning reactions which are initiated during food processes due to interaction of reducing sugars and amino acids under certain conditions, which may be desirable or undesirable. Its determination is important to optimize the processing conditions and in order to get desirable product.",
-      "downloadedAt": "2026-12-12T07:26:40.884Z"
+      "aim": "Physical Sciences Food Chemistry Lab Non-enzymatic browning reactions and its determination This experiment aims to determine Non-enzymatic browning reactions which are initiated during food processes due to interaction of reducing sugars and amino acids under certain conditions, which may be desirable or undesirable. Its determination is important to optimize the processing conditions and in order to get desirable product.",
+      "theory": "Physical Sciences Food Chemistry Lab Non-enzymatic browning reactions and its determination Reducing sugars are responsible for desirable brown color development in many foods through Non-Enzymatic Browning (NEB) reactions. One of the most important NEB reactions is the Maillard reaction, which significantly influences the quality, color, flavor, and safety of thermally processed or stored foods, including citrus products. The Maillard reaction occurs between a reducing sugar (aldose or ketose) and a free amino group from an amino acid or protein. The reaction progresses through a sequence of well-defined stages, which can be better understood through a schematic representation. Initially, the reducing sugar reacts reversibly with an amino group to form a glycosylamine, which undergoes the Amadori rearrangement to produce a more stable Amadori compound. Under acidic conditions (pH ≤ 5), further dehydration reactions lead to the formation of intermediates such as 5-hydroxymethylfurfural (HMF). Under less acidic or prolonged heating conditions, these reactive intermediates polymerize to form dark-colored, high molecular weight compounds known as melanoidins. While Maillard browning contributes desirable flavors and colors in frying, roasting, and baking, excessive NEB during processing or storage may result in undesirable color changes, off-flavors, nutrient loss, and formation of compounds such as HMF that may impact food safety. Therefore, monitoring the extent of NEB (e.g., by estimating HMF formation) is important for evaluating product quality and safety during processing and storage",
+      "procedure": [
+        "Extract juice from selected fruit/vegetable using electronic juicer.",
+        "Filter the juice sample using strainer.",
+        "Pipette out 5 ml strained juice and add into the centrifuge tube A.",
+        "Heat 10 ml of strained juice and take 5 ml of it in a centrifuge tube B.",
+        "Add 5 ml of 95% ethyl alcohol in the both centrifuge tubes.",
+        "Put both A & B tubes in the centrifuge machine",
+        "Centrifuge the mixture for 10 min at 5000 rpm.",
+        "Pipette out the supernatant from the centrifuge tubes and add to the separate cuvettes.",
+        "Add 1 ml of 95% ethyl alcohol to two other cuvettes.",
+        "Switch on the UV-vis spectrophotometer and set the wavelength at 420 nm.",
+        "Calibrate the UV-vis spectrophotometer by placing the ethyl alcohol cuvettes.",
+        "Replace one ethyl alcohol cuvette with supernatant cuvette and measure the absorbance."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/non-enzymatic-browning/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Non-enzymatic browning reactions and its determination This experiment aims to determine Non-enzymatic browning reactions which are initiated during food processes due to interaction of reducing sugars and amino acids under certain conditions, which may be desirable or undesirable. Its determination is important to optimize the processing conditions and in order to get desirable product.",
+      "downloadedAt": "2026-12-12T07:57:21.261Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__4",
       "name": "Determination of rate/ extent of hydrolysis of sucrose/starch",
       "url": "https://fc-iitk.vlabs.ac.in/exp/hydrolysis-of-sucrose/",
       "extractedTitle": "Determination of rate/ extent of hydrolysis of sucrose/starch",
-      "summary": "Determination of rate/ extent of hydrolysis of sucrose/starch To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
-      "downloadedAt": "2026-12-12T07:26:40.905Z"
+      "aim": "Physical Sciences Food Chemistry Lab Determination of rate/ extent of hydrolysis of sucrose/starch To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "theory": "Physical Sciences Food Chemistry Lab Determination of rate/ extent of hydrolysis of sucrose/starch The hydrolysis of sucrose and starch involves the breakdown of complex carbohydrates into simpler sugars through chemical or enzymatic reactions. Understanding these reactions is important in food processing, brewing, confectionery, and bioethanol production. Hydrolysis of Sucrose (Acid-Catalyzed Inversion) Sucrose is a disaccharide composed of glucose and fructose. In the presence of dilute acid (e.g., HCl) and heat, sucrose undergoes hydrolysis (inversion) to produce an equimolar mixture of glucose and fructose, known as invert sugar. Reaction Equation: This reaction increases reducing sugar content because both glucose and fructose are reducing sugars. Monitoring this reaction is important where sweetness, fermentability, and stability of syrups are critical. Hydrolysis of Starch (Enzymatic Action) Starch is a polysaccharide composed of amylose and amylopectin linked by α-1,4 and α-1,6 glycosidic bonds. Enzymatic hydrolysis is carried out using α-amylase, which cleaves α-1,4 bonds, producing maltose, dextrins, and glucose. Simplified Reaction: This process converts non-reducing polysaccharides into reducing sugars. Estimation of Reducing Sugars (Fehling’s Test) The extent of hydrolysis is determined by estimating reducing sugars using Fehling’s solution. Reaction Principle: Blue Cu²⁺ ions are reduced to brick-red copper(I) oxide (Cu₂O), indicating the presence of reducing sugars. The volume of sample required to reduce a known volume of Fehling’s solution allows calculation of reducing sugar concentration, which correlates with the degree of hydrolysis. This experiment",
+      "procedure": [
+        "Phenolphthalein indicator",
+        "Fehling A solution",
+        "Fehling B solution",
+        "Analytical Balance",
+        "Sulphuric acid",
+        "1% α-amylase enzyme solution",
+        "Measuring cylinder",
+        "Distilled water",
+        "Volumetric flask",
+        "Weigh 4.75 gm sucrose and transfer to a conical flask.",
+        "Pour 50 ml distilled water and add 5 ml conc. HCl, and allow to stand for 24 hr.",
+        "Neutralise the solution with 1N NaOH using phenolphthalein."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/hydrolysis-of-sucrose/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Determination of rate/ extent of hydrolysis of sucrose/starch To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "downloadedAt": "2026-12-12T07:57:21.302Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__5",
       "name": "Determination of free fatty acid content in fats and oils",
       "url": "https://fc-iitk.vlabs.ac.in/exp/free-fatty-acid/",
       "extractedTitle": "Determination of free fatty acid content in fats and oils",
-      "summary": "Determination of free fatty acid content in fats and oils This experiment aims for determination of free fatty acid content in fats and oils. The concept of acid-base titration is applied here to determine free fatty acids (%FFA) content in the sample and estimate their quality on the basis of %FFA content.",
-      "downloadedAt": "2026-12-12T07:26:40.885Z"
+      "aim": "Physical Sciences Food Chemistry Lab Determination of free fatty acid content in fats and oils This experiment aims for determination of free fatty acid content in fats and oils. The concept of acid-base titration is applied here to determine free fatty acids (%FFA) content in the sample and estimate their quality on the basis of %FFA content.",
+      "theory": "Physical Sciences Food Chemistry Lab Determination of free fatty acid content in fats and oils The quality of edible oil is of primary importance to both manufacturers and consumers, especially in deep-fried food products. During storage, processing, and repeated heating, edible oils undergo significant chemical changes, leading to the formation of degraded and potentially hazardous compounds. One of the primary indicators of oil deterioration is the formation of Free Fatty Acids (FFA). Free fatty acids are produced by the hydrolysis of triacylglycerols (TAGs) in the presence of moisture, heat, and lipase enzymes. The extent of FFA formation depends on factors such as time, temperature, and moisture exposure. The hydrolysis reaction can be represented as: Hydrolysis Reaction: Triacylglycerol + 3H₂O → Glycerol + 3 Fatty Acids As hydrolysis progresses, the concentration of FFA increases. Since FFAs are less stable than neutral triglycerides, they are more susceptible to oxidation, resulting in undesirable effects such as off-flavor development, reduced smoke point, and accelerated rancidity. The FFA content is commonly determined by titration with a standard alkali solution (e.g., NaOH or KOH). The free fatty acids present in the oil react with alkali to form soap and water: Neutralization Reaction: R–COOH + NaOH → R–COONa + H₂O The percentage of FFA (expressed as oleic acid) is calculated using the formula: %FFA=(V×N×28.2)/W×100 V = Volume of NaOH used (mL) N = Normality of NaOH W = Weight of oil sample (g) 28.2 = Equivalent weight factor for oleic acid Thus, FFA content serves as a key indicator of oil quality and commercial value, reflecting the extent of hydrolytic",
+      "procedure": [
+        "Fat/oil samples",
+        "Analytical balance",
+        "Conical flasks",
+        "Measuring cylinder",
+        "Phenolphthalein indicator",
+        "0.1 N Sodium hydroxide",
+        "Arrange all the prepared reagent solutions and test samples on the table.",
+        "Accurately weigh 2.0 gm test sample of fat/oil into a 250-ml conical flask.",
+        "Add 50 ml 95% ethyl alcohol in to the sample flask",
+        "Heat the mixture to boiling point and then add 2-3 drops of phenolphthalein indicator in it.",
+        "Titrate the hot sample with 0.1 N NaOH with shaking vigorously.",
+        "Stop the titration when slight pink color appears that persist for 30 seconds."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/free-fatty-acid/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Determination of free fatty acid content in fats and oils This experiment aims for determination of free fatty acid content in fats and oils. The concept of acid-base titration is applied here to determine free fatty acids (%FFA) content in the sample and estimate their quality on the basis of %FFA content.",
+      "downloadedAt": "2026-12-12T07:57:21.058Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__6",
       "name": "Detection and estimation of oxidative rancidity in fats/oils",
       "url": "https://fc-iitk.vlabs.ac.in/exp/oxidative-rancidity-in-fats/",
       "extractedTitle": "Detection and estimation of oxidative rancidity in fats/oils",
-      "summary": "Detection and estimation of oxidative rancidity in fats/oils This experiment aims for detection and estimation of oxidative rancidity in fats/oils in terms of peroxide value. The concept of iodometric titration is applied to analyse the sample and estimate peroxide value in the fat/oil.",
-      "downloadedAt": "2026-12-12T07:26:40.905Z"
+      "aim": "Physical Sciences Food Chemistry Lab Detection and estimation of oxidative rancidity in fats/oils This experiment aims for detection and estimation of oxidative rancidity in fats/oils in terms of peroxide value. The concept of iodometric titration is applied to analyse the sample and estimate peroxide value in the fat/oil.",
+      "theory": "Physical Sciences Food Chemistry Lab Detection and estimation of oxidative rancidity in fats/oils Oxidative rancidity is one of the most common causes of quality deterioration in edible oils and fats. It primarily involves the reaction of atmospheric oxygen with unsaturated fatty acids present in lipids. This reaction proceeds through a free radical chain mechanism consisting of initiation, propagation, and termination steps. Although hydroperoxides themselves are relatively odorless, they are unstable and decompose into secondary oxidation products such as aldehydes, ketones, and acids, which are responsible for rancid odor and flavor. Factors Affecting Oxidative Rancidity The extent of oxidation depends on: • Degree of unsaturation of fatty acids • Temperature (higher temperature accelerates oxidation) • Exposure to light (photo-oxidation) • Oxygen availability • Moisture content • Presence of pro-oxidant metals • Storage duration Polyunsaturated oils oxidize more rapidly than saturated fats. Principle of Peroxide Value Determination Peroxide value (PV) measures the amount of hydroperoxides formed during lipid oxidation and is expressed as: Milliequivalents of active oxygen per kilogram of fat (mEq/kg). The method is based on iodometric titration, where hydroperoxides oxidize iodide ions to iodine in acidic medium. Step 1: Liberation of Iodine ROOH + 2I⁻ + 2H⁺ → ROH + H₂O + I₂ The liberated iodine imparts a brown color to the solution. Step 2: Titration with Sodium Thiosulphate I₂ + 2S₂O₃²⁻ → S₄O₆²⁻ + 2I⁻ As sodium thiosulphate is added, the brown color fades. Near the endpoint, starch indicator is added, producing a blue complex with iodine. The disappearance of the",
+      "procedure": [
+        "Fat/oil sample",
+        "Analytical balance",
+        "Conical flasks",
+        "Measuring cylinders",
+        "Acetic acid-chloroform solution (3:2 ratio)",
+        "Saturated Potassium iodide (KI) solution",
+        "0.1 N Sodium thiosulfate standard solution",
+        "1% Starch indicator solution",
+        "Take fat/oil sample and in case of fat sample melt it by heating to its melting point using hot plate.",
+        "Weigh 5 g of sample in a conical flask.",
+        "Add 30 ml of acetic acid- chloroform solution in the sample flask.",
+        "Add 0.5 ml saturated KI solution and shake it for 1 min."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/oxidative-rancidity-in-fats/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Detection and estimation of oxidative rancidity in fats/oils This experiment aims for detection and estimation of oxidative rancidity in fats/oils in terms of peroxide value. The concept of iodometric titration is applied to analyse the sample and estimate peroxide value in the fat/oil.",
+      "downloadedAt": "2026-12-12T07:57:20.839Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__7",
       "name": "Determination of heat stability of vitamin C",
       "url": "https://fc-iitk.vlabs.ac.in/exp/heat-stability-of-vitamin-c/",
       "extractedTitle": "1. Determination of heat stability of vitamin C",
-      "summary": "1. Determination of heat stability of vitamin C This experiment aims for determination of heat stability of Vitamin C to know the effect of various temperatures on the vitamin C content of food products during processing.",
-      "downloadedAt": "2026-12-12T07:26:40.905Z"
+      "aim": "Physical Sciences Food Chemistry Lab 1. Determination of heat stability of vitamin C This experiment aims for determination of heat stability of Vitamin C to know the effect of various temperatures on the vitamin C content of food products during processing.",
+      "theory": "Physical Sciences Food Chemistry Lab 1. Determination of heat stability of vitamin C Vitamin C (ascorbic acid) is an essential water-soluble vitamin widely present in citrus fruits and fruit juices. However, it is highly sensitive to heat, oxygen, light, and metal ions. During thermal processing operations such as pasteurization and sterilization, significant degradation of Vitamin C may occur. This degradation affects both nutritional quality and labeling accuracy of processed foods. Ascorbic acid undergoes oxidation to form dehydroascorbic acid, which can further degrade into biologically inactive compounds. The degradation rate increases with temperature; therefore, monitoring Vitamin C concentration at different heating temperatures (60°C, 75°C, and 90°C) helps evaluate thermal stability and nutrient retention during processing. Reaction Principle The determination of Vitamin C in this experiment is carried out using the 2,6-dichloroindophenol (DCPIP) titrimetric method. Ascorbic acid (reducing agent) reduces the blue dye (DCPIP) to a colorless form: Ascorbic Acid (reduced form) + DCPIP (blue) → Dehydroascorbic Acid + Reduced DCPIP (colorless) At the endpoint, when all Vitamin C is oxidized, the first excess drop of unreduced dye imparts a light rose-pink color, indicating completion of titration. The dye is first standardized using a known concentration of standard ascorbic acid solution. The titre value obtained is then used to calculate Vitamin C content in heated juice samples. Process Overview (Flow Chart) By comparing the titration values of samples treated at different temperatures, the stability trend of Vitamin C during thermal processing can be evaluated.",
+      "procedure": [
+        "Analytical balance",
+        "Conical flasks",
+        "Measuring cylinders",
+        "Ascorbic acid standard solution",
+        "DCPIP dye solution",
+        "Metaphosphoric acid solution",
+        "Juice samples- Apple, Mousami, Lemon and Amla",
+        "Arrange all the prepared reagent solutions and test samples on the table.",
+        "Add 5 ml ascorbic acid standard solution to each flask.",
+        "Add 5 ml of HPO3 solution in the conical flask",
+        "Fill the burette with the DCPIP dye solution and record the initial burette reading.",
+        "Place the conical flask under the tip of the burette."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/heat-stability-of-vitamin-c/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab 1. Determination of heat stability of vitamin C This experiment aims for determination of heat stability of Vitamin C to know the effect of various temperatures on the vitamin C content of food products during processing.",
+      "downloadedAt": "2026-12-12T07:57:21.116Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__8",
       "name": "Study of some reactions of proteins",
       "url": "https://fc-iitk.vlabs.ac.in/exp/reactions-of-proteins/",
       "extractedTitle": "Study of some reactions of proteins",
-      "summary": "Study of some reactions of proteins To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
-      "downloadedAt": "2026-12-12T07:26:40.913Z"
+      "aim": "Physical Sciences Food Chemistry Lab Study of some reactions of proteins To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "theory": "Physical Sciences Food Chemistry Lab Study of some reactions of proteins Proteins are complex macromolecules composed of amino acids linked by peptide bonds. Their specific three-dimensional structure is maintained by hydrogen bonds, ionic interactions, hydrophobic interactions, and disulfide bridges. This ordered structure (primary, secondary, and tertiary levels) is essential for protein functionality. When proteins are exposed to heat, these stabilizing interactions weaken and eventually break. This process is known as denaturation. During denaturation, the protein unfolds from its native conformation, as shown in figure below. Although the primary structure (peptide bonds) remains intact, the secondary and tertiary structures are disrupted. As heating continues, unfolded protein molecules interact with each other, forming aggregates. This aggregation leads to coagulation and visible solidification. Egg albumen, mainly composed of ovalbumin, is an ideal model system to demonstrate protein denaturation. At room temperature, egg white appears translucent and fluid because proteins are in their native folded state. Upon heating, denaturation begins (around 60–65°C), and progressive coagulation occurs. At higher temperatures, a firm, opaque gel is formed due to extensive protein aggregation. The following figure represents how the egg albumen turns from liquid to solid upon heating due to protein denaturation This temperature-dependent transformation clearly demonstrates how heat affects protein stability and structure, making the process of denaturation visually observable in egg albumen.",
+      "procedure": [
+        "Analytical Balance",
+        "Measuring cylinder",
+        "Distilled water",
+        "Water Bath Machine",
+        "Take three eggs and make a fine hole to collect egg albumen in a 50 ml beaker.",
+        "Measure 5 ml of egg albumin using measuring cylinder and pour in each of the six test tubes labelled T1, T2, T3, T4, T5 and T6.",
+        "Heat the test tube T1, T2, T3, T4, T5 and T6 in a water bath maintained at 40, 50, 60, 70, 80 and 90°C respectively for 5 min.",
+        "Invert the test tubes and observe the visual changes."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/reactions-of-proteins/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Study of some reactions of proteins To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "downloadedAt": "2026-12-12T07:57:20.886Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__9",
       "name": "Study of some processing changes in proteins",
       "url": "https://fc-iitk.vlabs.ac.in/exp/processing-changes-in-proteins/",
       "extractedTitle": "Study of some processing changes in proteins",
-      "summary": "Study of some processing changes in proteins To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
-      "downloadedAt": "2026-12-12T07:26:40.918Z"
+      "aim": "Physical Sciences Food Chemistry Lab Study of some processing changes in proteins To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "theory": "Physical Sciences Food Chemistry Lab Study of some processing changes in proteins Protein solubility is an important functional property in food systems, influencing texture, stability, emulsification, and foaming behavior. It is affected by several factors such as pH, temperature, ionic strength, and the intrinsic structure of the protein. Among these, pH plays a dominant role in determining protein solubility. Proteins are amphoteric molecules containing both acidic (–COOH) and basic (–NH₂) groups. Depending on the pH of the surrounding medium, proteins can carry a positive charge, negative charge, or no net charge. At a specific pH known as the isoelectric point (pI): • The number of positive and negative charges on the protein are equal. • Net charge becomes zero. • Electrostatic repulsion between molecules is minimized. • Protein molecules aggregate and precipitate. • Solubility is at its minimum. At pH values below or above the pI, proteins carry a net charge (positive or negative), leading to electrostatic repulsion between molecules. This prevents aggregation and increases solubility. Protein solubility is determined by measuring the amount of protein remaining in the supernatant after removal of the precipitated fraction. Comparing this value with the total protein initially added allows calculation of percentage solubility. This experiment demonstrates the relationship between pH and protein solubility, highlighting the concept of the isoelectric point and its practical significance in food formulation and processing.",
+      "procedure": [
+        "Protein powder",
+        "Analytical Balance",
+        "Whatman filter paper",
+        "Convective hot air oven",
+        "Buffer solution",
+        "Measuring cylinder",
+        "Distilled water",
+        "Weigh 10g protein powder (S) in five different conical flasks.",
+        "Pour 100 ml buffer solutions of pH 3.0, 4.0, 4.5, 6 and 8 in the five different proteins containing conical flask and marked as the A, B, C, D and E respectively.",
+        "Shake the flasks at 200 rpm for 10 min.",
+        "Filter the solution of each flask using Whatman filter paper.",
+        "Transfer filter paper containing insoluble matter inside the pre-weight petridish."
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/processing-changes-in-proteins/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Study of some processing changes in proteins To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "downloadedAt": "2026-12-12T07:57:20.884Z"
     },
     {
       "id": "phys-food-chemistry-virtual-lab-new__10",
       "name": "Study of some functional properties of proteins",
       "url": "https://fc-iitk.vlabs.ac.in/exp/functional-properties-of-proteins/",
       "extractedTitle": "Determination of functional property (Foaming property) of protein",
-      "summary": "Determination of functional property (Foaming property) of protein To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
-      "downloadedAt": "2026-12-12T07:26:40.918Z"
+      "aim": "Physical Sciences Food Chemistry Lab Determination of functional property (Foaming property) of protein To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "theory": "Physical Sciences Food Chemistry Lab Determination of functional property (Foaming property) of protein Foaming properties of proteins are important functional characteristics in many food products such as whipped creams, mousses, cakes, and aerated beverages. Foam is a colloidal system in which gas (air) is dispersed in a liquid phase and stabilized by surface-active agents like proteins. The ability of proteins to form and stabilize foams affects texture, volume, and sensory quality. When a protein solution is subjected to whipping or agitation, air is incorporated into the liquid. Proteins migrate to the newly created air–liquid interface, where they partially unfold. Their hydrophobic groups orient toward the air phase while hydrophilic groups remain in the aqueous phase, forming a viscoelastic interfacial film that stabilizes air bubbles and prevents coalescence. Foam stability refers to the ability of the foam to resist collapse over time. Destabilization occurs due to liquid drainage, bubble coalescence, and gas diffusion (Ostwald ripening). The strength, elasticity, and thickness of the protein film largely determine stability. The foam destabilization phenomena is depicted in the figure alongside. Measurement of Foaming Properties Foaming Capacity (FC) Higher protein concentration generally improves foam formation and stability due to greater interfacial coverage. However, excessively high concentrations may increase viscosity and hinder air incorporation.",
+      "procedure": [
+        "Protein isolates powder",
+        "Analytical Balance",
+        "Whipping machine",
+        "Measuring cylinder",
+        "Distilled water",
+        "Weigh 0.5, 1, 1.5, 2 and 2.5 gm protein isolate powder in five different beakers and marked as S1, S2, S3, S4 and S5, respectively.",
+        "Pour 50 ml water in each beaker.",
+        "Whip the solutions for 2 minutes.",
+        "Transfer the dispersion of each beaker into the five different measuring cylinders and measure foam volume.",
+        "Measure foam volume of each sample after 60 min.",
+        "Record in observation table and calculate using following formulae:"
+      ],
+      "simulationUrl": "https://fc-iitk.vlabs.ac.in/exp/functional-properties-of-proteins/simulation/index.html",
+      "summary": "Physical Sciences Food Chemistry Lab Determination of functional property (Foaming property) of protein To study the analytical procedures for characterizing the properties of foods constituents and their interactions that affects the quality and stability of foods",
+      "downloadedAt": "2026-12-12T07:57:20.961Z"
     }
   ]
 }

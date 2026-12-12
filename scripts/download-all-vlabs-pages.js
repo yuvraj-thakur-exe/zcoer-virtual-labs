@@ -22,11 +22,11 @@ const IITB_URLS = [
   ['https://iitb.vlabs.co.in/index.html', 'index.html'],
   ['https://iitb.vlabs.co.in/discipline.html', 'discipline.html'],
   ['https://iitb.vlabs.co.in/excel_to_json.json', 'excel_to_json.json'],
-  ['https://iitb.vlabs.co.in/assets/js/main_ts/discipline.js', 'assets/discipline.js'],
-  ['https://iitb.vlabs.co.in/assets/js/main_ts/script.js', 'assets/script.js'],
-  ['https://iitb.vlabs.co.in/assets/css/custom_css/custom.css', 'assets/custom.css'],
-  ['https://iitb.vlabs.co.in/assets/css/custom_css/header.css', 'assets/header.css'],
-  ['https://iitb.vlabs.co.in/assets/css/custom_css/footer.css', 'assets/footer.css']
+  ['https://iitb.vlabs.co.in/assets/js/main_ts/discipline.js', 'assets/js/main_ts/discipline.js'],
+  ['https://iitb.vlabs.co.in/assets/js/main_ts/script.js', 'assets/js/main_ts/script.js'],
+  ['https://iitb.vlabs.co.in/assets/css/custom_css/custom.css', 'assets/css/custom_css/custom.css'],
+  ['https://iitb.vlabs.co.in/assets/css/custom_css/header.css', 'assets/css/custom_css/header.css'],
+  ['https://iitb.vlabs.co.in/assets/css/custom_css/footer.css', 'assets/css/custom_css/footer.css']
 ];
 
 const IITB_DISCIPLINES = [
@@ -111,31 +111,221 @@ function extractPageTitle(html) {
     .slice(0, 120);
 }
 
+const NAV_NOISE_RE = /^(home|aim|objective|objectives|theory|procedure|simulation|simulator|pretest|pre-test|posttest|post-test|self evaluation|references?|feedback|contributors|further readings?|virtual labs?|faq|quizzes?|assignment)$/i;
+const COPYRIGHT_NOISE_RE = /^(copyright|sponsored by|this lab is|ministry of education|mhrd|national mission on education|follow us|contact us)/i;
+
+function decodeBasicEntities(s) {
+  return String(s || '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#(\d+);/g, (_, n) => {
+      const code = Number(n);
+      return Number.isFinite(code) && code > 31 && code < 65535 ? String.fromCharCode(code) : ' ';
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => {
+      const code = parseInt(h, 16);
+      return Number.isFinite(code) && code > 31 && code < 65535 ? String.fromCharCode(code) : ' ';
+    });
+}
+
+function stripBoilerplateHtml(html) {
+  let s = String(html || '');
+  const mainMatch = s.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  if (mainMatch && mainMatch[1] && mainMatch[1].length > 80) {
+    s = mainMatch[1];
+  }
+  return s
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|nav|header|footer|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+}
+
+function looksLike404Html(html) {
+  const s = String(html || '');
+  if (!s || s.length < 80) return true;
+  const titleMatch = s.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = titleMatch ? titleMatch[1] : '';
+  return /\b(404|page not found|file not found|cannot get)\b/i.test(title) ||
+    /<h[12][^>]*>\s*(404|page not found|not found)\s*<\/h[12]>/i.test(s);
+}
+
+function extractRichText(html, maxChars = 1400) {
+  if (!html || looksLike404Html(html)) return '';
+  const stripped = stripBoilerplateHtml(html)
+    .replace(/<\/(p|div|li|h[1-6]|tr|section|article|blockquote)>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ');
+  const lines = decodeBasicEntities(stripped)
+    .split(/\r?\n+/)
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line.length >= 12 && !NAV_NOISE_RE.test(line) && !COPYRIGHT_NOISE_RE.test(line));
+  const out = lines.join(' ').replace(/\s+/g, ' ').trim();
+  if (out.length <= maxChars) return out;
+  return out.slice(0, maxChars).replace(/\s+\S*$/, '').trim();
+}
+
+function extractProcedureSteps(html) {
+  if (!html || looksLike404Html(html)) return [];
+  const cleaned = stripBoilerplateHtml(html);
+  const steps = [];
+  const seen = new Set();
+
+  const liMatches = cleaned.match(/<li\b[^>]*>[\s\S]*?<\/li>/gi) || [];
+  for (const li of liMatches) {
+    const txt = decodeBasicEntities(li.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (txt.length < 14 || txt.length > 360) continue;
+    if (NAV_NOISE_RE.test(txt) || COPYRIGHT_NOISE_RE.test(txt)) continue;
+    if (/^\d+\.$/.test(txt)) continue;
+    const key = txt.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    steps.push(txt);
+    if (steps.length >= 12) return steps;
+  }
+
+  if (steps.length < 2) {
+    const pMatches = cleaned.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+    for (const p of pMatches) {
+      const txt = decodeBasicEntities(p.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      if (txt.length < 18 || txt.length > 360) continue;
+      if (NAV_NOISE_RE.test(txt) || COPYRIGHT_NOISE_RE.test(txt)) continue;
+      const key = txt.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      steps.push(txt);
+      if (steps.length >= 10) break;
+    }
+  }
+  return steps;
+}
+
+function resolveAbsUrl(href, baseUrl) {
+  const raw = String(href || '').trim();
+  if (!raw || /^(#|javascript:|mailto:|tel:|data:)/i.test(raw)) return '';
+  try {
+    const resolved = new URL(raw, baseUrl).toString();
+    return /^https?:\/\//i.test(resolved) ? resolved : '';
+  } catch {
+    return '';
+  }
+}
+
+function discoverExpLinks(html, pageUrl) {
+  const links = { theory: '', procedure: '', simulation: '' };
+  const s = String(html || '');
+  const anchorRe = /<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  let baseOrigin = '';
+  try { baseOrigin = new URL(pageUrl).origin; } catch {}
+
+  while ((m = anchorRe.exec(s)) !== null) {
+    const abs = resolveAbsUrl(m[1], pageUrl);
+    if (!abs) continue;
+    if (/googletagmanager|google-analytics|youtube\.com|youtu\.be|vlab\.co\.in/i.test(abs)) continue;
+    let absOrigin = '';
+    try { absOrigin = new URL(abs).origin; } catch {}
+    if (baseOrigin && absOrigin && absOrigin !== baseOrigin && !/vlabs\.ac\.in/i.test(absOrigin)) continue;
+
+    const label = decodeBasicEntities(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const pathPart = abs.toLowerCase();
+
+    if (!links.theory && (/\btheory\b/i.test(label) || /\/theory(\.html?)?$/i.test(pathPart))) {
+      links.theory = abs;
+    } else if (!links.procedure && (/\bprocedure\b/i.test(label) || /\/procedure(\.html?)?$/i.test(pathPart))) {
+      links.procedure = abs;
+    } else if (
+      !links.simulation &&
+      (/\b(simulation|simulator|experiment\s+demo|demo|practice|virtual\s+lab)\b/i.test(label) ||
+        /\/(simulation|simulator|sim|demo|practice)(\/index\.html?|\.html?)?$/i.test(pathPart)) &&
+      !/\/(index|aim|theory|procedure|pretest|posttest|references?|feedback)\.html?$/i.test(pathPart)
+    ) {
+      links.simulation = abs;
+    }
+  }
+  return links;
+}
+
+function extractSimIframeUrl(simHtml, simPageUrl) {
+  if (!simHtml || looksLike404Html(simHtml)) return '';
+  const iframeRe = /<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi;
+  let m;
+  while ((m = iframeRe.exec(simHtml)) !== null) {
+    const abs = resolveAbsUrl(m[1], simPageUrl);
+    if (!abs) continue;
+    if (/googletagmanager|google-analytics|doubleclick|youtube\.com|about:blank/i.test(abs)) continue;
+    return abs;
+  }
+  if (/<(canvas|svg|script|form|button)\b/i.test(simHtml) && simHtml.length > 350) {
+    return simPageUrl;
+  }
+  return '';
+}
+
 async function fetchExperimentEntry(ex) {
   const url = String(ex.url || '').trim();
   if (!isValidExpUrl(url)) return null;
 
-  let html = await fetchTextSafe(url, 2600).catch(() => '');
-  let summary = cleanHtmlText(html);
+  let html = await fetchTextSafe(url, 2200).catch(() => '');
+  const baseExp = url.replace(/\/(index|aim)\.html?$/i, '').replace(/\/+$/, '');
+  let aimText = extractRichText(html, 900) || cleanHtmlText(html);
 
-  if (summary.length < 40) {
-    const baseExp = url.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
-    const aimHtml = await fetchTextSafe(`${baseExp}/aim.html`, 2200).catch(() => '');
-    if (aimHtml) {
-      const aimSummary = cleanHtmlText(aimHtml);
-      if (aimSummary.length > summary.length) summary = aimSummary;
+  if (aimText.length < 45) {
+    const aimHtml = await fetchTextSafe(`${baseExp}/aim.html`, 1800).catch(() => '');
+    if (aimHtml && !looksLike404Html(aimHtml)) {
+      const altAim = extractRichText(aimHtml, 900) || cleanHtmlText(aimHtml);
+      if (altAim.length > aimText.length) aimText = altAim;
       if (!html) html = aimHtml;
     }
   }
 
-  if (!html && !summary) return null;
+  const discovered = discoverExpLinks(html, url);
+  const theoryUrl = discovered.theory || `${baseExp}/theory.html`;
+  const procUrl = discovered.procedure || `${baseExp}/procedure.html`;
+  const simPageUrl = discovered.simulation || `${baseExp}/simulation.html`;
+
+  const [theoryRes, procRes, simRes] = await Promise.allSettled([
+    fetchTextSafe(theoryUrl, 2000).catch(() => ''),
+    fetchTextSafe(procUrl, 2000).catch(() => ''),
+    fetchTextSafe(simPageUrl, 2200).catch(() => '')
+  ]);
+
+  const theoryHtml = theoryRes.status === 'fulfilled' ? theoryRes.value : '';
+  const procHtml = procRes.status === 'fulfilled' ? procRes.value : '';
+  let simHtml = simRes.status === 'fulfilled' ? simRes.value : '';
+  let effectiveSimPageUrl = simPageUrl;
+
+  let simulationUrl = extractSimIframeUrl(simHtml, effectiveSimPageUrl);
+  if (!simulationUrl && discovered.simulation && discovered.simulation !== `${baseExp}/simulation.html`) {
+    simulationUrl = discovered.simulation;
+  }
+  if (!simulationUrl && !discovered.simulation) {
+    const simAltUrl = `${baseExp}/simulation/index.html`;
+    const simAltHtml = await fetchTextSafe(simAltUrl, 1800).catch(() => '');
+    if (simAltHtml && !looksLike404Html(simAltHtml) && simAltHtml.length > 350) {
+      simulationUrl = simAltUrl;
+    }
+  }
+
+  const theoryText = extractRichText(theoryHtml, 1700);
+  const procedureSteps = extractProcedureSteps(procHtml);
+
+  if (!html && !aimText && !theoryText && !procedureSteps.length && !simulationUrl) return null;
   const extractedTitle = extractPageTitle(html);
+  const summary = (aimText || theoryText || cleanHtmlText(html)).slice(0, 650);
+
   return {
     id: ex.id,
     name: ex.name,
     url,
     extractedTitle: extractedTitle || ex.name,
-    summary: summary ? summary.slice(0, 650) : '',
+    aim: aimText ? aimText.slice(0, 850) : '',
+    theory: theoryText,
+    procedure: procedureSteps,
+    simulationUrl: simulationUrl || '',
+    summary,
     downloadedAt: new Date().toISOString()
   };
 }
@@ -191,7 +381,9 @@ async function main() {
   for (const [url, relPath] of IITB_URLS) {
     try {
       const txt = await fetchTextSafe(url, 8000);
-      fs.writeFileSync(path.join(MIRROR_IITB, relPath), txt, 'utf8');
+      const outPath = path.join(MIRROR_IITB, relPath);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, txt, 'utf8');
       iitbSaved++;
     } catch (e) {
       console.warn(`  [skip] ${url}: ${e.message}`);
@@ -340,13 +532,18 @@ async function main() {
           name: ex.name,
           url: ex.url,
           extractedTitle: hit.extractedTitle,
+          aim: hit.aim || hit.summary || '',
+          theory: hit.theory || '',
+          procedure: Array.isArray(hit.procedure) ? hit.procedure : [],
+          simulationUrl: hit.simulationUrl || '',
           summary: hit.summary,
           downloadedAt: hit.downloadedAt
         });
-        if (hit.summary && hit.summary.length >= 30 && !expDetailsMap[norm]) {
+        if (((hit.summary && hit.summary.length >= 30) || hit.simulationUrl) && !expDetailsMap[norm]) {
           expDetailsMap[norm] = {
             title: hit.extractedTitle && hit.extractedTitle !== ex.name ? hit.extractedTitle : '',
-            summary: hit.summary.slice(0, 210)
+            summary: (hit.aim || hit.summary || '').slice(0, 210),
+            simUrl: hit.simulationUrl || ''
           };
         }
       }

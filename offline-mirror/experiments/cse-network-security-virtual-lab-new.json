@@ -8,64 +8,172 @@
       "name": "Simulation of the Transmission Control Protocol (TCP) communication between two entities",
       "url": "https://ns-amrt.vlabs.ac.in/exp/tcp-simulation/",
       "extractedTitle": "Simulation of the Transmission Control Protocol (TCP) communication between two entities",
-      "summary": "Simulation of the Transmission Control Protocol (TCP) communication between two entities To understand the foundations of network communication between two computing devices through the simulation of the TCP protocol.",
-      "downloadedAt": "2026-12-12T07:26:16.993Z"
+      "aim": "Computer Science and Engineering Network Security Lab Simulation of the Transmission Control Protocol (TCP) communication between two entities To understand the foundations of network communication between two computing devices through the simulation of the TCP protocol.",
+      "theory": "Computer Science and Engineering Network Security Lab Simulation of the Transmission Control Protocol (TCP) communication between two entities The Transmission Control Protocol (TCP) is a reliable, connection-oriented protocol that operates at the Transport Layer of the OSI (Open Systems Interconnection) model. TCP provides a reliable, ordered, and error-checked delivery of data between applications running on hosts. When two entities (e.g., two computers) want to communicate using TCP , they must first establish a connection through a three-way handshake. The three-way handshake involves the following steps: The first entity (the client) sends a SYN (synchronize) message to the second entity (the server) to request a connection. The server responds with a SYN-ACK (synchronize-acknowledge) message to acknowledge the request and also to request a connection from the client. The client then responds with an ACK (acknowledge) message to acknowledge the server's request, and the connection is established. Once the connection is established, data can be exchanged between the two entities. The data is divided into packets, numbered sequentially, and sent in order. TCP ensures that the packets are delivered reliably by performing the following functions: Segmenting data: TCP divides data into smaller segments to fit the maximum transmission unit (MTU) size of the network. Adding a sequence number: TCP assigns a sequence number to each segment to ensure that they are delivered in the correct order. Adding an acknowledgement number: The receiving entity sends an acknowledgment ( ACK ) message with an acknowledgement number indicating the next expected sequence number.",
+      "procedure": [
+        "The client initiates a connection with server by sending a TCP SYN packet.",
+        "The first SYN message contains a random number ( Initial Sequence Number ), unique to each new connection.",
+        "To begin, enter a random four digit number here that will be used as the ISN to initiate communication.",
+        "The server responds with a SYN-ACK packet.",
+        "SYN indicates the random sequence number that the server will be using.",
+        "ACK is an acknowledgement to the client's SYN and is calculated as clientSYN + 1.",
+        "Enter a random number that will be SYN for the server.",
+        "Now, data packet transfer can begin. Try transferring a packet from the client to the server.",
+        "Enter a random string to send to the server and observe the transfer and response."
+      ],
+      "simulationUrl": "https://ns-amrt.vlabs.ac.in/exp/tcp-simulation/simulation/index.html",
+      "summary": "Computer Science and Engineering Network Security Lab Simulation of the Transmission Control Protocol (TCP) communication between two entities To understand the foundations of network communication between two computing devices through the simulation of the TCP protocol.",
+      "downloadedAt": "2026-12-12T07:56:42.075Z"
     },
     {
       "id": "cse-network-security-virtual-lab-new__2",
       "name": "Active attacks - TCP SYN Flood attack",
       "url": "https://ns-amrt.vlabs.ac.in/exp/tcp-syn-flood/",
       "extractedTitle": "Active attacks - TCP SYN Flood attack",
-      "summary": "Active attacks - TCP SYN Flood attack The aim of this experiment is to understand and analyze TCP SYN Flood attacks. We will examine their impact on network resources and explore potential mitigation techniques. The experiment will also demonstrate how attackers exploit the TCP three-way handshake to overwhelm a server's resources, leading to a denial of service.",
-      "downloadedAt": "2026-12-12T07:26:17.519Z"
+      "aim": "Computer Science and Engineering Network Security Lab Active attacks - TCP SYN Flood attack The aim of this experiment is to understand and analyze TCP SYN Flood attacks. We will examine their impact on network resources and explore potential mitigation techniques. The experiment will also demonstrate how attackers exploit the TCP three-way handshake to overwhelm a server's resources, leading to a denial of service.",
+      "theory": "Computer Science and Engineering Network Security Lab Active attacks - TCP SYN Flood attack Introduction Active attacks in network security refer to any unauthorized actions aimed at altering system resources or affecting their operations. This section provides a detailed overview of various active attack types, including their methodologies and common tools. We will explore Denial of Service, Man-in-the-Middle, Session Hijacking, SQL Injection, Cross-Site Scripting, Malware Injection, and Spoofing attacks. Finally, we will discuss key preventive measures and conclude with a look at the evolving threat landscape. Types of Active Attacks 1. Denial of Service (DoS) Attacks Denial of Service attacks aim to make a network resource unavailable to its intended users by overwhelming it with a flood of illegitimate requests. Example: An attacker floods a web server with excessive requests, causing legitimate requests to be delayed or dropped, thus denying service to legitimate users. Denial of Service Attack Flow A Denial of Service (DoS) attack aims to overwhelm a server, making it unavailable to legitimate users. Steps in a DoS Attack: Attacker Scans for Target (1) Attacker uses Nmap to find open ports/services on target server (2) Attacker identifies vulnerable service (e.g., HTTP on port 80) (3) Attacker launches flood of requests (e.g., SYN flood) (4) Server becomes overwhelmed, unable to process legitimate requests (5) Legitimate users are unable to access the service (DoS) 2. Man-in-the-Middle (MITM) Attacks MITM attacks involve an attacker intercepting and altering the communication between two parties who believe they are directly communicating with each other. Example:",
+      "procedure": [
+        "Understand the Attack Mechanism : A TCP SYN Flood attack exploits the TCP three-way handshake.",
+        "The attacker sends many SYN requests to a server but never sends the final ACK packet.",
+        "This leaves many \"half-open\" connections, which consumes the server's resources and prevents legitimate users from connecting.",
+        "Expected Outcome : The server's connection table will be filled with half-open connections, making it unresponsive.",
+        "Initiate the Attack : Select an available (free) port on the attacker machine.",
+        "Send a SYN message from the attacker's port to a server port to begin the TCP handshake.",
+        "Overwhelm the Server : Continuously send SYN messages to the server from different source ports.",
+        "Do not respond to the server's SYN-ACK replies. This is crucial for leaving connections half-open.",
+        "Observe and Verify the Impact : As the attack continues, the server's available connection slots will be exhausted.",
+        "Attempt to make a legitimate connection to the server. You should observe that the server is unresponsive.",
+        "Once the server is unresponsive, click on \"Verify\" to confirm that the Denial of Service attack was successful.",
+        "Monitor Port Status : Hover over any port on the server to view its port number and current connection status (e.g., SYN_RECV )."
+      ],
+      "simulationUrl": "https://ns-amrt.vlabs.ac.in/exp/tcp-syn-flood/simulation/index.html",
+      "summary": "Computer Science and Engineering Network Security Lab Active attacks - TCP SYN Flood attack The aim of this experiment is to understand and analyze TCP SYN Flood attacks. We will examine their impact on network resources and explore potential mitigation techniques. The experiment will also demonstrate how attackers exploit the TCP three-way handshake to overwhelm a server's resources, leading to a denial of service.",
+      "downloadedAt": "2026-12-12T07:56:40.394Z"
     },
     {
       "id": "cse-network-security-virtual-lab-new__3",
       "name": "Passive attacks - Eavesdropping",
       "url": "https://ns-amrt.vlabs.ac.in/exp/eavesdropping/",
       "extractedTitle": "Passive attacks - Eavesdropping",
-      "summary": "To understand how passive attacks like eavesdropping occur in a network.",
-      "downloadedAt": "2026-12-12T07:26:17.259Z"
+      "aim": "Computer Science and Engineering Network Security Lab Passive attacks - Eavesdropping To understand how passive attacks like eavesdropping occur in a network.",
+      "theory": "Computer Science and Engineering Network Security Lab Passive attacks - Eavesdropping Passive attacks are security attacks that involve intercepting or monitoring data transmissions without modifying them. The goal is to eavesdrop on sensitive information or gather data for future exploitation. Types of Passive Attacks Eavesdropping : This is the act of secretly listening to a private conversation or data transmission between two parties. An attacker can use techniques like packet sniffing to intercept and capture data. The goal is to gather sensitive information, such as login credentials or personal data, that can be used for malicious purposes. Since eavesdropping does not alter the data, it can continue undetected while compromising privacy. Traffic Analysis : In traffic analysis, an attacker monitors patterns in network traffic to deduce information. This can reveal who is communicating, how often, and at what times, even if the content of the communication is encrypted. Passive attacks are difficult to detect because they don't disrupt data exchange. Strong encryption and authentication are the primary defenses, ensuring that even intercepted data remains confidential. Network monitoring tools can also help detect suspicious activity. Example of Eavesdropping An eavesdropping attack typically follows these steps: Data Transmission : A sender (e.g., Alice) sends data packets to a receiver (e.g., Bob) over a network. Silent Interception : An attacker (e.g., Eve) on the same network uses a tool like a packet sniffer to silently monitor and capture these packets without altering them. Information Exposure : Because the communication is unencrypted, Eve can read the",
+      "procedure": [
+        "Click \"Start\" to begin the experiment. You will see an intercepted packet displayed on the terminal, demonstrating communication over an unencrypted channel.",
+        "The client sends a key request to the server. In response, the server sends back a key for encrypted communication.",
+        "Click \"Next\" to create an encrypted channel. The client then sends the encrypted username and a new key for a second encrypted channel.",
+        "Click \"Next\" again to create the second encrypted channel, which uses the key from the previous step. The client then sends the final encrypted packet.",
+        "Now, identify the encryption method from the message in the unencrypted channel.",
+        "Use the \"Decrypt\" tool under the \"ENCRYPTION METHODS\" toggle to decrypt the intercepted messages.",
+        "Copy the decrypted username and password and enter them into the corresponding text fields.",
+        "Click \"Verify.\" The experiment is successful if the decrypted username and password are correct."
+      ],
+      "simulationUrl": "https://ns-amrt.vlabs.ac.in/exp/eavesdropping/simulation/index.html",
+      "summary": "Computer Science and Engineering Network Security Lab Passive attacks - Eavesdropping To understand how passive attacks like eavesdropping occur in a network.",
+      "downloadedAt": "2026-12-12T07:56:40.660Z"
     },
     {
       "id": "cse-network-security-virtual-lab-new__4",
       "name": "Combining passive and active attacks - Replay Attacks",
       "url": "https://ns-amrt.vlabs.ac.in/exp/replay-attacks/",
       "extractedTitle": "Combining passive and active attacks - Replay Attacks",
-      "summary": "Combining passive and active attacks - Replay Attacks This experiment aims to demonstrate how passive and active attacks can be combined to intercept and manipulate data. By simulating a replay attack, you will learn how an attacker can capture, record, and re-transmit sensitive information to gain unauthorized access to a system. This exercise highlights a real-world scenario where multiple attack techniques are used to compromise confidential data.",
-      "downloadedAt": "2026-12-12T07:26:16.994Z"
+      "aim": "Computer Science and Engineering Network Security Lab Combining passive and active attacks - Replay Attacks This experiment aims to demonstrate how passive and active attacks can be combined to intercept and manipulate data. By simulating a replay attack, you will learn how an attacker can capture, record, and re-transmit sensitive information to gain unauthorized access to a system. This exercise highlights a real-world scenario where multiple attack techniques are used to compromise confidential data.",
+      "theory": "Computer Science and Engineering Network Security Lab Combining passive and active attacks - Replay Attacks A combined cyber attack leverages both passive and active techniques to compromise a system or gain unauthorized access to sensitive information. Here are some examples of how passive and active attacks can be combined: Man-in-the-Middle (MITM) Attack: A MITM attack involves intercepting and eavesdropping on data transmissions between two parties, while also actively altering the data being transmitted. This allows the attacker to not only listen to the conversation but also manipulate it in real-time. For example, an attacker could intercept login credentials being sent over an unsecured network, and then alter the credentials to gain unauthorized access to a system. Password Cracking: Password cracking involves trying to guess or crack a user's password to gain access to their account or system. In a combined attack, an attacker could use a passive attack like eavesdropping to intercept a user's login credentials, and then use an active attack like brute force password cracking to guess the user's password. Phishing: Phishing involves tricking a user into providing sensitive information, such as login credentials or financial information. In a combined attack, an attacker could use a passive attack like eavesdropping to intercept a user's login credentials, and then use an active attack like phishing to trick the user into providing additional sensitive information. To protect against combined attacks, it's important to implement multiple layers of security, such as using encryption to protect data transmissions, using multi-factor authentication to verify user",
+      "procedure": [
+        "Choose a channel to intercept. For this simulation, you will act as the Attacker .",
+        "Click \"Start\" to begin the simulation.",
+        "Observe the communication path. You will see the connection rerouted from the Client to the Attacker's machine and then to the Server . The terminal at the bottom will display connection status messages.",
+        "Click \"Next\" to initiate packet transmission.",
+        "Watch as a packet from the Client is intercepted by the Attacker . The intercepted packet's contents will be displayed in the terminal. With this packet, the Attacker can now impersonate the Client .",
+        "To replay the intercepted packet, click the corresponding port number in the \"Respond\" section of the Attacker's computer view.",
+        "Observe as the Attacker sends the captured packet to the Server , impersonating the Client .",
+        "Click \"Next\" for the Server to send its response. This response, intended for the Client , will also be intercepted by the Attacker .",
+        "Observe the intercepted response from the Server , which contains the Client's username and password.",
+        "To forward the server's response to the original Client , click the corresponding port number in the \"Respond\" section of the Attacker's computer view.",
+        "Observe the packet being sent from the Attacker to the Client .",
+        "Once the username and password appear on the Client's screen, copy and paste them into the input fields provided for verification."
+      ],
+      "simulationUrl": "https://ns-amrt.vlabs.ac.in/exp/replay-attacks/simulation/index.html",
+      "summary": "Computer Science and Engineering Network Security Lab Combining passive and active attacks - Replay Attacks This experiment aims to demonstrate how passive and active attacks can be combined to intercept and manipulate data. By simulating a replay attack, you will learn how an attacker can capture, record, and re-transmit sensitive information to gain unauthorized access to a system. This exercise highlights a real-world scenario where multiple attack techniques are used to compromise confidential data.",
+      "downloadedAt": "2026-12-12T07:56:40.755Z"
     },
     {
       "id": "cse-network-security-virtual-lab-new__5",
       "name": "Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication",
       "url": "https://ns-amrt.vlabs.ac.in/exp/kerberos-protocol/",
       "extractedTitle": "Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication",
-      "summary": "Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication To demonstrate the process of secure mutual authentication in the Kerberos protocol using an interactive simulation.",
-      "downloadedAt": "2026-12-12T07:26:17.013Z"
+      "aim": "Computer Science and Engineering Network Security Lab Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication To demonstrate the process of secure mutual authentication in the Kerberos protocol using an interactive simulation.",
+      "theory": "Computer Science and Engineering Network Security Lab Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication Kerberos is a network authentication protocol that enables secure communication over an insecure network. It allows clients and servers to prove their identities to each other without transmitting passwords over the network. The protocol relies on a trusted third party—called the **Kerberos Authentication Server (AS)**—to authenticate users and issue tickets that grant access to network services. Kerberos uses symmetric key cryptography , where the same key is used to encrypt and decrypt messages. This approach ensures confidentiality and integrity during communication between clients and servers. When a user logs in, the following steps occur: Request for a Ticket The client requests a ticket from the Kerberos Authentication Server (AS) to access a specific network service, sending the user's identity and a timestamp. Authentication Server Response The AS responds with a Ticket Granting Ticket (TGT) and a session key , both encrypted using the user's password. The session key is a temporary cryptographic key used to secure communication between the user and the ticket-granting system. Request for a Service Ticket The client then sends the TGT and a request for a service ticket to the Ticket Granting Server (TGS) . Service Ticket Response The TGS validates the TGT and issues a service ticket , which contains another session key encrypted using the service's secret key. Service Request The client presents this service ticket to the desired service (e.g., a file server), establishing trust without revealing credentials.",
+      "procedure": [
+        "Initiate Authentication: Select the Client as the source and the Authentication Server (AS) as the destination.",
+        "This represents the client requesting a Ticket-Granting Ticket (TGT).",
+        "Draw the line to represent this request.",
+        "Receive TGT: The AS will respond to the Client. Select the AS as the source and the Client as the destination.",
+        "This simulates the AS sending the TGT and a session key to the client.",
+        "Draw the line for this step.",
+        "Request Service Ticket: Select the Client as the source and the Ticket-Granting Server (TGS) as the destination.",
+        "The client sends the TGT to request a service ticket.",
+        "Draw the corresponding line.",
+        "Receive Service Ticket: The TGS validates the TGT and sends a service ticket to the client.",
+        "Select the TGS as the source and the Client as the destination.",
+        "Draw this communication line."
+      ],
+      "simulationUrl": "https://ns-amrt.vlabs.ac.in/exp/kerberos-protocol/simulation/index.html",
+      "summary": "Computer Science and Engineering Network Security Lab Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication To demonstrate the process of secure mutual authentication in the Kerberos protocol using an interactive simulation.",
+      "downloadedAt": "2026-12-12T07:56:40.423Z"
     },
     {
       "id": "cse-network-security-virtual-lab-new__6",
       "name": "Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server",
       "url": "https://ns-amrt.vlabs.ac.in/exp/ssl-simulation/",
       "extractedTitle": "Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server",
-      "summary": "Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server To understand the SSL process by using commands to communicate with a server. This experiment reinforces students' understanding of the working of the SSL protocol through a simplified set of commands.",
-      "downloadedAt": "2026-12-12T07:26:17.027Z"
+      "aim": "Computer Science and Engineering Network Security Lab Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server To understand the SSL process by using commands to communicate with a server. This experiment reinforces students' understanding of the working of the SSL protocol through a simplified set of commands.",
+      "theory": "Computer Science and Engineering Network Security Lab Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server SSL (Secure Sockets Layer), now known as TLS (Transport Layer Security), is a protocol for encrypting and securing data transmitted over the internet. It provides a secure and encrypted channel between a client (such as a web browser) and a server, ensuring that data transmitted over the internet cannot be intercepted or tampered with by third parties. When an SSL/TLS connection is established between a client and server, the data transmitted between them is encrypted using a cryptographic key. This key is generated during the SSL/TLS handshake process and is known only to the client and server. SSL/TLS also provides authentication, which ensures that the client is communicating with the intended server and not an impostor. This is done by verifying the server's digital certificate, which contains information about the server's identity and public key. The client can use this information to ensure that it is communicating with a legitimate server. Here is how SSL/TLS works: Client Hello: The client initiates the SSL/TLS connection by sending a ClientHello message to the server. This message contains information about the client's SSL/TLS capabilities, such as the version of SSL/TLS supported, cipher suites, and compression methods. Server Hello: The server responds with a ServerHello message, which includes the SSL/TLS version, a cipher suite, and a server certificate. The server certificate contains a public key that the client can use to encrypt data before sending it to the server. Client Authentication: If",
+      "procedure": [
+        "Initiate Connection: Begin a session by typing the following command on a terminal, using the server's IP address and port. This is analogous to a web browser starting a connection to a website. openssl s_client -connect host:port",
+        "Client Generates the Session Key: The client now generates a random symmetric key . This key is called a session key because it will be used to encrypt all data for the remainder of this session. openssl rand -hex 16 > sessionkey.txt",
+        "Take a look at this key. This is the secret that both client and server need to agree upon to communicate securely.",
+        "Client Encrypts the Session Key: To send the session key securely to the server, the client encrypts it using the server's public key (from step 2). This ensures that only the server can decrypt it. openssl rsautl -encrypt -pubin -inkey server_pubkey.pem -in sessionkey.txt -out sessionkey.enc",
+        "Client Sends the Encrypted Key: The client sends the encrypted session key to the server. An eavesdropper cannot make sense of this data. This step is often called key exchange . In this particular method (RSA key transport), the \"exchange\" involves the client creating a key and securely transporting it to the server. cat sessionkey.enc | nc host port",
+        "Server Decrypts the Session Key: The server receives the encrypted data and uses its private key to decrypt it, revealing the original session key created by the client. openssl rsautl -decrypt -in sessionkey.enc -out sessionkey.txt -inkey server_privkey.pem",
+        "Shared Secret Achieved! Both client and server now possess the same secret session key. All subsequent communication can be encrypted and decrypted using this shared key. You can cat the decrypted file on the server side; it should be identical to the key generated by the client in step 3.",
+        "To identify the host IP, the client will send a ping request to the server by executing the following command: ping -c 3 IP_ADDRESS",
+        "To display the certificate info of the server, the client will execute the following command: openssl x509 -in server.crt -text -noout",
+        "To quit the session, the client will execute the following command: quit"
+      ],
+      "simulationUrl": "https://ns-amrt.vlabs.ac.in/exp/ssl-simulation/simulation/index.html",
+      "summary": "Computer Science and Engineering Network Security Lab Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server To understand the SSL process by using commands to communicate with a server. This experiment reinforces students' understanding of the working of the SSL protocol through a simplified set of commands.",
+      "downloadedAt": "2026-12-12T07:56:42.236Z"
     },
     {
       "id": "cse-network-security-virtual-lab-new__7",
       "name": "To understand intrusion prevention systems - Firewall",
       "url": "https://ns-amrt.vlabs.ac.in/exp/firewall/",
       "extractedTitle": "Understanding Intrusion prevention system using firewalls",
-      "summary": "Understanding Intrusion prevention system using firewalls To configure a simulated firewall to allow only specific types of packets/messages to reach a protected server. To understand the role of a firewall in preventing network intrusions.",
-      "downloadedAt": "2026-12-12T07:26:17.050Z"
+      "aim": "Computer Science and Engineering Network Security Lab Understanding Intrusion prevention system using firewalls To configure a simulated firewall to allow only specific types of packets/messages to reach a protected server. To understand the role of a firewall in preventing network intrusions.",
+      "theory": "Computer Science and Engineering Network Security Lab Understanding Intrusion prevention system using firewalls An Intrusion Prevention System (IPS) is a security tool that actively monitors network traffic for malicious activity. It analyzes data in real-time to identify known attack patterns, unusual behavior, and other threats. When an attack is detected, the IPS takes immediate action to block it, safeguarding the network and its resources. IPS solutions can be deployed at the network perimeter, in the data center, or on individual endpoints, making them a crucial part of modern cybersecurity. Two popular examples of IPS are: Cisco's Firepower IPS : This system uses a combination of signature-based detection and machine learning to identify and stop a wide range of network attacks, including malware and DDoS attacks. Suricata : An open-source IPS that employs signature-based and anomaly detection techniques to prevent intrusions and exploitation of vulnerabilities. A firewall is another essential network security device that acts as a filter for incoming and outgoing traffic. Based on a set of predefined security rules, it permits or denies traffic to prevent unauthorized access to a private network. For instance, a firewall can be configured to allow web browsing traffic (port 80) while blocking protocols commonly used for other services. Firewalls serve as the first line of defense in network security and can be hardware-based, software-based, or implemented in the cloud. While both IPS and firewalls are vital for network security, they serve different functions. A firewall enforces access control policies by filtering traffic based on rules (e.g., ports, IP",
+      "procedure": [
+        "In this experiment, you will learn how to configure a firewall to block traffic from specific ports from a server to a client.",
+        "Enter the configuration mode of the firewall by typing the following command: configure terminal",
+        "Get the interface information of the server which is in interface. IP address of the server using the following command: show interface INTERFACE_NAME",
+        "Get the access list information of the firewall using the following command: show access-lists",
+        "Use the following command to block traffic of TCP packets from a specific port to the server: access-list block-packet deny tcp any host SERVER_IP_ADDRESS eq PORT_NUMBER",
+        "Use the following command to allow traffic of TCP packets from a specific port to the server: access-list allow-packet allow tcp any host SERVER_IP_ADDRESS eq PORT_NUMBER"
+      ],
+      "simulationUrl": "https://ns-amrt.vlabs.ac.in/exp/firewall/simulation/index.html",
+      "summary": "Computer Science and Engineering Network Security Lab Understanding Intrusion prevention system using firewalls To configure a simulated firewall to allow only specific types of packets/messages to reach a protected server. To understand the role of a firewall in preventing network intrusions.",
+      "downloadedAt": "2026-12-12T07:56:40.957Z"
     },
     {
       "id": "cse-network-security-virtual-lab-new__8",
       "name": "Understanding Intrusion Detection System using firewalls",
       "url": "https://ns-amrt.vlabs.ac.in/exp/intrusion-detection/",
       "extractedTitle": "To understand intrusion detection systems- Firewall",
-      "summary": "To understand intrusion detection systems- Firewall To configure a simulated firewall to alert an admin of specific types of packets/messages are detected. To understand the role of a firewall in detecting network intrusions.",
-      "downloadedAt": "2026-12-12T07:26:17.053Z"
+      "aim": "Computer Science and Engineering Network Security Lab To understand intrusion detection systems- Firewall To configure a simulated firewall to alert an admin of specific types of packets/messages are detected. To understand the role of a firewall in detecting network intrusions.",
+      "theory": "Computer Science and Engineering Network Security Lab To understand intrusion detection systems- Firewall Intrusion Detection Systems (IDS) are security devices that monitor network traffic for signs of malicious activity and report on them. An IDS analyzes network traffic in real-time, using various techniques to identify attacks. For example, some systems like Cisco's Firepower can operate in IDS mode, using a combination of signature-based detection for known threats and machine learning to identify novel attacks. Open-source solutions like Suricata and Snort are popular IDS tools that employ both signature-based and anomaly-detection techniques to spot unusual traffic behavior. By identifying threats such as malware, DDoS attacks, and vulnerability exploits, an IDS provides visibility into security threats against the network. They can be deployed at the network perimeter, in the data center, or on individual endpoints to monitor traffic. A firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules. It is designed to prevent unauthorized access to or from a private network by filtering the traffic that passes through it. For example, a firewall can be configured with rules to allow web traffic on port 80 while blocking traffic on other ports from untrusted sources. This helps prevent unauthorized access and shields against many common cyber threats. Firewalls can be hardware or software-based and are deployed in on-premise, cloud, or hybrid infrastructures, serving as a crucial first line of defense. While both IDS and firewalls are critical for network security, they serve distinct but",
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Computer Science and Engineering Network Security Lab To understand intrusion detection systems- Firewall To configure a simulated firewall to alert an admin of specific types of packets/messages are detected. To understand the role of a firewall in detecting network intrusions.",
+      "downloadedAt": "2026-12-12T07:56:42.567Z"
     }
   ]
 }

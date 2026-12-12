@@ -8,64 +8,192 @@
       "name": "Isoelectric Precipitation of Proteins: Casein from Milk",
       "url": "https://biotech01.vlabs.ac.in/exp/casein-from-milk/",
       "extractedTitle": "Isoelectric Precipitation of Proteins: Casein from Milk",
-      "summary": "Isoelectric Precipitation of Proteins: Casein from Milk To perform the isoelectric precipitation of casein present in milk.",
-      "downloadedAt": "2026-12-12T07:26:29.888Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Isoelectric Precipitation of Proteins: Casein from Milk To perform the isoelectric precipitation of casein present in milk.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Isoelectric Precipitation of Proteins: Casein from Milk Milk is a mixture of many types of proteins, most of them present in very small amounts. Milk proteins are classified into three main groups of proteins on the basis of their widely different behaviors and forms of existence. They are caseins (80%), whey proteins and minor proteins. Casein is a heterogeneous mixture of phosphorous containing proteins in milk. Casein is present in milk as calcium salt and calcium caseinate. It is a mixture of alpha, beta and kappa caseins to form a cluster called micelle. These micelles are responsible for the white opaque appearance of milk. Casein, like proteins, are made up of many hundreds of individual amino acids. Each may have a positive or a negative charge, depending on the pH of the [milk] system. At some pH value, all the positive charges and all the negative charges on the [casein] protein will be in balance, so that the net charge on the protein will be zero. That pH value is known as the isoelectric point (IEP) of the protein and is generally the pH at which the protein is least soluble. For casein, the IEP is approximately 4.6 and it is the pH value at which acid casein is precipitated. In milk, which has a pH of about 6.6, the casein micelles have a net negative charge and are quite stable. During the addition of acid to milk, the negative charges on the outer surface of the micelle are neutralized (the phosphate groups are protonated), and the neutral protein precipitates. The same principle applies when milk is fermented to curd. The lactic acid bacillus produces lactic acid as the major metabolic",
+      "procedure": [
+        "Raw milk - 100ml",
+        "0.2N HCl - 50ml",
+        "Diethyl ether - 50ml",
+        "50% Ethanol - 50ml",
+        "Whatman No 1 filter paper strip (Size 25×50mm) - 2 no.",
+        "Measure 100ml of milk in a measuring cylinder and transfer 25ml of milk to four Oakridge centrifuge tubes each.",
+        "Centrifuge the milk in a centrifuge at 4000rpm at room temperature (25- 30o C) for 20 minutes. This is done to remove the fats and lipids from the mixture.",
+        "After centrifugation, carefully remove the fats and lipids from the surface of the milk with a spatula.",
+        "Then transfer the milk from all the tubes into a beaker and add equal volume of distilled water and stir well. Now check the pH.",
+        "Start adding 0.2N HCl drop by drop into the milk mixture and stir well.",
+        "Note the PH at which precipitation (white curdy substances) appears. The pH should be 4.6.",
+        "Take the curdy precipitate and allow it to sediment. Now decant the supernatant using a filter paper and funnel and wash the precipitate with distilled water to remove the salts, then wash with diethyl ether and ethanol."
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Isoelectric Precipitation of Proteins: Casein from Milk To perform the isoelectric precipitation of casein present in milk.",
+      "downloadedAt": "2026-12-12T07:57:09.738Z"
     },
     {
       "id": "bio-biochemistry-virtual-lab-i__2",
       "name": "Detection of Adulteration in Milk",
       "url": "https://biotech01.vlabs.ac.in/exp/adulteration-in-milk/",
       "extractedTitle": "Detection of Adulteration in Milk",
-      "summary": "Detection of Adulteration in Milk To detect various adulterants present in milk using specific biochemical tests.",
-      "downloadedAt": "2026-12-12T07:26:30.142Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Detection of Adulteration in Milk To detect various adulterants present in milk using specific biochemical tests.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Detection of Adulteration in Milk Quality control tests for milk are very important to assure adulterant free milk for consumption. Adulteration of milk reduces the quality of milk and can even make it hazardous. Adulterants like soap, acid, starch, table sugar and chemicals like formalin may be added to the milk. Most of the it chemicals used as adulterants are poisonous and cause health hazards. Adulterants are mainly added to increase the shelf life of milk. Some of the preservatives like acid and formalin is added to the milk as adulterants, thereby increasing the storage period of milk. Generally, water is added to the milk to increase the volume content of the milk. Some of the common adulterants found in milk and their detection are discussed. 1) Microorganism: Milk may contain some harmful microorganisms like bacteria along with some potentially beneficial microbes. Microbiological analysis of milk is carried out to determine the degree of bacterial contamination in milk and to understand the chemical changes brought in milk as a result of microbial action. Pasteurization is done to destroy such harmful bacteria. If pasteurization of milk is not carried out properly there will be presence of larger count of bacteria in the milk. Methylene blue Reduction test is used to detect the presence of bacteria in milk. This test works on the principle that the methylene blue indicator is present in an oxidized form, but in the presence of bacteria, leads to the reduction of this indicator in a comparatively short span of time. The blue color developed on addition of the indicator to the milk will change to",
+      "procedure": [
+        "Test tubes and test tube holder",
+        "Methylene Blue indicator",
+        "Ferric chloride",
+        "2% Sodium Hydroxide",
+        "2% Sodium Hypochlorite",
+        "Phenolphthalein indicator",
+        "Detection of Starch: Measure out 3ml milk into a test tube. The test tube is then kept for incubation in boiling water bath for 5 minutes. After incubation, the test tube is then cooled and few drops of 1% iodine solution and mix the contents well. Appearance of blue black color indicates presence starch in milk.",
+        "Detection of Acids: Measure out 5ml milk into a test tube. Add few drops of Conc. Sulphuric acid and gently shake the test tube. Add 0.5% ferric chloride solution drop wise into the test tube. Mix the contents well. Development of buff color is indicative of the presence of benzoic acid and if violet color is observed shows the presence of salicylic acid.",
+        "Detection of Soap: Measure out 10ml milk into a test tube. Add 10ml of hot water into the test tube containing milk. Now add 1-2 drops of phenolphthalein indicator solution into the test tube. Gently mix the contents of the test tube. Development of pink color on addition of phenolphthalein indicator confirms the presence of soap in milk.",
+        "Detection of Formalin: Measure out 2ml milk into a test tube. Gently add 2ml of 90% Sulphuric acid and ferric chloride mixture into the test tube. Formation of purple color ring at the interface of two layers indicates that the milk is adulterated with formalin.",
+        "Always wear lab coat and gloves when you are in the lab. When you enter the lab, switch on the exhaust fan and make sure that all the reagents required for the experiment are available. If it is not available, prepare the reagents using the components shown in the reagent preparation.",
+        "Make sure that the waterbath is set to 100 degree celsius before starting with the experiment."
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Detection of Adulteration in Milk To detect various adulterants present in milk using specific biochemical tests.",
+      "downloadedAt": "2026-12-12T07:57:09.474Z"
     },
     {
       "id": "bio-biochemistry-virtual-lab-i__3",
       "name": "Estimation of Iodine Value of Fats and Oils",
       "url": "https://biotech01.vlabs.ac.in/exp/iodine-value-fats-oils/",
       "extractedTitle": "Estimation of Iodine Value of Fats and Oils",
-      "summary": "Estimation of Iodine Value of Fats and Oils To determine the iodine value of fats and oils and thus estimate the unsaturation of the fats and oils.",
-      "downloadedAt": "2026-12-12T07:26:29.888Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of Iodine Value of Fats and Oils Aim of the experiment To determine the iodine value of fats and oils and thus estimate the unsaturation of the fats and oils.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of Iodine Value of Fats and Oils Fats and oils are a mixture of triglycerids. Triglycerides are made up of three fatty acids linked to glycerol by fatty acyl esters. Fatty acids are long chain hydrocarbons with carboxyl groups (COOH groups). These fatty acids can be classified into saturated or unsaturated based on the number of double bonds present in the fatty acid. Saturated fatty acids contain only single bond between the carbon atoms and are tend to be solids at room temperature. Unsaturated fatty acids contain double bonds between the carbon atom in addition to the single bonds present in the fatty acid chain. They are likely to exists as liquids at room temperature. The double bonds present in the naturally occurring unsaturated fats are in the Cis form. Trans fatty acids are associated with health problems and cardiovascular diseases. Unsaturated fatty acids can be converted into saturated by the process of hydrogenation. Depending upon the degree of unsaturation, the fatty acids can combine with oxygen or halogens to form saturated fatty acids. So it is important to know the extend to which a fatty acid is unsaturated. There are different methods for checking the unsaturation level in fatty acids, one among them is by determining the iodine value of fats. Iodine value or number is the number of grams of iodine consumed by 100g of fat. A higher iodine value indicates a higher degree of unsaturation. fig: unsaturated fatty acids Fatty acids react with a halogen [ iodine] resulting in the addition of the halogen at the C=C double bond site. In this reaction, iodine monochloride reacts",
+      "procedure": [
+        "Arrange all the reagent solutions prepared and the requirements on the table.",
+        "Pipette out 10ml of fat sample dissolved in chloroform to an iodination flask labelled as “TEST\".",
+        "Add 20ml of Iodine Monochloride reagent in to the flask. Mix the contents in the flask thoroughly.",
+        "Then the flask is allowed to stand for a half an hour incubation in dark.",
+        "Set up a BLANK in another iodination flask by adding 10ml Chloroform to the flask.",
+        "Add to the BLANK, 20ml of Iodine Monochloride reagent and mix the contents in the flask thoroughly.",
+        "Incubate the BLANK in dark for 30 minutes.",
+        "Meanwhile, Take out the TEST from incubation after 30 minutes and add 10 ml of potassium iodide solution into the flask.",
+        "Rinse the stopper and the sides of the flask using 50 ml distilled water.",
+        "Titrate the “TEST” against standardized sodium thiosulphate solution until a pale straw colour is observed.",
+        "Add about 1ml starch indicator into the contents in the flask, a purple colour is observed.",
+        "Continue the titration until the colour of the solution in the flask turns colourless."
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of Iodine Value of Fats and Oils Aim of the experiment To determine the iodine value of fats and oils and thus estimate the unsaturation of the fats and oils.",
+      "downloadedAt": "2026-12-12T07:57:10.052Z"
     },
     {
       "id": "bio-biochemistry-virtual-lab-i__4",
       "name": "Estimation of Blood Glucose by Glucose Oxidase Method",
       "url": "https://biotech01.vlabs.ac.in/exp/glucose-oxidase-method/",
       "extractedTitle": "Estimation of blood glucose by Glucose oxidase method",
-      "summary": "Estimation of blood glucose by Glucose oxidase method To understand the importance of measuring blood glucose level. To understand the principles of enzymatic estimation of glucose.",
-      "downloadedAt": "2026-12-12T07:26:29.899Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of blood glucose by Glucose oxidase method To understand the importance of measuring blood glucose level. To understand the principles of enzymatic estimation of glucose.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of blood glucose by Glucose oxidase method Glucose is a simple sugar which is a permanent and immediate primary source of energy to all of the cells in our body. The glucose in blood is obtained from the food that you eat. This glucose gets absorbed by intestines and distributed to all of the cells in body through bloodstream and breaks it down for energy. Body tries to maintain a constant supply of glucose for your cells by maintaining a constant blood glucose concentration. The concentration of glucose in blood, expressed in mg/dl, is defined by the term glycemia. The value of blood sugar in humans generally ranges from 70 - 100 mg/dl. Blood sugar levels are regulated by the hormones insulin and glucagon which act antagonistically. These two hormones are secreted by the islet cells of the pancreas, and thus are referred to as pancreatic endocrine hormones. When the blood glucose levels are high, insulin hormone secreted which causing liver to convert more glucose molecules into glycogen and when the blood glucose levels are low glucagon secreted and act on liver cells to promote the breakdown of glycogen to glucose and increases the blood glucose concentrations. Essentially blood glucose levels determine the time of secretion of these hormones. The blood glucose level is easily changed under the influence of some external and internal factors such as body composition, age, physical activity and sex. Diabetes is a disease related by the abnormal metabolism of blood sugar and defective insulin production. So blood sugar levels are an important parameter for the study of diabetes. The level of",
+      "procedure": [
+        "2N Sodium hydroxide (NaOH) - 8g of NaOH is dissolve and finally make up the volume to 100ml with distilled water.",
+        "Sodium Sulphate- Zinc sulphate reagent – Dilute 55ml of the zinc sulphate solution (10g/100ml ZnSO4.7H2O) to 1 litre with the sodium sulphate solution (93mmol/liter).",
+        "Phosphate buffer 0.05M pH-7.2",
+        "Glucose oxidase reagent: Prepare this reagent fresh by dissolving 25mg of glucose oxidase and 1% ortho - toluidine in the sodium phosphate buffer. Add a small quantity of peroxidase (2mg) and makeup to 250ml with the buffer. This solution is active for about 4 weeks if stored in a brown colored bottle at 4°C."
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of blood glucose by Glucose oxidase method To understand the importance of measuring blood glucose level. To understand the principles of enzymatic estimation of glucose.",
+      "downloadedAt": "2026-12-12T07:57:09.737Z"
     },
     {
       "id": "bio-biochemistry-virtual-lab-i__5",
       "name": "Estimation of Saponification Value of Fats/Oils",
       "url": "https://biotech01.vlabs.ac.in/exp/saponification-value-fats-oils/",
       "extractedTitle": "Estimation of Saponification Value of Fats/Oils.",
-      "summary": "Estimation of Saponification Value of Fats/Oils. To Estimate the Saponification value of oils.",
-      "downloadedAt": "2026-12-12T07:26:30.145Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of Saponification Value of Fats/Oils. To Estimate the Saponification value of oils.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of Saponification Value of Fats/Oils. Fats and oils are the principle stored forms of energy in many organisms. They are highly reduced compounds and are derivatives of fatty acids. Fatty acids are carboxylic acids with hydrocarbon chains of 4 to 36 carbons, they can be saturated or unsaturated. The simplest lipids constructed from fatty acids are triacylglycerols or triglycerides. Triacylglycerols are composed of three fatty acids each in ester linkage with a single glycerol. Since the polar hydroxyls of glycerol and the polar carboxylates of the fatty acids are bound in ester linkages, triacyl glycerols are non polar, hydrophobic molecules, which are insoluble in water. Saponification is the hydrolysis of fats or oils under basic conditions to afford glycerol and the salt of the corresponding fatty acid. Saponification literally means \"soap making\". It is important to the industrial user to know the amount of free fatty acid present, since this determines in large measure the refining loss. The amount of free fatty acid is estimated by determining the quantity of alkali that must be added to the fat to render it neutral. This is done by warming a known amount of the fat with strong aqueous caustic soda solution, which converts the free fatty acid into soap. This soap is then removed and the amount of fat remaining is then determined. The loss is estimated by subtracting this amount from the amount of fat originally taken for the test. The saponification number is the number of milligrams of potassium hydroxide required to neutralize the fatty acids resulting from the complete hydrolysis of",
+      "procedure": [
+        "Fats and Oils [coconut oil, sunflower oil]",
+        "Reflux condenser",
+        "Boiling Water bath",
+        "Glass pipette (25ml)",
+        "Ethanolic KOH(95% ethanol, v/v)",
+        "Potassium hydroxide [0.5N]",
+        "Hydrochloric acid[0.5N]",
+        "Phenolphthalein indicator",
+        "Weigh 1g of fat in a tared beaker and dissolve in about 3ml of the fat solvent [ ethanol /ether mixture].",
+        "Quantitatively transfer the contents of the beaker three times with a further 7ml of the solvent.",
+        "Add 25ml of 0.5N alcoholic KOH and mix well, attach this to a reflux condenser.",
+        "Set up another reflux condenser as the blank with all other reagents present except the fat."
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Estimation of Saponification Value of Fats/Oils. To Estimate the Saponification value of oils.",
+      "downloadedAt": "2026-12-12T07:57:09.516Z"
     },
     {
       "id": "bio-biochemistry-virtual-lab-i__6",
       "name": "Qualitative Analysis of Amino Acid",
       "url": "https://biotech01.vlabs.ac.in/exp/analysis-of-amino-acid/",
       "extractedTitle": "Qualitative Analysis of Amino Acid",
-      "summary": "Qualitative Analysis of Amino Acid To detect the presence of amino acid from a given unknown sample.",
-      "downloadedAt": "2026-12-12T07:26:29.898Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Qualitative Analysis of Amino Acid To detect the presence of amino acid from a given unknown sample.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Qualitative Analysis of Amino Acid Amino acids are building blocks of all proteins, and are linked in series by peptide bond (-CONH-) to form the primary structure of a protein. Amino acids possess an amine group, a carboxylic acid group and a varying side chain that differs between different amino acids. There are 20 naturally occurring amino acids, which vary from one another with respect to their side chains. Their melting points are extremely high (usually exceeding 200°C), and at their pI, they exist as zwitterions, rather than as unionized molecules. Amino acids respond to all typical chemical reactions associated with compounds that contain carboxylic acid and amino groups, usually under conditions where the zwitter ions form is present in only small quantities. All amino acids (except glycine) exhibit optical activity due to the presence of an asymmetric α – Carbon atom. Amino acids with an L – configuration are present in all naturally occurring proteins, whereas those with D – forms are found in antibiotics and in bacterial cell walls. Fig 1. Structure of amino acid Ninhydrin test In the pH range of 4-8, all α- amino acids react with ninhydrin (triketohydrindene hydrate), a powerful oxidizing agent to give a purple colored product (diketohydrin) termed Rhuemann’s purple. All primary amines and ammonia react similarly but without the liberation of carbon dioxide. The imino acids proline and hydroxyproline also react with ninhydrin, but they give a yellow colored complex instead of a purple one. Besides amino acids, other complex structures such as peptides, peptones and proteins also react",
+      "procedure": [
+        "Test tube holder",
+        "Filter paper strip",
+        "Ninhydrin reagent: Ninhydrin (2%W/V) in acetone",
+        "Sodium hydroxide (40%W/V)",
+        "Conc. Nitric acid",
+        "Hydrochloric acid (6N)",
+        "Sulphanilic acid (1%W/V) in 1N HCl",
+        "Sodium nitrite (5%W/V) in distilled water ( to be freshly prepared)",
+        "Sodium carbonate (10%W/V) in distilled water",
+        "Millon’s reagent ( 15%W/V mercuric sulphate in 6N sulphuric acid)",
+        "Sodium nitrite solution(5%) [To be freshly prepared]",
+        "Bromine (5%) in acetic acid(33%) solution"
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Qualitative Analysis of Amino Acid To detect the presence of amino acid from a given unknown sample.",
+      "downloadedAt": "2026-12-12T07:57:09.739Z"
     },
     {
       "id": "bio-biochemistry-virtual-lab-i__7",
       "name": "Qualitative Analysis of Carbohydrates",
       "url": "https://biotech01.vlabs.ac.in/exp/analysis-of-carbohydrates/",
       "extractedTitle": "Qualitative Analysis of Carbohydrates",
-      "summary": "Qualitative Analysis of Carbohydrates To characterize carbohydrates present in an unknown solution on the basis of various chemical assays.",
-      "downloadedAt": "2026-12-12T07:26:29.915Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Qualitative Analysis of Carbohydrates To characterize carbohydrates present in an unknown solution on the basis of various chemical assays.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Qualitative Analysis of Carbohydrates Carbohydrates are polyhydroxy aldehydes and ketones or substances that hydrolyze to yield polyhydroxy aldehydes and ketones. Aldehydes (–CHO) and ketones ( = CO) constitute the major groups in carbohydrates. Carbohydrates are mainly divided into monosaccharides, disaccharides and polysaccharides. The commonly occurring monosaccharides includes glucose, fructose, galactose, ribose, etc. The two monosaccharides combine together to form disaccharides which include sucrose, lactose and maltose. Starch and cellulose fall into the category of polysaccharides, which consist of many monosaccharide residues. Molisch’s Test: This is a common test for all carbohydrates larger than tetroses. The test is on the basis that pentoses and hexoses are dehydrated by conc. Sulphuric acid to form furfural or hydroxymethylfurfural, respectively. These products condense with α-naphthol to form purple condensation product. b: α-Naphthol Fehling’s Test: This forms the reduction test of carbohydrates. Fehling’s solution contains blue alkaline cupric hydroxide solution, heated with reducing sugars gets reduced to yellow or red cuprous oxide and is precipitated. Hence, formation of the yellow or brownish-red colored precipitate helps in the detection of reducing sugars in the test solution. Benedict’s Test: As in Fehling’s test, free aldehyde or keto group in the reducing sugars reduce cupric hydroxide in alkaline medium to red colored cuprous oxide. Depending on the concentration of sugars, yellow to green color is developed . All monosaccharides are reducing sugars as they all have a free",
+      "procedure": [
+        "Test tube holder",
+        "Molisch’s Reagent",
+        "Iodine solution",
+        "Fehling’s reagent A",
+        "Fehling’s reagent B",
+        "Benedict’s qualitative reagent",
+        "Barfoed’s reagent",
+        "Seliwanoff ’s reagent",
+        "Bial’s reagent",
+        "Phenylhydrazine hydrochloride",
+        "Sodium acetate",
+        "Glacial acetic acid"
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Qualitative Analysis of Carbohydrates To characterize carbohydrates present in an unknown solution on the basis of various chemical assays.",
+      "downloadedAt": "2026-12-12T07:57:09.565Z"
     },
     {
       "id": "bio-biochemistry-virtual-lab-i__8",
       "name": "Quantitative Estimation of Amino Acids by Ninhydrin",
       "url": "https://biotech01.vlabs.ac.in/exp/estimation-of-amino-acids/",
       "extractedTitle": "Quantitative Estimation of Amino Acids by Ninhydrin",
-      "summary": "Quantitative Estimation of Amino Acids by Ninhydrin To quantify the amount of amino acids by using ninhydrin reaction.",
-      "downloadedAt": "2026-12-12T07:26:29.927Z"
+      "aim": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Quantitative Estimation of Amino Acids by Ninhydrin To quantify the amount of amino acids by using ninhydrin reaction.",
+      "theory": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Quantitative Estimation of Amino Acids by Ninhydrin Amino acids are known as the building blocks of all proteins. There are 20 different amino acids commonly found in proteins. Amino acids are comprised of a carboxyl group and an amino group attached to the same carbon atom (the α carbon). They vary in size, structure, electric charge and solubility in water because of the variation in their side chains ( R groups). Detection, quantification and identification of amino acids in any sample constitute important steps in the study of proteins. The general structure of an amino acid is shown below: Alpha amino acids react with Ninhydrin involved in the development of color which is explained by the following five steps. 1. alpha-amino acid + Ninhydrin ---> Reduced ninhydrin +Alpha amino acid +H2O This is an oxidative deamination reaction that elicit two hydrogen from the alpha amino acid to produce an alpha – imino acid. Also the ninhydrin reduced and loses an oxygen atom with the formation of water molecule. 2. alpha-amino acid + H2O ---> alpha-keto acid +NH3 The rapid hydrolysis of NH group in the alpha – imino acid will cause the formation of an alpha- keto acid with an ammonia molecule. This alpha-keto acid further involved in the decarboxylation reaction of step. 3. alpha-keto acid + NH3 ---> aldehyde + CO2 Under a heated condition to form an aldehyde that has one less carbon atom than the original amino acid. A carbon dioxide molecule is produced along with aldehyde. These first three steps produce the reduced ninhydrin and ammonia that are required for the production of color .The overall reaction for",
+      "procedure": [
+        "Standard amino acid stock solution (150 micrograms of Standard amino acid stock solution (150µg/ml)).",
+        "0.2M Acetate buffer (pH=5.5).",
+        "8% w/v of Ninhydrin reagent [ Preparation: Weigh 8g of ninhydrin and dissolve in 100ml of acetone].",
+        "50% v/v ethanol.",
+        "Distilled water.",
+        "Test / Boiling tubes.",
+        "Pipettes [glass / micropipette].",
+        "Pipette out different volumes(0.1ml-1ml) of standard amino acid solution to the respective labelled test tubes.",
+        "Add distilled water in all the test tubes to make up the volume to 4ml.",
+        "Add 4ml of distilled water to the test tube labelled Blank.",
+        "Now add 1ml of ninhydrin reagent to all the test tubes including the test tubes labelled 'blank' and 'unknown'.",
+        "Mix the contents of the tubes by vortexing /shaking the tubes."
+      ],
+      "simulationUrl": "https://biotech01.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Biochemistry Virtual Lab I Quantitative Estimation of Amino Acids by Ninhydrin To quantify the amount of amino acids by using ninhydrin reaction.",
+      "downloadedAt": "2026-12-12T07:57:10.025Z"
     }
   ]
 }

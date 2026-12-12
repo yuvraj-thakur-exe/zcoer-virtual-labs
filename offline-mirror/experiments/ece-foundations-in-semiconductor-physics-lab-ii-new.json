@@ -8,48 +8,150 @@
       "name": "Photon–Semiconductor Interactions",
       "url": "https://fsp2-iiith.vlabs.ac.in/exp/photon-semiconductor-interactions/",
       "extractedTitle": "Photon Semiconductor Interactions",
-      "summary": "Photon Semiconductor Interactions To study the interactions between photons and semiconductors, including absorption, emission, and recombination processes, and to understand how direct and indirect bandgap materials influence optoelectronic device behavior such as LEDs, lasers, and solar cells.",
-      "downloadedAt": "2026-12-12T07:26:13.579Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Photon Semiconductor Interactions To study the interactions between photons and semiconductors, including absorption, emission, and recombination processes, and to understand how direct and indirect bandgap materials influence optoelectronic device behavior such as LEDs, lasers, and solar cells.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Photon Semiconductor Interactions Topic Description Photon–semiconductor interactions form the basis of optoelectronic devices such as LEDs, lasers, and solar cells. These interactions involve: Photon absorption : The process by which photons transfer their energy to electrons, generating electron–hole pairs in the semiconductor. Recombination : The process by which electrons and holes combine, releasing energy either as light (radiative) or heat (non-radiative). Bandgap type dependence : The efficiency and mechanism of photon interaction depend critically on whether the semiconductor has a direct or indirect bandgap. Fundamental Processes Absorption : Photons with energy greater than or equal to the bandgap h ν ≥ E g h\\nu \\geq E_g h ν ≥ E g ​ can excite electrons from the valence band to the conduction band, creating electron-hole pairs. Emission : Excited carriers recombine to release energy either as light (luminescence) or heat (non-radiative). The emission wavelength is determined by the bandgap energy: λ = h c E g \\lambda = \\frac{hc}{E_g} λ = E g ​ h c ​ . Direct vs. Indirect bandgap : In direct bandgap semiconductors (e.g., GaAs, InP), the conduction band minimum and valence band maximum occur at the same momentum value, enabling efficient radiative recombination. In indirect bandgap semiconductors (e.g., Si, Ge), momentum conservation requires phonon participation, making radiative recombination less efficient. Photon Absorption The absorption coefficient α ( h ν ) \\alpha(h\\nu) α ( h ν ) quantifies how strongly a material absorbs light of photon energy h ν h\\nu h ν . It",
+      "procedure": [
+        "Click on the \"Quantum Absorption\" tab if not already active",
+        "The main visualization displays: Energy Band Diagram : Dynamic band structure with photon interaction",
+        "Absorption Coefficient Plot : Real-time absorption vs photon energy",
+        "Quantum Efficiency Plot : Efficiency as function of photon energy",
+        "Animated Photon Absorption : Visual representation of absorption events",
+        "Material Selection : Choose from dropdown: Silicon (Si), Germanium (Ge), Gallium Arsenide (GaAs), or Indium Gallium Arsenide (InGaAs)",
+        "Each material has different band gaps and absorption characteristics",
+        "Observe how band gap affects absorption threshold",
+        "Photon Energy Control : Use Photon Energy slider to adjust incident photon energy (0.5 eV to 4.0 eV)",
+        "Watch real-time updates of absorption coefficient",
+        "Compare photon energy with material band gap",
+        "Temperature Effects : Adjust Temperature using slider (77K to 400K)"
+      ],
+      "simulationUrl": "https://fsp2-iiith.vlabs.ac.in/exp/photon-semiconductor-interactions/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Photon Semiconductor Interactions To study the interactions between photons and semiconductors, including absorption, emission, and recombination processes, and to understand how direct and indirect bandgap materials influence optoelectronic device behavior such as LEDs, lasers, and solar cells.",
+      "downloadedAt": "2026-12-12T07:56:32.988Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__2",
       "name": "Optoelectronics: Photodiodes, LEDs, and Solar Cells",
       "url": "https://fsp2-iiith.vlabs.ac.in/exp/optoelectronics-photodiodes-leds-solar-cells/",
       "extractedTitle": "Optoelectronics: Photodiodes, LEDs, and Solar Cells",
-      "summary": "Optoelectronics: Photodiodes, LEDs, and Solar Cells To study the working principles, characteristics, and performance parameters of optoelectronic devices, including photodiodes, light-emitting diodes (LEDs), and solar cells, by analyzing their I–V characteristics, quantum efficiency, and energy conversion properties.",
-      "downloadedAt": "2026-12-12T07:26:13.608Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Optoelectronics: Photodiodes, LEDs, and Solar Cells To study the working principles, characteristics, and performance parameters of optoelectronic devices, including photodiodes, light-emitting diodes (LEDs), and solar cells, by analyzing their I–V characteristics, quantum efficiency, and energy conversion properties.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Optoelectronics: Photodiodes, LEDs, and Solar Cells Optoelectronic devices exploit the interaction between photons and charge carriers in semiconductors to either: Generate electrical signals from light ( photodetection ), or Produce light from electrical energy ( emission ). Three key devices form the foundation of this field: Photodiodes: Reverse-biased PN junctions where incident photons generate electron–hole pairs, producing a photocurrent . LEDs: Forward-biased PN junctions where injected carriers recombine radiatively, emitting photons . Solar Cells: Large-area photodiodes operated in photovoltaic mode to convert sunlight into electrical power . Specialized variants include: Avalanche photodiodes CCD/CMOS image sensors Laser diodes These extend optoelectronic principles to high-sensitivity detection , imaging , and coherent light generation . Photon–Carrier Interactions The fundamental processes in optoelectronic devices involve: Photon Absorption → A photon with energy ( h\\nu \\geq E_g ) excites an electron from the valence band to the conduction band . Carrier Generation & Separation → In the depletion region, the built-in electric field sweeps carriers toward opposite terminals. Radiative Recombination → In direct bandgap semiconductors , electron–hole recombination releases a photon. Photodiode Operation For a reverse-biased photodiode, the total current is: I = I dark − I ph I = I_{\\text{dark}} - I_{\\text{ph}} I = I dark ​ − I ph ​ I dark = I S ( e q V k T − 1 ) I_{\\text{dark}} = I_S \\left( e^{\\frac{qV}{kT}} - 1 \\right) I dark ​ = I S ​ ( e k T q V ​ − 1 ) and the photocurrent",
+      "procedure": [
+        "Device cross-section showing P-N junction structure with depletion region",
+        "Energy band diagram with conduction band, valence band, and Fermi level",
+        "Two different bias conditions labeled \"forward bias\" and \"reverse bias\"",
+        "Interactive photon absorption visualization with carrier generation",
+        "Bias Voltage Control : Adjust from -5V to +5V to see forward and reverse bias behavior",
+        "Light Intensity Effects : Vary incident light intensity from 0 to 100% to observe photocurrent generation",
+        "Temperature Dependence : Modify temperature from 250K to 400K to study dark current variations",
+        "Doping Level Impact : Change doping concentration to see junction properties",
+        "Forward Bias Analysis : Apply forward bias voltages and observe electroluminescence",
+        "Emission Spectrum : Visualize photon emission with wavelength-dependent intensity",
+        "Carrier Injection : Study electron-hole recombination mechanisms",
+        "Quantum Efficiency : Calculate internal and external quantum efficiency values"
+      ],
+      "simulationUrl": "https://fsp2-iiith.vlabs.ac.in/exp/optoelectronics-photodiodes-leds-solar-cells/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Optoelectronics: Photodiodes, LEDs, and Solar Cells To study the working principles, characteristics, and performance parameters of optoelectronic devices, including photodiodes, light-emitting diodes (LEDs), and solar cells, by analyzing their I–V characteristics, quantum efficiency, and energy conversion properties.",
+      "downloadedAt": "2026-12-12T07:56:34.547Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__3",
       "name": "Bipolar Junction Transistors (BJT)",
       "url": "https://fsp2-iiith.vlabs.ac.in/exp/bipolar-junction-transistors/",
       "extractedTitle": "Bipolar Junction Transistors",
-      "summary": "To study the characteristics of a Bipolar Junction Transistor (BJT) in common-emitter and/or common-base configurations and to analyze its behavior in different operating regions (cut-off, active, and saturation) by plotting the input and output characteristics.",
-      "downloadedAt": "2026-12-12T07:26:13.845Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Bipolar Junction Transistors To study the characteristics of a Bipolar Junction Transistor (BJT) in common-emitter and/or common-base configurations and to analyze its behavior in different operating regions (cut-off, active, and saturation) by plotting the input and output characteristics.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Bipolar Junction Transistors Bipolar Junction Transistors ( BJTs ) are three-layer, two-junction semiconductor devices — either NPN or PNP — that can amplify or switch electrical signals. They build directly on the physics of PN junctions , using two back-to-back junctions to control current flow. Regions of a BJT: Emitter (E): Heavily doped to inject carriers efficiently. Base (B): Very thin and lightly doped to allow carriers to pass through with minimal recombination. Collector (C): Moderately doped and larger in area to collect carriers and dissipate heat. 3.2 Modes of Operation The operation of a BJT depends on the biasing of its two PN junctions: the Emitter-Base (E-B) junction and the Collector-Base (C-B) junction. E-B Junction C-B Junction Characteristics Reverse Biased Reverse Biased I C ≈ 0 I_C \\approx 0 I C ​ ≈ 0 , transistor is OFF Active (Forward) Forward Biased Reverse Biased I C = β I B I_C = \\beta I_B I C ​ = β I B ​ , used for amplification Forward Biased Forward Biased I C I_C I C ​ limited by circuit, transistor acts as closed switch Reverse Active Reverse Biased Forward Biased I E = β R I B I_E = \\beta_R I_B I E ​ = β R ​ I B ​ , reverse gain β R ≪ β \\beta_R \\ll \\beta β R ​ ≪ β Detailed Operating Conditions: Cut-off Mode: Both junctions are reverse-biased: V B E < V B E ( o n ) V_{BE} < V_{BE(on)} V BE ​ < V BE ( o n ) ​ (typically < 0.7 V for Si) and V B C < 0 V_{BC} < 0 V BC ​ < 0 Voltage condition: The base voltage ( V b a s e V_{base} V ba se ​ ) is lower than both the collector voltage ( V c o l l e c t o r V_{collector} V co ll ec t or ​ ) and emitter voltage (",
+      "procedure": [
+        "Device cross-section with clearly marked N-P-N or P-N-P junction structure",
+        "Two different bias configurations labeled \"forward-active\" and \"saturation\"",
+        "Energy band diagrams corresponding to each operating mode",
+        "Current flow animations with electron and hole movements",
+        "Base Current Control : Adjust IB from 0 to 100μA to see collector current variations",
+        "Collector-Emitter Voltage : Vary VCE from 0 to 10V to study output characteristics",
+        "Base-Emitter Voltage : Modify VBE to observe input characteristics and threshold behavior",
+        "Temperature Effects : Change temperature from 250K to 400K to study thermal dependencies",
+        "Cutoff Region : Apply reverse bias conditions and observe minimal collector current",
+        "Active Region : Forward bias base-emitter junction and observe linear amplification",
+        "Saturation Region : High base current conditions showing collector current limiting",
+        "Reverse Active : Reverse the normal biasing to study unconventional operation"
+      ],
+      "simulationUrl": "https://fsp2-iiith.vlabs.ac.in/exp/bipolar-junction-transistors/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Bipolar Junction Transistors To study the characteristics of a Bipolar Junction Transistor (BJT) in common-emitter and/or common-base configurations and to analyze its behavior in different operating regions (cut-off, active, and saturation) by plotting the input and output characteristics.",
+      "downloadedAt": "2026-12-12T07:56:33.232Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__4",
       "name": "High-Speed Carrier Transport and Tunneling Devices",
       "url": "https://fsp2-iiith.vlabs.ac.in/exp/high-speed-carrier-transport-tunneling/",
       "extractedTitle": "High-Speed Carrier Transport and Tunneling Devices",
-      "summary": "High-Speed Carrier Transport and Tunneling Devices To simulate and analyze high-speed carrier transport mechanisms in semiconductors by comparing drift/diffusion and quantum tunneling regimes, study the negative-resistance behavior of tunnel diodes, and investigate avalanche transit-time effects in IMPATT diodes for understanding ultrafast switching, microwave generation, and high-frequency device performance.",
-      "downloadedAt": "2026-12-12T07:26:13.857Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II High-Speed Carrier Transport and Tunneling Devices To simulate and analyze high-speed carrier transport mechanisms in semiconductors by comparing drift/diffusion and quantum tunneling regimes, study the negative-resistance behavior of tunnel diodes, and investigate avalanche transit-time effects in IMPATT diodes for understanding ultrafast switching, microwave generation, and high-frequency device performance.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II High-Speed Carrier Transport and Tunneling Devices High-speed semiconductor devices operate on time scales where carrier transit dynamics become the primary limiting factor. Two broad mechanisms dominate: Drift/Diffusion Transport → Carriers accelerate under an electric field, limited by scattering and velocity saturation. Quantum Tunneling → Carriers penetrate through potential barriers in sub-picosecond times , largely independent of In addition, special devices such as the Esaki (tunnel) diode exploit tunneling to achieve negative differential resistance , while IMPATT diodes use avalanche multiplication combined with drift-region delay to generate microwave oscillations . Drift/Diffusion Transit Time For a uniformly doped semiconductor slab of length L subjected to an electric field E , the carrier drift velocity is: v d = μ E (1) v_d = \\mu E \\tag{1} v d ​ = μ E ( 1 ) where μ is the carrier mobility. At high fields , velocity saturates at v s a t v_{sat} v s a t ​ , giving: v d = μ E 1 + μ E v s a t (2) v_d = \\frac{\\mu E}{1 + \\dfrac{\\mu E}{v_{sat}}} \\tag{2} v d ​ = 1 + v s a t ​ μ E ​ μ E ​ ( 2 ) The mean drift transit time is then: τ d d = L v d (3) \\tau_{dd} = \\frac{L}{v_d} \\tag{3} τ dd ​ = v d ​ L ​ ( 3 ) Quantum Tunneling Transit Time For a barrier of width W and height U 0 U_0 U 0 ​ , the WKB approximation gives the transmission probability : T ( E ) ≈ exp ⁡ ( − 2 ℏ ∫ 0 W 2 m ∗ ( U ( x ) − E ) d x ) (4) T(E) \\approx \\exp \\left( -\\dfrac{2}{\\hbar} \\int_0^W \\sqrt{2m^*(U(x) - E)} \\, dx \\right) \\tag{4} T ( E ) ≈ exp ( − ℏ 2 ​ ∫ 0 W ​ 2 m ∗ ( U ( x ) − E ) ​ d x ) ( 4 ) where m ∗ m^*",
+      "procedure": [
+        "Two energy barrier configurations labeled \"thin barrier\" and \"thick barrier\"",
+        "Quantum wave functions showing tunneling probability through each barrier",
+        "Transmission coefficient plots for different barrier widths and heights",
+        "Energy level diagrams with Fermi levels and conduction/valence bands",
+        "Drift Transport : Adjust electric field strength from 1-100 kV/cm to see velocity saturation effects",
+        "Diffusion Transport : Vary carrier concentration gradients to study diffusion currents",
+        "Ballistic Transport : Modify device dimensions to observe mean free path effects",
+        "Tunneling Transport : Change barrier parameters to see quantum tunneling contributions",
+        "Barrier Width Control : Adjust tunneling barrier width from 1-5 nm to study exponential transmission dependence",
+        "Barrier Height Variation : Modify potential barrier height from 0.2-1.5 eV to observe energy filtering effects",
+        "Applied Voltage : Vary bias voltage from 0-1V to see field-assisted tunneling enhancement",
+        "Temperature Effects : Change temperature from 77K to 400K to study thermal broadening"
+      ],
+      "simulationUrl": "https://fsp2-iiith.vlabs.ac.in/exp/high-speed-carrier-transport-tunneling/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II High-Speed Carrier Transport and Tunneling Devices To simulate and analyze high-speed carrier transport mechanisms in semiconductors by comparing drift/diffusion and quantum tunneling regimes, study the negative-resistance behavior of tunnel diodes, and investigate avalanche transit-time effects in IMPATT diodes for understanding ultrafast switching, microwave generation, and high-frequency device performance.",
+      "downloadedAt": "2026-12-12T07:56:33.562Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__5",
       "name": "MOS Capacitance",
       "url": "https://fsp2-iiith.vlabs.ac.in/exp/mos-capacitance/",
       "extractedTitle": "MOS Capacitors",
-      "summary": "The aim of the experiment is to enhance the understanding of MOS capacitors through various experiments for users. The experiment is designed to be simple and easy to follow, with clear instructions and results.",
-      "downloadedAt": "2026-12-12T07:26:13.626Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II MOS Capacitors The aim of the experiment is to enhance the understanding of MOS capacitors through various experiments for users. The experiment is designed to be simple and easy to follow, with clear instructions and results.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II MOS Capacitors A MOS (Metal-Oxide-Semiconductor) capacitor is one of the fundamental building blocks in semiconductor devices and forms the basis of MOSFETs (Metal-Oxide-Semiconductor Field-Effect Transistors). It consists of a metal gate, an insulating oxide layer, and a semiconductor substrate. Understanding the MOS capacitor is critical to grasp modern electronic device operation. A typical MOS capacitor consists of three layers: Metal Gate : Traditionally aluminum, but modern devices often use heavily-doped polysilicon due to its process compatibility and work function tunability. Oxide Layer : An insulating layer, typically silicon dioxide (SiO₂), though modern devices may use high-k dielectrics like HfO₂ to reduce leakage current. Semiconductor : Usually silicon substrate, which can be p-type or n-type depending on doping. The doping concentration affects the threshold voltage and capacitance characteristics. Below is an example diagram of a MOS capacitor structure: Working Principle The MOS capacitor operation depends on the gate voltage (V gs ) relative to the substrate. The behavior can be classified into four distinct regimes: 1. Accumulation Accumulation occurs in a Metal-Oxide-Semiconductor (MOS) capacitor when a voltage is applied to the gate such that it attracts majority carriers to the semiconductor-oxide interface. This happens when the gate voltage (Vgb with respect to body/substrate voltage​) is more negative for a p-type semiconductor or more positive for an n-type semiconductor Condition : Accumulation occurs when the gate voltage attracts majority carriers to the",
+      "procedure": [
+        "Metal Gate (top, dark gray): Aluminum, Polysilicon, or Gold",
+        "Oxide Layer (middle, yellow): Silicon dioxide (SiO₂) insulator",
+        "Semiconductor Substrate (bottom, large area): p-type or n-type Silicon",
+        "Observe the initial state with gate voltage at 0V (Flat-band condition)",
+        "Apply negative gate voltage (-4V to -1V): Watch the Accumulation Layer (green) appear",
+        "Observe majority carriers accumulating at the oxide interface",
+        "Note the mode indicator shows \"ACCUMULATION\" (green)",
+        "Apply small positive gate voltage (0V to threshold voltage ~0.7V): Watch the Depletion Region (gray dashed) expand",
+        "See mobile carriers being pushed away from the surface",
+        "Note the mode indicator shows \"DEPLETION\" (red)",
+        "Apply large positive gate voltage (above threshold voltage): Watch the Inversion Layer (blue) form",
+        "Observe minority carriers creating a conductive channel"
+      ],
+      "simulationUrl": "https://fsp2-iiith.vlabs.ac.in/exp/mos-capacitance/simulation/test.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II MOS Capacitors The aim of the experiment is to enhance the understanding of MOS capacitors through various experiments for users. The experiment is designed to be simple and easy to follow, with clear instructions and results.",
+      "downloadedAt": "2026-12-12T07:56:32.732Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__6",
       "name": "Metal–Semiconductor Junction",
       "url": "https://fsp2-iiith.vlabs.ac.in/exp/metal-semiconductor-junction/",
       "extractedTitle": "Metal-Semiconductor Junctions",
-      "summary": "The aim of this experiment is to investigate the electrical characteristics of metal-semiconductor junctions . By analyzing their behavior under various conditions, we seek to understand their impact on device performance and efficiency in modern electronic applications.",
-      "downloadedAt": "2026-12-12T07:26:13.609Z"
+      "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Metal-Semiconductor Junctions The aim of this experiment is to investigate the electrical characteristics of metal-semiconductor junctions . By analyzing their behavior under various conditions, we seek to understand their impact on device performance and efficiency in modern electronic applications.",
+      "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Metal-Semiconductor Junctions Metal-semiconductor junctions form the backbone of modern electronic and optoelectronic devices. These junctions control current flow and charge carrier dynamics, making them fundamental in semiconductor physics and engineering. Understanding their operation, characteristics, and applications is essential for designing efficient electronic components. Semiconductor Basics Semiconductors are materials whose electrical properties lie between conductors and insulators. Their conductivity can be significantly modified by introducing impurities, a process known as doping. n-type Semiconductors : Created by doping with elements that have more valence electrons than the semiconductor (e.g., phosphorus in silicon). This introduces extra electrons, increasing the negative charge carrier density. p-type Semiconductors : Achieved by doping with elements that have fewer valence electrons (e.g., boron in silicon). This creates holes—positively charged mobile carriers. Doping is essential for forming junctions, which lead to various electronic functionalities by modifying charge carrier distributions. Work function is defined as the amount of work required to remove electrons from the solid material (Fermi level) to free space vacuum. Electron affinity for a semiconductor is the work required to remove an electron from Ec (conduction band) to free space. Metal-Semiconductor Junctions When a metal comes into contact with a semiconductor, different types of junctions can form based on their electrical behavior and energy band alignment. Ohmic Contacts Definition : Ohmic",
+      "procedure": [
+        "Access the Equilibrium Tab : Click on the \"Equilibrium\" tab in the navigation menu.",
+        "Explore Junction Parameters : Use the Metal Work Function slider to adjust the work function (4.0-5.5 eV)",
+        "Modify the Semiconductor Work Function using the slider (3.5-5.0 eV)",
+        "Adjust the Doping Concentration (10^14 to 10^18 cm^-3)",
+        "Select different Semiconductor Types (n-type or p-type) from the dropdown",
+        "Observe Real-time Visualization : Watch the junction diagram update automatically",
+        "Observe charge carrier distribution in metal and semiconductor regions",
+        "Note the formation of the depletion region",
+        "Study the energy band diagram changes",
+        "Analyze Key Parameters : Monitor the Built-in Potential (Vbi) in the measurements panel",
+        "Observe Depletion Width (W) changes",
+        "Track Barrier Height (φB) variations"
+      ],
+      "simulationUrl": "https://fsp2-iiith.vlabs.ac.in/exp/metal-semiconductor-junction/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - II Metal-Semiconductor Junctions The aim of this experiment is to investigate the electrical characteristics of metal-semiconductor junctions . By analyzing their behavior under various conditions, we seek to understand their impact on device performance and efficiency in modern electronic applications.",
+      "downloadedAt": "2026-12-12T07:56:33.279Z"
     }
   ]
 }

@@ -8,136 +8,365 @@
       "name": "Familiarisation with Resistor",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-resistor/",
       "extractedTitle": "Familiarisation with Resistor",
-      "summary": "At the end of the experiment the student would be able to Explain the function and unit of Resistors Measure the Tolerance of a Resistor",
-      "downloadedAt": "2026-12-12T07:26:12.131Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Resistor Aim of the experiment At the end of the experiment the student would be able to Explain the function and unit of Resistors Measure the value of a Resistor Measure the Tolerance of a Resistor Explain the types of Resistors",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Resistor Types of Resistors Reading Value of Fixed Resistors Resistors are color coded as they are too small for the value to be written on them. There are 4 or 5 bands of color . Value of a Resistor is decoded from these band of colors. Reading Value:Step 1 If your resistor has four color bands ,turn the resistor so that the gold or silver band is on right hand side or the end with more bands should point left. Reading Value:Step 2 The first band is now on the left hand side. This represents the first digit .Based on the color make a note of the digit.In this case- 4 band its ‘5’ and for 5 band its ‘2’. Reading Value :Step 3 The second band represents the second digit. The colors represent the same numbers as did the first digit .In this case -4 band its’6’ and for 5 band its’3’. Reading Value : Step 4 The third band divulges how many zeros to add/divide to the first two numbers –for a 4 band Resistor . In this case – 4 band its ‘4’ zeroes to be added . So value is 560K. Reading Value : Step 5 The third band denotes the 3rd digit – for a 5 band Resistor. In this case -5 band its ‘7’ . So the value of the 5 band resistor is 237 Ohms as its multipier digit is ‘0. The last band denotes the tolerance . So the value of the 4 band resistor it is +/- 10% while for the 5 band resistor it is +/- 1%. Tolerance of a Resistor is also an important property to consider . A 100 ohm resistor with a 10 % tolerance can mean its value can be any fixed value between 90 to 110 Ohms. A 120 Ohm resistor with a 10 % tolerance can mean its value can be any fixed value between 108 and 132 Ohms. So",
+      "procedure": [
+        "Enter the resistance value.",
+        "Choose the Unit.",
+        "Enter tolerance value.",
+        "Click \"Check\" button to verify the result.",
+        "Click \"Show button\" to display the answer."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-resistor/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Resistor Aim of the experiment At the end of the experiment the student would be able to Explain the function and unit of Resistors Measure the value of a Resistor Measure the Tolerance of a Resistor Explain the types of Resistors",
+      "downloadedAt": "2026-12-12T07:56:30.055Z"
     },
     {
       "id": "ece-basic-electronics-lab__2",
       "name": "Familiarisation with Capacitor",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-capacitor/",
       "extractedTitle": "Familiarisation with Capacitor",
-      "summary": "After the end of this module the student would be able to Provide a definition of capacitor and name its units Explain how a capacitor can be constructed to give a particular value of capacitance Explain why a capacitor has maximum working voltage Determine experimentally the energy stored in a capacitor Identify the value and type of capacitor Identify the polarity of terminals",
-      "downloadedAt": "2026-12-12T07:26:12.117Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Capacitor Aim of the experiment After the end of this module the student would be able to Provide a definition of capacitor and name its units Explain how a capacitor can be constructed to give a particular value of capacitance Explain why a capacitor has maximum working voltage Determine experimentally the energy stored in a capacitor Identify the value and type of capacitor Identify the polarity of terminals",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Capacitor What is Capacitor? It is one of the passive components like resistor. Capacitor is also known as condenser. Capacitor is generally used to store the charge. The charge is stored in the form of “electrical field”. Capacitors play a major role in many electrical and electronic circuits. Construction of a Capacitor The basic construction of all capacitors is of two parallel metal plates separated by an insulating material (the dielectric). An insulator is a material which is non-conducting i.e. it shows a high resistance to letting to electric used is air, other types are oil or paper. Real capacitors are made by taking thin strips of metal foil and the appropriate dielectric material and sandwiching them together. Capacitor achieve large area (thus large capacitance) by doing something tricky, such as putting a dielectric between 2 layers of metal foil and rolling it up like in this figure. A capacitor is so called because it has the capacity to store charge- just like a beaker storing a liquid. Capacitors are marked with a value which indicates their capacitance – their ability to store charge . Capacitance can be thought of as the “electrical capacity” of that body. It is measured in Farads. Note- Maximum Working Voltage If the voltage across a capacitor is too high, the insulator between the plates fails to insulate and charge passes from one plate to the other . Capacitor are usually marked with the maximum working voltage to help the user avoid situation . A good rule of thumb is to never place a voltage across the capacitor which exceeds about two thirds of",
+      "procedure": [],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-capacitor/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Capacitor Aim of the experiment After the end of this module the student would be able to Provide a definition of capacitor and name its units Explain how a capacitor can be constructed to give a particular value of capacitance Explain why a capacitor has maximum working voltage Determine experimentally the energy stored in a capacitor Identify the value and type of capacitor Identify the polarity of terminals",
+      "downloadedAt": "2026-12-12T07:56:30.053Z"
     },
     {
       "id": "ece-basic-electronics-lab__3",
       "name": "Familiarisation with Inductor",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-inductor/",
       "extractedTitle": "Familiarisation with Inductor",
-      "summary": "At the end of the module, the student would be able to Explain the factors influencing inductance",
-      "downloadedAt": "2026-12-12T07:26:12.183Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Inductor Aim of the experiment At the end of the module, the student would be able to Explain Function of Inductor Explain the factors influencing inductance",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Inductor Function of an Inductor The function of a valve is to control the amount of fluid that flows through a pipe. In an electronic circuit, the resistor is used to control the amount of current that flows through a conductor. Mother device that controls the current is the inductor . However unlike the resistor that affects the current uniformly at all times, the inductor only affects currents when thy are changing in value. Similarity with Capacitor Rate of change of voltage in a capacitor depends upon the current through it Rate of change of current in an inductor depends upon the voltage applied across it. Like capacitive current , inductive current is not simply proportional to voltage Unlike the situation in a resistor, the power associated with inductive current (V times I) is not turned into heat but is stored as energy in the inductor’s magnetic field. Equation of an Inductor $$V= L\\frac{dl}{dt}$$ L is the inductance and is measured in henry. Putting a voltage across an inductor causes the current to rise as a ramp 1 volt across 1 henry produces a current that increases at 1 amp per second Structure of an Inductor It consists of a wire wound as a coil around a core. The core may consist of a air filled hollow tube or solid material. The amount of inductance in henries a coil has, is determined by the following factors - No of turns of wire wound around the coil Cross sectional area of the coil The material type of the coil The Length of the coil Test Question If the number of turns of coil around an inductor is increased ( doubles ), how will the inductance",
+      "procedure": [],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-inductor/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Familiarisation with Inductor Aim of the experiment At the end of the module, the student would be able to Explain Function of Inductor Explain the factors influencing inductance",
+      "downloadedAt": "2026-12-12T07:56:29.891Z"
     },
     {
       "id": "ece-basic-electronics-lab__4",
       "name": "Ohm's Law",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/ohm-law/",
       "extractedTitle": "Ohms Law",
-      "summary": "At the end of the experiment, the student would be able to Explain Ohm's Law for Resistance in series Explain Ohm's Law for Resistance in parallel",
-      "downloadedAt": "2026-12-12T07:26:12.170Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Aim of the experiment At the end of the experiment, the student would be able to Explain Ohm's Law Explain Ohm's Law for Resistance in series Explain Ohm's Law for Resistance in parallel Explain Non Ohmic Device Measure and confirm Ohms Law",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory The law states that the current through a conductor between two points is directly proportional to the voltage across the two points. Such a conductor is characterized by its ‘Resistance’ – R measured in Ohms. V is the Voltage in Volts across the conductor. I is the current in Amperes through the conductor. Voltage(V) is directly proportional to current i.e V=I×R. Resistance(R) in inversely proportional to current(I) i.e $$I=\\frac{V}{R}$$ Figure 1: Ohm's Law triangle From the above figure, the equation may be represented by a triangle known as Ohm's Law triangle, where V (voltage) is placed on the top section, the I (current) is placed to the left section, and the R (resistance) is placed to the right. The line that divides the left and right sections indicates multiplication, and the divider between the top and bottom sections indicates division. Therefore equations derived from Ohm's law triangle are- $$I=\\frac{V}{R}$$ $$R=\\frac{V}{I}$$ Explaination of Ohm's Law Figure 2: Current through resistor From the circuit: The voltage across resistor is equal to source voltage: $$V_R = V_S$$ The current through the resistance is given by: $$I=\\frac{V_R}{R}$$ Explaination of Ohm's Law for Resistance in series Series circuits are sometimes called current-coupled or daisy chain-coupled. The current in a series circuit goes through every component in the circuit. Therefore, all of the components in a series connection carry the same current. There is only one path in a series circuit in which the current can flow. $$I=I_1=I_2=I_3$$ $$R_{eq}=R_1+R_2+R_3$$ $$V_S=V_{R1}+V_{R2}+V_{R3}$$ Figure 3: Series",
+      "procedure": [
+        "Set DC voltage(0-30 V).",
+        "Set the Resistance Value(1 Kohm - 100 Kohm) .",
+        "Voltmeter is placed parallel to resistor and ammeter series with resistor.",
+        "Now note the Voltmeter and Ammeter reading for DC voltage.",
+        "Increase the DC voltage by 2 factor and note Voltmeter and Ammeter Readings. Keep resistance value constant",
+        "Plot the V-I graph to verify Ohm's Law.",
+        "Repeat step 2 to 6 for another set of resistance value.",
+        "V versus I graph is a straight line.",
+        "Therefore from the graph we see that the resistance do adhere to Ohm’s law. Thus resistance is said to be an Ohmic device.",
+        "Here resistance are kept in series. Set the resistance R1(1 Kohm - 100 Kohm) value and set resistance R2(5 - 15 Kohm).",
+        "Voltmeter is placed parallel with resistor and ammeter series with resistor.",
+        "Increase the DC voltage by 2 factor and note Voltmeter and Ammeter Readings. Keeping resistance value constant"
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/ohm-law/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Aim of the experiment At the end of the experiment, the student would be able to Explain Ohm's Law Explain Ohm's Law for Resistance in series Explain Ohm's Law for Resistance in parallel Explain Non Ohmic Device Measure and confirm Ohms Law",
+      "downloadedAt": "2026-12-12T07:56:30.116Z"
     },
     {
       "id": "ece-basic-electronics-lab__5",
       "name": "VI Characteristics of a Diode",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/characteristics-diode/",
       "extractedTitle": "VI Characteristics of a Diode",
-      "summary": "At the end of the experiment, the student should be able to Explain the structure of a P-N junction diode Explain the function of a P-N junction diode Explain forward and reverse biased characteristics of a Silicon diode Explain forward and reverse biased characteristics of a Germanium diode",
-      "downloadedAt": "2026-12-12T07:26:12.137Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory VI Characteristics of a Diode Aim of the experiment At the end of the experiment, the student should be able to Explain the structure of a P-N junction diode Explain the function of a P-N junction diode Explain forward and reverse biased characteristics of a Silicon diode Explain forward and reverse biased characteristics of a Germanium diode",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory VI Characteristics of a Diode Structure of P-N junction diode The diode is a device formed from a junction of n-type and p-type semiconductor material. The lead connected to the p-type material is called the anode and the lead connected to the n-type material is the cathode. In general, the cathode of a diode is marked by a solid line on the diode. Function of a P-N junction diode in Forward Bias The positive terminal of battery is connected to the P side(anode) and the negative terminal of battery is connected to the N side(cathode) of a diode, the holes in the p-type region and the electrons in the n-type region are pushed toward the junction and start to neutralize the depletion zone, reducing its width. The positive potential applied to the p-type material repels the holes, while the negative potential applied to the n-type material repels the electrons. The change in potential between the p side and the n side decreases or switches sign. With increasing forward-bias voltage, the depletion zone eventually becomes thin enough that the zone's electric field cannot counteract charge carrier motion across the p–n junction, which as a consequence reduces electrical resistance. The electrons that cross the p–n junction into the p-type material (or holes that cross into the n-type material) will diffuse into the nearby neutral region. The amount of minority diffusion in the near-neutral zones determines the amount of current that may flow through the diode. Function of a P-N junction diode in Reverse Bias The positive terminal of battery is connected to the N side(cathode) and the negative",
+      "procedure": [
+        "Set DC voltage to 0.2 V .",
+        "Select the diode.",
+        "Set the resistor.",
+        "Voltmeter is placed parallel to Silicon diode and ammeter series with resistor.",
+        "The positive side of battery to the P side(anode) and the negative of battery to the N side(cathode) of the diode.",
+        "Now vary the voltage upto 5V and note the Voltmeter and Ammeter reading for particular DC voltage .",
+        "Take the readings and note Voltmeter reading across Silicon diode and Ammeter reading.",
+        "Plot the V-I graph and observe the change.",
+        "Calculate the dynamic resistance of the diode. rd=ΔV/ΔI",
+        "Therefore from the graph we see that the diode starts conducting when the forward bias voltage exceeds around 0.6 volts (for Si diode). This voltage is called cut-in voltage.",
+        "The positive terminal of battery is connected to the N side(cathode) and the negative terminal of battery is connected to the P side(anode) of a diode.",
+        "Now vary the voltage upto 30V and note the Voltmeter and Ammeter reading for DC voltage ."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/characteristics-diode/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory VI Characteristics of a Diode Aim of the experiment At the end of the experiment, the student should be able to Explain the structure of a P-N junction diode Explain the function of a P-N junction diode Explain forward and reverse biased characteristics of a Silicon diode Explain forward and reverse biased characteristics of a Germanium diode",
+      "downloadedAt": "2026-12-12T07:56:30.092Z"
     },
     {
       "id": "ece-basic-electronics-lab__6",
       "name": "Half Wave Rectification",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/half-wave-rectification/",
       "extractedTitle": "Half Wave Rectification",
-      "summary": "At the end of the module the student would be able to Explain Half Wave Rectification:For Positive Half Cycle Explain Half Wave Rectification:For Negative Half Cycle",
-      "downloadedAt": "2026-12-12T07:26:12.150Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Half Wave Rectification Aim of the experiment At the end of the module the student would be able to Explain Rectification Explain Half Wave Rectification Explain Half Wave Rectification:For Positive Half Cycle Explain Half Wave Rectification:For Negative Half Cycle",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Half Wave Rectification Rectification A rectifier is a device that converts alternating current (AC) to direct current (DC), a process known as rectification. Rectifiers are essentially of two types – a half wave rectifier and a full wave rectifier. Half Wave Rectification On the positive cycle the diode is forward biased and on the negative cycle the diode is reverse biased. By using a diode we have converted an AC source into a pulsating DC source. In summary we have ‘rectified’ the AC signal. The simplest kind of rectifier circuit is the half-wave rectifier.The half-wave rectifier is a circuit that allows only part of an input signal to pass. The circuit is simply the combination of a single diode in series with a resistor, where the resistor is acting as a load. Half Wave Rectifiers – Waveforms The output DC voltage of a half wave rectifier can be calculated with the following two ideal equations. $$V_{peak}=V_{rms} \\times √2$$ $$V_{dc}=\\frac{V_{peak}}{Π}$$ Half Wave Rectification:For Positive Half Cycle Diode is forward biased, acts as a short circuit, passes the waveform through. For positive half cycle: $$V_I - V_b - I \\times r_d - I \\times R=0$$ V I is the input voltage, V b is barrier potential, r d is diode resistance, I is total current, R is resistance $$I=\\frac{V_I - V_b}{r_d + R}$$ $$V_O = I \\times R$$ $$V_O =\\frac{V_I - V_b}{r_d + R} \\times R$$ For r d << R, $$V_O = V_I- V_b$$ V b is 0.3 for Germanium , V b is 0.7 for Silicon For V I < V b , The diode will remain OFF.The Output voltage will be, V O =0 For $$V_I > V_b $$, The diode will",
+      "procedure": [
+        "Set the resistor R L .",
+        "Click on 'ON' button to start the experiment.",
+        "Click on 'Sine Wave' button to generate input waveform",
+        "Click on 'Oscilloscope' button to get the rectified output.",
+        "Vary the Amplitude, Frequency, volt/div using the controllers.",
+        "Click on \"Dual\" button to observe both the waveform.",
+        "Channel 1 shows the input sine waveform, Channel 2 shows the output rectified waveform.",
+        "Calculate the Ripple Factor.Theoretical Ripple Factor= 1.21."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/half-wave-rectification/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Half Wave Rectification Aim of the experiment At the end of the module the student would be able to Explain Rectification Explain Half Wave Rectification Explain Half Wave Rectification:For Positive Half Cycle Explain Half Wave Rectification:For Negative Half Cycle",
+      "downloadedAt": "2026-12-12T07:56:30.392Z"
     },
     {
       "id": "ece-basic-electronics-lab__7",
       "name": "Full Wave Rectification",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/full-wave-rectification/",
       "extractedTitle": "Full Wave Rectification",
-      "summary": "At the end of the module the student would be able to Explain Center Tapped Full Wave Rectification Explain Bridge Full Wave Rectification",
-      "downloadedAt": "2026-12-12T07:26:12.161Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Full Wave Rectification Aim of the experiment At the end of the module the student would be able to Explain Rectification Explain Center Tapped Full Wave Rectification Explain Bridge Full Wave Rectification",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Full Wave Rectification Rectification A rectifier is a device that converts alternating current (AC) to direct current (DC), a process known as rectification. Rectifiers are essentially of two types – a half wave rectifier and a full wave rectifier. Full Wave Rectifier A full-wave rectifier is exactly the same as the half-wave, but allows unidirectional current through the load during the entire sinusoidal cycle (as opposed to only half the cycle in the half-wave). A full-wave rectifier converts the whole of the input waveform to one of constant polarity (positive or negative) at its output. Let us see our half wave rectifier example and deduce the circuit. For a half wave Rectifier this is what we have observed If we change the phase of the input waveform by 180 degrees Now if we add these two circuits, we would get Full Wave Rectifier - Circuit So, we have seen that this rectifier circuit consists of two sources which have a phase difference along with two diodes. When V1 is positive, V2 is negative. Hence the top diode(D1) will be a short and the bottom diode(D2) will be an open. On the other hand, when V1 is negative, V2 is positive. Hence the bottom diode(D2) will be on and the top diode(D1) will be an open circuit. Full Wave Rectifier – Waveforms The resulting waveform of the schematic is shown above. This configuration is rarely used because sometimes it may be impractical to obtain two voltage sources and it is difficult to SYNC the sources. Let us see how a single source can be used. Full Wave Rectifier – Center Tapped Transformer A",
+      "procedure": [
+        "Set the resistor R L .",
+        "Click on 'ON' button to start the experiment.",
+        "Click on 'Sine Wave' button to generate input waveform",
+        "Click on 'Oscilloscope' button to get the rectified output.",
+        "Vary the Amplitude, Frequency, volt/div using the controllers.",
+        "Click on \"Dual\" button to observe both the waveform.",
+        "Channel 1 shows the input sine waveform, Channel 2 shows the output rectified waveform.",
+        "Calculate the Ripple Factor.Theoretical Ripple Factor= 0.483."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/full-wave-rectification/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Full Wave Rectification Aim of the experiment At the end of the module the student would be able to Explain Rectification Explain Center Tapped Full Wave Rectification Explain Bridge Full Wave Rectification",
+      "downloadedAt": "2026-12-12T07:56:30.111Z"
     },
     {
       "id": "ece-basic-electronics-lab__8",
       "name": "Capacitative Rectification",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/capacitative-rectification/",
       "extractedTitle": "Capacitative Rectification",
-      "summary": "Learn Filtering of Rectified signal Ripple Voltage and Ripple Factor",
-      "downloadedAt": "2026-12-12T07:26:12.171Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Capacitative Rectification Aim of the experiment Learn Filtering of Rectified signal Ripple Voltage and Ripple Factor Learn Capacitive filtering",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Capacitative Rectification In our earlier experiment we have seen that a full-wave rectifier is exactly the same as the half-wave, but allows unidirectional current through the load during the entire sinusoidal cycle (as opposed to only half the cycle in the half-wave). A full-wave rectifier converts the whole of the input waveform to one of constant polarity (positive or negative) at its output. What is really desired is to convert the pulsating output of the rectifier to a constant DC supply. Thus we would like to ‘filter’ the pulsating input signal. We can do this by splitting the input waveform into AC (high frequency) and the DC components (very low frequency) and by then ‘rejecting’ the high frequency components. From our filtering experiments we have seen that the simplest kind of filter that can perform the filtering task just described is a capacitor. Thus, if we connect a capacitor directly across the output of a rectifier, the AC components will ‘see’ a low impedance path to ground and will not, therefore appear in the output. Full Wave Rectification + Filtering The smoothing capacitor converts the full-wave rippled output of the rectifier into a smooth DC output voltage. The smoothing capacitor acts as a tank. Ripple Voltage and Ripple Factor Assuming a finite capacitor is connected, since a new charging pulse occurs every half cycle the capacitor charges and discharges very frequently. We can observe that smaller the Vpp, the more the waveform will resemble a pure DC voltage. The variable portion is known as ‘ripple’ and the value Vpp is known as the ripple voltage. Further the",
+      "procedure": [
+        "Take a diode, and Load resistor of 1KOhms and capacitor of 102μF.",
+        "Connect to AC Voltage Source of 50 Hz, 2 V",
+        "Click on 'ON' button to make the circuit on.",
+        "Click on 'Sine Wave' button to observe the input waveform.",
+        "lick on 'Run Simulation' button to observe the filtered waveform.",
+        "Observe the corresponding waveform.",
+        "Channel 1 shows the input wave, Channel 2 shows the output wave and Dual shows both the input and output wave.",
+        "Take 4 diodes, Load resistor of 1KOhms and capacitor of 102μF.",
+        "Connect to AC Voltage Source of 50 Hz, 12 V.",
+        "Click on 'Run Simulation' button to observe the filtered waveform.",
+        "Vary the amplitude using the controllers."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/capacitative-rectification/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Capacitative Rectification Aim of the experiment Learn Filtering of Rectified signal Ripple Voltage and Ripple Factor Learn Capacitive filtering",
+      "downloadedAt": "2026-12-12T07:56:29.820Z"
     },
     {
       "id": "ece-basic-electronics-lab__9",
       "name": "Zener Diode-Voltage Regulator",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/voltage-regulator/",
       "extractedTitle": "Zener Diode-Voltage Regulator",
-      "summary": "At the end of the experiment, the student will be able to Explain the function of a Zener diode Explain Zener Diode as Voltage Regulator",
-      "downloadedAt": "2026-12-12T07:26:12.183Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Zener Diode-Voltage Regulator Aim of the experiment At the end of the experiment, the student will be able to Explain the function of a Zener diode Explain Zener Diode as Voltage Regulator",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Zener Diode-Voltage Regulator A Zener Diode is a special kind of diode which permits current to flow in the forward direction as normal, but will also allow it to flow in the reverse direction when the voltage is above the breakdown voltage or ‘zener’ voltage. Zener diodes are designed so that their breakdown voltage is much lower - for example just 2.4 Volts. Function of Zener Diode Zener diodes are a special kind of diode which permits current to flow in the forward direction. Zener diodes will also allow current to flow in the reverse direction when the voltage is above a certain value. This breakdown voltage is known as the Zener voltage. In a standard diode, the Zener voltage is high, and the diode is permanently damaged if a reverse current above that value is allowed to pass through it. In the reverse bias direction, there is practically no reverse current flow until the breakdown voltage is reached. When this occurs there is a sharp increase in reverse current. Varying amount of reverse current can pass through the diode without damaging it. The breakdown voltage or zener voltage (VZ) across the diode remains relatively constant. Zener Diode As A Voltage Regulator A voltage regulator is an electronic circuit that provides a stable DC voltage independent of the load current, temperature and AC line voltage variations. A Zener diode of break down voltage V Z is reverse connected to an input voltage source VI across a load resistance RL and a series resistor RS. The voltage across the zener will remain steady at its break down voltage VZ for all the values of zener current IZ as long as",
+      "procedure": [
+        "Set the Zener Voltage(V Z )",
+        "Set the Series Resistance (R S ) value.",
+        "Set the Load Resistance (R L ) value.",
+        "Vary DC voltage.",
+        "Voltmeter is placed parallel to load resistor and ammeter series with the series resistor.",
+        "Choose appropriate DC voltage such that zener diode is 'on'.",
+        "Now note the Voltmeter and Ammeter reading for various DC voltage.",
+        "Note the Load current(I L ), zener current(I Z ), Output voltage(VO)",
+        "Calculate the voltage regulation.",
+        "Set DC voltage.",
+        "1W D0-41 Glass Zener Diode 1N4740A, Zener voltage is 10 V.",
+        "Vary the Load Resistance (R L )."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/voltage-regulator/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Zener Diode-Voltage Regulator Aim of the experiment At the end of the experiment, the student will be able to Explain the function of a Zener diode Explain Zener Diode as Voltage Regulator",
+      "downloadedAt": "2026-12-12T07:56:29.873Z"
     },
     {
       "id": "ece-basic-electronics-lab__10",
       "name": "BJT Common Emitter Characteristics",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/common-emitter-characteristics/",
       "extractedTitle": "BJT Common Emitter Characteristics",
-      "summary": "BJT Common Emitter Characteristics At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Emitter characteristics of a BJT",
-      "downloadedAt": "2026-12-12T07:26:12.234Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory BJT Common Emitter Characteristics Aim of the experiment At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Emitter characteristics of a BJT",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory BJT Common Emitter Characteristics Structure of Bipolar Junction Transistor A bipolar junction transistor, BJT, is a single piece of silicon with two back-to-back P-N junctions.BJTs can be made either as PNP or as NPN. Figure 1: Structures, layers and circuit symbol of NPN transistor They have three regions and three terminals, emitter, base, and collector represented by E, B, and C respectively. The direction of the arrow indicates the direction of the current in the emitter when the transistor is conducting normally. An easy way to remember this is NPN stands for \"Not Pointing iN\". Figure 2: Structures, layers and circuit symbol of PNP transistor Emitter (E): It is the region to the left end which supply free charge carriers i.e., electrons in n-p-n or holes in p-n-p transistors.These majority carriers are injected to the middle region i.e. electrons in the p region of n-p-n or holes in the n region of p-n-p transistor. Emitter is a heavily doped region to supply a large number of majority carriers into the base. Base (B): It is the middle region where either two p-type layers or two n-type layers are sandwiched. The majority carriers from the emitter region are injected into this rgion.This region is thin and very lightly doped. Collector (C): It is the region to right end where charge carriers are collected.The area of this region is largest compared to emitter and base region . The doping level of this region is intermediate between heavily doped emitter region and lightly doped base region. In digital electronics applications,the transistors are used as a switch. Most bipolar switching",
+      "procedure": [
+        "Initially set rheostat R h1 = 1 Ω and rheostat R h2 = 1 Ω",
+        "Set the Collector-Emitter Voltage(V CE ) to 1 V by adjusting the rheostat R h2",
+        "Base Emitter Voltage(V BE ) is varied by adjusting the rheostat R h1 .",
+        "Note the reading of Base current(I B )in micro Ampere.",
+        "Click on 'Plot' to plot the I-V characteristics of Common-Emitter configuration. A graph is drawn with V BE along X-axis and I B along Y-axis.",
+        "Click on 'Clear' button to take another sets of readings",
+        "Now set the Collector-Emitter Voltage(V CE ) to 2 V, 3 V, 4 V",
+        "Set the Base current(I B )15 uA by adjusting the rheostat R h1",
+        "Vary the Collector-Emitter Voltage(V CE )is varied by adjusting the rheostat R h2 .",
+        "Note the reading of Collector current(I C ).",
+        "Click on 'Plot' to plot the I-V characteristics of Common-Emitter configuration. A graph is drawn with V CE along X-axis and I C along Y-axis.",
+        "Now set the Base Current(I B ) to 20 uA"
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/common-emitter-characteristics/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory BJT Common Emitter Characteristics Aim of the experiment At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Emitter characteristics of a BJT",
+      "downloadedAt": "2026-12-12T07:56:29.861Z"
     },
     {
       "id": "ece-basic-electronics-lab__11",
       "name": "BJT Common Base Characteristics",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/common-base-characteristics/",
       "extractedTitle": "BJT Common Base Characteristics",
-      "summary": "At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Base characteristics of a BJT",
-      "downloadedAt": "2026-12-12T07:26:12.199Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory BJT Common Base Characteristics Aim of the experiment At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Base characteristics of a BJT",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory BJT Common Base Characteristics Structure of Bipolar Junction Transistor A bipolar junction transistor, BJT, is a single piece of silicon with two back-to-back P-N junctions.BJTs can be made either as PNP or as NPN. Figure 1: Structures, layers and circuit symbol of NPN transistor They have three regions and three terminals, emitter, base, and collector represented by E, B, and C respectively. The direction of the arrow indicates the direction of the current in the emitter when the transistor is conducting normally. An easy way to remember this is NPN stands for \"Not Pointing iN\". Figure 2: Structures, layers and circuit symbol of PNP transistor Emitter (E): It is the region to the left end which supply free charge carriers i.e., electrons in n-p-n or holes in p-n-p transistors.These majority carriers are injected to the middle region i.e. electrons in the p region of n-p-n or holes in the n region of p-n-p transistor. Emitter is aheavily doped region to supply a large number of majority carriers into the base. Base (B): It is the middle region where either two p-type layers or two n-type layers are sandwiched. The majority carriers from the emitter region are injected into this rgion.This region is thin and very lightly doped. Collector (C): It is the region to right end where charge carriers are collected.The area of this region is largest compared to emitter and base region . The doping level of this region is intermediate between heavily doped emitter region and lightly doped base region. In digital electronics applications,the transistors are used as a switch. Most bipolar switching",
+      "procedure": [
+        "Initially set rheostat R h1 = 1 Ω and rheostat R h2 = 1 Ω",
+        "Set the Collector-Base Voltage(V CB ) to 1 V by adjusting the rheostat R h2",
+        "Base Emitter Voltage(V BE ) is varied by adjusting the rheostat R h1 .",
+        "Note the reading of emitter current(I E )in m Ampere.",
+        "Click on 'Plot' to plot the I-V characteristics of Common-Base configuration. A graph is drawn with VBE along X-axis and IE along Y-axis.",
+        "Click on 'Clear' button to take another sets of readings",
+        "Now set the Collector-Emitter Voltage(V CB ) to 2 V, 3 V, 4 V",
+        "Set the Emitter current(I E )1 mA by adjusting the rheostat R h1",
+        "Vary the Collector-Base Voltage(V CB )is varied by adjusting the rheostat R h2 .",
+        "Note the reading of Collector current(I C ).",
+        "Click on 'Plot' to plot the I-V characteristics of Common-Base configuration. A graph is drawn with V CBalong X-axis and I C along Y-axis.",
+        "Now set the Emitter Current(I E ) to 2 mA"
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/common-base-characteristics/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory BJT Common Base Characteristics Aim of the experiment At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Base characteristics of a BJT",
+      "downloadedAt": "2026-12-12T07:56:29.889Z"
     },
     {
       "id": "ece-basic-electronics-lab__12",
       "name": "Studies on BJT CE Amplifier",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/ce-amplifier/",
       "extractedTitle": "Studies on BJT CE Amplifier",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:12.283Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Studies on BJT CE Amplifier Aim of the experiment Studies on BJT CE Amplifier",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Studies on BJT CE Amplifier The common emitter configuration is widely used as a basic amplifier as it has both voltage and current amplification. Resistors R B1 and R B2 form a voltage divider across the base of the transistor. The function of this network is to provide necessary bias condition and ensure that emitter-base junction is operating in the proper region. In order to operate transistor as an amplifier, biasing is done in such a way that the operating point is in the active region. For an amplifier the Q-point is placed so that the load line is bisected. Therefore, in practical design V CE is always set to V CC /2. This will confirm that the Q-point always swings within the active region. This limitation can be explained by maximum signal handling capacity. For the maximum input signal, output is produced without any distortion and clipping. The Bypass Capacitor The emitter resistor RE is required to obtain the DC quiescent point stability. However the inclusion of RE in the circuit causes a decrease in amplification at higher frequencies. In order to avoid such a condition, it is bypassed by a capacitor so that it acts as a short circuit for AC and contributes stability for DC quiescent condition. Hence capacitor is connected in parallel with emitter resistance. $$X_{CE}<< R_E$$ $$\\frac{1}{2 \\pi f C_E} << R_E$$ $$C_E >> \\frac{1}{2 \\pi f R_E}$$ The Input/ Output Coupling (or Blocking) Capacitor An amplifier amplifies the given AC signal. In order to have noiseless transmission of a signal (without DC), it is necessary to block DC i.e. the direct current should not enter the",
+      "procedure": [
+        "The source voltage (V S ) is set to 50mV at 1 KHz frequency.",
+        "Keeping source voltage constant, vary the frequency from 50 Hz in regular steps.",
+        "Set Source Resistance(R S )=100Ω.",
+        "Set Collector Resistance(R C )=4000Ω, Set Emitter Resistance(R E )=1000Ω, Set Load Resistance(R L )=2000Ω.",
+        "Set Base Resistance1(R B1 )=47 KΩ, Set Base Resistance2(R B2 )=10KΩ.",
+        "Set Coupling Capacitor1(C C1 )=10μF, Set Coupling Capacitor2(C C2 ) =10μF, Set Bypass Capacitance(C E )=10μF.",
+        "Click on \"Add to Table\" button to add the readings to the table.",
+        "Vary the Frequency by keeping the resistances constant.",
+        "Click on \"Plot\" button to plot the Magnitude graph of the CE Amplifier, Frequency(Hz) along X-axis and Magnitude(dB) along Y-axis.",
+        "Click on \"Clear\" button to take another set of readings."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/ce-amplifier/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Studies on BJT CE Amplifier Aim of the experiment Studies on BJT CE Amplifier",
+      "downloadedAt": "2026-12-12T07:56:29.961Z"
     },
     {
       "id": "ece-basic-electronics-lab__13",
       "name": "RC Frequency Response",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/frequency-response/",
       "extractedTitle": "RC Frequency Response",
-      "summary": "At the end of the module, the student would be able to Explain RC Circuit as a Low Pass Filter Explain RC Circuit as a High Pass Filter",
-      "downloadedAt": "2026-12-12T07:26:12.205Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory RC Frequency Response Aim of the experiment At the end of the module, the student would be able to Explain RC Voltage Dividers Explain RC Circuit as a Low Pass Filter Explain RC Circuit as a High Pass Filter",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory RC Frequency Response RC Circuit as Filters A filter is a circuit that allows to pass a specified range of frequency components, while blocking or “attenuating” the rest according to the frequency range of signals. The most commonly used filter designs are as follows: The Low Pass Filter- Filter passes low frequencies and blocks high frequencies.It only allows low frequency signals from 0Hz to its cut-off frequency, ((f_{C})) point to pass while blocking those any higher. The High Pass Filter-Filter passes high frequencies and blocks low frequencies. It only allows high frequency signals from its cut-off frequency, ((f_{C})) point and higher to infinity to pass through while blocking those any lower. The Band Pass Filter- Filter passes only a relatively narrow range of frequencies. It allows signals falling within a certain frequency band setup between two points to pass through while blocking both the lower and higher frequencies either side of this frequency band. Filters can also be classified according to the types of components that are used to implement the circuit. Passive filters are made up of passive components such as resistors, capacitors and inductors and have no amplifying elements (transistors, op-amps, etc) so have no signal gain, therefore their output level is always less than the input. TRC Voltage Dividers Let us consider RC circuits as voltage dividers to understand how they would perform as ‘filters’. Note that V out = ( Z2/ Z1 + Z2 )*Vin. In this case – Since Z1 or Z2 is dependent upon frequency, the output is dependent upon the frequency of the input waveform. RC as Low",
+      "procedure": [
+        "Set Load Resistance(R L )=10 KΩ.",
+        "Set Load Capacitor(C L )=0.01nF.",
+        "The source voltage (V in ) is set to 10V.",
+        "Keeping source voltage constant, vary the frequency from 50 Hz in regular steps.",
+        "Click on \"Add to Table\" button to add the readings to the table.",
+        "Vary the Frequency by keeping the load resistances and load capacitance constant.",
+        "Select \"Plot\" button to plot the frequency graph or the phase graph of the RC frequency, Frequency(Hz) along X-axis and Magnitude(dB) along Y-axis.",
+        "Click on \"Clear\" button to take another set of readings.",
+        "Set Load Capacitor(C L )=1.91nF."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/frequency-response/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory RC Frequency Response Aim of the experiment At the end of the module, the student would be able to Explain RC Voltage Dividers Explain RC Circuit as a Low Pass Filter Explain RC Circuit as a High Pass Filter",
+      "downloadedAt": "2026-12-12T07:56:29.963Z"
     },
     {
       "id": "ece-basic-electronics-lab__14",
       "name": "RC Differentiator and Integrator",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/differentiator-integrator/",
       "extractedTitle": "RC Differentiator and Integrator",
-      "summary": "RC Differentiator and Integrator At the end of this module the student would be able to Explain charging of RC circuit with DC source Explain discharging of RC circuit with DC source Explain Square wave response of RC circuit Explain RC circuit as Integrator Explain RC circuit as Differentiator",
-      "downloadedAt": "2026-12-12T07:26:12.206Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial RC Differentiator and Integrator At the end of this module the student would be able to Explain charging of RC circuit with DC source Explain discharging of RC circuit with DC source Explain Square wave response of RC circuit Explain RC circuit as Integrator Explain RC circuit as Differentiator",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial RC Differentiator and Integrator Time Domain Response From Our Earliar Lessons Capacitor helps us make circuit that 'remember’ their recent history.This ability allows us to make ‘timing’ circuit – circuits that let ‘this’ happen a predetermined time after ‘that’ occurs. Mathematical Notation A static description of the way a capacitor bhaves would be to say Q=CV,where Qis the total charge,C is a measure of how big the capacitor is and V is the voltage across it. A dynamic description ,ie one that changes with time would be to say I=C dV/dt. This is just the time derivative of the static description . C is constant wrt time,I is the rate at which charge flow .This essentially says – the bigger the current , the faster the capacitor’s voltage changes. Think of Capacitor as a tub that can hold charge . A tub of large diameter( C), holds a lot of water ( Q ) for a given height( V). If you fill the tub within a thin straw ( small I) then water level – V- will rise slowly. If you use a large pipe(large V) then water level will rise faster. Similar for draining (discharging )tub. Of course a tub of larger diameter takes longer to fill than a tub of smaller diameter. #### Charging With DC Source The voltage across the capacitor approaches the applied voltage- but at a rate that diminishes towards zero as Vcap approaches the applied voltage . It starts out strongly charging at 10mA but as it is 1 V away it has slowed to 1/10 its rate. Does Vcap ever reach the applied Voltage of 10 V? Charging With DC Source In 1 time constant = RC , the capacitor charges 63%",
+      "procedure": [
+        "Set the resistance(R) and the capacitance (C) (Intially set R=10 kΩ and C=0.1 µF).",
+        "Click on 'ON' button to start th experiment.",
+        "Click on 'Square Wave' button to generate input waveform.",
+        "Click on 'Oscilloscope' button to get the output waveform.",
+        "Vary the Amplitude, Frequency, volt/div using the controllers.",
+        "Click on \"Dual\" button to observe both the waveform.",
+        "Channel 1 shows the input square waveform, Channel 2 shows the output waveform.",
+        "At high frequencies the capacitor was not allowed to have enough time to charge or discharge fully, in this case thus we have the square wave as input signal which generates triangle waveform as output but with less amplitude.",
+        "Set the resistance(R) and the capacitance (C) (Intially set R=1 kΩ and C=0.1 µF).",
+        "Select the Square Wave as input.",
+        "Click on 'Oscilloscope' button, at high frequencies square wave input signal generates spike waveform output.",
+        "a screen to display a waveform,"
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/differentiator-integrator/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial RC Differentiator and Integrator At the end of this module the student would be able to Explain charging of RC circuit with DC source Explain discharging of RC circuit with DC source Explain Square wave response of RC circuit Explain RC circuit as Integrator Explain RC circuit as Differentiator",
+      "downloadedAt": "2026-12-12T07:56:29.981Z"
     },
     {
       "id": "ece-basic-electronics-lab__15",
       "name": "Black Box",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/black-box/",
       "extractedTitle": "Black Box",
-      "summary": "At the end of the experiment, the student will be able to Measure and confirm Unknown device",
-      "downloadedAt": "2026-12-12T07:26:12.229Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Aim of the experiment At the end of the experiment, the student will be able to Identify the Unknown device Measure and confirm Unknown device",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory The law states that the current through a conductor between two points is directly proportional to the voltage across the two points. Such a conductor is characterized by its ‘Resistance’ – R measured in Ohms. V is the Voltage in Volts across the conductor. I is the current in Amperes through the conductor. Voltage(V) is directly proportional to current i.e V=I×R. Resistance(R) in inversely proportional to current(I) i.e $$I=\\frac{V}{R}$$ Forward and reverse biased characteristics of a Silicon diode In forward biasing , the positive terminal of battery is connected to the P side and the negative terminal of battery is connected to the N side of the diode. Diode will conduct in forward biasing because the forward biasing will decrease the depletion region width and overcome the barrier potential. In order to conduct, the forward biasing voltage should be greater than the barrier potential. During forward biasing the diode acts like a closed switch with a potential drop of nearly 0.6 V across it for a silicon diode. The forward and reverse bias characteristics of a silicon diode. From the graph, you may notice that the diode starts conducting when the forward bias voltage exceeds around 0.6 volts (for Si diode). This voltage is called cut-in voltage. In reverse biasing , the positive terminal of battery is connected to the N side and the negative terminal of battery is connected to the P side of a diode. In reverse biasing, the diode does not conduct electricity, since reverse biasing leads to an increase in the depletion region width; hence current carrier charges find it more difficult to",
+      "procedure": [
+        "Let us go through the experiment of confirming and identifying the Unknown Device.",
+        "Set DC voltage(0-30 V).",
+        "Set the Resistance Value(1 Kohm - 100 Kohm) .",
+        "Voltmeter is placed parallel to resistor and ammeter series with resistor.",
+        "Now note the Voltmeter and Ammeter reading for DC voltage.",
+        "Increase the DC voltage by 2 factor and note Voltmeter and Ammeter Readings. Keep resistance value constant",
+        "Plot the V-I graph.",
+        "Repeat step 2 to 6 for another set of resistance value.",
+        "V versus I graph is a straight line.",
+        "Therefore from the graph we see that the resistance do adhere to Ohm’s law. Thus resistance is said to be an Ohmic device.",
+        "Set DC voltage to 0.2 V .",
+        "Use the resistor of 1K ohms."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/black-box/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Aim of the experiment At the end of the experiment, the student will be able to Identify the Unknown device Measure and confirm Unknown device",
+      "downloadedAt": "2026-12-12T07:56:30.229Z"
     },
     {
       "id": "ece-basic-electronics-lab__16",
       "name": "Study of basic properties of Operational Amplifier: Inverting and Non-Inverting Amplifiers",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/non-inverting-amplifiers/",
       "extractedTitle": "Study of basic properties of operational amplifier: inverting and non-inverting amplifiers",
-      "summary": "Study of basic properties of operational amplifier: inverting and non-inverting amplifiers At the end of the experiment, the student will be able to",
-      "downloadedAt": "2026-12-12T07:26:12.232Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Study of basic properties of operational amplifier: inverting and non-inverting amplifiers Aim of the experiment At the end of the experiment, the student will be able to Explain Inverting Opamp Explain Non- Inverting Opamp Explain Gain",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Study of basic properties of operational amplifier: inverting and non-inverting amplifiers Operational Amplifier commonly known as Op-Amp, is a linear elcectronic device having three terminals, two high impedence input and one output terminal. Op-Amp can perform multiple function when attached to different feedback combinations like resistive, capacitive or both. Generally it is used as voltage amplifier and the output voltage of the Op-Amp is the diffrence between the voltages at its two input terminals. Op-Amp shows some properties that make it an ideal amplifier, its open loop gain and input impedance is infinite (i.e.,practically very high), Output impedance and offset voltage is zero(i.e.,practically very low) and bandwidth is infinite(i.e.,practically limitted to frequency where its gain become unity). Inverting Op-Amp The open loop gain(Ao) of the Om-Apm is very high which makes it very unstable, so to make it stable with a controlable gain, a feed back is applied through some external resistor(Rf) from its output to inverting input terminal(i.e.,also known as negative feedback) resulting in reduced gain(cloosed loop gain, Av). So the voltage at inverting terminal is now the sum of the actual input and feedback voltages, and to separate both a input resistor(Ri) is introduced in the circuit. The non inverting terminal of the opamp is grounded, and the inverting terminal behaves like a virtual ground as the junction of the input and feedback signal are at the same potential. Current can be given $$I=\\frac{(V_{in}-V_{out})}{(R_{in}+R_F)}$$ or, $$I=\\frac{(V_{in}-V_2)}{R_{in}}$$ or,",
+      "procedure": [],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/non-inverting-amplifiers/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Study of basic properties of operational amplifier: inverting and non-inverting amplifiers Aim of the experiment At the end of the experiment, the student will be able to Explain Inverting Opamp Explain Non- Inverting Opamp Explain Gain",
+      "downloadedAt": "2026-12-12T07:56:31.910Z"
     },
     {
       "id": "ece-basic-electronics-lab__17",
       "name": "Study of Differentiator and Integrator using Operational Amplifier",
       "url": "https://be-iitkgp.vlabs.ac.in/exp/operational-amplifier/",
       "extractedTitle": "Study of Differentiator and Integrator using Operational Amplifier",
-      "summary": "Study of Differentiator and Integrator using Operational Amplifier At the end of the experiment, the student will be able to Explain Differentiator using Opamp",
-      "downloadedAt": "2026-12-12T07:26:12.233Z"
+      "aim": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Study of Differentiator and Integrator using Operational Amplifier Aim of the experiment At the end of the experiment, the student will be able to Explain Differentiator using Opamp Explain Integrator using Opamp",
+      "theory": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Study of Differentiator and Integrator using Operational Amplifier Operational Amplifier commonly known as Op-Amp, is a linear elcectronic device having three terminals, two high impedence input and one output terminal. Op-Amp can perform multiple function when attached to diffrent feedback combinations like resistive, capacitive or both. Generally it is used as voltage amplifier and the output voltage of the Op-Amp is the diffrence between the voltages at its two input terminals. Op-Amp shows some properties that make it an ideal amplifier, its open loop gain and input impedance is infinite (i.e.,practically very high), Output impedance and offset voltage is zero(i.e.,practically very low) and bandwidth is infinite(i.e.,practically limitted to frequency where its gain become unity). The Integrator It is a circuit designed with Op-Amp in such a way that it performs the mathametical Integration operation, its output is proportional to the amplitude and time duration of the input applied. The integrator circuit layout is same as a inverting amplifier but the feedback resistor is replaced by a capacitor which make the circuit frequency dependent. In this case the circuit is derived by the time duration of input applied which results in the charging and discharging of the capacitor. Initially when the voltage is applied to integrator the uncharged capacitor allows maximum current to pass through it and no current flows through the Op-Amp due to the presence of virtual ground, the capacitor starts to charge at the rate of RC time constant and its",
+      "procedure": [
+        "Integrator using OpAmp",
+        "Connect the components as mentioned below: L1-L7 or L1-L3, L3-L7, L4-L5, L11-L8, L12-L6, L8-L9, L4-L10.(For eg. click on 1 and then drag to 3 and so on.)",
+        "Click on 'Check Connection' button to check the connections.",
+        "If connected wrong click on 'Delete all connection' button to erase all the connections.",
+        "Set the resistance(R) and the capacitance (C) (Intially set R=10 kΩ and C=0.1 µF).",
+        "Click on 'ON' button to start th experiment.",
+        "Click on 'Square Wave' button to generate input waveform.",
+        "Click on 'Oscilloscope' button to get the output waveform.",
+        "Vary the Amplitude, Frequency, volt/div using the controllers.",
+        "Click on \"Dual\" button to observe both the waveform.",
+        "Channel 1 shows the input square waveform, Channel 2 shows the output waveform.",
+        "Repeat the experiment by applying 'Sine wave' as input."
+      ],
+      "simulationUrl": "https://be-iitkgp.vlabs.ac.in/exp/operational-amplifier/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Basic Electronics Virtual Laboratory Oscilloscope Tutorial Oscilloscope Tutorial Study of Differentiator and Integrator using Operational Amplifier Aim of the experiment At the end of the experiment, the student will be able to Explain Differentiator using Opamp Explain Integrator using Opamp",
+      "downloadedAt": "2026-12-12T07:56:30.040Z"
     }
   ]
 }

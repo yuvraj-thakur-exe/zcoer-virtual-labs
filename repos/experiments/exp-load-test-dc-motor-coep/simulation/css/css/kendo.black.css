@@ -149,7 +149,7 @@ span.k-numeric-wrap.k-state-active,
 .k-state-selected,
 .k-state-focused,
 .k-tabstrip-items .k-item {
-  background-image: url("textures/glass.png");
+  background-image: none;
 }
 .k-header,
 .k-grid-header,
@@ -178,13 +178,13 @@ span.k-numeric-wrap.k-state-active,
 .k-callout,
 .k-progress,
 .k-progress-status {
-  background-image: url('Black/sprite.png');
+  background-image: none;
 }
 .k-loading {
-  background-image: url('Black/loading.gif');
+  background-image: none;
 }
 .k-loading-image {
-  background-image: url('Black/loading-image.gif');
+  background-image: none;
 }
 .k-loading-color {
   background-color: #666666;
@@ -278,10 +278,10 @@ span.k-numeric-wrap.k-state-active,
   background-color: #0070e4;
 }
 .k-slider-horizontal .k-tick {
-  background-image: url('Black/slider-h.gif');
+  background-image: none;
 }
 .k-slider-vertical .k-tick {
-  background-image: url('Black/slider-v.gif');
+  background-image: none;
 }
 /* Tooltip */
 .k-tooltip {
@@ -316,7 +316,7 @@ span.k-numeric-wrap.k-state-active,
   border-color: #004483;
 }
 .k-tile .k-folder {
-  background-image: url('Black/imagebrowser.png');
+  background-image: none;
 }
 /* Shadows */
 .k-popup,

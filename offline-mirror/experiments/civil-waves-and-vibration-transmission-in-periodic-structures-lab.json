@@ -8,56 +8,119 @@
       "name": "Transverse Vibration Waves in 1D String",
       "url": "https://wvtps-iitd.vlabs.ac.in/exp/waves-1d-string/",
       "extractedTitle": "Transverse vibration waves in 1D string",
-      "summary": "Transverse vibration waves in 1D string",
-      "downloadedAt": "2026-12-12T07:26:26.598Z"
+      "aim": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Transverse vibration waves in 1D string This simulation based experiment aims to study the Waves in 1 Dimensional string",
+      "theory": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Transverse vibration waves in 1D string EXPERIMENTAL METHODOLOGY Waves in 1D string Introduction: A string is a one-dimensional elastic continuum that does not transmit or resist bending moment. Such an idealization may be justified even for cable-like components when the ratio of the thickness of the cable to its length (or wavelength of waves in the cable) is small compared to unity. In deriving the elementary equation of motion, it is assumed that the motion of the string is planar, and transverse to its length, i.e., longitudinal motion is neglected. Further, the amplitude of motion is assumed to be small enough so that the change in tension is negligible. Consider a string, stretched along the x-axis to a length l by a tension T, as shown in Figure 1. Arbitrary distributed forces are assumed to act over the length of the string. The transverse motion of any point on the string at the coordinate position x is represented by the field variable w(x,t) where t is the time. Consider the free body diagram of a small element of the string between two closely spaced points x and x +∆x, as shown in Figure 2. Let the element have a mass ∆m(x), and a deformed length ∆s. The tensions at the two ends are T (x,t) and T (x+∆x,t), respectively, and the external force densities (force per unit length) are p(x,t) in the transverse direction, and n(x,t) in the longitudinal direction, as shown in the figure 2. Neglecting the inertia force in the longitudinal direction of the string, we can write the force balance equation for the small element in the longitudinal direction as where ∝(x,t) represents the angle",
+      "procedure": [
+        "Click Start Here button to start the experiment.",
+        "Select Following Parameters.",
+        "Click on Hammer to hit on the wire.",
+        "Show the Graphs.",
+        "Click on Hammer to hit on the wire",
+        "Show the Graphs"
+      ],
+      "simulationUrl": "https://wvtps-iitd.vlabs.ac.in/exp/waves-1d-string/simulation/index.html",
+      "summary": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Transverse vibration waves in 1D string This simulation based experiment aims to study the Waves in 1 Dimensional string",
+      "downloadedAt": "2026-12-12T07:57:03.810Z"
     },
     {
       "id": "civil-waves-and-vibration-transmission-in-periodic-structures-lab__2",
       "name": "Free Vibration of the circular plate",
       "url": "https://wvtps-iitd.vlabs.ac.in/exp/circular-plate/",
       "extractedTitle": "Free vibration of the circular plate",
-      "summary": "Free vibration of the circular plate",
-      "downloadedAt": "2026-12-12T07:26:26.850Z"
+      "aim": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of the circular plate This simulation-based experiment aims to study the free vibration of the circular plate",
+      "theory": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of the circular plate EXPERIMENTAL METHODOLOGY EQUATION OF MOTION: CLASSICAL PLATE THEORY 1.1 Equation of Motion Consider an infinitesimal element of the plate in polar coordinates as shown in Fig. 1.1. In this figure the radial moment M r , tangential moment M θ , twisting moments M rθ and M θr , and the transverse shear forces Q r and Q θ , are shown on the positive and negative edges of the element. The equations of motion of the plate can be derived in polar coordinates by considering the dynamic equilibrium of the element shown in Fig. 1.1 as follows: Moment equilibrium about the tangential (θ) direction: Moment equilibrium about the radial (R) direction: Force equilibrium in the z direction: Equations (1.1)-(1.3) can be combined to derive a single equation of motion in terms of the moment resultants M r , M θ , and M rθ , By substituting the moment resultants in terms of the transverse displacement w, the final equation of motion, shown in Eq. (1.16), can be obtained. The coordinate transformation technique can also be used to derive the equation of motion in polar coordinates from the corresponding equation in Cartesian coordinates, as indicated below. 1.2 Transformation of Relations The Cartesian and polar coordinates of a point P are related as (Fig. 1.2) From Eqs. (1.5) and (1.6), we obtain Similarly, Eqs. (1.6) and (1.4) give Since the deflection of the plate w is a function of r and θ, the chain rule of differentiation yields For the expressions ∂ 2 w ∕ ∂x 2 , ∂ 2 w ∕ ∂x∂y , and ∂ 2 w ∕ ∂y 2 , the operations ∂/∂x and ∂/∂y of Eqs. (1.9) and (1.10) are repeated to obtain By",
+      "procedure": [
+        "Click on Start Here button to start the experiment.",
+        "Select Following Parameters and Click Submit button",
+        "After Submit values Click on Hammer to hit on the plate",
+        "Please Fill all values these are given and Click on Calculate Button",
+        "Show the Graphs"
+      ],
+      "simulationUrl": "https://wvtps-iitd.vlabs.ac.in/exp/circular-plate/simulation/index.html",
+      "summary": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of the circular plate This simulation-based experiment aims to study the free vibration of the circular plate",
+      "downloadedAt": "2026-12-12T07:57:04.192Z"
     },
     {
       "id": "civil-waves-and-vibration-transmission-in-periodic-structures-lab__3",
       "name": "Free Vibration of Square plate",
       "url": "https://wvtps-iitd.vlabs.ac.in/exp/square-plate/",
       "extractedTitle": "Free vibration of square plate",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:26.614Z"
+      "aim": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of square plate This simulation based experiment aims to study the free vibration of a square plate.",
+      "theory": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of square plate EXPERIMENTAL METHODOLOGY EQUATION OF MOTION: CLASSICAL PLATE THEORY 1.1 Equilibrium Approach The small deflection theory of thin plates, called classical plate theory or Kirchhoff theory, is based on assumptions similar to those used in thin beam or Euler-Bernoulli beam theory. The following assumptions are made in thin or classical plate theory: The thickness of the plate (h) is small compared to its lateral dimensions. The middle plane of the plate does not undergo in-plane deformation. Thus, the midplane remains as the neutral plane after deformation or bending. The displacement components of the midsurface of the plate are small compared to the thickness of the plate. The influence of transverse shear deformation is neglected. This implies that plane sections normal to the midsurface before deformation remain normal to the midsurface even after deformation or bending. This assumption implies that the transverse shear strains, ε xy and ε yz , are negligible, where z denotes the thickness direction. The transverse normal strain ε zz under transverse loading can be neglected. The transverse normal stress σ zz is small and hence can be neglected compared to the other components of stress. Some of the important relations and equations are summarized below for a rectangular plate (see Fig. 1.1). Moment resultant-transverse displacement relations: where D, the flexural rigidity of the plate, is given by where h is the thickness, E is Young's modulus, and v is Poisson's ratio of the plate. Shear force resultants: Equation of motion (force equilibrium in the z direction):",
+      "procedure": [
+        "Click on Start Here button to start the experiment.",
+        "Select Following Parameters and Click Submit button",
+        "After Submit values Click on Hammer to hit on the plate",
+        "Please Fill all values these are given and Click on Calculate Button",
+        "Show the Graphs"
+      ],
+      "simulationUrl": "https://wvtps-iitd.vlabs.ac.in/exp/square-plate/simulation/index.html",
+      "summary": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of square plate This simulation based experiment aims to study the free vibration of a square plate.",
+      "downloadedAt": "2026-12-12T07:57:05.512Z"
     },
     {
       "id": "civil-waves-and-vibration-transmission-in-periodic-structures-lab__4",
       "name": "Free Vibration of Beam",
       "url": "https://wvtps-iitd.vlabs.ac.in/exp/vibration-of-beam/",
       "extractedTitle": "Free vibration of beam",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:26.669Z"
+      "aim": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of beam This simulation-based experiment aims to study the free vibration of a beam",
+      "theory": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of beam EXPERIMENTAL METHODOLOGY n th Natural frequency E = young's Modulus (MPa) I = Moment of Inertia (mm 4 ) ρ = Density (kg/m 3 ) A = Area (mm 2 ) l = length of beam (m) End Conditions Pinned-Pinned λ 1 = π; λ 2 = 2π; λ 3 = 3π λ 1 = 4.7300; λ 2 = 7.8532; λ 3 = 10.9956 λ 1 = 4.7300; λ 2 = 7.8532; λ 3 = 10.9956 λ 1 = 1.8751; λ 2 = 4.6940; λ 3 = 7.8547 (λ = 0 for rigid body mode) Fixed-Pinned λ 1 = 3.9266; λ 2 = 7.0685; λ 3 = 10.2101 λ 1 = 3.9266; λ 2 = 7.0685; λ 3 = 10.2101 (λ = 0 for rigid body mode)",
+      "procedure": [
+        "Click on Start Here button to start the experiment.",
+        "Select following parameters",
+        "After select all parameters and click submit button",
+        "After Submitting values Click on Hammer to hit on the beam",
+        "Please Fill all values these are given and Click on Calculate Button",
+        "After that click on Show Graphs button"
+      ],
+      "simulationUrl": "https://wvtps-iitd.vlabs.ac.in/exp/vibration-of-beam/simulation/index.html",
+      "summary": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Free vibration of beam This simulation-based experiment aims to study the free vibration of a beam",
+      "downloadedAt": "2026-12-12T07:57:04.285Z"
     },
     {
       "id": "civil-waves-and-vibration-transmission-in-periodic-structures-lab__5",
       "name": "Waves in one dimensional lattice",
       "url": "https://wvtps-iitd.vlabs.ac.in/exp/one-dimensional-lattice/",
       "extractedTitle": "Waves in one dimensional lattice",
-      "summary": "Waves in one dimensional lattice",
-      "downloadedAt": "2026-12-12T07:26:26.684Z"
+      "aim": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Waves in one dimensional lattice This simulation-based experiment aims to study the wave transmission or attenuation in 1D lattice",
+      "theory": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Waves in one dimensional lattice EXPERIMENTAL METHODOLOGY One Dimensional Lattice 1.1 Lattice Structure We are considering an infinitely long series of spring-mass system. The value of mass is 'm' and the equivalent stiffness of spring is 'k'. 1.2 Mathematical Model We can write the equilibrium equation for the n th unit as- Where u n is displacement of n th mass and u n denotes the second order derivative of u n with respect to time t. Now According to Floquet-Bloch theorem we can assume the solution as- Here x n is the position of n th mass, μ is wave number and ω is temporal frequency. From equation (1.1) and (1.2) Now since the distance between two mass is 'a' we have x n =an. Substituting this in above equation we get- Cancelling the common term Ae i(μan-ωt) 1.3 Analysis and Discussion Here a is distance between two consecutive mass and μ is the wave number, So we vary η, keeping a fixed and observe the variation in μ. We observe that the value of μ contains a real and an imaginary part. When we try to plot the real and imaginary part separately, we get the following curves- Fig (1.2): Variation of real part of μ, keeping a=1 Fig (1.3): Variation of real part of μ keeping a=2 Fig (1.4): Variation of imaginary part of μ keeping a=1 From above plots we can see that if the frequency ratio η is between -2 to 2, wave number will have real value, otherwise the value will be complex irrespective of 'a'. By this we can conclude that if η is greater than 2, the wave will be attenuated i.e. waves with frequency greater than 2ω n will be attenuated. To confirm the above observation, we apply a harmonic",
+      "procedure": [
+        "Click on Start Here button to start the experiment.",
+        "Click on Hammer to hit on the spring"
+      ],
+      "simulationUrl": "https://wvtps-iitd.vlabs.ac.in/exp/one-dimensional-lattice/simulation/index.html",
+      "summary": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Waves in one dimensional lattice This simulation-based experiment aims to study the wave transmission or attenuation in 1D lattice",
+      "downloadedAt": "2026-12-12T07:57:04.002Z"
     },
     {
       "id": "civil-waves-and-vibration-transmission-in-periodic-structures-lab__6",
       "name": "Vibration absorption",
       "url": "https://wvtps-iitd.vlabs.ac.in/exp/vibration-absorption/",
       "extractedTitle": "Vibration absorption",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:26.688Z"
+      "aim": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Vibration absorption This simulation-based experiment aims to study the vibration absorption performance of the oscillator",
+      "theory": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Vibration absorption EXPERIMENTAL METHODOLOGY Vibration Absorber 1.1 Vibration absorber undamped Vibration absorber is a 2DOF system, intelligently designed to absorb the energy of main system to a secondary system. It has some major application in reducing the vibration response at machine foundation. To reduce the vibration of foundation some tuned system is generally attached to the machine to absorb most of the energy. The equation of motion of the undamped MDOF system is Now in order to solve the eq-(1.1) assume So, after taking the differentiation with respect to time eq-(1.2) yields So, Eq-(1.1) can be rewritten as Last row of eq-(1.5) gives First row of eq-(1.5) So, kinetic energy in mass-1 So, kinetic energy in mass-2 So, energy distribution ratio R D The energy distribution for mass-1 and mass-2 is shown in Figure 1and Figure 2 respectively. According to the Figure 1 if the forcing frequency matched with the frequency of the inner system then the main system will not feel any energy. In other word it can be stated that system1 will be insulated or isolated from the force field. Actually the energy is attracted by the system2 for this frequency band as shown in Figure 2. According to the Figure 1 insulated frequency band is proportional with the mass ratio. If the mass of the insulator (system-2) is high then it can attract more energy to it. 1.2 Vibration absorber damped Vibration absorber is a 2DOF system, intelligently designed to absorb the energy of main system to a secondary system. It has some major application in reducing the vibration response at machine foundation. To reduce the",
+      "procedure": [
+        "Click on Start Here button to start the experiment.",
+        "Click on Submit Button"
+      ],
+      "simulationUrl": "https://wvtps-iitd.vlabs.ac.in/exp/vibration-absorption/simulation/index.html",
+      "summary": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Vibration absorption This simulation-based experiment aims to study the vibration absorption performance of the oscillator",
+      "downloadedAt": "2026-12-12T07:57:03.811Z"
     },
     {
       "id": "civil-waves-and-vibration-transmission-in-periodic-structures-lab__7",
       "name": "Flexural waves in beam",
       "url": "https://wvtps-iitd.vlabs.ac.in/exp/flexural-waves/",
       "extractedTitle": "Flexural waves in beam",
-      "summary": "",
-      "downloadedAt": "2026-12-12T07:26:26.685Z"
+      "aim": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Flexural waves in beam This simulation-based experiment aims to study the propagation of the flexural waves through a beam",
+      "theory": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Flexural waves in beam EXPERIMENTAL METHODOLOGY Wave propagation through Euler Bernoulli beam: The governing equation of the Euler-Bernoulli (EB) beam for free vibration can be written as follows: where ρ and E are density and Young's Modulus of the EB beam respectively; A is the cross-sectional area and I is the second moment of area. stand for the transverse displacement, axis distance, and time. It can be assumed that where X(z) is the mode shape function of the function of the beam at z, which is a complex value. Thus, Eq.(1) can be expressed as Mode shape function X n (z) can also be assumed: Substitute Eq.(3) into Eq.(2), we can obtain wave number (λ n ): Phase velocity \"V p \" defined as Eq. (5). The relation between excitation frequency and wave number λ n is called dispersion relation. As here the phase velocity increase with increase in excitation frequency as per Eq. (6), the beam can be seen as dispersive medium.",
+      "procedure": [
+        "Click on Start Here button to start the experiment.",
+        "Select Frequency and Click Submit button"
+      ],
+      "simulationUrl": "https://wvtps-iitd.vlabs.ac.in/exp/flexural-waves/simulation/index.html",
+      "summary": "Civil Engineering Waves and Vibration Transmission in Periodic Structures Flexural waves in beam This simulation-based experiment aims to study the propagation of the flexural waves through a beam",
+      "downloadedAt": "2026-12-12T07:57:04.072Z"
     }
   ]
 }

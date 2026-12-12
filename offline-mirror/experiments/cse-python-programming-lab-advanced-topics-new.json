@@ -8,40 +8,75 @@
       "name": "Complex Datatypes",
       "url": "https://python-iiith.vlabs.ac.in/exp/complex-datatypes/",
       "extractedTitle": "Complex Datatypes",
-      "summary": "To learn complex Data Types in Python comprising of List, Dictionary and Set",
-      "downloadedAt": "2026-12-12T07:26:17.294Z"
+      "aim": "Computer Science and Engineering Python Lab - Advanced Topics Complex Datatypes To learn complex Data Types in Python comprising of List, Dictionary and Set",
+      "theory": "Computer Science and Engineering Python Lab - Advanced Topics Complex Datatypes In this experiment we are going to learn about complex data types in python, using Sanjay's real world examples. Image 1 . Represents that sanjay is a 2nd year engineering student, as a part of his coursework, he was learning a subject known as “python programming”, one day while attending python programming class, the professor asked the entire class to create a railway management program by utilising all the complex data types which are available in python and demonstrate the working of the program in the document, this was a part of their assignment which carries maximum weightage. Image 2 . As Sanjay was absent during the lectures where the professor had taught complex data types in python, he starts panicking but decides to learn complex data types all by himself by taking help from the internet. In this article, we are going to understand 3 complex data types in python i.e lists, tuples and dictionaries. Let us first try to understand what are lists in python? Lists are one example of a built in data types which are available in python , the other built in datatypes which are available in python are Tuple, Set, Dictionary all can be used based on client requirements. Python lists are mutable i.e we can modify the list elements even after the creation of list One can store different types of collections in a list i.e it is possible to store elements of different data types(string, integer,float etc) inside a single list. For eg: you want to store individual college student details such as his/her name, roll no, stream, family income etc then at this point of time you can use list ,",
+      "procedure": [
+        "Learn - This is the learn tab which teaches you how to program using complex datatypes. Drag the options and Complete the program to get the required output.",
+        "Practice - This is the practice tab which lets you explore all functionalities of complex datatypes. Enter any function with the syntax given and see how it affects the respective data type."
+      ],
+      "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/complex-datatypes/simulation/index.html",
+      "summary": "Computer Science and Engineering Python Lab - Advanced Topics Complex Datatypes To learn complex Data Types in Python comprising of List, Dictionary and Set",
+      "downloadedAt": "2026-12-12T07:56:40.990Z"
     },
     {
       "id": "cse-python-programming-lab-advanced-topics-new__2",
       "name": "Higher Order Functions",
       "url": "https://python-iiith.vlabs.ac.in/exp/higher-order-functions/",
       "extractedTitle": "Higher Order Functions",
-      "summary": "To learn more about higher order functions and how they can help make code more modular and organized.",
-      "downloadedAt": "2026-12-12T07:26:17.592Z"
+      "aim": "Computer Science and Engineering Python Lab - Advanced Topics Higher Order Functions To learn more about higher order functions and how they can help make code more modular and organized.",
+      "theory": "Computer Science and Engineering Python Lab - Advanced Topics Higher Order Functions In this experiment we are going to learn about high order functions in python, using Ashish’s real world scenario Image 1. Represents Ashish was offered a job in a startup as a website developer, he selection happened via campus placements and he decided to accept the offer . On his first day in the organisation, he was introduced to all his team members and he was placed into a new project, in that project his team lead had asked him to develop various functions in python (which he thinks would be applicable) for a online book store website , and write a code for the same. He started thinking about various test cases and finally he figured out a test-case i.e inserting names of a list of available books in the store, and this would be done by the website admin. So he decided to write a function for the same using python programming language list_of_books=[] def normalize_book_names(book_list): normalized_books=[] for books in list_of_books: books=books.lower() books=books.capitalize() normalized_books.append(books) return normalized_books number_of_books=int(input('How Many Book Names you want to insert?')) for i in range(0,number_of_books): book_names=input('Enter Book Name') list_of_books.append(book_names) books_normalized=normalize_book_names(list_of_books) print(books_normalized) He wrote the code for the above function. The above function takes a list of book names as a input, if the book name entered by the user is in upper case, it converts it into lower case,after which it converts only the first character of the book name to uppercase, because he thought that the first letter",
+      "procedure": [
+        "This experiment has two tabs Function as a Parameter and Function as a Return Value . Both these experiments have a particular task that you have to complete using some drag and drop functionality. Drag and drop using a mouse/touchpad or just by touching on mobile devices."
+      ],
+      "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/higher-order-functions/simulation/index.html",
+      "summary": "Computer Science and Engineering Python Lab - Advanced Topics Higher Order Functions To learn more about higher order functions and how they can help make code more modular and organized.",
+      "downloadedAt": "2026-12-12T07:56:41.240Z"
     },
     {
       "id": "cse-python-programming-lab-advanced-topics-new__3",
       "name": "Lambda Functions",
       "url": "https://python-iiith.vlabs.ac.in/exp/lambda-functions/",
       "extractedTitle": "Lambda Functions",
-      "summary": "This experiment aims at learning the concept of lambda functions, a very useful concept taken from functional programming.",
-      "downloadedAt": "2026-12-12T07:26:17.313Z"
+      "aim": "Computer Science and Engineering Python Lab - Advanced Topics Lambda Functions This experiment aims at learning the concept of lambda functions, a very useful concept taken from functional programming.",
+      "theory": "Computer Science and Engineering Python Lab - Advanced Topics Lambda Functions In Image 1, Punit is depicted as a part-time librarian in a college responsible for managing the library's book inventory. Being a software engineer himself, he decided to simplify his task by developing a library management application. As a proficient Python programmer, he chose to utilize lambda functions for the following reasons: They offer a concise and inline method to define small, anonymous functions, resulting in less complex code and improved logic comprehension. Moreover, lambda functions enable compact code focused on specific tasks, eliminating the need for separate function definitions and reducing cognitive load. Let us explore more about lambda functions What are lambda functions? Lambda functions in Python are considered a special type of function that do not have a function name. The syntax of lambda expression is lambda input:expression , where lambda is the keyword, input is the user input, and in the expression part defines the action to perform with the user input. For example, if we want to write a lambda function to calculate square root, it would be y=lambda x : x**2 → Here, ‘x’ the user input would be stored in variable ‘x’, and we define the formula to calculate square root. If we want to find the square root of 3, we need to call the function i.e y(3), the output would be 9. If we want to write a lambda function which adds 2 numbers, it would be z=lambda x,y:x+y → here x and y are the 2 inputs which would be provided by the user, and x+y adds the 2 numbers and returns the output. If we want to add 2 numbers i.e 3 & 4, we call the function z(3,4), the output would",
+      "procedure": [
+        "To perform this experiment, you just need to observe how different lambda functions works on different inputs.",
+        "You can change the input values and see how the output changes. Select a value from the dropdown to change the lambda function as well."
+      ],
+      "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/lambda-functions/simulation/index.html",
+      "summary": "Computer Science and Engineering Python Lab - Advanced Topics Lambda Functions This experiment aims at learning the concept of lambda functions, a very useful concept taken from functional programming.",
+      "downloadedAt": "2026-12-12T07:56:41.531Z"
     },
     {
       "id": "cse-python-programming-lab-advanced-topics-new__4",
       "name": "Extended Formal Argument Syntax",
       "url": "https://python-iiith.vlabs.ac.in/exp/argument-syntax/",
       "extractedTitle": "Extended Argument Syntax",
-      "summary": "To learn about extended argument syntax and how we can use it to make python code much simpler",
-      "downloadedAt": "2026-12-12T07:26:17.593Z"
+      "aim": "Computer Science and Engineering Python Lab - Advanced Topics Extended Argument Syntax To learn about extended argument syntax and how we can use it to make python code much simpler",
+      "theory": "Computer Science and Engineering Python Lab - Advanced Topics Extended Argument Syntax Argument Syntax in python Let us understand argument syntax in python with a real world scenario Image 1 represents that Rohan is a final-year engineering student. He wants to create a hospital management system website for his project. While searching for ways to build the website effectively, he finds something called \"Argument Syntax\" in Python. It catches his attention, and he decides to learn more about it. Let us also explore what are argument syntax in python? In python the the syntax for passing an arguments to a function is as follows: def function_name(argument1, argument2, ...): # function body In the above code, “function_name” is the name of the function and “argument1”,”argument2” are the names of the arguments that the function expects that it will receive. Let us understand more with the help of the below given code snippet def wish_good_morning(name): print(\"Good Morning, \" + name + \"!\") Wish_good_morning(\"karthik\") In the above example, the wish_good_morning function expects a single argument i.e name, which it uses to print a good morning message. When the function is called with wish_good_morning(\"karthik\"), the string \"karthik\" is passed as the argument, and the output is \"Good Morning, karthik!\" There are different types of arguments available in python such as required arguments, default arguments, keyword arguments, variable length arguments. We are going to study about each of these arguments in detail. Default Argument Default argument allows you to provide a default value while creating a function. In this type of argument, the function assumes a default",
+      "procedure": [
+        "Learn - This tab aims at testing your coding skills with extended argument syntax and aims at teaching you about the same. You have to drag and drop the correct code in the given space and you will be shown code which does the same thing but without using argument syntax.",
+        "Practice - This tab shows you how argument syntax works through an interactive animation. Just fill in the blanks with correct input and you will be shown an animation according to that."
+      ],
+      "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/argument-syntax/practice/index.html",
+      "summary": "Computer Science and Engineering Python Lab - Advanced Topics Extended Argument Syntax To learn about extended argument syntax and how we can use it to make python code much simpler",
+      "downloadedAt": "2026-12-12T07:56:41.056Z"
     },
     {
       "id": "cse-python-programming-lab-advanced-topics-new__5",
       "name": "Exception Handling",
       "url": "https://python-iiith.vlabs.ac.in/exp/sacrificial-electrodes-mfc/",
       "extractedTitle": "Exception Handling",
-      "summary": "In this experiment, the user will learn the concepts of exception handling",
-      "downloadedAt": "2026-12-12T07:26:17.847Z"
+      "aim": "Computer Science and Engineering Python Lab - Advanced Topics Exception Handling In this experiment, the user will learn the concepts of exception handling",
+      "theory": "Computer Science and Engineering Python Lab - Advanced Topics Exception Handling About the User: We are going to study Exception Handling in Python from Tanmay's real world scenario.Tanmay is a fashion designer by profession and he loves designing products using human centred approach Let us begin by reading Tanmay journey as described below: Scenario Image 1-6 Image 1 describes that It was a long holiday weekend and hence Tanmay was partying the whole sunday night and came back home at 2 AM in the midnight, he forgets to set up his alarm and wakes up late in the in the morning at 10:00 AM, usually he wakes up at 8:30 AM , now since he is running 1 hour 30 Min late , Hence he decided to pick something outside for his breakfast. Image 2 describes that As Tanmay is an Italian food lover, he decides to have pizza for his breakfast because he thought that pizza would take less preparation time and he can have pizza while travelling to the office in his car.So, He visits a nearby store to eat pizza. Image 3 describes that Tanmay has heard a lot of craze about “pineapple on pizza”, so he decided to order pineapple pizza.Image 4 describes that At the ordering counter, When Tanmay asks for pineapple pizza, the waiter politely denies that there is no such thing termed as “pineapple pizza” exists in their store, and in fact the waitress also says that no one except tanmay has enquired for pineapple pizza and hence she said that “pineapple pizza is an exception !”. Image 5 describes that Since pineapple pizza was not available at the store,Tanmay was sad, but he suddenly started thinking about the waitress word i.e Exception . He started thinking about what is an exception? And",
+      "procedure": [
+        "This simulation teaches you 4 exceptions one-by-one.",
+        "To select which exception you want to learn, use the dropdown in the leftmost box.",
+        "Applications of Exception Handling - This section actually teaches you how to write code that handles exceptions and can do all kinds of real world applications safely without generating exceptions. You will have to fill in the blanks in each code snippet and make a program that handles all exceptions that can occur and displays an appropriate message."
+      ],
+      "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/sacrificial-electrodes-mfc/simulation/index.html",
+      "summary": "Computer Science and Engineering Python Lab - Advanced Topics Exception Handling In this experiment, the user will learn the concepts of exception handling",
+      "downloadedAt": "2026-12-12T07:56:41.610Z"
     }
   ]
 }

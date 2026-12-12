@@ -8,56 +8,175 @@
       "name": "Analysis of Contour Maps",
       "url": "https://mg-nitk.vlabs.ac.in/exp/contour-maps/",
       "extractedTitle": "Analysis of Contour Maps",
-      "summary": "To describe the topographical cross-section of contour maps.",
-      "downloadedAt": "2026-12-12T07:26:25.721Z"
+      "aim": "Civil Engineering Mining Geology Analysis of Contour Maps To describe the topographical cross-section of contour maps.",
+      "theory": "Civil Engineering Mining Geology Analysis of Contour Maps INTRODUCTION A topographic map is a two-dimensional representation of a portion of the three-dimensional surface of the earth. Topography is the shape of the land surface, and topographic maps exist to represent the land surface. These maps are used for geologic studies because they show the configuration of the earth’s surface. Cartographers solve the problem of representing the three-dimensional land surface on a flat piece of paper by using contour lines, thus horizontal distances and vertical elevations can both be measured from a topographic map. Contour lines are curved, straight or a mixture of both lines on a map describing the intersection of a real or hypothetical surface with one or more horizontal planes. The configuration of these contours allows map readers to infer relative gradient of a parameter and estimate that parameter at specific places. The contour interval of a contour map is the difference in elevation between successive contour lines. Topographic Map A topographic profile of the earth surface is obtained from topographic profiling. A topographic Profile is a cross-sectional view along a line drawn through a portion of a topographic map. Contour lines are curved, straight or a mixture of both lines on a map describing the intersection of a real or hypothetical surface with one or more horizontal planes. The configuration of these contours allows map readers to infer relative gradients of a parameter and estimate that parameter at specific places. The following are general characteristics of contour lines : Contour lines do not cross each other, divide or split. Closely spaced contour lines",
+      "procedure": [
+        "Speed control pointer is given on top left of the screen, respective height is displayed below it and on the bottom left one checkbox for the graph is available.",
+        "Click on rectangular box to select the section where profiles are created. Click Next button to proceed.",
+        "Click on Get paper and Mark Points to mark lines intersecting the profiles. Click Next Button to proceed.",
+        "Click on Plot X Axis, Plot Y Axis, Points on X Axis, Points on Y Axis to plot axis of the graph. Click Next Button to proceed.",
+        "Click on Define Coordinates and click on each point to plot on the graph for AB profile. Click Next Button to proceed.",
+        "Click on Plot Y’X:1550 Y:0 and Join Point to join all the plotted points in the graph. Click Next Button to proceed.",
+        "Repeat the same steps for profile CD and Click on each label button to see the different graph.",
+        "Click on the Contour Map 2 file, a window will open, to proceed, click on Next button.",
+        "Click on get paper option to obtain the blank white paper on the canvas.",
+        "Click on Mark points option in order to obtain the points on the XY line.",
+        "Mark all the points on the XY line that is obtained by the intersection of the dotted line or solid line then click on Next button to proceed.",
+        "Click on Points on X-Axis option to identify the X-axis and Y-axis."
+      ],
+      "simulationUrl": "https://mg-nitk.vlabs.ac.in/exp/contour-maps/simulation/index.html",
+      "summary": "Civil Engineering Mining Geology Analysis of Contour Maps To describe the topographical cross-section of contour maps.",
+      "downloadedAt": "2026-12-12T07:57:02.591Z"
     },
     {
       "id": "civil-mining-geology-lab__2",
       "name": "Analysis of Geological Features like Fault and Fold",
       "url": "https://mg-nitk.vlabs.ac.in/exp/fault-and-fold/",
       "extractedTitle": "Analysis of Geological Features like Fault and Fold",
-      "summary": "Analysis of Geological Features like Fault and Fold To draw the geological cross section of the map and to find out the downthrow of the fault.",
-      "downloadedAt": "2026-12-12T07:26:25.739Z"
+      "aim": "Civil Engineering Mining Geology Analysis of Geological Features like Fault and Fold To draw the geological cross section of the map and to find out the downthrow of the fault.",
+      "theory": "Civil Engineering Mining Geology Analysis of Geological Features like Fault and Fold INTRODUCTION Geographical profiles of a contour map gives a \"side view\" of the landscape along a section on the map. It gives a visual representation of data. Maps are two-dimensional but contour maps represent three dimensional areas in two dimensional map. The movement of tectonic plates due to convection inside the Earth’s cause the plates to collide or move away causing compressive or tension stress on the surface. When the stress developed become greater than the strength of the rock, the rock breaks and a fault forms. The sudden rupturing causes an earthquake, whereas, the small fault segments links up gradually and forms a larger fault plane. During deformation of rocks, if it bends instead of breaking it give rise to formation of folds. The length of faults range from a few centimeters to many hundreds of kilometers, and displacement may range from less than a centimeter to several hundred kilometers along the fracture surface. In some cases, the movement is distributed over a fault zone composed of many individual faults that occupy a belt hundreds of meters wide. Faults may be horizontal, vertical, or inclined at any angle. When rocks slip past each other in faulting, the upper or overlying block along the fault plane is called the hanging wall, or headwall, the block below is called the footwall. Based on direction of slip, faults can be categorized as: Strike-slip fault In a strike-slip fault the fault surface is usually near vertical and the footwall moves laterally either left or right with very little vertical motion. Strike-slip faults with left-lateral motion are also",
+      "procedure": [
+        "When you click on a Contour Map file, a new window will open, Click on the Next button at the bottom right corner to move to the next step.",
+        "Click on rectangular box to select the section where profile is created. Click Next.",
+        "Click on Get paper and Mark Points to mark dotted lines intersecting the XY profile. Click Next.",
+        "Click on Plot X Axis, Plot Y Axis, Points on X Axis, Points on Y Axis to plot axis of the graph. Click Next.",
+        "Click on Define Coordinates and click on each point to plot on the graph.",
+        "Click on Plot Y' X:1520 Y:0 to draw perpendicular line at Y=1520.Click Next.",
+        "Click on Get paper and Mark Points to mark solid lines intersecting the profile.Click Next.",
+        "Click on Define X Coordinates and name the points p,q,r taking its distance from X as x Coordinate.",
+        "Read the instructions to calculate the index of solid lines and click Next.",
+        "Calculate index of each solid line by selecting appropriate M and N value and Click Next.",
+        "Click on each point to plot points p to u. Click Next.",
+        "Click on join points and Name points to plot points on the graph. Click Next."
+      ],
+      "simulationUrl": "https://mg-nitk.vlabs.ac.in/exp/fault-and-fold/simulation/index.html",
+      "summary": "Civil Engineering Mining Geology Analysis of Geological Features like Fault and Fold To draw the geological cross section of the map and to find out the downthrow of the fault.",
+      "downloadedAt": "2026-12-12T07:57:03.221Z"
     },
     {
       "id": "civil-mining-geology-lab__3",
       "name": "Identification of Minerals",
       "url": "https://mg-nitk.vlabs.ac.in/exp/identification-of-minerals/",
       "extractedTitle": "Identification of Minerals",
-      "summary": "To identify the mineral based on its physical properties.",
-      "downloadedAt": "2026-12-12T07:26:25.739Z"
+      "aim": "Civil Engineering Mining Geology Identification of Minerals To identify the mineral based on its physical properties.",
+      "theory": "Civil Engineering Mining Geology Identification of Minerals INTRODUCTION Mineral is a naturally occurring inorganic substance having definite chemical composition and with definite internal structure. The branch of geology which deals with the various aspects of minerals such as their individual properties, their mode of formation and mode of occurrence is called as mineralogy. The most common minerals are quartz, feldspar etc. The important index properties of minerals are, Habit/Form/Structure Specific Gravity Special properties like magnetism 1. Habit/form/structure : It is the internal atomic arrangement of the mineral which is manifested outwardly by development of geometrical shapes or crystals characters. Few structural forms observed in minerals are Lamellar form Mineral appears as thin separable layers Different varieties of Mica Tabular form Mineral appears as slabs of uniform thickness Feldspars, Gypsum Fibrous form Mineral appears to be made up of fine threads Pisolitic form Mineral appears to be made up of small spherical grains Oolitic form Similar to Pisolitic form but grains are of still smaller size Rhombic form Rhombic shape Mineral appears as cluster or as independent rectangular grains Granular form Mineral appears to be made up of innumerable equidimensional grains of coarse or medium or fine size Chromite, Magnetite Columnar form Mineral appears as long slender prism Prismatic form As elongated Apatite, quartz Crystal form Polyhedral, Geometrical shapes Garnets, Galena Massive form No definite shape for mineral Jasper, Graphite Concretionary Form Porous and appears due to accretion of small irregularly shaped masses Nodular form Irregularly shaped",
+      "procedure": [
+        "When you click on Identification of Minerals file, a new window will open, Click Next to proceed.",
+        "Click on the Next button on the slide show of the minerals to select the mineral for identification, click OK, Click Next.",
+        "Click on Mineral in the menu to view the selected mineral in multiple views and to get a zoomed view.",
+        "Click on Form/Habit in the menu and select the form of the selected mineral by checking on the checkbox. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Colour in the menu and select the possible colours of the selected mineral by checking on the checkbox. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Luster in the menu and select the Luster of the mineral by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Diaphaneity in the menu and select whether mineral is opaque or translucent by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Cleavage in the menu and select the possible cleavage properties of the selected mineral by checking on the checkbox. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Fracture in the menu and select the property of the selected mineral by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Scratchability in the menu and select the property of the selected mineral by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Hardness in the menu and select the Hardness of the selected mineral by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Chemical Composition in the menu and select chemicsl formula of the selected mineral by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available."
+      ],
+      "simulationUrl": "https://mg-nitk.vlabs.ac.in/exp/identification-of-minerals/simulation/index.html",
+      "summary": "Civil Engineering Mining Geology Identification of Minerals To identify the mineral based on its physical properties.",
+      "downloadedAt": "2026-12-12T07:57:04.162Z"
     },
     {
       "id": "civil-mining-geology-lab__4",
       "name": "Identification and Study on Physical Properties of Rocks",
       "url": "https://mg-nitk.vlabs.ac.in/exp/properties-of-rocks/",
       "extractedTitle": "Identification and Study on Physical Properties of Rocks",
-      "summary": "Identification and Study on Physical Properties of Rocks To identify the rock based on its physical properties.",
-      "downloadedAt": "2026-12-12T07:26:25.780Z"
+      "aim": "Civil Engineering Mining Geology Identification and Study on Physical Properties of Rocks To identify the rock based on its physical properties.",
+      "theory": "Civil Engineering Mining Geology Identification and Study on Physical Properties of Rocks INTRODUCTION Mineral is a naturally occurring inorganic substance having definite chemical composition and with definite internal structure. The branch of geology which deals with the various aspects of minerals such as their individual properties, their mode of formation and mode of occurrence is called as mineralogy. A rock is defined as an aggregate of minerals and the study on rock is called Petrology. Based on their origin, geologically rocks are classified into igneous rocks, Sedimentary rocks and metamorphic rocks. Igneous rocks : They are derived from solidification of molten material ‘magma’ or ‘lava’. They subjected to different rate of crystallization. Thus, they exhibit different crystalline textures and structures. They are often connected with the interior of the earth’s crust. They are massive in form and free from fossil remains of ancient animals and plants. Ex: Granite from Magma, Basalt from Lava. These rocks are the fore most rocks to be formed on the earth’s crust. So they are known as ‘primary Rocks’. These rocks are characterized by vesicular structure, amygdaloidal structure and Aphanitic structure if they are volcanic. If they are Hypabyssal or plutonic, they are dense, compact and exhibit interlocking texture. Sedimentary rocks : These rocks are formed by the weathered, transported and deposited on the oceanic floor in the form of layers. They are also known as ‘Layered Rocks’. They are formed under water, they possess evidences of sedimentation viz, stratification, ripple marks, current bedding, graded bedding, mud/sun cracks, rain prints. Fossils etc.,",
+      "procedure": [
+        "When you click on Identification and study on Physical Properties of Rock, a new window will open, Click Next to proceed.",
+        "Click on the Next button on the slide show of the rocks to select the rock for identification, click OK, Click Next.",
+        "Click on Rock in the menu to view the selected rock in multiple views and to get a zoomed view.",
+        "Click on Group in the menu and select the group to which the rock belongs by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Colour in the menu and select the possible colours of the selected rock by checking on the checkbox. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Grain Size in the menu and select the size group of the rock by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Texture and Structure in the menu and select the rock property by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Essential Minerals in the menu and select the possible minerals of the selected rock by checking on the checkbox. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Accessory Minerals/ Cementing Materials in the menu and select the property of the selected rock by checking on the checkbox. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Specific Gravity in the menu and select the appropriate value of the selected rock by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Mode of Origin in the menu and select the parent rock of the selected rock by clicking on the radio button. Click on Check Answer, Reset Answer or Get Correct Answer buttons available.",
+        "Click on Identify Rock in the menu to view the properties that got skipped during the process and finally identify the rock based on the property."
+      ],
+      "simulationUrl": "https://mg-nitk.vlabs.ac.in/exp/properties-of-rocks/simulation/index.html",
+      "summary": "Civil Engineering Mining Geology Identification and Study on Physical Properties of Rocks To identify the rock based on its physical properties.",
+      "downloadedAt": "2026-12-12T07:57:04.176Z"
     },
     {
       "id": "civil-mining-geology-lab__5",
       "name": "Structural Geology: Analysis of Dip and Strike",
       "url": "https://mg-nitk.vlabs.ac.in/exp/dip-and-strike/",
       "extractedTitle": "Structural Geology: Analysis of Dip and Strike",
-      "summary": "Structural Geology: Analysis of Dip and Strike To draw geological cross section of the map and to find out the dip and strike of the formations.",
-      "downloadedAt": "2026-12-12T07:26:25.761Z"
+      "aim": "Civil Engineering Mining Geology Structural Geology: Analysis of Dip and Strike To draw geological cross section of the map and to find out the dip and strike of the formations.",
+      "theory": "Civil Engineering Mining Geology Structural Geology: Analysis of Dip and Strike INTRODUCTION A topographic map is a two-dimensional representation of a portion of the three-dimensional surface of the earth. A topographic profile of the earth surface is obtained from topographic profiling. Topographic Profile is a cross-sectional view along a line drawn through a portion of a topographic map. Topographic map alone provides details of underground features such as dip, strike, thickness of the rock formations etc, which will be useful for many practical analyses. Geologic graphics is the computation of dip, strike and other measurable structural parameters of rock masses by geometrical methods from the topographic map. It helps in determination of the geology of an area comprising of the rock formations, their two dimensional configuration, thickness and sequence at or below the ground surface which are the most important geological data for planning and execution of earth works like cuttings, quarrying, underground works and improvement of site conditions, design, construction and maintenance of complex, costly and vital engineering structures. Dip and strike of outcrop of rocks are measured with the help of a simple hand held instrument called clinometers compass. A special compass with East and west direction marks reversed with reference to North. Dip and strike of rock masses underground are computed from test borehole data. Dip : it is the angle of inclination of a rock bed with the horizontal plane. The inclination of rock strata from the horizontal is specified by, The amount of inclination is expressed as gradient like 1 in 5, 1 in 10 etc., more commonly in degree",
+      "procedure": [
+        "When you click on a Contour Map file, click on the Next button at the bottom right corner to move to the next step.",
+        "Click on rectangular box to select the section where profile is created. Click Next.",
+        "Click on Get paper to mark dotted lines intersecting the profile.",
+        "Click on Mark Points to mark dotted lines intersecting the profile. Click Next.",
+        "Click on Plot X Axis, Plot Y Axis, Points on X Axis and Points on Y Axis to plot axis of the graph. Click Next.",
+        "Click on Define Coordinates.",
+        "Click on each point to plot on the graph.",
+        "Click on Plot Y' X:1535 Y:0 to draw perpendicular line at Y=1535. Click Next.",
+        "Click on Get paper and Mark Points to mark solid lines intersecting the profile. Click Next.",
+        "Click on Define Coordinates and name the points p,q,r taking its distance from X as x Coordinate. Click Next.",
+        "See the formula to determine index of soil. Click Next.",
+        "Calculate the index value of the highlighted solid lines, click Next."
+      ],
+      "simulationUrl": "https://mg-nitk.vlabs.ac.in/exp/dip-and-strike/simulation/index.html",
+      "summary": "Civil Engineering Mining Geology Structural Geology: Analysis of Dip and Strike To draw geological cross section of the map and to find out the dip and strike of the formations.",
+      "downloadedAt": "2026-12-12T07:57:02.513Z"
     },
     {
       "id": "civil-mining-geology-lab__6",
       "name": "Borehole Problems",
       "url": "https://mg-nitk.vlabs.ac.in/exp/borehole-problems/",
       "extractedTitle": "Borehole Problems",
-      "summary": "To determine the underground properties from contour map for borehole construction at given location.",
-      "downloadedAt": "2026-12-12T07:26:25.762Z"
+      "aim": "Civil Engineering Mining Geology Borehole Problems To determine the underground properties from contour map for borehole construction at given location.",
+      "theory": "Civil Engineering Mining Geology Borehole Problems INTRODUCTION A topographic map is a two-dimensional representation of a portion of the three-dimensional surface of the earth. A topographic profile of the earth surface is obtained from topographic profiling. Topographic Profile is a cross-sectional view along a line drawn through a portion of a topographic map. Topographic map alone provides details of underground features such as dip, strike, thickness of the rock formations etc, which will be useful for many practical analyses. Geologic graphics is the computation of dip, strike and other measurable structural parameters of rock masses by geometrical methods from the topographic map. Geologic graphics helps determination of the geology of an area comprising of the rock formations, their two dimensional configuration, thickness and sequence at or below the ground surface which are the most important geological data for planning and execution of earth works like cuttings, quarrying, underground works and improvement of site conditions, design, construction and maintenance of complex, costly and vital engineering structures. Borehole is one such structure, which provides information about the composition of the ground. Typically, a borehole is used as: Down hole heat exchangers Groundwater wells Production wells for hydrocarbons, natural gas or petroleum Pumping of grout for example, concrete for drilled piles The underground water the cuttings the drilling advance rate measurements in the borehole With downhole surveys, a sensor or a camera is passed down the hole to a appropriate depth. Some practical methods also make it possible to test the surrounding rock in the",
+      "procedure": [
+        "When you click on a Contour Map 1 file, a new window will open, click on the Next button at the bottom right corner to move to the next step.",
+        "Click on to identify the location of the borehole. Click Next.",
+        "Click on Get paper and Mark Points to mark dotted lines intersecting the XY profile. Click Next.",
+        "Click on Plot X Axis, Plot Y Axis, Points on X Axis, Points on Y Axis to plot axis of the graph. Click Next.",
+        "Click on Define Coordinates and click on each point to plot on the graph. Click Next.",
+        "Click on Plot Y' X:1520 Y:0 to draw perpendicular line at Y=1520. Click Next.",
+        "Click on Join Points.Click Next to proceed.",
+        "Click on Mark Borehole to locate the location of Borehole in the section, Click Next.",
+        "Read the instructions and formula to calculate the index of solid lines.",
+        "Click on to answer the displayed question, calculate the index of each solid line by selecting appropriate M and N value.",
+        "Click on to draw lines parallel to X Axis. Click Next.",
+        "Click on Mark Borehole, to locate the borehole location. Click Next."
+      ],
+      "simulationUrl": "https://mg-nitk.vlabs.ac.in/exp/borehole-problems/simulation/index.html",
+      "summary": "Civil Engineering Mining Geology Borehole Problems To determine the underground properties from contour map for borehole construction at given location.",
+      "downloadedAt": "2026-12-12T07:57:02.723Z"
     },
     {
       "id": "civil-mining-geology-lab__7",
       "name": "Thickness of Strata by Graphical Method",
       "url": "https://mg-nitk.vlabs.ac.in/exp/graphical-method/",
       "extractedTitle": "Thickness of Strata by Graphical Method",
-      "summary": "Thickness of Strata by Graphical Method To draw geological cross section of the map and to find out the thickness of rock strata.",
-      "downloadedAt": "2026-12-12T07:26:25.781Z"
+      "aim": "Civil Engineering Mining Geology Thickness of Strata by Graphical Method To draw geological cross section of the map and to find out the thickness of rock strata.",
+      "theory": "Civil Engineering Mining Geology Thickness of Strata by Graphical Method INTRODUCTION A topographic map is a two-dimensional representation of a portion of the three-dimensional surface of the earth. A topographic profile of the earth surface is obtained from topographic profiling. Topographic Profile is a cross-sectional view along a line drawn through a portion of a topographic map. Topographic map alone provides details of underground features such as dip, strike, thickness of the rock formations etc, which will be useful for many practical analysis. Geologic graphics is the computation of dip, strike and other measurable structural parameters of rock masses by geometrical methods from the topographic map. Geologic graphics help determination of the geology of an area comprising of the rock formations, their two dimensional configuration, thickness and sequence at or below the ground surface which are the most important geological data for planning and execution of earth works like cuttings, quarrying, underground works and improvement of site conditions, design, construction and maintenance of complex, costly and vital engineering structures. In rock structure, mainly one can analyse dip, strike and thickness of the strata as explained below: 1. Dip : it is the angle of inclination of a rock bed with the horizontal plane. The inclination of rock strata from the horizontal is specified by, The amount of inclination is expressed as gradient like 1 in 5, 1 in 10 etc., more commonly in degree and minutes. The direction of inclination is expressed full circle bearing like N 150° or more commonly quadrants bearings like N 15° W. True Dip (TD): It is the measure at right",
+      "procedure": [
+        "When you click on a Contour Map 1 file, a new window will open, Click on Next button at the bottom right corner to move to the next step.",
+        "Click on the rectangular box to identify the section along profile is considered. Click Next.",
+        "Click on Get paper and Mark Points to mark dotted lines intersecting the profile. Click Next.",
+        "Click on Plot X Axis, Plot Y Axis, Points on X Axis, Points on Y Axis to plot axis of the graph. Click Next.",
+        "Click on each point to plot points a, b.....h to plot on the graph. Click Next.",
+        "Click on Plot Y' X:1535 Y:0 to draw perpendicular line at Y=1535. Click Next.",
+        "Click on Get paper and Mark Points to mark solid lines intersecting the profile. Click Next.",
+        "Click on Define X Coordinates and name the points p, q, r.. taking its distance from X as x Coordinate. Click Next.",
+        "Read the instructions to calculate the index of solid lines. Click Next.",
+        "Click on calculate the index of each solid line by selecting appropriate M and N value.",
+        "Click on each point to plot points p, q.....u to plot on the graph. Click Next.",
+        "Click to join points to connect all the points on the graph, Click Next."
+      ],
+      "simulationUrl": "https://mg-nitk.vlabs.ac.in/exp/graphical-method/simulation/index.html",
+      "summary": "Civil Engineering Mining Geology Thickness of Strata by Graphical Method To draw geological cross section of the map and to find out the thickness of rock strata.",
+      "downloadedAt": "2026-12-12T07:57:02.528Z"
     }
   ]
 }

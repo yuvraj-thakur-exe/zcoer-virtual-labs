@@ -8,80 +8,231 @@
       "name": "Detection of Functional Groups",
       "url": "https://oc-amrt.vlabs.ac.in/exp/detection-functional-groups/",
       "extractedTitle": "Detection of Functional Groups",
-      "summary": "Systematically identify the functional groups in the given organic compound and perform the confirmatory tests after identifying the functional groups.",
-      "downloadedAt": "2026-12-12T07:26:45.715Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Detection of Functional Groups Aim of the experiment Systematically identify the functional groups in the given organic compound and perform the confirmatory tests after identifying the functional groups.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Detection of Functional Groups 1. Reactions of amides: Reaction of NaOH: Amides are decomposed by NaOH to evolve ammonia. The gas can be tested by a moist red litmus paper which is then turned blue. Alkaline hydrolysis of aromatic amides to aromatic acid: The soluble sodium salt of aromatic acid formed from aromatic amides upon hydrolysis is regenerated as white precipitate in acidic medium. Biuret Reaction for aliphatic diamide: When aliphatic diamide is heated at a temperature above its melting point, ammonia is evolved and crystalline biuret is formed. This biuret in alkaline medium gives a violet colour with a drop of copper sulphate solution. Hydroxamic acid test for aromatic primary amides: Hydrogen peroxide reacts with aromatic primary amides to form the hydroxamic acid, which then reacts with ferric chloride to form ferric hydroxamate complex having a violet colour. 2. Reactions of carboxylic acids: Reaction with NaOH: Carboxylic acids being acidic dissolves in NaOH to form sodium salt. Reaction of NaHCO3: Forms salt with sodium bicarbonate solution with the evolution of carbon dioxide. Fluorescein Reaction: The anhydrides of aromatic 1,2-dicarboxylic acids on heating with resorcinol gives a dye fluorescein. This dye in NaOH solution gives a yellowish red solution with green fluorescence. Anhydride formation: Aromatic 1,2-dicarboxylic acids decomposes to give its anhydride when heated at its melting point. 3. Reactions of phenols: Reaction of neutral ferric chloride solution: Phenol form characteristic coloured iron complexes when treated with neutral ferric chloride solution. E.g. phenol & resorcinol - violet",
+      "procedure": [
+        "The user has to find out the functional group of the unknown compound.",
+        "The Functional group can be found out but clicking on the label of each functional group name.",
+        "The experiment procedure will be played on clicking.",
+        "After the one functional group procedure is played a correct or a wrong indicator will appear depending on the functional group of the compound.",
+        "After completion of all the functional group the confirmatory button will get active and clicking on that will lead to the confirmatory page, where the user can select the confirmatory test of the functional group and observe the experiment.",
+        "Always wear lab coat and gloves when you are in the lab. When you enter the lab, switch on the exhaust fan and make sure that all the chemicals and reagents",
+        "equired for the experiment are available. If they are not available, prepare the reagents using the components for reagent preparation.",
+        "Make sure to clean all your working apparatus with chromic acid and distilled water and ensure that all the apparatus are free from water droplets while performing the experiment.",
+        "Make sure to calibrate the electronic weigh balance before taking the measurements.",
+        "Ensure that the spectrophotometer is working properly.",
+        "Ensure that you are handling the cuvette with tissue paper .Never touch it with your hand.",
+        "Wipe the cuvette with tissue paper before placing the spectrophotometer."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Detection of Functional Groups Aim of the experiment Systematically identify the functional groups in the given organic compound and perform the confirmatory tests after identifying the functional groups.",
+      "downloadedAt": "2026-12-12T07:57:29.852Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__2",
       "name": "Detection of Elements: Lassaigne's Test",
       "url": "https://oc-amrt.vlabs.ac.in/exp/detection-elements-lassaignes-test/",
       "extractedTitle": "Detection of Elements: Lassaigne's Test",
-      "summary": "Detection of Elements: Lassaigne's Test To detect the halogens, nitrogen and sulphur in an organic compound.",
-      "downloadedAt": "2026-12-12T07:26:45.950Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Detection of Elements: Lassaigne's Test Aim of the experiment To detect the halogens, nitrogen and sulphur in an organic compound.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Detection of Elements: Lassaigne's Test It is a general test for the detection of halogens, nitrogen and sulphur in an organic compound. These elements are covalently bonded to the organic compounds. In order to detect them, these have to be converted into their ionic forms. This is done by fusing the organic compound with sodium metal. The ionic compounds formed during the fusion are extracted in aqueous solution and can be detected by simple chemical tests. The extract is called sodium fusion extract or Lassaigne's extract. Test for Halogen Halogens present in an organic compound form sodium halide on fusion with sodium metal. Sodium halide extracted with water can be easily identified by adding silver nitrate solution after acidifying with dilute HNO 3 . If chlorine is present: A white curdy precipitate soluble in ammonium hydroxide solution is formed. Na + Cl → NaCl NaCl + AgNO₃ → AgCl + NaNO₃ If bromine is present: A yellowish white precipitate sparingly soluble in ammonium hydroxide solution is formed. Na + Br → NaBr NaBr + AgNO₃ → AgBr + NaNO₃ If iodine is present: A yellow precipitate insoluble in ammonium hydroxide solution is formed. Na + I → NaI NaI + AgNO₃ → AgI + NaNO₃ Test for Nitrogen The carbon and nitrogen present in the organic compound on fusion with sodium metal gives sodium cyanide (NaCN) soluble in water. This is converted into sodium ferrocyanide by the addition of sufficient quantity of ferrous sulphate. Ferric ions generated during the process react with ferrocyanide to form prussian blue precipitate of ferric ferrocyanide. Na + C + N → NaCN 6NaCN + FeSO₄ → Na₄[Fe(CN)₆] + Na₂SO₄ Sodium ferrocyanide",
+      "procedure": [
+        "A small pellet of metallic sodium together with a little of the substance is heated to red hot in an ignition tube. It is then suddenly plunged into about 10 mL of distilled water in a china dish. The mixture is boiled well and filtered. The filtrate is used for doing the following tests.",
+        "To a little of the filtrate, add equal volume of freshly prepared FeSO 4 solution that is boiled and cooled. Then add a few drops of FeCl 3 solution and acidify with dilute HCl.",
+        "Observation: Blue coloured precipitate indicates the presence of nitrogen.",
+        "To a little of the filtrate, add a few drops of dilute HNO 3 , then boil and cool it. Add AgNO 3 solution.",
+        "Observation: A white precipitate soluble in ammonium hydroxide confirms the presence of chlorine.",
+        "To a little of the filtrate, add a few drops of freshly prepared sodium nitroprusside solution.",
+        "Observation: Appearance of brilliant violet colour indicates the presence of sulphur."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Detection of Elements: Lassaigne's Test Aim of the experiment To detect the halogens, nitrogen and sulphur in an organic compound.",
+      "downloadedAt": "2026-12-12T07:57:29.293Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__3",
       "name": "Separation of Compounds Using Column Chromatography",
       "url": "https://oc-amrt.vlabs.ac.in/exp/separation-compounds-column-chromatography/",
       "extractedTitle": "Separation of Compounds Using Column Chromatography",
-      "summary": "Separation of Compounds Using Column Chromatography To separate Organic compounds with the help of Column Chromatographic technique.",
-      "downloadedAt": "2026-12-12T07:26:45.715Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Separation of Compounds Using Column Chromatography Aim of the experiment To separate Organic compounds with the help of Column Chromatographic technique.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Separation of Compounds Using Column Chromatography Chromatography: Chromatography has been developed into a new method of separation of mixture of substances mainly when they are available in small amounts. This method is very useful when the components of a mixture have almost the same physical and chemical properties and hence can’t be separated by other usual methods of separations. The term chromatography means writing in colour (in Greek: Khromatos-colour, and graphos- written). It was discovered by Mikhail Tswett in 1906. The methods of separation in chromatography are based on the distribution of the components in a mixture between a fixed (stationary) and a moving (mobile) phase. The stationary phase may be a column of adsorbent, a paper, a thin layer of adsorbent on a glass plate, etc., through which the mobile phase moves on. The mobile phase may be a liquid or a gas. When a solid stationary phase is taken as a column it is known as column chromatography. Column Chromatography: Column chromatography is one of the most useful methods for the separation and purification of both solids and liquids. This is a solid - liquid technique in which the stationary phase is a solid & mobile phase is a liquid. The principle of column chromatography is based on differential adsorption of substance by the adsorbent. The usual adsorbents employed in column chromatography are silica, alumina, calcium carbonate, calcium phosphate, magnesia, starch, etc., selection of solvent is based on the nature of both the solvent and the adsorbent. The rate at which the components of a mixture are separated depends on the activity of the",
+      "procedure": [
+        "Place the column in a ring stand in a vertical position.",
+        "A plug of glass wool is pushed down to the bottom of the column.",
+        "Prepare slurry of silica gel with a suitable solvent & pour gently into the column.",
+        "Open the stopcock & allow some solvent to drain out. The layer of solvent should always cover the adsorbent; otherwise cracks will develop in the column.",
+        "Dissolve the sample mixture in a minimum amount of solvent (petroleum ether).",
+        "Remove the solvent by placing the mixture in a rotary evaporator at a low temperature.",
+        "Place the dry powder on a piece of weighing paper and transfer it to the top of the column through the funnel.",
+        "Attach a dropping funnel filled with petroleum ether onto the column.",
+        "Add petroleum ether continuously from the funnel to the top of the column.",
+        "Open the stopcock carefully.",
+        "The components of the mixture run down the column forming two separate yellow bands.",
+        "Continue running the petroleum ether till both the bands are eluted out separately."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Separation of Compounds Using Column Chromatography Aim of the experiment To separate Organic compounds with the help of Column Chromatographic technique.",
+      "downloadedAt": "2026-12-12T07:57:29.589Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__4",
       "name": "Purification by Fractional distillation/crystallisation",
       "url": "https://oc-amrt.vlabs.ac.in/exp/purification-fractional-distillation-crystallisation/",
       "extractedTitle": "Purification by Fractional distillation/crystallisation",
-      "summary": "Purification by Fractional distillation/crystallisation To obtain pure components from a mixture of organic compounds using Fractional distillation.",
-      "downloadedAt": "2026-12-12T07:26:45.714Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Purification by Fractional distillation/crystallisation Aim of the experiment To obtain pure components from a mixture of organic compounds using Fractional distillation.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Purification by Fractional distillation/crystallisation Fractional Distillation: Fractional distillation is employed to separate two or more liquids that are miscible. It is a special type of distillation designed to separate a mixture of two or more liquids that have different boiling points. The process involves heating the mixture and partial condensation of the vapours along a fractionating column, which is set up such that components with lower boiling points pass through the column and are collected earlier than components with higher boiling points. Repeated vaporization and condensation results in the separation of the components of the mixture. The efficiency of fractional distillation depends on the use of the fractionating column. The fractionating column is packed with glass beads. It provides a large surface area for vaporization and condensation of the liquid mixture. Fractional Distillation of Ideal Solutions Fractional Distillation of Ideal Solutions can be explained using Boiling point-Composition graph. Fractional Distillation Consider a composition X . On heating it boils at T . At this temperature, the vapour phase has composition X' . It is richer in B. So the residual liquid will be richer in A. Hence, by repeating the process, pure A can be obtained as the residual liquid. Consider vapours of composition X' . On cooling, a liquid of the same composition is obtained. On heating, it will boil at T' . At this temperature, the vapour has composition Y . It is again richer in B. So, by repeating the process, pure B can be obtained as the vapour. Thus, both the pure components can be obtained by fractional",
+      "procedure": [
+        "Take the mixture to be separated in an R.B flask.",
+        "Add some porcelain pieces in the flask to avoid bumping.",
+        "Fit the R.B flask with an adapter & attach a fractionating column.",
+        "Introduce a thermometer. (The top of the thermometer bulb should be just below the side arm of the distilling flask, ensuring that the entire thermometer bulb will be bathed in the rising vapour as the liquid mixture is heated).",
+        "Connect a Liebig's condenser to the side tube of the adapter.",
+        "Circulate water from the lower end of the condenser, prior to heating the R.B flask.",
+        "Gently heat the flask until the liquid begins to boil.",
+        "Lower the heating rate and heat slowly at a constant rate to permit a good separation.",
+        "Continue boiling the liquid until the temperature remains the same for about 3–4 minutes & then rises quickly.",
+        "Collect the distillate in a receiving flask.",
+        "Always wear lab coat and gloves when you are in the lab.",
+        "When you enter the lab, switch on the exhaust fan and make sure that all the chemicals and reagents required for the experiment are available. If not, prepare the reagents using the appropriate components."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Purification by Fractional distillation/crystallisation Aim of the experiment To obtain pure components from a mixture of organic compounds using Fractional distillation.",
+      "downloadedAt": "2026-12-12T07:57:29.821Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__5",
       "name": "Purification by Steam distillation/crystallisation",
       "url": "https://oc-amrt.vlabs.ac.in/exp/purification-steam-distillation-crystallisation/",
       "extractedTitle": "Purification by Steam distillation/crystallisation",
-      "summary": "Purification by Steam distillation/crystallisation To obtain pure components from a mixture of organic compounds using steam distillation.",
-      "downloadedAt": "2026-12-12T07:26:45.738Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Purification by Steam distillation/crystallisation Steam Distillation: This technique is used for separating substances which are immiscible with water, volatile in steam, and having high vapour pressure at the boiling temperature of water. Consider two immiscible liquids. In the mixture, one liquid cannot mix the properties of the other. So each liquid behaves as if the other is not present. Therefore, each liquid will show its own vapour pressure, but the sum of the vapour pressures will be much higher than the vapour pressures of individual liquids. Hence, the mixture of two immiscible liquid",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Purification by Steam distillation/crystallisation Steam Distillation: This technique is used for separating substances which are immiscible with water, volatile in steam, and having high vapour pressure at the boiling temperature of water. Consider two immiscible liquids. In the mixture, one liquid cannot mix the properties of the other. So each liquid behaves as if the other is not present. Therefore, each liquid will show its own vapour pressure, but the sum of the vapour pressures will be much higher than the vapour pressures of individual liquids. Hence, the mixture of two immiscible liquids will boil at a lower temperature than their normal boiling points. So this method can be used for purifying liquids with very high boiling points. Example: Aniline If water is used as one of the immiscible liquids, the method is called steam distillation . It is also used for purifying liquids which decompose at their normal boiling points. Example: Glycerol Steam distillation is used for separating organic compounds from plant parts. Examples: Lemon grass oil, Eucalyptus oil, etc. Intra and Inter Molecular Hydrogen Bonding: Intra-molecular hydrogen bonding is present in o-nitrophenol . This is due to the polar nature of the O-H bonds which result in the formation of hydrogen bonds within the same molecule. This intramolecular H-bonding reduces water solubility and increases volatility. But in p-nitrophenol , inter-molecular hydrogen bonding (between H and O atoms of two different p-nitrophenol molecules) is possible. As a result of inter-molecular hydrogen bonding, p-nitrophenol undergoes association that increases the molecular",
+      "procedure": [
+        "The organic mixture together with some water is placed in an R.B flask which is then connected to a steam generator on one side & a water condenser on the other.",
+        "Heat the mixture to avoid the condensation of steam in it.",
+        "The water in the flask is heated & then a current of steam is passed into the mixture.",
+        "Ortho nitro phenol is steam volatile, so it readily passes over in the steam.",
+        "The vapour of the compound along with steam leaves the flask from the outlet & gets condensed in the water condenser.",
+        "It is then collected in a conical flask containing ice to solidify the liquid.",
+        "Pure o-nitro phenol is filtered at the Buchner funnel and the residue in the distillation flask contains p-nitro phenol.",
+        "Always wear a lab coat and gloves when you are in the lab. Switch on the exhaust fan upon entering.",
+        "Ensure all required chemicals and reagents are available; if not, prepare them accordingly.",
+        "Adjust the Bunsen burner flame properly — a small blue cone is ideal.",
+        "Clean all apparatus with chromic acid and distilled water. Ensure they are free from water droplets.",
+        "Calibrate the electronic weighing balance before measurements."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/exp/purification-steam-distillation-crystallisation/simulation/index.html",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Purification by Steam distillation/crystallisation Steam Distillation: This technique is used for separating substances which are immiscible with water, volatile in steam, and having high vapour pressure at the boiling temperature of water. Consider two immiscible liquids. In the mixture, one liquid cannot mix the properties of the other. So each liquid behaves as if the other is not present. Therefore, each liquid will show its own vapour pressure, but the sum of the vapour pressures will be much higher than the vapour pressures of individual liquids. Hence, the mixture of two immiscible liquid",
+      "downloadedAt": "2026-12-12T07:57:31.255Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__6",
       "name": "Laser Flash Photometer",
       "url": "https://oc-amrt.vlabs.ac.in/exp/laser-flash-photometer/",
       "extractedTitle": "Laser Flash Photometer",
-      "summary": "To study the transient absorption spectrum of compounds. To study the reactions of transient species (radicals or excited states).",
-      "downloadedAt": "2026-12-12T07:26:45.975Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Laser Flash Photometer Aim of the experiment To study the transient absorption spectrum of compounds. To study the reactions of transient species (radicals or excited states).",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Laser Flash Photometer Laser Flash Photolysis Laser Flash Photolysis technique provides one of the most effective methods for studying by direct measurement the reactions of transient species such as radicals, excited states or ions, in chemical and biological systems. Laser flash photolysis is a commonly used fast reaction technique for photochemical reactions. The use of a laser for sample excitation gives the technique the specificity of single wavelength excitation and nanosecond time resolution, and the high reproducibility of pulsed light output from the analysing source permits routine generation of time-resolved spectra over these timescales. The flash photolysis concept is very simple, a short pulse of light is used to interact with a sample that has been placed in the optical path of a spectrometer. The result of this interaction can be either a transient absorption or an emission process. The changes in detector signal taking place following laser excitation may be due to a variety of processes such as electronic excitation producing a triplet state, cleavage of a molecule producing radicals, electron transfer, molecular rearrangement etc. Flash photolysis is a commonly used fast reaction technique for photochemical reactions. For reactions with a moderate rate, flash lamps provide sufficient time response. An example of a typical flash lamp is the xenon lamp in a standard camera. For very fast reactions, however, the slow decay time of the light emission from a flash lamp covers the progress of the reaction. In general the pulse width of the light source must be much shorter than the half-time of the chemical",
+      "procedure": [
+        "Select the sample from the box.",
+        "Click on \"Load Sample\".",
+        "Select the wavelength for the sample.",
+        "Difference in absorbance can be determined after the laser pulse.",
+        "Transient spectrum of the sample can be obtained in the moniter."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Laser Flash Photometer Aim of the experiment To study the transient absorption spectrum of compounds. To study the reactions of transient species (radicals or excited states).",
+      "downloadedAt": "2026-12-12T07:57:30.887Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__7",
       "name": "Organic Preparations - Allylation of Isatin",
       "url": "https://oc-amrt.vlabs.ac.in/exp/organic-preparations-allylation-isatin/",
       "extractedTitle": "Organic Preparations - Allylation of Isatin",
-      "summary": "Organic Preparations - Allylation of Isatin To expertise the students in the art of synthesizing various organic compounds by applying various organic reactions and thereby introducing the mechanism behind the reaction.",
-      "downloadedAt": "2026-12-12T07:26:45.742Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Organic Preparations - Allylation of Isatin Aim of the experiment To expertise the students in the art of synthesizing various organic compounds by applying various organic reactions and thereby introducing the mechanism behind the reaction.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Organic Preparations - Allylation of Isatin Introduction: Isatin or 1H-indole-2,3-dione is an indole derivative. The compound was first obtained by Erdman and Laurent in 1841 as a product from the oxidation of indigo dye by chromic acids. The compound is found in many plants. N-alkylation and allylation reduces the lability of the isatin nucleus towards bases, while maintaining its typical reactivity. The N-substituted isatin have been frequently used as intermediates and synthetic precursors for the preparation of a wide variety of heterocyclic compounds. The SN 2 reaction, also known as bimolecular nucleophilic substitution, is a type of nucleophilic substitution where a lone pair from a nucleophile attacks an electron-deficient electrophilic centre and bonds to it, expelling another group called a leaving group. Thus, the incoming group replaces the leaving group in one step. Two reacting species are involved in the slow rate-determining step of the reaction, hence the name bimolecular nucleophilic substitution.",
+      "procedure": [
+        "To a solution of isatin (500 mg, 3.39 mmol) in dry DMF (10 mL) was added powdered calcium hydride (472 mg, 11.21 mmol), and the mixture was stirred with gentle warming (40–50°C) for half an hour.",
+        "The allylating agent (16.99 mmol) was added to the reaction mixture at room temperature and stirred for 4–5 hours.",
+        "The reaction mixture was then poured slowly into a neutralized solution of brine.",
+        "The organic layer was extracted using ethyl acetate several times.",
+        "Evaporation of the solvent left a residue, which was then subjected to chromatography on a silica gel column using an 80:20 hexane:ethyl acetate solvent mixture to afford the N-allyl derivative of isatin."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Organic Preparations - Allylation of Isatin Aim of the experiment To expertise the students in the art of synthesizing various organic compounds by applying various organic reactions and thereby introducing the mechanism behind the reaction.",
+      "downloadedAt": "2026-12-12T07:57:29.591Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__8",
       "name": "Estimation of Aspirin",
       "url": "https://oc-amrt.vlabs.ac.in/exp/estimation-aspirin/",
       "extractedTitle": "Estimation of Aspirin",
-      "summary": "To determine the amount of aspirin in the whole of the given solution.",
-      "downloadedAt": "2026-12-12T07:26:45.737Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Estimation of Aspirin Aim of the experiment To determine the amount of aspirin in the whole of the given solution.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Estimation of Aspirin Introduction: Charles Frederic Gerhardt, a French chemist was the first to prepare aspirin in 1853. Aspirin is also known as acetylsalicylic acid. It is the acetyl derivative of salicylic acid and is an example of a salicylate drug. IUPAC Name: 2-acetoxybenzoic acid Chemical Formula: C 9 H 8 O 4 Physical State: Colourless, Odorless, white crystalline powder Melting Point: 137°C (with decomposition) Boiling Point: 140°C Specific Gravity: 1.35 Solubility in Water: Soluble Synthesis of Aspirin: Aspirin is commercially synthesized using a two-step process known as the Kolbe-Schmitt reaction. Phenol is treated with sodium hydroxide generating sodium phenoxide, which is then reacted with carbon dioxide under high temperature and pressure to yield sodium salicylate, which is acidifed, yielding salicylic acid. Salicylic acid is then acetylated using acetic anhydride, yielding aspirin and acetic acid as a byproduct. The yield of this reaction is very low due to the relative difficulty of its extraction from an aqueous state. For bulk production the salicylcate is acidified with phosphoric acid under reflux for 1 hour 40 minutes. Application and Side Effects of Aspirin: Acetylsalicylic acid is used as an analgesic, antipyretic, anticoagulant, and anti-rheumatic. It is also used as an additive in food, animal feed, drugs, and cosmetics. Low doses of aspirin may be given immediately after a heart attack to reduce the risk of another heart attack or death of cardiac tissue. It has been used for the treatment of rheumatoid arthritis, rheumatic fever, and mild infections. Large doses of aspirin cause acid-base",
+      "procedure": [
+        "Select the weight of aspirin from the slider.",
+        "Click on the “Add aspirin” button to take aspirin in the R.B. flask.",
+        "Click on the “Add NaOH” button to add 40 mL of 10% NaOH.",
+        "Click on the “Next” button.",
+        "Click on the “Reflux” button to reflux the content for 15 minutes.",
+        "Click “Transfer solution” button to transfer it into a 250 mL standard flask.",
+        "Click “Make up solution” button to make up the solution up to the mark.",
+        "Select the volume of aspirin.",
+        "Click “Pipette out” button to pipette out the aspirin.",
+        "Click on the “box” in front of “Preparation of titrate” to view the procedure after selecting the volume.",
+        "Select the titrant (sodium thiosulphate).",
+        "Adjust the speed of drops."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Estimation of Aspirin Aim of the experiment To determine the amount of aspirin in the whole of the given solution.",
+      "downloadedAt": "2026-12-12T07:57:29.098Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__9",
       "name": "Estimation of Glucose",
       "url": "https://oc-amrt.vlabs.ac.in/exp/estimation-glucose/",
       "extractedTitle": "Estimation of Glucose",
-      "summary": "To estimate the amount of glucose in the whole of the given solution.",
-      "downloadedAt": "2026-12-12T07:26:45.743Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Estimation of Glucose Aim of the experiment To estimate the amount of glucose in the whole of the given solution.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Estimation of Glucose Introduction: Glucose is a very important monosaccharide in biology. It is one of the major products of photosynthesis. The living cell uses it as a source of energy and metabolic intermediate. The name \"Gluc\" comes from the Greek word \"glykys\", which means \"sweet\", plus the suffix \"-ose\" which denotes a sugar. Two stereoisomers of the aldohexose sugars are known as glucose, only one of which (D-glucose) is biologically active. This form (D-glucose) is often referred to as dextrose monohydrate, or, especially in the food industry, simply dextrose (from dextrorotatory glucose). Structure of Glucose: D or L Designation: For the structure of carbohydrates the bonding pattern of the hydrogen and hydroxyl groups around each carbon atom is very important. An asymmetric carbon atom is that a carbon atom which is bonded to four different groups. Glucose, with six carbon atoms, has four asymmetric carbon atoms. The arrangement of the OH's and H's on these atoms is very important. Structural formulas for sugar molecules are often written in the vertical arrangement with the aldehyde or the ketone group at or near the top. When written in this particular way, the position of the OH on the last asymmetric carbon atom will tell us whether we are dealing with a \"D\" sugar or an \"L\" sugar. \"D\" stands for dextro and \"L\" stands for levo. If the OH is on the right, it is a \"D\" sugar, in this case D-glucose. If the OH is on the left, then it has been \"L\" sugars. When you see D's and L's in front of the names of carbohydrates, this is the reason for it. Fischer Projection Formula: Hermann Emil Fischer in 1891 devised the",
+      "procedure": [
+        "Choose the titrant.",
+        "Choose the titrate.",
+        "Select the normality of the titrate.",
+        "Select the volume of the titrate.",
+        "Start titration.",
+        "When the blue colour just fades, select the indicator.",
+        "Continue the titration.",
+        "Note the end point at the colour change of the solution.",
+        "From the final reading, calculate the normality of the titrant using the appropriate equation.",
+        "After finding the normality, the amount of substance in the whole of the given solution can be calculated by the equation:",
+        "Always wear a lab coat and gloves when in the lab.",
+        "Switch on the exhaust fan upon entering the lab, and ensure all required chemicals and reagents are available. If not, prepare the reagents using appropriate components."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Estimation of Glucose Aim of the experiment To estimate the amount of glucose in the whole of the given solution.",
+      "downloadedAt": "2026-12-12T07:57:29.386Z"
     },
     {
       "id": "chemsci-organic-chemistry-virtual-lab__10",
       "name": "Calculation of maximum wavelength of Organic Compounds Using Woodward Fieser Rules",
       "url": "https://oc-amrt.vlabs.ac.in/exp/calculation-maximum-wavelength-organic-compounds-woodward-fieser-rules/",
       "extractedTitle": "Calculation of λmax of Organic Compounds Using Woodward Fieser Rules",
-      "summary": "Calculation of λmax of Organic Compounds Using Woodward Fieser Rules To familiarize the Woodward-Fieser Rules. To calculate the maximum wave length of organic compounds.",
-      "downloadedAt": "2026-12-12T07:26:45.740Z"
+      "aim": "Chemical Sciences Organic Chemistry Virtual Lab Calculation of λmax of Organic Compounds Using Woodward Fieser Rules Aim of the experiment To familiarize the Woodward-Fieser Rules. To calculate the maximum wave length of organic compounds.",
+      "theory": "Chemical Sciences Organic Chemistry Virtual Lab Calculation of λmax of Organic Compounds Using Woodward Fieser Rules INTRODUCTION: In 1945 Robert Burns Woodward gave certain rules for correlating λmax with molecular structure. In 1959 Louis Frederick Fieser modified these rules with more experimental data, and the modified rule is known as Woodward-Fieser Rules. It is used to calculate the position and λmax for a given structure by relating the position and degree of substitution of chromophore. WOODWARD–FIESER RULES: Each type of diene or triene system is having a certain fixed value at which absorption takes place; this constitutes the Base value or Parent value . The contribution made by various alkyl substituents or ring residue, double bond extending conjugation and polar groups such as –Cl, –Br etc. are added to the basic value to obtain λ max for a particular compound. a) Homoannular Diene: Cyclic diene having conjugated double bonds in same ring. b) Heteroannular Diene: Cyclic diene having conjugated double bonds in different rings. c) Endocyclic double bond: Double bond present in a ring. d) Exocyclic double bond: Double bond in which one of the doubly bonded atoms is a part of a ring system. Here Ring A has one exocyclic and endocyclic double bond. Ring B has only one endocyclic double bond. PARENT VALUES AND INCREMENTS FOR DIFFERENT SUBSTITUENTS/GROUPS: I) CONJUGATED DIENE CORRELATIONS: i) Base value for homoannular diene = 253 nm ii) Base value for heteroannular diene = 214 nm iii) Alkyl substituent or Ring residue attached to the parent diene = 5 nm iv) Double bond extending conjugation = 30 nm v) Exocyclic double bonds = 5 nm vi) Polar groups: a) -OAc = 0",
+      "procedure": [
+        "Select Conjugated diene / Ketone / Aromatic.",
+        "For Conjugated diene correlations : Enter the Base value in the box.",
+        "Enter the value of Alkyl substituent or Ring residue attached to the parent diene.",
+        "Enter the value of Double bond extending conjugation.",
+        "Enter the value of Exocyclic double bonds.",
+        "Enter the value of Polar groups.",
+        "Enter the total λ max value.",
+        "Click the “Submit” button.",
+        "For α, β Unsaturated Carbonyl compounds or Ketones : Enter the Base value.",
+        "Enter the value of Alkyl substituent or Ring residue in α / β / γ / δ position.",
+        "Enter the value of Polar groups in α / β / γ / δ position.",
+        "Enter the value of Homodiene compound."
+      ],
+      "simulationUrl": "https://oc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Organic Chemistry Virtual Lab Calculation of λmax of Organic Compounds Using Woodward Fieser Rules Aim of the experiment To familiarize the Woodward-Fieser Rules. To calculate the maximum wave length of organic compounds.",
+      "downloadedAt": "2026-12-12T07:57:29.589Z"
     }
   ]
 }
