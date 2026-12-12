@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <title>Fullscreen Simulation — ZCOER Virtual Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/workbench.css" />
+  <script src="assets/js/core/theme.js"></script>
+</head>
+<body data-unit="fullscreen" class="fs-page">
+  <header id="fsTopbar" class="fs-topbar" role="banner">
+    <div class="fs-top-left">
+      <a id="fsBackBtn" href="simulation.html" class="btn btn-secondary btn-sm" title="Return to 6-Step Studio Workbench">
+        &larr; Back to Simulation
+      </a>
+      <div class="fs-title-block">
+        <div id="wsExpTitle" class="fs-title">Loading Simulation...</div>
+        <div id="wsExpMeta" class="fs-meta">ZCOER Fullscreen Simulation Stage</div>
+      </div>
+    </div>
+
+    <div class="fs-top-right">
+      <span id="wsToast" class="badge badge-success" style="display:none;">Saved</span>
+      <select id="wsExpSelect" class="select fs-select" aria-label="Switch Experiment"></select>
+      <div id="fsDynamicCtrls" class="fs-dyn-ctrls"></div>
+      <a id="fsReportLink" href="report.html" class="btn btn-secondary btn-sm">Lab Report</a>
+      <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle color theme"></button>
+    </div>
+  </header>
+
+  <main id="wsMain" class="fs-viewport" aria-live="polite"></main>
+
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/canvas.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/cloud-sync.js"></script>
+  <script src="assets/js/core/offline-pc.js"></script>
+  <script src="assets/js/core/report-export.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/data/experiments.js"></script>
+  <script src="assets/js/data/vlab-catalog.js"></script>
+  <script src="assets/js/data/vlab-lab-details.js"></script>
+  <script src="assets/js/simulations/sim-sorting.js"></script>
+  <script src="assets/js/simulations/sim-bst-graph.js"></script>
+  <script src="assets/js/simulations/sim-logic-gates.js"></script>
+  <script src="assets/js/simulations/sim-diode-opamp.js"></script>
+  <script src="assets/js/simulations/sim-ohms-rc.js"></script>
+  <script src="assets/js/simulations/sim-dc-motor.js"></script>
+  <script src="assets/js/simulations/sim-cantilever.js"></script>
+  <script src="assets/js/simulations/sim-ml-regression.js"></script>
+  <script src="assets/js/simulations/sim-robot-arm.js"></script>
+  <script src="assets/js/simulations/sim-pumps-fluid.js"></script>
+  <script src="assets/js/simulations/sim-optics-wave.js"></script>
+  <script src="assets/js/simulations/sim-linear-algebra.js"></script>
+  <script src="assets/js/simulations/sim-kinetics-thermo.js"></script>
+  <script src="assets/js/simulations/sim-signal-dsp.js"></script>
+  <script src="assets/js/simulations/sim-crypto-arch.js"></script>
+  <script src="assets/js/simulations/sim-biotech-kinetics.js"></script>
+  <script src="assets/js/simulations/sim-kirchhoff-circuits.js"></script>
+  <script src="assets/js/core/shell.js"></script>
+  <script src="assets/js/pages/lab.js"></script>
+</body>
+</html>

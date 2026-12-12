@@ -73,11 +73,13 @@ function inferSimId(discId, labName, expName) {
 
   if (discId === 'ece') {
     if (/(topolog|routing|packet switch|computer network)/.test(txt)) return 'bst-graph';
-    if (/(biomed|ecg|eeg|emg|speech|5g|sba|nfv|core network|modulation|ask|fsk|psk|bpsk|arq|line encoding|channel|spectrum|filter|signal|fourier|sampling|quantiz|dft|fir|iir|compand|lti|convolution|protocol)/.test(txt)) return 'signal-dsp';
-    if (/(diode|bjt|mosfet|fet|op-amp|opamp|operational amplifier|comparator|oscillator|amplifier|rectifier|zener|regulator|thyristor|scr|analog|sawtooth|voltage to current)/.test(txt)) return 'diode-opamp';
-    if (/(kcl|kvl|kirchhoff|wheatstone|thevenin|norton|wien bridge)/.test(txt)) return 'kirchhoff-kcl-kvl';
-    if (/(ohm|rc |rlc|resistor|capacitor|inductor|breadboard|impedance|differentiator|integrator|multivibrator|schmitt|555|black box)/.test(txt)) return 'ohms-rc-circuit';
-    if (/(crypt|cipher|pn sequence|alu|microcontroller|8051|pic|delay generation|adc|pwm|dac|verilog|arithmetic|binary adder)/.test(txt)) return 'crypto-arch';
+    if (/(adaptive signal|analog and digital comm|5g core|biomedical signal|speech|digital signal processing|signals and systems|wireless comm|modern coding|error correcting|probability and random)/.test(txt) && !/(binary-to-gray|gray-to-binary)/.test(txt)) return 'signal-dsp';
+    if (/(kcl|kvl|kirchhoff|wheatstone|thevenin|norton)/.test(txt)) return 'kirchhoff-kcl-kvl';
+    if (/(voltage comparator|anti-?log|log and antilog|rectif|diode|zener|op-amp|opamp|operational amplifier|transistor|bjt|mosfet|jfet|thyristor|scr|voltage regulator|regulated power supply|voltage to current|sawtooth|oscillator|wien bridge|oscilloscope|function generator|cs amplifier|ce amplifier|astable|monostable|555 timer|schmitt|analog to digital|digital to analog|dac\b|adc\b|active filter)/.test(txt)) return 'diode-opamp';
+    if (/(\bmux\b|\bdemux\b|multiplexer|demultiplexer|half adder|full adder|half and full|subtractor|flip.?flop|latch|7-segment|logic gate|and gate|or gate|not gate|nand|nor\b|xor|xnor|encoder|decoder|parity|shift register|de-?morgan|digital comparator|combinational|boolean|car wiper|water level|seat belt|electronic lock|fire and burglar|familiarisation.*bread board|familiarization of ic)/.test(txt)) return 'logic-gates';
+    if (/(ohm|rc frequency|rc differentiator|rlc|resistor|capacitor|inductor|breadboard|impedance|black box)/.test(txt)) return 'ohms-rc-circuit';
+    if (/(8051|pic microcontroller|embedded system|verilog|crypt|cipher|pn sequence|alu\b|delay generation|io interfacing)/.test(txt)) return 'crypto-arch';
+    if (/(biomed|ecg|eeg|emg|modulation|ask\b|fsk\b|psk\b|bpsk|arq|line encoding|channel|spectrum|fourier|sampling|quantiz|dft|fir|iir|compand|lti|convolution|protocol)/.test(txt)) return 'signal-dsp';
     if (/(optic|laser|fiber|photonic|waveguide)/.test(txt)) return 'optics-wave';
     return 'logic-gates';
   }
@@ -94,7 +96,7 @@ function inferSimId(discId, labName, expName) {
 
   if (discId === 'ee') {
     if (/(motor|generator|transformer|induction|synchronous|torque|machine|drive|traction|alternator|swing|power plant)/.test(txt)) return 'dc-motor-load';
-    if (/(rectifier|chopper|inverter|thyristor|scr|triac|igbt|mosfet|bjt|op-amp|opamp|diode)/.test(txt)) return 'diode-opamp';
+    if (/(rectif|chopper|inverter|thyristor|scr|triac|igbt|mosfet|bjt|op-amp|opamp|diode)/.test(txt)) return 'diode-opamp';
     if (/(control|bode|nyquist|pid|plc|scada|substation|step response|compensator|stability|relay)/.test(txt)) return 'signal-dsp';
     if (/(logic|digital|microprocessor|gate|binary)/.test(txt)) return 'logic-gates';
     if (/(rc |rlc|resonance|ac |phasor|capacitor|inductor|impedance|filter|impulse|high voltage)/.test(txt)) return 'ohms-rc-circuit';

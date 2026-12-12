@@ -30,6 +30,14 @@
             <div class="tel-cell"><div class="tel-label">Back EMF (E_b)</div><div id="dcTelEb" class="tel-val">0 V</div></div>
             <div class="tel-cell"><div class="tel-label">Efficiency (&eta;)</div><div id="dcTelEff" class="tel-val">0 %</div></div>
           </div>
+          <div class="sim-card bg-blueprint">
+            <div class="sim-card-head">
+              <strong style="font-size:14px;">Separately Excited DC Motor Schematic &amp; Bench Instruments</strong>
+              <span class="badge badge-primary">Live Meters</span>
+            </div>
+            <div id="dcCircuitSvg" style="padding:8px 12px;"></div>
+          </div>
+
           <div class="sim-card">
             <div class="sim-card-head">
               <strong style="font-size:14px;">Speed-Current &amp; Efficiency Characteristic Curves</strong>
@@ -64,6 +72,39 @@
       container.querySelector('#dcTelIa').textContent = `${op.ia.toFixed(2)} A`;
       container.querySelector('#dcTelEb').textContent = `${op.eb.toFixed(1)} V`;
       container.querySelector('#dcTelEff').textContent = `${op.eff.toFixed(1)} %`;
+
+      container.querySelector('#dcCircuitSvg').innerHTML = `
+        <svg viewBox="0 0 640 120" width="100%" style="max-height:118px; display:block;">
+          <!-- Armature Loop -->
+          <rect x="44" y="22" width="290" height="76" fill="none" stroke="var(--border-strong)" stroke-width="2" />
+          <circle cx="44" cy="60" r="19" fill="var(--surface-solid)" stroke="var(--primary)" stroke-width="2" />
+          <text x="44" y="64" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="800">${va}V</text>
+          <circle cx="132" cy="22" r="15" fill="var(--surface-solid)" stroke="var(--success)" stroke-width="2" />
+          <text x="132" y="26" text-anchor="middle" fill="var(--success)" font-size="10.5" font-weight="800">A</text>
+          <text x="132" y="48" text-anchor="middle" fill="var(--success)" font-size="9.5" font-weight="700">Ia=${op.ia.toFixed(1)}A</text>
+          <rect x="190" y="13" width="68" height="18" rx="4" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="1.8" />
+          <text x="224" y="26" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">Ra=${raOhm.toFixed(1)}Ω</text>
+          <!-- Parallel Armature Voltmeter -->
+          <circle cx="268" cy="60" r="14" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="1.8" />
+          <text x="268" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="800">V</text>
+          <line x1="268" y1="22" x2="268" y2="46" stroke="var(--border-strong)" stroke-dasharray="3 2" />
+          <line x1="268" y1="74" x2="268" y2="98" stroke="var(--border-strong)" stroke-dasharray="3 2" />
+          <!-- DC Motor Symbol + Shaft + Dynamometer -->
+          <circle cx="334" cy="60" r="24" fill="var(--surface-solid)" stroke="var(--primary)" stroke-width="2.4" />
+          <text x="334" y="57" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">M</text>
+          <text x="334" y="71" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-weight="700">Eb=${op.eb.toFixed(0)}V</text>
+          <line x1="358" y1="60" x2="412" y2="60" stroke="var(--border-strong)" stroke-width="4" />
+          <rect x="412" y="40" width="76" height="40" rx="6" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
+          <text x="450" y="57" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="800">BRAKE DRUM</text>
+          <text x="450" y="71" text-anchor="middle" fill="var(--warning)" font-size="9.5" font-weight="700">TL=${loadTorque.toFixed(0)} N.m</text>
+          <!-- Separate Field Circuit + Tachometer Readout -->
+          <rect x="506" y="18" width="122" height="84" rx="8" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="567" y="36" text-anchor="middle" fill="var(--muted)" font-size="9" font-weight="700">FIELD &amp; TACHO</text>
+          <text x="567" y="55" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="800">If = ${ifAmp.toFixed(2)} A</text>
+          <text x="567" y="74" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="800">${op.rpm.toFixed(0)} RPM</text>
+          <text x="567" y="91" text-anchor="middle" fill="var(--muted)" font-size="9.5">Eff: ${op.eff.toFixed(1)}%</text>
+        </svg>
+      `;
 
       const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 340);
       const pal = ZCOER.canvas.palette(isDark);

@@ -45,13 +45,19 @@
       return { gate: 'FULL_ADDER' };
     },
     diodeOpamp: (t) => {
+      if (t.includes('anti-log') || t.includes('antilog')) {
+        return { mode: 'antilog-wire' };
+      }
+      if (/\blog\b/.test(t) || t.includes('log amp')) {
+        return { mode: 'log-wire' };
+      }
       if (t.includes('rectif') || t.includes('bridge')) {
         return { mode: 'rectifier', rectType: t.includes('half') ? 'half' : 'full' };
       }
       if (t.includes('zener') || t.includes('regulator')) {
         return { mode: 'zener' };
       }
-      if (t.includes('op-amp') || t.includes('op amp') || t.includes('amplifier') || t.includes('comparator') || t.includes('oscillator') || t.includes('log')) {
+      if (t.includes('op-amp') || t.includes('op amp') || t.includes('amplifier') || t.includes('comparator') || t.includes('oscillator') || t.includes('sawtooth') || t.includes('wien')) {
         return { mode: 'opamp', opTopo: t.includes('non-inv') ? 'noninv' : 'inverting' };
       }
       return { mode: 'diode', diodeType: t.includes('germanium') ? 'ge' : 'si' };
@@ -836,7 +842,15 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    ZCOER.shell.init('lab');
+    const pageUnitAttr = (document.body && document.body.getAttribute('data-unit')) || 'auto';
+    const isFullscreen = pageUnitAttr === 'fullscreen';
+    if (!isFullscreen) {
+      ZCOER.shell.init('lab');
+    } else if (ZCOER.theme) {
+      ZCOER.theme.init();
+      const fsThemeBtn = document.getElementById('themeToggleBtn');
+      if (fsThemeBtn) fsThemeBtn.addEventListener('click', () => ZCOER.theme.toggle());
+    }
     const esc = ZCOER.escapeHtml;
 
     const params = new URLSearchParams(global.location.search);
@@ -865,11 +879,10 @@
       ? { key: rawResolved.key, exp: rawResolved.exp, preset: {} }
       : { key: rawResolved.key, ...resolveTailoredExp(rawResolved.exp, refMeta, esc) };
     let current = initResolved;
-    const pageUnitAttr = (document.body && document.body.getAttribute('data-unit')) || 'auto';
-    let activeSection = UNIT_PAGE_MAP[pageUnitAttr]
-      ? pageUnitAttr
-      : (params.get('tab') || 'aim');
-    if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'aim';
+    let activeSection = isFullscreen
+      ? 'simulation'
+      : (UNIT_PAGE_MAP[pageUnitAttr] ? pageUnitAttr : (params.get('tab') || 'aim'));
+    if (!isFullscreen && !SECTIONS.some((s) => s.id === activeSection)) activeSection = 'aim';
     const simParam = params.get('sim');
     let simMode = (simParam === 'local' || simParam === 'official')
       ? simParam
@@ -889,6 +902,9 @@
     const bookmarkBtn = document.getElementById('wsBookmarkBtn');
     const completeBtn = document.getElementById('wsCompleteBtn');
     const toastEl = document.getElementById('wsToast');
+    const fsDynCtrls = document.getElementById('fsDynamicCtrls');
+    const fsBackBtn = document.getElementById('fsBackBtn');
+    const fsReportLink = document.getElementById('fsReportLink');
 
     function buildUnitHref(unitId, extraParams) {
       const targetFile = UNIT_PAGE_MAP[unitId] || 'aim.html';
@@ -902,6 +918,22 @@
       }
       const qs = q.toString();
       return qs ? `${targetFile}?${qs}` : targetFile;
+    }
+
+    function buildFullscreenHref(extraParams) {
+      const q = new URLSearchParams(global.location.search);
+      q.delete('tab');
+      q.set('sim', simMode);
+      if (activeSubIdx >= 0) q.set('sub', String(activeSubIdx));
+      else q.delete('sub');
+      if (extraParams && typeof extraParams === 'object') {
+        Object.entries(extraParams).forEach(([k, v]) => {
+          if (v === null || v === undefined || v === '') q.delete(k);
+          else q.set(k, String(v));
+        });
+      }
+      const qs = q.toString();
+      return qs ? `sim-fullscreen.html?${qs}` : 'sim-fullscreen.html';
     }
 
     function setTab(nextTab) {
@@ -936,6 +968,7 @@
     }
 
     function showToast(msg) {
+      if (!toastEl) return;
       toastEl.textContent = msg;
       toastEl.style.display = 'inline-flex';
       clearTimeout(toastEl._t);
@@ -1207,18 +1240,21 @@
     }
 
     function populateSwitcher() {
+      if (!expSwitcher) return;
       const nOpts = nativeExps.map((e) => `<option value="exp:${esc(e.id)}" ${current.key === `exp:${e.id}` ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
       const rOpts = Object.values(repoMap).map((r) => `<option value="repo:${esc(r.id)}" ${current.key === `repo:${r.id}` ? 'selected' : ''}>[${esc(r.institute)}] ${esc(r.title)}</option>`).join('');
       expSwitcher.innerHTML = `<optgroup label="ZCOER Interactive Benches (${nativeExps.length})">${nOpts}</optgroup><optgroup label="Local Cloned MoE Repos (${Object.keys(repoMap).length})">${rOpts}</optgroup>`;
     }
 
     function updateCompleteBtn() {
+      if (!completeBtn) return;
       const done = ZCOER.storage.isCompleted(current.exp.id);
       completeBtn.className = done ? 'btn btn-success btn-sm' : 'btn btn-secondary btn-sm';
       completeBtn.innerHTML = done ? `${ZCOER.icon('checkCircle', 15)} Completed` : `${ZCOER.icon('check', 15)} Mark Completed`;
     }
 
     function renderSidebar() {
+      if (!navList) return;
       const exp = current.exp;
       const obs = ZCOER.storage.getObservations(exp.id);
       const obsLen = obs.length;
@@ -1304,9 +1340,13 @@
       if (simCleanup) { try { simCleanup(); } catch (e) {} simCleanup = null; }
       const exp = current.exp;
       const secMeta = SECTIONS.find((s) => s.id === activeSection);
-      document.title = `${secMeta ? secMeta.label : 'Workbench'} · ${exp.title} — ZCOER Virtual Labs`;
-      titleEl.textContent = exp.title;
-      metaEl.textContent = `${exp.department} · ${exp.labName} · ${exp.duration}`;
+      document.title = `${isFullscreen ? 'Fullscreen Simulation' : (secMeta ? secMeta.label : 'Workbench')} · ${exp.title} — ZCOER Virtual Labs`;
+      if (titleEl) titleEl.textContent = exp.title;
+      if (metaEl) metaEl.textContent = `${exp.department} · ${exp.labName} · ${exp.duration}`;
+      if (isFullscreen) {
+        if (fsBackBtn) fsBackBtn.href = buildUnitHref('simulation', { sim: simMode, sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' });
+        if (fsReportLink) fsReportLink.href = buildUnitHref('report');
+      }
       const wsCrumb = document.getElementById('wsBreadcrumb');
       if (wsCrumb) {
         const deptLink = exp.deptId ? `labs.html?dept=${encodeURIComponent(exp.deptId)}` : 'labs.html';
@@ -1401,9 +1441,17 @@
         const compilerBtnHtml = isCodingLab ? `<a href="${esc(compilerHref)}" class="btn btn-secondary btn-sm">${ZCOER.icon('code', 14)} Virtual Compiler</a>` : '';
 
         if (exp.isLocalRepo) {
+          if (fsDynCtrls) {
+            fsDynCtrls.innerHTML = `
+              <button id="simScaleBtn" type="button" class="btn btn-primary btn-sm">Fit Screen: ON</button>
+              <button id="reloadRepoIframe" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button>
+              ${compilerBtnHtml}
+              <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub ${ZCOER.icon('externalLink', 13)}</a>
+            `;
+          }
           mainEl.innerHTML = `
-            ${renderStageStepperHtml('simulation')}
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
+            ${isFullscreen ? '' : renderStageStepperHtml('simulation')}
+            ${isFullscreen ? '' : `<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
               <div>
                 <span class="badge badge-accent" style="margin-bottom:6px;">Local Cloned MoE Repository &middot; ${esc(exp.institute)}</span>
                 <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
@@ -1412,27 +1460,28 @@
                 <button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale simulation cleanly to fit screen without horizontal clipping">Fit Screen: ON</button>
                 <button id="reloadRepoIframe" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload Frame</button>
                 ${compilerBtnHtml}
-                <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>
+                <a id="wsFsPageLink" href="${esc(buildFullscreenHref())}" class="btn btn-primary btn-sm">Fullscreen Page</a>
+                <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Raw Tab ${ZCOER.icon('externalLink', 13)}</a>
                 <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Source ${ZCOER.icon('externalLink', 13)}</a>
               </div>
             </div>
-            ${renderGuideDrawerHtml(exp)}
+            ${renderGuideDrawerHtml(exp)}`}
             <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage"><iframe id="wsRepoFrame" src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="eager"></iframe></div></div>
-            ${renderInlineRecorderHtml(observations, exp.id, 'Log parameters as you perform trials')}
-            ${renderUnitPagerHtml('simulation')}
+            ${isFullscreen ? '' : `${renderInlineRecorderHtml(observations, exp.id, 'Log parameters as you perform trials')}${renderUnitPagerHtml('simulation')}`}
           `;
-          const reloadBtn = mainEl.querySelector('#reloadRepoIframe');
+          const ctrlScope = isFullscreen && fsDynCtrls ? fsDynCtrls : mainEl;
+          const reloadBtn = ctrlScope.querySelector('#reloadRepoIframe');
           const frameEl = mainEl.querySelector('#wsRepoFrame');
           const wrapEl = mainEl.querySelector('#simIframeWrap');
           if (reloadBtn && frameEl) reloadBtn.addEventListener('click', () => { frameEl.src = frameEl.src; showToast('Simulation frame reloaded'); });
           const cleanOverlay = wireFrameLoader(wrapEl, frameEl, false);
-          const cleanStage = attachIframeStage(wrapEl, mainEl.querySelector('#simIframeStage'), frameEl, mainEl.querySelector('#simScaleBtn'), true);
+          const cleanStage = attachIframeStage(wrapEl, mainEl.querySelector('#simIframeStage'), frameEl, ctrlScope.querySelector('#simScaleBtn'), true);
           simCleanup = () => { if (cleanOverlay) cleanOverlay(); if (cleanStage) cleanStage(); };
-          bindInlineRecorder(exp);
+          if (!isFullscreen) bindInlineRecorder(exp);
         } else {
           const canShowOfficial = !!(exp.officialSimUrl && (refMeta.title || exp.hasOfficialSim));
           const useOfficial = canShowOfficial && simMode === 'official';
-          const refBanner = (refMeta.title || refMeta.lab) ? `
+          const refBanner = (!isFullscreen && (refMeta.title || refMeta.lab)) ? `
             <div class="card" style="padding:12px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:3px solid var(--primary);">
               <div>
                 <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Verified Subject Workbench &middot; ${esc(refMeta.pic || 'Virtual Labs')}${refMeta.disc ? ` &middot; ${esc(refMeta.disc)}` : ''}</div>
@@ -1469,7 +1518,7 @@
           ` : '';
 
           const modeBar = canShowOfficial ? `
-            <div class="sim-mode-bar" role="region" aria-label="Simulation engine selector">
+            <div class="sim-mode-bar" role="region" aria-label="Simulation engine selector" style="${isFullscreen ? 'margin-bottom:0; padding:6px 10px;' : ''}">
               <div class="sim-mode-tabs">
                 <button type="button" class="sim-mode-tab ${useOfficial ? 'active' : ''}" data-sim-mode="official">
                   ${ZCOER.icon('sliders', 14)} Official Interactive Simulation
@@ -1479,30 +1528,36 @@
                 </button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                ${useOfficial ? `<button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale official desktop simulation cleanly to fit screen">Fit Screen: ON</button><button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a id="wsOfficialFsLink" href="${esc(activeOfficialUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
+                ${useOfficial ? `<button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale official desktop simulation cleanly to fit screen">Fit Screen: ON</button><button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a id="wsOfficialFsLink" href="${esc(activeOfficialUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Raw Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
+                ${!isFullscreen ? `<a id="wsFsPageLink" href="${esc(buildFullscreenHref())}" class="btn btn-primary btn-sm">Fullscreen Page</a>` : ''}
                 ${compilerBtnHtml}
-                <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
+                ${!isFullscreen ? `<button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>` : ''}
               </div>
             </div>
           ` : '';
 
+          if (isFullscreen && fsDynCtrls) {
+            fsDynCtrls.innerHTML = canShowOfficial
+              ? ''
+              : `${compilerBtnHtml}<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 14)} Reset Bench</button>`;
+          }
+
           if (useOfficial) {
             mainEl.innerHTML = `
-              ${renderStageStepperHtml('simulation')}
+              ${isFullscreen ? '' : renderStageStepperHtml('simulation')}
               ${refBanner}
               ${modeBar}
               ${subTopicBarHtml}
-              <p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:10px;">${esc(exp.aim)}</p>
-              ${renderGuideDrawerHtml(exp)}
+              ${isFullscreen ? '' : `<p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:10px;">${esc(exp.aim)}</p>${renderGuideDrawerHtml(exp)}`}
               <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage">
                 <iframe id="wsOfficialFrame" src="${esc(activeOfficialUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
               </div></div>
-              ${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline PC Bench above.')}
-              ${renderUnitPagerHtml('simulation')}
+              ${isFullscreen ? '' : `${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline PC Bench above.')}${renderUnitPagerHtml('simulation')}`}
             `;
             const relBtn = mainEl.querySelector('#reloadOfficialFrame');
             const fEl = mainEl.querySelector('#wsOfficialFrame');
             const fsLink = mainEl.querySelector('#wsOfficialFsLink');
+            const fsPageLink = mainEl.querySelector('#wsFsPageLink');
             const wrapEl = mainEl.querySelector('#simIframeWrap');
             if (relBtn && fEl) relBtn.addEventListener('click', () => { fEl.src = fEl.src; showToast('Official simulation reloaded'); });
             mainEl.querySelectorAll('[data-sub-idx]').forEach((btn) => {
@@ -1512,22 +1567,27 @@
                 const nextUrl = (activeSubIdx >= 0 && subList[activeSubIdx]) ? subList[activeSubIdx].url : exp.officialSimUrl;
                 if (fEl && nextUrl) fEl.src = nextUrl;
                 if (fsLink && nextUrl) fsLink.href = nextUrl;
+                if (fsPageLink) fsPageLink.href = buildFullscreenHref();
                 mainEl.querySelectorAll('[data-sub-idx]').forEach((b) => {
                   b.className = `btn btn-sm ${Number(b.getAttribute('data-sub-idx')) === activeSubIdx ? 'btn-primary' : 'btn-secondary'}`;
                 });
-                global.history.replaceState({}, '', buildUnitHref('simulation', { sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' }));
+                const nextTarget = isFullscreen
+                  ? buildFullscreenHref({ sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' })
+                  : buildUnitHref('simulation', { sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' });
+                global.history.replaceState({}, '', nextTarget);
+                if (fsBackBtn && isFullscreen) fsBackBtn.href = buildUnitHref('simulation', { sim: simMode, sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' });
               });
             });
             const cleanOverlay = wireFrameLoader(wrapEl, fEl, true);
             const cleanStage = attachIframeStage(wrapEl, mainEl.querySelector('#simIframeStage'), fEl, mainEl.querySelector('#simScaleBtn'), false);
             simCleanup = () => { if (cleanOverlay) cleanOverlay(); if (cleanStage) cleanStage(); };
-            bindInlineRecorder(exp);
+            if (!isFullscreen) bindInlineRecorder(exp);
           } else {
             mainEl.innerHTML = `
-              ${renderStageStepperHtml('simulation')}
+              ${isFullscreen ? '' : renderStageStepperHtml('simulation')}
               ${refBanner}
               ${modeBar}
-              ${!canShowOfficial ? `
+              ${!canShowOfficial && !isFullscreen ? `
               <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
                 <div>
                   <span class="badge badge-accent" style="margin-bottom:6px;">HiDPI Interactive Bench (Offline Ready)</span>
@@ -1535,16 +1595,18 @@
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                   ${compilerBtnHtml}
+                  <a id="wsFsPageLink" href="${esc(buildFullscreenHref())}" class="btn btn-primary btn-sm">Fullscreen Page</a>
                   <button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>
                   <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
                 </div>
               </div>
               ` : ''}
-              ${renderGuideDrawerHtml(exp)}
+              ${isFullscreen ? '' : renderGuideDrawerHtml(exp)}
               <div id="simMount"></div>
-              ${renderUnitPagerHtml('simulation')}
+              ${isFullscreen ? '' : renderUnitPagerHtml('simulation')}
             `;
-            const resetBtn = mainEl.querySelector('#wsResetSimBtn');
+            const resetScope = (isFullscreen && fsDynCtrls && !canShowOfficial) ? fsDynCtrls : mainEl;
+            const resetBtn = resetScope.querySelector('#wsResetSimBtn');
             if (resetBtn) resetBtn.addEventListener('click', () => { renderSection(); showToast('Workbench parameters reset'); });
             const fn = ZCOER.simulations[exp.simModule];
             if (typeof fn === 'function') {
@@ -1568,7 +1630,10 @@
               if (nextMode && nextMode !== simMode) {
                 simMode = nextMode;
                 userSelectedSimMode = true;
-                global.history.replaceState({}, '', buildUnitHref(activeSection, { sim: nextMode }));
+                const nextUrl = isFullscreen
+                  ? buildFullscreenHref({ sim: nextMode })
+                  : buildUnitHref(activeSection, { sim: nextMode });
+                global.history.replaceState({}, '', nextUrl);
                 renderSidebar();
                 renderSection();
               }
@@ -1911,20 +1976,22 @@
       }
     }
 
-    expSwitcher.addEventListener('change', (e) => {
-      const val = e.target.value;
-      const u = new URL(global.location.href);
-      ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl', 'sim', 'sub'].forEach((k) => u.searchParams.delete(k));
-      refMeta.title = ''; refMeta.lab = ''; refMeta.labId = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
-      activeSubIdx = -1;
-      if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
-      else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
-      simMode = 'local';
-      userSelectedSimMode = true;
-      global.history.replaceState({}, '', u.toString());
-      renderSidebar(); renderSection(); recordVisit(); triggerAsyncHydration();
-      if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
-    });
+    if (expSwitcher) {
+      expSwitcher.addEventListener('change', (e) => {
+        const val = e.target.value;
+        const u = new URL(global.location.href);
+        ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl', 'sim', 'sub'].forEach((k) => u.searchParams.delete(k));
+        refMeta.title = ''; refMeta.lab = ''; refMeta.labId = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
+        activeSubIdx = -1;
+        if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
+        else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
+        simMode = 'local';
+        userSelectedSimMode = true;
+        global.history.replaceState({}, '', u.toString());
+        renderSidebar(); renderSection(); recordVisit(); triggerAsyncHydration();
+        if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
+      });
+    }
 
     if (bookmarkBtn) {
       bookmarkBtn.addEventListener('click', () => {
@@ -1940,13 +2007,15 @@
       });
     }
 
-    completeBtn.addEventListener('click', () => {
-      const st = ZCOER.storage.toggleCompleted(current.exp.id);
-      if (st && ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(current.exp.id);
-      updateCompleteBtn();
-      renderSidebar();
-      showToast(st ? 'Marked completed' : 'Status cleared');
-    });
+    if (completeBtn) {
+      completeBtn.addEventListener('click', () => {
+        const st = ZCOER.storage.toggleCompleted(current.exp.id);
+        if (st && ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(current.exp.id);
+        updateCompleteBtn();
+        renderSidebar();
+        showToast(st ? 'Marked completed' : 'Status cleared');
+      });
+    }
 
     const prevBtn = document.getElementById('wsPrevBtn');
     const nextBtn = document.getElementById('wsNextBtn');

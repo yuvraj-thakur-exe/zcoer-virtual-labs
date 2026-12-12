@@ -540,3 +540,128 @@ input[type="range"] {
   font-weight: 600;
   color: var(--muted);
 }
+
+/* ---------- Dedicated Fullscreen Simulation Workspace (`sim-fullscreen.html`) ---------- */
+body.fs-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.fs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  min-height: 54px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+.fs-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.fs-title-block {
+  min-width: 0;
+}
+.fs-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 480px;
+}
+.fs-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 480px;
+}
+.fs-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fs-dyn-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fs-select {
+  max-width: 240px;
+  height: 32px;
+  font-size: 12.5px;
+  padding: 4px 10px;
+}
+.fs-viewport {
+  flex: 1;
+  width: 100%;
+  padding: 14px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fs-viewport .sim-shell {
+  min-height: calc(100vh - 150px);
+}
+.fs-viewport .repo-iframe-wrap {
+  min-height: calc(100vh - 165px);
+}
+.fs-viewport .repo-sim-iframe {
+  min-height: calc(100vh - 165px);
+}
+
+/* ---------- Analog & Circuit Trainer Instrument Bar ---------- */
+.circuit-bench-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  background: linear-gradient(90deg, #063980, #0c54b8);
+  color: #ffffff;
+}
+.circuit-bench-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.btn-crimson {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+}
+.btn-crimson:hover { background: #b91c1c; color: #ffffff; }
+.btn-amber {
+  background: #f59e0b;
+  color: #111827;
+  border: 1px solid #d97706;
+  font-weight: 700;
+}
+.btn-amber:hover { background: #d97706; color: #ffffff; }
+.btn-slate-disabled {
+  background: #94a3b8;
+  color: #ffffff;
+  border: 1px solid #64748b;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+

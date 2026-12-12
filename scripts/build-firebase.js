@@ -22,6 +22,7 @@ const ROOT_PUBLIC_FILES = [
   'labs.html',
   'lab.html',
   'simulation.html',
+  'sim-fullscreen.html',
   'aim.html',
   'theory.html',
   'procedure.html',

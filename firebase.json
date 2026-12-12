@@ -34,6 +34,10 @@
         "destination": "/simulation.html"
       },
       {
+        "source": "/sim-fullscreen",
+        "destination": "/sim-fullscreen.html"
+      },
+      {
         "source": "/aim",
         "destination": "/aim.html"
       },

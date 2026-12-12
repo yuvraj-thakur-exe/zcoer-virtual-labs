@@ -18,8 +18,16 @@
     { id: 'diode', short: 'PN Diode V-I' },
     { id: 'rectifier', short: 'Half / Full Rectifier' },
     { id: 'zener', short: 'Zener Regulator' },
-    { id: 'opamp', short: 'Op-Amp IC 741 CRO' }
+    { id: 'opamp', short: 'Op-Amp IC 741 CRO' },
+    { id: 'antilog-wire', short: 'Anti-Log Amp (Wire)' },
+    { id: 'log-wire', short: 'Log Amp (Wire)' }
   ];
+
+  const WIRE_COLORS = ['#dc2626', '#111827', '#2563eb', '#059669', '#d97706', '#7c3aed'];
+
+  function edgeKey(a, b) {
+    return a < b ? `${a}-${b}` : `${b}-${a}`;
+  }
 
   ZCOER.simulations.diodeOpamp = function (container, onLog, initPreset) {
     let mode = (initPreset && initPreset.mode) || 'diode';
@@ -29,6 +37,63 @@
     let rectType = (initPreset && initPreset.rectType) || 'full', recVp = 12, recRL = 470, recC = 100;
     let zenVs = 12, zenVz = 5.1, zenRs = 150, zenRL = 470;
     let opTopo = (initPreset && initPreset.opTopo) || 'inverting', rfK = 47, rinK = 10, vinAmp = 2.5, vsat = 12;
+
+    // Interactive Anti-Log & Log Amplifier Voltmeter Wiring Bench state
+    let logVin = 0.42, logRfK = 100, logTempC = 27;
+    let logWires = [];
+    let selectedPin = null;
+    let showInstructions = false;
+    let logCheckedOk = false;
+    let logRunning = false;
+    let logStatusMsg = 'Wire Input Voltmeter (1+, 2-) across Input Voltage (3, GND) and Output Voltmeter (5+, 6-) across Output (7, 8).';
+    let logStatusKind = 'info';
+
+    const LOG_PINS = [
+      { id: '1', x: 162, y: 184, color: '#dc2626', lx: 175, ly: 176, comp: 'Vin+ Meter' },
+      { id: '2', x: 130, y: 184, color: '#0f172a', lx: 117, ly: 176, comp: 'Vin- Meter' },
+      { id: '3', x: 254, y: 126, color: '#dc2626', lx: 266, ly: 145, comp: 'V_in +' },
+      { id: '4', x: 432, y: 158, color: '#0f172a', lx: 444, ly: 173, comp: 'OpAmp + GND' },
+      { id: '5', x: 742, y: 164, color: '#dc2626', lx: 755, ly: 156, comp: 'Vout+ Meter' },
+      { id: '6', x: 710, y: 164, color: '#0f172a', lx: 697, ly: 156, comp: 'Vout- Meter' },
+      { id: '7', x: 616, y: 126, color: '#dc2626', lx: 592, ly: 158, comp: 'V_out' },
+      { id: '8', x: 616, y: 184, color: '#0f172a', lx: 598, ly: 178, comp: 'Ref GND' }
+    ];
+
+    function validateLogWires() {
+      const pairs = new Set(logWires.map((w) => edgeKey(w.a, w.b)));
+      const hasInPos = pairs.has(edgeKey('1', '3'));
+      const hasInGnd = pairs.has(edgeKey('2', '4')) || pairs.has(edgeKey('2', '8'));
+      const hasOutPos = pairs.has(edgeKey('5', '7'));
+      const hasOutGnd = pairs.has(edgeKey('6', '8')) || pairs.has(edgeKey('6', '4'));
+      const wrongPol = pairs.has(edgeKey('2', '3')) || pairs.has(edgeKey('6', '7')) || pairs.has(edgeKey('1', '7')) || pairs.has(edgeKey('5', '3'));
+      if (wrongPol) return { ok: false, msg: 'Incorrect polarity or crossed meter lead! Red (+): 1->3 and 5->7. Black (-): 2->4/8 and 6->8/4.' };
+      if (hasInPos && hasInGnd && hasOutPos && hasOutGnd) {
+        return { ok: true, msg: 'Connections Verified! Both Input & Output Voltmeters properly wired. Click Start to power IC 741.' };
+      }
+      const missing = [];
+      if (!hasInPos) missing.push('1-3 (Input V+ Red)');
+      if (!hasInGnd) missing.push('2-4 or 2-8 (Input V- GND)');
+      if (!hasOutPos) missing.push('5-7 (Output V+ Red)');
+      if (!hasOutGnd) missing.push('6-8 or 6-4 (Output V- GND)');
+      return { ok: false, msg: `Missing meter connections: ${missing.join(', ')}.` };
+    }
+
+    function solveLogFamily() {
+      const isAnti = mode === 'antilog-wire';
+      const vt = (1.380649e-23 * (logTempC + 273.15)) / 1.602176e-19;
+      const n = 1.65;
+      const Is = 1.2e-9; // 1N4007 effective forward scale current (A)
+      const rfOhm = logRfK * 1000;
+      if (isAnti) {
+        const idAmp = Is * (Math.exp(Math.min(28, logVin / (n * vt))) - 1);
+        const vOut = -Math.max(-13.5, Math.min(13.5, idAmp * rfOhm));
+        return { vin: logVin, vOut, iMa: idAmp * 1000, saturated: Math.abs(vOut) >= 13.49, vt };
+      }
+      const vinLog = Math.max(0.05, logVin * 10); // Log amp sweep 0.5V .. 7.5V
+      const iIn = vinLog / rfOhm;
+      const vOut = -Math.max(-13.5, Math.min(13.5, n * vt * Math.log(Math.max(1.01, iIn / Is))));
+      return { vin: vinLog, vOut, iMa: iIn * 1000, saturated: false, vt };
+    }
 
     container.innerHTML = `
       <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
@@ -46,6 +111,8 @@
               <option value="rectifier" ${mode === 'rectifier' ? 'selected' : ''}>Half-Wave &amp; Full-Wave Bridge Rectifier</option>
               <option value="zener" ${mode === 'zener' ? 'selected' : ''}>Zener Diode Voltage Regulator</option>
               <option value="opamp" ${mode === 'opamp' ? 'selected' : ''}>Op-Amp IC 741 Amplifier &amp; CRO Scope</option>
+              <option value="antilog-wire" ${mode === 'antilog-wire' ? 'selected' : ''}>Anti-Log Amplifier (IC 741 + Voltmeters)</option>
+              <option value="log-wire" ${mode === 'log-wire' ? 'selected' : ''}>Logarithmic Amplifier (IC 741 + Voltmeters)</option>
             </select>
           </div>
 
@@ -102,6 +169,31 @@
             <div class="sim-group"><label class="sim-label-row" for="opVsat"><span>Supply Rail (&plusmn;V_sat)</span><span id="opVsatVal" class="sim-pill">&plusmn;${vsat} V</span></label><input id="opVsat" type="range" min="5" max="15" step="1" value="${vsat}" /></div>
           </div>
 
+          <div id="logWireCtrls" class="sim-group" style="display:none; gap:11px;">
+            <div class="sim-group">
+              <label class="sim-label-row" for="logVinSlider">
+                <span id="logVinLbl">Input Voltage (V_in)</span>
+                <span id="logVinVal" class="sim-pill">${logVin.toFixed(2)} V</span>
+              </label>
+              <input id="logVinSlider" type="range" min="0.10" max="0.72" step="0.02" value="${logVin}" />
+            </div>
+            <div class="sim-group">
+              <label class="sim-label-row" for="logRfSlider">
+                <span>Resistor R (Feedback / Input)</span>
+                <span id="logRfVal" class="sim-pill">${logRfK} kOhm</span>
+              </label>
+              <input id="logRfSlider" type="range" min="10" max="220" step="10" value="${logRfK}" />
+            </div>
+            <div class="sim-group">
+              <label class="sim-label-row" for="logTempSlider">
+                <span>Ambient Temp (T)</span>
+                <span id="logTempVal" class="sim-pill">${logTempC} &deg;C</span>
+              </label>
+              <input id="logTempSlider" type="range" min="15" max="65" step="2" value="${logTempC}" />
+            </div>
+            <p style="font-size:12px; color:var(--muted); line-height:1.45;">Click numbered pins <code class="mono">1..8</code> on the schematic to wire the yellow Input &amp; Output Voltmeters, then click <strong>Check Connections</strong> and <strong>Start</strong>.</p>
+          </div>
+
           <button id="anaLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Operating Point</button>
         </div>
 
@@ -113,8 +205,8 @@
             <div class="tel-cell"><div id="anaT4L" class="tel-label">Bias Region</div><div id="anaT4" class="tel-val">Forward</div></div>
           </div>
 
-          <div class="sim-card bg-blueprint">
-            <div class="sim-card-head">
+          <div class="sim-card bg-blueprint" id="anaCircuitCard">
+            <div class="sim-card-head" id="anaDefHead">
               <strong id="anaCircTitle" style="font-size:14px;">Live Circuit Diagram &amp; Digital Bench Meters</strong>
               <span class="badge badge-primary">Live Instruments</span>
             </div>
@@ -441,6 +533,273 @@
       ctx.fillText(`+Vsat = +${vsat}V | Cyan: V_in (${vinAmp.toFixed(1)}V) | Green: V_out (${gain.toFixed(1)}x)`, pad.l, H - 10);
     }
 
+    function drawLogAmpWireBench(ctx, W, H, pal) {
+      const isAnti = mode === 'antilog-wire';
+      const sol = solveLogFamily();
+      const inDisp = logRunning ? `${sol.vin.toFixed(2)} V` : '--- V';
+      const outDisp = logRunning ? `${sol.vOut.toFixed(3)} V` : '--- V';
+
+      container.querySelector('#anaT1L').textContent = 'Input Voltmeter';
+      container.querySelector('#anaT1').textContent = logRunning ? `${sol.vin.toFixed(2)} V` : 'Unpowered';
+      container.querySelector('#anaT2L').textContent = 'Output Voltmeter';
+      container.querySelector('#anaT2').textContent = logRunning ? `${sol.vOut.toFixed(3)} V` : 'Wire First';
+      container.querySelector('#anaT3L').textContent = 'Diode Current I_d';
+      container.querySelector('#anaT3').textContent = logRunning ? `${sol.iMa.toFixed(3)} mA` : '0.000 mA';
+      container.querySelector('#anaT4L').textContent = 'Bench State';
+      container.querySelector('#anaT4').textContent = logRunning ? (sol.saturated ? 'Saturated Rail' : 'Running Active') : (logCheckedOk ? 'Ready (Click Start)' : 'Wiring Mode');
+      container.querySelector('#anaBadge').textContent = isAnti ? 'Exponential Transfer' : 'Logarithmic Transfer';
+
+      const statusCol = logStatusKind === 'success' ? 'badge-success' : (logStatusKind === 'danger' ? 'badge-danger' : 'badge-primary');
+      const wiresSvg = logWires.map((w, idx) => {
+        const p1 = LOG_PINS.find((p) => p.id === w.a);
+        const p2 = LOG_PINS.find((p) => p.id === w.b);
+        if (!p1 || !p2) return '';
+        const mx = (p1.x + p2.x) / 2;
+        const drop = Math.max(26, Math.abs(p1.x - p2.x) * 0.18 + (idx % 3) * 14);
+        const cy = Math.max(p1.y, p2.y) + drop;
+        return `<path data-wire-idx="${idx}" d="M ${p1.x} ${p1.y} Q ${mx} ${Math.min(248, cy)} ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="3.2" stroke-linecap="round" style="cursor:pointer;"><title>Click wire ${w.a}-${w.b} to disconnect</title></path>`;
+      }).join('');
+
+      const pinSvg = LOG_PINS.map((p) => {
+        const isSel = selectedPin === p.id;
+        return `
+          <g data-log-pin="${p.id}" style="cursor:pointer;">
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 12 : 9}" fill="transparent" />
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 7.5 : 6}" fill="${isSel ? '#3b82f6' : p.color}" stroke="#ffffff" stroke-width="1.8" />
+            <text x="${p.lx}" y="${p.ly}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="800">${p.id}</text>
+          </g>
+        `;
+      }).join('');
+
+      // Input & Feedback component art (Diode vs Resistor placement changes cleanly between Anti-Log & Log)
+      const diodeArtX = (x, y) => `
+        <line x1="${x - 28}" y1="${y}" x2="${x + 28}" y2="${y}" stroke="#64748b" stroke-width="2.5"/>
+        <rect x="${x - 16}" y="${y - 9}" width="32" height="18" rx="3" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+        <rect x="${x - 11}" y="${y - 9}" width="5" height="18" fill="#cbd5e1"/>
+        <text x="${x}" y="${y - 16}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">1N4007</text>
+        <text x="${x}" y="${y + 24}" text-anchor="middle" fill="#0f172a" font-size="12" font-family="Georgia, serif">Diode</text>
+      `;
+      const resArtX = (x, y) => `
+        <line x1="${x - 32}" y1="${y}" x2="${x + 32}" y2="${y}" stroke="#64748b" stroke-width="2.4"/>
+        <rect x="${x - 20}" y="${y - 7}" width="40" height="14" rx="5" fill="#e6cfa3" stroke="#b49a6a" stroke-width="1.2"/>
+        <rect x="${x - 13}" y="${y - 7}" width="3.5" height="14" fill="#92400e"/>
+        <rect x="${x - 6}" y="${y - 7}" width="3.5" height="14" fill="#111827"/>
+        <rect x="${x + 2}" y="${y - 7}" width="3.5" height="14" fill="#eab308"/>
+        <rect x="${x + 11}" y="${y - 7}" width="3.5" height="14" fill="#ca8a04"/>
+        <text x="${x}" y="${y - 14}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">${logRfK}k ohms</text>
+        <text x="${x}" y="${y + 22}" text-anchor="middle" fill="#0f172a" font-size="12.5" font-family="Georgia, serif">Resistor</text>
+      `;
+      const dmmSvg = (x, y, title, valTxt, pLeft, pRight) => `
+        <g>
+          <text x="${x + 48}" y="${y - 6}" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">${title}</text>
+          <rect x="${x}" y="${y}" width="96" height="58" rx="6" fill="#eab308" stroke="#ca8a04" stroke-width="1.6"/>
+          <rect x="${x + 7}" y="${y + 7}" width="66" height="44" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+          <text x="${x + 40}" y="${y + 34}" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">${valTxt}</text>
+          <circle cx="${x + 84}" cy="${y + 16}" r="5" fill="#b45309" stroke="#78350f"/><text x="${x + 84}" y="${y + 19}" text-anchor="middle" fill="#fff" font-size="7" font-weight="800">A</text>
+          <circle cx="${x + 84}" cy="${y + 30}" r="5" fill="#b45309" stroke="#78350f"/><text x="${x + 84}" y="${y + 33}" text-anchor="middle" fill="#fff" font-size="7" font-weight="800">V</text>
+          <circle cx="${x + 84}" cy="${y + 44}" r="5" fill="#b45309" stroke="#78350f"/><text x="${x + 84}" y="${y + 47}" text-anchor="middle" fill="#fff" font-size="7" font-weight="800">R</text>
+          <line x1="${pLeft.x}" y1="${y + 58}" x2="${pLeft.x}" y2="${pLeft.y - 6}" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="${pRight.x}" y1="${y + 58}" x2="${pRight.x}" y2="${pRight.y - 6}" stroke="#dc2626" stroke-width="2.2"/>
+        </g>
+      `;
+
+      container.querySelector('#anaCircuitSvg').innerHTML = `
+        <div class="circuit-bench-header" style="margin:-8px -12px 10px; border-radius:6px 6px 0 0;">
+          <span class="circuit-bench-title">${isAnti ? 'Anti-Log Amplifier' : 'Logarithmic Amplifier'}</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge ${statusCol}" style="background:#ffffff; color:#0f172a; font-size:11px;">${logRunning ? 'LIVE DMM ACTIVE' : (logCheckedOk ? 'VERIFIED' : `${logWires.length} Wires`)}</span>
+            <button type="button" id="logInstBtn" class="btn btn-crimson btn-sm">Instructions</button>
+          </div>
+        </div>
+        ${showInstructions ? `
+          <div class="card" style="padding:12px 14px; margin-bottom:10px; border-left:4px solid #dc2626; background:var(--bg-subtle); font-size:12.5px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <strong>Connection Instructions (${isAnti ? 'Anti-Log Amplifier' : 'Logarithmic Amplifier'})</strong>
+              <button type="button" id="logAutoWireBtn" class="btn btn-primary btn-sm">Auto-Wire Connections</button>
+            </div>
+            <ol style="padding-left:18px; line-height:1.6; margin:0; color:var(--ink-2);">
+              <li>Connect Input Voltmeter Red pin <code class="mono">1</code> &rarr; Input Voltage pin <code class="mono">3</code>, and Black pin <code class="mono">2</code> &rarr; Ground pin <code class="mono">4</code> (or <code class="mono">8</code>).</li>
+              <li>Connect Output Voltmeter Red pin <code class="mono">5</code> &rarr; Output pin <code class="mono">7</code>, and Black pin <code class="mono">6</code> &rarr; Ground pin <code class="mono">8</code> (or <code class="mono">4</code>).</li>
+              <li>Click <strong>Check Connections</strong> (red button), then click <strong>Start</strong> and vary <code class="mono">V_in</code> to trace the transfer curve.</li>
+            </ol>
+          </div>
+        ` : ''}
+        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px 4px; overflow-x:auto;">
+          <svg viewBox="0 0 820 250" width="100%" style="min-width:600px; max-height:255px; display:block;">
+            ${dmmSvg(98, 108, 'Input Voltmeter', inDisp, LOG_PINS[1], LOG_PINS[0])}
+            ${dmmSvg(678, 88, 'Output Voltmeter', outDisp, LOG_PINS[5], LOG_PINS[4])}
+
+            <!-- Input Source Stack at Pin 3 -->
+            <text x="254" y="88" text-anchor="middle" fill="#0f172a" font-size="13" font-family="Georgia, serif">Input</text>
+            <text x="254" y="104" text-anchor="middle" fill="#0f172a" font-size="13" font-family="Georgia, serif">Voltage</text>
+            <line x1="254" y1="126" x2="254" y2="152" stroke="#111827" stroke-width="2.2"/>
+            <circle cx="254" cy="166" r="14" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+            <text x="254" y="164" text-anchor="middle" fill="#111827" font-size="11" font-weight="800">+</text>
+            <text x="254" y="176" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">-</text>
+            <line x1="254" y1="180" x2="254" y2="198" stroke="#111827" stroke-width="2.2"/>
+            <line x1="242" y1="198" x2="266" y2="198" stroke="#111827" stroke-width="2"/>
+            <line x1="246" y1="204" x2="262" y2="204" stroke="#111827" stroke-width="2"/>
+            <line x1="250" y1="210" x2="258" y2="210" stroke="#111827" stroke-width="2"/>
+            <text x="254" y="226" text-anchor="middle" fill="#0f172a" font-size="12" font-family="Georgia, serif">Ground</text>
+
+            <!-- Signal wire Pin 3 -> Input Element -> OpAmp (-) -->
+            <line x1="254" y1="126" x2="472" y2="126" stroke="#111827" stroke-width="2.4"/>
+            ${isAnti ? diodeArtX(332, 126) : resArtX(332, 126)}
+
+            <!-- Feedback Loop -->
+            <path d="M 384 126 V 42 H 558 V 142" fill="none" stroke="#111827" stroke-width="2.4"/>
+            ${isAnti ? resArtX(472, 42) : diodeArtX(472, 42)}
+
+            <!-- Non-Inverting Pin 4 Ground -->
+            <line x1="432" y1="158" x2="472" y2="158" stroke="#111827" stroke-width="2.4"/>
+            <line x1="432" y1="158" x2="432" y2="198" stroke="#111827" stroke-width="2.2"/>
+            <line x1="420" y1="198" x2="444" y2="198" stroke="#111827" stroke-width="2"/>
+            <line x1="424" y1="204" x2="440" y2="204" stroke="#111827" stroke-width="2"/>
+            <line x1="428" y1="210" x2="436" y2="210" stroke="#111827" stroke-width="2"/>
+            <text x="432" y="226" text-anchor="middle" fill="#0f172a" font-size="12" font-family="Georgia, serif">Ground</text>
+
+            <!-- IC 741 Triangle -->
+            <polygon points="472,96 472,188 552,142" fill="#ffffff" stroke="#111827" stroke-width="2.6"/>
+            <text x="480" y="131" fill="#111827" font-size="15" font-weight="800">-</text>
+            <text x="480" y="164" fill="#111827" font-size="14" font-weight="800">+</text>
+            <text x="514" y="147" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">IC 741</text>
+            <text x="530" y="178" fill="#0f172a" font-size="12" font-family="Georgia, serif">Op-Amp</text>
+
+            <!-- Output Line to Pin 7 + Ground Pin 8 -->
+            <line x1="552" y1="142" x2="616" y2="142" stroke="#111827" stroke-width="2.4"/>
+            <line x1="616" y1="126" x2="616" y2="142" stroke="#111827" stroke-width="2.4"/>
+            <text x="616" y="106" text-anchor="middle" fill="#0f172a" font-size="13" font-family="Georgia, serif">Output</text>
+            <text x="616" y="120" text-anchor="middle" fill="#0f172a" font-size="13" font-family="Georgia, serif">Voltage</text>
+            <line x1="616" y1="184" x2="616" y2="202" stroke="#111827" stroke-width="2"/>
+            <line x1="604" y1="202" x2="628" y2="202" stroke="#111827" stroke-width="2"/>
+            <line x1="608" y1="208" x2="624" y2="208" stroke="#111827" stroke-width="2"/>
+            <line x1="612" y1="214" x2="620" y2="214" stroke="#111827" stroke-width="2"/>
+            <text x="576" y="216" text-anchor="end" fill="#0f172a" font-size="12" font-family="Georgia, serif">Ground</text>
+
+            ${wiresSvg}
+            ${pinSvg}
+          </svg>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <span style="font-size:12.5px; color:${logStatusKind === 'danger' ? 'var(--danger)' : (logStatusKind === 'success' ? 'var(--success)' : 'var(--muted)')}; font-weight:600;">${logStatusMsg}</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="logCheckBtn" class="btn btn-crimson btn-sm">Check Connections</button>
+            <button type="button" id="logStartBtn" class="btn ${logCheckedOk ? 'btn-success' : 'btn-slate-disabled'} btn-sm" ${logCheckedOk ? '' : 'disabled'}>${logRunning ? 'Running Live' : 'Start'}</button>
+            <button type="button" id="logResetBtn" class="btn btn-amber btn-sm">Reset</button>
+          </div>
+        </div>
+      `;
+
+      // Bind interactive wiring & bench buttons
+      container.querySelector('#logInstBtn').addEventListener('click', () => { showInstructions = !showInstructions; render(); });
+      const autoBtn = container.querySelector('#logAutoWireBtn');
+      if (autoBtn) {
+        autoBtn.addEventListener('click', () => {
+          logWires = [
+            { a: '1', b: '3', color: '#dc2626' },
+            { a: '2', b: '4', color: '#111827' },
+            { a: '5', b: '7', color: '#dc2626' },
+            { a: '6', b: '8', color: '#111827' }
+          ];
+          selectedPin = null;
+          const res = validateLogWires();
+          logCheckedOk = res.ok;
+          logStatusMsg = res.msg;
+          logStatusKind = res.ok ? 'success' : 'danger';
+          render();
+        });
+      }
+      container.querySelectorAll('[data-log-pin]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const pinId = el.getAttribute('data-log-pin');
+          if (!selectedPin) {
+            selectedPin = pinId;
+            logStatusMsg = `Selected terminal ${pinId}. Click another terminal to complete wire.`;
+            logStatusKind = 'info';
+          } else if (selectedPin === pinId) {
+            selectedPin = null;
+          } else {
+            const k = edgeKey(selectedPin, pinId);
+            if (!logWires.some((w) => edgeKey(w.a, w.b) === k)) {
+              logWires.push({ a: selectedPin, b: pinId, color: WIRE_COLORS[logWires.length % WIRE_COLORS.length] });
+            }
+            selectedPin = null;
+            logCheckedOk = false;
+            logRunning = false;
+          }
+          render();
+        });
+      });
+      container.querySelectorAll('[data-wire-idx]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-wire-idx'));
+          logWires.splice(i, 1);
+          logCheckedOk = false;
+          logRunning = false;
+          render();
+        });
+      });
+      container.querySelector('#logCheckBtn').addEventListener('click', () => {
+        const res = validateLogWires();
+        logCheckedOk = res.ok;
+        if (!res.ok) logRunning = false;
+        logStatusMsg = res.msg;
+        logStatusKind = res.ok ? 'success' : 'danger';
+        render();
+      });
+      container.querySelector('#logStartBtn').addEventListener('click', () => {
+        if (!logCheckedOk) return;
+        logRunning = true;
+        logStatusMsg = `Live Sweep Active! Vary Input Voltage (V_in) slider on left to measure V_out.`;
+        logStatusKind = 'success';
+        render();
+      });
+      container.querySelector('#logResetBtn').addEventListener('click', () => {
+        logWires = [];
+        selectedPin = null;
+        logCheckedOk = false;
+        logRunning = false;
+        logStatusKind = 'info';
+        logStatusMsg = 'Reset complete. Click pins 1..8 to connect Input & Output Voltmeters.';
+        render();
+      });
+
+      // Plot transfer curve below circuit bench
+      const pad = { l: 56, r: 24, t: 22, b: 34 };
+      const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t + plotH); ctx.lineTo(pad.l + plotW, pad.t + plotH); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + plotH); ctx.stroke();
+
+      const vt = (1.380649e-23 * (logTempC + 273.15)) / 1.602176e-19;
+      const n = 1.65, Is = 1.2e-9, rfOhm = logRfK * 1000;
+      ctx.strokeStyle = logRunning ? '#10b981' : '#94a3b8';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const xFrac = i / 120;
+        const vinV = isAnti ? (0.05 + xFrac * 0.70) : (0.1 + xFrac * 7.4);
+        const voAbs = isAnti
+          ? Math.min(13.5, Is * (Math.exp(Math.min(28, vinV / (n * vt))) - 1) * rfOhm)
+          : Math.min(13.5, Math.max(0, n * vt * Math.log(Math.max(1.01, (vinV / rfOhm) / Is))));
+        const px = pad.l + xFrac * plotW;
+        const py = pad.t + plotH - (voAbs / 14) * plotH;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      if (logRunning) {
+        const curFrac = isAnti ? (sol.vin - 0.05) / 0.70 : (sol.vin - 0.1) / 7.4;
+        const qx = pad.l + Math.max(0, Math.min(1, curFrac)) * plotW;
+        const qy = pad.t + plotH - (Math.abs(sol.vOut) / 14) * plotH;
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(qx, qy, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.fg; ctx.font = '700 11.5px JetBrains Mono, monospace';
+        ctx.fillText(`(${sol.vin.toFixed(2)}V, ${sol.vOut.toFixed(2)}V)`, Math.min(qx + 8, W - 135), Math.max(pad.t + 16, qy - 8));
+      }
+
+      ctx.fillStyle = pal.muted; ctx.font = '11.5px JetBrains Mono, monospace';
+      ctx.fillText(isAnti ? 'V_in (0.05 -> 0.75 V) vs |V_out| Exponential Curve' : 'V_in (0.1 -> 7.5 V) vs |V_out| Logarithmic Curve', pad.l, H - 10);
+    }
+
     function render() {
       container.querySelectorAll('[data-ana-tab]').forEach((b) => {
         b.className = `btn btn-sm ${b.getAttribute('data-ana-tab') === mode ? 'btn-primary' : 'btn-secondary'}`;
@@ -450,12 +809,22 @@
       container.querySelector('#rectCtrls').style.display = mode === 'rectifier' ? 'flex' : 'none';
       container.querySelector('#zenCtrls').style.display = mode === 'zener' ? 'flex' : 'none';
       container.querySelector('#opCtrls').style.display = mode === 'opamp' ? 'flex' : 'none';
+      const isLogMode = mode === 'antilog-wire' || mode === 'log-wire';
+      container.querySelector('#logWireCtrls').style.display = isLogMode ? 'flex' : 'none';
+      container.querySelector('#anaDefHead').style.display = isLogMode ? 'none' : 'flex';
+      if (isLogMode) {
+        container.querySelector('#logVinLbl').textContent = mode === 'antilog-wire' ? 'Input Voltage (0.1..0.72V)' : 'Input Scaled V_in (x10)';
+        const dispV = mode === 'antilog-wire' ? logVin : logVin * 10;
+        container.querySelector('#logVinVal').textContent = `${dispV.toFixed(2)} V`;
+      }
 
       const titles = {
         diode: 'Shockley V-I Curve & Load Line Q-Point',
         rectifier: 'Dual-Trace CRO: AC Input vs Rectified & Filtered Output',
         zener: 'Zener Line Regulation Characteristic Curve',
-        opamp: 'IC 741 Dual-Trace CRO (V_in vs Clamped V_out)'
+        opamp: 'IC 741 Dual-Trace CRO (V_in vs Clamped V_out)',
+        'antilog-wire': 'Anti-Logarithmic Transfer Plot |V_out| vs V_in',
+        'log-wire': 'Logarithmic Transfer Plot |V_out| vs V_in'
       };
       container.querySelector('#anaTitle').textContent = titles[mode] || titles.diode;
 
@@ -466,7 +835,8 @@
       if (mode === 'diode') drawDiode(ctx, W, H, pal);
       else if (mode === 'rectifier') drawRectifier(ctx, W, H, pal);
       else if (mode === 'zener') drawZener(ctx, W, H, pal);
-      else drawOpAmp(ctx, W, H, pal);
+      else if (mode === 'opamp') drawOpAmp(ctx, W, H, pal);
+      else drawLogAmpWireBench(ctx, W, H, pal);
     }
 
     container.querySelectorAll('[data-ana-tab]').forEach((b) => {
@@ -494,6 +864,10 @@
     container.querySelector('#opVin').addEventListener('input', (e) => { vinAmp = Number(e.target.value); container.querySelector('#opVinVal').textContent = `${vinAmp.toFixed(1)} V`; render(); });
     container.querySelector('#opVsat').addEventListener('input', (e) => { vsat = Number(e.target.value); container.querySelector('#opVsatVal').textContent = `+-${vsat} V`; render(); });
 
+    container.querySelector('#logVinSlider').addEventListener('input', (e) => { logVin = Number(e.target.value); render(); });
+    container.querySelector('#logRfSlider').addEventListener('input', (e) => { logRfK = Number(e.target.value); container.querySelector('#logRfVal').textContent = `${logRfK} kOhm`; render(); });
+    container.querySelector('#logTempSlider').addEventListener('input', (e) => { logTempC = Number(e.target.value); container.querySelector('#logTempVal').textContent = `${logTempC} °C`; render(); });
+
     container.querySelector('#anaLogBtn').addEventListener('click', () => {
       if (!onLog) return;
       if (mode === 'diode') {
@@ -507,6 +881,9 @@
       } else if (mode === 'zener') {
         const z = solveZener();
         onLog({ Module: 'Zener-Reg', Vz_V: zenVz, Vin_V: zenVs, VL_V: Number(z.vl.toFixed(2)), Iz_mA: Number(z.izMa.toFixed(1)) });
+      } else if (mode === 'antilog-wire' || mode === 'log-wire') {
+        const s = solveLogFamily();
+        onLog({ Module: mode === 'antilog-wire' ? 'Anti-Log Amp' : 'Log Amp', R_kOhm: logRfK, Vin_V: Number(s.vin.toFixed(2)), Vout_V: Number(s.vOut.toFixed(3)), Id_mA: Number(s.iMa.toFixed(3)) });
       } else {
         const gain = opTopo === 'inverting' ? -(rfK / rinK) : 1 + rfK / rinK;
         const vout = Math.min(vsat, Math.abs(gain * vinAmp));

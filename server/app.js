@@ -531,6 +531,7 @@ function createApp() {
     '/labs': 'labs.html',
     '/lab': 'lab.html',
     '/simulation': 'simulation.html',
+    '/sim-fullscreen': 'sim-fullscreen.html',
     '/aim': 'aim.html',
     '/theory': 'theory.html',
     '/procedure': 'procedure.html',
