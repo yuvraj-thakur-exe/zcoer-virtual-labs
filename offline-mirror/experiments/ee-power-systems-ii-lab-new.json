@@ -13,7 +13,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/ybus-matrix/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To form the Y-Bus matrix for power flow studies in power systems. The aim of this lab experiment is to form the Y-Bus matrix for power flow studies in power systems.",
-      "downloadedAt": "2026-12-12T16:15:09.201Z"
+      "downloadedAt": "2026-12-12T21:26:21.417Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__2",
@@ -25,7 +25,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/gauss-seidel-powerflow/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform the power flow analysis using the Gauss-Seidel method. The aim of this lab experiment is to perform the power flow analysis using the Gauss-Seidel method.",
-      "downloadedAt": "2026-12-12T16:15:09.091Z"
+      "downloadedAt": "2026-12-12T21:26:21.573Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__3",
@@ -37,7 +37,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/newton-raphson-powerflow/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform the power flow analysis using the Newton-Raphson method and study the voltage profile, power flows, and system losses under given loading conditions. The aim of this lab experiment is to perform the power flow analysis using the Newton-Raphson method.",
-      "downloadedAt": "2026-12-12T16:15:10.527Z"
+      "downloadedAt": "2026-12-12T21:26:21.593Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__4",
@@ -49,7 +49,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/fast-decoupled-powerflow/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform the power flow analysis using the Fast Decoupled method on a given power system network and study the voltage profile, angle and power flows under given loading conditions. The aim of this lab experiment is to perform the power flow analysis using the Fast Decoupled method.",
-      "downloadedAt": "2026-12-12T16:15:08.807Z"
+      "downloadedAt": "2026-12-12T21:26:21.640Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__5",
@@ -61,7 +61,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/dc-linear-powerflow/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform and analyze the DC (Linear) power flow method on a given power system network and study the angle and power flows under given loading conditions. The aim of this lab experiment is to perform the power flow analysis using the DC (Linear) method.",
-      "downloadedAt": "2026-12-12T16:15:09.174Z"
+      "downloadedAt": "2026-12-12T21:26:21.643Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__6",
@@ -73,7 +73,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/smib-transient-stability/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform the transient stability analysis of single machine infinite bus system. The aim of this lab experiment is to perform the transient stability analysis of single machine infinite bus system.",
-      "downloadedAt": "2026-12-12T16:15:08.730Z"
+      "downloadedAt": "2026-12-12T21:26:21.638Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__7",
@@ -85,7 +85,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/load-frequency-control/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform and analyze the load frequency control in both single-area and two-area systems. The aim of this lab experiment is to study the load frequency control in both single-area and two-area systems.",
-      "downloadedAt": "2026-12-12T16:15:08.855Z"
+      "downloadedAt": "2026-12-12T21:26:21.645Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__8",
@@ -95,9 +95,9 @@
       "aim": "Electrical Engineering Power System Lab II To perform and analyze the state estimation of an AC power system using the Weighted Least Squares (WLS) method. The aim of this lab experiment is to study the state estimation of an AC power system using the Weighted Least Squares (WLS) method.",
       "theory": "Electrical Engineering Power System Lab II To perform and analyze the state estimation of an AC power system using the Weighted Least Squares (WLS) method. Introduction State estimation in power systems is a key element of Energy Management Systems (EMS). A state estimator collects field measurement data from remote terminal units via data transmission networks like Supervisory Control and Data Acquisition (SCADA) systems. Using a set of non-linear equations that relates the measurements of power system states (such as bus voltage and phase angle), the state estimator optimizes the power system state variables by minimizing the sum of the squared residuals. This process is known as the Weighted Least Squares (WLS) method. The mathematical formulation of the WLS state estimation algorithm for an n-bus power system with m measurements is provided below: Click here for the detailed theory explanation",
       "procedure": [],
-      "simulationUrl": "",
+      "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/state-estimation/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform and analyze the state estimation of an AC power system using the Weighted Least Squares (WLS) method. The aim of this lab experiment is to study the state estimation of an AC power system using the Weighted Least Squares (WLS) method.",
-      "downloadedAt": "2026-12-12T16:15:10.803Z"
+      "downloadedAt": "2026-12-12T21:26:21.454Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__9",
@@ -109,7 +109,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/contingency-analysis/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II Contingency Analysis (Line Outage & Generator Outage) The aim of this lab experiment is to understand, perform and analyze a given power system network for the line and generator contingencies using the DC power flow method.",
-      "downloadedAt": "2026-12-12T16:15:08.888Z"
+      "downloadedAt": "2026-12-12T21:26:21.754Z"
     },
     {
       "id": "ee-power-systems-ii-lab-new__10",
@@ -121,7 +121,7 @@
       "procedure": [],
       "simulationUrl": "https://ps2-iitr.vlabs.ac.in/exp/economic-dispatch-lambda/simulation/index.html",
       "summary": "Electrical Engineering Power System Lab II To perform the economic dispatch. To understand, perform and analyze economic dispatch for generator units.",
-      "downloadedAt": "2026-12-12T16:15:08.961Z"
+      "downloadedAt": "2026-12-12T21:26:21.540Z"
     }
   ]
 }

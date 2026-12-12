@@ -10,10 +10,23 @@
       "extractedTitle": "Parallel and distributed processing - I: Interactive activation and competition models",
       "aim": "Computer Science and Engineering Artificial Neural Networks Observations Observations Parallel and distributed processing - I: Interactive activation and competition models The objective of IAC model is to illustrate the process of retrieving general and specific information from stored knowledge of specifics. Some of the features of the human memory that are illustrated with this model are: Retrieval by key (name) and by context. Retrieval with noisy clues. Assignment of default values and spontaneous generalization.",
       "theory": "Computer Science and Engineering Artificial Neural Networks Observations Observations Parallel and distributed processing - I: Interactive activation and competition models PDP Model Development This model is illustrated by the help of Jets and Sharks database described in [McClelland, 1981] and also given in the following table. Marital Status An interactive activation and competition network consists of a collection of processing units organized into some number of competitive pools. There are excitatory connections among units in different pools and inhibitory connections among units within the same pool. The excitatory connections between pools are generally bidirectional, thereby making the processing interactive in the sense that processing in each pool both influences and is influenced by processing in other pools. Within a pool, the inhibitory connections are usually assumed to run from each unit in the pool to every other unit in the pool. This implements a kind of competition among the units such that the unit or units in the pool that receive the strongest activation tend to drive down the activation of the other units. The information about such a data, if stored in a computer memory, can be accessed by name or by any other set of items which can serve as a key to a particular set of information. But this requires the method of access to be pre-programmed in the system. Moreover, certain characteristics of the data like the distribution of persons in different age groups or the 'common' characteristics among some persons, etc, can be obtained only by programming explicitly to derive the information embedded in the data. In other words, any information in the",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Check the initial state of the model by moving the mouse over various units in different pools.",
+        "Check the value for every unit and the inhibitory and excitatory connections it exhibits with units in same and different pools.",
+        "Click on any unit in the 'Name' pool and let the model settle down (in a couple of seconds). The settling down can be observed through the global change scale in the bottom margin.",
+        "Observe the connections between various units and pools (both green and red), popping up after the external input is provided.",
+        "Check with all the pools, the units with highest values within them, and match with the table provided in the tutorial section whether it belongs to same unit. Observe the bottom of the simulator to know which cycle number is going on and to see the g-delta plot and global change value.",
+        "Hover your mouse over any component to highlight the component and see it's excitatory and inhibitory connections with other units. The activation and net input of that unit is displayed on top left.",
+        "Click on any unit (except in the instance pool) to give external input to that unit and activate it.",
+        "Observe how activation of that unit affects the other units activation and net inputs.",
+        "Also observe how the global change spikes in the few cycles after giving external input to a unit.",
+        "Click on same unit to take away the external input given to that unit.",
+        "Observe how the residual net input remains even after removing external input.",
+        "Press spacebar to pause the simulator in current cycle. Press spacebar again to resume cycles."
+      ],
+      "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/parallel-distributed-processing-i/simulation/index.html",
       "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Parallel and distributed processing - I: Interactive activation and competition models The objective of IAC model is to illustrate the process of retrieving general and specific information from stored knowledge of specifics. Some of the features of the human memory that are illustrated with this model are: Retrieval by key (name) and by context. Retrieval with noisy clues. Assignment of default values and spontaneous generalization.",
-      "downloadedAt": "2026-12-12T16:14:36.159Z"
+      "downloadedAt": "2026-12-12T21:26:05.450Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__2",
@@ -36,9 +49,15 @@
         "Click on \"reset\" button to reset descriptors and room choices.",
         "Click on the \"home\" button to go back to the main menu."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/parallel-distributed-processing-ii/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here to perform the experiment",
+          "url": "https://cse22-iiith.vlabs.ac.in/exp/parallel-distributed-processing-ii/simulation/pdp2.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Parallel and distributed processing - II: Constraint satisfaction neural network models The objective of Parallel and Distributed Processing (PDP) Models is to demonstrate some of the features of the biological neural networks. Constraint Satisfaction (CS) Model illustrates how we attempt to build concepts or arrive at conclusions based on some limited, partial, and sometimes partially erroneous knowledge. Following are the goals of the experiment: To illustrate how a large number of weak constraints together will evolve into a definitive conclusion. To illu",
-      "downloadedAt": "2026-12-12T16:14:34.875Z"
+      "downloadedAt": "2026-12-12T21:19:38.152Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__3",
@@ -66,14 +85,14 @@
       ],
       "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/forward-neural-networks/simulation/index.html",
       "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Multilayer Feedforward Neural Networks The objective of this experiment is to demonstrate the ability of a multilayer feedforward neural network (MLFFNN) in solving linearly inseparable pattern classification problems.",
-      "downloadedAt": "2026-12-12T16:14:34.478Z"
+      "downloadedAt": "2026-12-12T21:26:07.104Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__5",
       "name": "Hopfield model for pattern storage task",
       "url": "https://cse22-iiith.vlabs.ac.in/exp/pattern-storage-task/",
-      "extractedTitle": "Hopfield model for pattern storage task",
-      "aim": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Model for Pattern Storage Task Pattern Storage Network Pattern storage is generally accomplished by a feedback network consisting of processing units with non-linear output functions. The outputs of all the processing units at any instant of time define the output state of the network at that instant. Associated with each output state is an energy, which depends on the network parameters like the weights and bias, besides the state of the network. The energy as a function of state corresponds to an energy landscape. The feedback among the units and ",
+      "extractedTitle": "Hopfield Model for Pattern Storage Task",
+      "aim": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Model for Pattern Storage Task The objective in a pattern storage task is to store a given set of patterns, so that any of them can be recalled exactly, even when an approximate version of the corresponding pattern is presented to the network. Following are the goals of the experiment: To illustrate the state transition diagram of a Hopfield model. To understand and analyze pattern storage task using a 3-unit discrete Hopfield network model.",
       "theory": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Model for Pattern Storage Task Pattern Storage Network Pattern storage is generally accomplished by a feedback network consisting of processing units with non-linear output functions. The outputs of all the processing units at any instant of time define the output state of the network at that instant. Associated with each output state is an energy, which depends on the network parameters like the weights and bias, besides the state of the network. The energy as a function of state corresponds to an energy landscape. The feedback among the units and the non-linear processing in the units may create basins of attraction in the energy landscape when the weights satisfy certain constraints. The basins of attraction in the energy landscape tend to be the regions of stable equilibrium states. The fixed points in these regions correspond to the state of the energy minima, and they are used to store the desired patterns. These stored patterns can be recalled even with approximate patterns as inputs. The number of patterns that can be stored is called the capacity of the network. The following figures illustrate the concept of energy landscape. Figure 1(a) shows the energy landscapes with each minimum state supported by several non-minimum states around its neighborhood. Figure 1(b) does not have any such support for the minimum states. Hence, patterns can be stored if the energy landscape of the type in Figure 1(a) is realized by suitable design of the feedback network. Figure 1 : Illustration of energy landscapes. The Hopfield Model We use the Hopfield model of a feedback network for",
       "procedure": [
         "First choose 2 states which you intend to make as minimum energy states. Make sure of them being apart for a Hamming distance more than 1.",
@@ -84,20 +103,30 @@
         "Move the mouse over the transition diagram to see the possible paths from higher energy state to lower energy states."
       ],
       "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/pattern-storage-task/simulation/index.html",
-      "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Model for Pattern Storage Task Pattern Storage Network Pattern storage is generally accomplished by a feedback network consisting of processing units with non-linear output functions. The outputs of all the processing units at any instant of time define the output state of the network at that instant. Associated with each output state is an energy, which depends on the network parameters like the weights and bias, besides the state of the network. The energy as a function of state corresponds to an energy landscape. The feedback among the units and ",
-      "downloadedAt": "2026-12-12T16:14:34.819Z"
+      "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Model for Pattern Storage Task The objective in a pattern storage task is to store a given set of patterns, so that any of them can be recalled exactly, even when an approximate version of the corresponding pattern is presented to the network. Following are the goals of the experiment: To illustrate the state transition diagram of a Hopfield model. To understand and analyze pattern storage task using a 3-unit discrete Hopfield network model.",
+      "downloadedAt": "2026-12-12T21:26:05.974Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__6",
       "name": "Hopfield model with stochastic update",
       "url": "https://cse22-iiith.vlabs.ac.in/exp/stochastic-update/",
       "extractedTitle": "Hopfield model with stochastic update",
-      "aim": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield model with stochastic update Problem of false minima It is possible to design (determine a set of weights) a Hopfield model with energy minima at desired states of the model, which correspond to stable states of the network, provided these states are representable in the network. But for a given set of weights, there may be more than the desired number of stable states (energy minima). Some of them correspond to desired patterns and the rest of the stable states correspond to false minima in the energy landscape. The presence of such additional stab",
+      "aim": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield model with stochastic update The objective of this experiment is to illustrate the problem of false minima in the energy landscape and the concept of probabilistic update in Hopfield model to overcome the effect of false minima. Following are the goals of the experiment: To understand the problem of error in recall of a desired pattern in a Hopfield Model. To illustrate the concept of probabilistic update in Hopfield model and the effect of temperature parameter on the probabilistic update of states.",
       "theory": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield model with stochastic update Problem of false minima It is possible to design (determine a set of weights) a Hopfield model with energy minima at desired states of the model, which correspond to stable states of the network, provided these states are representable in the network. But for a given set of weights, there may be more than the desired number of stable states (energy minima). Some of them correspond to desired patterns and the rest of the stable states correspond to false minima in the energy landscape. The presence of such additional stable states may result in recalling a pattern not present in the set of desired patterns. The errors in recall due to the false minima can be reduced by the following methods: Designing the minima in such a way that the given patterns correspond to the lowest energy minima in the energy landscape of the network. Using probabilistic (stochastic) update for the state for each unit, instead of the deterministic update of the states of the units as dictated by the activation value and the ouput function. Stochastic Update Error in pattern recall due to the presence of false minima can be reduced significantly using suitable activation dynamics. Let us assume that we are able to determine weights in such a way that the desired patterns are stored at the lowest energy minima. The activation dynamics can be modified so that initially the network can move even to a state with higher energy from the current state, and then settle down to a nearest deep energy minimum. Its possible to realize a transition to a higher energy state from the lower",
-      "procedure": [],
+      "procedure": [
+        "Ensure that the temperature pointer is set to zero intially.",
+        "Move the mouse cursor over the states in the state transition diagram to find the possible transition from each state.",
+        "Increase the temperature by clicking at some place on temperature bar.",
+        "Move the mouse cursor again over the states in the state transition diagram, and note the change in the nature of the transition to stochastic update.",
+        "Keep increasing and decreasing the temperature, and check the change in probability of transition to states with higher energy in the table provided in the experiment panel.",
+        "Click on the \"Click Here to View the Annealing Schedule\" button to go to next panel.",
+        "Make sure that the temprature of the bar is at 1.0, observe the values obtained for one run of the schedule.",
+        "Click on successive lower values of temprature on the bar to lower the temprature from 1.0 to 0.0 .",
+        "Observe the change in the state probabilities in the table provided."
+      ],
       "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/stochastic-update/simulation/index.html",
-      "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield model with stochastic update Problem of false minima It is possible to design (determine a set of weights) a Hopfield model with energy minima at desired states of the model, which correspond to stable states of the network, provided these states are representable in the network. But for a given set of weights, there may be more than the desired number of stable states (energy minima). Some of them correspond to desired patterns and the rest of the stable states correspond to false minima in the energy landscape. The presence of such additional stab",
-      "downloadedAt": "2026-12-12T16:14:37.589Z"
+      "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield model with stochastic update The objective of this experiment is to illustrate the problem of false minima in the energy landscape and the concept of probabilistic update in Hopfield model to overcome the effect of false minima. Following are the goals of the experiment: To understand the problem of error in recall of a desired pattern in a Hopfield Model. To illustrate the concept of probabilistic update in Hopfield model and the effect of temperature parameter on the probabilistic update of states.",
+      "downloadedAt": "2026-12-12T21:26:05.860Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__7",
@@ -112,9 +141,9 @@
         "Click on the 'Generate data' button to generate the specific data points and the nodes of the network.",
         "Vary the iteration step size between '1' and 'No. of iterations' chosen, and then click the 'Next iteration' button to see the output of the experiment after different iterations."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/pattern-clustering/simulation/index.html",
       "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Competitive Learning Neural Networks The objective of this experiment is to understand the capture of the features in the space of input patterns with the help of Competitive learning neural networks (CLNN).",
-      "downloadedAt": "2026-12-12T16:14:34.953Z"
+      "downloadedAt": "2026-12-12T21:26:05.516Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__8",
@@ -132,7 +161,7 @@
       ],
       "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/self-organizing-maps/simulation/index.html",
       "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Solution to Travelling Salesman Problem Using Self Organizing Maps The objective of this experiment is to provide a suboptimal solution to the Travelling Salesman Problem (TSP), using the properties of self-organization feature maps (SOM). The focus is: To illustrate the principle of self-organization for addressing the travelling salesman problem To observe the suboptimal nature of the solution provided by SOM To study the effect of structure of SOM on the solution",
-      "downloadedAt": "2026-12-12T16:14:34.010Z"
+      "downloadedAt": "2026-12-12T21:26:05.805Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__9",
@@ -141,10 +170,16 @@
       "extractedTitle": "Hopfield Models for Solution to Optimization Problems",
       "aim": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Models for Solution to Optimization Problems The objective of this experiment is to demonstrate the use of Hopfield models for solving optimization problems. The main issue in solving optimization problems using neural networks is mapping of the problem to a neural network architecture. This experiment demonstrates how an optimization problem such as the graph bipartition problem, can be mapped on to an Hopfield model (feedback neural network).",
       "theory": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Models for Solution to Optimization Problems Graph bipartition problem The problem illustrated here is the graph bipartition problem, using Hopfield model to solve it. The problem is to partition a given graph of (N) nodes equally, as shown in the following figure, such that the connectivity (measured in the terms of the number of links) between the two partitioned graphs is minimum. Figure 1 : Graph bipartition problem Th e problem can be mapped onto a Hopfield network, in which each bipolar unit corresponds to a node in the graph, with the state (s_i = +1) representing the node in one half and state (s_i = -1) representing the nodes in the other half. Let state (c_{ij} = 1) if the nodes i and j are connected and (c_{ij} = 0) if the nodes are not connected. Thus the cost term (c_{ij}s_i s_j) contributes to a non-zero value only if the nodes are connected. We have (c_{ij}s_i s_j = +1) if the nodes are in the same partition, and (c_{ij}s_i s_j = -1) if they are in different partitions. For equal division of the nodes (\\sum\\limits_{j} s_i=0). Therefore the cost term with equality constraint is given by \\( E = -\\frac{1}{2}\\)\\(\\sum\\limits_{i,j}c_{ij}s_i s_j + \\frac{\\alpha}{2} [\\sum\\limits_{i}s_i]^2 \\qquad(1)\\) where the positive constant (\\alpha) is used to indicate the relative strengths of the two terms in the energy function. Due to conflicting requirements of the two terms, there will be several minima in the energy function. The cost functions E can be written in the Hopfield energy form as \\( E = -\\frac{1}{2}\\)\\( \\sum\\limits_{ij}w_{ij}s_i s_j + \\frac{N\\alpha}{2} \\qquad(2)\\)",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "First select a graph type, how many nodes it has to contain.",
+        "Select the number of nodes and number of edges, and then mention nodes sharing the edges",
+        "Give the value of (\\alpha) and (\\delta T) (decrement in temperature) to be used. (\\delta T) is the temprature gradient controlling annealing process helping the network to settle down (Refer to Artificial Neural Networks virtual lab, Experiment 6).",
+        "Press 'Init' to generate the required graph. Observe the graph generated.",
+        "Click on 'Anneal' to the initiated Hopfield and then observe the output."
+      ],
+      "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/hopfield-models/simulation/index.html",
       "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Hopfield Models for Solution to Optimization Problems The objective of this experiment is to demonstrate the use of Hopfield models for solving optimization problems. The main issue in solving optimization problems using neural networks is mapping of the problem to a neural network architecture. This experiment demonstrates how an optimization problem such as the graph bipartition problem, can be mapped on to an Hopfield model (feedback neural network).",
-      "downloadedAt": "2026-12-12T16:14:34.968Z"
+      "downloadedAt": "2026-12-12T21:26:05.301Z"
     },
     {
       "id": "cse-artificial-neural-networks-lab__10",
@@ -163,7 +198,7 @@
       ],
       "simulationUrl": "https://cse22-iiith.vlabs.ac.in/exp/mean-field-annealing/simulation/index.html",
       "summary": "Computer Science and Engineering Artificial Neural Networks Observations Observations Deterministic, Stochastic and Mean-field Annealing of Hopfield Models The objective of this experiment is to demonstrate different annealing strategies in the solutions to optimization problems using a Hopfield model. This is illustrated using the weighted matching problem as a case study. The optimization is guided by the activation dynamics of a Hopfield network. The activation dynamics is guided by the energy surface defined by the activation states of the units in the Hopfield network. The three relaxation strategies studied are: (a) Deterministic relaxa",
-      "downloadedAt": "2026-12-12T16:14:33.970Z"
+      "downloadedAt": "2026-12-12T21:26:05.590Z"
     }
   ]
 }

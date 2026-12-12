@@ -142,8 +142,8 @@
       "id": "me-metal-forming-virtual-simulation-lab-ii-processes__7",
       "name": "Riveting Processes",
       "url": "https://msvs2-dei.vlabs.ac.in/exp/riveting-processes/",
-      "extractedTitle": "Riveting Processes",
-      "aim": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Reverting Processes Riveting is a popular method of fastening and joining because of its simplicity, dependability and low cost. Dissimilar metals and assemblies having a number of parts with non-uniform thickness can readily be fastened. These joints are made in location where they either do not increase weight of the work at all (over the weight of an integral work) or increase it negligibly. Structures in which riveted joints are used may be grouped as: (a) where strength and rigidity are chief requirements, eg, coal bunkers, low pressure liquid containers, ship h",
+      "extractedTitle": "Reverting Processes",
+      "aim": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Reverting Processes Aim of the experiment To study the riveting process used for joining components and to understand its applications, advantages, and possible failure modes in riveted joints.",
       "theory": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Reverting Processes Riveting is a popular method of fastening and joining because of its simplicity, dependability and low cost. Dissimilar metals and assemblies having a number of parts with non-uniform thickness can readily be fastened. These joints are made in location where they either do not increase weight of the work at all (over the weight of an integral work) or increase it negligibly. Structures in which riveted joints are used may be grouped as: (a) where strength and rigidity are chief requirements, eg, coal bunkers, low pressure liquid containers, ship hulls; (b) where strength, rigidity, as well as security against leakage should be considered, eg, boiler drains, pressure vessels, high pressure liquid containers and gas tanks; and (c) where the joint must resist given outside loads and have sufficient rigidity, eg, bridges, buildings, cranes, and machine frames. Compared with screwed or bolted joints, riveting requires no additional work or supplementary parts, such as, lock washers, and supplementary nuts. Compared with welded joints, riveting makes possible consistently uniform results without resort to X-ray or other methods of inspection. There are several types of rivets, and some may be solid or hollow; blind rivets are inserted from one side only. Installing a rivet basically consists of placing the rivet in the hole and deforming the end of its shank by upsetting. The operation may be performed by hands or by mechanical means, including the use of robots. Riveting may be done either in room temperature or hot, using special tools, or by using explosives in the cavity of the",
       "procedure": [
         "Identify the plates or components to be joined and ensure that their contact surfaces are clean and free from oil, rust, or dust.",
@@ -157,9 +157,9 @@
         "Inspect the riveted joint visually for proper head formation, tightness, and alignment.",
         "Record observations regarding the quality of the joint and note any visible defects."
       ],
-      "simulationUrl": "https://msvs2-dei.vlabs.ac.in/exp/riveting-processes/simulation/index.html",
-      "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Reverting Processes Riveting is a popular method of fastening and joining because of its simplicity, dependability and low cost. Dissimilar metals and assemblies having a number of parts with non-uniform thickness can readily be fastened. These joints are made in location where they either do not increase weight of the work at all (over the weight of an integral work) or increase it negligibly. Structures in which riveted joints are used may be grouped as: (a) where strength and rigidity are chief requirements, eg, coal bunkers, low pressure liquid containers, ship h",
-      "downloadedAt": "2026-12-12T16:15:29.583Z"
+      "simulationUrl": "https://msvs2-dei.vlabs.ac.in/",
+      "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Reverting Processes Aim of the experiment To study the riveting process used for joining components and to understand its applications, advantages, and possible failure modes in riveted joints.",
+      "downloadedAt": "2026-12-12T21:20:00.507Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-ii-processes__8",
@@ -210,7 +210,7 @@
       "name": "Preformed Defects",
       "url": "https://msvs2-dei.vlabs.ac.in/exp/preformed-defects/",
       "extractedTitle": "Preformed Defects",
-      "aim": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Preformed Defects The upsetting process is a metal forming operation in which the diameter of a workpiece is increased by compressing its length. It is one of the most widely used forging processes, particularly for mass production of components such as engine valves, bolts, screws, couplings, and fasteners. Upset forging is generally performed using high-speed crank presses, although vertical crank presses and hydraulic presses are also used. These machines are commonly arranged horizontally to enable rapid transfer of workpieces between stations. Upsetting Machines",
+      "aim": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Preformed Defects Aim of the experiment To study the upsetting process and analyze pre-formed defects arising due to improper design, process parameters, and billet conditions.",
       "theory": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Preformed Defects The upsetting process is a metal forming operation in which the diameter of a workpiece is increased by compressing its length. It is one of the most widely used forging processes, particularly for mass production of components such as engine valves, bolts, screws, couplings, and fasteners. Upset forging is generally performed using high-speed crank presses, although vertical crank presses and hydraulic presses are also used. These machines are commonly arranged horizontally to enable rapid transfer of workpieces between stations. Upsetting Machines and Operation The initial workpiece is usually a wire or rod, although bars up to 25 cm in diameter can also be processed using heavy-duty machines with capacities exceeding 1000 tons. Standard upsetting machines employ split dies containing multiple cavities. These dies open to allow the workpiece to move from one cavity to the next and then close while a heading tool or ram moves longitudinally to upset the material into the cavity. Design Rules for Upset Forging The following rules must be followed to avoid defects during upsetting: The unsupported length of metal that can be upset in one blow without buckling should not exceed three times the diameter of the bar. Lengths greater than three times the diameter may be upset successfully if the upset diameter does not exceed 1.5 times the original diameter. If the stock length exceeds three times the diameter and the cavity diameter is not more than 1.5 times the bar diameter, the unsupported length beyond the die face must not exceed the bar diameter. Pre-formed Defects Pre-formed",
       "procedure": [
         "Study the basic principle of the upsetting process and its applications in forging.",
@@ -224,9 +224,9 @@
         "Analyze the role of pre-form quality in causing hidden or coincidental defects.",
         "Record observations and suggest corrective measures to minimize pre-formed defects."
       ],
-      "simulationUrl": "https://msvs2-dei.vlabs.ac.in/exp/preformed-defects/simulation/index.html",
-      "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Preformed Defects The upsetting process is a metal forming operation in which the diameter of a workpiece is increased by compressing its length. It is one of the most widely used forging processes, particularly for mass production of components such as engine valves, bolts, screws, couplings, and fasteners. Upset forging is generally performed using high-speed crank presses, although vertical crank presses and hydraulic presses are also used. These machines are commonly arranged horizontally to enable rapid transfer of workpieces between stations. Upsetting Machines",
-      "downloadedAt": "2026-12-12T16:15:29.641Z"
+      "simulationUrl": "https://msvs2-dei.vlabs.ac.in/",
+      "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Processes) - II Preformed Defects Aim of the experiment To study the upsetting process and analyze pre-formed defects arising due to improper design, process parameters, and billet conditions.",
+      "downloadedAt": "2026-12-12T21:20:01.240Z"
     }
   ]
 }

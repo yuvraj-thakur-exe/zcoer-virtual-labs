@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://dm1-iiith.vlabs.ac.in/exp/hasse-diagram/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - I Partial Order and Hasse Diagram To understand definitions of partially ordered relation. To be familiar with commonly occuring partial orders. To understand the Hasse Diagram for a parial order.",
-      "downloadedAt": "2026-12-12T16:14:54.630Z"
+      "downloadedAt": "2026-12-12T21:26:11.727Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-i-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://dm1-iiith.vlabs.ac.in/exp/equivalence-relation/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - I Equivalence Relation To understand definitions & properties of equivalence relations and equivalence classes. To make student recognize equivalence relation To understand the equivalence relation involved by viewing a string representation of a necklace with black and white beads. x",
-      "downloadedAt": "2026-12-12T16:14:54.564Z"
+      "downloadedAt": "2026-12-12T21:26:11.802Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-i-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://dm1-iiith.vlabs.ac.in/exp/diagonalization/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - I Diagonalization Learn what it means for a set to be countable or uncountable. See how to use diagonalization to show that some sets (like real numbers or infinite binary strings) cannot be listed or matched one-to-one with natural numbers. Practice constructing a diagonal string that is guaranteed to be different from every string in a given list.",
-      "downloadedAt": "2026-12-12T16:14:56.092Z"
+      "downloadedAt": "2026-12-12T21:26:11.692Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-i-new__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://dm1-iiith.vlabs.ac.in/exp/pascals-triangle/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - I Binomial coefficients and Pascal's triangle Understand Pascal's Triangle : Learn how this mathematical marvel is constructed and discover the patterns within it Master Binomial Coefficients : Grasp the concept of C(n,k) - the number of ways to choose k items from n items Apply the Binomial Formula : Use the mathematical formula C(n,k) = n! / (k! × (n-k)!) to calculate coefficients Recognize Pascal's Property : Understand how each number in Pascal's Triangle is the sum of the two numbers above it: C(n,k) = C(n-1,k-1) + C(n-1,k) Connect Theory to Practice : Bridge the gap between mathema",
-      "downloadedAt": "2026-12-12T16:14:54.623Z"
+      "downloadedAt": "2026-12-12T21:26:12.427Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-i-new__5",
@@ -110,10 +110,23 @@
       "extractedTitle": "Propositional Logic: Syntax and Inference",
       "aim": "Computer Science and Engineering Discrete Mathematics - I Propositional Logic: Syntax and Inference Formally introduce compound propositions : Learn how atomic propositions combine using logical connectives (∧, ∨, →, ↔, ¬) to form complex logical statements Study logical inferences : Understand how conclusions can be systematically derived from given premises using formal reasoning methods Master axioms and derivations : Familiarize students with the foundational concepts of formal logic systems and step-by-step proof construction Apply inference rules : Learn and practice essential inference rules such as Modus Ponens , Modus Tollens , and Hypothetical Syllogism in practical problem-solving scenarios Explore logical equivalence : Understand when different logical expressions represent the same truth conditions and how to verify equivalen",
       "theory": "Computer Science and Engineering Discrete Mathematics - I Propositional Logic: Syntax and Inference Introduction: The Language of Logic Welcome to the fascinating world of propositional logic, where we transform everyday reasoning into precise mathematical statements! Just as we use grammar rules to construct meaningful sentences in English, propositional logic provides us with formal rules to construct and analyze logical arguments. Think of propositional logic as the DNA of reasoning. Every complex argument, from philosophical debates to computer algorithms, can be broken down into these fundamental logical building blocks. This system was first developed by ancient Greek philosophers and has remained virtually unchanged for over 2000 years—a testament to its power and elegance. What Are Propositions? A proposition is simply a statement that is either true or false—no middle ground allowed! Consider these examples: Valid Propositions: \"The sky is blue\" (True) \"2 + 2 = 5\" (False) \"It will rain tomorrow\" (Either true or false, but not both) \"All cats are mammals\" (True) NOT Propositions: \"Hello there!\" (A greeting, not true or false) \"What time is it?\" (A question) \"Please close the door\" (A command) \"x + 5 = 10\" (Contains a variable; truth depends on the value of x) The beauty of propositional logic lies in its ability to combine simple propositions into complex ones, just like combining LEGO blocks to build elaborate structures. The Building Blocks: Atomic and Compound Propositions Atomic Propositions: The Simplest Form An atomic proposition is like a fundamental particle in physics—it cannot be broken down into simpler logical components. We represent these using",
-      "procedure": [],
+      "procedure": [
+        "¬ (Negation): \"NOT\" - reverses the truth value",
+        "∧ (Conjunction): \"AND\" - true only when both parts are true",
+        "∨ (Disjunction): \"OR\" - true when at least one part is true",
+        "→ (Implication): \"IF...THEN\" - the foundation of logical reasoning",
+        "↔ (Equivalence): \"IF AND ONLY IF\" - true when both sides have the same truth value",
+        "⊥ (Contradiction): represents a false statement",
+        "Modus Ponens (MP) : From \"If P then Q\" and \"P\", conclude \"Q\"",
+        "Modus Tollens (MT) : From \"If P then Q\" and \"not Q\", conclude \"not P\"",
+        "Hypothetical Syllogism (HS) : From \"If P then Q\" and \"If Q then R\", conclude \"If P then R\"",
+        "Conjunction Introduction : From \"P\" and \"Q\", conclude \"P and Q\"",
+        "Conjunction Elimination : From \"P and Q\", conclude \"P\" (or \"Q\")",
+        "Disjunctive Syllogism : From \"P or Q\" and \"not P\", conclude \"Q\""
+      ],
       "simulationUrl": "https://dm1-iiith.vlabs.ac.in/exp/syntax-inference/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - I Propositional Logic: Syntax and Inference Formally introduce compound propositions : Learn how atomic propositions combine using logical connectives (∧, ∨, →, ↔, ¬) to form complex logical statements Study logical inferences : Understand how conclusions can be systematically derived from given premises using formal reasoning methods Master axioms and derivations : Familiarize students with the foundational concepts of formal logic systems and step-by-step proof construction Apply inference rules : Learn and practice essential inference rules such as Modus Ponens , Modus Tollens , and H",
-      "downloadedAt": "2026-12-12T16:14:55.924Z"
+      "downloadedAt": "2026-12-12T21:19:46.056Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-i-new__6",
@@ -138,7 +151,7 @@
       ],
       "simulationUrl": "https://dm1-iiith.vlabs.ac.in/exp/semantics-satisfiability/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - I Propositional Logic: Semantics & Satisfiablity Understanding Truth Table Construction and Evaluation : To enable students to systematically construct and evaluate truth tables for propositional logic formulas using fundamental operators (∧, ∨, ¬, →). Mastering Satisfiability Analysis : To teach students how to classify formulas as satisfiable, unsatisfiable, valid, or contingent through truth table analysis. Developing Logical Reasoning Skills : To strengthen analytical thinking through progressive challenges from simple two-variable to complex four-variable formulas. Applying Semantic",
-      "downloadedAt": "2026-12-12T16:14:54.784Z"
+      "downloadedAt": "2026-12-12T21:26:12.708Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-i-new__7",
@@ -163,7 +176,7 @@
       ],
       "simulationUrl": "https://dm1-iiith.vlabs.ac.in/exp/recursion/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - I Understand the fundamental concept of recursion and how functions can elegantly solve problems by calling themselves. Dive into commonly occurring recursion challenges that appear in programming and mathematics. Experience hands-on problem-solving with the ancient puzzle, Tower of Hanoi, that showcases recursive strategy in action.",
-      "downloadedAt": "2026-12-12T16:14:54.239Z"
+      "downloadedAt": "2026-12-12T21:26:11.635Z"
     }
   ]
 }

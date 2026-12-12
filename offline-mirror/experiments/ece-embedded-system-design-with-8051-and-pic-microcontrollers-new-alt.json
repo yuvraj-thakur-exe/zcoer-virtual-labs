@@ -10,23 +10,10 @@
       "extractedTitle": "Programming for delay generation and effect of CPU clock",
       "aim": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Programming for delay generation and effect of CPU clock To study the effect of CPU clock on Microcontrollers Operations To investigate the impact of varying the clock speed of a PIC18 series microcontroller on the speed of executing instructions, and to understand how this parameter affects the overall performance of the microcontroller",
       "theory": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Programming for delay generation and effect of CPU clock A microcontroller is a computer in miniature form that is incorporated on a single integrated circuit. It is commonly referred to as a \"system on a chip\". A microcontroller typically contains one or more central processing units (CPUs), memory, and programmable input/output peripherals, as well as a small amount of RAM and program memory. Unlike the microprocessors used in personal computers or other general-purpose applications that are composed of several separate chips, microcontrollers are designed specifically for embedded applications. The PIC18 series microcontroller is a popular microcontroller family that is commonly used in various embedded systems applications due to its low power consumption and ease of programming. The GPIO (General Purpose Input Output) pins of a microcontroller are used to connect external devices such as LEDs, switches, sensors, etc. In this experiment, we will be using a push button switch to control the blinking of an LED connected to a GPIO pin of the PIC18 microcontroller. Overall, this experiment will demonstrate the fundamental concept of clock of a microcontroller and controlling an LED's blinking. This concept can be further extended to understand how the clock is an essential parameter used by microcontroller. A microcontroller is made of several registers. Some used for general purpose, and some are special function registers. For an 8-bit microcontroller, all actions are performed through registers having size of 8 bits. In this experiment, we will use a special kind of SFR",
-      "procedure": [
-        "step 1 : Select clock frequency.",
-        "step 2 : Enter Total Delay(ms) between 1 ms to 1000 ms.",
-        "step 3 : Enter ON Delay and OFF Delay in milliseconds. The Addition of ON Delay and OFF Delay must be same as Total Delay.",
-        "step 4 : Click on \"SUBMIT\" button.",
-        "step 5 : Select Pin.",
-        "step 6 : Select LED Configuration.",
-        "step 7 : Click on \"GENERATE CODE\" button to generate code.",
-        "step 8 : Click on \"COMPILE\" button to compile code.",
-        "step 9 : Click on \"EXECUTE\" button to execute code and goto mimic.",
-        "step 10 : If you want to download code click on \"DOWNLOAD\" button.",
-        "step 11 : The MIMIC will open on left side of screen.",
-        "step 12 : Click on selected pin terminal(red circle) and click on anode terminal(red circle) for connection of the selected pin to anode or vice versa."
-      ],
-      "simulationUrl": "https://esd-coep.vlabs.ac.in/exp/delay-generation-effect/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Programming for delay generation and effect of CPU clock To study the effect of CPU clock on Microcontrollers Operations To investigate the impact of varying the clock speed of a PIC18 series microcontroller on the speed of executing instructions, and to understand how this parameter affects the overall performance of the microcontroller",
-      "downloadedAt": "2026-12-12T07:56:32.707Z"
+      "downloadedAt": "2026-12-12T21:19:37.206Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__2",
@@ -51,7 +38,7 @@
       ],
       "simulationUrl": "https://esd-coep.vlabs.ac.in/exp/io-interfacing-led-switch/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Programming for I/O interfacing (LED and Switch interfacing) Write a program of LED blinking through push button using PIC18 series microcontroller The objective of this experiment is to demonstrate the use of a PIC18 series microcontroller to control the blinking of an LED through a push button switch. The experiment aims to investigate the functionality of the microcontroller's GPIO (General Purpose Input Output) pins and how they can be programmed to control the state of an LED based on the state of a push button switch. By the end of the exp",
-      "downloadedAt": "2026-12-12T07:56:32.261Z"
+      "downloadedAt": "2026-12-12T21:26:00.911Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__3",
@@ -76,7 +63,7 @@
       ],
       "simulationUrl": "https://esd-coep.vlabs.ac.in/exp/on-chip-timers-counters/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Programming with on-chip Timers/Counters Programming with on-chip Timers/Counters To understand the basic concepts of Timer and Counter To study in detail Timer0 of PIC Microcontroller To Study interrupt structure of PIC Microcontroller To use timer interrupt and its related SFR",
-      "downloadedAt": "2026-12-12T07:56:32.237Z"
+      "downloadedAt": "2026-12-12T21:26:01.335Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__4",
@@ -101,7 +88,7 @@
       ],
       "simulationUrl": "https://esd-coep.vlabs.ac.in/exp/on-chip-adc/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Programming with on-chip ADC Programming with on-chip ADC To understand the working of A/D converter. To study the on-chip ADC section of PIC Microcontroller. To interface analog input to PIC Microcontroller",
-      "downloadedAt": "2026-12-12T07:56:32.658Z"
+      "downloadedAt": "2026-12-12T21:26:01.372Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__5",
@@ -126,7 +113,7 @@
       ],
       "simulationUrl": "https://esd-coep.vlabs.ac.in/exp/pwm-generation/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Write a program to control an LED brightness by generating a PWM signal on PIC18 series microcontroller Write a program to control an LED brightness by generating a PWM signal on PIC18 series microcontroller To understand the working of PWM To study the on-chip CCP Module (PWM section) of PIC Microcontroller To interface DC motor, via Driver IC L293D, to PIC Microcontroller Apply the PWM signal to control the speed of DC Motor",
-      "downloadedAt": "2026-12-12T07:56:32.721Z"
+      "downloadedAt": "2026-12-12T21:26:01.191Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__6",
@@ -151,7 +138,7 @@
       ],
       "simulationUrl": "https://esd-iitr.vlabs.ac.in/exp/binary-counter-8051/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Programming a Binary Counter Using 8051 Microcontroller To Program a binary Counter Using 8051 Microcontroller.",
-      "downloadedAt": "2026-12-12T07:56:33.034Z"
+      "downloadedAt": "2026-12-12T21:26:01.228Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__7",
@@ -175,8 +162,18 @@
         "Click on the RESET button to stop the simulation, clear the editor, and reset everything to default."
       ],
       "simulationUrl": "https://esd-iitr.vlabs.ac.in/exp/up-down-counter-8051/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Using Two General Purpose I/O Pins as Control Inputs",
+          "url": "https://esd-iitr.vlabs.ac.in/exp/up-down-counter-8051/simulation/index1/index1.html"
+        },
+        {
+          "title": "Using One Interrupt Pin as a Control Pin",
+          "url": "https://esd-iitr.vlabs.ac.in/exp/up-down-counter-8051/simulation/index2/index2.html"
+        }
+      ],
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Implementation of Up/Down Counter Implementation of Up/Down Counter (a). To Implement an Up/Down Counter Using Two General Purpose I/O Pins as Control Inputs. (b). To Implement an Up/Down Counter Using One Interrupt Pin as a Control Pin.",
-      "downloadedAt": "2026-12-12T07:56:32.512Z"
+      "downloadedAt": "2026-12-12T21:17:08.600Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__8",
@@ -200,7 +197,7 @@
       ],
       "simulationUrl": "https://esd-iitr.vlabs.ac.in/exp/dac-interface-8051/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Digital-to-Analog Converter To Interface a DAC (Digital-to-Analog Converter) with 8051 Microcontroller and Generating a Ramp Waveform.",
-      "downloadedAt": "2026-12-12T07:56:32.352Z"
+      "downloadedAt": "2026-12-12T21:26:01.181Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__9",
@@ -222,7 +219,7 @@
       ],
       "simulationUrl": "https://esd-iitr.vlabs.ac.in/exp/adc-interface-8051/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller Analog-to-Digital Converter To Interface an ADC (Analog-to-Digital Converter) with the 8051 microcontroller and display the digital output on two 7-segment displays.",
-      "downloadedAt": "2026-12-12T07:56:33.091Z"
+      "downloadedAt": "2026-12-12T21:26:01.039Z"
     },
     {
       "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__10",
@@ -247,7 +244,7 @@
       ],
       "simulationUrl": "https://esd-iitr.vlabs.ac.in/exp/pn-sequence-generator-8051/simulation/index.html",
       "summary": "Electronics and Communication Engineering Embedded System Design with 8051 and PIC Microcontroller 8-bit PN Sequence Generator To Implement a 8-bit Pseudo Noise (PN) Sequence Generator based on 8051 microcontroller.",
-      "downloadedAt": "2026-12-12T07:56:32.536Z"
+      "downloadedAt": "2026-12-12T21:26:01.102Z"
     }
   ]
 }

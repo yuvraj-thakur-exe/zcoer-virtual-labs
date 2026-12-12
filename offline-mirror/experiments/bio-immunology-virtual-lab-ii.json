@@ -45,7 +45,7 @@
       "name": "Purification of IgG Antibodies with Ammonium Sulphate",
       "url": "https://ivl2-au.vlabs.ac.in/exp/ammonium-sulphate/",
       "extractedTitle": "Purification of IgG Antibodies with Ammonium Sulphate",
-      "aim": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Purification of IgG Antibodies with Ammonium Sulphate The diversity of the antibody-antigen interaction and our ability to manipulate the characteristics of this interaction has created many uses for antibodies and antibody fragments, both for immunochemical techniques within general research and for therapeutic and diagnostic applications. Ascites are intraperitoneal fluid from mice with peritoneal tumors that has been induced by injecting single cloned hybridoma cells. In mouse peritoneum, hybridoma cells grow to high densities and secrete antibodies of interest. Ammonium su",
+      "aim": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Purification of IgG Antibodies with Ammonium Sulphate To demonstrate the purification protocols of antibodies for use in research and diagnostics.",
       "theory": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Purification of IgG Antibodies with Ammonium Sulphate The diversity of the antibody-antigen interaction and our ability to manipulate the characteristics of this interaction has created many uses for antibodies and antibody fragments, both for immunochemical techniques within general research and for therapeutic and diagnostic applications. Ascites are intraperitoneal fluid from mice with peritoneal tumors that has been induced by injecting single cloned hybridoma cells. In mouse peritoneum, hybridoma cells grow to high densities and secrete antibodies of interest. Ammonium sulfate precipitation is a method used to purify antibodies by altering their solubility from ascites ,serum or hybridoma supernatant. It is a specific case of a more general technique known as salting out. To precipitate a dissolved protein, it is necessary to reduce the number of hydrogen bonds between solvent and the proteins. Addition of high concentration of salts removes water molecule from proteins thus decreasing the number of hydrogen bonds and increasing the tendency of protein to precipitate. ‘Salting out’ of polypeptides occur at high salt concentration where the salt competes with the polar side chains of the protein for pairing with the water molecules and where the salt reduces the effective volume of solvent. The solubility of proteins varies according to the ionic strength of the solution, and hence according to the salt concentration. Two distinct effects are observed: at low salt concentrations, the solubility of the protein increases with increasing salt concentration (i.e. increasing ionic strength), an effect",
       "procedure": [
         "Saturated ammonium sulfate",
@@ -61,9 +61,9 @@
         "Transfer the sample to a centrifuge tube and centrifuge filtered ascites 30 min at 20,000 × g (13,000 rpm in SS-34 rotor) either 4°C or room temperature.",
         "Decant the supernatant by pipetting out with a Pasteur pipette into a 25 ml beaker."
       ],
-      "simulationUrl": "https://ivl2-au.vlabs.ac.in/exp/ammonium-sulphate/simulation/index.html",
-      "summary": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Purification of IgG Antibodies with Ammonium Sulphate The diversity of the antibody-antigen interaction and our ability to manipulate the characteristics of this interaction has created many uses for antibodies and antibody fragments, both for immunochemical techniques within general research and for therapeutic and diagnostic applications. Ascites are intraperitoneal fluid from mice with peritoneal tumors that has been induced by injecting single cloned hybridoma cells. In mouse peritoneum, hybridoma cells grow to high densities and secrete antibodies of interest. Ammonium su",
-      "downloadedAt": "2026-12-12T16:16:23.606Z"
+      "simulationUrl": "https://ivl2-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Purification of IgG Antibodies with Ammonium Sulphate To demonstrate the purification protocols of antibodies for use in research and diagnostics.",
+      "downloadedAt": "2026-12-12T21:20:22.053Z"
     },
     {
       "id": "bio-immunology-virtual-lab-ii__4",
@@ -154,13 +154,26 @@
       "id": "bio-immunology-virtual-lab-ii__10",
       "name": "Fragmentation of IgG using pepsin",
       "url": "https://ivl2-au.vlabs.ac.in/exp/igg-using-pepsin/",
-      "extractedTitle": "Fragmentation of IgG using pepsin",
-      "aim": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Fragmentation of IgG using Pepsin Immunoglobulins (antibodies) are serum proteins produced by B cells as an adaptive component of the immune system. They are typically consisted of four amino acid chains-two heavy chains and two light chains that are covalently bonded by intra- and inter-chain disulfide bridges. IgGs are large immunoglobulins of approximately 150 kDa composed of two identical light chains and two identical heavy chains with sizes 25 kDa and 50 kDa respectively with two antigen binding sites. Antibodies are widely used immunological tool for protein detection a",
+      "extractedTitle": "Fragmentation of IgG using Pepsin",
+      "aim": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Fragmentation of IgG using Pepsin To prepare the fragments of IgG using pepsin digestion.",
       "theory": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Fragmentation of IgG using Pepsin Immunoglobulins (antibodies) are serum proteins produced by B cells as an adaptive component of the immune system. They are typically consisted of four amino acid chains-two heavy chains and two light chains that are covalently bonded by intra- and inter-chain disulfide bridges. IgGs are large immunoglobulins of approximately 150 kDa composed of two identical light chains and two identical heavy chains with sizes 25 kDa and 50 kDa respectively with two antigen binding sites. Antibodies are widely used immunological tool for protein detection and its purification. To study individual parts of antibodies it is better to cleave them into different regions such as Fab, F(ab’)2 and Fc by proteolytic enzymes. It is possible to fragment the Immunoglobulin selectively into fragments which have discrete characteristics. Two widely used immunoglobulin fragments are antigen binding fragments, Fab and class defining fragment, Fc. Pepsin is a non specific endopeptidase which is active only at acidic pH. Pepsin cleaves the antibody to produce divalent F(ab’)2 fragment and small peptides of Fc fragment by cleaving the heavy chains near the hinge regions. The resulting F(ab’)2 fragment is comprised of two Fab units joined by disulfide bonds. The light chains remain intact and attached to the heavy chain. This connected F(ab’)2 fragments can be easily separated to monovalent Fab fragments by mild reduction. Fab fragments can conjugated directly through their sulfhydryl groups to detectable labels and ensuring that the active binding sites remains unhindered and active. After",
-      "procedure": [],
-      "simulationUrl": "https://ivl2-au.vlabs.ac.in/exp/igg-using-pepsin/simulation/index.html",
-      "summary": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Fragmentation of IgG using Pepsin Immunoglobulins (antibodies) are serum proteins produced by B cells as an adaptive component of the immune system. They are typically consisted of four amino acid chains-two heavy chains and two light chains that are covalently bonded by intra- and inter-chain disulfide bridges. IgGs are large immunoglobulins of approximately 150 kDa composed of two identical light chains and two identical heavy chains with sizes 25 kDa and 50 kDa respectively with two antigen binding sites. Antibodies are widely used immunological tool for protein detection a",
-      "downloadedAt": "2026-12-12T16:16:23.791Z"
+      "procedure": [
+        "Chromatographic column",
+        "Magnetic stirrer",
+        "Pasteur pipette",
+        "Gel filtration column",
+        "Spectrophotometer",
+        "0.1M sodium acetate buffer",
+        "Sephacryl S-200",
+        "Take 10ml of PBS buffer in a 15ml screw capped tube.",
+        "Weigh out 0.2g of antibody and added to the tube.",
+        "Mix the contents in the tube by proper shaking.",
+        "Dialyzed the IgG antibody against 0.1M sodium acetate buffer for 3 hours.",
+        "After dialysis, adjust the pH of the dialyzed antibody to 4.5 from 8.00 by adding acetic acid."
+      ],
+      "simulationUrl": "https://ivl2-au.vlabs.ac.in/",
+      "summary": "Biotechnology and Biomedical Engineering Immunology Virtual Lab II Fragmentation of IgG using Pepsin To prepare the fragments of IgG using pepsin digestion.",
+      "downloadedAt": "2026-12-12T21:20:22.006Z"
     }
   ]
 }

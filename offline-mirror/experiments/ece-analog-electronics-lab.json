@@ -11,81 +11,111 @@
       "aim": "Electronics and Communication Engineering Analog Electronics Log and Antilog amplifiers. To study log and antilog amplifier.",
       "theory": "Electronics and Communication Engineering Analog Electronics Log and Antilog amplifiers. Introduction The electronic circuits which can perform the mathematical operations such as logarithm and anti-logarithm with an amplification are called as Logarithmic and Anti-Logarithmic amplifiers respectively. The applications for log/anti-log amplifiers include signal compression and process control. 1) Log Amplifier A logarithmic amplifier is an electronic circuit that produces an output that is proportional to the logarithm of the applied input. An op-amp based logarithmic amplifier produces a voltage at the output, which is proportional to the logarithm of the voltage applied to the resistor connected to its inverting terminal. The circuit diagram of op-amp based logarithmic amplifier is shown in figure 1. Fig 1: Op-amp based Logarithmic Amplifier In the above circuit, the non-inverting input terminal of the op-amp is connected to ground. That means zero volts is applied at the non-inverting input terminal of the op-amp. The nodal equation at the inverting input is as follows 0 - V i /R 1 + I f = 0 ..........(1) from the equation 1,the feedback current is I f = V i /R 1 When the diode is forward biased, the current flowing through the diode is I f = I s 𝑒 (V f /nV T ) ..........(2) I s is the saturation current of the diode, V f is the voltage drop across diode, when it is in forward bias, V T is the diode's thermal equivalent voltage. The KVL equation around the feedback loop of the op amp will be 0 - V f - V 0 = 0 Substituting the value of V f in Equation 2, we get I f = I s 𝑒 (-V 0 /nV T ) ..........(3) V i /R 1 = I s 𝑒 (-V 0 /nV T ) V i /R i I s = 𝑒 (-V 0 /nV T )",
       "procedure": [],
-      "simulationUrl": "",
+      "simulationUrl": "https://ae-iitr.vlabs.ac.in/exp/log-antilog-amplifier/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Log Amplifier",
+          "url": "https://ae-iitr.vlabs.ac.in/exp/log-antilog-amplifier/simulation/log/simulate.html"
+        },
+        {
+          "title": "Anti-log Amplifier",
+          "url": "https://ae-iitr.vlabs.ac.in/exp/log-antilog-amplifier/simulation/antilog/simulate.html"
+        }
+      ],
       "summary": "Electronics and Communication Engineering Analog Electronics Log and Antilog amplifiers. To study log and antilog amplifier.",
-      "downloadedAt": "2026-12-12T16:13:48.159Z"
+      "downloadedAt": "2026-12-12T21:16:59.501Z"
     },
     {
       "id": "ece-analog-electronics-lab__2",
       "name": "Voltage comparator",
       "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-comparator/",
-      "extractedTitle": "Voltage comparator",
-      "aim": "Electronics and Communication Engineering Analog Electronics Voltage Comparator. Introduction A comparator as its name implies, compares a signal voltage on one input of an op-amp with a known voltage called a reference voltage on the other input. Comparators are used in circuits such as digital interfacing, schmitt trigger, discriminator voltage level detector and oscillators. A comparator circuit is basically an operational amplifier without feedback, that is, the op-amp is used in its open-loop configuration, and when the input voltage, V in exceeds a preset reference voltage, V ref , the output changes state. Due to the very high open-loo",
+      "extractedTitle": "Voltage Comparator.",
+      "aim": "Electronics and Communication Engineering Analog Electronics Voltage Comparator. To study the voltage comparator.",
       "theory": "Electronics and Communication Engineering Analog Electronics Voltage Comparator. Introduction A comparator as its name implies, compares a signal voltage on one input of an op-amp with a known voltage called a reference voltage on the other input. Comparators are used in circuits such as digital interfacing, schmitt trigger, discriminator voltage level detector and oscillators. A comparator circuit is basically an operational amplifier without feedback, that is, the op-amp is used in its open-loop configuration, and when the input voltage, V in exceeds a preset reference voltage, V ref , the output changes state. Due to the very high open-loop gain of the operational amplifier, using it with positive feedback or even with no feedback at all causes the output to saturate to its supply rail producing one of two distinct output voltages depending on the relative values of its two inputs. Non-Inverting Comparator A fixed reference voltage V ref of 1 V is applied to the inverting input and time varying signal voltage V in is applied to the non-inverting input as shown in figure 1. When V in is less than V ref the output voltage V 0 = –V sat , and when V in is greater than V ref , then V 0 = +V sat . Thus the V 0 changes from one saturation level to another. Fig 1: Non-Inverting Comparator The diodes D 1 and D 2 protect the op-amp from damage due to the excessive input voltage V in . Because of these diodes, the difference input voltage V id of the op-amp diodes are called clamp diodes. The resistance R in series with V in is used to limit the current through D 1 and D 2 . To reduce offset problems, a resistance R comp = R is connected between the inverting input and V ref .",
       "procedure": [],
       "simulationUrl": "https://ae-iitr.vlabs.ac.in/exp/voltage-comparator/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog Electronics Voltage Comparator. Introduction A comparator as its name implies, compares a signal voltage on one input of an op-amp with a known voltage called a reference voltage on the other input. Comparators are used in circuits such as digital interfacing, schmitt trigger, discriminator voltage level detector and oscillators. A comparator circuit is basically an operational amplifier without feedback, that is, the op-amp is used in its open-loop configuration, and when the input voltage, V in exceeds a preset reference voltage, V ref , the output changes state. Due to the very high open-loo",
-      "downloadedAt": "2026-12-12T16:13:49.641Z"
+      "subSimulations": [
+        {
+          "title": "Inverting Comparator",
+          "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-comparator/simulation/inv/simulate.html"
+        },
+        {
+          "title": "Non-inverting Comparator",
+          "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-comparator/simulation/ninv/simulate.html"
+        }
+      ],
+      "summary": "Electronics and Communication Engineering Analog Electronics Voltage Comparator. To study the voltage comparator.",
+      "downloadedAt": "2026-12-12T21:16:59.097Z"
     },
     {
       "id": "ece-analog-electronics-lab__3",
       "name": "Wien bridge oscillator using operational amplifier",
       "url": "https://ae-iitr.vlabs.ac.in/exp/wein-bridge-oscillator/",
-      "extractedTitle": "Wien bridge oscillator using operational amplifier",
-      "aim": "Electronics and Communication Engineering Analog Electronics Wien bridge oscillator using operational amplifier. Introduction Wein Bridge Oscillator is an electronic device that generates sine waves. In the year 1891, Max Wein developed a bridge circuit to measure the impedances. William R.Hewlett designed the Wein-Bridge Oscillator using the Wein bridge circuit and the differential amplifier. Here the Wein bridge is connected in a positive feedback loop between the amplifier output and differential inputs. This can also be viewed as a band-pass filter that provides positive feedback connected to a positive gain amplifier. The bridge circuit ",
+      "extractedTitle": "Wien bridge oscillator using operational amplifier.",
+      "aim": "Electronics and Communication Engineering Analog Electronics Wien bridge oscillator using operational amplifier. To analyse Wein bridge oscillator using operational Amplifier.",
       "theory": "Electronics and Communication Engineering Analog Electronics Wien bridge oscillator using operational amplifier. Introduction Wein Bridge Oscillator is an electronic device that generates sine waves. In the year 1891, Max Wein developed a bridge circuit to measure the impedances. William R.Hewlett designed the Wein-Bridge Oscillator using the Wein bridge circuit and the differential amplifier. Here the Wein bridge is connected in a positive feedback loop between the amplifier output and differential inputs. This can also be viewed as a band-pass filter that provides positive feedback connected to a positive gain amplifier. The bridge circuit is composed of four resistors and two capacitors. The bridge is balanced at the oscillating frequency and has a very low transfer ratio. Circuit Diagram of Wein Bridge Oscillator Wein Bridge Oscillator is a two-staged RC coupled amplifier circuit. It has a feedback loop with a series R1C1 circuit, also known as a High-pass Filter circuit, connected to a parallel R2C2 circuit, also known as a Low-pass Filter circuit. This connection forms a selective second-order frequency-dependent Band-pass filter. This filter has a high Q- factor at a selected frequency. The component values of both the RC circuits are the same. At the resonant frequency, the phase shift of the signal will be 0 and the circuit will have good stability and low distortions. Besides RC circuits the other two arms of the Weinbridge consist of two more resistors R3, R4. Below is the circuit diagram of a Wein bridge oscillator using OP-Amp. Fig. 1 Wein bridge oscillator using op-amp When higher frequencies are applied, the reactance of the capacitors connected in the",
       "procedure": [],
       "simulationUrl": "https://ae-iitr.vlabs.ac.in/exp/wein-bridge-oscillator/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog Electronics Wien bridge oscillator using operational amplifier. Introduction Wein Bridge Oscillator is an electronic device that generates sine waves. In the year 1891, Max Wein developed a bridge circuit to measure the impedances. William R.Hewlett designed the Wein-Bridge Oscillator using the Wein bridge circuit and the differential amplifier. Here the Wein bridge is connected in a positive feedback loop between the amplifier output and differential inputs. This can also be viewed as a band-pass filter that provides positive feedback connected to a positive gain amplifier. The bridge circuit ",
-      "downloadedAt": "2026-12-12T16:13:51.211Z"
+      "summary": "Electronics and Communication Engineering Analog Electronics Wien bridge oscillator using operational amplifier. To analyse Wein bridge oscillator using operational Amplifier.",
+      "downloadedAt": "2026-12-12T21:25:58.718Z"
     },
     {
       "id": "ece-analog-electronics-lab__4",
       "name": "Voltage regulator using operational amplifier to produce output of 12V with maximum load current of 50mA",
       "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-regulator/",
-      "extractedTitle": "Voltage regulator using operational amplifier to produce output of 12V with maximum load current of 50mA",
-      "aim": "",
-      "theory": "",
+      "extractedTitle": "Voltage regulator using operational amplifier.",
+      "aim": "Electronics and Communication Engineering Analog Electronics Voltage regulator using operational amplifier. To study Voltage regulator using operational amplifier to produce output of 12V with maximum load current of 50mA.",
+      "theory": "Electronics and Communication Engineering Analog Electronics Voltage regulator using operational amplifier. Introduction A voltage regulator is an integrated circuit (IC) that provides a constant fixed output voltage regardless of a change in the load or input voltage. It can do this many ways depending on the topology of the circuit within, but for the purpose of keeping this project basic, we will mainly focus on the linear regulator. A linear voltage regulator works by automatically adjusting the resistance via a feedback loop, accounting for changes in both load and input, all while keeping the output voltage constant. Electronic voltage regulators utilize solid-state semiconductor devices to smooth out variations in the flow of current. In most cases, they operate as variable resistances; that is, resistance decreases when the electrical load is heavy and increases when the load is lighter. A voltage regulator circuit using an op amp, emitter follower transistor and Zener diode. These types of circuits provide better load regulation than a simple Zener diode and resistor alone. In addition, if you make R1 a variable resistor, then the output voltage could be varied for a large range of voltages. For this op amp circuit, we use the operational amplifier as a comparator and the two voltage levels that we are comparing are the regulated input reference, and final output. We should also remember that we use potential dividers (PD) to get a sample of the input and output voltages. As you can see, the input side consists of a Zener diode and resistor, and this arrangement is the same if you were to have a simple Zener diode regulator circuit. The regulated output from the",
       "procedure": [],
       "simulationUrl": "https://ae-iitr.vlabs.ac.in/exp/voltage-regulator/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:13:51.209Z"
+      "summary": "Electronics and Communication Engineering Analog Electronics Voltage regulator using operational amplifier. To study Voltage regulator using operational amplifier to produce output of 12V with maximum load current of 50mA.",
+      "downloadedAt": "2026-12-12T21:25:58.154Z"
     },
     {
       "id": "ece-analog-electronics-lab__5",
       "name": "Voltage to current converters",
       "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-current-converter/",
-      "extractedTitle": "Voltage to current converters",
-      "aim": "Electronics and Communication Engineering Analog Electronics Voltage to Current Converter. Introduction A voltage to current converter (also known as a V to I converter) is an electronic circuit that takes current as the input and produces voltage as the output. Well for instrumentation cicuits when creating an analog representation of certain physical quantities (weight, pressure, motion etc), DC current is preferred. This is because DC current signals will be constant throughout the circuit in series from the source to the load. The current sensing instruments also have the advantage of less noise. So, sometimes it is essential to create cu",
+      "extractedTitle": "Voltage to Current Converter.",
+      "aim": "Electronics and Communication Engineering Analog Electronics Voltage to Current Converter. To study the voltage to current converters.",
       "theory": "Electronics and Communication Engineering Analog Electronics Voltage to Current Converter. Introduction A voltage to current converter (also known as a V to I converter) is an electronic circuit that takes current as the input and produces voltage as the output. Well for instrumentation cicuits when creating an analog representation of certain physical quantities (weight, pressure, motion etc), DC current is preferred. This is because DC current signals will be constant throughout the circuit in series from the source to the load. The current sensing instruments also have the advantage of less noise. So, sometimes it is essential to create current which is corresponding or proportional to a definite voltage. For this purpose Voltage to Current Converters (also known as V to I converters) are used. It can simply change the carrier of electrical data from voltage to current. Voltage to Current Converter Using Op-Amp An op-amp is implemented to simply convert the voltage signal to corresponding current signal. The Op-amp used for this purpose is IC LM741. This Op-amp is designed to hold the precise amount of current by applying the voltage which is essential to sustain that current through out the circuit. They are of two types that are explained in detail below. Floating Load Voltage to Current Converter As the name indicates, the load resistor is floating in this converter circuit. That is, the resistor R L is not linked to ground. The voltage V IN which is the input voltage is given to the non-inverting input terminal. The inverting input terminal is driven by the feedback voltage which is across the R L resistor. This feedback voltage is determined by the load current",
       "procedure": [],
       "simulationUrl": "https://ae-iitr.vlabs.ac.in/exp/voltage-current-converter/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog Electronics Voltage to Current Converter. Introduction A voltage to current converter (also known as a V to I converter) is an electronic circuit that takes current as the input and produces voltage as the output. Well for instrumentation cicuits when creating an analog representation of certain physical quantities (weight, pressure, motion etc), DC current is preferred. This is because DC current signals will be constant throughout the circuit in series from the source to the load. The current sensing instruments also have the advantage of less noise. So, sometimes it is essential to create cu",
-      "downloadedAt": "2026-12-12T16:13:49.677Z"
+      "summary": "Electronics and Communication Engineering Analog Electronics Voltage to Current Converter. To study the voltage to current converters.",
+      "downloadedAt": "2026-12-12T21:25:58.431Z"
     },
     {
       "id": "ece-analog-electronics-lab__6",
       "name": "Function generator using operational amplifier (sine, triangular & square wave)",
       "url": "https://ae-iitr.vlabs.ac.in/exp/function-generator/",
-      "extractedTitle": "Function generator using operational amplifier (sine, triangular & square wave)",
-      "aim": "Electronics and Communication Engineering Analog Electronics Function generator using operational amplifier (sine, triangular & square wave). Introduction Function Generator is an instrument that can generate common waveforms like triangle, sine, cosine, square, sawtooth, etc., It also provides options for changing the characteristics of the waveforms such as amplitude and frequency. The wave generated is available at the output jack. It can be visualised by connecting it to the CRO.The waveforms of these frequencies may be adjusted from hertz to a hundred kHz. This generator is considered as the most versatile instrument in the electrical an",
+      "extractedTitle": "Function generator using operational amplifier (sine, triangular & square wave).",
+      "aim": "Electronics and Communication Engineering Analog Electronics Function generator using operational amplifier (sine, triangular & square wave). To analyse Function generator using operational amplifier (sine, triangular and square wave).",
       "theory": "Electronics and Communication Engineering Analog Electronics Function generator using operational amplifier (sine, triangular & square wave). Introduction Function Generator is an instrument that can generate common waveforms like triangle, sine, cosine, square, sawtooth, etc., It also provides options for changing the characteristics of the waveforms such as amplitude and frequency. The wave generated is available at the output jack. It can be visualised by connecting it to the CRO.The waveforms of these frequencies may be adjusted from hertz to a hundred kHz. This generator is considered as the most versatile instrument in the electrical and electronics laboratory because the waveforms generated by this generator have applications in different areas. Function Generator Block Diagram The block diagram of function generator contains various components they are frequency control network, constant current supply source 1, constant current supply source 2, integrator, voltage comparator multivibrator, capacitor, a resistance diode shaping circuit, and two output amplifiers. The block diagram of this generator is shown in the below figure. Fig.1 Function Generator Block Diagram The frequencies can be controlled by varying the current magnitude. The two constant-current supplies will change the frequency of the output signal. The output waveforms generated by this generator are sinusoidal, triangular, and square. The frequency range of these waveforms ranges from 0.01 Hz to 100 kHz. The frequency control network controls the frequency on the front panel of this generator, and there is a knob called frequency control. The frequency of the o/p waveforms can be changed by using",
       "procedure": [],
       "simulationUrl": "https://ae-iitr.vlabs.ac.in/exp/function-generator/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog Electronics Function generator using operational amplifier (sine, triangular & square wave). Introduction Function Generator is an instrument that can generate common waveforms like triangle, sine, cosine, square, sawtooth, etc., It also provides options for changing the characteristics of the waveforms such as amplitude and frequency. The wave generated is available at the output jack. It can be visualised by connecting it to the CRO.The waveforms of these frequencies may be adjusted from hertz to a hundred kHz. This generator is considered as the most versatile instrument in the electrical an",
-      "downloadedAt": "2026-12-12T16:13:52.777Z"
+      "summary": "Electronics and Communication Engineering Analog Electronics Function generator using operational amplifier (sine, triangular & square wave). To analyse Function generator using operational amplifier (sine, triangular and square wave).",
+      "downloadedAt": "2026-12-12T21:25:59.725Z"
     },
     {
       "id": "ece-analog-electronics-lab__7",
       "name": "Astable and monostable multivibrator using IC 555",
       "url": "https://ae-iitr.vlabs.ac.in/exp/astable-monostable-multivibrator/",
-      "extractedTitle": "Astable and monostable multivibrator using IC 555",
-      "aim": "Electronics and Communication Engineering Analog Electronics Astable and monostable multivibrator using IC 555. Introduction A multivibrator is a one type of electronic circuit, that is used to implement a two state system like flip-flops, timers and oscillators. Multivibrators are categorized by two amplifying devices like electron tubes, transistors and other devices like capacitors and cross coupled by resistors. Multivibrators are classified into three types based on the circuit operation, namely Astable multivibrators, Bistable multivibrators and Monostable multivibrators. The astable multivibrator is not stable and it repeatedly switche",
+      "extractedTitle": "Astable and monostable multivibrator using IC 555.",
+      "aim": "Electronics and Communication Engineering Analog Electronics Astable and monostable multivibrator using IC 555. To study astable and monostable multivibrator using IC 555.",
       "theory": "Electronics and Communication Engineering Analog Electronics Astable and monostable multivibrator using IC 555. Introduction A multivibrator is a one type of electronic circuit, that is used to implement a two state system like flip-flops, timers and oscillators. Multivibrators are categorized by two amplifying devices like electron tubes, transistors and other devices like capacitors and cross coupled by resistors. Multivibrators are classified into three types based on the circuit operation, namely Astable multivibrators, Bistable multivibrators and Monostable multivibrators. The astable multivibrator is not stable and it repeatedly switches from one state to the other. In monostable multivibrator, one state is stable and remaining state is unstable. A trigger pulse is the root to the circuit to enter the unstable state. When the circuit enters into the unstable state, then it will return to the normal state after a fixed time. A bistable mutivibrator circuit is stable that can be changed from one stable to other stable by an external trigger pulse. This multivibrator circuit is also called as flip-flop which can be used to store one bit of data. Monostable Multivibrator Monostable multivibrators have only one stable state that is used to generate a single o/p pulse of a specified width either high or low when an external trigger pulse is applied. This trigger pulse starts a timing cycle, which causes the o/p to change its state at the time of start of timing cycle and continues in the second state which is decided by the time constant of the capacitor C and resistor R until it returns to its original state. It will continue in this state until another i/p signal is",
       "procedure": [],
       "simulationUrl": "https://ae-iitr.vlabs.ac.in/exp/astable-monostable-multivibrator/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog Electronics Astable and monostable multivibrator using IC 555. Introduction A multivibrator is a one type of electronic circuit, that is used to implement a two state system like flip-flops, timers and oscillators. Multivibrators are categorized by two amplifying devices like electron tubes, transistors and other devices like capacitors and cross coupled by resistors. Multivibrators are classified into three types based on the circuit operation, namely Astable multivibrators, Bistable multivibrators and Monostable multivibrators. The astable multivibrator is not stable and it repeatedly switche",
-      "downloadedAt": "2026-12-12T16:13:51.276Z"
+      "subSimulations": [
+        {
+          "title": "Monostable Multivibrator",
+          "url": "https://ae-iitr.vlabs.ac.in/exp/astable-monostable-multivibrator/simulation/mono/simulate.html"
+        },
+        {
+          "title": "Astable Multivibrator",
+          "url": "https://ae-iitr.vlabs.ac.in/exp/astable-monostable-multivibrator/simulation/astable/simulate.html"
+        }
+      ],
+      "summary": "Electronics and Communication Engineering Analog Electronics Astable and monostable multivibrator using IC 555. To study astable and monostable multivibrator using IC 555.",
+      "downloadedAt": "2026-12-12T21:16:59.950Z"
     }
   ]
 }

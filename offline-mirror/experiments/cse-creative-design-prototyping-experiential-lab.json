@@ -10,10 +10,24 @@
       "extractedTitle": "Serial Position Effect",
       "aim": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Serial Position Effect After Performing this Experiment 1.You will experience the serial position effect for recalling items from word and color lists. 2.You will be able to effectively design items within toolbar / menus/ control panel as per the context and use.",
       "theory": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Serial Position Effect Serial Position Effect Have you ever thought about the maximum number of items a drop-down list or a menu in a GUI can have? Can it be as large as 20? What about the sequence of items in such lists or menus? Is there any logic for sequencing menu-items within a list? Does it affect the interaction time? The design of menus or lists in a GUI is governed by principle of serial position effect. The term serial position effect was coined by Hermann Ebbinghaus which refers to the finding that recall accuracy of an item from a list varies as a function of its position within the list. People tend to recall items at the end of list more reliably (the recency effect). Also the first few items are recalled more frequently than the middle items (the primacy effect). Refer to the list below and try to remember the items in the list. Orange Juice It will be observed that you will more reliably recall items in position 1, 2,6 and 7 than those in the position 3,4 and 5. Applications We can make use of the recency and primacy effect in sequencing items in a menu of a GUI or a control panel of a product's interface. The more important or more frequently used items or controls should be placed in the beginning or end of the list. Items less frequently used should be placed in the middle of the list. A list of written words may be more easy to recall than a set of colors or symbols. In case of a list using colors the serial position effect may not be immediately seen. Here recall depends on various properties of color such as brightness, hue and saturation too. Thus a brighter color",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Seven color sets each having three colors (List A) will be displayed on screen first.",
+        "You will get only 8 seconds time to observe these seven sets.",
+        "After 8 seconds new twelve color sets (List B) will be shown on screen.",
+        "You need to recall which color sets from List A are present in this new List B .",
+        "Just click on the relevant color set among twelve sets (List B) which you recall to be present in the first seven sets of colors (List A) .",
+        "The time taken and number of color sets correctly recalled will be displayed to you at the end.",
+        "From the results you will be able to verify whether your recall pattern shows the serial position effect or not."
+      ],
+      "simulationUrl": "https://cpe-iitg.vlabs.ac.in/exp/serial-position-effect/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/serial-position-effect/simulation/serial%20position%20home%20page.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Serial Position Effect After Performing this Experiment 1.You will experience the serial position effect for recalling items from word and color lists. 2.You will be able to effectively design items within toolbar / menus/ control panel as per the context and use.",
-      "downloadedAt": "2026-12-12T16:14:52.078Z"
+      "downloadedAt": "2026-12-12T21:19:42.280Z"
     },
     {
       "id": "cse-creative-design-prototyping-experiential-lab__2",
@@ -21,18 +35,45 @@
       "url": "https://cpe-iitg.vlabs.ac.in/exp/webers-law/",
       "extractedTitle": "Weber's Law",
       "aim": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab After performing this experiment You will know the human ability of distinguishing differences in rectangular shapes. You will know the human ability of distinguishing differences in circular shapes. You will know the human ability of distinguishing differences in color (opacity). You will be able to compute the Weber fraction (K) for various measures mentioned above.",
-      "theory": "",
-      "procedure": [],
-      "simulationUrl": "",
+      "theory": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Understanding human ability of noticing minute differences in shapes, colors, heights etc can help graphic designers in designing better interfaces and interactions. Perceptual ability to make out differences in objects, colors, shapes, texts etc influences the cognition and the interaction efficiency. Can we perceive the difference between a line of 10cm length against a line of 10.05 cm ? Can we perceive the difference in holding a weight of 10.0 kg against a weight of 10.05 kg ? This incremental threshold for detecting the difference in any observed value is an important human factor useful in designing GUIs. For an initial stimulus value I ( say 10 cm ) let the increment threshold for detecting a difference be ΔI ( say 0.05 cm ). Weber's Law ( E. H. Weber, in 1834 ) states that the ratio of ΔI/I is constant for a specific measure. where ΔI = Differential threshold I = Initial stimulus intensity K= Weber fraction Weber’s Law states that the size of the just noticeable difference (jnd) is a constant proportion(K times) of the original stimulus value. It is the minimum amount by which stimulus intensity must be changed in order to produce a noticeable variation in sensory experience. Let two circles filled with same color and intensity be displayed side by side. Suppose the initial color intensity is 100 for both circles. Now let us keep changing the color intensity of any one circle incrementally till the user perceives noticeable change or difference in their intensities. We will stop at this point and record this new color intensity. Let this new value be 110. Thus the differential",
+      "procedure": [
+        "You will see 6 blue coloures rectangualr blocks on the screen.",
+        "Your time will start after you press the 'START' button.",
+        "Observe all blocks minutly and identify the one that expands in breadth after some time",
+        "The moment you observe the difference click on the same block to stop the timer.",
+        "Record the time and % noticed difference or the % area difference.",
+        "Repeat the steps 1-5 and plot the graph between '% area difference' Vs 'number of attempts'",
+        "To repeat the same experiment first reset the timer by pressing the 'RESET' button.",
+        "You will see 6 black colored circles on the screen.",
+        "Your time will start after you press “START” button.",
+        "Observe all circles minutely and identify the one that expands in radius after some time.",
+        "The moment you observe the difference click on the same circle to stop the timer.",
+        "Record the time and the % noticed difference or the % area difference."
+      ],
+      "simulationUrl": "https://cpe-iitg.vlabs.ac.in/exp/webers-law/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "&emsp; Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/webers-law/simulation/weber1_final.html"
+        },
+        {
+          "title": "&emsp; Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/webers-law/simulation/weber2.html"
+        },
+        {
+          "title": "&emsp; Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/webers-law/simulation/weber3.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab After performing this experiment You will know the human ability of distinguishing differences in rectangular shapes. You will know the human ability of distinguishing differences in circular shapes. You will know the human ability of distinguishing differences in color (opacity). You will be able to compute the Weber fraction (K) for various measures mentioned above.",
-      "downloadedAt": "2026-12-12T16:14:51.858Z"
+      "downloadedAt": "2026-12-12T21:19:43.294Z"
     },
     {
       "id": "cse-creative-design-prototyping-experiential-lab__3",
       "name": "Fitts Law",
       "url": "https://cpe-iitg.vlabs.ac.in/exp/fitts-law/",
-      "extractedTitle": "Fitts Law",
-      "aim": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Fitts’s Law - Modeling Target Movement Time in HCI Fitts's law is a model of speed-accuracy tradeoffs used in human–computer interaction and ergonomics. It predicts time required to acquire a target on screen as a function of the distance to the target and the size of the target. Fitts's law is used to model the act of pointing, either by physically touching an object with a hand,finger or virtually or by pointing to an object on a computer monitor using a pointing device. It was proposed by Paul Fitts in 1954. (Reference: http://en.wikipedia.org/wiki/Fitts%27s_l",
+      "extractedTitle": "Fitt's Law",
+      "aim": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab After performing this Experiment You will observe the effect of target distance and target size on the GUI target selection time. You can apply Fitt's Law in designing and placing widgets on computer interface.",
       "theory": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Fitts’s Law - Modeling Target Movement Time in HCI Fitts's law is a model of speed-accuracy tradeoffs used in human–computer interaction and ergonomics. It predicts time required to acquire a target on screen as a function of the distance to the target and the size of the target. Fitts's law is used to model the act of pointing, either by physically touching an object with a hand,finger or virtually or by pointing to an object on a computer monitor using a pointing device. It was proposed by Paul Fitts in 1954. (Reference: http://en.wikipedia.org/wiki/Fitts%27s_law ) Mathematically it can be written as MT = a + b log 2 ( 2A / W ) MT : Movement time (average) taken to complete the movement or point the target. a : Start / Stop time of the device (y intercept) b : Inherent speed of the device (slope of line) W : Width of the target measured along the axis of motion, which corresponds to accuracy A : Distance from the starting point to the center of the target The term log 2 ( 2A / W ) is called the index of difficulty (ID). It describes the difficulty of the motor tasks. 1/b is also called the index of performance (IP) and measures the information capacity of the human motor system. Thus MT= a+b ID = a + ID / IP Physical interpretation and application of Fitts’s Law Big targets at close distance are acquired faster than small targets at long range. Target acquiring difficulty increases by one unit for each doubling of distance and halving of width of target. Fitts's Law can be used to evaluate alternative interaction methods in Graphical User Interface (GUI). It can also be used to predict the",
       "procedure": [
         "Be alert. You will see a circle displayed on the screen.",
@@ -44,8 +85,14 @@
         "Observe the graph carefully and analyse the results."
       ],
       "simulationUrl": "https://cpe-iitg.vlabs.ac.in/exp/fitts-law/simulation/index.html",
-      "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Fitts’s Law - Modeling Target Movement Time in HCI Fitts's law is a model of speed-accuracy tradeoffs used in human–computer interaction and ergonomics. It predicts time required to acquire a target on screen as a function of the distance to the target and the size of the target. Fitts's law is used to model the act of pointing, either by physically touching an object with a hand,finger or virtually or by pointing to an object on a computer monitor using a pointing device. It was proposed by Paul Fitts in 1954. (Reference: http://en.wikipedia.org/wiki/Fitts%27s_l",
-      "downloadedAt": "2026-12-12T16:14:52.030Z"
+      "subSimulations": [
+        {
+          "title": "Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/fitts-law/simulation/test2.html"
+        }
+      ],
+      "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab After performing this Experiment You will observe the effect of target distance and target size on the GUI target selection time. You can apply Fitt's Law in designing and placing widgets on computer interface.",
+      "downloadedAt": "2026-12-12T21:19:41.988Z"
     },
     {
       "id": "cse-creative-design-prototyping-experiential-lab__4",
@@ -54,10 +101,23 @@
       "extractedTitle": "Hick Hyman's Law",
       "aim": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Hick Hyman's Law After performing this experiment You will understand how the reaction time to make a choice of item on computer screen, depends on number of options available at that moment. You can apply Hick’s Law to effectively design, evaluate and test menus of a GUI or a web interface.",
       "theory": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Hick Hyman's Law Hick's Law (for William Edmund Hick) or the Hick–Hyman Law (for Ray Hyman), predicts the time it takes to make a decision in selecting among possible choices. The Hick-Hyman Law measures cognitive information capacity. Given n equally probable choices, the average reaction time T required to choose among them is approximately. T = b.log2(n+1) The reaction time curve is logarithmic because for quick search we divide choices into categories, skipping half of choices at each step instead of considering each choice one-by-one. To find a given command in a randomly ordered menu, scanning each command is essential, requiring linear time, so Hick's law does not apply here. But if list is ordered we can search and select by subdividing strategy that works in logarithmic time. Hick's Law is applicable to menu design. It helps in designing menu hierarchy and depth. When we have too many choices (long hierarchy as shown in the screenshot below) we need to cognitively categorize items to reduce the time taken to select an item at any stage. The logarithmic function of Hick’s Law decides the depth of hierarchy of the menu tree.",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "You have to go to SIMULATOR tab to perform the experiment.",
+        "You will see a red box with a button in it.",
+        "An instruction will appear above the red box.",
+        "You have to take action as per the instruction.",
+        "There are total 10 instructions to execute sequencially.",
+        "When you are done, your reaction times that were logged will be displayed."
+      ],
+      "simulationUrl": "https://cpe-iitg.vlabs.ac.in/exp/hick-hymans-law/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/hick-hymans-law/simulation/simulation.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Hick Hyman's Law After performing this experiment You will understand how the reaction time to make a choice of item on computer screen, depends on number of options available at that moment. You can apply Hick’s Law to effectively design, evaluate and test menus of a GUI or a web interface.",
-      "downloadedAt": "2026-12-12T16:14:51.907Z"
+      "downloadedAt": "2026-12-12T21:19:41.760Z"
     },
     {
       "id": "cse-creative-design-prototyping-experiential-lab__5",
@@ -77,9 +137,15 @@
         "Repeat the same procedure from 4 to 6 for interface-2 ( radio buttons ) .",
         "Reset the timer if you wish to repeat the experimentation again."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://cpe-iitg.vlabs.ac.in/exp/goms-model/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/goms-model/simulation/GOMS.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab After Performing this Experiment You will be able to apply GOMS model for cognitive task analysis and compare user interface designs. You will be able to predict time for performing a task and evaluate user’s performance on a specific user interface (UI).",
-      "downloadedAt": "2026-12-12T16:14:51.929Z"
+      "downloadedAt": "2026-12-12T21:19:42.109Z"
     },
     {
       "id": "cse-creative-design-prototyping-experiential-lab__6",
@@ -101,8 +167,14 @@
         "10.When you are ready to start the simulation click on the \"Start\" button."
       ],
       "simulationUrl": "https://cpe-iitg.vlabs.ac.in/exp/consistency-and-inconsistency/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/consistency-and-inconsistency/simulation/redirect.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Consistency and Inconsistency in Interaction After performing this experiment 1.You will understand the “principle of consistency” for designing an user interface. 2.You will be introduced with conventional rules of consistencies in colors, shapes, actions, labels and screen layouts. 3.You will be able to verify the effects of inconsistencies in interface which cause increase in errors and time taken to perform a task.",
-      "downloadedAt": "2026-12-12T16:14:51.965Z"
+      "downloadedAt": "2026-12-12T21:19:42.351Z"
     },
     {
       "id": "cse-creative-design-prototyping-experiential-lab__7",
@@ -124,8 +196,14 @@
         "7.We recommend you to draw a pencil sketch of the layout to be designed before you start. Chose one or combination of the principles like operational sequence principle, frequency of use principle or centre of attention principle."
       ],
       "simulationUrl": "https://cpe-iitg.vlabs.ac.in/exp/prototyping-tv-remote/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here to perform the experiment",
+          "url": "https://cpe-iitg.vlabs.ac.in/exp/prototyping-tv-remote/simulation/remote.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Creative Design, Prototyping & Experiential Lab Prototyping of TV Remote Control Panel After performing this experiment You will know the funcational, usability and aesthetic requirements for a control panel design. You will understand the design guidelines to be followed for desinging a control panel. You will be able to create and analyse a prototype of TV remote control panel.",
-      "downloadedAt": "2026-12-12T16:14:52.395Z"
+      "downloadedAt": "2026-12-12T21:19:42.370Z"
     }
   ]
 }

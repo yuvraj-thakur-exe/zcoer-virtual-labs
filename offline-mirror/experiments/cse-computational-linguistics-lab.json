@@ -17,7 +17,7 @@
       ],
       "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/forming-sentences-1/simulation/index.html",
       "summary": "Computer Science and Engineering Computational Linguistics Forming Sentences - 1 A sentence is a group of words which forms a meaningful sense. A sentence is formed by following the grammatical rules of syntax. Grammatical rules vary from language to language. Types of Sentences Declarative Sentence, or declaration, is the most common type of sentence. It tells something. Interrogative Sentence, or question, asks something. Exclamatory Sentence, or exclamation, says something out of the ordinary. Imperative Sentence, or command, tells someone to do something. The objective of this experiment is to know how to form logically correct sentences ",
-      "downloadedAt": "2026-12-12T07:56:36.142Z"
+      "downloadedAt": "2026-12-12T21:26:06.632Z"
     },
     {
       "id": "cse-computational-linguistics-lab__2",
@@ -33,14 +33,14 @@
       ],
       "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/forming-sentences-2/simulation/index.html",
       "summary": "Computer Science and Engineering Computational Linguistics Forming Sentences - 2 A sentence can become more complex, if more than one verb is present or by joining two sentences or words using conjunctions or by some other methods. In this experiment also, you will make more difficult sentences using the given words. The objective of this experiment is to know how to form logically correct sentences from the given words.",
-      "downloadedAt": "2026-12-12T07:56:36.687Z"
+      "downloadedAt": "2026-12-12T21:26:07.034Z"
     },
     {
       "id": "cse-computational-linguistics-lab__3",
       "name": "Tokens and Types",
       "url": "https://cl-iiith.vlabs.ac.in/exp/tokens-and-types/",
       "extractedTitle": "Tokens and Types",
-      "aim": "Computer Science and Engineering Computational Linguistics Tokens and Types Tokens correspond to the total number of word counts in a text while type corresponds to the total count of unique words in a text. We can say that language consists of various types of words and all the particular instances of these words are called tokens. For Eg: Do not waste time as wasting time does a lot of harm. #types=11 (time has been repeated twice) Type vs token distinction The type/token distinction is related to that between universals and particulars. Tokens are concrete particular instances of a general and abstract type. There is only one word 'the' (t",
+      "aim": "Computer Science and Engineering Computational Linguistics Tokens and Types Tokens correspond to the total number of word counts in a text while type corresponds to the total count of unique words in a text. The objective of this experiment is to impart basic knowledge about the distinction between types and tokens.",
       "theory": "Computer Science and Engineering Computational Linguistics Tokens and Types Tokens correspond to the total number of word counts in a text while type corresponds to the total count of unique words in a text. We can say that language consists of various types of words and all the particular instances of these words are called tokens. For Eg: Do not waste time as wasting time does a lot of harm. #types=11 (time has been repeated twice) Type vs token distinction The type/token distinction is related to that between universals and particulars. Tokens are concrete particular instances of a general and abstract type. There is only one word 'the' (type) but many instances of it found on this page (token). The type/token distinction is applicable beyond language as well. For eg: Beethovena's Fifth Symphony and performances of it The white elephant and specimens of it Kentucky Fried Chicken and its centres Types - (continued) Study this example again: Do not waste time as wasting time does a lot of harm. Now, we notice that 'waste' and 'wasting' share a common root. So do 'do' and 'does'. Do we consider them as different types? The second approach is to consider them as a single type as inflections(different grammatical forms) of the same word (type). #tokens=12 #types(root)=9 Types_root - This is the number of unique types (words) after considering their root forms, by grouping words with the same root. e.g. Consider the following sentence - She sells seashells on the seashore. The shells she sells are surely seashells. Tokens: 13 (total word count). ( She, sells, seashells, on, the, seashore, The, shells, she, sells, are, surely, seashells ) Types: 8 (unique words). ( she,",
       "procedure": [
         "STEP 1 : Select the corpus.",
@@ -48,8 +48,8 @@
         "STEP 3 : If your answer is correct, you can enter the numbers and check your answer."
       ],
       "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/tokens-and-types/simulation/index.html",
-      "summary": "Computer Science and Engineering Computational Linguistics Tokens and Types Tokens correspond to the total number of word counts in a text while type corresponds to the total count of unique words in a text. We can say that language consists of various types of words and all the particular instances of these words are called tokens. For Eg: Do not waste time as wasting time does a lot of harm. #types=11 (time has been repeated twice) Type vs token distinction The type/token distinction is related to that between universals and particulars. Tokens are concrete particular instances of a general and abstract type. There is only one word 'the' (t",
-      "downloadedAt": "2026-12-12T07:56:38.306Z"
+      "summary": "Computer Science and Engineering Computational Linguistics Tokens and Types Tokens correspond to the total number of word counts in a text while type corresponds to the total count of unique words in a text. The objective of this experiment is to impart basic knowledge about the distinction between types and tokens.",
+      "downloadedAt": "2026-12-12T21:26:06.213Z"
     },
     {
       "id": "cse-computational-linguistics-lab__4",
@@ -65,7 +65,7 @@
       ],
       "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/heaps-law/simulation/index.html",
       "summary": "Computer Science and Engineering Computational Linguistics As we gather larger copora (more instances of tokens), the corresponding number of distinct types gets diminished as we exhaust the discovery of full vocabulary. This phenomenon can be explained by the Heap's law which is formulated as: V = f(n) = Kn β where V = types K and β are free parameters determined empirically The objective of this experiment is to understand the relation between types and tokens with increasing corpus size.",
-      "downloadedAt": "2026-12-12T07:56:37.880Z"
+      "downloadedAt": "2026-12-12T21:26:06.440Z"
     },
     {
       "id": "cse-computational-linguistics-lab__5",
@@ -78,45 +78,52 @@
         "STEP 1 : Select a language which you know better. STEP 2 : Select the word STEP 3 : Select Parts of Speech and gloss for all possible meanings STEP 4 : After all senses are marked, start the assignment STEP 5 : In Assignment, mark the sense id for the word selected in STEP 2 in all the sentences and check each of the sentences by clicking on submit button",
         "NOTE : You have to complete all the senses available in the drop down menu before starting the assignment."
       ],
-      "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/dictionary-generation/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Computer Science and Engineering Computational Linguistics Dictionary Generation A dictionary is a collection of words containg its all meaning. Words are arranged in some particular order mostly alphabetical. It can contain many information like pronunciation, parts of speech, sample sentences, gloss. The objective of this experiment is to generate a dictionary and use the knowledge from that to mark the correct sense for the selected word in sentences.",
-      "downloadedAt": "2026-12-12T07:56:36.922Z"
+      "downloadedAt": "2026-12-12T21:26:09.928Z"
     },
     {
       "id": "cse-computational-linguistics-lab__6",
       "name": "Coarse-grained POS Tagging",
       "url": "https://cl-iiith.vlabs.ac.in/exp/coarse-grained/",
-      "extractedTitle": "Coarse-grained POS Tagging",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "extractedTitle": "Coarse - grained POS Tagging",
+      "aim": "Computer Science and Engineering Computational Linguistics Coarse - grained POS Tagging Part-of-speech tagging is the process of assigning a part-of-speech (lexical class marker) to each word in a corpus. The basic parts of speech are : Noun, Verb, Determiner, Adjective, Adverb, Preposition (in English), Postposition (in Hindi). The objective of this experiment is to test the knowledge of basic part of speech of words as they appear in a sentence.",
+      "theory": "Computer Science and Engineering Computational Linguistics Coarse - grained POS Tagging \"Parts of speech\" are the basic lexical categories of the words present in a language. It is very important to understand these, in order to understand the grammar and use of the language concerned. Ram(Noun) ate(Verb) an(Determiner) apple(Noun) with(Preposition) a(Article) fork(Noun). राम(Noun) ने(Postposition) चम्मच(Noun) से(Postposition) मिठाई(Noun) खाई(Verb). Each part of speech explains how the word is used. In fact, the same word can act as different parts of speechs depending on the context. Eg: A noun in one sentence and an adjective in the next. The glass was broken(Verb). The broken(Adjective) glass pierced her flesh. Part-of-speech tagging is the process of assigning a part-of-speech (lexical class marker) to each word in a corpus. Action or state take, eat, है, सोना, गया Naming word; person or thing table, John, honesty, राम, कुर्सी, हिम्मत Replaces Noun he, she, you, मैं, वह Occurs before noun or noun phrase the, many, all Describes noun green, big, छोटा, सुन्दर, काला Describes Verb naturally, slowly,धीरे, जल्दी Joins noun to other POS in,of, about Postposition Joins noun to other POS में, से, के लिए Joins two words, phrases, sentences but, so, और, या Interjection Express emotion or surprise followed by exclamation marks Hello!, Hurray!, वाह!",
+      "procedure": [
+        "STEP 1 : Select a language from the drop down menu. STEP 2 : Select a sentence from the drop down menu. STEP 3 : Select corresponding POS for each word in the sentence and and click the submit button.",
+        "OUTPUT 1 : The submitted answer will be checked. STEP 4 : If incorrect, click on Get Answer button for the correct answer or repeat STEP 3 ."
+      ],
       "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/coarse-grained/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:42.773Z"
+      "summary": "Computer Science and Engineering Computational Linguistics Coarse - grained POS Tagging Part-of-speech tagging is the process of assigning a part-of-speech (lexical class marker) to each word in a corpus. The basic parts of speech are : Noun, Verb, Determiner, Adjective, Adverb, Preposition (in English), Postposition (in Hindi). The objective of this experiment is to test the knowledge of basic part of speech of words as they appear in a sentence.",
+      "downloadedAt": "2026-12-12T21:26:06.304Z"
     },
     {
       "id": "cse-computational-linguistics-lab__7",
       "name": "Fine-grained POS Tagging",
       "url": "https://cl-iiith.vlabs.ac.in/exp/fine-grained/",
-      "extractedTitle": "Fine-grained POS Tagging",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "extractedTitle": "Fine - grained POS Tagging",
+      "aim": "Computer Science and Engineering Computational Linguistics Fine - grained POS Tagging Part-of-speech tagging is the process of assigning a part-of-speech (lexical class marker) to each word in a corpus. In traditional grammars there were generally only a few parts of speech and therefore we need to expand the number of categories. Further distinction within each class helps in incorporating futther knowledge in each tag. To understand and test the knowledge of more fine-grained part of speech of words as they appear in a sentence.",
+      "theory": "Computer Science and Engineering Computational Linguistics Fine - grained POS Tagging Part-of-speech tagging (POS tagging) is the process of marking up a word in a text as corresponding to a particular part of speech, based on both its definition, as well as its context. POS-taggers play an increasingly important role in speech recognition, natural language parsing and information retrieval. In traditional grammars there were generally only a few parts of speech (Refer to Experiment 5). However, there is a need for further distinction within these categories. For example these tagsets distinguish between possessive pronouns (my, your, his, her, its) and personal pronouns (I, you, he, me). Knowing whether a word is a possessive pronoun or a personal pronoun can tell us what words are likely to occur in its vicinity. For Example , possessive pronouns are likely to be followed by a noun, personal pronouns by a verb. his(Possessive) pen(Noun) he(Personal_Pronoun) went(Verb) Therefore, each of the traditional part of speech can be made more fine-grained so that can convey additional information. Such a tagset (adapted from the Penn tagset) is shown below: Coordinating Conjunction and, but, or Cardinal Number 1, one, third Existential There Preposition/Subordinating conjunction in, of, like, that Adjective, Comparative greener, better Adjective, Superlative greenest, best Noun, Singular or Mass Proper Noun, Singular John, Google Proper Noun, Plural Vikings, Bachchans Predeterminer both the boys Possessive Ending Personal Pronoun Possessive Pronoun however, usually, naturally, here, very Adverb, Comparative Adverb, Superlative to go, to him Interjection Verb, base form Verb,",
+      "procedure": [
+        "STEP 1 : Select a language from the drop down menu. STEP 2 : Select a sentence from the drop down menu. STEP 3 : Select corresponding POS for each word in the sentence and and click the button. OUTPUT 1 : The submitted answer will be checked. STEP 4 : If incorrect, click on button for the correct answer or repeat STEP3."
+      ],
       "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/fine-grained/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:42.773Z"
+      "summary": "Computer Science and Engineering Computational Linguistics Fine - grained POS Tagging Part-of-speech tagging is the process of assigning a part-of-speech (lexical class marker) to each word in a corpus. In traditional grammars there were generally only a few parts of speech and therefore we need to expand the number of categories. Further distinction within each class helps in incorporating futther knowledge in each tag. To understand and test the knowledge of more fine-grained part of speech of words as they appear in a sentence.",
+      "downloadedAt": "2026-12-12T21:26:06.756Z"
     },
     {
       "id": "cse-computational-linguistics-lab__8",
       "name": "Chunking",
       "url": "https://cl-iiith.vlabs.ac.in/exp/chunking-cl/",
       "extractedTitle": "Chunking",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "aim": "Computer Science and Engineering Computational Linguistics Chunking of text invloves dividing a text into syntactically correlated words. For example, the sentence 'He ate an apple.' can be divided as follows: Each chunk has an open boundary and close boundary that delimit the word groups as a minimal non-recursive unit. This can be formally expressed by using IOB prefixes. The objective of this experiment is to understand the concept of chunking and get familiar with the basic chunk tagset.",
+      "theory": "Computer Science and Engineering Computational Linguistics Chunking of text invloves dividing a text into syntactically correlated words. Eg: He ate an apple to satiate his hunger. [NP He ] [VP ate] [NP an apple] [VP to satiate] [NP his hunger] Eg: दरवाज़ा खुल गया [NP दरवाज़ा] [VP खुल गया] The chunk types are based on the syntactic category part. Besides the head a chunk also contains modifiers (like determiners, adjectives, postpositions in NPs). The basic types of chunks in English are: Prepositional The basic Chunk Tag Set for Indian Languages Finite Verb Chunk Non-Finite Verb Chunk Verb Chunk (Gerund) Adjectival Chunk Adverb Chunk Noun Chunks will be given the tag NP and include non-recursive noun phrases and postposition for Indian languages and preposition for English. Determiners, adjectives and other modifiers will be part of the noun chunk. Eg: (इस/DEM किताब/NN में/PSP)NP 'this' 'book' 'in' ((in/IN the/DT big/ADJ room/NN))NP The verb chunks are marked as VP for English, however they would be of several types for Indian languages. A verb group will include the main verb and its auxiliaries, if any. For English: I (will/MD be/VB loved/VBD)VP The types of verb chunks and their tags are described below. VGF Finite Verb Chunk The auxiliaries in the verb group mark the finiteness of the verb at the chunk level. Thus, any verb group which is finite will be tagged as VGF. For example, Eg: मैंने घर पर (खाया/VM)VGF 'I erg''home' 'at''meal' 'ate' VGNF Non-finite Verb Chunk A non-finite verb chunk will be tagged as VGNF. Eg: सेब (खाता/VM हुआ/VAUX)VGNF लड़का जा रहा है 'apple' 'eating' 'PROG' 'boy' go' 'PROG' 'is' VGNN Gerunds A verb chunk having a gerund will be annotated as",
+      "procedure": [
+        "STEP 1 : Select a language STEP 2 : Select a sentence STEP 3 : Select the corresponding chunk-tag for each word in the sentence and click the Submit button. OUTPUT 1 : The submitted answer will be checked. Click on Get Answer button for the correct answer."
+      ],
       "simulationUrl": "https://cl-iiith.vlabs.ac.in/exp/chunking-cl/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:42.767Z"
+      "summary": "Computer Science and Engineering Computational Linguistics Chunking of text invloves dividing a text into syntactically correlated words. For example, the sentence 'He ate an apple.' can be divided as follows: Each chunk has an open boundary and close boundary that delimit the word groups as a minimal non-recursive unit. This can be formally expressed by using IOB prefixes. The objective of this experiment is to understand the concept of chunking and get familiar with the basic chunk tagset.",
+      "downloadedAt": "2026-12-12T21:26:07.154Z"
     }
   ]
 }

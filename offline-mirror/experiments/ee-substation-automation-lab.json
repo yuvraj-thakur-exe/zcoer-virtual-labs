@@ -16,7 +16,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/circuit-breaker-status/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Circuit Breaker Status Indication from field input Indicating the status of the circuit breakers which is located in the field on a human machine interface of workstation with the help of DCS.",
-      "downloadedAt": "2026-12-12T16:15:12.120Z"
+      "downloadedAt": "2026-12-12T21:26:25.045Z"
     },
     {
       "id": "ee-substation-automation-lab__2",
@@ -33,7 +33,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/group-operated-switches/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Control of Group Operated Switches (GOS) from workstation Control of GOS from workstation using Status table.",
-      "downloadedAt": "2026-12-12T16:15:13.692Z"
+      "downloadedAt": "2026-12-12T21:26:24.172Z"
     },
     {
       "id": "ee-substation-automation-lab__3",
@@ -52,7 +52,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/monitoring-feeder-parameter/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Monitoring Feeder parameter from workstation To study indication of Full load as well as circuit breaker tripping during over load conditions.",
-      "downloadedAt": "2026-12-12T16:15:12.164Z"
+      "downloadedAt": "2026-12-12T21:26:24.154Z"
     },
     {
       "id": "ee-substation-automation-lab__4",
@@ -71,7 +71,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/simulation-feeder/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a feeder To understand the fault scenario in feeder",
-      "downloadedAt": "2026-12-12T16:15:12.200Z"
+      "downloadedAt": "2026-12-12T21:26:24.301Z"
     },
     {
       "id": "ee-substation-automation-lab__5",
@@ -91,7 +91,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/simulation-transformer/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Fault scenario simulation in a Transformer /Bus Understand the fault scenario simulation in a Transformer / Bus",
-      "downloadedAt": "2026-12-12T16:15:12.567Z"
+      "downloadedAt": "2026-12-12T21:26:24.071Z"
     },
     {
       "id": "ee-substation-automation-lab__6",
@@ -116,7 +116,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/load-transfer/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Load Transfer from one Feeder to other during Transformer Maintenance To understand the load transfer from one Feeder to other during Transformer Maintenance.",
-      "downloadedAt": "2026-12-12T16:15:11.896Z"
+      "downloadedAt": "2026-12-12T21:26:23.967Z"
     },
     {
       "id": "ee-substation-automation-lab__7",
@@ -125,20 +125,10 @@
       "extractedTitle": "Control of Bus Voltages Through Onload Tap Changes",
       "aim": "Electrical Engineering Substation Automation Lab Control of Bus Voltages Through Onload Tap Changes To understand the control of bus voltages through On-load Tap Changer.",
       "theory": "Electrical Engineering Substation Automation Lab Control of Bus Voltages Through Onload Tap Changes There is a need for constant secondary from the transformers in substations. But when there is a change in the primary voltage of transformer, there will be a similar change in the secondary of the transformer. So the transformer is provided with on-load tap changer (OLTC) to provide constant secondary voltage. Let us see power transformer, On-load tap changer and instrument transformer in detail: Transformers The main advantage of alternating currents over direct currents is that, the alternative currents can be easily transferable from low voltage to high or high voltage to low. Alternating voltages can be raised or lowered as per requirements in the different stages of electrical networks as generation, transmission, distribution and utilization. This is possible with a state device called transformer . The transformer works on principle of mutual induction. It transfers an electrical energy from one circuit to other when there is no electrical connection between the two circuits. Thus we can define transformer as below: Key point : The transformer is a static piece of apparatus by means of which an electrical power is transferred from one alternating current circuit to another with the desired change in voltage and current without any change in frequency. As an example, see the fig below to see how transformers are used in transmission system: Use of transformers in transmission system Trivia :- DC supply cannot be used for the transformers. Principle of working It works on the principle of mutual induction, mutual induction states that when 2 coils are inductively",
-      "procedure": [
-        "The tap lower indicates raise in secondary bus voltage, Tap raise indicates decrease in secondary Bus voltage.",
-        "One click on lower or raise button changes tap by 1.25% and alters voltages correspondingly.",
-        "The taps are changed by observing the variation in 33KV incomer voltage. The lowest voltage on 11 kV side in set as 10.7 kV.",
-        "The following table shown below gives the number of times tap to be lowered to increase secondary voltage, when input voltage at 33 kV incomer is less than 33kV.",
-        "V1 is 33 kV incomer.",
-        "V2 is 11 kV with normal tap settings.",
-        "V2 T is 11 kV after tap changing.",
-        "if the incoming primary voltage(V1) = 32.5 kV.",
-        "if the incoming primary voltage(V1) = 33.5 kV."
-      ],
+      "procedure": [],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/onload-tap-changes/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Control of Bus Voltages Through Onload Tap Changes To understand the control of bus voltages through On-load Tap Changer.",
-      "downloadedAt": "2026-12-12T16:15:12.221Z"
+      "downloadedAt": "2026-12-12T21:26:27.266Z"
     },
     {
       "id": "ee-substation-automation-lab__8",
@@ -163,7 +153,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/plc-normal-load-operation/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation using PLC for normal load operation Development of 11KV/433 Volts substation automation scheme using programmable logic controller for normal load operation and observe the working (Human machine interface) of substation.",
-      "downloadedAt": "2026-12-12T16:15:12.040Z"
+      "downloadedAt": "2026-12-12T21:26:27.256Z"
     },
     {
       "id": "ee-substation-automation-lab__9",
@@ -188,7 +178,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/timer-load-control/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for timer ON/OFF load operation and observe the working (Human machine interface) of substation.",
-      "downloadedAt": "2026-12-12T16:15:12.257Z"
+      "downloadedAt": "2026-12-12T21:26:24.161Z"
     },
     {
       "id": "ee-substation-automation-lab__10",
@@ -213,7 +203,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/cyclic-load-control/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for cyclic ON/OFF load operation and observe the working (Human machine interface) of substation.",
-      "downloadedAt": "2026-12-12T16:15:12.354Z"
+      "downloadedAt": "2026-12-12T21:26:24.040Z"
     },
     {
       "id": "ee-substation-automation-lab__11",
@@ -228,7 +218,7 @@
       ],
       "simulationUrl": "https://sa-nitk.vlabs.ac.in/exp/autoreclosure-sectionalizer-operation/simulation/index.html",
       "summary": "Electrical Engineering Substation Automation Lab Autoreclosure And Sectionalizer Operation The main objectives of this demonstration is to Simulate the successive operations of autorecloser and sectionaliser operations during different recloser shots. To simulate the isolation of faulty section and restoring supply to the healthy sections remotely from the substation control station using sectionalisers.",
-      "downloadedAt": "2026-12-12T16:15:12.750Z"
+      "downloadedAt": "2026-12-12T21:26:24.325Z"
     }
   ]
 }

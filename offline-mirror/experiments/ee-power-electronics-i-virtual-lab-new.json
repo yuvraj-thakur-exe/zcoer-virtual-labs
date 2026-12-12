@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/controlled-switching/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Characteristics of controlled switching power devices To study the performance characteristics of SCR. To study the performance characteristics of IGBT. To study the performance characteristics of MOSFET.",
-      "downloadedAt": "2026-12-12T16:15:07.453Z"
+      "downloadedAt": "2026-12-12T21:26:20.272Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__2",
@@ -39,7 +39,7 @@
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-uncontrolled/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of single phase AC-DC uncontrolled bridge rectifier. To examine and understand the Diode Bridge Rectifier in respect of: a) Formulation of diode bridge rectifier and its principle of operation. b) To observe the effect of low-pass LC-filter on the output DC voltage. c) Performance measurement of LC filter based Diode Bridge Rectifier with RL load.",
-      "downloadedAt": "2026-12-12T16:15:08.332Z"
+      "downloadedAt": "2026-12-12T21:26:20.201Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__3",
@@ -60,7 +60,7 @@
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-controlled/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Performance Measurement and Analysis of Single-phase AC-DC Controlled Bridge Rectifier To examine and understand the Controlled Bridge Rectifier principle of operation and then its performance evaluation through virtual experiments.",
-      "downloadedAt": "2026-12-12T16:15:09.115Z"
+      "downloadedAt": "2026-12-12T21:26:20.757Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__4",
@@ -80,7 +80,7 @@
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/three-phase-uncontrolled/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of three phase AC-DC uncontrolled bridge rectifiers. To examine and understand the 3-phase uncontrolled full-bridge rectifier. a) Principle of operation. b) Performance measurement of 3-phase uncontrolled rectifier with highly inductive load. c) To examine the effect of source voltage variation on various parameters",
-      "downloadedAt": "2026-12-12T16:15:08.191Z"
+      "downloadedAt": "2026-12-12T21:26:20.334Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__5",
@@ -88,7 +88,7 @@
       "url": "https://pe1-iitd.vlabs.ac.in/exp/non-isolated-boost-converter/",
       "extractedTitle": "Performance Measurement and Analysis of Non-isolated DC-DC Boost Converter",
       "aim": "Electrical Engineering Power Electronics - 1 Performance Measurement and Analysis of Non-isolated DC-DC Boost Converter To examine and understand the Boost Converter performance in respect of: a) Principle of operation followed by performance measurement of the boost converter. b) The impact of non-idealities (ESL, ESR, R DS(ON) , V FD , R) on voltage boosting capability of the converter. c) The loading effect on efficiency of the converter. d) The voltage and current stress of components and device selection.",
-      "theory": "",
+      "theory": "Electrical Engineering Power Electronics - 1 Performance Measurement and Analysis of Non-isolated DC-DC Boost Converter The circuit configuration of boost converter is given in Fig. 1 Fig. 1 Circuit configuration of Boost Converter. Based on the operation of switch (Sw: ON/OFF-state) the operating principle of the converter is explained below briefly. Mode – I : Switch (Sw): ON and Diode (Di): OFF Fig. 2(a). Equivalent circuit in mode-I. Mode – II : Switch (Sw): OFF and Diode (Di): ON Fig. 2(b). Equivalent circuit in mode-II. a) Voltage conversion ratio or voltage gain (M) Voltage across inductor L: Applying volt-sec balance on inductor (eqn. 1 and 2) On simplifying the eqn. 3 b) Average current through inductor (I L ): Current through capacitor Applying charge-sec balance on capacitor (eqn. 5 and 6) On solving eqn. 7 c) Power balance under ideal condition (neglecting losses): From Fig. 1, the source current itself is the inductor current and hence Simplifying eqns. 8 and 9 gives the current gain From eqns. 4 and 10 Hence under ideal condition, the power drawn from the source is equal to power supplied to load. d) Inductor current ripple: From eqn. 1, Therefore, the inductor ripple current is e) Current through various components: The current through various components are given in Fig. 3. Fig. 3. Current through various components. Average Current f) Voltage and current stress on various components: Voltage stress Current Stress Inductor (L) Capacitor (C) g) Efficiency analysis: The power loss occurring in various components are given below. Power loss in inductor: Power loss in capacitor: Power loss in switch: Power loss in Diode: Total power loss: h) Effect of",
       "procedure": [
         "Connect the circuit to form a Boost converter by dragging the mouse from one terminal to other.",
         "After completing all connections click on check connection button and verify the connections. a) If all connections are correct then click on circuit diagram button to see the correct circuit b) If any connection is wrong then click on red button to remove the wrong connections and redraw the right connections.",
@@ -98,16 +98,16 @@
         "Select the “ICONS” in sequence to analyse and understand the circuit operation and performance.",
         "Follow the instructions given in respective experiment slide and press the “RECORD” button to fill the observation table."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/non-isolated-boost-converter/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Performance Measurement and Analysis of Non-isolated DC-DC Boost Converter To examine and understand the Boost Converter performance in respect of: a) Principle of operation followed by performance measurement of the boost converter. b) The impact of non-idealities (ESL, ESR, R DS(ON) , V FD , R) on voltage boosting capability of the converter. c) The loading effect on efficiency of the converter. d) The voltage and current stress of components and device selection.",
-      "downloadedAt": "2026-12-12T16:15:09.512Z"
+      "downloadedAt": "2026-12-12T21:26:20.094Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__6",
       "name": "Performance measurement and analysis of single phase AC voltage controller",
       "url": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-voltage-controller/",
       "extractedTitle": "Performance measurement and analysis of single phase AC voltage controller",
-      "aim": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of single phase AC voltage controller 1) Fully controlled AC Voltage controller with R-L Load The circuit configuration of fully controlled AC voltage controller is given in Fig. 1. Fig. 1. Circuit configuration of AC voltage controller. The principle of operation of the above circuit can easily be understood from the waveforms given in Fig. 2. Fig. 2. Typical waveforms with R-L load (α=90°). Voltage appearing across load is defined by Applying Kirchhoff’s voltage law Solving the above equation For the given firing angle and R-L load parameters, the extinction a",
+      "aim": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of single phase AC voltage controller To examine and understand AC Voltage Controller in respect of: a) Principle of operation. b) Performance measurement of fully controlled AC voltage controller with R-L load and its power control. c) Performance measurement semi controlled AC voltage controller with R-L load and its power control. d) Effect of firing angle on power control. e) Application of AC-voltage Controller: Fan Speed Control (Fan Regulator)",
       "theory": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of single phase AC voltage controller 1) Fully controlled AC Voltage controller with R-L Load The circuit configuration of fully controlled AC voltage controller is given in Fig. 1. Fig. 1. Circuit configuration of AC voltage controller. The principle of operation of the above circuit can easily be understood from the waveforms given in Fig. 2. Fig. 2. Typical waveforms with R-L load (α=90°). Voltage appearing across load is defined by Applying Kirchhoff’s voltage law Solving the above equation For the given firing angle and R-L load parameters, the extinction angle is obtained by solving the equation given below. and conduction angle The condition to get controlled output is otherwise the load voltage will be same as the input voltage. The fundamental component of load voltage can easily be obtained from the Fourier coefficients and it is given below. Total harmonic distortion (THD) in the load voltage is given by 2) Asymmetrical or Semi-controlled AC Voltage controller with R-L Load The circuit configuration of semi-controlled AC voltage controller is given in Fig. 3. Fig. 3. Circuit configuration of semi-controlled AC voltage controller. The corresponding waveforms are given in Fig. 4. Fig. 3. Typical waveforms with R-L load (α=90°). Let the source voltage be Then the load voltage is Hence the RMS value of load voltage is: and RMS load current is given by Since the output voltage is not identical in positive and negative half cycle, the output voltage waveform exhibits DC-offset which is given by (\"For more Information on mathematical analysis, see references\")",
       "procedure": [
         "Connect the circuit to form the AC Voltage Controller by selecting one of the four options",
@@ -120,8 +120,8 @@
         "Follow the instructions given in respective experiment slide and press the “RECORD” button to fill the observation table. Using these observations plot various performance characteristics."
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-voltage-controller/simulation/index.html",
-      "summary": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of single phase AC voltage controller 1) Fully controlled AC Voltage controller with R-L Load The circuit configuration of fully controlled AC voltage controller is given in Fig. 1. Fig. 1. Circuit configuration of AC voltage controller. The principle of operation of the above circuit can easily be understood from the waveforms given in Fig. 2. Fig. 2. Typical waveforms with R-L load (α=90°). Voltage appearing across load is defined by Applying Kirchhoff’s voltage law Solving the above equation For the given firing angle and R-L load parameters, the extinction a",
-      "downloadedAt": "2026-12-12T16:15:09.551Z"
+      "summary": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of single phase AC voltage controller To examine and understand AC Voltage Controller in respect of: a) Principle of operation. b) Performance measurement of fully controlled AC voltage controller with R-L load and its power control. c) Performance measurement semi controlled AC voltage controller with R-L load and its power control. d) Effect of firing angle on power control. e) Application of AC-voltage Controller: Fan Speed Control (Fan Regulator)",
+      "downloadedAt": "2026-12-12T21:26:20.881Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__7",
@@ -142,7 +142,7 @@
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/three-phase-controlled-bridge/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Performance Measurement and Analysis of three phase AC-DC Controlled Bridge Rectifier To examine and understand the 3-phase controlled bridge rectifier. a) Principle of operation. b) Performance measurement of 3-phase controlled bridge rectifier with highly inductive load. c) To examine the effect of firing angle variation on the rectifier performance.",
-      "downloadedAt": "2026-12-12T16:15:07.526Z"
+      "downloadedAt": "2026-12-12T21:26:20.274Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__8",
@@ -151,17 +151,24 @@
       "extractedTitle": "Single phase IGBT inverter under sinusoidal PWM control",
       "aim": "Electrical Engineering Power Electronics - 1 Single phase IGBT inverter under sinusoidal PWM control Study the performance of a single-phase inverter under sinusoidal PWM control and analyze a) The AC load voltage waveform generation, b) Computation of fundamental and harmonic components in the PWM load voltage waveform, c) The fundamental, harmonic components and THD variation with Modulation Index.",
       "theory": "Electrical Engineering Power Electronics - 1 Single phase IGBT inverter under sinusoidal PWM control The circuit configuration of single-phase bridge inverter is shown in Fig. 1. Fig. 1. Circuit diagram of single -phase bridge inverter. Based on the operation of switches (S 1 , S 2 , S 3 , S 4 : ON/OFF-state) the operating principle of the inverter is explained below briefly. All possible switching states are given Table.1. Switch (S 1 , S 2 ): ON-state Switch (S 3 , S 4 ): OFF-state Switch (S 1 , S 2 ): OFF-state Switch (S 3 , S 4 ): ON-state Fig. 2(a). Equivalent circuit when S 1 and S 2 are ON Fig. 2(b). when S 3 and S 4 are ON Table-1. Switch states for full bridge Inverter-Unipolar switching Switching States MULTIPLE-PULSE WIDTH MODULATION Fig. 3. Multi-pulse PWM generation. The harmonic content can easily be reduced by using several pulses in each half-cycle of output voltage. The generation of gating signals for turning ON and OFF of switches is done by comparing a square wave reference signal with triangular carrier wave. The frequency of reference signals sets the output frequency (f o ) and the carrier frequency (f c ) determines the number of pulses (p) per half-cycle. The modulation index (M) controls the output voltage magnitude. This type of modulation is also known as uniform pulse-width modulation (UPWM). The number of pulses (p) per half-cycle is: where “m f =f c /f o ” is defined as the frequency modulation ratio. The variation of the modulation index (M) from 0 to 1 varies the pulse width “d” from 0 to “T/2p” (0 to ℼ/p) and the RMS output voltage (V o ) from “0 to V in ”. The general form of load voltage expressed using Fourier series is The",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Connect the appropriate component to its position by connecting wires.",
+        "Repeat the above process for all the components.",
+        "Set the values of DC input voltage (V in ) and modulation index (M)",
+        "Press “RECORD” button to simulate the circuit and observe various waveforms.",
+        "Change “V in and M” to observe the waveforms at different operating conditions.",
+        "Press “Download” button to download the files."
+      ],
+      "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-sinusoidal-pwm/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Single phase IGBT inverter under sinusoidal PWM control Study the performance of a single-phase inverter under sinusoidal PWM control and analyze a) The AC load voltage waveform generation, b) Computation of fundamental and harmonic components in the PWM load voltage waveform, c) The fundamental, harmonic components and THD variation with Modulation Index.",
-      "downloadedAt": "2026-12-12T16:15:09.607Z"
+      "downloadedAt": "2026-12-12T21:26:21.146Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__9",
       "name": "Three phase IGBT inverter under sinusoidal PWM control",
       "url": "https://pe1-iitd.vlabs.ac.in/exp/three-phase-sinusoidal-pwm/",
       "extractedTitle": "Three phase IGBT inverter under sinusoidal PWM control",
-      "aim": "Electrical Engineering Power Electronics - 1 Three phase IGBT inverter under sinusoidal PWM control An inverter is a power electronic conversion circuit which converts DC supply into AC. Therefore, three-phase inverter converts DC into three-phase AC [2]. Single-phase VSI s cover low-range power applications and three-phase VSI s cover the medium- to high-power applications. The main purpose of these topologies is to provide a three-phase voltage source, where the amplitude, phase, and frequency of the voltages should always be controllable. The standard three-phase VSI topology has eight valid switching states. SIX-STEP VSI: 180° CONDUCTION ",
+      "aim": "Electrical Engineering Power Electronics - 1 Three phase IGBT inverter under sinusoidal PWM control Study the performance of a three-phase inverter under sinusoidal PWM control and analyze a) The three-phase AC load voltage waveform generation, b) Computation of fundamental and harmonic components in the PWM load voltage waveform, c) The fundamental, harmonic components and THD variation with Modulation Index.",
       "theory": "Electrical Engineering Power Electronics - 1 Three phase IGBT inverter under sinusoidal PWM control An inverter is a power electronic conversion circuit which converts DC supply into AC. Therefore, three-phase inverter converts DC into three-phase AC [2]. Single-phase VSI s cover low-range power applications and three-phase VSI s cover the medium- to high-power applications. The main purpose of these topologies is to provide a three-phase voltage source, where the amplitude, phase, and frequency of the voltages should always be controllable. The standard three-phase VSI topology has eight valid switching states. SIX-STEP VSI: 180° CONDUCTION MODE Fig. 1. 180° Mode of Conduction In the three-phase inverter, each switch conducts for 180° of a cycle. Switch pair in each arm, i.e. S 1 , S 4 ; S 3 , S 6 and S 5 , S 4 are turned ON with a time interval of 180° [4] It means that S 1 conducts for 180° and S 4 conducts for the next 180° of a cycle. Switches in the upper group, i.e. S 1 , S 3 , S 5 conduct at an interval of 120°. It implies that if S 1 is fired at wt=0°, then S 3 must be fired at wt=120° and S 5 at wt=240°. Same is true for lower group of switches. Each switch conducts for 180° in each cycle i.e. for half of cycle. Three switches conduct at the same time instant. It is shown in figure that in every step of 60° duration, only three switches are conducting, one from the upper group and two from the lower group or two from the upper group and one from the lower group. 3-PHASE SINUSOIDAL PWM Fig. 2. Y-connected load 3-PHASE SINUSOIDAL PWM Fig. 3. 180° Mode of Conduction During mode-1 for 0<wt<60°, switch S 1 , S 5 and S 6 conduct, for Y-connected load During mode-2",
       "procedure": [
         "Connect the various element terminals to form a 3-phase inverter",
@@ -171,8 +178,8 @@
         "Press “Download” button to download the files."
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/three-phase-sinusoidal-pwm/simulation/index.html",
-      "summary": "Electrical Engineering Power Electronics - 1 Three phase IGBT inverter under sinusoidal PWM control An inverter is a power electronic conversion circuit which converts DC supply into AC. Therefore, three-phase inverter converts DC into three-phase AC [2]. Single-phase VSI s cover low-range power applications and three-phase VSI s cover the medium- to high-power applications. The main purpose of these topologies is to provide a three-phase voltage source, where the amplitude, phase, and frequency of the voltages should always be controllable. The standard three-phase VSI topology has eight valid switching states. SIX-STEP VSI: 180° CONDUCTION ",
-      "downloadedAt": "2026-12-12T16:15:09.503Z"
+      "summary": "Electrical Engineering Power Electronics - 1 Three phase IGBT inverter under sinusoidal PWM control Study the performance of a three-phase inverter under sinusoidal PWM control and analyze a) The three-phase AC load voltage waveform generation, b) Computation of fundamental and harmonic components in the PWM load voltage waveform, c) The fundamental, harmonic components and THD variation with Modulation Index.",
+      "downloadedAt": "2026-12-12T21:26:21.894Z"
     },
     {
       "id": "ee-power-electronics-i-virtual-lab-new__10",
@@ -193,7 +200,7 @@
       ],
       "simulationUrl": "https://pe1-iitd.vlabs.ac.in/exp/isolated-flyback-converter/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 1 Performance measurement and analysis of isolated DC-DC flyback converter To study the performance characteristics of DC-DC flyback converter in respect of: a) Principle of operation followed by voltage-gain expression b) Effect of non-idealities (ESL, ESR, R DSON ,V FD , R) on converter operation c) The loading effect on efficiency of the converter d) Voltage and current stress of components on device selection.",
-      "downloadedAt": "2026-12-12T16:15:07.566Z"
+      "downloadedAt": "2026-12-12T21:26:20.058Z"
     }
   ]
 }

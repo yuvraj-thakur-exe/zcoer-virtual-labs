@@ -7,13 +7,13 @@
       "id": "chemeng-univariate-analysis-lab-new__1",
       "name": "Hypothesis Testing The One Sample Z test",
       "url": "https://nm-ua-iitb.vlabs.ac.in/exp/one-sample-z-test/",
-      "extractedTitle": "Hypothesis Testing The One Sample Z test",
-      "aim": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing using z-test",
+      "extractedTitle": "Hypothesis Testing using z-test",
+      "aim": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing using z-test To study hypothesis testing using z-test",
       "theory": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing using z-test",
       "procedure": [],
-      "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/one-sample-z-test/simulation/index.html",
-      "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing using z-test",
-      "downloadedAt": "2026-12-12T16:15:57.737Z"
+      "simulationUrl": "",
+      "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing using z-test To study hypothesis testing using z-test",
+      "downloadedAt": "2026-12-12T21:26:51.738Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__2",
@@ -25,7 +25,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/one-sample-t-test/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis 1B Hypothesis Testing using t-test To study hypothesis testing using t-test",
-      "downloadedAt": "2026-12-12T16:15:58.311Z"
+      "downloadedAt": "2026-12-12T21:26:48.287Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__3",
@@ -37,7 +37,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/chi-square-test/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing using Chi square-test To study hypothesis testing using χ 2 test",
-      "downloadedAt": "2026-12-12T16:15:56.847Z"
+      "downloadedAt": "2026-12-12T21:26:48.537Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__4",
@@ -49,7 +49,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/proportion-binomially/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis 1D: Hypothesis testing: testing the proportion of a Binomially distributed variable To study hypothesis testing using binomial distributed variable.",
-      "downloadedAt": "2026-12-12T16:15:56.804Z"
+      "downloadedAt": "2026-12-12T21:26:48.538Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__5",
@@ -61,7 +61,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/comparing-populations/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis testing: Comparing two populations (Variances known) To study hypothesis testing (comparing means of two population with known variances).",
-      "downloadedAt": "2026-12-12T16:15:57.177Z"
+      "downloadedAt": "2026-12-12T21:26:48.247Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__6",
@@ -73,7 +73,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/means-populations-equal/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing Comparing Means of two populations : variances unknown but assumed equal To study hypothesis testing (comparing means of two population with equal unknown variances).",
-      "downloadedAt": "2026-12-12T16:15:57.176Z"
+      "downloadedAt": "2026-12-12T21:26:48.322Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__7",
@@ -85,7 +85,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/populations-f-test/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis testing: Comparing variance of two populations (F test) To study hypothesis testing (comparing means of two population using f-test).",
-      "downloadedAt": "2026-12-12T16:15:57.024Z"
+      "downloadedAt": "2026-12-12T21:26:51.556Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__8",
@@ -97,7 +97,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/means-populations-unequal/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing Comparing Means of two populations: variances unknown but assumed unequal To study hypothesis testing (comparing means of two population with unequal unknown variances).",
-      "downloadedAt": "2026-12-12T16:15:56.868Z"
+      "downloadedAt": "2026-12-12T21:26:48.954Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__9",
@@ -109,7 +109,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/paired-t-test/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing: The paired t test To study hypothesis testing for paired t-test.",
-      "downloadedAt": "2026-12-12T16:15:56.845Z"
+      "downloadedAt": "2026-12-12T21:26:48.509Z"
     },
     {
       "id": "chemeng-univariate-analysis-lab-new__10",
@@ -121,7 +121,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-ua-iitb.vlabs.ac.in/exp/one-way-anova/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Univariate Analysis Hypothesis Testing One-way ANOVA To study hypothesis testing using one way ANOVA.",
-      "downloadedAt": "2026-12-12T16:15:56.969Z"
+      "downloadedAt": "2026-12-12T21:26:48.255Z"
     }
   ]
 }

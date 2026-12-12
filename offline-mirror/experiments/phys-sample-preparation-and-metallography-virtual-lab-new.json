@@ -25,8 +25,14 @@
         "Preservation (optional) - If the specimen needs to be preserved for an extended period, applying a protective layer (like lacquer) can be preferred to stop oxidation."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/construct-of-microscope/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Next &raquo;",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/construct-of-microscope/simulation/activity2.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Construct of Microscope and its Components The aim of this experiment is to learn The construction of optical microscope The role of each component Procedure to perform imaging using optical microscope",
-      "downloadedAt": "2026-12-12T07:57:24.385Z"
+      "downloadedAt": "2026-12-12T21:20:26.936Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__2",
@@ -50,8 +56,22 @@
         "Preservation (optional) If the specimen needs to be preserved for an extended period, think about applying a protective layer (like lacquer) to stop oxidation."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/surface-preparation/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/surface-preparation/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/surface-preparation/simulation/Simulator2.html"
+        },
+        {
+          "title": "Simulator 3",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/surface-preparation/simulation/Simulator3.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Sectioning, Mounting, Grinding, Surface Preparation, Technique for Polishing and Etching of Materials (including Electropolishing, tint etching etc.) The aim of this experiment is to: Study various techniques used for metallographic sample preparation Understand the significance of mounting, polishing, and etching in metallographic analysis",
-      "downloadedAt": "2026-12-12T07:57:24.355Z"
+      "downloadedAt": "2026-12-12T21:20:27.374Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__3",
@@ -75,8 +95,18 @@
         "Rinsing: Remove sample, rinse immediately in running deionized water (1-2 min), then dilute NaHCO 3 or NH 4 OH solution (30 s) to neutralize acid residue."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/advanced-ceramography-techniques/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/advanced-ceramography-techniques/simulation/Simulator1_exp3.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/advanced-ceramography-techniques/simulation/Simulator2_exp3.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Advanced Ceramography Techniques: Preparation and Analysis of Ceramic Microstructures To prepare and analyze ceramic microstructures using advanced ceramography techniques for accurate evaluation of grain boundaries, phases, and defects.",
-      "downloadedAt": "2026-12-12T07:57:24.572Z"
+      "downloadedAt": "2026-12-12T21:20:28.508Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__4",
@@ -98,8 +128,22 @@
         "• Turn on the DIC microscope: Power up the light source and microscope system."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/microscopy/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microscopy/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microscopy/simulation/Simulator2.html"
+        },
+        {
+          "title": "Simulator 3",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microscopy/simulation/Simulator3.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Microscopy: Modes, Magnification, and Imaging with Special Contrast Techniques Like DIC, Polarized Light etc The aim of this experiment is to study the different imaging modes, magnification levels, and special contrast techniques, including Differential Interference Contrast (DIC) microscopy and Polarized light microscopy.",
-      "downloadedAt": "2026-12-12T07:57:24.580Z"
+      "downloadedAt": "2026-12-12T21:20:27.257Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__5",
@@ -123,8 +167,26 @@
         "Validation Verify the stereological results by contrasting them with those obtained from other techniques or by evaluating the effects of different sampling parameters."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/stereological-principles/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/stereological-principles/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/stereological-principles/simulation/Simulator2.html"
+        },
+        {
+          "title": "Simulator 3",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/stereological-principles/simulation/Simulator3.html"
+        },
+        {
+          "title": "Simulator 4",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/stereological-principles/simulation/Simulator4.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Stereological principles and digital image processing and analysis The aim of this experiment is to study and apply stereological principles for quantitative metallography, as well as to utilize digital image processing techniques for microstructural analysis.",
-      "downloadedAt": "2026-12-12T07:57:24.132Z"
+      "downloadedAt": "2026-12-12T21:20:27.016Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__6",
@@ -148,8 +210,26 @@
         "Preservation (optional) - If the specimen needs to be preserved for an extended period, applying a protective layer (like lacquer) can be preferred to stop oxidation."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-steels/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-steels/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-steels/simulation/Simulator2.html"
+        },
+        {
+          "title": "Simulator 3",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-steels/simulation/Simulator3.html"
+        },
+        {
+          "title": "Simulator 4",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-steels/simulation/Simulator4.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Microstructure of Various Steels (hypoeutectoid, eutectoid and hypereutectoid) The aim of this experiment is to study and understand: The iron-carbon phase diagram The eutectoid phase transformation The microstructures of different steel compositions, including hypoeutectoid, eutectoid, and hypereutectoid steels.",
-      "downloadedAt": "2026-12-12T07:57:24.133Z"
+      "downloadedAt": "2026-12-12T21:20:26.783Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__7",
@@ -172,8 +252,22 @@
         "Preservation (optional) - If the specimen needs to be preserved for an extended period, applying a protective layer (like lacquer) can be preferred to stop oxidation."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-cast-irons/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-cast-irons/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-cast-irons/simulation/Simulator2.html"
+        },
+        {
+          "title": "Simulator 3",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-cast-irons/simulation/Simulator3.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Microstructure of Various Cast Irons and Quantification The aim of this experiment is to gain deeper insights into: The phase diagram for cast iron The microstructural characteristics of cast iron under different phase transformations Phase quantification in the microstructure via thresholding technique",
-      "downloadedAt": "2026-12-12T07:57:24.258Z"
+      "downloadedAt": "2026-12-12T21:20:27.487Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__8",
@@ -196,8 +290,18 @@
         "Preservation (optional) - If the specimen needs to be preserved for an extended period, applying a protective layer (like lacquer) can be preferred to stop oxidation."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/common-metallic-materials/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/common-metallic-materials/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/common-metallic-materials/simulation/Simulator2.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Microstructure of Common Metallic Materials (Cu, Al, Ti, brass, etc.) To study the microstructure of common metallic materials (Al, Cu, Ti, brass, and bronze).",
-      "downloadedAt": "2026-12-12T07:57:24.754Z"
+      "downloadedAt": "2026-12-12T21:20:27.021Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__9",
@@ -212,8 +316,18 @@
         "Hardening of the hypo eutectoid steel specimen by heating the sample to about 910°C temperature and holding it 1 hrs at this temperature, followed by quenching in water."
       ],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/tailoring-microstructure/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/tailoring-microstructure/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/tailoring-microstructure/simulation/Simulator2.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab Tailoring Microstructure With Various Heat Treatments (Annealing, Normalizing, and Quenching) To study the tailoring of the microstructure of steel using different heat treatments (annealing, normalizing, and quenching).",
-      "downloadedAt": "2026-12-12T07:57:25.000Z"
+      "downloadedAt": "2026-12-12T21:20:26.938Z"
     },
     {
       "id": "phys-sample-preparation-and-metallography-virtual-lab-new__10",
@@ -224,8 +338,22 @@
       "theory": "Physical Sciences Sample Preparation and Metallography Lab QUANTITATIVE TECHNIQUES FOR GRAIN SIZE MEASUREMENTS 1 Introduction Grain size in materials science and metallurgy refers to the size of the individual crystalline grains within a material microstructure. It plays a crucial role in determining the materials' mechanical, physical, and even chemical properties. Grain size and its accurate measurements are fundamental aspects of materials science and engineering. The ability to control grain size allows for the customization of material properties to meet specific application requirements, thereby making it a critical factor in the design and manufacture of materials and components. Grain size measurements are an essential characteristic of microstructures, and they influence different properties of materials, starting from the mechanical properties (strength, toughness, hardness, ductility, etc.). Some key points related to grain size and its measurements are discussed below. Mechanical properties Grain size significantly influences a material mechanical properties. Smaller grain sizes often increase hardness and strength, while larger grain sizes show improved ductility and toughness. Engineers and materials scientists use grain size control to tailor the application-specific material properties. Heat treatment Grain size control is an essential aspect of the heat treatment process in metallurgy. Heat treatment processes like annealing and quenching can modify grain sizes and, consequently, the material’s mechanical properties. Corrosion resistance It is well known that fine-grain materials always show enhanced corrosion resistance compared to coarse-grain",
       "procedure": [],
       "simulationUrl": "https://spm-iitk.vlabs.ac.in/exp/quantitative-techniques-grain-size/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Simulator 1",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/quantitative-techniques-grain-size/simulation/Simulator1.html"
+        },
+        {
+          "title": "Simulator 2",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/quantitative-techniques-grain-size/simulation/Simulator2.html"
+        },
+        {
+          "title": "Simulator 3",
+          "url": "https://spm-iitk.vlabs.ac.in/exp/quantitative-techniques-grain-size/simulation/Simulator3.html"
+        }
+      ],
       "summary": "Physical Sciences Sample Preparation and Metallography Lab QUANTITATIVE TECHNIQUES FOR GRAIN SIZE MEASUREMENTS The aim of this experiment is twofold: (a) To understand the quantitative techniques for grain size measurement, including the ASTM standard, Heyn’s linear intercept method, and Jeffries planimetric method. (b) To analyse the advantages and limitations of these quantitative techniques in estimating grain size.",
-      "downloadedAt": "2026-12-12T07:57:24.256Z"
+      "downloadedAt": "2026-12-12T21:20:27.599Z"
     }
   ]
 }

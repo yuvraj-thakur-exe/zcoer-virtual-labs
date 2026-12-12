@@ -7,26 +7,13 @@
       "id": "chemsci-inorganic-chemistry-virtual-lab__1",
       "name": "Water analysis - Determination of Physical parameters",
       "url": "https://inoc-amrt.vlabs.ac.in/exp/water-analysis-physical-parameters/",
-      "extractedTitle": "Water analysis - Determination of Physical parameters",
-      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Water analysis-Determination of Physical parameters It is needless to emphasize the importance of water in our life. Without water, there is no life on our planet. We need water for different purposes. We need water for drinking, for industries, for irrigation, for swimming and fishing, etc. Water for different purposes has its own requirements as to composition and purity. Each body of water needs to be analysed on a regular basis to confirm to suitability. The types of analysis could vary from simple field testing for a single analyte to laboratory based multi-component instrumental analysis",
-      "theory": "Chemical Sciences Inorganic Chemistry Virtual Lab Water analysis-Determination of Physical parameters It is needless to emphasize the importance of water in our life. Without water, there is no life on our planet. We need water for different purposes. We need water for drinking, for industries, for irrigation, for swimming and fishing, etc. Water for different purposes has its own requirements as to composition and purity. Each body of water needs to be analysed on a regular basis to confirm to suitability. The types of analysis could vary from simple field testing for a single analyte to laboratory based multi-component instrumental analysis. The measurement of water quality is a very exacting and time consuming process, and a large number of quantitative analytical methods are used for this purpose. Turbidity is the amount of particulate matter that is suspended in water. Turbidity measures the scattering effect that suspended solids have on light: the higher the intensity of scattered light, the higher the turbidity. Material that causes water to be turbid includes: Finely divided organic and inorganic matter. Soluble coloured organic compounds. Microscopic organisms. The turbidity of sample solution can be measured by using Nephelometer. It is usually measured in nephelometric turbidity units (NTU) or Jackson turbidity units (JTU). This method is based on a comparison of the intensity of light scattered by the sample under defined conditions with the intensity of light scattered by a standard reference suspension under the same conditions. The higher the intensity of scattered light, the higher the turbidity. Commonly used primary standard reference suspension is",
-      "procedure": [
-        "Select \"Buffer solution 1 (4.0 pH)\".",
-        "Switch on the pH meter.",
-        "pH meter will show the pH reading as 4.0",
-        "Change the buffer solution to \"Buffer solution 2 (7.0 pH)\".",
-        "Again switch on the pH meter.",
-        "Now pH meter will show 7.0",
-        "Your pH meter is calibrated successfully!",
-        "Select the water samples from the given list.",
-        "pH meter will show the pH reading of the selected water samples.",
-        "Note down the readings.",
-        "Select standard solution from the list, i.e., formazin suspension (20 NTU).",
-        "Load the sample into Nephelometer."
-      ],
-      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/exp/water-analysis-physical-parameters/simulation/index.html",
-      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Water analysis-Determination of Physical parameters It is needless to emphasize the importance of water in our life. Without water, there is no life on our planet. We need water for different purposes. We need water for drinking, for industries, for irrigation, for swimming and fishing, etc. Water for different purposes has its own requirements as to composition and purity. Each body of water needs to be analysed on a regular basis to confirm to suitability. The types of analysis could vary from simple field testing for a single analyte to laboratory based multi-component instrumental analysis",
-      "downloadedAt": "2026-12-12T16:17:21.632Z"
+      "extractedTitle": "Water analysis-Determination of Physical parameters",
+      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Water analysis-Determination of Physical parameters Aim of the experiment To determine the physical parameters such as turbidity, pH, and conductance of a water sample.",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Water analysis-Determination of Physical parameters Aim of the experiment To determine the physical parameters such as turbidity, pH, and conductance of a water sample.",
+      "downloadedAt": "2026-12-12T21:20:32.090Z"
     },
     {
       "id": "chemsci-inorganic-chemistry-virtual-lab__2",
@@ -58,7 +45,7 @@
       "name": "Acid Base Titration",
       "url": "https://inoc-amrt.vlabs.ac.in/exp/acid-base-titration/",
       "extractedTitle": "Acid Base Titration",
-      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Acid Base Titration The word titration comes from the Latin word \"titulus\", which means inscription or title. The French word title means rank. Therefore, Titration means the determination of concentration or rank of a solution with respect to water with a pH of 7. The standard solution is usually added from a graduated vessel called a burette. The process of adding standard solution until the reaction is just complete is termed as titration and the substance to be determined is said to be titrated. All chemical reactions cannot be considered as titrations. A reaction can serve as a basis of a",
+      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Acid Base Titration Aim of the experiment To determine the amount of substance in a solution of unknown concentration using various titrimetric methods.",
       "theory": "Chemical Sciences Inorganic Chemistry Virtual Lab Acid Base Titration The word titration comes from the Latin word \"titulus\", which means inscription or title. The French word title means rank. Therefore, Titration means the determination of concentration or rank of a solution with respect to water with a pH of 7. The standard solution is usually added from a graduated vessel called a burette. The process of adding standard solution until the reaction is just complete is termed as titration and the substance to be determined is said to be titrated. All chemical reactions cannot be considered as titrations. A reaction can serve as a basis of a titration procedure only if the following conditions are satisfied: The reaction must be a fast one. It must proceed stoichiometrically. The change in free energy (ΔG) during the reaction must be sufficiently large for spontaneity of the reaction. There should be a way to detect the completion of the reaction. End point and Equivalent point For a reaction, a stage which shows the completion of a particular reaction is known as end point. Equivalence point is a stage in which the amount of reagent added is exactly and stoichiometrically equivalent to the amount of the reacting substance in the titrated solution. The end point is detected by some physical change produced by the solution, by itself or more usually by the addition of an auxiliary reagent known as an 'indicator'. The end point and the equivalence point may not be identical. End point is usually detected only after adding a slight excess of the titrant. In many cases, the difference between these two will fall within the experimental error. It is a chemical reagent used",
       "procedure": [
         "Choose the titrant.",
@@ -74,9 +61,9 @@
         "Make sure to calibrate the electronic weigh balance before taking the measurements.",
         "Clean all glassware with soap and distilled water. Once the experiment is completed, recap the reagent bottles. Switch off the light, exhaust fan and gas cylinder before leaving the lab."
       ],
-      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/exp/acid-base-titration/simulation/index.html",
-      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Acid Base Titration The word titration comes from the Latin word \"titulus\", which means inscription or title. The French word title means rank. Therefore, Titration means the determination of concentration or rank of a solution with respect to water with a pH of 7. The standard solution is usually added from a graduated vessel called a burette. The process of adding standard solution until the reaction is just complete is termed as titration and the substance to be determined is said to be titrated. All chemical reactions cannot be considered as titrations. A reaction can serve as a basis of a",
-      "downloadedAt": "2026-12-12T16:17:21.766Z"
+      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Acid Base Titration Aim of the experiment To determine the amount of substance in a solution of unknown concentration using various titrimetric methods.",
+      "downloadedAt": "2026-12-12T21:20:28.945Z"
     },
     {
       "id": "chemsci-inorganic-chemistry-virtual-lab__4",
@@ -118,34 +105,24 @@
       "name": "Crystal Field Theory",
       "url": "https://inoc-amrt.vlabs.ac.in/exp/crystal-field-theory/",
       "extractedTitle": "Crystal Field Theory",
-      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Crystal Field Theory CFT was proposed by the physicist Hans Bethe in 1929. Subsequent modifications were proposed by J. H. Van Vleck in 1935 to allow for some covalency in the interactions. Crystal Field Theory was developed to describe important properties of complexes (magnetism, absorption spectra, oxidation states, coordination,). The basis of the model is the interaction of d-orbitals of a central atom with ligands, which are considered as point charges. According to CFT, the attraction between the central metal and ligands in a complex is purely electrostatic. The theory is developed by ",
+      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Crystal Field Theory Aim of the experiment To determine the crystal field stabilization energy (CFSE) of metal complexes.",
       "theory": "Chemical Sciences Inorganic Chemistry Virtual Lab Crystal Field Theory CFT was proposed by the physicist Hans Bethe in 1929. Subsequent modifications were proposed by J. H. Van Vleck in 1935 to allow for some covalency in the interactions. Crystal Field Theory was developed to describe important properties of complexes (magnetism, absorption spectra, oxidation states, coordination,). The basis of the model is the interaction of d-orbitals of a central atom with ligands, which are considered as point charges. According to CFT, the attraction between the central metal and ligands in a complex is purely electrostatic. The theory is developed by considering energy changes of the five degenerate d- orbitals being surrounded by an array of point charges consisting of the ligands. As a ligand approaches the metal ion, the electrons from the ligand will be closer to some of the d-orbitals and farther away from others, causing a loss of degeneracy. The electrons in the d-orbitals and those in the ligand repel each other due to repulsion between like charges. Thus, the d-electrons closer to the ligands will have a higher energy than those further away, which results in the d-orbitals splitting in energy. This splitting is affected by the following factors: The nature of the ligands. The stronger the ligand, the greater is the splitting. Oxidation state of the central metal ion. A higher oxidation state leads to larger splitting. Size of d orbitals (i.e., transition series). Geometry of the complex. Orbital Splitting: The five d-orbitals are given the symbols d xy , d zx , d yz , d x 2 −y 2 , and d z 2 . In a complex they are all differently aligned relative to the incoming charge.",
-      "procedure": [
-        "Select the type of splitting.",
-        "Choose a metal and ligand.",
-        "Click on the orbitals to fill electrons.",
-        "Click on the orbitals thrice to remove electrons.",
-        "Click the submit button to check the electron configuration.",
-        "You will get an indication whether it is correct or wrong.",
-        "If wrong, try again.",
-        "Enter the number of electrons in t2g & eg orbitals in the worksheet given below the simulator.",
-        "CFSE of the selected complex is obtained."
-      ],
-      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/exp/crystal-field-theory/simulation/index.html",
-      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Crystal Field Theory CFT was proposed by the physicist Hans Bethe in 1929. Subsequent modifications were proposed by J. H. Van Vleck in 1935 to allow for some covalency in the interactions. Crystal Field Theory was developed to describe important properties of complexes (magnetism, absorption spectra, oxidation states, coordination,). The basis of the model is the interaction of d-orbitals of a central atom with ligands, which are considered as point charges. According to CFT, the attraction between the central metal and ligands in a complex is purely electrostatic. The theory is developed by ",
-      "downloadedAt": "2026-12-12T16:17:22.618Z"
+      "procedure": [],
+      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Crystal Field Theory Aim of the experiment To determine the crystal field stabilization energy (CFSE) of metal complexes.",
+      "downloadedAt": "2026-12-12T21:20:32.466Z"
     },
     {
       "id": "chemsci-inorganic-chemistry-virtual-lab__7",
       "name": "Group Theory",
       "url": "https://inoc-amrt.vlabs.ac.in/exp/group-theory/",
       "extractedTitle": "Group Theory",
-      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Group Theory Introduction: The symmetry relationships in the molecular structure provide the basis for a mathematical theory, called group theory. The mathematics of group theory is predominantly algebra. Since all molecules are certain geometrical entities, the group theory dealing with such molecules is also called the ‘algebra of geometry’. Symmetry Element: A symmetry element is a geometrical entity such as a point, a line or a plane about which an inversion, a rotation or a reflection is carried out in order to obtain an equivalent orientation. Symmetry Operation: A symmetry operation is ",
+      "aim": "Chemical Sciences Inorganic Chemistry Virtual Lab Group Theory Aim of the experiment To familiarise the 3D geometry of various molecules. To determine the point groups.",
       "theory": "Chemical Sciences Inorganic Chemistry Virtual Lab Group Theory Introduction: The symmetry relationships in the molecular structure provide the basis for a mathematical theory, called group theory. The mathematics of group theory is predominantly algebra. Since all molecules are certain geometrical entities, the group theory dealing with such molecules is also called the ‘algebra of geometry’. Symmetry Element: A symmetry element is a geometrical entity such as a point, a line or a plane about which an inversion, a rotation or a reflection is carried out in order to obtain an equivalent orientation. Symmetry Operation: A symmetry operation is a movement such as an inversion about a point, a rotation about a line or a reflection about a plane in order to get an equivalent orientation. The various symmetry elements and symmetry operations are listed in the table below. Symmetry element Symmetry operation Schoenflies symbol Hermann-Mauguin symbol Centre of Symmetry or Inversion centre Plane of symmetry Reflection θ Axis of symmetry Rotation through Improper axis Rotation followed by reflection in a plane perpendicular to axis Identity element Identity Operation Centre of Symmetry: A point in the molecule from which lines drawn to opposite directions will meet similar points at exactly the same distance. Some of the molecules, which have a centre of symmetry, are: 1,2-di chloro-1,2-di bromoethane(all trans and staggered) Plane of Symmetry: A plane which divides the molecule into two equal halves such that one half is the exact mirror image of the other half. The molecules, which have plane of symmetry, are: The broken line in the σ-plane: If we look from the left side (A)",
       "procedure": [],
-      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/exp/group-theory/simulation/index.html",
-      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Group Theory Introduction: The symmetry relationships in the molecular structure provide the basis for a mathematical theory, called group theory. The mathematics of group theory is predominantly algebra. Since all molecules are certain geometrical entities, the group theory dealing with such molecules is also called the ‘algebra of geometry’. Symmetry Element: A symmetry element is a geometrical entity such as a point, a line or a plane about which an inversion, a rotation or a reflection is carried out in order to obtain an equivalent orientation. Symmetry Operation: A symmetry operation is ",
-      "downloadedAt": "2026-12-12T16:17:22.632Z"
+      "simulationUrl": "https://inoc-amrt.vlabs.ac.in/",
+      "summary": "Chemical Sciences Inorganic Chemistry Virtual Lab Group Theory Aim of the experiment To familiarise the 3D geometry of various molecules. To determine the point groups.",
+      "downloadedAt": "2026-12-12T21:20:28.840Z"
     },
     {
       "id": "chemsci-inorganic-chemistry-virtual-lab__8",

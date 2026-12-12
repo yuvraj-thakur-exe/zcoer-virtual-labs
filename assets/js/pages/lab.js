@@ -48,7 +48,9 @@
       return { mode: 'diode', diodeType: t.includes('germanium') ? 'ge' : 'si' };
     },
     ohmsRc: (t) => {
-      if (t.includes('ohm')) return { mode: 'ohms-dc' };
+      if (t.includes('series') && t.includes('ohm')) return { mode: 'ohms-series-wire' };
+      if (t.includes('parallel') && t.includes('ohm')) return { mode: 'ohms-parallel-wire' };
+      if (t.includes('ohm')) return { mode: 'ohms-series-wire' };
       if (t.includes('discharg')) return { mode: 'rc-discharge' };
       if (t.includes('charg') || t.includes('rc ')) return { mode: 'rc-charge' };
       return { mode: 'rlc-series' };
@@ -569,7 +571,8 @@
     const labDetails = findLabDetails(refMeta);
     const expDetails = findExpDetails(refMeta);
     const officialSimUrl = (expDetails && expDetails.simUrl) || refMeta.url || '';
-    const hasOfficialSim = !!(expDetails && expDetails.simUrl);
+    const subSimulations = (expDetails && Array.isArray(expDetails.subSims) && expDetails.subSims.length) ? expDetails.subSims : [];
+    const hasOfficialSim = !!(expDetails && (expDetails.simUrl || subSimulations.length));
     const theoryOpts = {
       displayTitle,
       lab: lab || baseExp.labName,
@@ -601,6 +604,7 @@
         labName: lab ? `${lab} (${pic})` : baseExp.labName,
         matchedEngineTitle: baseExp.title,
         officialSimUrl,
+        subSimulations,
         hasOfficialSim,
         baseEngineExp: baseExp,
         theoryOpts,
@@ -641,6 +645,7 @@
 
       const prevSimUrl = targetExp.officialSimUrl;
       const hadOfficial = !!targetExp.hasOfficialSim;
+      const prevSubCount = Array.isArray(targetExp.subSimulations) ? targetExp.subSimulations.length : 0;
       if (hit.aim && hit.aim.length >= 30) {
         const cleanAim = stripLeadingBreadcrumb(hit.aim, targetExp.title, refMeta.lab, refMeta.disc);
         targetExp.mirroredAim = cleanAim;
@@ -664,8 +669,14 @@
         targetExp.officialSimUrl = hit.simulationUrl;
         targetExp.hasOfficialSim = true;
       }
+      if (Array.isArray(hit.subSimulations) && hit.subSimulations.length) {
+        targetExp.subSimulations = hit.subSimulations;
+        if (!targetExp.officialSimUrl) targetExp.officialSimUrl = hit.subSimulations[0].url;
+        targetExp.hasOfficialSim = true;
+      }
       targetExp.mirroredLoaded = true;
-      const simUrlChanged = (prevSimUrl !== targetExp.officialSimUrl) || (!hadOfficial && !!targetExp.hasOfficialSim);
+      const subChanged = (Array.isArray(targetExp.subSimulations) ? targetExp.subSimulations.length : 0) !== prevSubCount;
+      const simUrlChanged = (prevSimUrl !== targetExp.officialSimUrl) || (!hadOfficial && !!targetExp.hasOfficialSim) || subChanged;
       if (typeof onHydrated === 'function') onHydrated(targetExp, { simUrlChanged });
     } catch (e) {}
   }
@@ -855,6 +866,8 @@
       ? simParam
       : ((current.exp.hasOfficialSim && navigator.onLine !== false) ? 'official' : 'local');
     let userSelectedSimMode = !!simParam;
+    const rawSubParam = params.get('sub');
+    let activeSubIdx = rawSubParam !== null && rawSubParam !== '' ? Number(rawSubParam) : -1;
     let iframeFitMode = true;
     let simCleanup = null;
 
@@ -1396,6 +1409,28 @@
             </div>
           ` : '';
 
+          const subList = Array.isArray(exp.subSimulations) ? exp.subSimulations : [];
+          const hasSubTopics = subList.length > 0;
+          const validSubIdx = (activeSubIdx >= 0 && activeSubIdx < subList.length) ? activeSubIdx : -1;
+          const activeOfficialUrl = validSubIdx >= 0
+            ? subList[validSubIdx].url
+            : (exp.officialSimUrl || (hasSubTopics ? subList[0].url : ''));
+          const subTopicBarHtml = (useOfficial && hasSubTopics) ? `
+            <div class="card" style="padding:10px 12px; margin-bottom:12px;">
+              <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;">
+                Simulation Sub-Topics (${subList.length} interactive modules)
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;" id="wsSubTopicBar">
+                ${exp.officialSimUrl && !subList.some((s) => s.url === exp.officialSimUrl) ? `
+                  <button type="button" class="btn btn-sm ${validSubIdx === -1 ? 'btn-primary' : 'btn-secondary'}" data-sub-idx="-1">All Sub-Topics Menu</button>
+                ` : ''}
+                ${subList.map((s, idx) => `
+                  <button type="button" class="btn btn-sm ${validSubIdx === idx ? 'btn-primary' : 'btn-secondary'}" data-sub-idx="${idx}">${esc(s.title)}</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : '';
+
           const modeBar = canShowOfficial ? `
             <div class="sim-mode-bar" role="region" aria-label="Simulation engine selector">
               <div class="sim-mode-tabs">
@@ -1407,7 +1442,7 @@
                 </button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                ${useOfficial ? `<button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale official desktop simulation cleanly to fit screen">Fit Screen: ON</button><button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
+                ${useOfficial ? `<button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale official desktop simulation cleanly to fit screen">Fit Screen: ON</button><button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a id="wsOfficialFsLink" href="${esc(activeOfficialUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
                 ${compilerBtnHtml}
                 <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
               </div>
@@ -1418,18 +1453,33 @@
             mainEl.innerHTML = `
               ${refBanner}
               ${modeBar}
+              ${subTopicBarHtml}
               <p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:10px;">${esc(exp.aim)}</p>
               ${renderGuideDrawerHtml(exp)}
               <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage">
-                <iframe id="wsOfficialFrame" src="${esc(exp.officialSimUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
+                <iframe id="wsOfficialFrame" src="${esc(activeOfficialUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
               </div></div>
               ${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline PC Bench above.')}
               ${renderUnitPagerHtml('simulation')}
             `;
             const relBtn = mainEl.querySelector('#reloadOfficialFrame');
             const fEl = mainEl.querySelector('#wsOfficialFrame');
+            const fsLink = mainEl.querySelector('#wsOfficialFsLink');
             const wrapEl = mainEl.querySelector('#simIframeWrap');
             if (relBtn && fEl) relBtn.addEventListener('click', () => { fEl.src = fEl.src; showToast('Official simulation reloaded'); });
+            mainEl.querySelectorAll('[data-sub-idx]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const nextIdx = Number(btn.getAttribute('data-sub-idx'));
+                activeSubIdx = Number.isNaN(nextIdx) ? -1 : nextIdx;
+                const nextUrl = (activeSubIdx >= 0 && subList[activeSubIdx]) ? subList[activeSubIdx].url : exp.officialSimUrl;
+                if (fEl && nextUrl) fEl.src = nextUrl;
+                if (fsLink && nextUrl) fsLink.href = nextUrl;
+                mainEl.querySelectorAll('[data-sub-idx]').forEach((b) => {
+                  b.className = `btn btn-sm ${Number(b.getAttribute('data-sub-idx')) === activeSubIdx ? 'btn-primary' : 'btn-secondary'}`;
+                });
+                global.history.replaceState({}, '', buildUnitHref('simulation', { sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' }));
+              });
+            });
             const cleanOverlay = wireFrameLoader(wrapEl, fEl, true);
             const cleanStage = attachIframeStage(wrapEl, mainEl.querySelector('#simIframeStage'), fEl, mainEl.querySelector('#simScaleBtn'), false);
             simCleanup = () => { if (cleanOverlay) cleanOverlay(); if (cleanStage) cleanStage(); };
@@ -1818,8 +1868,9 @@
     expSwitcher.addEventListener('change', (e) => {
       const val = e.target.value;
       const u = new URL(global.location.href);
-      ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl', 'sim'].forEach((k) => u.searchParams.delete(k));
+      ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl', 'sim', 'sub'].forEach((k) => u.searchParams.delete(k));
       refMeta.title = ''; refMeta.lab = ''; refMeta.labId = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
+      activeSubIdx = -1;
       if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
       else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
       simMode = 'local';

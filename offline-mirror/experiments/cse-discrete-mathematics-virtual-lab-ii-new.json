@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/cycles-graph/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - II Cycles in a graph To understand definitions of Hamiltonian, Euler and Traveling Salesperson cycles To helps student differentiate between Hamiltonian, Euler and Traveling Salesperson cycles To be familiar with common usecases of Cycles in Graph",
-      "downloadedAt": "2026-12-12T16:14:56.268Z"
+      "downloadedAt": "2026-12-12T21:26:12.569Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-ii-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/graph-coloring/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - II Graph Colouring To understand definitions of Graph colouring and chromatic number. To understand how to colour a Graph. To be familiar with common usecases of Graph colouring.",
-      "downloadedAt": "2026-12-12T16:14:54.506Z"
+      "downloadedAt": "2026-12-12T21:26:11.795Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-ii-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/minimum-spanning/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - II Minimum Spanning Trees To understand the concept of spanning trees and the criteria that define a minimum spanning tree (MST) in a weighted graph. To explore and apply Kruskal’s and Prim’s algorithms for computing MSTs through step-by-step visualization. To interactively construct spanning trees and analyze them for validity, optimality, and connectivity. To observe real-world relevance of MSTs in network optimization, such as communication, transportation, and clustering systems.",
-      "downloadedAt": "2026-12-12T16:14:54.700Z"
+      "downloadedAt": "2026-12-12T21:26:11.743Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-ii-new__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/planarity-graphs/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - II Planarity of Graphs Develop an intuitive understanding of planarity in graphs by visually experimenting with graph drawings. Learn to identify edge crossings and understand how they affect planarity. Explore famous examples of planar and non-planar graphs like K4, K5, and K3,3. Gain the ability to distinguish between planar and non-planar graphs through interactive graph manipulation.",
-      "downloadedAt": "2026-12-12T16:14:54.693Z"
+      "downloadedAt": "2026-12-12T21:26:12.771Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-ii-new__5",
@@ -124,9 +124,9 @@
         "Reset and clear options",
         "Get Help When Needed - Click the info icon (ℹ️) to view: Algorithm overview and complexity information"
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/karatsuba-multiplication/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - II Karatsuba's Integer Multiplication Understand the limitations of traditional multiplication - Explore why the conventional \"grade school\" method becomes inefficient for large numbers and recognize the O(n²) complexity bottleneck. Master Karatsuba's recursive divide-and-conquer approach - Learn how clever mathematical insights can reduce multiplication complexity from O(n²) to O(n^1.585) through strategic problem decomposition. Experience hands-on algorithm implementation - Practice implementing the Karatsuba algorithm step-by-step, understanding base cases, recursive calls, and result",
-      "downloadedAt": "2026-12-12T16:14:56.485Z"
+      "downloadedAt": "2026-12-12T21:26:12.091Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-ii-new__6",
@@ -151,14 +151,14 @@
       ],
       "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/permutation-groups/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - II Permutations and Permutation Groups Understand Cyclic Permutations : Learn the fundamental concepts of cyclic permutations and how they represent rearrangements of elements in a set. Explore Parity Concepts : Familiarize yourself with the parity (evenness or oddness) of permutation groups and its mathematical significance. Apply Theory to Practice : Use the acquired knowledge about permutations and parity when interacting with the 15-puzzle simulation to determine its solvability. Analyze Solution Strategies : Understand the mathematical principles behind puzzle solutions and how perm",
-      "downloadedAt": "2026-12-12T16:14:55.069Z"
+      "downloadedAt": "2026-12-12T21:26:12.015Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-ii-new__7",
       "name": "Modular Arithmetic and Applications",
       "url": "https://dm2-iiith.vlabs.ac.in/exp/modular-arithmetic/",
       "extractedTitle": "Modular Arithmetic and Applications",
-      "aim": "Computer Science and Engineering Discrete Mathematics - II Modular Arithmetic and Applications Cryptography is the study and practice of techniques for securing communication and data from adversaries. Among the many cryptographic protocols in use today, the RSA algorithm stands as one of the most influential. It is a public-key cryptosystem grounded in number theory, particularly the concepts of modular arithmetic , prime numbers , and Euler’s Totient Function . This module introduces the mathematical foundations of RSA encryption through a simplified but complete walkthrough. By the end, students will understand how modular arithmetic enabl",
+      "aim": "Computer Science and Engineering Discrete Mathematics - II Modular Arithmetic and Applications Implement a simplified RSA-like system to explore encryption and decryption using modular arithmetic. Understand the role of prime numbers, Euler’s totient function, and modular inverses in cryptographic key generation. Practice modular exponentiation and inverse computation using interactive visualization tools. Demonstrate the real-world application of number theory concepts in securing digital communication.",
       "theory": "Computer Science and Engineering Discrete Mathematics - II Modular Arithmetic and Applications Cryptography is the study and practice of techniques for securing communication and data from adversaries. Among the many cryptographic protocols in use today, the RSA algorithm stands as one of the most influential. It is a public-key cryptosystem grounded in number theory, particularly the concepts of modular arithmetic , prime numbers , and Euler’s Totient Function . This module introduces the mathematical foundations of RSA encryption through a simplified but complete walkthrough. By the end, students will understand how modular arithmetic enables secure communication, and how it is applied to encrypt and decrypt messages using the RSA system. 1. Modular Arithmetic Modular arithmetic is a system of arithmetic for integers where numbers \"wrap around\" after reaching a specified value called the modulus. Formally, if two integers a and b satisfy: a ≡ b (mod n) this means that (a - b) is divisible by n , or that a and b leave the same remainder when divided by n . 17 ≡ 5 (mod 12) Since 17 divided by 12 leaves a remainder of 5. 34 ≡ 10 (mod 12) Because 34 ÷ 12 = 2 remainder 10. 23 ≡ 3 (mod 10) As 23 and 3 both leave remainder 3 when divided by 10. This arithmetic behaves similarly to operations on a clock, where, for example, 14 hours after 10 o'clock brings us back to 12 o'clock: (10 + 14) ≡ 12 (mod 12) 2. Prime Numbers and Euler’s Totient Function Prime Numbers A prime number is an integer greater than 1 that has no positive divisors other than 1 and itself. Prime numbers are central to RSA because the security of the algorithm relies on the difficulty of factoring the product",
       "procedure": [
         "Start the Mission : Click the \"Start Mission\" button to begin the RSA simulation",
@@ -175,8 +175,8 @@
         "Enter your calculated value in the input field labeled \"n = p × q = \""
       ],
       "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/modular-arithmetic/simulation/index.html",
-      "summary": "Computer Science and Engineering Discrete Mathematics - II Modular Arithmetic and Applications Cryptography is the study and practice of techniques for securing communication and data from adversaries. Among the many cryptographic protocols in use today, the RSA algorithm stands as one of the most influential. It is a public-key cryptosystem grounded in number theory, particularly the concepts of modular arithmetic , prime numbers , and Euler’s Totient Function . This module introduces the mathematical foundations of RSA encryption through a simplified but complete walkthrough. By the end, students will understand how modular arithmetic enabl",
-      "downloadedAt": "2026-12-12T16:14:56.582Z"
+      "summary": "Computer Science and Engineering Discrete Mathematics - II Modular Arithmetic and Applications Implement a simplified RSA-like system to explore encryption and decryption using modular arithmetic. Understand the role of prime numbers, Euler’s totient function, and modular inverses in cryptographic key generation. Practice modular exponentiation and inverse computation using interactive visualization tools. Demonstrate the real-world application of number theory concepts in securing digital communication.",
+      "downloadedAt": "2026-12-12T21:26:12.571Z"
     },
     {
       "id": "cse-discrete-mathematics-virtual-lab-ii-new__8",
@@ -185,10 +185,23 @@
       "extractedTitle": "Conditional Probability and Bayes",
       "aim": "Computer Science and Engineering Discrete Mathematics - II Conditional Probability and Bayes Understand conditional probability and how it differs from joint and marginal probability through visual, interactive setups. Learn and apply Bayes’ Theorem to real-world scenarios such as medical testing, email spam filtering, and quality control. Interpret and compute probabilities using visual tools such as Venn diagrams, population grids, and tree diagrams. Build intuition around P(A|B) vs P(B|A) by receiving immediate feedback on common mistakes and misconceptions.",
       "theory": "Computer Science and Engineering Discrete Mathematics - II Conditional Probability and Bayes Probability is all around us—whether it's predicting the weather, filtering out spam emails, or diagnosing a disease. One of the most powerful tools in probability theory is Bayes’ Theorem , which allows us to update our beliefs in light of new evidence. This experiment is designed to help students explore conditional probability and Bayes' Theorem using engaging visual tools and real-life contexts. What is Conditional Probability? Conditional probability is the probability of an event occurring given that another event has already occurred. Notation : P(A|B) is the probability of event A occurring given that B has occurred. P ( A ∣ B ) = P ( A ∩ B ) P ( B ) P(A|B) = \\frac{P(A \\cap B)}{P(B)} P ( A ∣ B ) = P ( B ) P ( A ∩ B ) ​ This tells us how likely A is, assuming that B is known to have happened. Event A: A person has a cold. Event B: The person sneezes. P(A|B) answers: If a person is sneezing, how likely is it that they have a cold? This is not the same as P(B|A) – which would be the probability that a person sneezes if they have a cold. Bayes' Theorem: Turning Probabilities Around Often, we know P(B|A) , but we really want to know P(A|B) . This is where Bayes' Theorem comes in: P ( A ∣ B ) = P ( B ∣ A ) ⋅ P ( A ) P ( B ) P(A|B) = \\frac{P(B|A) \\cdot P(A)}{P(B)} P ( A ∣ B ) = P ( B ) P ( B ∣ A ) ⋅ P ( A ) ​ It combines: P(B|A) : How likely is the evidence, given the cause? P(A) : The base rate (prior probability) of the cause. P(B) : The total probability of the evidence. Visual Tools Used To build intuition, we explore these representations: 1. Venn Diagrams Visualize",
-      "procedure": [],
+      "procedure": [
+        "Probability Tree Visualization (left panel): Displays an interactive tree diagram showing the hierarchical structure of conditional probabilities",
+        "Controls Section (right panel): Contains the question prompt, answer input field, and navigation buttons",
+        "Theory Section (bottom): Provides reference cards explaining key concepts",
+        "Medical Test : Calculating the probability of having a disease given a positive test result",
+        "Email Spam : Determining the likelihood that an email is spam given it contains certain keywords",
+        "Weather Prediction : Estimating rain probability based on morning cloud conditions",
+        "The scenario title with a descriptive icon",
+        "A probability tree diagram with four main components: Root node representing the entire population",
+        "First level branches showing the base rates (prior probabilities)",
+        "Second level branches showing the conditional probabilities",
+        "Leaf nodes displaying the joint probabilities as percentages",
+        "Root Node : \"Population\" represents the entire sample space"
+      ],
       "simulationUrl": "https://dm2-iiith.vlabs.ac.in/exp/conditional-probability-bayes/simulation/index.html",
       "summary": "Computer Science and Engineering Discrete Mathematics - II Conditional Probability and Bayes Understand conditional probability and how it differs from joint and marginal probability through visual, interactive setups. Learn and apply Bayes’ Theorem to real-world scenarios such as medical testing, email spam filtering, and quality control. Interpret and compute probabilities using visual tools such as Venn diagrams, population grids, and tree diagrams. Build intuition around P(A|B) vs P(B|A) by receiving immediate feedback on common mistakes and misconceptions.",
-      "downloadedAt": "2026-12-12T16:14:56.368Z"
+      "downloadedAt": "2026-12-12T21:26:11.940Z"
     }
   ]
 }

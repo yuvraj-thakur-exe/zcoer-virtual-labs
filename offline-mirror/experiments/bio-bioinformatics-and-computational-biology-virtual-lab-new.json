@@ -21,7 +21,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/weka-tool/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Basic machine learning using the WEKA tool To understand about Artificial intelligence (AI), Deep learning and Machine learning. To understand about different classification of machine learning algorithms:-Supervised, Unsupervised and Reinforcement Learning Algorithms. To learn more about machine learning using WEKA tool.",
-      "downloadedAt": "2026-12-12T16:15:59.203Z"
+      "downloadedAt": "2026-12-12T21:26:48.753Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__2",
@@ -42,7 +42,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/dbsnp-clin-var/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Browsing genetic variation databases with dbSNP & CLIN Var Learning Objectives To understand and learn about the different types, causes and examples of genetic variations. To learn about different genetic variation databases. To learn about how to browse a genetic variation database such as dbSNP and CLIN Var. To learn about the variant type, alleles, chromosome, clinical significance of a gene by browsing the database dbSNP and ClinVar.",
-      "downloadedAt": "2026-12-12T16:15:58.173Z"
+      "downloadedAt": "2026-12-12T21:26:48.984Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__3",
@@ -51,10 +51,15 @@
       "extractedTitle": "Similarity search using BLAST",
       "aim": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Similarity search using BLAST Learning Objectives • To learn the basics of the BLAST algorithm and the tool's working. • To learn types of BLAST and its application in genetic studies. • To understand biological, structural, functional, phylogenetic, and evolutionary relationships between the given biological sequences.",
       "theory": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Similarity search using BLAST Introduction With the discovery of genetic code, biological research has been dwelling to understand the evolutionary relationships between various genes and proteins by analysis of the nucleotide and amino acid sequences. The aim was to infer functional and evolutionary relationships between various species thereby identifying a common ancestor. Bioinformatics, a multidisciplinary field emphasizes storing, analyzing, and interpreting biological information available in various databases using computer science and information technology. BLAST (Basic Local Alignment Search Tool), a commonly used tool in bioinformatics for sequence comparison for identifying sequence similarity that has become a fundamental tool in life science research due to its heuristic search nature, flexibility, and reliability. Sequence alignment marks as a key step in data processing in many bioinformatics and molecular biology applications. In bioinformatics, analyzing sequence similarity is a key research topic in DNA sequence analysis as a purpose for constructing phylogenetic trees, studying gene function and for predicting protein structure. In a broader sense, comparison of nucleotide or protein sequences helps to identify function of new genetic sequences, predicting members of gene families and finally to explore evolutionary relationships. With whole genome sequencing it has been noted that with sequence similarity search, one can predict the location and function of protein-coding and transcription regulation regions of genomic DNA. As sequence alignment is important in genetic",
-      "procedure": [],
+      "procedure": [
+        "Open the simulator tab",
+        "Users need to upload DNA or Protein sequence in FASTA File Format. A sample FASTA file is provided in the interface. Users can download the file by clicking on “Download a Sample FASTA file” and then can upload the same file for analysis.",
+        "Two programs in BLAST, blastp and blastn were provided in GUI. blastp: query sequence and the target sequence is an amino acid database. blastn : query sequence and target sequence is nucleotide sequence database. Databases nt is (nucleotide database) and nr is (non-redundant database).",
+        "After uploading FASTA file, user can select program blastp or blastn. If blastn is selected as the program, user can select either nt or nr as database. If blastp is selected user must select nr as database. Then click on submit button to run the simulation."
+      ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/search-blast/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Similarity search using BLAST Learning Objectives • To learn the basics of the BLAST algorithm and the tool's working. • To learn types of BLAST and its application in genetic studies. • To understand biological, structural, functional, phylogenetic, and evolutionary relationships between the given biological sequences.",
-      "downloadedAt": "2026-12-12T16:15:59.579Z"
+      "downloadedAt": "2026-12-12T21:26:49.261Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__4",
@@ -69,7 +74,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/protein-structure/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Visualization of Protein Structure Learning Objectives To learn and visualise the basic structure of a protein molecule. To identify the secondary and tertiary structural features of a protein from Protein Data Bank (PDB). To identify and label the different amino acids in a protein To obtain high definition images for scientific articles",
-      "downloadedAt": "2026-12-12T16:15:58.293Z"
+      "downloadedAt": "2026-12-12T21:26:48.780Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__5",
@@ -94,7 +99,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/gromacs/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Molecular Dynamics Simulation: GROMACS Learning Objectives • To learn the principles of molecular dynamics simulation and to learn GROMACS software package in general. • To analyze and interpret molecular dynamics data and to validate the data for scientific analysis.",
-      "downloadedAt": "2026-12-12T16:15:57.938Z"
+      "downloadedAt": "2026-12-12T21:20:19.295Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__6",
@@ -113,7 +118,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/algorithms-bioinformatics/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Basic Algorithms in Bioinformatics Learning Objectives To learn the basic algorithms commonly used in bioinformatics along with its applications. To evaluate sequence alignment, sequence similarity, sequence assembly and phylogeny analysis from a given sequence.",
-      "downloadedAt": "2026-12-12T16:15:58.195Z"
+      "downloadedAt": "2026-12-12T21:26:48.822Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__7",
@@ -130,7 +135,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/file-format-converter/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology Conversion of sequence from one database format to another using file format converter Aim of the experiment To learn the most popular file formats used in bioinformatics for representing a biological sequence. To convert the format of a given biological sequence to another format for performing various tasks in bioinformatics.",
-      "downloadedAt": "2026-12-12T16:15:59.477Z"
+      "downloadedAt": "2026-12-12T21:26:48.571Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__8",
@@ -149,9 +154,9 @@
         "User can analyse the Nucleotide content of the given sample file in a graphical plot with N content (%) in the Y-axis and Position (sequence length) in the X-axis.",
         "After analysing the Sequence content ,GC content and Nucleotide content of the given DNA sample, User can go to the home page of the Graphical user interface, by clicking on Reset Button."
       ],
-      "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/next-generation-sequencing/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology An introduction to Next Generation Sequencing (NGS) Learning Objectives To provide a brief overview of Next Generation sequencing (NGS) protocols. To analyse the FASTQ files",
-      "downloadedAt": "2026-12-12T16:15:58.601Z"
+      "downloadedAt": "2026-12-12T21:26:52.259Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__9",
@@ -166,7 +171,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/dna-sequence/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology To find out the number of times a sequence is repeated in a given DNA sequence • To understand basics of Repetitive DNA sequences and its importance in genetics and molecular biology. • To identify and calculate the number of repetitive DNA sequence in a DNA strand. • To study restriction endonucleases, its cleavage sites and identifying how restriction endonucleases cleaves the DNA strands at recognition sites to form cohesive ends.",
-      "downloadedAt": "2026-12-12T16:15:57.748Z"
+      "downloadedAt": "2026-12-12T21:26:49.152Z"
     },
     {
       "id": "bio-bioinformatics-and-computational-biology-virtual-lab-new__10",
@@ -183,7 +188,7 @@
       ],
       "simulationUrl": "https://bcb-au.vlabs.ac.in/exp/sequence-composition/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Computational Biology To analyze the sequence of a given DNA and find out sequence composition • To analyze the general compositional features of a given DNA sequence. • To quantitatively evaluate genome organization and biological functions of the genome in a broader sense • To further apply knowledge on sequence composition for molecular biology experiments",
-      "downloadedAt": "2026-12-12T16:15:57.945Z"
+      "downloadedAt": "2026-12-12T21:26:48.658Z"
     }
   ]
 }

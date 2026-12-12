@@ -13,9 +13,9 @@
       "procedure": [
         "There is no procedure as we are trying to understand the basic data flow in a PLC."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-interface-to-plc-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab Introduction to PLC and Introduction to digital I/O interface to PLC To understand the basic working of Programmable Logic Controller (PLC) by taking a simple program.",
-      "downloadedAt": "2026-12-12T16:15:07.019Z"
+      "downloadedAt": "2026-12-12T21:26:20.785Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__2",
@@ -30,7 +30,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-ladder-logic-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab Introduction to ladder logic To implement basic logic gate function using PLC.",
-      "downloadedAt": "2026-12-12T16:15:05.731Z"
+      "downloadedAt": "2026-12-12T21:26:19.008Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__3",
@@ -49,7 +49,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-on-delay-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab PLC On-Delay Timer Instruction To understand the working of on-delay timer instruction in a programmable logic controller.",
-      "downloadedAt": "2026-12-12T16:15:05.146Z"
+      "downloadedAt": "2026-12-12T21:26:19.274Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__4",
@@ -66,7 +66,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-off-delay-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab PLC Off-Delay Timer Instruction To understand the working of Off-Delay Timer instruction in a Programmable Logic Controller.",
-      "downloadedAt": "2026-12-12T16:15:06.972Z"
+      "downloadedAt": "2026-12-12T21:26:20.560Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__5",
@@ -85,7 +85,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-retentive-timer-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab PLC Retentive Timer On Instruction To understand the working of retentive timer on instruction in a PLC.",
-      "downloadedAt": "2026-12-12T16:15:05.815Z"
+      "downloadedAt": "2026-12-12T21:26:18.865Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__6",
@@ -102,7 +102,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-count-up-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab PLC Count-Up instruction To understand the working of a count up instruction in a Programmable Logic Controller.",
-      "downloadedAt": "2026-12-12T16:15:06.962Z"
+      "downloadedAt": "2026-12-12T21:26:18.876Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__7",
@@ -119,7 +119,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-count-down-nitk-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab PLC Count-Down instruction To understand the working of a count-down instruction in a programmable logic controller.",
-      "downloadedAt": "2026-12-12T16:15:05.124Z"
+      "downloadedAt": "2026-12-12T21:26:19.081Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__8",
@@ -144,7 +144,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-garage-shutter-plc-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab Garage Shutter Opening and Closing Using PLC To understand the working of Garage shutter opening and closing using PLC..",
-      "downloadedAt": "2026-12-12T16:15:05.975Z"
+      "downloadedAt": "2026-12-12T21:26:18.819Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__9",
@@ -153,10 +153,23 @@
       "extractedTitle": "Container Filling Process Using PLC",
       "aim": "Electrical Engineering Industrial Electric Drives Lab Container Filling Process Using PLC To understand the working of Container filling process using a programmable logic controller.",
       "theory": "Electrical Engineering Industrial Electric Drives Lab Container Filling Process Using PLC Introduction In order to understand, the container filling process, we need certain instrument like Motor, Conveyor, Solenoid valve, level sensor, proximity sensor, LED's, push button and Programmable Logic Controller. Motor is required to produce the torque and power required to pull the conveyor. Level Sensor : Level sensors are used to detect the level of substances that flow, which include liquids, slurries, granular materials etc. The substance which is being measured can be inside a container or can be in its natural form (e.g. a river or a lake). The measurement of level can be either continuous or point values. Continuous level sensors measure level within a specified range and determine the exact amount of substance in a certain place, while point-level sensors only indicate whether the substance is above or below the sensing point. The selection criteria include the physical phase (liquid, solid or slurry), temperature, pressure or vacuum, chemistry, dielectric constant of the medium, specific gravity of the medium etc. Sensors which are available for point level detection of solids are: Vibrating point Rotating paddle Admittance type Sensors which are available for point level detection of solids are: Pulse-Wave ultrasonic(Non Invasive): Magnetic and mechanical float Sensor for both point level detection and continuous monitoring of solids and liquids: Optical interface Sensors for continuous level measurement of liquids: Magnetostrictive Resistive chain Hydrostatic pressure For our experiment Point level detection of liquids is concerned. Proximity sensor : A proximity",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Since the inputs and outputs to the PLC are less, 8-point input module and 8-point output modules is sufficient, where CPU resides in slot 0, input module resides in slot and output module in slot 2.and output signal.",
+        "Let us assign address for the input and output signals of the PLC: Start (Normally open push button) : I:1/0",
+        "Stop (Normally closed push button) :I:1/1",
+        "SOLENOID VALUE : O:2/1",
+        "RUN (LED) : O:2/2",
+        "FILL (LED) : O:2/3",
+        "FULL (LED) : O:2/4",
+        "PROX SENSOR(Proximity sensor) : I:1/3",
+        "LEVEL SENSOR(Level sensor) : I:1/4",
+        "Let us see its ladder logic diagram:",
+        "In order to understand the working of container filling process, click the start and stop push buttons and observe the ladder diagram and LED’s correspondingly",
+        "The above screen shot shows the condition before the current-batch container gets filled."
+      ],
+      "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-container-filling-process-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab Container Filling Process Using PLC To understand the working of Container filling process using a programmable logic controller.",
-      "downloadedAt": "2026-12-12T16:15:07.190Z"
+      "downloadedAt": "2026-12-12T21:26:18.942Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__10",
@@ -181,14 +194,14 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-simultaneous-output-interlock-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab Simultaneous output interlock using PLC To understand the concept of simultaneous output interlock of motors using PLC.",
-      "downloadedAt": "2026-12-12T16:15:05.584Z"
+      "downloadedAt": "2026-12-12T21:26:18.964Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__11",
       "name": "Maximum Simultaneous Operations Limiter using PLC",
       "url": "https://ied-nitk.vlabs.ac.in/exp/exp-maximum-simultaneous-operations-limiter-nitk/index.html",
       "extractedTitle": "Maximum Simultaneous Operations Limiter using PLC",
-      "aim": "Electrical Engineering Industrial Electric Drives Lab Maximum Simultaneous Operations Limiter using PLC Introduction In many applications there will be limit on the current drown, in such cases maximum simultaneous operation limiter is required. In our experiment, there are three motors, each with its own start-stop buttons. Any two may run at a time. Also any one may run by itself. Introduction To Logic : A hardwired control circuit can be represented by conventional hardwired relay ladder diagram. In any hardwired circuit, there should be electrical continuity in order for the load to energize. Basics about conventional ladder and PLC ladde",
+      "aim": "Electrical Engineering Industrial Electric Drives Lab Maximum Simultaneous Operations Limiter using PLC To understand the concept of Maximum simultaneous operation limiting using a PLC.",
       "theory": "Electrical Engineering Industrial Electric Drives Lab Maximum Simultaneous Operations Limiter using PLC Introduction In many applications there will be limit on the current drown, in such cases maximum simultaneous operation limiter is required. In our experiment, there are three motors, each with its own start-stop buttons. Any two may run at a time. Also any one may run by itself. Introduction To Logic : A hardwired control circuit can be represented by conventional hardwired relay ladder diagram. In any hardwired circuit, there should be electrical continuity in order for the load to energize. Basics about conventional ladder and PLC ladder logic : Electrical sequence of operation in hardwired relay circuits can be represented by electrical ladder diagram. Ladder diagram shows the interconnection of field devices. In the ladder diagram, each rung shows how a field device is turned on and also shows how it interacts with next field devices. The difference between a PLC ladder program and relay ladder rungs is the continuity. In an electrical rung diagram, there is an electrical continuity only when the current flows from left power rail to right power rail. Fig (a), shows electrical continuity when SW 1 is closed, as the current flows from L-1 to L-2 energizing the load. Even though PLC ladder logic was modeled after the conventional relay ladder, there is no electrical continuity in PLC ladder logic. PLC ladder rungs should have logical continuity in order for the output to energize. PLC ladder program uses familiar terms like \"rungs\" and \"normally open\" and \"normally closed\" contacts, but the relay ladder logic has no electrical continuity between an input and the",
       "procedure": [
         "All the three motors have their own start and stop push buttons. Both start and stop push buttons are of normally open types.",
@@ -204,9 +217,9 @@
         "MOTOR3 = O :2/2",
         "MTR 1 LED = O :2/3"
       ],
-      "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-maximum-simultaneous-operations-limiter-nitk/simulation/index.html",
-      "summary": "Electrical Engineering Industrial Electric Drives Lab Maximum Simultaneous Operations Limiter using PLC Introduction In many applications there will be limit on the current drown, in such cases maximum simultaneous operation limiter is required. In our experiment, there are three motors, each with its own start-stop buttons. Any two may run at a time. Also any one may run by itself. Introduction To Logic : A hardwired control circuit can be represented by conventional hardwired relay ladder diagram. In any hardwired circuit, there should be electrical continuity in order for the load to energize. Basics about conventional ladder and PLC ladde",
-      "downloadedAt": "2026-12-12T16:15:07.284Z"
+      "simulationUrl": "",
+      "summary": "Electrical Engineering Industrial Electric Drives Lab Maximum Simultaneous Operations Limiter using PLC To understand the concept of Maximum simultaneous operation limiting using a PLC.",
+      "downloadedAt": "2026-12-12T21:26:22.681Z"
     },
     {
       "id": "ee-industrial-electric-drives-lab__12",
@@ -231,7 +244,7 @@
       ],
       "simulationUrl": "https://ied-nitk.vlabs.ac.in/exp/exp-motor-forward-reverse-direction-control-nitk/simulation/index.html",
       "summary": "Electrical Engineering Industrial Electric Drives Lab Motor forward and reverse direction control using PLC To achieve motor forward and reverse direction control using a PLC.",
-      "downloadedAt": "2026-12-12T16:15:06.006Z"
+      "downloadedAt": "2026-12-12T21:26:19.019Z"
     }
   ]
 }

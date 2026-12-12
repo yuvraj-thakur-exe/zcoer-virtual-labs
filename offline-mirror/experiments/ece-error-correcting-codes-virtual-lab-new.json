@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Part-1: Preliminaries Part-2: Linear Block Codes Part-1: Preliminaries Part-2: Linear Block Codes Linear Block Codes The aim of this experiment is to introduce students with the basics of linear block codes. The experiment would begin with an introduction to finite fields, binary arithmetic, and vector spaces, which will be useful for other experiments in this lab as well. We will then introduce the definition of a linear block code and also introduce various associated parameters such as length, dimension, and minimum distance of the code. Finally as an illustration, we will in",
-      "downloadedAt": "2026-12-12T07:56:32.878Z"
+      "downloadedAt": "2026-12-12T21:19:34.489Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/generator-matrix/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Generator Matrix The aim of this experiment is to introduce students with the concepts of a generator matrix and a parity check matrix of a linear block code. Students will learn how to encode a message using the given generator matrix and also construct a generator matrix associated with the given code. We will then introduce a parity check matrix of the code and also explore some properties of the generator and parity check matrix of the The structure of the experiment is as follows: Codebook generation Generator matrix Parity check matrix",
-      "downloadedAt": "2026-12-12T07:56:32.612Z"
+      "downloadedAt": "2026-12-12T21:26:01.188Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__3",
@@ -75,7 +75,7 @@
       ],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/hamming-codes/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Hamming Codes In this experiment, the student will learn about the basic properties of Hamming codes. A binary Hamming code of parameters [7,4,3] can be represented through a diagram of 3 circles. We will illustrate the encoding of Hamming codes through three circles. We will demonstrate the minimum distance of the code. We will also show how a received vector with a single error can be corrected by the Hamming code. The structure of the experiment is as follows: Error Correction",
-      "downloadedAt": "2026-12-12T07:56:32.625Z"
+      "downloadedAt": "2026-12-12T21:26:01.190Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__4",
@@ -99,7 +99,7 @@
       ],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/error-detection-correction/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Error Detection and Correction, Standard Array, Syndrome Decoding The aim of this experiment is to introduce students with standard array and syndrome decoding of linear block codes when the noise is introduced by the binary symmetric channel. Students will first learn how to construct a standard array corresponding to the given code and then use it to decode the given received vector. We will also introduce syndrome decoding method which is a simplified version of the standard array decoding. Through this experiment, students will be able to identify the set of error patterns t",
-      "downloadedAt": "2026-12-12T07:56:32.678Z"
+      "downloadedAt": "2026-12-12T21:26:01.119Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__5",
@@ -124,7 +124,7 @@
       ],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/convolutional-codes/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Convolutional Codes and Viterbi Decoding In this experiment, we will introduce a new family of error correcting codes, namely convolutional codes. The aim of this experiment is to introduce students with convolutional codes and their decoding via Viterbi algorithm. Students will learn the encoding of convolutional codes using shift registers. They will understand the concept of state diagram and trellis diagram of a convolutional code. Finally, decoding of convolutional codes using the Viterbi algorithm will be illustrated. The structure of the experiment is as follows: State Di",
-      "downloadedAt": "2026-12-12T07:56:32.752Z"
+      "downloadedAt": "2026-12-12T21:26:01.178Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__6",
@@ -149,7 +149,7 @@
       ],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/finite-fields/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Basics of Finite Fields The aim of this experiment is to introduce the concepts of finite fields. The experiment would begin with prime fields F p \\mathbb{F}_{p} F p ​ , where p ≥ 2 p \\geq 2 p ≥ 2 is a prime number. We will then introduce the extended Euclidean Algorithm and the construction of finite fields. Further, the student will learn the representation of field elements and minimal polynomials. The structure of the experiment is as follows: Euclidean Division Algorithm Elements of Finite Field Minimal Polynomial",
-      "downloadedAt": "2026-12-12T07:56:32.957Z"
+      "downloadedAt": "2026-12-12T21:26:04.714Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__7",
@@ -174,7 +174,7 @@
       ],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/reed-solomon-codes/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Reed-Solomon Codes The aim of this experiment is to introduce students to the concepts of Maximum Distance Separable (MDS) codes and the encoding of one such code called the Reed-Solomon (RS) code. RS codes are widely used for error control in communication and storage systems since they have optimal error-correcting capabilities with a field size nearly equal to the length of the code, and they are easy to implement as they are constructed based on evaluating polynomials with coefficients from the finite field. The structure of the experiment is as follows: Encoding of RS codes",
-      "downloadedAt": "2026-12-12T07:56:33.008Z"
+      "downloadedAt": "2026-12-12T21:26:01.038Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__8",
@@ -199,7 +199,7 @@
       ],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/cyclic-codes/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes Cyclic codes In this experiment, we will introduce students with the basics of cyclic codes, which form a subclass of linear block codes. We will first provide a definition of cyclic codes and then describe the generator polynomial associated with a cyclic code. While cyclic codes (being linear block codes) can be encoded and decoded using the methods described in Experiments 2 and 4, owing to inherent structural properties, this can be implemented very efficiently using shift registers. In this experiment, students will learn efficient shift register based implementation of an ",
-      "downloadedAt": "2026-12-12T07:56:32.480Z"
+      "downloadedAt": "2026-12-12T21:26:01.440Z"
     },
     {
       "id": "ece-error-correcting-codes-virtual-lab-new__9",
@@ -208,23 +208,10 @@
       "extractedTitle": "BCH Codes",
       "aim": "Electronics and Communication Engineering Error Correcting Codes The aim of this experiment is to introduce students with the concepts of Bose-Chaudhuri-Hocquenghem codes (BCH codes). These codes form a class of cyclic error-correcting codes that are constructed using polynomials over a finite field (Galois field). In this experiment, our focus will be on the encoding and decoding of binary BCH codes. Firstly, we will provide a generator polynomial associated with the t − t- t − error-correcting binary BCH code. Next, we will see the decoding of t t t -error-correcting BCH code by identifying the syndrome components of the received polynomial. Particularly, in this experiment, we will discuss Berlekamp's iterative algorithm to identify the errors in the given received vector. The structure of the experiment is as follows: Construction of ",
       "theory": "Electronics and Communication Engineering Error Correcting Codes In this experiment, we consider a binary primitive BCH code, which is a subclass of binary BCH codes that is one of the most important from the standpoint of both theory and implementation. A detailed discussion of the topics covered in this experiment can be found in [1, Chapter 6]. One of the most important and popular subclass of nonbinary BCH codes is the Reed-Solomon codes, presented in Experiment-7. The theory associated with this experiment is divided into three parts: Preliminaries Encoding of Binary Primitive BCH codes Decoding of Binary Primitive BCH codes 1. Preliminaries In this section, we recall the basics of Galois fields (fields of prime power F p m \\mathbb{F}_{p^{m}} F p m ​ ) and the construction of the minimal polynomial of an element belonging to the Galois field. For more details, students can refer to Experiment-6 (Part-4). In this experiment, we are studying only binary BCH code. Therefore, we consider the Galois field with p = 2 p=2 p = 2 , i.e., F 2 m = { 0 , 1 , α , α 2 , … , α 2 m − 2 } \\mathbb{F}_{2^{m}} = \\{0, 1, \\alpha, \\alpha^{2}, \\ldots, \\alpha^{2^{m}-2} \\} F 2 m ​ = { 0 , 1 , α , α 2 , … , α 2 m − 2 } . Here α \\alpha α is the primitive element, which is the root of a primitive polynomial of degree m m m over F 2 \\mathbb{F}_{2} F 2 ​ and α 2 m − 1 = 1 \\alpha^{2^{m}-1} = 1 α 2 m − 1 = 1 . Notice that any non-zero element can be generated by the primitive element α \\alpha α (i.e., α \\alpha α raised to the power of some i , 0 ≤ i ≤ 2 m − 2 i , \\,0 \\leq i \\leq 2^{m}-2 i , 0 ≤ i ≤ 2 m − 2 ). For an example all the elements of the field F 2 4 \\mathbb{F}_{2^{4}} F 2 4 ​ is provided",
-      "procedure": [
-        "Initially, all the polynomials are in grey background.",
-        "Clicking on a polynomial changes its background color from grey to green. All the polynomials with green background are the selected polynomials.",
-        "To deselect a polynomial, click on it again. Its background color changes back to grey.",
-        "Select all the minimal polynomials and click on Submit .",
-        "Observations section displays whether all the correct polynomials are selected or not.",
-        "If all the correct minimal polynomials have been selected, a field to enter the generator polynomial will be displayed.",
-        "Use only lower case x in the field. Expressions like x 2 can be entered in the field by typing x^2 on the keyboard.",
-        "1, +, x, x^2, x^3, ..., x^10 and their combinations need to be entered in the field in this task. Do not enter any other symbols.",
-        "Enter the polynomials in either increasing order of degree (from the lowest degree term to the highest) or decreasing order of degree (from the highest degree term to the lowest). For example, only 1+x^2+x^7+x^8 or x^8+x^7+x^2+1 is allowed. Any other permutation is not allowed. For example x^7+1+x^2+x^8 is not allowed.",
-        "Enter the encoding polynomial in the field and click on Submit .",
-        "The correctness of the entered answer is displayed in Observations .",
-        "Next - Displays the next example."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ecc-iiith.vlabs.ac.in/exp/bch-codes/simulation/index.html",
       "summary": "Electronics and Communication Engineering Error Correcting Codes The aim of this experiment is to introduce students with the concepts of Bose-Chaudhuri-Hocquenghem codes (BCH codes). These codes form a class of cyclic error-correcting codes that are constructed using polynomials over a finite field (Galois field). In this experiment, our focus will be on the encoding and decoding of binary BCH codes. Firstly, we will provide a generator polynomial associated with the t − t- t − error-correcting binary BCH code. Next, we will see the decoding of t t t -error-correcting BCH code by identifying the syndrome components of the received polynomial",
-      "downloadedAt": "2026-12-12T07:56:32.596Z"
+      "downloadedAt": "2026-12-12T21:26:04.700Z"
     }
   ]
 }

@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/numerical-representation/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Numerical Representation To investigate how numbers and combinations are represented and indexed in binary and lexicographical order using computer programming techniques.",
-      "downloadedAt": "2026-12-12T16:14:58.115Z"
+      "downloadedAt": "2026-12-12T21:26:14.025Z"
     },
     {
       "id": "cse-problem-solving-lab__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/beauty-of-numbers/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Beauty of Numbers To explore and appreciate the mathematical properties and patterns of numbers through computational problem solving, focusing on perfect numbers, continued fractions, and other elegant number-theoretic concepts using programming techniques.",
-      "downloadedAt": "2026-12-12T16:14:58.368Z"
+      "downloadedAt": "2026-12-12T21:26:14.275Z"
     },
     {
       "id": "cse-problem-solving-lab__3",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/more-on-numbers/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab More on Numbers To explore and understand advanced properties and patterns of numbers through computational problem solving, focusing on divisibility, digital roots, circular numbers, and other intriguing number-theoretic concepts using programming techniques.",
-      "downloadedAt": "2026-12-12T16:14:58.548Z"
+      "downloadedAt": "2026-12-12T21:19:47.500Z"
     },
     {
       "id": "cse-problem-solving-lab__4",
@@ -93,7 +93,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/factorials/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab To explore and understand the mathematical properties, computational challenges, and applications of factorials through problem solving and programming, focusing on efficient algorithms and real-world contexts.",
-      "downloadedAt": "2026-12-12T16:14:58.375Z"
+      "downloadedAt": "2026-12-12T21:26:15.531Z"
     },
     {
       "id": "cse-problem-solving-lab__5",
@@ -116,7 +116,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/string-operations/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab String Operations To explore and understand the properties, algorithms, and problem-solving techniques related to strings, focusing on palindromes, subsequences, and other fundamental string operations using programming.",
-      "downloadedAt": "2026-12-12T16:14:58.107Z"
+      "downloadedAt": "2026-12-12T21:26:15.543Z"
     },
     {
       "id": "cse-problem-solving-lab__6",
@@ -139,7 +139,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/recursion/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab To understand and apply the principles of recursion to solve computational problems, analyze recursive processes, and appreciate the power and elegance of recursive thinking in computer programming.",
-      "downloadedAt": "2026-12-12T16:14:58.105Z"
+      "downloadedAt": "2026-12-12T21:26:14.591Z"
     },
     {
       "id": "cse-problem-solving-lab__7",
@@ -148,21 +148,10 @@
       "extractedTitle": "Advanced Arithmetic",
       "aim": "Computer Science and Engineering Problem Solving Lab Advanced Arithmetic To understand and apply advanced arithmetic techniques for solving computational problems, focusing on large number operations and efficient algorithms for arithmetic tasks in computer programming.",
       "theory": "Computer Science and Engineering Problem Solving Lab Advanced Arithmetic Advanced arithmetic is essential in computer science for handling numbers and calculations that go beyond the limitations of standard data types. Many real-world problems require working with very large numbers or implementing efficient algorithms for arithmetic operations. In this experiment, you will learn how to represent, manipulate, and compute with large numbers and apply efficient methods for arithmetic tasks. Why Study Advanced Arithmetic? Many scientific, cryptographic, and financial applications require calculations with numbers larger than those supported by built-in types. Efficient arithmetic algorithms are the foundation of high-performance computing and accurate scientific results. Understanding these techniques helps you solve a wide range of computational problems and prepares you for advanced topics in algorithms and number theory. Problems Explored in This Experiment In this experiment, you will solve two classic problems using advanced arithmetic techniques: 1. Addition of Large Numbers Problem Statement: Add two large positive integers (up to 1 0 50 10^{50} 1 0 50 digits) that cannot be stored in standard integer types. Input Specification: Two positive integers (each < 1 0 50 < 10^{50} < 1 0 50 ) separated by a space. Output Specification: Output a single number representing the sum of the two integers. Sample Input and Output: Input: 323289329329392893 3283928392839283928932329 Output: 3283928716128613258325222 Input: 10 99 How to Add Large Numbers: When numbers are too big to fit into standard data types, store them as strings and perform digit-by-digit addition, carrying",
-      "procedure": [
-        "Read the Problem Statement: Carefully read the description and requirements for each problem.",
-        "Fill in the Blanks: For each problem, you will be shown a partially completed C/C++ code with several blanks.",
-        "Enter the correct code for each blank based on your understanding of the problem.",
-        "Use Hints if Needed: If you are stuck, use the 'Hint' dropdown to get step-by-step guidance for each blank.",
-        "Compile and Run: Click the 'Compile' button to check your answers for the blanks.",
-        "If all blanks are correct, the 'Run' button will be enabled.",
-        "Click 'Run' to see the expected output for the completed code.",
-        "View Results and Feedback: After compiling, you will see feedback for each blank, indicating which are correct and which need revision.",
-        "The runtime output will show what the program would produce for sample inputs.",
-        "Iterate and Improve: Modify your answers as needed and re-compile until all blanks are correct."
-      ],
-      "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/advanced-arithmatic/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Computer Science and Engineering Problem Solving Lab Advanced Arithmetic To understand and apply advanced arithmetic techniques for solving computational problems, focusing on large number operations and efficient algorithms for arithmetic tasks in computer programming.",
-      "downloadedAt": "2026-12-12T16:14:58.172Z"
+      "downloadedAt": "2026-12-12T21:19:49.919Z"
     },
     {
       "id": "cse-problem-solving-lab__8",
@@ -186,7 +175,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/searching-and-sorting/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Searching and Sorting To explore and understand the fundamental concepts of searching and sorting in computer science through problem solving, algorithm design, and programming, emphasizing their importance in efficient data processing and real-world applications.",
-      "downloadedAt": "2026-12-12T16:14:57.910Z"
+      "downloadedAt": "2026-12-12T21:26:14.317Z"
     },
     {
       "id": "cse-problem-solving-lab__9",
@@ -209,7 +198,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/permutation/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Permutations To explore and understand the mathematical principles and computational techniques of permutations and combinations through problem solving, algorithm design, and programming, with a focus on their applications in balancing and arrangement problems.",
-      "downloadedAt": "2026-12-12T16:14:58.481Z"
+      "downloadedAt": "2026-12-12T21:26:14.317Z"
     },
     {
       "id": "cse-problem-solving-lab__10",
@@ -218,10 +207,21 @@
       "extractedTitle": "Sequences",
       "aim": "Computer Science and Engineering Problem Solving Lab To explore and understand the mathematical properties and computational techniques of sequences through problem solving, algorithm design, and programming, focusing on increasing and decreasing subsequences and their applications.",
       "theory": "Computer Science and Engineering Problem Solving Lab Sequences are ordered lists of numbers that follow a specific pattern or rule. They are fundamental in mathematics and computer science, appearing in topics such as number theory, data analysis, and algorithm design. What is a Sequence? A sequence is an ordered list of numbers, such as 1, 2, 3, 4, 5 or 2, 4, 8, 16. Sequences can be increasing, decreasing, or follow more complex patterns. Understanding sequences helps us analyze trends, predict future values, and solve a variety of computational problems. Visualizing Sequences The image below shows a sequence and how its increasing subsequences can be built step by step. Each line represents the current state of the longest increasing subsequence as new numbers are added. This visualization helps you see how dynamic programming builds up the solution: Figure: Building the longest increasing subsequence step by step. In this experiment, you will learn to solve two core problems related to sequences: 1. Longest Continuous Decreasing Subsequence Task: Given a list of numbers, find the length of the longest contiguous subsequence where each number is smaller than the previous one. How to Solve: Initialize two variables: maxLen (to store the maximum length found) and currLen (to store the current length of the decreasing subsequence). Set both to 1. Iterate through the list from the second element: If the current number is less than the previous number, increment currLen . Otherwise, reset currLen to 1 (since the sequence broke). After each step, update maxLen if currLen is greater. Result: After scanning the list, maxLen holds the answer. For the sequence [5, 4, 3, 2, 6, 4,",
-      "procedure": [],
+      "procedure": [
+        "Read the Problem Statement: Carefully read the description and requirements for each problem.",
+        "Fill in the Blanks: For each problem, you will be shown a partially completed C/C++ code with several blanks.",
+        "Enter the correct code for each blank based on your understanding of the problem.",
+        "Use Hints if Needed: If you are stuck, use the 'Hint' dropdown to get step-by-step guidance for each blank.",
+        "Compile and Run: Click the 'Compile' button to check your answers for the blanks.",
+        "If all blanks are correct, the 'Run' button will be enabled.",
+        "Click 'Run' to see the expected output for the completed code.",
+        "View Results and Feedback: After compiling, you will see feedback for each blank, indicating which are correct and which need revision.",
+        "The runtime output will show what the program would produce for sample inputs.",
+        "Iterate and Improve: Modify your answers as needed and re-compile until all blanks are correct."
+      ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/sequences/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab To explore and understand the mathematical properties and computational techniques of sequences through problem solving, algorithm design, and programming, focusing on increasing and decreasing subsequences and their applications.",
-      "downloadedAt": "2026-12-12T16:14:59.904Z"
+      "downloadedAt": "2026-12-12T21:26:13.822Z"
     }
   ]
 }

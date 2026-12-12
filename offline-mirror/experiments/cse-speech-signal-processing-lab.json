@@ -13,14 +13,14 @@
       "procedure": [],
       "simulationUrl": "",
       "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Manual Speech Signal-to-Symbol Transformation The objective of this experiment is to make the student appreciate the difficulties in automating the task of speech signal-to-symbol transformation, by trying to manually segment a given speech signal into its constituent symbols.",
-      "downloadedAt": "2026-12-12T16:15:01.269Z"
+      "downloadedAt": "2026-12-12T21:26:18.835Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__2",
       "name": "Speech production mechanism",
       "url": "https://ssp-iiith.vlabs.ac.in/exp/production-mechanism/",
-      "extractedTitle": "Speech production mechanism",
-      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Speech Production Mechanism 1. Identifying the Voiced/Unvoiced/Plosive/Silence regions From time domain waveform: Voiced: quasiperiodicity and high amplitude regions Unvoiced: nonperiodic and random like noise Plosive: noise burst like signal indicates the sudden release of constriction at different places in vocal tract system Silence: no speech signal (zero or relatively small amplitude) 2. Acoustic phonetic description Acoustic phonetics (AP) deals with the study of speech sounds by relating the acoustic signal characteristics to the speech production mecha",
+      "extractedTitle": "Speech Production Mechanism",
+      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Speech Production Mechanism The objective of this experiment is to express the characteristics of speech waveform in terms of the production characteristics. This is done by identifying/locating voiced/unvoiced/plosive/silence regions, and providing acoustic phonetic description of the regions.",
       "theory": "Computer Science and Engineering Speech Signal Processing Observations Observations Speech Production Mechanism 1. Identifying the Voiced/Unvoiced/Plosive/Silence regions From time domain waveform: Voiced: quasiperiodicity and high amplitude regions Unvoiced: nonperiodic and random like noise Plosive: noise burst like signal indicates the sudden release of constriction at different places in vocal tract system Silence: no speech signal (zero or relatively small amplitude) 2. Acoustic phonetic description Acoustic phonetics (AP) deals with the study of speech sounds by relating the acoustic signal characteristics to the speech production mechanism. Speech sounds may be categorized broadly as vowels and consonants. Vowels are sounds produced with least constriction in the oral cavity, whereas consonants are sounds produced with different degrees of constriction in the oral cavity. Diphthongs are another category of sounds which are combinations of two vowels, continuously changing from one vowel to another. Consonants can be either stops, nasals, fricatives or approximants (semivowels) with increasing degrees of closure in that order. Stop sounds are consonants with a complete closure in the oral cavity which is released as a sudden burst or plosion. Stop sounds can be categorized as either unvoiced (/k/, /ch/, /T/, /t/, /p/) or voiced (/g/, /jh/, /D/, /d/, /b/) depending on the absence/presence of voicing (vibration of the vocal folds) during the closure. Stops are also categorized as velar (/k/, /kh/, /g/, /gh/), palatal (/ch/, /chh/, /jh/, /jhh/), alveolar (/T/, /Th/, /D/, /Dh/), dental (/t/, /th/, /d/, /dh/) or balabial (/p/, /ph/, /b/, /bh/) based on the place of",
       "procedure": [
         "Part-1: Acoustic-Phonetic Labeling (pre-labeled examples)",
@@ -35,8 +35,8 @@
         "Step3: Observe the signal characteristics of different phones in the sentence and choose the appropriate excitation type, MoA and PoA for each phoneme."
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/production-mechanism/simulation/index.html",
-      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Speech Production Mechanism 1. Identifying the Voiced/Unvoiced/Plosive/Silence regions From time domain waveform: Voiced: quasiperiodicity and high amplitude regions Unvoiced: nonperiodic and random like noise Plosive: noise burst like signal indicates the sudden release of constriction at different places in vocal tract system Silence: no speech signal (zero or relatively small amplitude) 2. Acoustic phonetic description Acoustic phonetics (AP) deals with the study of speech sounds by relating the acoustic signal characteristics to the speech production mecha",
-      "downloadedAt": "2026-12-12T16:15:01.828Z"
+      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Speech Production Mechanism The objective of this experiment is to express the characteristics of speech waveform in terms of the production characteristics. This is done by identifying/locating voiced/unvoiced/plosive/silence regions, and providing acoustic phonetic description of the regions.",
+      "downloadedAt": "2026-12-12T21:26:15.383Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__3",
@@ -44,7 +44,7 @@
       "url": "https://ssp-iiith.vlabs.ac.in/exp/nature-of-speech/",
       "extractedTitle": "Nature of Speech Signal",
       "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Nature of Speech Signal To study the time-varying nature of the speech signal in the time domain as well as frequency domain. To observe the time-varying nature of the excitation source and the vocal tract system for different sounds uttered by the same speaker. To study the variability of excitation and vocal tract system characteristics across speakers.",
-      "theory": "",
+      "theory": "Computer Science and Engineering Speech Signal Processing Observations Observations Nature of Speech Signal Obtaining speech signal Load speech signals for heed, head, hod using the provided utility. To obtain average pitch period Display the recorded speech waveform. Figure 1: Speech waveform for the utterance \"heed-head-hod\". Select the vowel segment. A segment of the vowel /i/ is shown in the Figure 2. Figure 2: A part of the vowel /a/ in the speech segment of 'hod' The quasi-periodic nature of prominent peaks shown in Figure 2 is due to the regular vibration of the vocal folds. Pitch period T 0 T_{0} T 0 ​ is measured as the interval between any two successive prominent peaks. The speech signal between two successive prominent peaks corresponds to one pitch cycle (i.e., one pitch period T 0 T_{0} T 0 ​ ). Note the time (in ms) of the pitch period for three or four pitch cycles (say) and measure the average pitch period T 0 T_{0} T 0 ​ , preferably in the steady portion of the speech signal as illustrated in Figure 2. As pitch period T 0 T_{0} T 0 ​ is not constant over the entire vowel segment, make four or five pitch period measurements. The mean of these values gives the average pitch period T 0 T_{0} T 0 ​ and hence the fundamental frequency F 0 F_{0} F 0 ​ : F_{0} = \\frac{1}{T_{0}} F 0 ​ = T 0 ​ 1 ​ The average pitch period T 0 T_{0} T 0 ​ can also be obtained from the autocorrelation sequence of the corresponding speech segments. Measure the distance between the peak at zero and the next prominent peak in either the positive or negative delays of the obtained autocorrelation sequence. To obtain formant frequencies Select the voiced segment of the recorded speech",
       "procedure": [
         "Step1: Load speech for three vowels in the context of heed (for vowel /i/), head (for vowel /e/) and hod (for vowel /a/).",
         "Step2: Click on the 'Generate Spectrum' button to view its autocorrelation sequence and LP log spectrum.",
@@ -58,14 +58,14 @@
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/nature-of-speech/simulation/index.html",
       "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Nature of Speech Signal To study the time-varying nature of the speech signal in the time domain as well as frequency domain. To observe the time-varying nature of the excitation source and the vocal tract system for different sounds uttered by the same speaker. To study the variability of excitation and vocal tract system characteristics across speakers.",
-      "downloadedAt": "2026-12-12T16:15:01.066Z"
+      "downloadedAt": "2026-12-12T21:26:15.695Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__4",
       "name": "Basics of DSP",
       "url": "https://ssp-iiith.vlabs.ac.in/exp/basics-of-dsp/",
       "extractedTitle": "Basics of DSP",
-      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Basics of DSP Discretization of a continuous-time signal (sampling and aliasing) Consider a continuous-time signal x c ( t ) x_c(t) x c ​ ( t ) whose Fourier transform is X c ( Ω ) X_c(\\Omega) X c ​ ( Ω ) . Then x c ( t ) = 1 2 π ∫ − ∞ ∞ X c ( Ω ) e j Ω t d Ω ( 1 ) x_c(t) = \\frac{1}{2\\pi} \\int_{-\\infty}^{\\infty} X_c(\\Omega) e^{j \\Omega t} d\\Omega \\qquad (1) x c ​ ( t ) = 2 π 1 ​ ∫ − ∞ ∞ ​ X c ​ ( Ω ) e j Ω t d Ω ( 1 ) X c ( Ω ) = ∫ − ∞ ∞ x c ( t ) e − j Ω t d t ( 2 ) X_c(\\Omega) = \\int_{-\\infty}^{\\infty} x_c(t) e^{-j \\Omega t} dt \\qquad (2) X c ​ ( Ω ) = ∫ − ∞",
+      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Basics of DSP To study the effects of sampling (aliasing) and quantization on speech signals by playing them at different sampling rates and bits per sample (upto 16 bps).",
       "theory": "Computer Science and Engineering Speech Signal Processing Observations Observations Basics of DSP Discretization of a continuous-time signal (sampling and aliasing) Consider a continuous-time signal x c ( t ) x_c(t) x c ​ ( t ) whose Fourier transform is X c ( Ω ) X_c(\\Omega) X c ​ ( Ω ) . Then x c ( t ) = 1 2 π ∫ − ∞ ∞ X c ( Ω ) e j Ω t d Ω ( 1 ) x_c(t) = \\frac{1}{2\\pi} \\int_{-\\infty}^{\\infty} X_c(\\Omega) e^{j \\Omega t} d\\Omega \\qquad (1) x c ​ ( t ) = 2 π 1 ​ ∫ − ∞ ∞ ​ X c ​ ( Ω ) e j Ω t d Ω ( 1 ) X c ( Ω ) = ∫ − ∞ ∞ x c ( t ) e − j Ω t d t ( 2 ) X_c(\\Omega) = \\int_{-\\infty}^{\\infty} x_c(t) e^{-j \\Omega t} dt \\qquad (2) X c ​ ( Ω ) = ∫ − ∞ ∞ ​ x c ​ ( t ) e − j Ω t d t ( 2 ) A discrete-time signal x d ( n ) x_d(n) x d ​ ( n ) can be obtained by uniformly sampling the continuous-time signal x c ( t ) x_c(t) x c ​ ( t ) at discrete intervals n T nT n T where T T T is called the sampling period and n n n is an integer. Consider a unit impulse function δ ( t ) \\delta(t) δ ( t ) , whose value is 1 1 1 at t = 0 t=0 t = 0 and 0 0 0 elsewhere. Then the unit impulse sequence can be expressed as s ( t ) = ∑ n = − ∞ ∞ δ ( t − n T ) , ( 3 ) s(t) = \\sum_{n=-\\infty}^{\\infty} \\delta(t-nT), \\qquad (3) s ( t ) = n = − ∞ ∑ ∞ ​ δ ( t − n T ) , ( 3 ) and x d ( n ) x_d(n) x d ​ ( n ) can be expressed as x d ( n ) = x c ( t ) s ( t ) ( 4 ) = x c ( t ) ∑ n = − ∞ ∞ δ ( t − n T ) ( 5 ) = ∑ n = − ∞ ∞ x c ( n T ) δ ( t − n T ) . ( 6 ) \\begin{aligned} x_d(n) &= x_c(t) s(t) \\qquad (4) \\\\ &= x_c(t) \\sum_{n=-\\infty}^{\\infty} \\delta(t-nT) \\qquad (5) \\\\ &= \\sum_{n=-\\infty}^{\\infty} x_c(nT) \\delta(t-nT). \\qquad (6) \\end{aligned} x d ​ ( n ) ​ = x c ​ ( t ) s ( t ) ( 4 ) = x c ​ ( t ) n = − ∞ ∑ ∞ ​ δ (",
       "procedure": [
         "Step1: Select one of the 'Sampling Frequency','Bits/Sample Depth' and 'Language' click on the 'Generate Spectrum' button.",
@@ -75,8 +75,8 @@
         "Step2: Reduce the bits/sample value to 16 from 24. Listen and compare the utterances for the two different bits/sample values."
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/basics-of-dsp/simulation/index.html",
-      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Basics of DSP Discretization of a continuous-time signal (sampling and aliasing) Consider a continuous-time signal x c ( t ) x_c(t) x c ​ ( t ) whose Fourier transform is X c ( Ω ) X_c(\\Omega) X c ​ ( Ω ) . Then x c ( t ) = 1 2 π ∫ − ∞ ∞ X c ( Ω ) e j Ω t d Ω ( 1 ) x_c(t) = \\frac{1}{2\\pi} \\int_{-\\infty}^{\\infty} X_c(\\Omega) e^{j \\Omega t} d\\Omega \\qquad (1) x c ​ ( t ) = 2 π 1 ​ ∫ − ∞ ∞ ​ X c ​ ( Ω ) e j Ω t d Ω ( 1 ) X c ( Ω ) = ∫ − ∞ ∞ x c ( t ) e − j Ω t d t ( 2 ) X_c(\\Omega) = \\int_{-\\infty}^{\\infty} x_c(t) e^{-j \\Omega t} dt \\qquad (2) X c ​ ( Ω ) = ∫ − ∞",
-      "downloadedAt": "2026-12-12T16:15:02.571Z"
+      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Basics of DSP To study the effects of sampling (aliasing) and quantization on speech signals by playing them at different sampling rates and bits per sample (upto 16 bps).",
+      "downloadedAt": "2026-12-12T21:26:17.486Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__5",
@@ -84,7 +84,7 @@
       "url": "https://ssp-iiith.vlabs.ac.in/exp/short-time-spectrum-analysis/",
       "extractedTitle": "Short-Time Spectrum Analysis of Speech",
       "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Short-Time Spectrum Analysis of Speech To understand the issues in short-time spectrum analysis of speech signals. To study the effect of size of the analysis window (less than one pitch period, one pitch period, two to four pitch periods). To study the effect of shape of the analysis window (rectangular, Hamming and Hanning window functions).",
-      "theory": "",
+      "theory": "Computer Science and Engineering Speech Signal Processing Observations Observations Short-Time Spectrum Analysis of Speech Due to the time-varying nature of the vocal tract (VT) system during speech production, it is necessary to analyze the speech signal to extract the characteristics of the vocal tract system using segments of 10–30 ms. Important characteristics of the VT system can be seen clearly from the spectrum of the signal. Such an analysis of speech signal over short segments is referred to as short-time spectrum analysis. The spectrum of a segment of speech is obtained by computing the square of the magnitude of the Discrete Fourier Transform (DFT) of the segment, and it is often displayed as log spectrum in dB. Let s [ n ] s[n] s [ n ] be the discrete-time, discrete-amplitude digital signal obtained by sampling the time axis and quantizing the amplitude of the continuous-time analog signal s ( t ) s(t) s ( t ) . Let w [ n ] w[n] w [ n ] be a window function of length N N N starting at an arbitrary time instant n = 0 n=0 n = 0 . Then the windowed segment of the speech signal is given by x [ n ] = s [ n ] w [ n ] (1) x[n] = s[n] w[n] \\tag{1} x [ n ] = s [ n ] w [ n ] ( 1 ) The DFT of x [ n ] x[n] x [ n ] is given by X [ k ] = ∑ n = 0 N − 1 x [ n ] e − j 2 π N n k (2) X[k] = \\sum_{n=0}^{N-1} x[n] e^{-j \\frac{2\\pi}{N} n k} \\tag{2} X [ k ] = n = 0 ∑ N − 1 ​ x [ n ] e − j N 2 π ​ nk ( 2 ) The complex DFT spectrum is denoted as X [ k ] = ∣ X [ k ] ∣ e j θ [ k ] (3) X[k] = |X[k]| e^{j\\theta[k]} \\tag{3} X [ k ] = ∣ X [ k ] ∣ e j θ [ k ] ( 3 ) where ∣ X [ k ] ∣ |X[k]| ∣ X [ k ] ∣ is called the magnitude spectrum, and θ [ k ] \\theta[k] θ [ k ] is called the phase",
       "procedure": [
         "Step1: Select one of the example sample audio/waveforms file and click on the 'Generate Spectrum' button.",
         "Step2: Study the effect of NFFT points on the spectrum.",
@@ -96,7 +96,7 @@
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/short-time-spectrum-analysis/simulation/index.html",
       "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Short-Time Spectrum Analysis of Speech To understand the issues in short-time spectrum analysis of speech signals. To study the effect of size of the analysis window (less than one pitch period, one pitch period, two to four pitch periods). To study the effect of shape of the analysis window (rectangular, Hamming and Hanning window functions).",
-      "downloadedAt": "2026-12-12T16:15:01.067Z"
+      "downloadedAt": "2026-12-12T21:26:18.216Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__6",
@@ -121,7 +121,7 @@
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/spectrographic-analysis/simulation/index.html",
       "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Spectrographic Analysis of Speech The objective of this experiment is to observe the spectrographic characteristics of voiced, unvoiced and plosive sounds. This is achieved through computing wideband and narrowband spectrograms, observing the effect of window size and shift, and studying the features of speech from spectrogram (fundamental frequency and formants).",
-      "downloadedAt": "2026-12-12T16:14:59.182Z"
+      "downloadedAt": "2026-12-12T21:26:15.774Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__7",
@@ -143,14 +143,14 @@
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/cepstral-analysis/simulation/index.html",
       "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Short-Time Cepstrum Analysis of Speech To analyse speech signals by computing the cepstrum for various voiced and unvoiced sounds To study the characteristics of speech signals using the computed cepstrum To reconstruct the spectrum of various components (source, system) using the cepstrum",
-      "downloadedAt": "2026-12-12T16:14:59.726Z"
+      "downloadedAt": "2026-12-12T21:26:16.154Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__8",
       "name": "Linear prediction analysis of speech",
       "url": "https://ssp-iiith.vlabs.ac.in/exp/linear-prediction-analysis/",
-      "extractedTitle": "Linear prediction analysis of speech",
-      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Linear Prediction Analysis of Speech Source-system modeling of speech signals using LP analysis The vocal tract system can be modeled as a time-varying all-pole filter using segmental analysis. The segmental analysis corresponds to the processing of speech as short (10-30 ms) overlapped (5-15 ms) windows. The vocal tract system is assumed to be stationary within the window and is modeled as an all-pole filter of order p p p using linear prediction (LP) analysis. The LP analysis works on the principle that a sample value in a correlated, stationary sequence can",
+      "extractedTitle": "Linear Prediction Analysis of Speech",
+      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Linear Prediction Analysis of Speech To study the characteristics of speech using linear prediction (LP) analysis. To observe the LP spectrum and LP residual for voiced and unvoiced segments. To study the effect of order of LP analysis (normalized error), autocorrelation of signal and LP residual for voiced and unvoiced segments. To study the glottal pulse characteristics.",
       "theory": "Computer Science and Engineering Speech Signal Processing Observations Observations Linear Prediction Analysis of Speech Source-system modeling of speech signals using LP analysis The vocal tract system can be modeled as a time-varying all-pole filter using segmental analysis. The segmental analysis corresponds to the processing of speech as short (10-30 ms) overlapped (5-15 ms) windows. The vocal tract system is assumed to be stationary within the window and is modeled as an all-pole filter of order p p p using linear prediction (LP) analysis. The LP analysis works on the principle that a sample value in a correlated, stationary sequence can be predicted as a linear weighted sum of the past few ( p p p ) samples. If s ( n ) s(n) s ( n ) denotes a sequence of speech samples, then the predicted value at the time instant n n n is given by s ^ ( n ) = ∑ k = 1 p a k s ( n − k ) ( 1 ) \\hat{s}(n) = \\sum_{k=1}^{p} a_k s(n-k) \\qquad (1) s ^ ( n ) = k = 1 ∑ p ​ a k ​ s ( n − k ) ( 1 ) where { a k } , k = 1 , 2 , . . . , p \\{a_k\\},\\ k=1,2,...,p { a k ​ } , k = 1 , 2 , ... , p is the set of linear predictor coefficients (LPC) and p p p is the order of the LP filter. The error at time n n n and the sum of squared errors E E E are given by r ( n ) = s ( n ) − s ^ ( n ) ( 2 ) r(n) = s(n) - \\hat{s}(n) \\qquad (2) r ( n ) = s ( n ) − s ^ ( n ) ( 2 ) E = ∑ n r 2 ( n ) ( 3 ) E = \\sum_{n} r^2(n) \\qquad (3) E = n ∑ ​ r 2 ( n ) ( 3 ) The cost function E E E is minimized with respect to { a i } , i = 1 , 2 , . . . , p \\{a_i\\},\\ i=1,2,...,p { a i ​ } , i = 1 , 2 , ... , p over the interval − ∞ ≤ n ≤ ∞ -\\infty \\leq n \\leq \\infty − ∞ ≤ n ≤ ∞ (autocorrelation formulation) as, ∂ E ∂ a i = 0 1 ≤ i ≤",
       "procedure": [
         "Step1: Select one of the audio/waveform file provided speech utterances from the given dropdown.",
@@ -167,15 +167,15 @@
         "Step12: Write a brief note on the observations."
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/linear-prediction-analysis/simulation/index.html",
-      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Linear Prediction Analysis of Speech Source-system modeling of speech signals using LP analysis The vocal tract system can be modeled as a time-varying all-pole filter using segmental analysis. The segmental analysis corresponds to the processing of speech as short (10-30 ms) overlapped (5-15 ms) windows. The vocal tract system is assumed to be stationary within the window and is modeled as an all-pole filter of order p p p using linear prediction (LP) analysis. The LP analysis works on the principle that a sample value in a correlated, stationary sequence can",
-      "downloadedAt": "2026-12-12T16:15:02.438Z"
+      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Linear Prediction Analysis of Speech To study the characteristics of speech using linear prediction (LP) analysis. To observe the LP spectrum and LP residual for voiced and unvoiced segments. To study the effect of order of LP analysis (normalized error), autocorrelation of signal and LP residual for voiced and unvoiced segments. To study the glottal pulse characteristics.",
+      "downloadedAt": "2026-12-12T21:26:16.169Z"
     },
     {
       "id": "cse-speech-signal-processing-lab__9",
       "name": "Analysis by synthesis of speech",
       "url": "https://ssp-iiith.vlabs.ac.in/exp/analysis-by-synthesis/",
-      "extractedTitle": "Analysis by synthesis of speech",
-      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Analysis-by-Synthesis of Speech From a signal processing standpoint, it is very useful to think of speech production in terms of a model, as in Figure 1. The model shown is the simplest of its kind, but it includes all the principal components. The excitations for voiced and unvoiced speech are represented by an impulse train and white noise generator, respectively. The pitch of voiced speech is controlled by the spacing between impulses, T p T_p T p ​ , and the amplitude (volume) of the excitation is controlled by the gain factor G G G . As the acoustical exc",
+      "extractedTitle": "Analysis-by-Synthesis of Speech",
+      "aim": "Computer Science and Engineering Speech Signal Processing Observations Observations Analysis-by-Synthesis of Speech The objective of this analysis-by-synthesis experiment is to break down the speech signal into different components such as the excitation source information (pitch and gain) and vocal tract system information (formants). The various components derived by analysis of the speech signal is used to resynthesise the speech signal.",
       "theory": "Computer Science and Engineering Speech Signal Processing Observations Observations Analysis-by-Synthesis of Speech From a signal processing standpoint, it is very useful to think of speech production in terms of a model, as in Figure 1. The model shown is the simplest of its kind, but it includes all the principal components. The excitations for voiced and unvoiced speech are represented by an impulse train and white noise generator, respectively. The pitch of voiced speech is controlled by the spacing between impulses, T p T_p T p ​ , and the amplitude (volume) of the excitation is controlled by the gain factor G G G . As the acoustical excitation travels from its source (vocal cords, or a constriction), the shape of the vocal tract alters the spectral content of the signal. The most prominent effect is the formation of resonances, which intensifies the signal energy at certain frequencies (called formants). As we learned in the Digital Filter Design lab, the amplification of certain frequencies may be achieved with a linear filter by an appropriate placement of poles in the transfer function. This is why the filter in our speech model utilizes an all-pole LTI filter. A more accurate model might include a few zeros in the transfer function, but if the order of the filter is chosen appropriately, the all-pole model is sufficient. The primary reason for using the all-pole model is the distinct computational advantage in calculating the filter coefficients, as will be discussed shortly. Recall that the transfer function of an all-pole filter has the form V ( z ) = 1 1 − ∑ k = 1 P a k z − k ( 1 ) V(z) = \\frac{1}{1-\\sum_{k=1}^{P} a_k z^{-k}} \\qquad (1) V ( z ) = 1 − ∑ k = 1",
       "procedure": [
         "Step1: Choose any of the pre-recorded speech signals from the 'Select an audio file' dropdown menu.",
@@ -188,8 +188,8 @@
         "Step8: Repeat the experiment for sentences recorded with your own voice."
       ],
       "simulationUrl": "https://ssp-iiith.vlabs.ac.in/exp/analysis-by-synthesis/simulation/index.html",
-      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Analysis-by-Synthesis of Speech From a signal processing standpoint, it is very useful to think of speech production in terms of a model, as in Figure 1. The model shown is the simplest of its kind, but it includes all the principal components. The excitations for voiced and unvoiced speech are represented by an impulse train and white noise generator, respectively. The pitch of voiced speech is controlled by the spacing between impulses, T p T_p T p ​ , and the amplitude (volume) of the excitation is controlled by the gain factor G G G . As the acoustical exc",
-      "downloadedAt": "2026-12-12T16:15:03.884Z"
+      "summary": "Computer Science and Engineering Speech Signal Processing Observations Observations Analysis-by-Synthesis of Speech The objective of this analysis-by-synthesis experiment is to break down the speech signal into different components such as the excitation source information (pitch and gain) and vocal tract system information (formants). The various components derived by analysis of the speech signal is used to resynthesise the speech signal.",
+      "downloadedAt": "2026-12-12T21:26:15.259Z"
     }
   ]
 }

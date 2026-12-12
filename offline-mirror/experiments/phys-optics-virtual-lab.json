@@ -108,7 +108,7 @@
       "name": "Spectrometer- Determination of Cauchy's constants",
       "url": "https://ov-amrt.vlabs.ac.in/exp/spectrometer-determination-cauchys-constants/",
       "extractedTitle": "Spectrometer- Determination of Cauchy's constants",
-      "aim": "Physical Sciences Optics Virtual Lab Spectrometer- Determination of Cauchy's constants Augustin-Louis Cauchy Cauchy's equation is an empirical relationship between the refractive index and wavelength of light for a particular transparent material. It is named for the mathematician Augustin-Louis Cauchy, who defined it in 1836. The most general form of Cauchy's equation is n ( λ ) = A + B λ 2 + C λ 4 + . . ; . . . . . . . . . . . . . . . . . ( 1 ) n(\\lambda)=A+\\frac{B}{\\lambda^{2}}+\\frac{C}{\\lambda^{4}}+..; .................(1) n ( λ ) = A + λ 2 B ​ + λ 4 C ​ + .. ; ................. ( 1 ) where n n n is the refractive index, λ \\lambda λ is th",
+      "aim": "Physical Sciences Optics Virtual Lab Spectrometer- Determination of Cauchy's constants Aim of the experiment To determine the Cauchy's constant of the given prism.",
       "theory": "Physical Sciences Optics Virtual Lab Spectrometer- Determination of Cauchy's constants Augustin-Louis Cauchy Cauchy's equation is an empirical relationship between the refractive index and wavelength of light for a particular transparent material. It is named for the mathematician Augustin-Louis Cauchy, who defined it in 1836. The most general form of Cauchy's equation is n ( λ ) = A + B λ 2 + C λ 4 + . . ; . . . . . . . . . . . . . . . . . ( 1 ) n(\\lambda)=A+\\frac{B}{\\lambda^{2}}+\\frac{C}{\\lambda^{4}}+..; .................(1) n ( λ ) = A + λ 2 B ​ + λ 4 C ​ + .. ; ................. ( 1 ) where n n n is the refractive index, λ \\lambda λ is the wavelength, B, C, D, etc., are coefficients that can be determined for a material by fitting the equation to measured refractive indices at known wavelengths. The refractive index n of the material of the prism for a wavelength λ \\lambda λ is given by. n = A + B λ 2 . . . . . . . . . . . . . . . ( 2 ) n=A+\\frac{B}{\\lambda^{2}}...............(2) n = A + λ 2 B ​ ............... ( 2 ) Where A and B are called Cauchy's constants for the prism. If the refractive indices n 1 n1 n 1 and n 2 n2 n 2 for any two known wavelength λ 1 \\lambda_{1} λ 1 ​ and λ 2 \\lambda_{2} λ 2 ​ are determined by a spectrometer, the Cauchy's constants A and B can be calculated from the above equation. * Note : The theory of light-matter interaction on which Cauchy based this equation was later found to be incorrect. In particular, the equation is only valid for regions of normal dispersion in the visible wavelength region. In the infrared, the equation becomes inaccurate, and it cannot represent regions of anomalous dispersion.",
       "procedure": [
         "Switch On/Off Light : Used to switch on/off the light.",
@@ -124,9 +124,9 @@
         "When focus is correct, start button is activated. Then click Start button.",
         "Switch on the light by clicking Switch On Light button."
       ],
-      "simulationUrl": "https://ov-amrt.vlabs.ac.in/exp/spectrometer-determination-cauchys-constants/simulation/index.html",
-      "summary": "Physical Sciences Optics Virtual Lab Spectrometer- Determination of Cauchy's constants Augustin-Louis Cauchy Cauchy's equation is an empirical relationship between the refractive index and wavelength of light for a particular transparent material. It is named for the mathematician Augustin-Louis Cauchy, who defined it in 1836. The most general form of Cauchy's equation is n ( λ ) = A + B λ 2 + C λ 4 + . . ; . . . . . . . . . . . . . . . . . ( 1 ) n(\\lambda)=A+\\frac{B}{\\lambda^{2}}+\\frac{C}{\\lambda^{4}}+..; .................(1) n ( λ ) = A + λ 2 B ​ + λ 4 C ​ + .. ; ................. ( 1 ) where n n n is the refractive index, λ \\lambda λ is th",
-      "downloadedAt": "2026-12-12T07:57:25.147Z"
+      "simulationUrl": "https://ov-amrt.vlabs.ac.in/",
+      "summary": "Physical Sciences Optics Virtual Lab Spectrometer- Determination of Cauchy's constants Aim of the experiment To determine the Cauchy's constant of the given prism.",
+      "downloadedAt": "2026-12-12T21:20:27.259Z"
     },
     {
       "id": "phys-optics-virtual-lab__6",

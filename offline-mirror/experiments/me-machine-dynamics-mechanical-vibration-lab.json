@@ -18,7 +18,7 @@
       ],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-cantilever-beam-nitk/simulation/index.html",
       "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Free vibration of cantilever beam The purpose of the experiment is to determine the logarithmic decrement, damping ratio, damping frequency and natural frequency of a cantilever beam under free vibration",
-      "downloadedAt": "2026-12-12T16:15:22.721Z"
+      "downloadedAt": "2026-12-12T21:26:28.033Z"
     },
     {
       "id": "me-machine-dynamics-mechanical-vibration-lab__2",
@@ -35,7 +35,7 @@
       ],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-simply-supported-beam-nitk/simulation/index.html",
       "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Free vibration of simply supported beam The purpose of the experiment is to determine the logarithmic decrement, damping ratio, damping frequency and natural frequency of a simply supported beam under free vibration",
-      "downloadedAt": "2026-12-12T16:15:22.842Z"
+      "downloadedAt": "2026-12-12T21:26:28.516Z"
     },
     {
       "id": "me-machine-dynamics-mechanical-vibration-lab__3",
@@ -52,14 +52,14 @@
       ],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-fixed-beam-nitk/simulation/index.html",
       "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Free vibration of fixed beam The purpose of the experiment is to determine the logarithmic decrement, damping ratio, damping frequency and natural frequency of a fixed beam under free vibration",
-      "downloadedAt": "2026-12-12T16:15:22.384Z"
+      "downloadedAt": "2026-12-12T21:26:28.598Z"
     },
     {
       "id": "me-machine-dynamics-mechanical-vibration-lab__4",
       "name": "Forced vibration of SDOF system",
       "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-sdof-system-nitk/",
       "extractedTitle": "Forced vibration of SDOF system",
-      "aim": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Forced vibration of SDOF system When an applied force causes the system to vibrate it is considered as a case of forced vibration. An external excitation is often reduced to one of the following types: External Harmonic Force Base Excitation where is the motion of the base Rotating Imbalance where m 0 is the imbalance mass e is the eccentricity of imbalance mass and ω is the angular velocity(rad/s) of rotation Solution of the System The solution of the forced vibration system consists of a steady state part and a transient part. The steady state response is independent of t",
+      "aim": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Forced vibration of SDOF system To observe the effect of damping in Forced Vibration of Single Degree Of Freedom system using a Harmonic Force",
       "theory": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Forced vibration of SDOF system When an applied force causes the system to vibrate it is considered as a case of forced vibration. An external excitation is often reduced to one of the following types: External Harmonic Force Base Excitation where is the motion of the base Rotating Imbalance where m 0 is the imbalance mass e is the eccentricity of imbalance mass and ω is the angular velocity(rad/s) of rotation Solution of the System The solution of the forced vibration system consists of a steady state part and a transient part. The steady state response is independent of the initial conditions. The transient part comes to zero with time and is usually neglected. The steady state response is of the form where X 0 is the amplitude and φ is the phase of steady state vibration. For external harmonic excitation the steady state parameters are given by where is the deflection due to static force F0 and η = ω/ω n is the ratio of operating frequency to the natural frequency of the system.",
       "procedure": [
         "In order to view the variable section click on the Variable icon.",
@@ -68,8 +68,8 @@
         "Click on the result icon to view the result tab"
       ],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-sdof-system-nitk/simulation/index.html",
-      "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Forced vibration of SDOF system When an applied force causes the system to vibrate it is considered as a case of forced vibration. An external excitation is often reduced to one of the following types: External Harmonic Force Base Excitation where is the motion of the base Rotating Imbalance where m 0 is the imbalance mass e is the eccentricity of imbalance mass and ω is the angular velocity(rad/s) of rotation Solution of the System The solution of the forced vibration system consists of a steady state part and a transient part. The steady state response is independent of t",
-      "downloadedAt": "2026-12-12T16:15:24.256Z"
+      "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Forced vibration of SDOF system To observe the effect of damping in Forced Vibration of Single Degree Of Freedom system using a Harmonic Force",
+      "downloadedAt": "2026-12-12T21:26:28.107Z"
     },
     {
       "id": "me-machine-dynamics-mechanical-vibration-lab__5",
@@ -87,7 +87,7 @@
       ],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-base-excitation-nitk/simulation/index.html",
       "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Base Excitation To observe the effect of damping in Forced Vibration of Single Degree Of Freedom due to Base Excitation",
-      "downloadedAt": "2026-12-12T16:15:23.870Z"
+      "downloadedAt": "2026-12-12T21:26:28.270Z"
     },
     {
       "id": "me-machine-dynamics-mechanical-vibration-lab__6",
@@ -104,7 +104,7 @@
       ],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-rotating-unbalance-nitk/simulation/index.html",
       "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Rotating Unbalance To observe the effect of damping in forced vibration of single degree of freedom due to rotating of unbalanced force",
-      "downloadedAt": "2026-12-12T16:15:22.382Z"
+      "downloadedAt": "2026-12-12T21:26:31.238Z"
     },
     {
       "id": "me-machine-dynamics-mechanical-vibration-lab__7",
@@ -113,16 +113,10 @@
       "extractedTitle": "2DOF Forced vibration",
       "aim": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab 2DOF Forced vibration To understand the application of force excitation on the Two DOF spring mass system and observe its characteristics by varying its different parameters",
       "theory": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab 2DOF Forced vibration Analyzing real system as a single degree system is an approximate assumption. Because real system has more than just one degree of freedom and are also very rarely linear. It requires several degrees of freedom for a meaningful model. Hence a simple 1DOF systems analysis is not much helpful in studying the characteristics of the system. A natural extension of single degree of freedom system is to consider the system as two degree of freedom models. A System that requires two independent coordinates to describe their motion is called two degree-of-freedom systems. Some practical examples of two degree freedom systems are shown below, like as forging hammer anvil supported in its base, which in turn is supported on ground isolators, a reciprocating engine with a damper, a relatively light shaft with two disks as in a turbocharger rotor, a generator driving a motor through a coupling. For a two degree of freedom system there are two equations of motion, each one describing the motion of one of the degrees of freedom. In general, the two equations are in the form of coupled differential equations. A simplified two degree of freedom system is shown below. The motion of the system is completely described by the coordinates and x 1 (t) and x 2 (t) which defines the positions of the masses m 1 and m 2 at any time t from the respective equilibrium positions. The external F 1 (t) and F 2 (t) respectively. Equations of motion of 2 degree of freedom system are given by: Free vibration analysis : For the free-vibration analysis of the system shown above, if we set F 1 (t) = F 2 (t) =0. The",
-      "procedure": [
-        "In order to view the variable section click on the Variable icon.",
-        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
-        "Click on the graph icon to view the graph.",
-        "Click on the next or prev icon(graph) to navigate through different graphs.",
-        "Click on the result icon to view the result tab."
-      ],
+      "procedure": [],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-forced-vibration-nitk/simulation/index.html",
       "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab 2DOF Forced vibration To understand the application of force excitation on the Two DOF spring mass system and observe its characteristics by varying its different parameters",
-      "downloadedAt": "2026-12-12T16:15:22.219Z"
+      "downloadedAt": "2026-12-12T21:26:31.116Z"
     },
     {
       "id": "me-machine-dynamics-mechanical-vibration-lab__8",
@@ -138,7 +132,7 @@
       ],
       "simulationUrl": "https://mdmv-nitk.vlabs.ac.in/exp/exp-dynamic-vibration-absorber-nitk/simulation/index.html",
       "summary": "Mechanical Engineering Machine Dynamics and Mechanical Vibrations Lab Dynamic Vibration Absorber To understand the dynamic vibration absorber system as simplified single degree of freedom system and study its characteristics for different excitation frequency and amplitude and masses",
-      "downloadedAt": "2026-12-12T16:15:22.713Z"
+      "downloadedAt": "2026-12-12T21:26:28.307Z"
     }
   ]
 }

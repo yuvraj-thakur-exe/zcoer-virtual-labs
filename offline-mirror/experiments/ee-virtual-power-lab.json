@@ -20,8 +20,26 @@
         "Close synchronising switch."
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/synchronization-infinite-bus-bar/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "🔧 DC Motor Speed-torque characteristics & dynamic response ▶ SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/synchronization-infinite-bus-bar/simulation/Sim_dcmotor.html"
+        },
+        {
+          "title": "🔄 Alternator Synchronous machine / voltage regulation demo ▶ SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/synchronization-infinite-bus-bar/simulation/syn_Sim.html"
+        },
+        {
+          "title": "⚙️⚡ Motor-Alternator Set Prime mover + generator integrated behavior ▶ SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/synchronization-infinite-bus-bar/simulation/Sim_DG_Set.html"
+        },
+        {
+          "title": "📈 DC Motor Transient Startup, electromechanical transient analysis ▶ SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/synchronization-infinite-bus-bar/simulation/sim_1_iv.html"
+        }
+      ],
       "summary": "Electrical Engineering Virtual Power Lab Synchronization of an Alternator with an Infinite Bus Bar To study the Synchronization of the alternator with infinite bus bar.",
-      "downloadedAt": "2026-12-12T16:15:13.519Z"
+      "downloadedAt": "2026-12-12T21:18:13.116Z"
     },
     {
       "id": "ee-virtual-power-lab__2",
@@ -40,8 +58,18 @@
         "Increase speed slightly above synchronous speed and repeat readings."
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/reactance-quadrature/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "🔌 Phase Sequence Checking phase sequence of synchronous machine ▶ SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/reactance-quadrature/simulation/exp1.html"
+        },
+        {
+          "title": "⚙️ Slip Test Simulation for Xd and Xq reactance ▶ SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/reactance-quadrature/simulation/exp2.html"
+        }
+      ],
       "summary": "Electrical Engineering Virtual Power Lab Reactance Quadrature To determine the direct axis reactance (Xd) and quardature axis reactance (Xq) of synchronous machine.",
-      "downloadedAt": "2026-12-12T16:15:13.440Z"
+      "downloadedAt": "2026-12-12T21:19:55.973Z"
     },
     {
       "id": "ee-virtual-power-lab__3",
@@ -65,8 +93,26 @@
         "Apply a balanced three-phase supply."
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/negative-zero-sequence/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Open Circuit Test",
+          "url": "https://vp-dei.vlabs.ac.in/exp/negative-zero-sequence/simulation/oc.html"
+        },
+        {
+          "title": "Short Circuit Test",
+          "url": "https://vp-dei.vlabs.ac.in/exp/negative-zero-sequence/simulation/sc.html"
+        },
+        {
+          "title": "Simulation of X₂",
+          "url": "https://vp-dei.vlabs.ac.in/exp/negative-zero-sequence/simulation/x2.html"
+        },
+        {
+          "title": "Simulation of X₀",
+          "url": "https://vp-dei.vlabs.ac.in/exp/negative-zero-sequence/simulation/x0.html"
+        }
+      ],
       "summary": "Electrical Engineering Virtual Power Lab Determination of Positive, Negative and Zero Sequence Reactances of an Alternator To determine positive sequence, negative sequence and zero sequence reactances of an alternator.",
-      "downloadedAt": "2026-12-12T16:15:13.615Z"
+      "downloadedAt": "2026-12-12T21:19:55.942Z"
     },
     {
       "id": "ee-virtual-power-lab__4",
@@ -89,7 +135,7 @@
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/dielectric-transformer-oil/simulation/index.html",
       "summary": "Electrical Engineering Virtual Power Lab Measurement of Dielectric Strength of Transformer Oil To measure the dielectric strength of transformer oil.",
-      "downloadedAt": "2026-12-12T16:15:14.047Z"
+      "downloadedAt": "2026-12-12T21:26:24.245Z"
     },
     {
       "id": "ee-virtual-power-lab__5",
@@ -106,7 +152,7 @@
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/shape-electrodes-dielectric/simulation/index.html",
       "summary": "Electrical Engineering Virtual Power Lab Study of Effect of Different Electrode Shapes on Dielectric (Air) Breakdown To Study the effect of different shape of electrodes on dielectric (air) breakdown.",
-      "downloadedAt": "2026-12-12T16:15:13.195Z"
+      "downloadedAt": "2026-12-12T21:26:24.261Z"
     },
     {
       "id": "ee-virtual-power-lab__6",
@@ -130,8 +176,18 @@
         "Switch ON the buzzer toggle switch."
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/gas-actuated-buchholz/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "⚡ Incipient Fault Simulation of Buchholz Relay for incipient faults (gas accumulation). SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/gas-actuated-buchholz/simulation/incipient.html"
+        },
+        {
+          "title": "💥 Severe Fault Simulation of Buchholz Relay for severe faults (oil surge). SIMULATE",
+          "url": "https://vp-dei.vlabs.ac.in/exp/gas-actuated-buchholz/simulation/severe.html"
+        }
+      ],
       "summary": "Electrical Engineering Virtual Power Lab Study of Gas Actuated Buchholz Relay for Oil Filled Transformer To Study the gas actuated Buchholz relay for oil filled transformer.",
-      "downloadedAt": "2026-12-12T16:15:13.690Z"
+      "downloadedAt": "2026-12-12T21:19:56.073Z"
     },
     {
       "id": "ee-virtual-power-lab__7",
@@ -152,7 +208,7 @@
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/psm-tsm/simulation/index.html",
       "summary": "Electrical Engineering Virtual Power Lab Study of Over-Current Relay and Effect of PSM and TSM To Study the over-current relay and the effect of PSM and TSM.",
-      "downloadedAt": "2026-12-12T16:15:13.408Z"
+      "downloadedAt": "2026-12-12T21:26:24.088Z"
     },
     {
       "id": "ee-virtual-power-lab__8",
@@ -170,7 +226,7 @@
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/sub-transient-synchronous-machine/simulation/index.html",
       "summary": "Electrical Engineering Virtual Power Lab Determination of Sub-Transient Reactance (Xd″), Transient Reactance (Xd′), and Steady-State Reactance (Xd) of a Synchronous Machine To determine the sub-transient (xd″), transient (xd′) and steady state reactance (xd) of a synchronous machine. name of the experiment",
-      "downloadedAt": "2026-12-12T16:15:13.442Z"
+      "downloadedAt": "2026-12-12T21:26:27.429Z"
     },
     {
       "id": "ee-virtual-power-lab__9",
@@ -189,7 +245,7 @@
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/ferranti-effect/simulation/index.html",
       "summary": "Electrical Engineering Virtual Power Lab Study of the Ferranti Effect in a Transmission Line or Cable To study the Ferranti Effect of transmission line/cable.",
-      "downloadedAt": "2026-12-12T16:15:13.520Z"
+      "downloadedAt": "2026-12-12T21:26:24.827Z"
     },
     {
       "id": "ee-virtual-power-lab__10",
@@ -210,7 +266,7 @@
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/differential-protection-three/simulation/index.html",
       "summary": "Electrical Engineering Virtual Power Lab Study of Differential Protection of a Three-Phase Delta-Delta Connected Transformer To study the differential protection of a three phase delta-delta connected transformer.",
-      "downloadedAt": "2026-12-12T16:15:13.539Z"
+      "downloadedAt": "2026-12-12T21:26:24.153Z"
     },
     {
       "id": "ee-virtual-power-lab__11",
@@ -230,7 +286,7 @@
       ],
       "simulationUrl": "https://vp-dei.vlabs.ac.in/exp/induction-motor-numerical/simulation/index.html",
       "summary": "Electrical Engineering Virtual Power Lab Study of Induction Motor Protection Using a Numerical Relay To study protection of Induction Motor using numerical relay.",
-      "downloadedAt": "2026-12-12T16:15:13.554Z"
+      "downloadedAt": "2026-12-12T21:26:24.366Z"
     }
   ]
 }

@@ -1,5 +1,7 @@
 /**
- * Simulation 3: Ohm's Law, RC Transients & Series RLC Resonance Studio
+ * Simulation 3: Ohm's Law Interactive Circuit Wiring Studio, RC Transients & Series RLC Resonance
+ * Includes clickable node-to-node jumper wiring trainers (Single R, Series R1+R2, Parallel R1||R2)
+ * matching IIT-KGP Basic Electronics interactive terminal bench, plus RC/RLC oscilloscopes.
  */
 (function (global) {
   'use strict';
@@ -7,28 +9,203 @@
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
   ZCOER.simulations = ZCOER.simulations || {};
 
+  const WIRE_COLORS = ['#2563eb', '#dc2626', '#059669', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#4f46e5'];
+
+  const SUBTOPICS = [
+    { id: 'ohms-series-wire', short: 'Series Resistors (Wire)', title: "Ohm's Law for Resistance in Series — Draw Circuit (L1..L12)" },
+    { id: 'ohms-wire', short: "Ohm's Law (Wire)", title: "Ohm's Law Basic Circuit — Draw Circuit & Verify V = IR" },
+    { id: 'ohms-parallel-wire', short: 'Parallel Resistors (Wire)', title: 'Resistance in Parallel — Draw Circuit (L1..L10)' },
+    { id: 'ohms-dc', short: 'DC V-I Sweep', title: "Ohm's Law V-I Characteristic (Linear Load Line)" },
+    { id: 'rc-charge', short: 'RC Charging', title: 'RC Step Charging (0 -> 5 tau)' },
+    { id: 'rc-discharge', short: 'RC Discharge', title: 'RC Capacitor Discharging (0 -> 5 tau)' },
+    { id: 'rlc-series', short: 'Series RLC AC', title: 'Series RLC Resonance Curve I(f) & Impedance Marker' }
+  ];
+
+  function edgeKey(a, b) {
+    return a < b ? `${a}-${b}` : `${b}-${a}`;
+  }
+
+  function hasDirectOrTransitive(edges, internalBridges, start, target) {
+    const adj = {};
+    const addEdge = (u, v) => {
+      if (!adj[u]) adj[u] = [];
+      if (!adj[v]) adj[v] = [];
+      adj[u].push(v);
+      adj[v].push(u);
+    };
+    edges.forEach(([u, v]) => addEdge(u, v));
+    internalBridges.forEach(([u, v]) => addEdge(u, v));
+    const seen = new Set([start]);
+    const q = [start];
+    while (q.length) {
+      const cur = q.shift();
+      if (cur === target) return true;
+      (adj[cur] || []).forEach((nxt) => {
+        if (!seen.has(nxt)) { seen.add(nxt); q.push(nxt); }
+      });
+    }
+    return false;
+  }
+
   ZCOER.simulations.ohmsRc = function (container, onLog, initPreset) {
-    let mode = (initPreset && initPreset.mode) || 'rlc-series', vs = 12, rOhm = 220, cUf = 10, lMh = 25, freqHz = 318;
+    let mode = (initPreset && initPreset.mode) || 'rlc-series';
+    if (!SUBTOPICS.some((s) => s.id === mode)) mode = 'rlc-series';
+
+    let vs = mode.endsWith('-wire') ? 10 : 12;
+    let rOhm = 220;
+    let r2Ohm = 330;
+    let cUf = 10;
+    let lMh = 25;
+    let freqHz = 318;
+
+    // Interactive circuit wiring state
+    let wires = []; // [{ a: 'L1', b: 'L3', color }]
+    let selectedPin = null;
+    let circuitVerified = false;
+    let statusMsg = 'Click two numbered terminals (e.g., L1 then L3) to draw jumper wires, then press Check Connection.';
+    let statusKind = 'info';
+    let plottedPoints = []; // [{ v, iMa }]
+
+    const isWireMode = () => mode === 'ohms-wire' || mode === 'ohms-series-wire' || mode === 'ohms-parallel-wire';
+
+    const TOPOLOGIES = {
+      'ohms-wire': {
+        pins: [
+          { id: 'L1', label: 'L1 (+)', x: 114, y: 92, lx: 129, ly: 95, anchor: 'start', comp: 'DC+' },
+          { id: 'L2', label: 'L2 (-)', x: 114, y: 172, lx: 129, ly: 175, anchor: 'start', comp: 'DC-' },
+          { id: 'L3', label: 'L3 (+)', x: 242, y: 88, lx: 242, ly: 105, comp: 'A+' },
+          { id: 'L4', label: 'L4 (-)', x: 318, y: 88, lx: 318, ly: 105, comp: 'A-' },
+          { id: 'L5', label: 'L5', x: 422, y: 118, lx: 406, ly: 122, anchor: 'end', comp: 'R1-L' },
+          { id: 'L6', label: 'L6', x: 538, y: 118, lx: 554, ly: 122, anchor: 'start', comp: 'R1-R' },
+          { id: 'L7', label: 'L7 (+)', x: 428, y: 190, lx: 412, ly: 194, anchor: 'end', comp: 'V+' },
+          { id: 'L8', label: 'L8 (-)', x: 532, y: 190, lx: 548, ly: 194, anchor: 'start', comp: 'V-' }
+        ],
+        canonical: [['L1', 'L3'], ['L4', 'L5'], ['L6', 'L2'], ['L5', 'L7'], ['L6', 'L8']],
+        guideText: 'Wire DC+(L1) -> Ammeter+(L3), Ammeter-(L4) -> R1(L5), R1(L6) -> DC-(L2), and Voltmeter(L7,L8) across R1(L5,L6).'
+      },
+      'ohms-series-wire': {
+        pins: [
+          { id: 'L1', label: 'L1 (+)', x: 104, y: 92, lx: 118, ly: 95, anchor: 'start', comp: 'DC+' },
+          { id: 'L2', label: 'L2 (-)', x: 104, y: 176, lx: 118, ly: 179, anchor: 'start', comp: 'DC-' },
+          { id: 'L3', label: 'L3 (+)', x: 198, y: 88, lx: 198, ly: 105, comp: 'A+' },
+          { id: 'L4', label: 'L4 (-)', x: 272, y: 88, lx: 272, ly: 105, comp: 'A-' },
+          { id: 'L5', label: 'L5', x: 344, y: 112, lx: 344, ly: 82, comp: 'R1-L' },
+          { id: 'L6', label: 'L6', x: 452, y: 112, lx: 452, ly: 82, comp: 'R1-R' },
+          { id: 'L7', label: 'L7', x: 510, y: 112, lx: 510, ly: 82, comp: 'R2-L' },
+          { id: 'L8', label: 'L8', x: 618, y: 112, lx: 618, ly: 82, comp: 'R2-R' },
+          { id: 'L9', label: 'L9 (+)', x: 348, y: 196, lx: 348, ly: 183, comp: 'V1+' },
+          { id: 'L10', label: 'L10 (-)', x: 448, y: 196, lx: 448, ly: 183, comp: 'V1-' },
+          { id: 'L11', label: 'L11 (+)', x: 514, y: 196, lx: 514, ly: 183, comp: 'V2+' },
+          { id: 'L12', label: 'L12 (-)', x: 614, y: 196, lx: 614, ly: 183, comp: 'V2-' }
+        ],
+        canonical: [['L1', 'L3'], ['L4', 'L5'], ['L6', 'L7'], ['L8', 'L2'], ['L5', 'L9'], ['L6', 'L10'], ['L7', 'L11'], ['L8', 'L12']],
+        guideText: 'Series loop: L1-L3, L4-L5, L6-L7, L8-L2. Voltmeters across each resistor: L5-L9, L6-L10 (V1) and L7-L11, L8-L12 (V2).'
+      },
+      'ohms-parallel-wire': {
+        pins: [
+          { id: 'L1', label: 'L1 (+)', x: 104, y: 92, lx: 118, ly: 95, anchor: 'start', comp: 'DC+' },
+          { id: 'L2', label: 'L2 (-)', x: 104, y: 178, lx: 118, ly: 181, anchor: 'start', comp: 'DC-' },
+          { id: 'L3', label: 'L3 (+)', x: 210, y: 88, lx: 210, ly: 105, comp: 'A+' },
+          { id: 'L4', label: 'L4 (-)', x: 286, y: 88, lx: 286, ly: 105, comp: 'A-' },
+          { id: 'L5', label: 'L5', x: 382, y: 100, lx: 368, ly: 103, anchor: 'end', comp: 'R1-L' },
+          { id: 'L6', label: 'L6', x: 500, y: 100, lx: 514, ly: 103, anchor: 'start', comp: 'R1-R' },
+          { id: 'L7', label: 'L7', x: 382, y: 168, lx: 368, ly: 171, anchor: 'end', comp: 'R2-L' },
+          { id: 'L8', label: 'L8', x: 500, y: 168, lx: 514, ly: 171, anchor: 'start', comp: 'R2-R' },
+          { id: 'L9', label: 'L9 (+)', x: 572, y: 100, lx: 558, ly: 103, anchor: 'end', comp: 'V+' },
+          { id: 'L10', label: 'L10 (-)', x: 572, y: 168, lx: 558, ly: 171, anchor: 'end', comp: 'V-' }
+        ],
+        canonical: [['L1', 'L3'], ['L4', 'L5'], ['L4', 'L7'], ['L6', 'L2'], ['L8', 'L2'], ['L5', 'L9'], ['L6', 'L10']],
+        guideText: 'Parallel branches: L1-L3, split L4-L5 & L4-L7, return L6-L2 & L8-L2, and Voltmeter across branch (L5-L9, L6-L10).'
+      }
+    };
+
+    function verifyWiring() {
+      const edgeList = wires.map((w) => [w.a, w.b]);
+      const edgeSet = new Set(edgeList.map(([a, b]) => edgeKey(a, b)));
+
+      // Check direct short circuit across DC supply
+      if (hasDirectOrTransitive(edgeList, [], 'L1', 'L2')) {
+        return { ok: false, msg: 'Short circuit detected between DC Supply terminals L1 (+) and L2 (-)!' };
+      }
+
+      if (mode === 'ohms-wire') {
+        const seriesPath =
+          (edgeSet.has(edgeKey('L1', 'L3')) && edgeSet.has(edgeKey('L4', 'L5')) && edgeSet.has(edgeKey('L6', 'L2'))) ||
+          (edgeSet.has(edgeKey('L1', 'L3')) && edgeSet.has(edgeKey('L4', 'L6')) && edgeSet.has(edgeKey('L5', 'L2')));
+        const voltConnected =
+          (hasDirectOrTransitive(edgeList, [], 'L7', 'L5') && hasDirectOrTransitive(edgeList, [], 'L8', 'L6')) ||
+          (hasDirectOrTransitive(edgeList, [], 'L7', 'L6') && hasDirectOrTransitive(edgeList, [], 'L8', 'L5'));
+        if (!seriesPath) return { ok: false, msg: 'Series loop incomplete: connect L1->L3 (Ammeter), L4->L5 (R1), and L6->L2 (DC-).' };
+        if (!voltConnected) return { ok: false, msg: 'Voltmeter must be connected in parallel across R1 (L7->L5 and L8->L6).' };
+        return { ok: true, msg: 'Right Connections! Circuit energized. Adjust DC Voltage (0-30V) or Resistance and click Add to Table.' };
+      }
+
+      if (mode === 'ohms-series-wire') {
+        const hasMainSeries =
+          edgeSet.has(edgeKey('L1', 'L3')) &&
+          edgeSet.has(edgeKey('L4', 'L5')) &&
+          edgeSet.has(edgeKey('L6', 'L7')) &&
+          edgeSet.has(edgeKey('L8', 'L2'));
+        const v1Ok =
+          (hasDirectOrTransitive(edgeList, [], 'L9', 'L5') && hasDirectOrTransitive(edgeList, [], 'L10', 'L6')) ||
+          (hasDirectOrTransitive(edgeList, [], 'L9', 'L6') && hasDirectOrTransitive(edgeList, [], 'L10', 'L5'));
+        const v2Ok =
+          (hasDirectOrTransitive(edgeList, [], 'L11', 'L7') && hasDirectOrTransitive(edgeList, [], 'L12', 'L8')) ||
+          (hasDirectOrTransitive(edgeList, [], 'L11', 'L8') && hasDirectOrTransitive(edgeList, [], 'L12', 'L7'));
+        if (!hasMainSeries) {
+          return { ok: false, msg: 'Series loop incomplete: connect DC+ L1->L3, L4->L5, bridge R1-R2 (L6->L7), and return L8->L2.' };
+        }
+        if (!v1Ok || !v2Ok) {
+          return { ok: false, msg: 'Connect Voltmeter V1 across R1 (L5-L9, L6-L10) and Voltmeter V2 across R2 (L7-L11, L8-L12).' };
+        }
+        return { ok: true, msg: 'Right Series Connections! Circuit energized. Measure I, V1 across R1, and V2 across R2.' };
+      }
+
+      if (mode === 'ohms-parallel-wire') {
+        const supplyFeed = hasDirectOrTransitive(edgeList, [], 'L1', 'L3');
+        const branchLeft = hasDirectOrTransitive(edgeList, [], 'L4', 'L5') && hasDirectOrTransitive(edgeList, [], 'L4', 'L7');
+        const branchReturn = hasDirectOrTransitive(edgeList, [], 'L6', 'L2') && hasDirectOrTransitive(edgeList, [], 'L8', 'L2');
+        const voltOk = hasDirectOrTransitive(edgeList, [], 'L9', 'L5') && hasDirectOrTransitive(edgeList, [], 'L10', 'L6');
+        if (!supplyFeed || !branchLeft || !branchReturn) {
+          return { ok: false, msg: 'Parallel branches incomplete: wire L1->L3, branch L4->L5 & L4->L7, return L6->L2 & L8->L2.' };
+        }
+        if (!voltOk) {
+          return { ok: false, msg: 'Connect Voltmeter across parallel rails (L5->L9 and L6->L10).' };
+        }
+        return { ok: true, msg: 'Right Parallel Connections! Circuit energized. Observe current divider I = I1 + I2.' };
+      }
+
+      return { ok: true, msg: '' };
+    }
 
     container.innerHTML = `
+      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+        ${SUBTOPICS.map((s) => `
+          <button type="button" class="btn btn-sm ${s.id === mode ? 'btn-primary' : 'btn-secondary'}" data-elec-sub="${s.id}" style="font-size:12px; padding:5px 10px;">
+            ${s.short}
+          </button>
+        `).join('')}
+      </div>
+
       <div class="sim-shell">
         <div class="sim-controls">
           <div class="sim-group">
-            <label class="sim-label-row" for="elecMode"><span>Analysis Mode</span></label>
+            <label class="sim-label-row" for="elecMode"><span>Experiment Sub-Topic</span></label>
             <select id="elecMode" class="select">
-              <option value="rlc-series" ${mode === 'rlc-series' ? 'selected' : ''}>Series RLC AC Resonance Analyzer</option>
-              <option value="rc-charge" ${mode === 'rc-charge' ? 'selected' : ''}>RC Step Charging Oscilloscope</option>
-              <option value="rc-discharge" ${mode === 'rc-discharge' ? 'selected' : ''}>RC Discharging Oscilloscope</option>
-              <option value="ohms-dc" ${mode === 'ohms-dc' ? 'selected' : ''}>DC Ohm's Law V-I Linearity</option>
+              ${SUBTOPICS.map((s) => `<option value="${s.id}" ${mode === s.id ? 'selected' : ''}>${s.short}</option>`).join('')}
             </select>
           </div>
           <div class="sim-group">
             <label class="sim-label-row" for="vsSlider"><span>Supply Voltage (V_s)</span><span id="vsVal" class="sim-pill">${vs} V</span></label>
-            <input id="vsSlider" type="range" min="1" max="24" step="0.5" value="${vs}" />
+            <input id="vsSlider" type="range" min="0" max="30" step="0.5" value="${vs}" />
           </div>
           <div class="sim-group">
-            <label class="sim-label-row" for="rSlider"><span>Resistance (R)</span><span id="rVal" class="sim-pill">${rOhm} Ohm</span></label>
+            <label class="sim-label-row" for="rSlider"><span id="r1LabelText">Resistance R1</span><span id="rVal" class="sim-pill">${rOhm} Ohm</span></label>
             <input id="rSlider" type="range" min="50" max="2500" step="10" value="${rOhm}" />
+          </div>
+          <div class="sim-group" id="r2Group" style="display:none;">
+            <label class="sim-label-row" for="r2Slider"><span>Resistance R2</span><span id="r2Val" class="sim-pill">${r2Ohm} Ohm</span></label>
+            <input id="r2Slider" type="range" min="50" max="2500" step="10" value="${r2Ohm}" />
           </div>
           <div class="sim-group" id="cGroup">
             <label class="sim-label-row" for="cSlider"><span>Capacitance (C)</span><span id="cVal" class="sim-pill">${cUf} uF</span></label>
@@ -42,11 +219,24 @@
             <label class="sim-label-row" for="fSlider"><span>AC Frequency (f)</span><span id="fVal" class="sim-pill">${freqHz} Hz</span></label>
             <input id="fSlider" type="range" min="50" max="1200" step="5" value="${freqHz}" />
           </div>
-          <div class="sim-card" style="padding:10px;">
+
+          <div id="wireControlsCard" class="sim-card" style="padding:10px; display:none;">
+            <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">Circuit Wiring Controls</div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button id="checkWireBtn" type="button" class="btn btn-primary btn-sm">Check Connection</button>
+              <div style="display:flex; gap:6px;">
+                <button id="autoWireBtn" type="button" class="btn btn-secondary btn-sm" style="flex:1;">Auto-Wire</button>
+                <button id="clearWireBtn" type="button" class="btn btn-secondary btn-sm" style="flex:1;">Delete Wires</button>
+              </div>
+              <div id="wireGuideBox" style="font-size:11.5px; color:var(--muted); line-height:1.45;"></div>
+            </div>
+          </div>
+
+          <div id="topoCard" class="sim-card" style="padding:10px;">
             <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">Live Circuit Topology</div>
             <div id="elecCircuitSvg"></div>
           </div>
-          <button id="elecLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Measurement</button>
+          <button id="elecLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Add to Table &amp; Plot</button>
         </div>
 
         <div class="sim-stage">
@@ -56,15 +246,25 @@
             <div class="tel-cell"><div id="tel3L" class="tel-label">Resonant f0</div><div id="tel3" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="tel4L" class="tel-label">Phase / Q</div><div id="tel4" class="tel-val">0</div></div>
           </div>
+
+          <div id="wireBenchCard" class="sim-card" style="display:none; margin-bottom:12px;">
+            <div class="sim-card-head">
+              <strong id="wireTitle" style="font-size:14px;">Interactive Circuit Board (Click Terminals to Wire)</strong>
+              <span id="wireBadge" class="badge badge-warn">Not Connected</span>
+            </div>
+            <div id="wireStatusBanner" style="margin:10px 14px 0; padding:8px 12px; border-radius:8px; font-size:12.5px; border:1px solid var(--border); background:var(--bg-subtle);"></div>
+            <div id="wireBoardSvg" style="padding:10px 12px;"></div>
+          </div>
+
           <div class="sim-card">
             <div class="sim-card-head">
               <strong id="elecTitle" style="font-size:14px;">Series RLC Frequency Response &amp; AC Phasor</strong>
               <div style="display:flex; gap:8px;">
                 <span class="badge"><span class="dot" style="color:#38bdf8"></span> Magnitude / V</span>
-                <span class="badge"><span class="dot" style="color:#10b981"></span> Current I(t)/I(f)</span>
+                <span class="badge"><span class="dot" style="color:#10b981"></span> Current I</span>
               </div>
             </div>
-            <canvas id="elecCanvas" class="sim-canvas" style="height:330px;"></canvas>
+            <canvas id="elecCanvas" class="sim-canvas" style="height:290px;"></canvas>
           </div>
         </div>
       </div>
@@ -72,7 +272,195 @@
 
     const canvas = container.querySelector('#elecCanvas');
 
+    function computeMetrics() {
+      if (mode === 'ohms-series-wire') {
+        const rEq = rOhm + r2Ohm;
+        const iMa = circuitVerified ? (vs / rEq) * 1000 : 0;
+        const v1 = circuitVerified ? (iMa / 1000) * rOhm : 0;
+        const v2 = circuitVerified ? (iMa / 1000) * r2Ohm : 0;
+        return { rEq, iMa, v1, v2 };
+      }
+      if (mode === 'ohms-parallel-wire') {
+        const rEq = (rOhm * r2Ohm) / (rOhm + r2Ohm);
+        const iMa = circuitVerified ? (vs / rEq) * 1000 : 0;
+        const i1Ma = circuitVerified ? (vs / rOhm) * 1000 : 0;
+        const i2Ma = circuitVerified ? (vs / r2Ohm) * 1000 : 0;
+        return { rEq, iMa, i1Ma, i2Ma };
+      }
+      if (mode === 'ohms-wire') {
+        const rEq = rOhm;
+        const iMa = circuitVerified ? (vs / rEq) * 1000 : 0;
+        return { rEq, iMa, v1: circuitVerified ? vs : 0 };
+      }
+      const rEq = rOhm;
+      const iMa = (vs / rEq) * 1000;
+      return { rEq, iMa };
+    }
+
+    function renderWireBoard() {
+      const topo = TOPOLOGIES[mode];
+      if (!topo) return;
+      const m = computeMetrics();
+      const boardEl = container.querySelector('#wireBoardSvg');
+      const statusEl = container.querySelector('#wireStatusBanner');
+      const badgeEl = container.querySelector('#wireBadge');
+      const guideEl = container.querySelector('#wireGuideBox');
+
+      guideEl.textContent = topo.guideText;
+      statusEl.textContent = statusMsg;
+      statusEl.style.borderColor = statusKind === 'ok' ? 'var(--success)' : (statusKind === 'err' ? 'var(--danger)' : 'var(--border)');
+      statusEl.style.color = statusKind === 'ok' ? 'var(--success)' : (statusKind === 'err' ? 'var(--danger)' : 'var(--ink)');
+      badgeEl.textContent = circuitVerified ? 'Circuit Energized' : `${wires.length} Wire(s) Drawn`;
+      badgeEl.className = circuitVerified ? 'badge badge-success' : 'badge badge-warn';
+
+      const pinMap = {};
+      topo.pins.forEach((p) => { pinMap[p.id] = p; });
+
+      let compBoxes = '';
+      if (mode === 'ohms-wire') {
+        compBoxes = `
+          <rect x="24" y="64" width="90" height="132" rx="8" fill="var(--bg-subtle)" stroke="var(--primary)" stroke-width="2" />
+          <text x="69" y="88" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">DC SUPPLY</text>
+          <text x="69" y="138" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="800">${vs} V</text>
+
+          <rect x="212" y="28" width="136" height="60" rx="8" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="2" />
+          <text x="280" y="50" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">AMMETER (mA)</text>
+          <text x="280" y="70" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="800">${circuitVerified ? m.iMa.toFixed(2) + ' mA' : '--.--'}</text>
+
+          <rect x="422" y="92" width="116" height="52" rx="8" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
+          <text x="480" y="114" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">RESISTOR R1</text>
+          <text x="480" y="132" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">${rOhm} Ohm</text>
+
+          <rect x="422" y="190" width="116" height="56" rx="8" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2" />
+          <text x="480" y="214" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">VOLTMETER (V)</text>
+          <text x="480" y="233" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="800">${circuitVerified ? m.v1.toFixed(2) + ' V' : '--.--'}</text>
+        `;
+      } else if (mode === 'ohms-series-wire') {
+        compBoxes = `
+          <rect x="20" y="66" width="84" height="134" rx="8" fill="var(--bg-subtle)" stroke="var(--primary)" stroke-width="2" />
+          <text x="62" y="90" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">DC 0-30V</text>
+          <text x="62" y="138" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="800">${vs} V</text>
+
+          <rect x="174" y="28" width="122" height="60" rx="8" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="2" />
+          <text x="235" y="49" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">AMMETER (mA)</text>
+          <text x="235" y="69" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="800">${circuitVerified ? m.iMa.toFixed(2) + ' mA' : '--.--'}</text>
+
+          <rect x="344" y="88" width="108" height="48" rx="8" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
+          <text x="398" y="108" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">R1 (Series)</text>
+          <text x="398" y="124" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">${rOhm} Ohm</text>
+
+          <rect x="510" y="88" width="108" height="48" rx="8" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
+          <text x="564" y="108" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">R2 (Series)</text>
+          <text x="564" y="124" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">${r2Ohm} Ohm</text>
+
+          <rect x="344" y="196" width="108" height="52" rx="8" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2" />
+          <text x="398" y="218" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">VOLTMETER V1</text>
+          <text x="398" y="237" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="800">${circuitVerified ? m.v1.toFixed(2) + ' V' : '--.--'}</text>
+
+          <rect x="510" y="196" width="108" height="52" rx="8" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2" />
+          <text x="564" y="218" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">VOLTMETER V2</text>
+          <text x="564" y="237" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="800">${circuitVerified ? m.v2.toFixed(2) + ' V' : '--.--'}</text>
+        `;
+      } else {
+        compBoxes = `
+          <rect x="20" y="66" width="84" height="136" rx="8" fill="var(--bg-subtle)" stroke="var(--primary)" stroke-width="2" />
+          <text x="62" y="90" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">DC 0-30V</text>
+          <text x="62" y="138" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="800">${vs} V</text>
+
+          <rect x="184" y="28" width="128" height="60" rx="8" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="2" />
+          <text x="248" y="49" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">MAIN AMMETER</text>
+          <text x="248" y="69" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="800">${circuitVerified ? m.iMa.toFixed(2) + ' mA' : '--.--'}</text>
+
+          <rect x="382" y="76" width="118" height="46" rx="8" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
+          <text x="441" y="95" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">BRANCH R1</text>
+          <text x="441" y="112" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">${rOhm} Ohm</text>
+
+          <rect x="382" y="146" width="118" height="46" rx="8" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
+          <text x="441" y="165" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">BRANCH R2</text>
+          <text x="441" y="182" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">${r2Ohm} Ohm</text>
+
+          <rect x="572" y="76" width="84" height="116" rx="8" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2" />
+          <text x="614" y="128" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">VOLTMETER</text>
+          <text x="614" y="146" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="800">${circuitVerified ? vs.toFixed(2) + ' V' : '--.--'}</text>
+        `;
+      }
+
+      const wirePaths = wires.map((w, idx) => {
+        const p1 = pinMap[w.a], p2 = pinMap[w.b];
+        if (!p1 || !p2) return '';
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2 + (idx % 2 === 0 ? -24 : 24);
+        return `<path d="M ${p1.x} ${p1.y} Q ${mx} ${my} ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="3" stroke-linecap="round" opacity="0.9" data-wire-idx="${idx}" style="cursor:pointer;" />`;
+      }).join('');
+
+      const pinNodes = topo.pins.map((p) => {
+        const active = selectedPin === p.id;
+        const tx = p.lx !== undefined ? p.lx : p.x;
+        const ty = p.ly !== undefined ? p.ly : (p.y - 11);
+        const ta = p.anchor || 'middle';
+        return `
+          <g class="sim-wire-pin" data-pin="${p.id}" style="cursor:pointer;">
+            <circle cx="${p.x}" cy="${p.y}" r="${active ? 9.5 : 7}" fill="${active ? '#f59e0b' : 'var(--surface-solid)'}" stroke="${active ? '#b45309' : 'var(--primary)'}" stroke-width="2.5" />
+            <text x="${tx}" y="${ty}" text-anchor="${ta}" fill="var(--ink)" font-size="9.5" font-weight="800" style="pointer-events:none;">${p.id}</text>
+          </g>
+        `;
+      }).join('');
+
+      boardEl.innerHTML = `
+        <svg viewBox="0 0 675 262" width="100%" style="max-height:280px; display:block; background:var(--bg); border:1px solid var(--border); border-radius:8px;">
+          ${compBoxes}
+          ${wirePaths}
+          ${pinNodes}
+        </svg>
+      `;
+
+      boardEl.querySelectorAll('[data-pin]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-pin');
+          if (!selectedPin) {
+            selectedPin = id;
+            statusMsg = `Selected terminal ${id}. Now click destination terminal to connect wire (or click ${id} again to cancel).`;
+            statusKind = 'info';
+            renderWireBoard();
+            return;
+          }
+          if (selectedPin === id) {
+            selectedPin = null;
+            renderWireBoard();
+            return;
+          }
+          const k = edgeKey(selectedPin, id);
+          const exists = wires.findIndex((w) => edgeKey(w.a, w.b) === k);
+          if (exists >= 0) {
+            wires.splice(exists, 1);
+            statusMsg = `Removed jumper wire ${selectedPin} <-> ${id}.`;
+          } else {
+            wires.push({ a: selectedPin, b: id, color: WIRE_COLORS[wires.length % WIRE_COLORS.length] });
+            statusMsg = `Connected jumper wire ${selectedPin} <-> ${id}. Click Check Connection when ready.`;
+          }
+          selectedPin = null;
+          circuitVerified = false;
+          statusKind = 'info';
+          draw();
+        });
+      });
+
+      boardEl.querySelectorAll('[data-wire-idx]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-wire-idx'));
+          if (!Number.isNaN(i) && wires[i]) {
+            const removed = wires.splice(i, 1)[0];
+            circuitVerified = false;
+            statusMsg = `Removed wire ${removed.a} <-> ${removed.b}.`;
+            statusKind = 'info';
+            draw();
+          }
+        });
+      });
+    }
+
     function draw() {
+      const wireMode = isWireMode();
       const C = cUf * 1e-6;
       const L = lMh * 1e-3;
       const w = 2 * Math.PI * freqHz;
@@ -84,13 +472,38 @@
       const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
       const Q = (1 / rOhm) * Math.sqrt(L / C);
       const tau = rOhm * C;
-      const iMaxDcMa = (vs / rOhm) * 1000;
+      const m = computeMetrics();
 
-      container.querySelector('#cGroup').style.display = mode === 'ohms-dc' ? 'none' : 'flex';
+      container.querySelector('#r2Group').style.display = (mode === 'ohms-series-wire' || mode === 'ohms-parallel-wire') ? 'flex' : 'none';
+      container.querySelector('#cGroup').style.display = (wireMode || mode === 'ohms-dc') ? 'none' : 'flex';
       container.querySelector('#lGroup').style.display = mode === 'rlc-series' ? 'flex' : 'none';
       container.querySelector('#fGroup').style.display = mode === 'rlc-series' ? 'flex' : 'none';
+      container.querySelector('#wireControlsCard').style.display = wireMode ? 'block' : 'none';
+      container.querySelector('#wireBenchCard').style.display = wireMode ? 'block' : 'none';
+      container.querySelector('#topoCard').style.display = wireMode ? 'none' : 'block';
+      container.querySelector('#r1LabelText').textContent = (mode === 'ohms-series-wire' || mode === 'ohms-parallel-wire') ? 'Resistance R1' : 'Resistance (R)';
 
-      if (mode === 'rlc-series') {
+      container.querySelectorAll('[data-elec-sub]').forEach((btn) => {
+        const active = btn.getAttribute('data-elec-sub') === mode;
+        btn.className = `btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`;
+      });
+      container.querySelector('#elecMode').value = mode;
+
+      if (wireMode) {
+        renderWireBoard();
+        container.querySelector('#tel1L').textContent = 'Ammeter I';
+        container.querySelector('#tel1').textContent = circuitVerified ? `${m.iMa.toFixed(2)} mA` : 'Locked';
+        container.querySelector('#tel2L').textContent = 'Equivalent R_eq';
+        container.querySelector('#tel2').textContent = `${m.rEq.toFixed(1)} Ohm`;
+        container.querySelector('#tel3L').textContent = mode === 'ohms-series-wire' ? 'V1 / V2' : (mode === 'ohms-parallel-wire' ? 'I1 / I2 (mA)' : 'Voltmeter V');
+        container.querySelector('#tel3').textContent = !circuitVerified
+          ? 'Wire & Check'
+          : (mode === 'ohms-series-wire'
+            ? `${m.v1.toFixed(1)}V / ${m.v2.toFixed(1)}V`
+            : (mode === 'ohms-parallel-wire' ? `${m.i1Ma.toFixed(1)} / ${m.i2Ma.toFixed(1)}` : `${vs.toFixed(1)} V`));
+        container.querySelector('#tel4L').textContent = 'Connection';
+        container.querySelector('#tel4').textContent = circuitVerified ? 'Valid' : 'Pending';
+      } else if (mode === 'rlc-series') {
         container.querySelector('#tel1L').textContent = 'AC Current |I|';
         container.querySelector('#tel1').textContent = `${iRmsMa.toFixed(2)} mA`;
         container.querySelector('#tel2L').textContent = 'Impedance |Z|';
@@ -101,7 +514,7 @@
         container.querySelector('#tel4').textContent = `${phiDeg.toFixed(1)} deg | Q=${Q.toFixed(2)}`;
       } else {
         container.querySelector('#tel1L').textContent = 'Peak Current';
-        container.querySelector('#tel1').textContent = `${iMaxDcMa.toFixed(2)} mA`;
+        container.querySelector('#tel1').textContent = `${m.iMa.toFixed(2)} mA`;
         container.querySelector('#tel2L').textContent = 'Time Constant (tau)';
         container.querySelector('#tel2').textContent = `${(tau * 1000).toFixed(1)} ms`;
         container.querySelector('#tel3L').textContent = '5-tau Settling';
@@ -110,30 +523,32 @@
         container.querySelector('#tel4').textContent = `${(((vs * vs) / rOhm) * 1000).toFixed(1)} mW`;
       }
 
-      container.querySelector('#elecCircuitSvg').innerHTML = `
-        <svg viewBox="0 0 260 110" width="100%" height="96">
-          <rect x="34" y="18" width="192" height="72" fill="none" stroke="var(--border-strong)" stroke-width="2" />
-          <circle cx="34" cy="54" r="15" fill="var(--surface-solid)" stroke="var(--primary)" stroke-width="2" />
-          <text x="34" y="58" text-anchor="middle" fill="var(--primary)" font-size="9.5" font-weight="700">${vs}V${mode === 'rlc-series' ? ' AC' : ''}</text>
-          <rect x="82" y="8" width="54" height="20" rx="4" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2" />
-          <text x="109" y="21" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">${rOhm} Ohm</text>
-          ${mode === 'rlc-series' ? `
-            <rect x="150" y="8" width="54" height="20" rx="4" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
-            <text x="177" y="21" text-anchor="middle" fill="var(--warning)" font-size="9.5" font-weight="700">${lMh}mH</text>
-          ` : ''}
-          ${mode === 'ohms-dc'
-            ? `<text x="226" y="58" text-anchor="middle" fill="var(--success)" font-size="10" font-weight="700">DC</text>`
-            : `<rect x="210" y="42" width="32" height="24" rx="4" fill="var(--surface-solid)" stroke="var(--success)" stroke-width="2" />
-               <text x="226" y="58" text-anchor="middle" fill="var(--success)" font-size="9.5" font-weight="700">${cUf}uF</text>`}
-        </svg>
-      `;
+      if (!wireMode) {
+        container.querySelector('#elecCircuitSvg').innerHTML = `
+          <svg viewBox="0 0 260 110" width="100%" height="96">
+            <rect x="34" y="18" width="192" height="72" fill="none" stroke="var(--border-strong)" stroke-width="2" />
+            <circle cx="34" cy="54" r="15" fill="var(--surface-solid)" stroke="var(--primary)" stroke-width="2" />
+            <text x="34" y="58" text-anchor="middle" fill="var(--primary)" font-size="9.5" font-weight="700">${vs}V${mode === 'rlc-series' ? ' AC' : ''}</text>
+            <rect x="82" y="8" width="54" height="20" rx="4" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="2" />
+            <text x="109" y="21" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">${rOhm} Ohm</text>
+            ${mode === 'rlc-series' ? `
+              <rect x="150" y="8" width="54" height="20" rx="4" fill="var(--surface-solid)" stroke="var(--warning)" stroke-width="2" />
+              <text x="177" y="21" text-anchor="middle" fill="var(--warning)" font-size="9.5" font-weight="700">${lMh}mH</text>
+            ` : ''}
+            ${mode === 'ohms-dc'
+              ? `<text x="226" y="58" text-anchor="middle" fill="var(--success)" font-size="10" font-weight="700">DC</text>`
+              : `<rect x="210" y="42" width="32" height="24" rx="4" fill="var(--surface-solid)" stroke="var(--success)" stroke-width="2" />
+                 <text x="226" y="58" text-anchor="middle" fill="var(--success)" font-size="9.5" font-weight="700">${cUf}uF</text>`}
+          </svg>
+        `;
+      }
 
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 330);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 290);
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
-      const pad = { l: 58, r: 26, t: 28, b: 40 };
+      const pad = { l: 58, r: 26, t: 24, b: 36 };
       const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
 
       ctx.strokeStyle = pal.grid;
@@ -143,12 +558,12 @@
         ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + plotW, y); ctx.stroke();
       }
 
-      if (mode === 'rlc-series') {
-        container.querySelector('#elecTitle').textContent = 'Series RLC Resonance Curve I(f) & Impedance Marker';
-        const fMin = 40, fMax = 1200;
-        const iMaxRes = (vs / rOhm) * 1000;
+      const activeSub = SUBTOPICS.find((s) => s.id === mode);
+      container.querySelector('#elecTitle').textContent = activeSub ? activeSub.title : 'Circuit Characteristics';
 
-        // Current resonance curve I(f)
+      if (mode === 'rlc-series') {
+        const fMin = 40, fMax = 1200;
+        const iMaxRes = Math.max(1, (vs / rOhm) * 1000);
         ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.8; ctx.beginPath();
         for (let k = 0; k <= 180; k++) {
           const fk = fMin + (k / 180) * (fMax - fMin);
@@ -161,37 +576,50 @@
         }
         ctx.stroke();
 
-        // Resonant vertical dashed marker
         if (f0 >= fMin && f0 <= fMax) {
           const x0 = pad.l + ((f0 - fMin) / (fMax - fMin)) * plotW;
           ctx.setLineDash([5, 4]); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, pad.t + plotH); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.fillStyle = '#38bdf8'; ctx.font = '700 11px Cascadia Mono, monospace';
+          ctx.fillStyle = '#38bdf8'; ctx.font = '700 11px JetBrains Mono, monospace';
           ctx.fillText(`f0=${f0.toFixed(1)}Hz`, Math.min(x0 + 6, W - 95), pad.t + 16);
         }
 
-        // Active frequency dot
         const curX = pad.l + ((freqHz - fMin) / (fMax - fMin)) * plotW;
         const curY = pad.t + plotH - (iRmsMa / (iMaxRes * 1.12)) * plotH;
         ctx.fillStyle = '#f59e0b';
         ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = pal.fg; ctx.font = '700 11px Cascadia Mono, monospace';
-        ctx.fillText(`f=${freqHz}Hz (${iRmsMa.toFixed(1)}mA)`, Math.min(curX + 8, W - 135), Math.max(pad.t + 30, curY - 8));
-        ctx.fillStyle = pal.muted; ctx.font = '12px Segoe UI, sans-serif';
-        ctx.fillText('Frequency f (40 Hz -> 1200 Hz)', pad.l, H - 12);
-      } else if (mode === 'ohms-dc') {
-        container.querySelector('#elecTitle').textContent = "Ohm's Law V-I Characteristic (Linear Load Line)";
+        ctx.fillStyle = pal.muted; ctx.font = '12px Plus Jakarta Sans, sans-serif';
+        ctx.fillText('Frequency f (40 Hz -> 1200 Hz)', pad.l, H - 10);
+      } else if (wireMode || mode === 'ohms-dc') {
+        const maxI = Math.max(10, (30 / m.rEq) * 1000 * 1.15);
+        const endI = (vs / m.rEq) * 1000;
         const x1 = pad.l, y1 = pad.t + plotH;
-        const x2 = pad.l + plotW * (vs / 24), y2 = pad.t + plotH - (iMaxDcMa / 240) * plotH;
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8;
+        const x2 = pad.l + plotW * (vs / 30);
+        const y2 = pad.t + plotH - (endI / maxI) * plotH;
+
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, Math.max(pad.t, y2)); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x2, Math.max(pad.t, y2), 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = pal.fg; ctx.font = '600 12px Cascadia Mono, monospace';
-        ctx.fillText(`(${vs} V, ${iMaxDcMa.toFixed(1)} mA)`, Math.min(x2 + 10, W - 150), Math.max(pad.t + 18, y2));
-        ctx.fillStyle = pal.muted; ctx.fillText('Voltage Sweep V_s (0 -> 24 V)', pad.l, H - 12);
+
+        if (!wireMode || circuitVerified) {
+          ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x2, Math.max(pad.t, y2), 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.fg; ctx.font = '600 12px JetBrains Mono, monospace';
+          ctx.fillText(`(${vs} V, ${endI.toFixed(2)} mA)`, Math.min(x2 + 10, W - 150), Math.max(pad.t + 18, y2));
+        } else {
+          ctx.fillStyle = pal.muted; ctx.font = '600 12px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('Wire circuit and press Check Connection to energize live V-I point', pad.l + 10, pad.t + 20);
+        }
+
+        plottedPoints.forEach((pt) => {
+          const px = pad.l + plotW * (pt.v / 30);
+          const py = pad.t + plotH - (pt.iMa / maxI) * plotH;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath(); ctx.arc(px, Math.max(pad.t, py), 5, 0, Math.PI * 2); ctx.fill();
+        });
+
+        ctx.fillStyle = pal.muted; ctx.font = '12px Plus Jakarta Sans, sans-serif';
+        ctx.fillText(`DC Supply Sweep V_s (0 -> 30 V) | R_eq = ${m.rEq.toFixed(1)} Ohm`, pad.l, H - 10);
       } else {
-        container.querySelector('#elecTitle').textContent = mode === 'rc-charge' ? 'RC Step Charging (0 -> 5 tau)' : 'RC Capacitor Discharging (0 -> 5 tau)';
         ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
         for (let k = 0; k <= 120; k++) {
           const u = (k / 120) * 5;
@@ -213,19 +641,87 @@
         ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.muted;
         ctx.beginPath(); ctx.moveTo(xTau, pad.t); ctx.lineTo(xTau, pad.t + plotH); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = pal.muted; ctx.font = '12px Segoe UI, sans-serif';
+        ctx.fillStyle = pal.muted; ctx.font = '12px Plus Jakarta Sans, sans-serif';
         ctx.fillText('1 tau (63.2%)', xTau + 6, pad.t + 16);
-        ctx.fillText('Time t (0 -> 5 tau)', pad.l, H - 12);
+        ctx.fillText('Time t (0 -> 5 tau)', pad.l, H - 10);
       }
     }
 
-    container.querySelector('#elecMode').addEventListener('change', (e) => { mode = e.target.value; draw(); });
+    const switchMode = (nextMode) => {
+      mode = nextMode;
+      wires = [];
+      selectedPin = null;
+      circuitVerified = false;
+      plottedPoints = [];
+      statusMsg = 'Click two numbered terminals (e.g., L1 then L3) to draw jumper wires, then press Check Connection.';
+      statusKind = 'info';
+      draw();
+    };
+
+    container.querySelectorAll('[data-elec-sub]').forEach((btn) => {
+      btn.addEventListener('click', () => switchMode(btn.getAttribute('data-elec-sub')));
+    });
+    container.querySelector('#elecMode').addEventListener('change', (e) => switchMode(e.target.value));
     container.querySelector('#vsSlider').addEventListener('input', (e) => { vs = Number(e.target.value); container.querySelector('#vsVal').textContent = `${vs} V`; draw(); });
     container.querySelector('#rSlider').addEventListener('input', (e) => { rOhm = Number(e.target.value); container.querySelector('#rVal').textContent = `${rOhm} Ohm`; draw(); });
+    container.querySelector('#r2Slider').addEventListener('input', (e) => { r2Ohm = Number(e.target.value); container.querySelector('#r2Val').textContent = `${r2Ohm} Ohm`; draw(); });
     container.querySelector('#cSlider').addEventListener('input', (e) => { cUf = Number(e.target.value); container.querySelector('#cVal').textContent = `${cUf} uF`; draw(); });
     container.querySelector('#lSlider').addEventListener('input', (e) => { lMh = Number(e.target.value); container.querySelector('#lVal').textContent = `${lMh} mH`; draw(); });
     container.querySelector('#fSlider').addEventListener('input', (e) => { freqHz = Number(e.target.value); container.querySelector('#fVal').textContent = `${freqHz} Hz`; draw(); });
+
+    container.querySelector('#checkWireBtn').addEventListener('click', () => {
+      const res = verifyWiring();
+      circuitVerified = res.ok;
+      statusMsg = res.msg;
+      statusKind = res.ok ? 'ok' : 'err';
+      draw();
+    });
+
+    container.querySelector('#autoWireBtn').addEventListener('click', () => {
+      const topo = TOPOLOGIES[mode];
+      if (!topo) return;
+      wires = topo.canonical.map(([a, b], idx) => ({ a, b, color: WIRE_COLORS[idx % WIRE_COLORS.length] }));
+      selectedPin = null;
+      const res = verifyWiring();
+      circuitVerified = res.ok;
+      statusMsg = res.msg;
+      statusKind = 'ok';
+      draw();
+    });
+
+    container.querySelector('#clearWireBtn').addEventListener('click', () => {
+      wires = [];
+      selectedPin = null;
+      circuitVerified = false;
+      plottedPoints = [];
+      statusMsg = 'All jumper wires cleared. Click terminals to reconnect circuit.';
+      statusKind = 'info';
+      draw();
+    });
+
     container.querySelector('#elecLogBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      if (isWireMode()) {
+        if (!circuitVerified) {
+          statusMsg = 'Connect the circuit and pass Check Connection before logging measurements.';
+          statusKind = 'err';
+          draw();
+          return;
+        }
+        plottedPoints.push({ v: vs, iMa: m.iMa });
+        draw();
+        if (onLog) {
+          if (mode === 'ohms-series-wire') {
+            onLog({ SubTopic: 'Series Wire', Vs_V: vs, R1_Ohm: rOhm, R2_Ohm: r2Ohm, V1_V: Number(m.v1.toFixed(2)), V2_V: Number(m.v2.toFixed(2)), I_mA: Number(m.iMa.toFixed(2)) });
+          } else if (mode === 'ohms-parallel-wire') {
+            onLog({ SubTopic: 'Parallel Wire', Vs_V: vs, R1_Ohm: rOhm, R2_Ohm: r2Ohm, Req_Ohm: Number(m.rEq.toFixed(1)), I_total_mA: Number(m.iMa.toFixed(2)) });
+          } else {
+            onLog({ SubTopic: 'Ohms Wire', Vs_V: vs, R_Ohm: rOhm, I_mA: Number(m.iMa.toFixed(2)) });
+          }
+        }
+        return;
+      }
+
       const C = cUf * 1e-6, L = lMh * 1e-3, w = 2 * Math.PI * freqHz;
       const z = Math.sqrt(rOhm * rOhm + Math.pow(w * L - 1 / (w * C), 2));
       if (onLog) {

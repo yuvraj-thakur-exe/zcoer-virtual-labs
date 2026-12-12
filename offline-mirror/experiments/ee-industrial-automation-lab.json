@@ -17,7 +17,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electrical Engineering Industrial Automation Laboratory Study hardware and software platforms for DCS Aim: To understand hardware and software platforms for DCS Learn basics and hardware components of DCS. Understand the architecture of DCS.",
-      "downloadedAt": "2026-12-12T16:15:06.999Z"
+      "downloadedAt": "2026-12-12T21:19:54.984Z"
     },
     {
       "id": "ee-industrial-automation-lab__2",
@@ -37,7 +37,7 @@
       ],
       "simulationUrl": "https://ial-coep.vlabs.ac.in/exp/digital-function-blocks/simulation/index.html",
       "summary": "Electrical Engineering Industrial Automation Laboratory Simulate analog and digital function blocks Aim: To simulate analog and digital function blocks Study various Function Blocks available in DCS. Develop FBD program using basic digital and analog function blocks.",
-      "downloadedAt": "2026-12-12T16:15:06.659Z"
+      "downloadedAt": "2026-12-12T21:26:18.944Z"
     },
     {
       "id": "ee-industrial-automation-lab__3",
@@ -62,7 +62,7 @@
       ],
       "simulationUrl": "https://ial-coep.vlabs.ac.in/exp/experiments-timers-counters/simulation/index.html",
       "summary": "Electrical Engineering Industrial Automation Laboratory To study, understand and perform experiments on timers and counters Aim: To study, understand and perform experiments on timers and counters. To understand timers and counters used in DCS Development of application using Timer and Counter blocks",
-      "downloadedAt": "2026-12-12T16:15:06.959Z"
+      "downloadedAt": "2026-12-12T21:26:19.013Z"
     },
     {
       "id": "ee-industrial-automation-lab__4",
@@ -74,7 +74,7 @@
       "procedure": [],
       "simulationUrl": "https://ial-coep.vlabs.ac.in/exp/traffic-control-application/simulation/index.html",
       "summary": "Electrical Engineering Industrial Automation Laboratory Logic implementation for traffic Control Application Aim: Logic implementation for traffic Control Application Understand the application details Understand various blocks required for application development Development of logic for specific application",
-      "downloadedAt": "2026-12-12T16:15:06.960Z"
+      "downloadedAt": "2026-12-12T21:26:20.251Z"
     },
     {
       "id": "ee-industrial-automation-lab__5",
@@ -88,28 +88,28 @@
       ],
       "simulationUrl": "https://ial-coep.vlabs.ac.in/exp/bottle-filling-application/simulation/index.html",
       "summary": "Electrical Engineering Industrial Automation Laboratory Logic implementation for Bottle Filling Application Aim: Logic implementation for Bottle Filling Application Understand the application details Development of logic for specific application",
-      "downloadedAt": "2026-12-12T16:15:05.058Z"
+      "downloadedAt": "2026-12-12T21:26:19.207Z"
     },
     {
       "id": "ee-industrial-automation-lab__6",
       "name": "Tune PID controller for heat exchanger using DCS",
       "url": "https://ial-coep.vlabs.ac.in/exp/heat-exchanger-dcs/",
-      "extractedTitle": "Tune PID controller for heat exchanger using DCS",
-      "aim": "Electrical Engineering Industrial Automation Laboratory Tune PID controller for heat exchanger using DCS Distributed control systems are used for controlling plants which are physically as well as functionally distributed. This control system is preferred when number of analog control loops to be controlled is more than discrete control. One of the analog schemes used as basic control strategy is PID control. The theory behind PID control is discussed here. On-Off Control: Discrete Control As the name suggests this strategy is preferred for on - off type applications. This is a simplest form of control. Chattering of contacts for final contro",
+      "extractedTitle": "Virtual Labs",
+      "aim": "Electrical Engineering Industrial Automation Laboratory Tune PID controller for heat exchanger using DCS Aim: To tune PID controller for Heat Exchanger Application To study PID control action and its function block in DCS To understand the application (Heat Exchanger Unit) To tune PID controller for optimum Heat Exchanger performance",
       "theory": "Electrical Engineering Industrial Automation Laboratory Tune PID controller for heat exchanger using DCS Distributed control systems are used for controlling plants which are physically as well as functionally distributed. This control system is preferred when number of analog control loops to be controlled is more than discrete control. One of the analog schemes used as basic control strategy is PID control. The theory behind PID control is discussed here. On-Off Control: Discrete Control As the name suggests this strategy is preferred for on - off type applications. This is a simplest form of control. Chattering of contacts for final control element is major problem but it can be avoided by addition of dead zone. Precise control is not possible due to addition of dead zone. Mostly all domestic applications as Water Geyser, Electric iron, Electric Ovens are controlled using on-off control strategy. PID: Continuous Control There are 3 basic actions in PID. Proportional Proportional mode: - In this mode the controller output varies linearly with respect to the error. The equation for P mode is m = Kp * e + Po m is the controller output. Kp is the gain of controller e is the error in % Po is the proportional Bias. (Value of m at e =0) Due to addition of proportional bias, positive as well as negative errors are handled. Generally Po is set at 50% to handle equal positive and negative error range. Higher is the gain lower is the band to control. Integral mode: - Integral mode is used to remove the offset produced due to P mode. Offset can either be positive and negative. Equation for Integral mode is Ti is the integral time setting and t is the time. When this action is",
       "procedure": [
         "Using PID function block the outlet water temperature is to be maintained as mentioned under Theory tab. The input to PID block is Measured variable and the Set point is desired value of the temperature. The manipulated variable is steam flow rate. The implementation is shown here."
       ],
       "simulationUrl": "https://ial-coep.vlabs.ac.in/exp/heat-exchanger-dcs/simulation/index.html",
-      "summary": "Electrical Engineering Industrial Automation Laboratory Tune PID controller for heat exchanger using DCS Distributed control systems are used for controlling plants which are physically as well as functionally distributed. This control system is preferred when number of analog control loops to be controlled is more than discrete control. One of the analog schemes used as basic control strategy is PID control. The theory behind PID control is discussed here. On-Off Control: Discrete Control As the name suggests this strategy is preferred for on - off type applications. This is a simplest form of control. Chattering of contacts for final contro",
-      "downloadedAt": "2026-12-12T16:15:07.157Z"
+      "summary": "Electrical Engineering Industrial Automation Laboratory Tune PID controller for heat exchanger using DCS Aim: To tune PID controller for Heat Exchanger Application To study PID control action and its function block in DCS To understand the application (Heat Exchanger Unit) To tune PID controller for optimum Heat Exchanger performance",
+      "downloadedAt": "2026-12-12T21:19:51.205Z"
     },
     {
       "id": "ee-industrial-automation-lab__7",
       "name": "FBD for autoclavable laboratory fermenter",
       "url": "https://ial-coep.vlabs.ac.in/exp/autoclavable-laboratory-fermenter/",
-      "extractedTitle": "FBD for autoclavable laboratory fermenter",
-      "aim": "Electrical Engineering Industrial Automation Laboratory FBD for autoclavable laboratory fermenter A fermenter is a manufactured or engineered system that supports a biologically active environment. It is a vessel in which a biological process is carried out which involves organisms or biochemically active substances obtained from such organisms. These substances comprise of food products, enzymes, drugs, alcohols, a biomass etc. These products are consumed in one or other form which demands for the level of sterility as per the FDA standards. An autoclave is a system, distinct from the fermenter unit, in which the vessel and the culture mediu",
+      "extractedTitle": "Virtual Labs",
+      "aim": "Electrical Engineering Industrial Automation Laboratory FBD for autoclavable laboratory fermenter Aim: To design a control scheme for Autoclavable Laboratory Fermenter Study autoclavable fementer unit Study Instrumentation and control strategies associated with autoclavable fementer Develop a control scheme for fermenter bed temperature, using PID function block",
       "theory": "Electrical Engineering Industrial Automation Laboratory FBD for autoclavable laboratory fermenter A fermenter is a manufactured or engineered system that supports a biologically active environment. It is a vessel in which a biological process is carried out which involves organisms or biochemically active substances obtained from such organisms. These substances comprise of food products, enzymes, drugs, alcohols, a biomass etc. These products are consumed in one or other form which demands for the level of sterility as per the FDA standards. An autoclave is a system, distinct from the fermenter unit, in which the vessel and the culture medium is sterilized by subjecting it to high pressure saturated steam at 121°C for a durations that varies with the capacity and size of the unit. Physically, it is a table top scaled down model designed for the laboratory application. Hence, the name Autoclavable Laboratory Fermenter. The fermenter along with its accessories is shown here. Need of Automatic Control for the fermenter Large amount of heat is generated as the fermentation process proceeds from start to completion. It involves living matter so the process demands accurate control of temperature. The ratio of the heat transfer capacity to the metabolic heat generation rate is less which results in low productivity in case of pilot scale, hence there is a need for automatic control system. The table below shows the different controlled variables, the related manipulated variables, the type of control used and the control algorithm for the bioreactor. Fermentation process is one of the complex processes where automation is needed. Tight control of the process parameters is the",
       "procedure": [
         "First configure the function blocks as shown below.",
@@ -122,15 +122,15 @@
         "Obtain the PID parameters that give optimum process performance."
       ],
       "simulationUrl": "https://ial-coep.vlabs.ac.in/exp/autoclavable-laboratory-fermenter/simulation/index.html",
-      "summary": "Electrical Engineering Industrial Automation Laboratory FBD for autoclavable laboratory fermenter A fermenter is a manufactured or engineered system that supports a biologically active environment. It is a vessel in which a biological process is carried out which involves organisms or biochemically active substances obtained from such organisms. These substances comprise of food products, enzymes, drugs, alcohols, a biomass etc. These products are consumed in one or other form which demands for the level of sterility as per the FDA standards. An autoclave is a system, distinct from the fermenter unit, in which the vessel and the culture mediu",
-      "downloadedAt": "2026-12-12T16:15:07.157Z"
+      "summary": "Electrical Engineering Industrial Automation Laboratory FBD for autoclavable laboratory fermenter Aim: To design a control scheme for Autoclavable Laboratory Fermenter Study autoclavable fementer unit Study Instrumentation and control strategies associated with autoclavable fementer Develop a control scheme for fermenter bed temperature, using PID function block",
+      "downloadedAt": "2026-12-12T21:26:21.551Z"
     },
     {
       "id": "ee-industrial-automation-lab__8",
       "name": "Develop graphical user interface for the fermenter plant",
       "url": "https://ial-coep.vlabs.ac.in/exp/fermenter-plant/",
-      "extractedTitle": "Develop graphical user interface for the fermenter plant",
-      "aim": "Electrical Engineering Industrial Automation Laboratory Develop graphical user interface for the fermenter plant What is Graphical User Interface (GUI)? Graphical User Interface is a live mimic which gives feel of an actual plant to the plant operator. It provides the information of overview reports, process status reports, trend recording, historical data reports, production reports on a work station in the control room. In case of PLC, SCADA software is necessary for development of GUI, where as in DCS in built Operator Interface is used for plant mimic displays. The screen of the display is virtually divided in four parts Message area , us",
+      "extractedTitle": "Virtual Labs",
+      "aim": "Electrical Engineering Industrial Automation Laboratory Develop graphical user interface for the fermenter plant Aim: To develop a Graphical User Interface (GUI) for Autoclavable Fermenter Understand the importance of Graphical User Interface Study various features associated with DCS Operator Interface Development of GUI for fermenter plant",
       "theory": "Electrical Engineering Industrial Automation Laboratory Develop graphical user interface for the fermenter plant What is Graphical User Interface (GUI)? Graphical User Interface is a live mimic which gives feel of an actual plant to the plant operator. It provides the information of overview reports, process status reports, trend recording, historical data reports, production reports on a work station in the control room. In case of PLC, SCADA software is necessary for development of GUI, where as in DCS in built Operator Interface is used for plant mimic displays. The screen of the display is virtually divided in four parts Message area , used for displaying the messages, alarms, faults and functional errors of the plant. Overview area contains the necessary information related to the status of the individual plant units to assist the operator in efficient plant monitoring. Main display area gives the detailed representation of anything from process variable to plant unit as per selection by the operator. Operator's Instruction area contains some standard and user-defined symbols plus some key words which assists the operator to view operating advices from the computer. General Structure of Operator Display Screen Two types of displays available in DCS are: Standard Displays and User defined Displays Standard displays : Gives graphic, symbolic and alphanumeric information structured in standardized format based on the long experience of the plant engineers and operators. The displays are Plant Overview Display, Unit or Area Overview Display, Group Display and Loop Display as per the plant hierarchy. The higher level in the hierarchy has access to significant control",
       "procedure": [
         "The graphical user interface developed for the fermentor plant using EMERSON DELTA V DCS is shown below. In the offline or edit mode you can create necessary picture and Add amimations to it. For this standard picture library is available. In online or run mode the actual animation can be observed.",
@@ -139,8 +139,8 @@
         "Observe that the valve bottom port color is changed from red to green when the valve is opened. Similarly more animations like stirrer rotation, pipe filling, Reactor level etc. can be added to this mimic to know the live/ current plant status."
       ],
       "simulationUrl": "https://ial-coep.vlabs.ac.in/exp/fermenter-plant/simulation/index.html",
-      "summary": "Electrical Engineering Industrial Automation Laboratory Develop graphical user interface for the fermenter plant What is Graphical User Interface (GUI)? Graphical User Interface is a live mimic which gives feel of an actual plant to the plant operator. It provides the information of overview reports, process status reports, trend recording, historical data reports, production reports on a work station in the control room. In case of PLC, SCADA software is necessary for development of GUI, where as in DCS in built Operator Interface is used for plant mimic displays. The screen of the display is virtually divided in four parts Message area , us",
-      "downloadedAt": "2026-12-12T16:15:07.167Z"
+      "summary": "Electrical Engineering Industrial Automation Laboratory Develop graphical user interface for the fermenter plant Aim: To develop a Graphical User Interface (GUI) for Autoclavable Fermenter Understand the importance of Graphical User Interface Study various features associated with DCS Operator Interface Development of GUI for fermenter plant",
+      "downloadedAt": "2026-12-12T21:26:18.802Z"
     }
   ]
 }

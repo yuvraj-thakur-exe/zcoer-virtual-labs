@@ -10,14 +10,14 @@
   const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
 
   const LANGUAGES = [
-    { id: 'c', label: 'C (GCC 13)', ext: '.c', file: 'main.c', runtimeLabel: 'Cloud GCC 13 (-lm)', offline: false, placeholder: 'Write your C program here (e.g., #include <stdio.h>\\nint main() { ... })' },
-    { id: 'cpp', label: 'C++ 17 (G++)', ext: '.cpp', file: 'main.cpp', runtimeLabel: 'Cloud G++ 13 (STL)', offline: false, placeholder: 'Write your C++17 program here (e.g., #include <iostream>\\nint main() { ... })' },
-    { id: 'python', label: 'Python 3', ext: '.py', file: 'main.py', runtimeLabel: 'Python 3.15 / Browser WASM', offline: true, placeholder: 'Write your Python 3 program here...' },
-    { id: 'java', label: 'Java 21', ext: '.java', file: 'Main.java', runtimeLabel: 'OpenJDK 21 Sandbox', offline: false, placeholder: 'Write your Java program here (e.g., public class Main { public static void main(String[] args) { ... } })' },
-    { id: 'javascript', label: 'JavaScript (ES23)', ext: '.js', file: 'main.js', runtimeLabel: 'Browser Web Worker (Offline)', offline: true, placeholder: 'Write JavaScript here (use console.log(...) and readline() for stdin)...' },
-    { id: 'typescript', label: 'TypeScript 5.6', ext: '.ts', file: 'main.ts', runtimeLabel: 'Cloud TypeScript 5.6', offline: false, placeholder: 'Write your TypeScript program here...' },
-    { id: 'sql', label: 'SQL (SQLite 3)', ext: '.sql', file: 'query.sql', runtimeLabel: 'SQLite 3.46 Engine', offline: false, placeholder: 'Write SQL statements here (CREATE TABLE, INSERT, SELECT)...' },
-    { id: 'web', label: 'HTML / CSS / JS', ext: '.html', file: 'index.html', runtimeLabel: 'Sandboxed Live Preview (Offline)', offline: true, placeholder: 'Write HTML, <style> CSS, and <script> JS here and click Run Code to preview...' }
+    { id: 'c', label: 'C (GCC 13)', ext: '.c', file: 'main.c', comment: '//', runtimeLabel: 'Cloud GCC 13 (-lm)', offline: false, placeholder: 'Write your C program here (e.g., #include <stdio.h>\\nint main() { ... })' },
+    { id: 'cpp', label: 'C++ 17 (G++)', ext: '.cpp', file: 'main.cpp', comment: '//', runtimeLabel: 'Cloud G++ 13 (STL)', offline: false, placeholder: 'Write your C++17 program here (e.g., #include <iostream>\\nint main() { ... })' },
+    { id: 'python', label: 'Python 3', ext: '.py', file: 'main.py', comment: '#', runtimeLabel: 'Python 3.15 / Browser WASM', offline: true, placeholder: 'Write your Python 3 program here...' },
+    { id: 'java', label: 'Java 21', ext: '.java', file: 'Main.java', comment: '//', runtimeLabel: 'OpenJDK 21 Sandbox', offline: false, placeholder: 'Write your Java program here (e.g., public class Main { public static void main(String[] args) { ... } })' },
+    { id: 'javascript', label: 'JavaScript (ES23)', ext: '.js', file: 'main.js', comment: '//', runtimeLabel: 'Browser Web Worker (Offline)', offline: true, placeholder: 'Write JavaScript here (use console.log(...) and readline() for stdin)...' },
+    { id: 'typescript', label: 'TypeScript 5.6', ext: '.ts', file: 'main.ts', comment: '//', runtimeLabel: 'Cloud TypeScript 5.6', offline: false, placeholder: 'Write your TypeScript program here...' },
+    { id: 'sql', label: 'SQL (SQLite 3)', ext: '.sql', file: 'query.sql', comment: '--', runtimeLabel: 'SQLite 3.46 Engine', offline: false, placeholder: 'Write SQL statements here (CREATE TABLE, INSERT, SELECT)...' },
+    { id: 'web', label: 'HTML / CSS / JS', ext: '.html', file: 'index.html', comment: '//', runtimeLabel: 'Sandboxed Live Preview (Offline)', offline: true, placeholder: 'Write HTML, <style> CSS, and <script> JS here and click Run Code to preview...' }
   ];
 
   const LANGUAGE_PILLS_ORDER = ['c', 'cpp', 'python', 'java', 'javascript', 'typescript', 'sql', 'web'];
@@ -336,6 +336,11 @@ builtins.input = __zcoer_input
     const telTime = document.getElementById('cmpTelTime');
     const telExit = document.getElementById('cmpTelExit');
     const terminalEl = document.getElementById('cmpTerminal');
+    const termInputEl = document.getElementById('cmpTermInput');
+    const cursorPosEl = document.getElementById('cmpCursorPos');
+    const shortcutsBtn = document.getElementById('cmpShortcutsBtn');
+    const shortcutsModal = document.getElementById('cmpShortcutsModal');
+    const shortcutsCloseBtn = document.getElementById('cmpShortcutsCloseBtn');
     const webFrame = document.getElementById('cmpWebFrame');
     const outHeading = document.getElementById('cmpOutHeading');
     const runBtn = document.getElementById('cmpRunBtn');
@@ -365,12 +370,24 @@ builtins.input = __zcoer_input
       toastEl._t = setTimeout(() => { toastEl.style.display = 'none'; }, 2600);
     };
 
+    const updateCursorPos = () => {
+      if (!cursorPosEl) return;
+      const pos = codeEl.selectionStart || 0;
+      const before = codeEl.value.slice(0, pos);
+      const lines = before.split('\n');
+      const ln = lines.length;
+      const col = lines[lines.length - 1].length + 1;
+      const selLen = Math.max(0, (codeEl.selectionEnd || 0) - pos);
+      cursorPosEl.textContent = selLen ? `Ln ${ln}, Col ${col} (${selLen} selected)` : `Ln ${ln}, Col ${col}`;
+    };
+
     const syncGutter = () => {
       const lines = Math.max(1, codeEl.value.split('\n').length);
       const arr = [];
       for (let i = 1; i <= lines; i++) arr.push(i);
       gutterEl.textContent = arr.join('\n');
       gutterEl.scrollTop = codeEl.scrollTop;
+      updateCursorPos();
     };
 
     const getLangMeta = (id) => LANGUAGES.find((l) => l.id === id) || LANGUAGES[0];
@@ -406,9 +423,19 @@ builtins.input = __zcoer_input
       pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Runtime: Browser Pyodide WASM' : 'Runtime: Instant Sandbox';
       stdinCard.style.display = (activeLang === 'web' || activeLang === 'sql') ? 'none' : '';
       webFrame.style.display = activeLang === 'web' ? 'block' : 'none';
-      outHeading.textContent = activeLang === 'web' ? 'Live HTML/CSS/JS Output & Console' : 'Console Output';
+      outHeading.textContent = activeLang === 'web' ? 'Live HTML/CSS/JS Preview & Terminal' : 'Integrated Terminal';
       telEngine.textContent = meta.runtimeLabel;
       syncGutter();
+    };
+
+    const appendTerm = (text, cls = '') => {
+      if (!terminalEl) return;
+      const d = document.createElement('div');
+      if (cls) d.className = cls;
+      d.textContent = text;
+      terminalEl.appendChild(d);
+      terminalEl.scrollTop = terminalEl.scrollHeight;
+      lastOutputText = terminalEl.textContent || '';
     };
 
     const persistCurrentDraft = () => {
@@ -488,8 +515,15 @@ builtins.input = __zcoer_input
 
       const outStr = res.stdout || '';
       const errStr = res.stderr || '';
-      lastOutputText = [outStr, errStr].filter(Boolean).join('\n');
 
+      if (res._appendMode) {
+        if (outStr) appendTerm(outStr);
+        else if (!errStr) appendTerm('(Program completed with no stdout output)', 'cmp-term-sys');
+        if (errStr) appendTerm(errStr, 'cmp-terminal-err');
+        return;
+      }
+
+      lastOutputText = [outStr, errStr].filter(Boolean).join('\n');
       terminalEl.innerHTML = '';
       if (outStr) {
         const pre = document.createElement('div');
@@ -497,7 +531,7 @@ builtins.input = __zcoer_input
         terminalEl.appendChild(pre);
       } else if (!errStr) {
         const muted = document.createElement('div');
-        muted.style.color = 'var(--muted)';
+        muted.className = 'cmp-term-sys';
         muted.textContent = '(Program completed with no stdout output)';
         terminalEl.appendChild(muted);
       }
@@ -507,6 +541,7 @@ builtins.input = __zcoer_input
         errBox.textContent = errStr;
         terminalEl.appendChild(errBox);
       }
+      terminalEl.scrollTop = terminalEl.scrollHeight;
     };
 
     global.addEventListener('message', (ev) => {
@@ -518,12 +553,13 @@ builtins.input = __zcoer_input
       lastOutputText = terminalEl.textContent || '';
     });
 
-    const handleRun = async () => {
+    const handleRun = async (appendMode = false) => {
       if (isRunning) return;
       persistCurrentDraft();
 
       if (!codeEl.value.trim()) {
-        terminalEl.innerHTML = '<div class="cmp-terminal-err">Editor is empty. Write your code before running.</div>';
+        if (appendMode) appendTerm('Editor is empty. Write your code before running.', 'cmp-terminal-err');
+        else terminalEl.innerHTML = '<div class="cmp-terminal-err">Editor is empty. Write your code before running.</div>';
         codeEl.focus();
         return;
       }
@@ -542,13 +578,16 @@ builtins.input = __zcoer_input
       telStatus.style.color = 'var(--primary)';
       telTime.textContent = '...';
       telExit.textContent = '-';
-      terminalEl.innerHTML = '<div style="color:var(--muted);">Executing program in zero-install sandbox...</div>';
+      if (appendMode) appendTerm(`Executing ${getLangMeta(activeLang).file}...`, 'cmp-term-sys');
+      else terminalEl.innerHTML = '<div class="cmp-term-sys">Executing program in zero-install sandbox...</div>';
 
       try {
         const res = await executeCode(activeLang, codeEl.value, stdinEl.value, pyMode);
+        if (appendMode) res._appendMode = true;
         renderOutput(res);
       } catch (err) {
         renderOutput({
+          _appendMode: appendMode,
           engine: getLangMeta(activeLang).runtimeLabel,
           exitCode: 1,
           elapsedMs: 0,
@@ -585,43 +624,350 @@ builtins.input = __zcoer_input
 
     codeEl.addEventListener('input', () => { syncGutter(); persistCurrentDraft(); });
     codeEl.addEventListener('scroll', () => { gutterEl.scrollTop = codeEl.scrollTop; });
+    codeEl.addEventListener('keyup', updateCursorPos);
+    codeEl.addEventListener('click', updateCursorPos);
     stdinEl.addEventListener('input', persistCurrentDraft);
 
+    const downloadActiveFile = () => {
+      const meta = getLangMeta(activeLang);
+      const blob = new Blob([codeEl.value], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = meta.file;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Downloaded ${meta.file}`);
+    };
+
+    // VS Code Line & Selection Helpers
+    const getLineRange = (val, start, end) => {
+      const lines = val.split('\n');
+      let pos = 0, firstIdx = 0, lastIdx = lines.length - 1;
+      for (let i = 0; i < lines.length; i++) {
+        const lineEnd = pos + lines[i].length;
+        if (start >= pos && start <= lineEnd) firstIdx = i;
+        if (end >= pos && end <= lineEnd) { lastIdx = i; break; }
+        pos = lineEnd + 1;
+      }
+      if (end > start && val[end - 1] === '\n' && lastIdx > firstIdx) lastIdx -= 1;
+      return { lines, firstIdx, lastIdx };
+    };
+
+    const getLineStartOffset = (lines, idx) => {
+      let off = 0;
+      for (let i = 0; i < idx; i++) off += lines[i].length + 1;
+      return off;
+    };
+
+    const toggleLineComment = () => {
+      const val = codeEl.value;
+      const start = codeEl.selectionStart, end = codeEl.selectionEnd;
+      const { lines, firstIdx, lastIdx } = getLineRange(val, start, end);
+      const token = getLangMeta(activeLang).comment || '//';
+      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const commentRe = new RegExp(`^(\\s*)${escaped}\\s?`);
+      const targetLines = lines.slice(firstIdx, lastIdx + 1);
+      const allCommented = targetLines.every((l) => !l.trim() || commentRe.test(l));
+
+      let deltaStart = 0, deltaEnd = 0;
+      for (let i = firstIdx; i <= lastIdx; i++) {
+        if (!lines[i].trim() && targetLines.some((x) => x.trim())) continue;
+        if (allCommented) {
+          const m = lines[i].match(commentRe);
+          if (m) {
+            const removedLen = m[0].length - m[1].length;
+            lines[i] = m[1] + lines[i].slice(m[0].length);
+            if (i === firstIdx) deltaStart -= removedLen;
+            deltaEnd -= removedLen;
+          }
+        } else {
+          const indentMatch = lines[i].match(/^(\s*)/);
+          const indent = indentMatch ? indentMatch[1] : '';
+          lines[i] = indent + token + ' ' + lines[i].slice(indent.length);
+          const added = token.length + 1;
+          if (i === firstIdx) deltaStart += added;
+          deltaEnd += added;
+        }
+      }
+      codeEl.value = lines.join('\n');
+      codeEl.selectionStart = Math.max(0, start + deltaStart);
+      codeEl.selectionEnd = Math.max(codeEl.selectionStart, end + deltaEnd);
+      syncGutter();
+      persistCurrentDraft();
+    };
+
+    const moveSelectedLines = (dir) => {
+      const val = codeEl.value;
+      const start = codeEl.selectionStart, end = codeEl.selectionEnd;
+      const { lines, firstIdx, lastIdx } = getLineRange(val, start, end);
+      if (dir < 0 && firstIdx === 0) return;
+      if (dir > 0 && lastIdx >= lines.length - 1) return;
+      if (dir < 0) {
+        const swap = lines[firstIdx - 1];
+        lines.splice(firstIdx - 1, 1);
+        lines.splice(lastIdx, 0, swap);
+        const shift = swap.length + 1;
+        codeEl.value = lines.join('\n');
+        codeEl.selectionStart = Math.max(0, start - shift);
+        codeEl.selectionEnd = Math.max(0, end - shift);
+      } else {
+        const swap = lines[lastIdx + 1];
+        lines.splice(lastIdx + 1, 1);
+        lines.splice(firstIdx, 0, swap);
+        const shift = swap.length + 1;
+        codeEl.value = lines.join('\n');
+        codeEl.selectionStart = start + shift;
+        codeEl.selectionEnd = end + shift;
+      }
+      syncGutter();
+      persistCurrentDraft();
+    };
+
+    const duplicateSelectedLines = (dir) => {
+      const val = codeEl.value;
+      const start = codeEl.selectionStart, end = codeEl.selectionEnd;
+      const { lines, firstIdx, lastIdx } = getLineRange(val, start, end);
+      const block = lines.slice(firstIdx, lastIdx + 1);
+      const addedLen = block.join('\n').length + 1;
+      lines.splice(dir > 0 ? lastIdx + 1 : firstIdx, 0, ...block);
+      codeEl.value = lines.join('\n');
+      if (dir > 0) {
+        codeEl.selectionStart = start + addedLen;
+        codeEl.selectionEnd = end + addedLen;
+      } else {
+        codeEl.selectionStart = start;
+        codeEl.selectionEnd = end;
+      }
+      syncGutter();
+      persistCurrentDraft();
+    };
+
+    const deleteSelectedLines = () => {
+      const val = codeEl.value;
+      const start = codeEl.selectionStart, end = codeEl.selectionEnd;
+      const { lines, firstIdx, lastIdx } = getLineRange(val, start, end);
+      lines.splice(firstIdx, lastIdx - firstIdx + 1);
+      if (!lines.length) lines.push('');
+      const targetIdx = Math.min(firstIdx, lines.length - 1);
+      const nextPos = getLineStartOffset(lines, targetIdx);
+      codeEl.value = lines.join('\n');
+      codeEl.selectionStart = codeEl.selectionEnd = nextPos;
+      syncGutter();
+      persistCurrentDraft();
+    };
+
+    const selectCurrentLine = () => {
+      const val = codeEl.value;
+      const start = codeEl.selectionStart, end = codeEl.selectionEnd;
+      const { lines, firstIdx, lastIdx } = getLineRange(val, start, end);
+      const lineStart = getLineStartOffset(lines, firstIdx);
+      let nextIdx = lastIdx;
+      const curEndOfLast = getLineStartOffset(lines, lastIdx) + lines[lastIdx].length + (lastIdx < lines.length - 1 ? 1 : 0);
+      if (start === lineStart && end >= curEndOfLast && lastIdx < lines.length - 1) nextIdx += 1;
+      const newEnd = getLineStartOffset(lines, nextIdx) + lines[nextIdx].length + (nextIdx < lines.length - 1 ? 1 : 0);
+      codeEl.selectionStart = lineStart;
+      codeEl.selectionEnd = newEnd;
+      updateCursorPos();
+    };
+
+    const selectWordOrNext = () => {
+      const val = codeEl.value;
+      let start = codeEl.selectionStart, end = codeEl.selectionEnd;
+      if (start === end) {
+        const isWord = (c) => /[A-Za-z0-9_$]/.test(c);
+        while (start > 0 && isWord(val[start - 1])) start--;
+        while (end < val.length && isWord(val[end])) end++;
+        codeEl.selectionStart = start;
+        codeEl.selectionEnd = end;
+        updateCursorPos();
+        return;
+      }
+      const term = val.slice(start, end);
+      if (!term) return;
+      let next = val.indexOf(term, end);
+      if (next === -1) next = val.indexOf(term, 0);
+      if (next !== -1) {
+        codeEl.selectionStart = next;
+        codeEl.selectionEnd = next + term.length;
+        updateCursorPos();
+        const approxLine = val.slice(0, next).split('\n').length;
+        codeEl.scrollTop = Math.max(0, (approxLine - 5) * 21);
+      }
+    };
+
+    const indentLines = (outdent) => {
+      const val = codeEl.value;
+      const start = codeEl.selectionStart, end = codeEl.selectionEnd;
+      if (!outdent && start === end) {
+        codeEl.value = val.slice(0, start) + '  ' + val.slice(end);
+        codeEl.selectionStart = codeEl.selectionEnd = start + 2;
+        syncGutter();
+        persistCurrentDraft();
+        return;
+      }
+      const { lines, firstIdx, lastIdx } = getLineRange(val, start, end);
+      let deltaFirst = 0, deltaTotal = 0;
+      for (let i = firstIdx; i <= lastIdx; i++) {
+        if (outdent) {
+          const rm = lines[i].startsWith('  ') ? 2 : (lines[i].startsWith(' ') || lines[i].startsWith('\t') ? 1 : 0);
+          if (rm) {
+            lines[i] = lines[i].slice(rm);
+            if (i === firstIdx) deltaFirst -= rm;
+            deltaTotal -= rm;
+          }
+        } else {
+          lines[i] = '  ' + lines[i];
+          if (i === firstIdx) deltaFirst += 2;
+          deltaTotal += 2;
+        }
+      }
+      codeEl.value = lines.join('\n');
+      codeEl.selectionStart = Math.max(0, start + deltaFirst);
+      codeEl.selectionEnd = Math.max(codeEl.selectionStart, end + deltaTotal);
+      syncGutter();
+      persistCurrentDraft();
+    };
+
+    const formatDocument = () => {
+      const raw = codeEl.value;
+      if (!raw.trim()) return;
+      const lines = raw.replace(/\r/g, '').split('\n');
+      let level = 0;
+      const formatted = lines.map((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return '';
+        if (activeLang === 'c' || activeLang === 'cpp' || activeLang === 'java' || activeLang === 'javascript' || activeLang === 'typescript') {
+          if (/^[}\])]/.test(trimmed)) level = Math.max(0, level - 1);
+          const out = '  '.repeat(level) + trimmed;
+          const opens = (trimmed.match(/{/g) || []).length;
+          const closes = (trimmed.match(/}/g) || []).length;
+          level = Math.max(0, level + opens - (trimmed.startsWith('}') ? Math.max(0, closes - 1) : closes));
+          return out;
+        }
+        return line.replace(/\s+$/g, '');
+      });
+      codeEl.value = formatted.join('\n');
+      syncGutter();
+      persistCurrentDraft();
+      showToast('Formatted document (Alt+Shift+F)');
+    };
+
+    const PAIRS = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
+
     codeEl.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      const mod = e.ctrlKey || e.metaKey;
+      const keyLower = String(e.key || '').toLowerCase();
+
+      if ((mod && e.key === 'Enter') || e.key === 'F5') {
         e.preventDefault();
         handleRun();
         return;
       }
+      if (mod && !e.shiftKey && !e.altKey && keyLower === 's') {
+        e.preventDefault();
+        persistCurrentDraft();
+        downloadActiveFile();
+        return;
+      }
+      if (mod && !e.altKey && (e.key === '/' || e.code === 'Slash')) {
+        e.preventDefault();
+        toggleLineComment();
+        return;
+      }
+      if (e.altKey && !mod && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault();
+        if (e.shiftKey) duplicateSelectedLines(e.key === 'ArrowUp' ? -1 : 1);
+        else moveSelectedLines(e.key === 'ArrowUp' ? -1 : 1);
+        return;
+      }
+      if (mod && e.shiftKey && !e.altKey && keyLower === 'k') {
+        e.preventDefault();
+        deleteSelectedLines();
+        return;
+      }
+      if (mod && !e.shiftKey && !e.altKey && keyLower === 'd') {
+        e.preventDefault();
+        selectWordOrNext();
+        return;
+      }
+      if (mod && !e.shiftKey && !e.altKey && keyLower === 'l') {
+        e.preventDefault();
+        selectCurrentLine();
+        return;
+      }
+      if (e.altKey && e.shiftKey && keyLower === 'f') {
+        e.preventDefault();
+        formatDocument();
+        return;
+      }
+      if (mod && !e.shiftKey && !e.altKey && (e.key === ']' || e.key === '[')) {
+        e.preventDefault();
+        indentLines(e.key === '[');
+        return;
+      }
+      if (mod && !e.shiftKey && (e.key === '`' || e.code === 'Backquote' || keyLower === 'j')) {
+        e.preventDefault();
+        termInputEl?.focus();
+        return;
+      }
       if (e.key === 'Tab') {
         e.preventDefault();
+        indentLines(e.shiftKey);
+        return;
+      }
+      if (e.key === 'Enter') {
         const start = codeEl.selectionStart;
         const end = codeEl.selectionEnd;
         const val = codeEl.value;
-        if (e.shiftKey) {
-          const lineStart = val.lastIndexOf('\n', start - 1) + 1;
-          if (val.slice(lineStart, lineStart + 2) === '  ') {
-            codeEl.value = val.slice(0, lineStart) + val.slice(lineStart + 2);
-            codeEl.selectionStart = Math.max(lineStart, start - 2);
-            codeEl.selectionEnd = Math.max(lineStart, end - 2);
-          }
-        } else {
-          codeEl.value = val.slice(0, start) + '  ' + val.slice(end);
-          codeEl.selectionStart = codeEl.selectionEnd = start + 2;
+        const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+        const beforeCursor = val.slice(lineStart, start);
+        const indentMatch = beforeCursor.match(/^\s*/);
+        const baseIndent = indentMatch ? indentMatch[0] : '';
+        const extraIndent = /[{:(]\s*$/.test(beforeCursor) ? '  ' : '';
+        if (baseIndent || extraIndent) {
+          e.preventDefault();
+          const insert = '\n' + baseIndent + extraIndent;
+          codeEl.value = val.slice(0, start) + insert + val.slice(end);
+          codeEl.selectionStart = codeEl.selectionEnd = start + insert.length;
+          syncGutter();
+          persistCurrentDraft();
         }
-        syncGutter();
-        persistCurrentDraft();
-      } else if (e.key === 'Enter') {
+        return;
+      }
+      if (!mod && !e.altKey && PAIRS[e.key]) {
+        e.preventDefault();
+        const start = codeEl.selectionStart, end = codeEl.selectionEnd;
+        const val = codeEl.value;
+        const close = PAIRS[e.key];
+        if (start === end && val[start] === close && (e.key === '"' || e.key === "'")) {
+          codeEl.selectionStart = codeEl.selectionEnd = start + 1;
+        } else {
+          const sel = val.slice(start, end);
+          codeEl.value = val.slice(0, start) + e.key + sel + close + val.slice(end);
+          codeEl.selectionStart = start + 1;
+          codeEl.selectionEnd = end + 1;
+          syncGutter();
+          persistCurrentDraft();
+        }
+        return;
+      }
+      if (!mod && !e.altKey && (e.key === ')' || e.key === ']' || e.key === '}')) {
+        const start = codeEl.selectionStart;
+        if (start === codeEl.selectionEnd && codeEl.value[start] === e.key) {
+          e.preventDefault();
+          codeEl.selectionStart = codeEl.selectionEnd = start + 1;
+          updateCursorPos();
+          return;
+        }
+      }
+      if (e.key === 'Backspace' && !mod && !e.altKey) {
         const start = codeEl.selectionStart;
         const val = codeEl.value;
-        const lineStart = val.lastIndexOf('\n', start - 1) + 1;
-        const indentMatch = val.slice(lineStart, start).match(/^\s*/);
-        const indent = indentMatch ? indentMatch[0] : '';
-        if (indent) {
+        if (start > 0 && start === codeEl.selectionEnd && PAIRS[val[start - 1]] === val[start]) {
           e.preventDefault();
-          const insert = '\n' + indent;
-          codeEl.value = val.slice(0, start) + insert + val.slice(codeEl.selectionEnd);
-          codeEl.selectionStart = codeEl.selectionEnd = start + insert.length;
+          codeEl.value = val.slice(0, start - 1) + val.slice(start + 1);
+          codeEl.selectionStart = codeEl.selectionEnd = start - 1;
           syncGutter();
           persistCurrentDraft();
         }
@@ -641,7 +987,7 @@ builtins.input = __zcoer_input
       document.documentElement.style.setProperty('--cmp-font', e.target.value);
     });
 
-    runBtn.addEventListener('click', handleRun);
+    runBtn.addEventListener('click', () => handleRun(false));
     clearCodeBtn.addEventListener('click', () => {
       codeEl.value = '';
       stdinEl.value = '';
@@ -657,17 +1003,149 @@ builtins.input = __zcoer_input
       showToast('Editor cleared');
     });
 
-    dlBtn.addEventListener('click', () => {
-      const meta = getLangMeta(activeLang);
-      const blob = new Blob([codeEl.value], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = meta.file;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(`Downloaded ${meta.file}`);
+    dlBtn.addEventListener('click', downloadActiveFile);
+
+    if (shortcutsBtn && shortcutsModal) {
+      shortcutsBtn.addEventListener('click', () => shortcutsModal.classList.add('open'));
+      shortcutsCloseBtn?.addEventListener('click', () => shortcutsModal.classList.remove('open'));
+      shortcutsModal.addEventListener('click', (e) => {
+        if (e.target === shortcutsModal) shortcutsModal.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && shortcutsModal?.classList.contains('open')) {
+        shortcutsModal.classList.remove('open');
+      } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === '`' || e.code === 'Backquote' || String(e.key || '').toLowerCase() === 'j')) {
+        if (document.activeElement !== codeEl && document.activeElement !== termInputEl) {
+          e.preventDefault();
+          termInputEl?.focus();
+        }
+      }
     });
+
+    // Interactive Integrated Terminal Shell
+    const SHELL_CMDS = ['help', 'run', 'gcc', 'g++', 'python', 'python3', 'py', 'javac', 'java', 'node', 'tsc', 'sqlite3', 'ls', 'cat', 'lang', 'clear', 'cls', 'pwd', 'whoami', 'echo', 'date', 'shortcuts'];
+    const cmdHistory = [];
+    let historyPos = -1;
+
+    const runShellCommand = async (rawCmd) => {
+      const cmdLine = String(rawCmd || '').trim();
+      if (!cmdLine) return;
+      cmdHistory.push(cmdLine);
+      historyPos = cmdHistory.length;
+      appendTerm(`student@zcoer-lab:~$ ${cmdLine}`, 'cmp-term-cmd');
+
+      const parts = cmdLine.split(/\s+/);
+      const bin = parts[0].toLowerCase();
+      const rest = parts.slice(1).join(' ');
+
+      if (bin === 'clear' || bin === 'cls') {
+        terminalEl.innerHTML = '';
+        lastOutputText = '';
+        return;
+      }
+      if (bin === 'help') {
+        appendTerm(
+          'Available ZCOER Terminal commands:\n' +
+          '  run | ./a.out           Execute current editor file\n' +
+          '  gcc / g++               Compile & run C / C++ editor program\n' +
+          '  python / python3 / py   Run Python 3 editor program\n' +
+          '  javac / java            Compile & run Main.java\n' +
+          '  node                    Execute JavaScript Worker\n' +
+          '  tsc                     Compile & run TypeScript\n' +
+          '  sqlite3                 Execute SQLite 3 query.sql\n' +
+          '  lang <id>               Switch language (c, cpp, python, java, javascript, typescript, sql, web)\n' +
+          '  ls | cat [file]         List workspace files or print current source\n' +
+          '  pwd | whoami | date     Print session environment info\n' +
+          '  shortcuts | clear       Open VS Code shortcut reference or clear screen',
+          'cmp-term-sys'
+        );
+        return;
+      }
+      if (bin === 'pwd') { appendTerm('/home/zcoer/practical-workspace'); return; }
+      if (bin === 'whoami') { appendTerm('student@zcoer-pune (Browser Zero-Install Sandbox)'); return; }
+      if (bin === 'date') { appendTerm(new Date().toLocaleString()); return; }
+      if (bin === 'echo') { appendTerm(rest); return; }
+      if (bin === 'shortcuts') { shortcutsModal?.classList.add('open'); return; }
+      if (bin === 'ls') {
+        const list = LANGUAGES.map((l) => (l.id === activeLang ? `* ${l.file}` : `  ${l.file}`)).join('   ');
+        appendTerm(list);
+        return;
+      }
+      if (bin === 'cat') {
+        const reqFile = rest.trim();
+        const found = reqFile ? LANGUAGES.find((l) => l.file.toLowerCase() === reqFile.toLowerCase()) : getLangMeta(activeLang);
+        if (!found) { appendTerm(`cat: ${reqFile}: No such workspace file`, 'cmp-terminal-err'); return; }
+        const content = found.id === activeLang ? codeEl.value : ((drafts[found.id] && drafts[found.id].code) || '');
+        appendTerm(content || `(${found.file} is currently empty)`, content ? '' : 'cmp-term-sys');
+        return;
+      }
+      if (bin === 'lang') {
+        const target = rest.trim().toLowerCase();
+        if (!LANGUAGES.some((l) => l.id === target)) {
+          appendTerm(`Usage: lang <${LANGUAGES.map((l) => l.id).join('|')}>`, 'cmp-terminal-err');
+          return;
+        }
+        selectLanguage(target);
+        appendTerm(`Switched workspace language to ${getLangMeta(target).label} (${getLangMeta(target).file})`, 'cmp-term-sys');
+        return;
+      }
+
+      const COMPILER_MAP = {
+        run: activeLang, './a.out': activeLang, 'a.out': activeLang,
+        gcc: 'c', cc: 'c', 'g++': 'cpp',
+        python: 'python', python3: 'python', py: 'python',
+        javac: 'java', java: 'java',
+        node: 'javascript', tsc: 'typescript', sqlite3: 'sql'
+      };
+      if (COMPILER_MAP[bin]) {
+        const targetLang = COMPILER_MAP[bin];
+        if (targetLang !== activeLang) selectLanguage(targetLang);
+        await handleRun(true);
+        return;
+      }
+
+      appendTerm(`bash: ${bin}: command not found. Type 'help' to list built-in compiler commands.`, 'cmp-terminal-err');
+    };
+
+    if (termInputEl) {
+      termInputEl.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && (e.key === '`' || e.code === 'Backquote' || String(e.key || '').toLowerCase() === 'j')) {
+          e.preventDefault();
+          codeEl.focus();
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const v = termInputEl.value;
+          termInputEl.value = '';
+          runShellCommand(v);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (cmdHistory.length) {
+            historyPos = Math.max(0, historyPos - 1);
+            termInputEl.value = cmdHistory[historyPos] || '';
+          }
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (historyPos < cmdHistory.length - 1) {
+            historyPos += 1;
+            termInputEl.value = cmdHistory[historyPos] || '';
+          } else {
+            historyPos = cmdHistory.length;
+            termInputEl.value = '';
+          }
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const cur = termInputEl.value.trim().toLowerCase();
+          if (!cur) return;
+          const allMatches = SHELL_CMDS.concat(LANGUAGES.map((l) => l.file));
+          const hit = allMatches.find((m) => m.toLowerCase().startsWith(cur));
+          if (hit) termInputEl.value = hit + ' ';
+        }
+      });
+    }
 
     copyOutBtn.addEventListener('click', () => {
       if (!lastOutputText) return;

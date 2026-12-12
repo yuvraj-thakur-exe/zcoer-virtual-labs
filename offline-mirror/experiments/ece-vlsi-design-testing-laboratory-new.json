@@ -19,7 +19,7 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-odd-function/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function To understand stuck-at-0 and stuck-at-1 fault using 3-input ODD function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator.",
-      "downloadedAt": "2026-12-12T07:56:34.080Z"
+      "downloadedAt": "2026-12-12T21:26:04.626Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__2",
@@ -37,14 +37,14 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-even-function/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function To understand stuck-at-0 and stuck-at-1 fault using 3-input EVEN function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator. Detection of both SA0 and SA1 faults on a 3–input EVEN function logic circuit.",
-      "downloadedAt": "2026-12-12T07:56:33.912Z"
+      "downloadedAt": "2026-12-12T21:26:04.719Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__3",
       "name": "Detection of both SAO and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/3-bit-even-parity-generator-circuit/",
-      "extractedTitle": "Detection of both SAO and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
-      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit Introduction A Parity Generator is a combinational logic circuit that generates the parity bit in the transmitter. A parity generator adds an extra bit to the signal that is being transmitted, so the errors can be recognized and rectified by the machine to some extent. Parity generators are classified into two types: Even Parity Generator Odd Parity Generator Even Parity Generator: A 3-bit even parity generator takes 3 inputs and adds an extra bit to the data, which is known as",
+      "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit To analyze and detect stuck-at faults and to determine the output of the 3-bit even parity generator by using 2-input Ex-OR gates",
       "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit Introduction A Parity Generator is a combinational logic circuit that generates the parity bit in the transmitter. A parity generator adds an extra bit to the signal that is being transmitted, so the errors can be recognized and rectified by the machine to some extent. Parity generators are classified into two types: Even Parity Generator Odd Parity Generator Even Parity Generator: A 3-bit even parity generator takes 3 inputs and adds an extra bit to the data, which is known as the parity bit. Then the data is transferred as 4 bits and the extra bit is the parity bit. In the even parity generator, it generates the bit such that the number of 1's in the input transferred (including the parity bit) is even. The circuit keeps track of the number of 1's in the data, if the data has the odd number of 1's, then the circuit detects an error. Example : Let A, B, C be the inputs and P be the parity bit. Let A=1, B=1, C=0 Now, the parity bit would be 0 to make the number of 1's even. Table-1: Table For Even Bit Parity Generator Figure-1: K-map for the Even Bit Parity Generator P = AB'C' + A'B'C + ABC + A'BC P = A(B ⊙ C) + A'(B ⊕ C) P = A(⊕)B(⊕)C Figure-2: Circuit diagram of Even parity generator Note : With this parity generator, the errors in the data transmission cannot be detected to a complete extent. It can only detect the error when only one of the bits changes. If two bits get changed, then the system cannot detect the error. Since the number of 1's being even or odd will remain the same. Stuck-at Fault: A",
       "procedure": [
         "Select the desired option for fault from the dropdown under fault.",
@@ -54,8 +54,8 @@
         "Equation used to detect the fault and the error table will be generated."
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/3-bit-even-parity-generator-circuit/simulation/index.html",
-      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit Introduction A Parity Generator is a combinational logic circuit that generates the parity bit in the transmitter. A parity generator adds an extra bit to the signal that is being transmitted, so the errors can be recognized and rectified by the machine to some extent. Parity generators are classified into two types: Even Parity Generator Odd Parity Generator Even Parity Generator: A 3-bit even parity generator takes 3 inputs and adds an extra bit to the data, which is known as",
-      "downloadedAt": "2026-12-12T07:56:36.001Z"
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit To analyze and detect stuck-at faults and to determine the output of the 3-bit even parity generator by using 2-input Ex-OR gates",
+      "downloadedAt": "2026-12-12T21:26:05.761Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__4",
@@ -72,7 +72,7 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/4-bit-even-parity-checker-circuit/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit To detect both SA0 (stuck-at-0) and SA1 (stuck-at-1) faults on a 4-bit EVEN parity checker circuit. To verify the truth table of a 4-bit EVEN parity checker circuit and observe the output of the circuit with faults set at required lines.",
-      "downloadedAt": "2026-12-12T07:56:33.915Z"
+      "downloadedAt": "2026-12-12T21:26:04.893Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__5",
@@ -87,21 +87,27 @@
         "Click on \"RUN\" Button to print your output values in the truth table.",
         "Click on \"RESET\" Button if you want to reset your input values and the stuck at fault checkboxes."
       ],
-      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sao-bcd-to-excess-3-code-converter/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To analyse the truth table of BCD to Excess-3 converter. To analyse the working of BCD to Excess-3 converter. To construct BCD to Excess-3 converter using logic gates. Analysing all possible combinations of stuck-at-faults in BCD to Excess-3 converter at different input and output wires.",
-      "downloadedAt": "2026-12-12T07:56:35.663Z"
+      "downloadedAt": "2026-12-12T21:26:06.527Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__6",
       "name": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
       "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-bcd-to-excess-3-code-converter/",
       "extractedTitle": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
-      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter Introduction Binary Coded Decimal (BCD) BCD stands for Binary Coded Decimal. It is a method to convert decimal numbers to a binary form. In this representation, each digit in the decimal number system is represented by a fixed number of bits (usually four or eight). It is weighted in the form of 8-4-2-1. Assuming four bit representation, the BCD code for each digit as shown in Table 1. Binary (BCD) Table 1 : Decimal to BCD conversion Excess-3 code (XS-3) The main advantage ",
+      "aim": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To detect SA1 faults on selected I/O wires of a BCD to excess-3 code converter. To detect the fault for each output function.",
       "theory": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter Introduction Binary Coded Decimal (BCD) BCD stands for Binary Coded Decimal. It is a method to convert decimal numbers to a binary form. In this representation, each digit in the decimal number system is represented by a fixed number of bits (usually four or eight). It is weighted in the form of 8-4-2-1. Assuming four bit representation, the BCD code for each digit as shown in Table 1. Binary (BCD) Table 1 : Decimal to BCD conversion Excess-3 code (XS-3) The main advantage of the BCD system over regular binary code is that it is fast and efficient, as it is easier to encode and decode decimal values to BCD code. However, it occupies more memory as compared to binary code. The excess-3 code (XS-3) is a non-weighted code, used to represent decimal systems in binary forms. It is obtained by adding 011 (3) to each value in the BCD system. Assuming four-bit representation, the XS-3 code for each digit is shown in Table 2. Binary (BCD) Excess-3 Code Table 2 : Decimal to XS-3 conversion The most significant advantage of XS-3 code is that it is self-complementary i.e. the corresponding 9's complement in the decimal system can be obtained by interchanging the 0’s and 1's in the XS-3 code. This makes it easier to overcome the shortcomings encountered during arithmetic operations. Stuck At Faults A stuck-at fault (SAF) is a logic-level fault. Stuck at faults occur when a line is permanently stuck to Vdd or ground giving a faulty output. This line may be an input or output to any gate. Also this fault can be",
-      "procedure": [],
-      "simulationUrl": "",
-      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter Introduction Binary Coded Decimal (BCD) BCD stands for Binary Coded Decimal. It is a method to convert decimal numbers to a binary form. In this representation, each digit in the decimal number system is represented by a fixed number of bits (usually four or eight). It is weighted in the form of 8-4-2-1. Assuming four bit representation, the BCD code for each digit as shown in Table 1. Binary (BCD) Table 1 : Decimal to BCD conversion Excess-3 code (XS-3) The main advantage ",
-      "downloadedAt": "2026-12-12T16:14:30.209Z"
+      "procedure": [
+        "Enter the Boolean input \"A\", \"B\", \"C\" and \"D\".",
+        "Enter the Fault Position Number (FPN) of the input or output wire to be declared at stuck at 1 for your corresponding inputs.",
+        "In case of multiple Fault positions (FPN's), add the FPN's separating each FPN with a comma and without spaces. For example: (2,5,3,....).",
+        "Click on \"RUN\" Button to print your output values.",
+        "Click \"Print\" if you want to get print out of Truth Table."
+      ],
+      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-bcd-to-excess-3-code-converter/simulation/index.html",
+      "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To detect SA1 faults on selected I/O wires of a BCD to excess-3 code converter. To detect the fault for each output function.",
+      "downloadedAt": "2026-12-12T21:26:04.652Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__7",
@@ -119,7 +125,7 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-2x1-multiplexer/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of 2x1 Multiplexer and the concept of stuck at faults. To detect stuck at 0 fault at input lines. To analyze the truth table of 2x1 mux and compare the outputs with and without SA0 applied.",
-      "downloadedAt": "2026-12-12T07:56:33.887Z"
+      "downloadedAt": "2026-12-12T21:26:05.844Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__8",
@@ -141,7 +147,7 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-2x1-multiplexer/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of a 2x1 Multiplexer. To comprehend and analyze the Stuck-At-Fault(s). To detect and verify SA1 faults on a 2x1 multiplexer.",
-      "downloadedAt": "2026-12-12T07:56:33.986Z"
+      "downloadedAt": "2026-12-12T21:26:04.560Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__9",
@@ -159,9 +165,9 @@
         "At specific positions, small switches make the lines stuck-at-0. Clicking them simulates SA0 faults at the said locations. Line is stuck-at-0 if . The line is normal if switch is green .",
         "Repeat above steps for all possible inputs and verify the truth table."
       ],
-      "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-3x8-decoders/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders To learn and understand the basic concepts of stuck-at-fault model. To detect and analyze SA0 on 4x16 decoder constructed as shown. To understand and analyze SA0 faults using the simulator.",
-      "downloadedAt": "2026-12-12T07:56:33.954Z"
+      "downloadedAt": "2026-12-12T21:19:40.520Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__10",
@@ -178,7 +184,7 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-3x8-decoders/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders Learn and understand concept of stuck-at-fault in digital circuit. Learn and analysis of SA1 fault in 4x16 decoder. Construction and analysis of 4x16 decoder using two 3x8 decoder.",
-      "downloadedAt": "2026-12-12T07:56:34.752Z"
+      "downloadedAt": "2026-12-12T21:26:05.071Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__11",
@@ -195,7 +201,7 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-4-input-priority-encoder-circuit/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand how a 4-input priority encoder circuit is designed. To learn about stuck at faults. Detecting SA0 faults on a 4-input priority encoder circuit. To analyze the truth table of a priority encoder circuit having SA0 faults at various points.",
-      "downloadedAt": "2026-12-12T07:56:34.494Z"
+      "downloadedAt": "2026-12-12T21:26:04.884Z"
     },
     {
       "id": "ece-vlsi-design-testing-laboratory-new__12",
@@ -215,7 +221,7 @@
       ],
       "simulationUrl": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-4-input-priority-encoder-circuit/simulation/index.html",
       "summary": "Electronics and Communication Engineering VLSI Design Testing Laboratory Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand the stuck at fault model in digital circuits like AND, OR, NOT gates. To analyze the SA-1 faults in 4x2 Priority Encoder. To detect all the possible SA-1 faults in 4x2 Priority Encoder.",
-      "downloadedAt": "2026-12-12T07:56:34.022Z"
+      "downloadedAt": "2026-12-12T21:26:04.615Z"
     }
   ]
 }

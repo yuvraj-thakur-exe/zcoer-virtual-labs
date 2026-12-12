@@ -24,9 +24,9 @@
         "Initial number of items (objects): Set the initial number of items to be stored in the DHT.",
         "Virtual nodes per machine: Adjust the number of virtual nodes each machine should have."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://dsys2-iiith.vlabs.ac.in/exp/consistent-hashing/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - II Consistent hashing In this experiment, we study consistent hashing. To this end, we allow the student user to control parameters such as the number of machines to be used to store objects, the number of objects to store, and also control the churn in the system by allowing the user to add or remove machines. In this setting, the intent is to study the load and balance achieved by the distributed hash table and compare these with the ideal scenario of uniform load.",
-      "downloadedAt": "2026-12-12T16:14:56.871Z"
+      "downloadedAt": "2026-12-12T21:26:12.440Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-ii-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://dsys2-iiith.vlabs.ac.in/exp/maekawa-quorum-mutual-exclusion/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - II Maekawa's Quorum-Based Mutual Exclusion Algorithm To understand and implement Maekawa's algorithm for mutual exclusion in a distributed system. The experiment aims to demonstrate how a quorum-based approach can ensure that only one process accesses a critical section at a time, while minimizing the number of messages exchanged.",
-      "downloadedAt": "2026-12-12T16:14:55.064Z"
+      "downloadedAt": "2026-12-12T21:26:12.377Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-ii-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://dsys2-iiith.vlabs.ac.in/exp/consensus-crash-failures/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - II Distributed Consensus - Crash Failures Scenario To study the behavior of distributed consensus algorithm in the presence of crash failures by simulating various scenarios, including different numbers of processes and process crashes (under the fail-stop model).",
-      "downloadedAt": "2026-12-12T16:14:54.992Z"
+      "downloadedAt": "2026-12-12T21:26:14.700Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-ii-new__4",
@@ -85,10 +85,23 @@
       "extractedTitle": "Understanding Byzantine Failures in Distributed Systems",
       "aim": "Computer Science and Engineering Distributed Systems - II Understanding Byzantine Failures in Distributed Systems To understand the concept of Byzantine failures in distributed systems and how they can be tolerated using algorithms like Practical Byzantine Fault Tolerance (PBFT). This experiment will demonstrate how a consensus can be reached among nodes even when some of them are faulty or malicious.",
       "theory": "Computer Science and Engineering Distributed Systems - II Understanding Byzantine Failures in Distributed Systems Introduction to Distributed Systems A distributed system is a collection of independent computers that appears to its users as a single coherent system. These computers, often called nodes, communicate with each other by passing messages to coordinate their actions. Distributed systems are designed to be reliable, scalable, and efficient. However, they are also susceptible to various types of failures. Types of Failures in Distributed Systems Failures in distributed systems can be broadly categorized as: Crash Failures: A component simply stops working. This is the simplest type of failure to handle. Omission Failures: A component fails to send or receive messages. Timing Failures: A component's response time is outside the specified time interval. Byzantine Failures: This is the most severe type of failure. A component can behave arbitrarily and maliciously. It might send conflicting information to different parts of the system, corrupt data, or appear to be working correctly to some nodes while appearing to have failed to others. The Byzantine Generals' Problem The Byzantine Generals' Problem is a classic thought experiment that illustrates the challenge of achieving consensus in a distributed system in the presence of Byzantine failures. The problem is described as follows: Imagine several divisions of the Byzantine army are camped outside an enemy city, each commanded by a general. The generals can communicate with each other only by messenger. After observing the enemy, they must decide upon a common plan of action. However, some of the generals may be",
-      "procedure": [],
+      "procedure": [
+        "Number of Nodes (n): You can set the total number of nodes in the system. The system requires n > 3t to be fault-tolerant, where t is the number of Byzantine nodes.",
+        "Number of Byzantine Nodes (t): You can set the number of nodes that will exhibit Byzantine behavior. These nodes will send conflicting or incorrect messages to other nodes.",
+        "Client Request: You can initiate a request from a client to the primary node. The request will contain a value that the nodes need to agree upon.",
+        "Run Simulation: This button starts the simulation of the PBFT algorithm.",
+        "Set the number of nodes (n) and Byzantine nodes (t). Ensure that n > 3t . For example, you can start with n=4 and t=1 .",
+        "Initiate a client request. The client will send a request to the primary node (Node 0).",
+        "Run the simulation. Observe the messages being passed between the nodes in the simulation log. The primary node sends a pre-prepare message to the backup nodes.",
+        "The backup nodes send prepare messages to each other.",
+        "Once a node receives 2t matching prepare messages, it sends a commit message.",
+        "Once a node receives 2t+1 commit messages, it executes the request and sends a reply to the client.",
+        "Observe the behavior of Byzantine nodes. The Byzantine nodes will be highlighted, and their malicious messages will be visible in the log. For example, a Byzantine node might send a \"retreat\" message when the correct message is \"attack\".",
+        "Verify the outcome. Despite the presence of Byzantine nodes, the loyal nodes should be able to reach a consensus on the correct value and send the correct reply to the client. The client will wait for t+1 identical replies before accepting the result."
+      ],
       "simulationUrl": "https://dsys2-iiith.vlabs.ac.in/exp/byzantine-failures-scenario/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - II Understanding Byzantine Failures in Distributed Systems To understand the concept of Byzantine failures in distributed systems and how they can be tolerated using algorithms like Practical Byzantine Fault Tolerance (PBFT). This experiment will demonstrate how a consensus can be reached among nodes even when some of them are faulty or malicious.",
-      "downloadedAt": "2026-12-12T16:14:56.687Z"
+      "downloadedAt": "2026-12-12T21:26:14.651Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-ii-new__5",
@@ -97,10 +110,23 @@
       "extractedTitle": "2 Phase Commit with and without failures",
       "aim": "Computer Science and Engineering Distributed Systems - II 2 Phase Commit with and without failures To simulate the Two-Phase Commit (2PC) protocol over one coordinator and four participants - allowing controlled crashes and link failures - and to verify that, despite these faults, the system always reaches a consistent global outcome (either all commit or all abort).",
       "theory": "Computer Science and Engineering Distributed Systems - II 2 Phase Commit with and without failures 1. Introduction In distributed systems, a transaction is a sequence of operations across multiple, independently managed resources (databases, services, etc.) that must succeed or fail atomically —either all updates are applied, or none are. Achieving atomicity in a single process is straightforward (local locking, write‐ahead logs), but across distributed participants it becomes challenging: Partial failures (node crashes, network partitions) can leave some participants updated and others not, violating atomicity. Coordination requires consensus on the final outcome (commit vs. abort). A commit protocol is a coordination algorithm ensuring that either all participants commit or all abort, even in the face of failures. 2. Why Not One-Phase Commit? A naïve “one-phase commit” simply has the coordinator instruct each participant: “Commit your changes.” Participants do so and reply “Done.” Problem: If the coordinator crashes after sending some “Commit” messages but before others, some participants commit while others remain uncoordinated, violating atomicity. There is no mechanism for participants to recover the global decision without re-contacting the (possibly failed) coordinator. 3. Two-Phase Commit Overview The Two-Phase Commit (2PC) protocol solves this by splitting consensus into two phases, with durable logging at each participant: Here's the reformatted table with improved alignment and readability: 3. Two-Phase Commit Overview The Two-Phase Commit (2PC) protocol solves this by splitting consensus into two phases, with durable logging at each participant: Coordinator",
-      "procedure": [],
+      "procedure": [
+        "Navigate to the Simulation Folder Go to the experiment/simulation/ directory in your project workspace.",
+        "Open the Simulation Locate the index.html file inside the simulation folder.",
+        "Open index.html in your preferred web browser (e.g., Chrome, Firefox).",
+        "You can do this by double-clicking the file or right-clicking and selecting \"Open With\" > your browser.",
+        "Control Panel (Left) : Contains all buttons and controls",
+        "Experiment Area (Center) : Visual representation of nodes and communication",
+        "Transaction Log (Right) : Real-time log of all protocol activities",
+        "Start New Transaction Click the \"Start New Transaction\" button to begin the simulation",
+        "This initializes a new two-phase commit protocol instance",
+        "The \"Next Step\" button becomes enabled",
+        "Step Through the Protocol Click \"Next Step\" repeatedly to advance through each phase: Phase 1 (Voting Phase) : Coordinator sends PREPARE messages to all participants",
+        "Each participant votes YES and enters PREPARED state"
+      ],
       "simulationUrl": "https://dsys2-iiith.vlabs.ac.in/exp/two-phase-commit-no-failures/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - II 2 Phase Commit with and without failures To simulate the Two-Phase Commit (2PC) protocol over one coordinator and four participants - allowing controlled crashes and link failures - and to verify that, despite these faults, the system always reaches a consistent global outcome (either all commit or all abort).",
-      "downloadedAt": "2026-12-12T16:14:56.689Z"
+      "downloadedAt": "2026-12-12T21:26:12.643Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-ii-new__6",
@@ -125,7 +151,7 @@
       ],
       "simulationUrl": "https://dsys2-iiith.vlabs.ac.in/exp/chord-system/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - II Chord System The aim of this experiment is to understand the Chord distributed hash table's design principles by interactively building and manipulating a Chord ring, resolving key lookups, and managing dynamic node joins/leaves through guided challenges.",
-      "downloadedAt": "2026-12-12T16:14:56.598Z"
+      "downloadedAt": "2026-12-12T21:26:12.214Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-ii-new__7",
@@ -134,23 +160,10 @@
       "extractedTitle": "2-Phase Commit Protocol Simulation",
       "aim": "Computer Science and Engineering Distributed Systems - II 2-Phase Commit Protocol Simulation To understand the functionality of the Two-Phase Commit (2PC) protocol in distributed systems. This experiment simulates various scenarios, including normal operation and different failure modes, to demonstrate how 2PC ensures atomicity and consistency across multiple participants in a distributed transaction.",
       "theory": "Computer Science and Engineering Distributed Systems - II 2-Phase Commit Protocol Simulation 1. Introduction In distributed systems, a transaction is a sequence of operations across multiple, independently managed resources (databases, services, etc.) that must succeed or fail atomically —either all updates are applied, or none are. Achieving atomicity in a single process is straightforward (local locking, write‐ahead logs), but across distributed participants it becomes challenging: Partial failures (node crashes, network partitions) can leave some participants updated and others not, violating atomicity. Coordination requires consensus on the final outcome (commit vs. abort). A commit protocol is a coordination algorithm ensuring that either all participants commit or all abort, even in the face of failures. 2. Why Not One-Phase Commit? A naïve “one-phase commit” simply has the coordinator instruct each participant: “Commit your changes.” Participants do so and reply “Done.” Problem: If the coordinator crashes after sending some “Commit” messages but before others, some participants commit while others remain uncoordinated, violating atomicity. There is no mechanism for participants to recover the global decision without re-contacting the (possibly failed) coordinator. 3. Two-Phase Commit Overview The Two-Phase Commit (2PC) protocol solves this by splitting consensus into two phases, with durable logging at each participant: Here's the reformatted table with improved alignment and readability: 3. Two-Phase Commit Overview The Two-Phase Commit (2PC) protocol solves this by splitting consensus into two phases, with durable logging at each participant: Coordinator Action",
-      "procedure": [
-        "Configure the Transaction: Select the Number of Participants from the dropdown menu.",
-        "Choose a Failure Scenario to simulate. Options include coordinator or participant failures in either phase, network partitions, or timeouts.",
-        "Control the Simulation: Adjust the Animation Speed to control the simulation's pace.",
-        "Select the Simulation Mode : Step-by-step (Manual): Use the \"Next Step\" button to advance the protocol one step at a time.",
-        "Automatic: The simulation runs automatically. Use the \"Run Simulation\" button to start.",
-        "Observe the Simulation: The Simulation Area visually represents the coordinator, participants, and messages.",
-        "The Phase Indicator shows the current phase of the protocol.",
-        "The Transaction Log displays a detailed log of all actions and state changes.",
-        "The Transaction Statistics panel shows counts of successful commits, aborts, and failures.",
-        "Run Scenarios: Start with the \"No Failures\" scenario to understand the normal workflow.",
-        "Run each of the failure scenarios to observe how the protocol handles them.",
-        "Use the \"Reset Simulation\" button to start a new simulation."
-      ],
+      "procedure": [],
       "simulationUrl": "https://dsys2-iiith.vlabs.ac.in/exp/two-phase-commit-protocol/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - II 2-Phase Commit Protocol Simulation To understand the functionality of the Two-Phase Commit (2PC) protocol in distributed systems. This experiment simulates various scenarios, including normal operation and different failure modes, to demonstrate how 2PC ensures atomicity and consistency across multiple participants in a distributed transaction.",
-      "downloadedAt": "2026-12-12T16:14:55.173Z"
+      "downloadedAt": "2026-12-12T21:26:15.264Z"
     }
   ]
 }

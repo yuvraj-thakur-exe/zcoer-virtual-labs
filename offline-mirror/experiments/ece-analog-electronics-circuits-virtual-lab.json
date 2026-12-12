@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/oscilloscope/simulation/oscilloscope_functng.html",
       "summary": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Familiarisation with Oscilloscope and Function Generator Aim of the experiment Familiarisation of Function Generator To undertand Oscilloscope using the Sine, Square, and Triangle waveforms. Checking the frequencies of the Sine, Square, and Triangle waves on the waveform generator This experiment will help the students to learn measuring voltages, time, frequency. This experiment will help the students to learn about lissajous figures",
-      "downloadedAt": "2026-12-12T16:13:44.601Z"
+      "downloadedAt": "2026-12-12T21:25:58.700Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Analog Electronics Circuits Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Low Pass Filter Active High Pass Filter Active Band Pass Filter Active Filter Aim of the experiment To perform 1st order active low pass filter. To observe and plot the frequency graph or the phase graph of 1st order active low pass filter. To perform 1st order active high pass filter. To observe and plot the frequency graph or the phase graph of 1st order active high pass filter. To perform active 1st order band pass filter. To observe and plot the frequency graph or the phase graph of 1st order ",
-      "downloadedAt": "2026-12-12T16:13:46.360Z"
+      "downloadedAt": "2026-12-12T21:19:30.872Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/monostable-multivibrator/simulation/monostable_multivibrator.html",
       "summary": "Electronics and Communication Engineering Analog Electronics Circuits Monostable Multivibrator using IC 555 Aim of the experiment To perform a Monostable Multivibrator using 555 Timer To observe and plot the Trigger Input Voltage. To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the practical time period by the waveform. Calculate the theoretical time period by 1.1R A C. Calculate the frequency of the waveform.",
-      "downloadedAt": "2026-12-12T16:13:47.574Z"
+      "downloadedAt": "2026-12-12T21:25:58.096Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/astable-multivibrator/simulation/astable_multivibrator.html",
       "summary": "Electronics and Communication Engineering Analog Electronics Circuits Astable Multivibrator using IC 555 Aim of the experiment To perform an Astable Multivibrator using 555 Timer To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the time the output is high, the time the output is low, Total time period, frequency and % duty cycle.",
-      "downloadedAt": "2026-12-12T16:13:44.676Z"
+      "downloadedAt": "2026-12-12T21:25:58.452Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__5",
@@ -124,9 +124,9 @@
         "The input sine wave is 10 V p-p , 1kHz",
         "As, volt/div is set to 1 volt/div. As the Volts/Div is too low, you’ll clip the signal. So, change the volt/div and set to 5 volt/div. Which implies each mazor division is 5 volt where as each minor division is 1volt."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/schmitt-trigger/simulation/schmitt_trigger.html",
       "summary": "Electronics and Communication Engineering Analog Electronics Circuits Oscilloscope Tutorial Oscilloscope Tutorial Schmitt Trigger Aim of the experiment To perform Inverting Schmitt Trigger. Calculate theoretical and practical (V UTP ) and (V LTP ). To observe and plot the output voltage waveform of Inverting Schmitt Trigger.",
-      "downloadedAt": "2026-12-12T16:13:46.691Z"
+      "downloadedAt": "2026-12-12T21:25:58.672Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__6",
@@ -151,7 +151,7 @@
       ],
       "simulationUrl": "https://aec-iitkgp.vlabs.ac.in/exp/cs-amplifier/simulation/cs_amp.html",
       "summary": "Electronics and Communication Engineering Analog Electronics Circuits Frequency Response of CS Amplifier Aim of the experiment To obtain the frequency response of the common source FET Amplifier To find the Bandwidth.",
-      "downloadedAt": "2026-12-12T16:13:44.948Z"
+      "downloadedAt": "2026-12-12T21:26:01.002Z"
     },
     {
       "id": "ece-analog-electronics-circuits-virtual-lab__7",
@@ -176,7 +176,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Analog Electronics Circuits 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder 3 bit Binary Weighted Resistor 4 bit Binary Weighted Resistor 4 bit Binary Ladder Digital to analog converter Aim of the experiment To perform Digital to Analog Conveter To observe and plot the Output Voltage.",
-      "downloadedAt": "2026-12-12T16:13:48.432Z"
+      "downloadedAt": "2026-12-12T21:19:32.358Z"
     }
   ]
 }

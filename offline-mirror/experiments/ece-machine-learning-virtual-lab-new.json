@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/artificial-neural-network/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To study and implement the working of an Artificial Neural Network The aim of the experiment is to understand the basic components of an Artificial Neural Network (ANN) by configuring the layers, assigning weights and biases, and calculating the output error.",
-      "downloadedAt": "2026-12-12T07:56:33.313Z"
+      "downloadedAt": "2026-12-12T21:26:02.315Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/single-layer-perceptron/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To Study and Implement Single Layer Perceptron for Binary Classification The aim of this experiment is to implement AND and OR logic gates using a Single Layer Perceptron to showcase the basic capabilities of a neural network in binary decision-making.",
-      "downloadedAt": "2026-12-12T07:56:33.363Z"
+      "downloadedAt": "2026-12-12T21:26:01.756Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__3",
@@ -73,8 +73,14 @@
         "Finally, click the PLOT button to plot the graph."
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/linear-regression/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "CREATE",
+          "url": "https://ml-iitr.vlabs.ac.in/exp/linear-regression/simulation/create.html"
+        }
+      ],
       "summary": "Electronics and Communication Engineering Machine Learning To apply Linear Regression to predict the relationship between dependent and independent variables To apply linear regression and predict the relationship between a dependent variable and one or more independent variables.",
-      "downloadedAt": "2026-12-12T07:56:33.359Z"
+      "downloadedAt": "2026-12-12T21:19:35.002Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__4",
@@ -98,8 +104,14 @@
         "Finally, click on the PLOT button to display the graph."
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/kmeans-clustering/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "CREATE",
+          "url": "https://ml-iitr.vlabs.ac.in/exp/kmeans-clustering/simulation/DataCreate.html"
+        }
+      ],
       "summary": "Electronics and Communication Engineering Machine Learning To study and implement the K-Means Clustering algorithm for similarity-based grouping The aim of the experiment is to study the K-means Clustering algorithm to learn how to make predictions based on similarities among data points.",
-      "downloadedAt": "2026-12-12T07:56:34.925Z"
+      "downloadedAt": "2026-12-12T21:19:35.004Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__5",
@@ -124,7 +136,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/kmeans-optimization/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To determine the optimal number of clusters in K-Means using Elbow and Silhouette methods The aim of the experiment is to study how to calculate the optimal value of 'K' in K-means using Elbow and Silhouette methods.",
-      "downloadedAt": "2026-12-12T07:56:33.197Z"
+      "downloadedAt": "2026-12-12T21:26:01.681Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__6",
@@ -149,7 +161,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/naive-bayes/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To implement the Naive Bayes classifier for Continuous and Categorical data To learn and perform the working of Naive-Bayes Classifier.",
-      "downloadedAt": "2026-12-12T07:56:33.772Z"
+      "downloadedAt": "2026-12-12T21:26:01.963Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__7",
@@ -172,7 +184,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/find-s-algorithm/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To study and perform the Find-S algorithm for hypothesis learning The aim of the experiment is to learn and perform the working of Find-S Algorithm.",
-      "downloadedAt": "2026-12-12T07:56:34.991Z"
+      "downloadedAt": "2026-12-12T21:26:01.916Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__8",
@@ -197,7 +209,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/knn-classifier/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To study and implement the K-NN Classifier for pattern recognition and prediction The aim of the experiment is to study the K-NN Classifier algorithm to learn how to identify patterns, segment data, and make predictions based on similarities among data points.",
-      "downloadedAt": "2026-12-12T07:56:33.703Z"
+      "downloadedAt": "2026-12-12T21:26:02.238Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__9",
@@ -221,15 +233,21 @@
         "Provide necessary values in the input boxes for W11 and click SUBMIT button."
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/multi-layer-perceptron/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "DEMO",
+          "url": "https://ml-iitr.vlabs.ac.in/exp/multi-layer-perceptron/simulation/Demo.html"
+        }
+      ],
       "summary": "Electronics and Communication Engineering Machine Learning To understand and implement a Multi-Layer Perceptron (MLP) with focus on architecture, activation functions, and training The aim of the experiment is to understand the fundamental working of a Multi-Layer Perceptron (MLP), focusing on its architecture, activation functions, and training processes.",
-      "downloadedAt": "2026-12-12T07:56:33.704Z"
+      "downloadedAt": "2026-12-12T21:19:37.629Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__10",
       "name": "Document Classification using Text Data",
       "url": "https://ml-iitr.vlabs.ac.in/exp/document-classification/",
-      "extractedTitle": "Document Classification using Text Data",
-      "aim": "Electronics and Communication Engineering Machine Learning To study and perform Naive-Bayes Classifier for Document Classification Introduction Naive Bayes is a simple but powerful probabilistic algorithm used for classification tasks, including document classification. It's based on Bayes' theorem, which calculates the probability of a hypothesis (class label) given the evidence (features). In document classification, the goal is to assign a category or label to a document based on its content. Naive Bayes assumes that the presence or absence of each word or term in the document is independent of the presence or absence of other words, hence",
+      "extractedTitle": "To study and perform Naive-Bayes Classifier for Document Classification",
+      "aim": "Electronics and Communication Engineering Machine Learning To study and perform Naive-Bayes Classifier for Document Classification The aim of the experiment is to learn and perform how documentation classification works.",
       "theory": "Electronics and Communication Engineering Machine Learning To study and perform Naive-Bayes Classifier for Document Classification Introduction Naive Bayes is a simple but powerful probabilistic algorithm used for classification tasks, including document classification. It's based on Bayes' theorem, which calculates the probability of a hypothesis (class label) given the evidence (features). In document classification, the goal is to assign a category or label to a document based on its content. Naive Bayes assumes that the presence or absence of each word or term in the document is independent of the presence or absence of other words, hence the term \"naive\". Although this assumption is often violated in real-world scenarios, Naive Bayes can still perform surprisingly well in practice, especially for text classification tasks, including document categorization, sentiment analysis, and spam detection. Fig. 1 Bayesian Model Working of Naive Bayes for Document Classification: First, you need a labeled dataset containing documents along with their corresponding categories or labels. From this dataset, Naive Bayes calculates the probabilities of each class (category) and the probabilities of each term occurring in each class. Preprocessing : Before training, the text data usually undergoes preprocessing steps like tokenization (splitting text into words or terms), removing stop words (commonly occurring words like \"the\", \"is\", \"and\", etc.), and stemming (reducing words to their root form, like \"running\" to \"run\"). Calculating Class Probabilities : For a given document, Naive Bayes calculates the probability of each class given the document's terms using Bayes' theorem:",
       "procedure": [
         "First click on DATASET tab.",
@@ -246,8 +264,14 @@
         "After submitting the values, click on the NEXT button to access the final result."
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/document-classification/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Machine Learning To study and perform Naive-Bayes Classifier for Document Classification Introduction Naive Bayes is a simple but powerful probabilistic algorithm used for classification tasks, including document classification. It's based on Bayes' theorem, which calculates the probability of a hypothesis (class label) given the evidence (features). In document classification, the goal is to assign a category or label to a document based on its content. Naive Bayes assumes that the presence or absence of each word or term in the document is independent of the presence or absence of other words, hence",
-      "downloadedAt": "2026-12-12T07:56:35.580Z"
+      "subSimulations": [
+        {
+          "title": "DATASET",
+          "url": "https://ml-iitr.vlabs.ac.in/exp/document-classification/simulation/corpus1.html"
+        }
+      ],
+      "summary": "Electronics and Communication Engineering Machine Learning To study and perform Naive-Bayes Classifier for Document Classification The aim of the experiment is to learn and perform how documentation classification works.",
+      "downloadedAt": "2026-12-12T21:26:01.965Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__11",
@@ -272,7 +296,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/hierarchical-clustering/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To study and implement Hierarchical Clustering for data grouping The aim of the experiment is to learn and perform the working of Hierarchical Clustering.",
-      "downloadedAt": "2026-12-12T07:56:34.019Z"
+      "downloadedAt": "2026-12-12T21:26:01.543Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__12",
@@ -297,7 +321,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/decision-tree-id3/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To build and evaluate a Decision Tree using the ID3 algorithm The aim of the experiment is to learn how to built a decision tree using ID3 algorithm.",
-      "downloadedAt": "2026-12-12T07:56:33.237Z"
+      "downloadedAt": "2026-12-12T21:26:04.642Z"
     },
     {
       "id": "ece-machine-learning-virtual-lab-new__13",
@@ -322,7 +346,7 @@
       ],
       "simulationUrl": "https://ml-iitr.vlabs.ac.in/exp/candidate-elimination/simulation/index.html",
       "summary": "Electronics and Communication Engineering Machine Learning To study and perform the Candidate-Elimination algorithm for concept learning The aim of the experiment is to learn and perform the working of Candidate-Elimination Algorithm.",
-      "downloadedAt": "2026-12-12T07:56:33.282Z"
+      "downloadedAt": "2026-12-12T21:26:01.678Z"
     }
   ]
 }

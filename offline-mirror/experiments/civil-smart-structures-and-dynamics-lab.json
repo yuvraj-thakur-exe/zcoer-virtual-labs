@@ -22,9 +22,9 @@
         "Step-1: (h) Click on add button to bring PZT patch.",
         "Step-1: (i) Click on PZT patch to fix it on the aluminium cantilever."
       ],
-      "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/piezoelectric-sensors/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Vibration Characteristics of Aluminium Cantilever Beam Using Piezoelectric Sensor This experiment aims to study the vibration characteristics of an aluminium cantilever beam using piezoelectric-ceramic (PZT) sensor. The first natural frequency and the corresponding damping ratio is determined through vibration analysis.",
-      "downloadedAt": "2026-12-12T16:15:36.569Z"
+      "downloadedAt": "2026-12-12T21:20:10.850Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__2",
@@ -46,8 +46,14 @@
         "Step-1: (i) Click on brush to apply epoxy on aluminium bar."
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/electro-mechanical-impedance/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here",
+          "url": "http://ssdl.iitd.ac.in/vssdl/exp2.html"
+        }
+      ],
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Identification of High Frequency Axial Modes of Beam in “Free-Free” Condition Using Electro-Mechanical Impedance (EMI) Technique This experiment aims to identify the high frequency modes of an aluminium beam in “free-free” condition (which otherwise cannot be captured by the usual vibration techniques) using the electromechanical impedance (EMI) technique.",
-      "downloadedAt": "2026-12-12T16:15:36.451Z"
+      "downloadedAt": "2026-12-12T21:20:07.637Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__3",
@@ -69,8 +75,14 @@
         "Step-1: (i) Click on add button to bring PZT patch."
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/portable-shaker/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here",
+          "url": "http://ssdl.iitd.ac.in/vssdl/exp3.html"
+        }
+      ],
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Forced Excitation of Steel Beam Using Portable Shaker This experiment aims to obtain the vibration response of 3 m to 5.5 m long beam using a portable dynamic shaker. Unlike experiment 1 which deals with free vibration response, this experiment deals with forced vibration response. Using external shaker, the excitation can be effectively controlled. Modes otherwise missed out during impact excitation may be specifically excited.",
-      "downloadedAt": "2026-12-12T16:15:37.166Z"
+      "downloadedAt": "2026-12-12T21:20:07.929Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__4",
@@ -92,8 +104,14 @@
         "Step 2: b). Click on next button."
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/photogrammetry/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Click here",
+          "url": "http://ssdl.iitd.ac.in/vssdl/exp4.html"
+        }
+      ],
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Photogrammetry for Displacement Measurement This experiment aims to use the photogrammetry technique to measure structural deflections. Photogrammetry technique relies on image processing to measure real-life deflections.",
-      "downloadedAt": "2026-12-12T16:15:36.574Z"
+      "downloadedAt": "2026-12-12T21:20:10.043Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__5",
@@ -116,14 +134,14 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-beam/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Beam Under Flexure This simulation based experiment aims to study the modes of vibration of simply supported beams under flexure.",
-      "downloadedAt": "2026-12-12T16:15:36.594Z"
+      "downloadedAt": "2026-12-12T21:26:38.937Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__6",
       "name": "Modes of Vibration of Simply Supported Plate",
       "url": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-plate/",
-      "extractedTitle": "Modes of Vibration of Simply Supported Plate",
-      "aim": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aims to study the modes of vibrations of square plate simply supported on all edges. This plate is different from a discrete system, where the stiffness, mass and damping are modelled as discrete properties. The alternative continuous method of modelling physical system, which is considered here, is based on the principle of distributed mass and stiffness characteristics. Such a system is considered to be composed of an infinite number of infinitesimal particles. Theoretically, such a system possesses an in",
+      "extractedTitle": "Modes of Vibration of Simply Supported Square Plate",
+      "aim": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aim to study the modes of vibrations of square plate simply supported on all edges.",
       "theory": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aims to study the modes of vibrations of square plate simply supported on all edges. This plate is different from a discrete system, where the stiffness, mass and damping are modelled as discrete properties. The alternative continuous method of modelling physical system, which is considered here, is based on the principle of distributed mass and stiffness characteristics. Such a system is considered to be composed of an infinite number of infinitesimal particles. Theoretically, such a system possesses an infinite number of degrees of freedom (DOF). However, only the first few modes are much significant. It is thus not necessary to study all of them. The distributed systems are considered. Theoretically, they possess an infinite number of degrees of freedom (DOF). Only the first few modes are much significant. It is thus not necessary to study all of them. The computational model of a square plate simply supported on all edges is based on continuous system approach. By using this online simulation, the student/user can easily determine the natural frequencies of plate as well as the corresponding mode shapes. In addition, there is an exercise for user. The user can study and plot a graph between the natural frequency and the length of the plate keeping all others factors constant. Similarly, relation between the natural frequency and the Young’s modulus of elasticity can be studied. For this plate, the frequencies f n and the mode shapes Φ(x,y) are given by (Mukhopadhyay, 2006) n and m are number of troughs/ crests in x and y directions",
       "procedure": [
         "Click start experiment button to start the experiment.",
@@ -133,8 +151,8 @@
         "Enter details for Specimen 3."
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-plate/simulation/index.html",
-      "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aims to study the modes of vibrations of square plate simply supported on all edges. This plate is different from a discrete system, where the stiffness, mass and damping are modelled as discrete properties. The alternative continuous method of modelling physical system, which is considered here, is based on the principle of distributed mass and stiffness characteristics. Such a system is considered to be composed of an infinite number of infinitesimal particles. Theoretically, such a system possesses an in",
-      "downloadedAt": "2026-12-12T16:15:38.637Z"
+      "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aim to study the modes of vibrations of square plate simply supported on all edges.",
+      "downloadedAt": "2026-12-12T21:26:38.887Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__7",
@@ -151,7 +169,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/damage-detection/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Damage Detection and Qualitative Severity Estimation Using EMI Technique This experiment aims to teach the user, through a database of measured data, how occurrence of damage in a structure can be detected by using EMI technique.",
-      "downloadedAt": "2026-12-12T16:15:36.905Z"
+      "downloadedAt": "2026-12-12T21:26:38.323Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__8",
@@ -174,7 +192,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/sea-link-brigde/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Dynamics of Bandra Worli Sea Link Bridge This experiment aims to study the modes of vibration of a real-life bridge – Bandra Worli Sea Link Bridge.",
-      "downloadedAt": "2026-12-12T16:15:36.659Z"
+      "downloadedAt": "2026-12-12T21:26:38.992Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__9",
@@ -183,21 +201,10 @@
       "extractedTitle": "Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches",
       "aim": "Civil Engineering Smart Structures and Dynamics Laboratory Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches This simulation based experiment is designed to teach the concept of piezoelectric energy harvesting through a combination of animation and the analytical model developed by Dr. Kaur and Prof. Bhalla (2014, 2015). The basic idea is to harvest vibration energy using thin PZT patch surface bonded on a bridge and to use that energy for structural health monitoring (SHM).",
       "theory": "Civil Engineering Smart Structures and Dynamics Laboratory Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches This simulation experiment is based on the basic analytical model and experimental study involving surface bonded Piezoelectric PZT patches operating in the d 31 -mode for energy harvesting covered in the doctoral thesis of Dr. Naveet Kaur (for more details click here ). The d 31 -mode is explored for the possibility of energy harvesting from the PZT patch owing to its well established suitability for SHM, by means of either the global vibration technique (Exp. 1) or the local EMI technique (Exp. 3 & 7). The principle of integrated SHM and energy harvesting is studied using simulation. The structure is assumed to be operating in two states, idle state and SHM state. During the idle state (when SHM is not being performed), the PZT patches will harvest the energy and store it in an appropriate storage SHM state, such as a battery or a capacitor. In the SHM state, the same stored energy will be utilized for the SHM of the host structure by the same PZT patch, either in the global mode (standard vibration techniques) or the local mode (EMI technique) or both. It is assumed that the total duration of the SHM state will be very small as compared to the idle state. In this experiment, the voltage and the power generated by a PZT patch surface bonded in the d 31 -mode on a bridge beam are measured.",
-      "procedure": [
-        "Click start experiment button to start the experiment.",
-        "Preparation of specimens:",
-        "Class A Train of Vehicles",
-        "Click on any button below to take the signature of bridge in corresponding spans for undamaged condition.",
-        "Click on Download Data button",
-        "Click on Induce Damage button to show damage on the bridge.",
-        "Show damage on the bridge.",
-        "Click here to restart the experiment.",
-        "Class B Train of Vehicles",
-        "Class AA Tracked and wheeled trains of Vehicles"
-      ],
+      "procedure": [],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/thin-surface-bonded/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches This simulation based experiment is designed to teach the concept of piezoelectric energy harvesting through a combination of animation and the analytical model developed by Dr. Kaur and Prof. Bhalla (2014, 2015). The basic idea is to harvest vibration energy using thin PZT patch surface bonded on a bridge and to use that energy for structural health monitoring (SHM).",
-      "downloadedAt": "2026-12-12T16:15:36.371Z"
+      "downloadedAt": "2026-12-12T21:26:41.349Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__10",
@@ -220,7 +227,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/electro-mechanical-admittance/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Shear Lag Effect in Electro-Mechanical Impedance (EMI) Technique This simulation based experiment is designed to teach the concept of shear lag in piezo based sensing/actuation operating through the medium of a bonding layer. The effect of shear lag on EMI signatures is studied with the aid of analytical models",
-      "downloadedAt": "2026-12-12T16:15:37.261Z"
+      "downloadedAt": "2026-12-12T21:26:38.460Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__11",
@@ -243,7 +250,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/corrosion-rate/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Corrosion Assessment in Rebars of RC Structures Using PZT Patches This simulation is based on experimental data measured during actual accelerated corrosion tests carried out on reinforced concrete (RC) structures.",
-      "downloadedAt": "2026-12-12T16:15:37.047Z"
+      "downloadedAt": "2026-12-12T21:26:38.291Z"
     }
   ]
 }

@@ -16,7 +16,7 @@
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/prehistoric-handaxe/simulation/index.html",
       "summary": "Physical Sciences Digital Anthropology Lab Identification of Prehistoric handaxe Reconstruction of a handaxe & identification of shape of flakes",
-      "downloadedAt": "2026-12-12T07:57:20.690Z"
+      "downloadedAt": "2026-12-12T21:26:53.401Z"
     },
     {
       "id": "phys-digital-anthropology-lab__2",
@@ -32,7 +32,7 @@
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/fingerprint-patterns/simulation/index.html",
       "summary": "Physical Sciences Digital Anthropology Lab Identification of finger prints patterns It includes identification of finger patterns of different individuals",
-      "downloadedAt": "2026-12-12T07:57:19.936Z"
+      "downloadedAt": "2026-12-12T21:26:53.828Z"
     },
     {
       "id": "phys-digital-anthropology-lab__3",
@@ -46,8 +46,26 @@
         "1.Pick up the correct rim sherd & obtain its diameter. 2.Type the diameter in the given box. 3.Check whether correct. 4.Click next. 5.Drag and set the profile object at left side of top line, choose reverse line drawing and do same at right side. 6.Submit"
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/pottery/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "1.pottery Test1",
+          "url": "https://da-iitg.vlabs.ac.in/exp/pottery/simulation/pottery1/pottery1.html"
+        },
+        {
+          "title": "2.pottery Test2",
+          "url": "https://da-iitg.vlabs.ac.in/exp/pottery/simulation/pottery2/pottery1.html"
+        },
+        {
+          "title": "3.pottery Test3",
+          "url": "https://da-iitg.vlabs.ac.in/exp/pottery/simulation/pottery3/pottery1.html"
+        },
+        {
+          "title": "4.pottery Test4",
+          "url": "https://da-iitg.vlabs.ac.in/exp/pottery/simulation/pottery4/pottery1.html"
+        }
+      ],
       "summary": "Physical Sciences Digital Anthropology Lab Pottery-Virtual Reconstruction of Shapes It includes the reconstruction of the size and shape of the pottery.",
-      "downloadedAt": "2026-12-12T07:57:19.970Z"
+      "downloadedAt": "2026-12-12T21:20:25.970Z"
     },
     {
       "id": "phys-digital-anthropology-lab__4",
@@ -65,8 +83,30 @@
         "vi. Identify the class of the skull & write it in the given box."
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/indices/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "1. Cranial",
+          "url": "https://da-iitg.vlabs.ac.in/exp/indices/simulation/cranial_index_HK.html"
+        },
+        {
+          "title": "2. Lenth Height or Cranial Index",
+          "url": "https://da-iitg.vlabs.ac.in/exp/indices/simulation/lengthheight1.html"
+        },
+        {
+          "title": "3. Breadth Height Cranial Index or Transverse Vertical",
+          "url": "https://da-iitg.vlabs.ac.in/exp/indices/simulation/lengthheight3.html"
+        },
+        {
+          "title": "4. Upper Facial Index",
+          "url": "https://da-iitg.vlabs.ac.in/exp/indices/simulation/upperfacial.html"
+        },
+        {
+          "title": "5. Nasal Index",
+          "url": "https://da-iitg.vlabs.ac.in/exp/indices/simulation/nasal.html"
+        }
+      ],
       "summary": "Physical Sciences Digital Anthropology Lab Calculation of Indices Calculation of various craniometric indices",
-      "downloadedAt": "2026-12-12T07:57:21.762Z"
+      "downloadedAt": "2026-12-12T21:20:25.825Z"
     },
     {
       "id": "phys-digital-anthropology-lab__5",
@@ -80,8 +120,14 @@
         "Identify & click the triradii of the palm prints to generate the main lines A, B, C, D & obtain the main line formula"
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/main-line-formula/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "NEXT",
+          "url": "https://da-iitg.vlabs.ac.in/exp/main-line-formula/simulation/index1.html"
+        }
+      ],
       "summary": "Physical Sciences Digital Anthropology Lab Experiment name Obtaining main line formula of a given palm",
-      "downloadedAt": "2026-12-12T07:57:20.291Z"
+      "downloadedAt": "2026-12-12T21:20:25.817Z"
     },
     {
       "id": "phys-digital-anthropology-lab__6",
@@ -95,7 +141,7 @@
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/skeleton/simulation/index.html",
       "summary": "Physical Sciences Digital Anthropology Lab Skeleton - Assembling, Identification & labeling Assembling , Identifying & labeling different parts of a skeleton",
-      "downloadedAt": "2026-12-12T07:57:20.022Z"
+      "downloadedAt": "2026-12-12T21:26:53.913Z"
     },
     {
       "id": "phys-digital-anthropology-lab__7",
@@ -112,8 +158,14 @@
         "Repeat the above steps."
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/blood-group-techniques/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Next Sample",
+          "url": "https://da-iitg.vlabs.ac.in/exp/blood-group-techniques/simulation/Sample2.html"
+        }
+      ],
       "summary": "Physical Sciences Digital Anthropology Lab Blood Group Techniques Identification of Blood groups",
-      "downloadedAt": "2026-12-12T07:57:20.032Z"
+      "downloadedAt": "2026-12-12T21:20:25.878Z"
     },
     {
       "id": "phys-digital-anthropology-lab__8",
@@ -132,7 +184,7 @@
       ],
       "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/gathering-tools/simulation/index.html",
       "summary": "Physical Sciences Digital Anthropology Lab Hunting, Fishing, Gathering Tools Identification of Fishing tools",
-      "downloadedAt": "2026-12-12T07:57:20.328Z"
+      "downloadedAt": "2026-12-12T21:26:53.323Z"
     },
     {
       "id": "phys-digital-anthropology-lab__9",
@@ -147,9 +199,9 @@
         "Once the Punnett square is completed, obtain the phenotypic ratio from it.",
         "Enter the phenotypic ratio and click check button."
       ],
-      "simulationUrl": "https://da-iitg.vlabs.ac.in/exp/mendels-law/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Physical Sciences Digital Anthropology Lab Mendel's Law Independent assortment of genetic characters",
-      "downloadedAt": "2026-12-12T07:57:20.855Z"
+      "downloadedAt": "2026-12-12T21:26:56.867Z"
     }
   ]
 }

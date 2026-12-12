@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://plctt-coep.vlabs.ac.in/exp/transmitter-level-control/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for level control system Understand effect of various configurable parameters on performance of transmitter for level control system",
-      "downloadedAt": "2026-12-12T16:15:10.089Z"
+      "downloadedAt": "2026-12-12T21:26:22.768Z"
     },
     {
       "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://plctt-coep.vlabs.ac.in/exp/transmitter-pressure-control/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for pressure control system Understand effect of various configurable parameters on performance of transmitter for pressure control system",
-      "downloadedAt": "2026-12-12T16:15:10.303Z"
+      "downloadedAt": "2026-12-12T21:26:22.297Z"
     },
     {
       "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__3",
@@ -76,14 +76,14 @@
       ],
       "simulationUrl": "https://plctt-coep.vlabs.ac.in/exp/transmitter-flow-control/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for flow control system Understand effect of various configurable parameters on performance of transmitter for flow control system",
-      "downloadedAt": "2026-12-12T16:15:09.635Z"
+      "downloadedAt": "2026-12-12T21:26:24.960Z"
     },
     {
       "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__4",
       "name": "Configure a Transmitter for the temperature control system",
       "url": "https://plctt-coep.vlabs.ac.in/exp/transmitter-temperature-control/",
-      "extractedTitle": "Configure a Transmitter for the temperature control system",
-      "aim": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for temperature control system Prerequisite Standard Instrumentation Signal range Transmitter is a device that translates the signal produced by a sensor into a standardised instrumentation signal either 3-15 PSI air pressure Or 4-20 mA DC electric current. The standardized signal to sent to an indicator , a controller or both. The standard 4 and 20 mA current transmitters are the classical analog transmitters. Evolution of transmitters: Intelligent/SMART 4 Wire Transmitter Configuration: 3 Wire Transmitter Configuration: In 3 wire/4 wi",
+      "extractedTitle": "Configure a Transmitter for temperature control system",
+      "aim": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for temperature control system Understand effect of various configurable parameters on performance of transmitter for temperature control system",
       "theory": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for temperature control system Prerequisite Standard Instrumentation Signal range Transmitter is a device that translates the signal produced by a sensor into a standardised instrumentation signal either 3-15 PSI air pressure Or 4-20 mA DC electric current. The standardized signal to sent to an indicator , a controller or both. The standard 4 and 20 mA current transmitters are the classical analog transmitters. Evolution of transmitters: Intelligent/SMART 4 Wire Transmitter Configuration: 3 Wire Transmitter Configuration: In 3 wire/4 wire transmitters separate power supply is used to power the sensor and its signal conditioning circuits. These Power supply wires are separate from signal wires carrying 4-20 mA. These are also called \"self powered\" Advantage: No loading effect Disadvantage: Expensive due to requirement of more cable length 2 Wire Transmitter Configuration: only two wires which carry power supply as well as output current signal These are also called as \"loop powered\" 4-20 mA current loop interface is the standard for almost all the process control instruments. Only two wires connect sensor (transmitter) and receiver DC supply voltage is nominally 24 V DC When process parameter is at lowest value Current in the loop is 4 mA When process parameter is at highest value Current in the loop is 20 mA 4 mA are used for powering the sensor electronics Signal transmission over long distances without signal degradation. Broken wire detection ( as the current would drop to zero) Short circuit detection ( as the current would drop to zero ) Dead sensor detection(",
       "procedure": [
         "Characterization",
@@ -100,8 +100,8 @@
         "Take multiple readings to check output of transmitter."
       ],
       "simulationUrl": "https://plctt-coep.vlabs.ac.in/exp/transmitter-temperature-control/simulation/index.html",
-      "summary": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for temperature control system Prerequisite Standard Instrumentation Signal range Transmitter is a device that translates the signal produced by a sensor into a standardised instrumentation signal either 3-15 PSI air pressure Or 4-20 mA DC electric current. The standardized signal to sent to an indicator , a controller or both. The standard 4 and 20 mA current transmitters are the classical analog transmitters. Evolution of transmitters: Intelligent/SMART 4 Wire Transmitter Configuration: 3 Wire Transmitter Configuration: In 3 wire/4 wi",
-      "downloadedAt": "2026-12-12T16:15:11.694Z"
+      "summary": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Configure a Transmitter for temperature control system Understand effect of various configurable parameters on performance of transmitter for temperature control system",
+      "downloadedAt": "2026-12-12T21:26:22.519Z"
     },
     {
       "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__5",
@@ -116,7 +116,7 @@
       ],
       "simulationUrl": "https://plctt-coep.vlabs.ac.in/exp/time-to-fill-tank/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Estimate the time to fill the tank for the level control system Estimate the time to fill the tank for the level control system",
-      "downloadedAt": "2026-12-12T16:15:09.864Z"
+      "downloadedAt": "2026-12-12T21:26:23.370Z"
     },
     {
       "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__6",
@@ -131,7 +131,7 @@
       ],
       "simulationUrl": "https://plctt-coep.vlabs.ac.in/exp/time-to-empty-tank/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component for Transmitter and Tank Applications Estimate the time to empty the tank for the level control system(Gravity flow) Estimate the time to empty the tank for the level control system",
-      "downloadedAt": "2026-12-12T16:15:11.250Z"
+      "downloadedAt": "2026-12-12T21:26:22.383Z"
     }
   ]
 }

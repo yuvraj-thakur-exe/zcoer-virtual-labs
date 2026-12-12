@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/data-preprocessing/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Data Preprocessing and Feature Engineering To perform data preprocessing and feature engineering by handling missing values, normalizing numerical features, encoding categorical variables, and visualizing the data, in order to improve data quality and prepare it for effective machine learning model development.",
-      "downloadedAt": "2026-12-12T16:14:57.260Z"
+      "downloadedAt": "2026-12-12T21:26:13.020Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/linear-regression/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Linear Regression To implement and visualize simple linear regression and multiple linear regression, and to evaluate model performance using standard regression metrics.",
-      "downloadedAt": "2026-12-12T16:14:57.573Z"
+      "downloadedAt": "2026-12-12T21:26:14.466Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__3",
@@ -69,8 +69,14 @@
         "Step 9 : Model Evaluation : Assess performance using key metrics such as Accuracy, Precision, Recall, and F1-Score."
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/logistic-regression/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Detailed Notebook Step-by-step code execution with interactive outputs &mdash; explore each stage of the logistic regression pipeline in det",
+          "url": "https://ml-dei.vlabs.ac.in/exp/logistic-regression/simulation/notebook.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Binary Classification and Decision Boundary Analysis using Logistic Regression To implement and analyze a logistic regression model for binary classification and evaluate its predictive performance using classification performance measures.",
-      "downloadedAt": "2026-12-12T16:14:57.259Z"
+      "downloadedAt": "2026-12-12T21:19:45.416Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__4",
@@ -79,21 +85,10 @@
       "extractedTitle": "k-Nearest Neighbors (KNN)",
       "aim": "Computer Science and Engineering Machine Learning Virtual Laboratory k-Nearest Neighbors (KNN) To apply the k-Nearest Neighbours (KNN) algorithm for distance-based classification, investigate the influence of the number of neighbours (k) on model behaviour, and assess its performance using appropriate evaluation measures.",
       "theory": "Computer Science and Engineering Machine Learning Virtual Laboratory k-Nearest Neighbors (KNN) The k-Nearest Neighbours (KNN) algorithm is a supervised machine learning algorithm that is commonly used for both classification and regression tasks. It is considered a non-parametric method because it does not assume any predefined distribution for the data. Instead of learning a mathematical model during training, KNN makes predictions by comparing new data points with the existing training samples based on their similarity. This similarity is typically measured using distance metrics such as Euclidean distance, which determine how close one data point is to another in the feature space. The concept of nearest neighbour classification was originally introduced by Fix and Hodges and later extended by Cover and Hart. In this method, when a new test sample is given, the algorithm identifies the k nearest training samples in the dataset and assigns a class label based on majority voting among those neighbours. The value of k represents the number of neighbouring data points considered during classification and plays an important role in determining the accuracy of the model. Unlike many other machine learning algorithms, KNN does not involve an explicit training phase. Instead, it simply stores the entire training dataset and performs calculations only when a prediction is required. For this reason, it is often referred to as a lazy learning or instance-based learning algorithm. Since KNN relies on distance calculations, feature scaling is important to ensure that all features contribute equally to the distance measurement. Without proper scaling, features with larger numerical",
-      "procedure": [
-        "Step 1: Import the required libraries such as NumPy, Pandas, Matplotlib, Seaborn, and Scikit-learn.",
-        "Step 2: Load the Iris dataset using load_iris() from sklearn.datasets . The dataset consists of 150 samples and 5 columns, where four columns correspond to input features (X) representing sepal and petal measurements, and one column corresponds to the output variable (Y) indicating the flower species.",
-        "Step 3: Extract the feature matrix X, target labels y, feature names, and target class names from the dataset.",
-        "Step 4: Create a Pandas DataFrame using the extracted feature values.",
-        "Step 5: Add the class label names as a separate column in the DataFrame to improve interpretability.",
-        "Step 6: Perform exploratory data analysis (EDA) using head() , info() , and describe() to understand the structure and summary statistics of the dataset.",
-        "Step 7: Check the distribution of classes using value_counts() .",
-        "Step 8: Check for missing values in the dataset using isnull().sum() .",
-        "Step 9: Visualize feature distributions using histograms with kernel density estimation (KDE) for each feature across different classes.",
-        "Step 10: Generate a correlation heatmap to analyse relationships among the numerical features."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/knn/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory k-Nearest Neighbors (KNN) To apply the k-Nearest Neighbours (KNN) algorithm for distance-based classification, investigate the influence of the number of neighbours (k) on model behaviour, and assess its performance using appropriate evaluation measures.",
-      "downloadedAt": "2026-12-12T16:14:57.630Z"
+      "downloadedAt": "2026-12-12T21:26:16.069Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__5",
@@ -115,8 +110,14 @@
         "Step 9 : Data Partitioning : Split the preprocessed dataset into training (80%) and testing (20%) sets to facilitate model building and evaluation."
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/naive-bayes/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Detailed Notebook Step-by-step code execution with interactive outputs — explore each stage of the Naive Bayes pipeline in detail",
+          "url": "https://ml-dei.vlabs.ac.in/exp/naive-bayes/simulation/notebook.html"
+        }
+      ],
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Naïve Bayes Classification for Text and Categorical Data using Prior and Posterior Probabilities To implement the Naïve Bayes classifier based on Bayes’ theorem for probabilistic classification and evaluate its predictive performance.",
-      "downloadedAt": "2026-12-12T16:14:57.536Z"
+      "downloadedAt": "2026-12-12T21:19:44.926Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__6",
@@ -133,7 +134,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/decision-trees/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Decision Trees To implement the Decision Tree algorithm for both binary and multi-class classification by learning feature-based decision rules through recursive data partitioning and to analyze its predictive performance.",
-      "downloadedAt": "2026-12-12T16:14:57.105Z"
+      "downloadedAt": "2026-12-12T21:26:13.257Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__7",
@@ -158,7 +159,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/random-forest/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Random Forest To implement the Random Forest algorithm as an ensemble of multiple decision trees using random sampling and feature selection, and to evaluate its performance for classification tasks.",
-      "downloadedAt": "2026-12-12T16:14:57.423Z"
+      "downloadedAt": "2026-12-12T21:26:13.454Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__8",
@@ -183,7 +184,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/svm/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Support Vector Machine (SVM) To implement Support Vector Machine classifiers using linear and non-linear kernels for classification tasks, and to evaluate their performance on linearly and non-linearly separable datasets.",
-      "downloadedAt": "2026-12-12T16:14:57.387Z"
+      "downloadedAt": "2026-12-12T21:26:15.510Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__9",
@@ -208,7 +209,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/kmeans/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Clustering: K-Means Algorithm To perform clustering using the K-Means algorithm and determine the optimal number of clusters using the Elbow method.",
-      "downloadedAt": "2026-12-12T16:14:58.686Z"
+      "downloadedAt": "2026-12-12T21:26:14.480Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__10",
@@ -223,7 +224,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/pca/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Dimensionality Reduction: Principal Component Analysis (PCA) To apply Principal Component Analysis (PCA) for dimensionality reduction by transforming high-dimensional data into a lower-dimensional space while retaining the maximum variance.",
-      "downloadedAt": "2026-12-12T16:14:57.252Z"
+      "downloadedAt": "2026-12-12T21:26:13.105Z"
     }
   ]
 }

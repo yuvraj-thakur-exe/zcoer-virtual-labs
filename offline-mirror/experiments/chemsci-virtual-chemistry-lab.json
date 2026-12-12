@@ -10,22 +10,42 @@
       "extractedTitle": "Caffeine content in tea and coffee",
       "aim": "Chemical Sciences Virtual Chemistry Lab Caffeine content in tea and coffee The aim of this experiment is to check caffeine content in tea and coffee",
       "theory": "Chemical Sciences Virtual Chemistry Lab Caffeine content in tea and coffee Caffeine standard Tea leaves/Coffee powder/Energy drinks Lead acetate Anhydrous sodium sulphate All chemicals used in this study were of analytical grade. Caffeine (1, 3, 7-trimethylxanthine) is a pharmacologically active substance having property of temporarily warding off drowsiness and restoring alertness and therefore used as mild stimulant to central nervous system. It has been used as an ergogenic aid by many athletes. It also acts as freshener, anti fatigue, treats headache, reduces total sleep time and increase alertness. Presence of these properties of caffeine in beverages, soft cold drinks and newly launched energy drinks enjoy great popularity as they provide instant energy and reduce the sleep time. An excessive intake of caffeine may lead to restlessness, irritability and insomnia. The food industry as well as academic and governmental institutions needs to assess the nutritional value of food and beverages for human health. Caffeine is found to be toxic, so there is a need to estimate a lethal dose of caffeine in edible items.",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "A stock solution of caffeine was prepared by dissolving caffeine (1 mg) in methanol (100 ml) in a volumetric flask. The solution was sonicated for 10 minutes over an ultrasonic bath, to obtain a homogenous solution.Similarly, the crystalline caffeine samples (extracted from tea/coffee) were dissolved in methanol and then sonicated for 10 min.",
+        "The solution was filtered through Whatman No. 41 filter paper and filtrate was used as sample solution.",
+        "A 20cm × 10cm aluminium backed HPTLC plate coated with silica gel 60 F 254 (E. Merck, Darmstadt, Germany) was used for analysis. They were pre-washed with methanol and dried in an oven at 65oC for 10 minutes.",
+        "The samples were applied at 10 mm from the base of HPTLC plate by means of a Camag (Switzerland) Linomat V sample applicator using a syringe (100µL, Hamilton, Bonaduz, Switzerland).",
+        "A linear calibration curve was obtained on applying the increasing concentration of standard caffeine in the range (20-140 ng). Extracted samples (4.8 and 200 µg) from tea and coffee respectively were also loaded on the same plate.",
+        "HPTLC analysis was performed on a computerized densitometer scanner 3, controlled by winCATS planar chromatography manager version 1.4.4. (CAMAG, Switzerland).",
+        "Plate was developed to a distance of 80 mm, in a Camag twin-trough chamber with mobile phase toluene: acetone, 4:1 (v/v).",
+        "Plates were evaluated by densitometry at 275 nm with a Camag Scanner 3 for quantification."
+      ],
+      "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/caffeine-content/simulation/index.html",
       "summary": "Chemical Sciences Virtual Chemistry Lab Caffeine content in tea and coffee The aim of this experiment is to check caffeine content in tea and coffee",
-      "downloadedAt": "2026-12-12T16:17:27.163Z"
+      "downloadedAt": "2026-12-12T21:26:58.343Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__2",
       "name": "Estimation of amino acids in coconut water",
       "url": "https://vc-dei.vlabs.ac.in/exp/aminoacids-estimation/",
       "extractedTitle": "Estimation of amino acids in coconut water",
-      "aim": "Chemical Sciences Virtual Chemistry Lab Estimation of amino acids in coconut water Aspartic acid All chemicals used in this study must be of analytical grade. Amino acids are the building blocks of peptides and proteins. They possess two functional groups—the carboxylic acid and amino group giving acidic and basic characters. The common structure of amino acids: The R represents the side chain that is different for each of the amino acids that are commonly found in proteins. Amino acids are critical to life, and have many functions in metabolism. They are as important for nutrition as vitamins and minerals. Amino acids are used by the body to",
+      "aim": "Chemical Sciences Virtual Chemistry Lab Estimation of amino acids in coconut water To estimate amino acids present in coconut water",
       "theory": "Chemical Sciences Virtual Chemistry Lab Estimation of amino acids in coconut water Aspartic acid All chemicals used in this study must be of analytical grade. Amino acids are the building blocks of peptides and proteins. They possess two functional groups—the carboxylic acid and amino group giving acidic and basic characters. The common structure of amino acids: The R represents the side chain that is different for each of the amino acids that are commonly found in proteins. Amino acids are critical to life, and have many functions in metabolism. They are as important for nutrition as vitamins and minerals. Amino acids are used by the body to make tissues, enzymes, hormones and other vital body substances. The body cannot use or assimilate protein in its original state as eaten. The protein must first be digested and split into its component amino acids. When protein is broken down by digestion the result is 20 known amino acids, convey a vast array of chemical versatility. Of the 20 amino acids, eight are termed as essential amino acids (cannot be manufactured by the body). These are isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophane and valine. The remaining 12 amino acids are termed as non-essential. The body can then use these amino acids to construct the protein it needs. The ultimate value of a food protein lies in its amino acid composition. They are also important in many other biological molecules, such as forming parts of coenzymes, enzymes and hormones. They furnish the material from which proteins are synthesized by various cells. They may furnish a source of energy, with some of the amino acids being transformed into glucose and",
-      "procedure": [],
+      "procedure": [
+        "A stock solution of respective amino acids (aspartic acid, lysine and leucine) was prepared by dissolving individual amino acids (5mg) in water (1ml) and sonicated for 10 minutes over an ultrasonic bath and then makeup with ethanol (5ml) in the test tubes.",
+        "The solution was filtered through filter paper and filtrate was used as sample solution.",
+        "Unknown sample contains these major three amino acids dissolved in (25ml) of water ethanol solution of ratio 1:4 and sonicated for 10 minutes over an ultrasonic bath and then makeup with ethanol (100ml) in the volumetric flask.",
+        "A 20cm × 10cm aluminium backed HPTLC plate coated with cellulose (E. Merck, Darmstadt, Germany) was used for analysis. They were pre-washed with methanol and dried in an oven at 65oC for 10 minutes.",
+        "The samples were applied at 10 mm from the base of HPTLC plate by means of a Camag (Switzerland) Linomat V sample applicator using a syringe (100µL, Hamilton, Bonaduz, Switzerland).",
+        "A linear calibration curve was obtained on applying the increasing concentration of standard amino acids in the range (83-996 ng) for Aspartic acid and leucine while (66-792ng) for Lysine.",
+        "HPTLC analysis was performed on a computerized densitometer scanner 3, controlled by WinCATS planar chromatography manager version 1.4.4. (CAMAG, Switzerland).",
+        "Plate was developed to a distance of 80 mm, in a Camag twin-trough chamber with mobile phase n-butanol: acetic acid: water, 3:1:1 (v/v).",
+        "Amino acids are not UV active, so to visualize the bands plate was derivatized using ninhydrin reagent.",
+        "Plates were evaluated by densitometry at 520 nm with a Camag Scanner 3 for quantification."
+      ],
       "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/aminoacids-estimation/simulation/index.html",
-      "summary": "Chemical Sciences Virtual Chemistry Lab Estimation of amino acids in coconut water Aspartic acid All chemicals used in this study must be of analytical grade. Amino acids are the building blocks of peptides and proteins. They possess two functional groups—the carboxylic acid and amino group giving acidic and basic characters. The common structure of amino acids: The R represents the side chain that is different for each of the amino acids that are commonly found in proteins. Amino acids are critical to life, and have many functions in metabolism. They are as important for nutrition as vitamins and minerals. Amino acids are used by the body to",
-      "downloadedAt": "2026-12-12T16:17:30.058Z"
+      "summary": "Chemical Sciences Virtual Chemistry Lab Estimation of amino acids in coconut water To estimate amino acids present in coconut water",
+      "downloadedAt": "2026-12-12T21:26:56.761Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__3",
@@ -34,17 +54,27 @@
       "extractedTitle": "Estimation of Cholesterol in edible oils",
       "aim": "Chemical Sciences Virtual Chemistry Lab Estimation of Cholesterol in edible oils To Estimation of Cholesterol in edible oils",
       "theory": "Chemical Sciences Virtual Chemistry Lab Estimation of Cholesterol in edible oils Cholesterol Standard Soyabean oil Sunflower oil Taramira oil Diethyl ether All chemicals used in this study must be of analytical grade. Cholesterol is a waxy steroid metabolite present in the cell membranes. Cholesterol has been found in vegetable oils as major components, where it could make up to 5% of the total sterols. It is a health-promoting substance and critical component of cell membranes as well as the precursor to all steroid hormones, bile acids as well as vitamin D. Many vegetable oils are consumed directly or used as ingredients in food. Cholesterol plays a vital role in the physiological regulation of membrane fluidity, proper functioning of cells, intracellular transport and nerve conduction. The body needs cholesterol to make steroid hormones, including the adrenal gland hormones and sex hormones. There are several reasons for heart diseases but one of the most important reasons is Hypercholesterolemia i.e. the increased concentration of cholesterol in blood. Cholesterol, because of its high level in the body has been associated with coronary heart diseases. Excess of cholesterol increases the amount of fat in the body, result in gaining the excessive weight. Atherosclerosis is also one of the dangerous diseases caused by the high level of cholesterol. Therefore, the determination of the cholesterol is of great importance in establishing the quality of oils from health and regulation point of views.",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "A stock solution of standard cholesterol was prepared by dissolving cholesterol(0.05 mg/ml) in toluene and sonicated for 10 minutes over an ultrasonic bath.",
+        "Edible oils were mixed with toluene and sonicated for 30 minutes for proper mixing.",
+        "The solution was filtered through Whatman No. 41 filter paper and filtrate was used as sample solution.",
+        "A 20cm × 10cm HPTLC plate coated with silica gel 60 F254 and alumina60 F254 (E. Merck, Darmstadt, Germany) was used for analysis.",
+        "The samples were applied at 10 mm from the base of HPTLC plate by means of a Camag (Switzerland) Linomat V sample applicator using a syringe (100µL, Hamilton, Bonaduz, Switzerland).",
+        "A linear calibration curve was obtained on applying the increasing concentration of standard amino acids in the range (200-1400 ng).",
+        "HPTLC analysis was performed on a computerized densitometer scanner 3, controlled by WinCATS planar chromatography manager version 1.4.4. (CAMAG, Switzerland).",
+        "Plate was developed to a distance of 80 mm, in a Camag twin-trough chamber with mobile phase [n-Hexane: Diethyl ether: MeOH:: 5:2:0.5 (v/v)].",
+        "Plates were evaluated by densitometry at 200 nm with a Camag Scanner 3 for quantification."
+      ],
+      "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/cholesterol-estimation/simulation/index.html",
       "summary": "Chemical Sciences Virtual Chemistry Lab Estimation of Cholesterol in edible oils To Estimation of Cholesterol in edible oils",
-      "downloadedAt": "2026-12-12T16:17:27.164Z"
+      "downloadedAt": "2026-12-12T21:26:59.374Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__4",
       "name": "Analysis of Lactose & Cane sugar",
       "url": "https://vc-dei.vlabs.ac.in/exp/sugar-analysis/",
-      "extractedTitle": "Analysis of Lactose & Cane sugar",
-      "aim": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Assay of Lactose and Sucrose in Milk Reagents List Cane sugar standard Lactose standard Aniline diphenylamine phosphoric acid India has been called the land of Annapurna . Food, milk and waters are not only the elixir of life but they are worshiped as God. In spite of this fact food adulteration is present in our society to a great extent. In India, normally the adulteration in edibles is done either for financial gain or due to carelessness and lack in proper hygienic condition of processing, storing, transportation and marketing. This ultimately results that the consumer is either ",
+      "extractedTitle": "HPTLC-Densitometric Assay of Lactose and Sucrose in Milk",
+      "aim": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Assay of Lactose and Sucrose in Milk To development of the HPTLC method for qualitative and quantitative analysis of cane sugar and lactose in milk",
       "theory": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Assay of Lactose and Sucrose in Milk Reagents List Cane sugar standard Lactose standard Aniline diphenylamine phosphoric acid India has been called the land of Annapurna . Food, milk and waters are not only the elixir of life but they are worshiped as God. In spite of this fact food adulteration is present in our society to a great extent. In India, normally the adulteration in edibles is done either for financial gain or due to carelessness and lack in proper hygienic condition of processing, storing, transportation and marketing. This ultimately results that the consumer is either cheated or often become victim of diseases. According to Federal Standard of United States of America, milk is a fresh, clear, lacteal secretion obtained by the milking of one or more healthy cows and containing not less than 3.25% of milk fat. Milk is a complete food, readily digested and absorbed. Various constituent of milk, in general, as follows: Adulteration in milk Milk is produced throughout the year. However, milk production is greatly reduced during summer months due to heat stress and scarcity of fodder and provides temptation for its adulteration to increase its bulk. Adulteration is practised either to substitute cheaper ingredients or to impress the buyer to think the product is more valuable or of better quality. Milk is a perishable commodity so during summer months, it is likely to be spoiled during transportation. Therefore, people add chemical preservatives. Use of any additives to milk, which might promote or alter the composition or of detrimental to the health of consumers are termed as adulterant. Synthetic",
       "procedure": [
         "A stock solution (0.1 mg/ml) of standard cane sugar and lactose was prepared in water: methanol (1:9) and sonicated for 10 minutes over an ultrasonic bath.",
@@ -57,21 +87,31 @@
         "Plates were derivatized using aniline diphenylamine phosphoric acid.",
         "Plates were evaluated by densitometry at 520 nm with a Camag Scanner 3 for quantification."
       ],
-      "simulationUrl": "",
-      "summary": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Assay of Lactose and Sucrose in Milk Reagents List Cane sugar standard Lactose standard Aniline diphenylamine phosphoric acid India has been called the land of Annapurna . Food, milk and waters are not only the elixir of life but they are worshiped as God. In spite of this fact food adulteration is present in our society to a great extent. In India, normally the adulteration in edibles is done either for financial gain or due to carelessness and lack in proper hygienic condition of processing, storing, transportation and marketing. This ultimately results that the consumer is either ",
-      "downloadedAt": "2026-12-12T16:17:30.978Z"
+      "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/sugar-analysis/simulation/index.html",
+      "summary": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Assay of Lactose and Sucrose in Milk To development of the HPTLC method for qualitative and quantitative analysis of cane sugar and lactose in milk",
+      "downloadedAt": "2026-12-12T21:26:56.887Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__5",
       "name": "Analysis of Urea",
       "url": "https://vc-dei.vlabs.ac.in/exp/urea-analysis/",
-      "extractedTitle": "Analysis of Urea",
-      "aim": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Determination of Urea in Milk Urea standard MeOH (Methanol) Ehrlich's reagent (p-dimethylaminobenzaldehyde, DMAB) Milk is a complete food, but its adulteration is a widespread issue, often done to increase bulk or mask the addition of water. One common adulterant is urea, added to milk to increase its non-protein nitrogen content and maintain the solid-not-fat (SNF) levels that are lowered when water is added. The consumption of milk adulterated with urea can lead to serious health issues, including gastrointestinal disorders and renal failure. Principle of Urea Detection Urea itself",
+      "extractedTitle": "HPTLC-Densitometric Determination of Urea in Milk",
+      "aim": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Determination of Urea in Milk To development of the HPTLC method for qualitative and quantitative analysis of urea in milk",
       "theory": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Determination of Urea in Milk Urea standard MeOH (Methanol) Ehrlich's reagent (p-dimethylaminobenzaldehyde, DMAB) Milk is a complete food, but its adulteration is a widespread issue, often done to increase bulk or mask the addition of water. One common adulterant is urea, added to milk to increase its non-protein nitrogen content and maintain the solid-not-fat (SNF) levels that are lowered when water is added. The consumption of milk adulterated with urea can lead to serious health issues, including gastrointestinal disorders and renal failure. Principle of Urea Detection Urea itself does not absorb UV light, making its direct detection by conventional methods difficult. Therefore, detection relies on a derivatization reaction. The method is based on the reaction of urea with Ehrlich's reagent (p-dimethylaminobenzaldehyde, DMAB) in an acidic medium. This reaction forms a yellow-colored complex, which can be quantitatively measured. A similar principle, utilizing the reaction of urea with DMAB to form a yellow complex measured at 425 nm, is used in standard colorimetric methods. Application in HPTLC-Densitometry High-Performance Thin Layer Chromatography (HPTLC) combined with densitometry is a powerful and efficient analytical technique for the quantification of urea. The procedure generally involves the following steps: Sample Preparation: Milk samples often require protein precipitation, for example, using trichloroacetic acid (TCA), followed by filtration. Chromatographic Separation: The prepared sample, along with standard urea solutions, is applied as bands onto an HPTLC plate (e.g., silica gel 60 F254). The",
-      "procedure": [],
-      "simulationUrl": "",
-      "summary": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Determination of Urea in Milk Urea standard MeOH (Methanol) Ehrlich's reagent (p-dimethylaminobenzaldehyde, DMAB) Milk is a complete food, but its adulteration is a widespread issue, often done to increase bulk or mask the addition of water. One common adulterant is urea, added to milk to increase its non-protein nitrogen content and maintain the solid-not-fat (SNF) levels that are lowered when water is added. The consumption of milk adulterated with urea can lead to serious health issues, including gastrointestinal disorders and renal failure. Principle of Urea Detection Urea itself",
-      "downloadedAt": "2026-12-12T16:17:30.979Z"
+      "procedure": [
+        "A stock solution (3 mg/ml) of standard urea was prepared in water: MeOH (1:9) and sonicated for 10 minutes over an ultrasonic bath.",
+        "The solution was filtered through Whatman No. 41 filter paper and filtrate was used as sample solution.",
+        "A 20cm × 10cm HPTLC plate coated with silica gel 60 F 254 and alumina 60 F 254 (E. Merck, Darmstadt, Germany) was used for analysis.",
+        "The samples were applied at 10 mm from the base of HPTLC plate by means of a Camag (Switzerland) Linomat V sample applicator using a syringe (100µL, Hamilton, Bonaduz, Switzerland).",
+        "A linear calibration curve was obtained on applying the increasing concentration of standard urea in the range (5-30 µg).",
+        "HPTLC analysis was performed on a computerized densitometer scanner 3, controlled by WinCATS planar chromatography manager version 1.4.4. (CAMAG, Switzerland).",
+        "Plate was developed to a distance of 80 mm, in a Camag twin-trough chamber with mobile phase [n-propanol: Water:: 8:2 (v/v)].",
+        "Plates were derivatized using Ehrlich's reagent.",
+        "Plates were evaluated by densitometry at 440 nm with a Camag Scanner 3 for quantification."
+      ],
+      "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/urea-analysis/simulation/index.html",
+      "summary": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Determination of Urea in Milk To development of the HPTLC method for qualitative and quantitative analysis of urea in milk",
+      "downloadedAt": "2026-12-12T21:26:58.649Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__6",
@@ -80,10 +120,20 @@
       "extractedTitle": "HPTLC-Densitometric Screening of Mineral Oil in Milk",
       "aim": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Screening of Mineral Oil in Milk To development of the HPTLC method for qualitative and quantitative analysis of machine oil in milk",
       "theory": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Screening of Mineral Oil in Milk Machine oil standard MeOH (Methanol) Diethyl ether Sulphuric acid Milk adulteration is a serious public health concern. Among various adulterants, the addition of machine oil or other mineral oils is particularly hazardous. This adulteration is practiced to increase the fat content artificially or to mask the dilution of milk with water. The presence of machine oil in milk poses severe health risks, including gastrointestinal disturbances, lipid pneumonia, and potential carcinogenic effects upon chronic exposure. Principle of Detection Mineral oils, including machine oils, are hydrocarbons that are non-polar in nature. They do not absorb UV light and are not easily detectable by conventional spectroscopic methods without derivatization. However, they can be separated from the polar components of milk (such as proteins, lactose, and water) using appropriate extraction and chromatographic techniques. The principle of the method relies on the following: Extraction: Machine oil, being non-polar, is extracted from the milk matrix using organic solvents that dissolve hydrocarbons while leaving the polar milk components behind. A mixture of solvents like methanol, diethyl ether, and n-hexane can be used for effective extraction. Chromatographic Separation: High-Performance Thin Layer Chromatography (HPTLC) is employed to separate the extracted machine oil from other co-extracted lipids and components. The stationary phase (silica gel) retains polar compounds, while the non-polar machine oil migrates with a suitable non-polar mobile phase. Visualization/Derivatization: Since machine oil",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "A stock solution (40 mg/ml) of standard machine oil was prepared in n-Hexane and sonicated for 10 minutes over an ultrasonic bath.",
+        "A 20cm × 10cm HPTLC plate coated with silica gel 60 F 254 and alumina 60 F 254 (E. Merck, Darmstadt, Germany) was used for analysis.",
+        "The samples were applied at 10 mm from the base of HPTLC plate by means of a Camag (Switzerland) Linomat V sample applicator using a syringe (100µL, Hamilton, Bonaduz, Switzerland).",
+        "As oil sample is mixture of different components, so major peak is considered for the study.",
+        "A linear calibration curve was obtained on applying the increasing concentration of standard machine oil in the range (2-16 µg).",
+        "HPTLC analysis was performed on a computerized densitometer scanner 3, controlled by WinCATS planar chromatography manager version 1.4.4. (CAMAG, Switzerland).",
+        "Plate was developed to a distance of 80 mm, in a Camag twin-trough chamber with mobile phase [n-Hexane: Diethyl ether: MeOH:: 7:2:1.5 (v/v)].",
+        "Plates were derivatized using 5% sulphuric acid solution in methanol.",
+        "Plates were evaluated by densitometry at 450 nm with a Camag Scanner 3 for quantification."
+      ],
+      "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/machineoil-analysis/simulation/index.html",
       "summary": "Chemical Sciences Virtual Chemistry Lab HPTLC-Densitometric Screening of Mineral Oil in Milk To development of the HPTLC method for qualitative and quantitative analysis of machine oil in milk",
-      "downloadedAt": "2026-12-12T16:17:27.196Z"
+      "downloadedAt": "2026-12-12T21:26:56.597Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__7",
@@ -103,7 +153,7 @@
       ],
       "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/oxytocin-estimation/simulation/index.html",
       "summary": "Chemical Sciences Virtual Chemistry Lab Estimation of Oxytocin in Various Edibles To perform the extraction and HPTLC analysis of oxytocin from vegetables, fruits, and milk samples and determine its presence and concentration as a food adulterant.",
-      "downloadedAt": "2026-12-12T16:17:26.612Z"
+      "downloadedAt": "2026-12-12T21:26:56.910Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__8",
@@ -112,19 +162,10 @@
       "extractedTitle": "Estimation of Capsaicin in Capsicum",
       "aim": "Chemical Sciences Virtual Chemistry Lab Estimation of Capsaicin in Capsicum To carry out the extraction of capsaicin from Red Chilli, Green Chilli, and Capsicum and determine its concentration using HPTLC techniques.",
       "theory": "Chemical Sciences Virtual Chemistry Lab Estimation of Capsaicin in Capsicum Capsaicin standard Red chili/ Green chili/ Capsicum All chemicals used in this study were of analytical grade. Capsaicin, (trans-8-N-nanillyl-6-noneamide), is a major lipophilic alkaloid of Capsicum fruits which produces burning sensation in the mouth of the consumer. Capsaicin is mainly located in the vesicles or vacuoles like sub cellular organelles of the epidermal cells of the placenta in the pods. The highest concentration of capsaicin is found in the ovary and in the lower flesh (tip) and lowest concentration of capsaicin is in seeds. Capsaicin is a safe and effective analgesic agent in the management of arthritis pain, herpes, diabetic neuropathy, post mastectomy pain and headache. It is found that capsaicin can provoke programmed cell death in human prostate cancer. Capsaicin can be externally used as a remedy for painful joints and to stop bleeding. Capsaicin also serves as a local anesthetic agent to ulcerated tissue in the stomach. Capsaicin creams are used to treat psoriasis. Capsaicin can cause skin irritation. It can severely irritate the eyes and it is found to cause corneal lesions. Capsaicin temporarily causes bronchoconstriction, coughing nausea and incoordination in the upper body of humans following inhalation. People suffering from asthma and other respiratory diseases are more sensitive to capsaicin than other individuals. Capsaicin produces its repellant effects when it contacts either eye or respiratory tracts mucous membrane such as inability to vocalize, diarrhea, vomiting and temporary blindness.",
-      "procedure": [
-        "A stock solution of capsaicin was prepared by dissolving capsaicin (5 mg) in methanol (5 ml) in a volumetric flask. The capsaicin samples (extracted from dried Red chili/ Green chili/ Capsicum) were dissolved in ethanol and sonicated for 8 hours.",
-        "The solution was filtered through Whatman No. 41 filter paper and filtrate was used as sample solution.",
-        "The resulting solution was then distilled and distillate was dissolved in methanol.",
-        "A 20cm × 10cm aluminium backed HPTLC plate coated with silica gel 60 F 254 (E. Merck, Darmstadt, Germany) was used for analysis.",
-        "The samples were applied at 10 mm from the base of HPTLC plate by means of a Camag (Switzerland) Linomat V sample applicator using a syringe (100µL, Hamilton, Bonaduz, Switzerland).",
-        "HPTLC analysis was performed on a computerized densitometer scanner 3, controlled by winCATS planar chromatography manager version 1.4.4. (CAMAG, Switzerland)..",
-        "Plate was developed to a distance of 80 mm, in a Camag twin-trough chamber with mobile phase CHCl¬3: MeOH: Acetic acid: 9.5:0.5:0.1 (v/v/v).",
-        "Plates were evaluated by densitometry at 282 nm with a Camag Scanner 3 for quantification."
-      ],
+      "procedure": [],
       "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/capsaicin-estimation/simulation/index.html",
       "summary": "Chemical Sciences Virtual Chemistry Lab Estimation of Capsaicin in Capsicum To carry out the extraction of capsaicin from Red Chilli, Green Chilli, and Capsicum and determine its concentration using HPTLC techniques.",
-      "downloadedAt": "2026-12-12T16:17:27.277Z"
+      "downloadedAt": "2026-12-12T21:26:59.811Z"
     },
     {
       "id": "chemsci-virtual-chemistry-lab__9",
@@ -144,9 +185,9 @@
         "Plate was developed to a distance of 80 mm, in a Camag twin-trough chamber with mobile phase [n-propanol: n-butanol: ammonia:: 7:1:4(v/v)].",
         "Plates were evaluated by densitometry at 200 nm with a Camag Scanner 3 for quantification."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://vc-dei.vlabs.ac.in/exp/embelin-estimation/simulation/index.html",
       "summary": "Chemical Sciences Virtual Chemistry Lab Estimation of Embelin content in Embelia ribes (kali mirch) and Tamarind To estimate and compare the embelin content present in Embelia ribes and tamarind samples using HPTLC analysis.",
-      "downloadedAt": "2026-12-12T16:17:28.334Z"
+      "downloadedAt": "2026-12-12T21:26:58.114Z"
     }
   ]
 }

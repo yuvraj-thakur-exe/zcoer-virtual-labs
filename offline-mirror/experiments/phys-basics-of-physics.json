@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/carey-foster-bridge/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Carey Foster's Bridge to Measure Specific Resistance of Material To Measure Specific Resistance of Material using Carey Foster's Bridge",
-      "downloadedAt": "2026-12-12T16:16:30.531Z"
+      "downloadedAt": "2026-12-12T21:26:52.059Z"
     },
     {
       "id": "phys-basics-of-physics__2",
@@ -35,10 +35,23 @@
       "extractedTitle": "Energy Band Gap of Semiconductor",
       "aim": "Physical Sciences Basics of Physics Energy Band Gap of Semiconductor To Determine Energy Band Gap of Semiconductor",
       "theory": "Physical Sciences Basics of Physics Energy Band Gap of Semiconductor In the case of insulators, the region between highest level of completely filled valence band and the lowest level of allowed conduction band is very wide. This is called energy gap, denoted by E g and is about 3 eV to 7 eV in case of insulators. In case of semiconductors, this energy gap is quite small. For example, in case of germanium, E g =0.7 eV and in case of silicon E g =1.1 eV. In semi conductors at low temperatures, there are few charges carrriers to move so conductivity is quite low. At higher temperatures, the donor or acceptor levels come in to action and provide charge carriers and hence the conduction increases. In addition to the dependence of the electrical conductivity on the number of free charges, it also depends on their mobility. However, mobility of the charge carriers somewhat decrease with increasing temperature but on the average the conductivity of the semiconductors rises with increasing temperature. To determine the energy gap of a semi-conducting material, we study the variation of its conductance with temperature. In reverse bias, the currents flowing through the junction are quite small and internal heating of the junction does not take place. In the reverse bias, the saturated value of the reverse current for a PN junction diode is given by, I s =A.T 3/2 e -Eg/KT _ _ _ _ _(1) A= constant term I s = saturation current in micro ampere T = temperature of junction diode in Kelvin E g = band gap in eV K = Boltzman constant in eV per Kelvin For small changes in temperature where log T can be treated as constant relation (1) can be written as log 10 Is = constant – 5.04 E g . 10",
-      "procedure": [],
+      "procedure": [
+        "Click the “Enable Power” button.",
+        "Choose the correct image.",
+        "After correct answer “X” (cross) the image.",
+        "Click the “Place Container” button and then click on the drawing box.",
+        "Click on “Battery” button and then click to drawing box.",
+        "Click on “Ammeter” button and then click on drawing box.",
+        "Click on “Voltmeter” button and then click on drawing box.",
+        "Click on “PN Junction” button and then click on liquid inside container.",
+        "Click on “Point” button and then click on drawing board wherever point connections are required.",
+        "Click on “Connect” button and then click on point to be connected to complete the circuit diagram.",
+        "Click on “Undo/Redo” button in case of wrong connections.",
+        "Select voltage from the drop down button."
+      ],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/energy-band-gap/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Energy Band Gap of Semiconductor To Determine Energy Band Gap of Semiconductor",
-      "downloadedAt": "2026-12-12T16:16:32.223Z"
+      "downloadedAt": "2026-12-12T21:26:52.501Z"
     },
     {
       "id": "phys-basics-of-physics__3",
@@ -50,7 +63,7 @@
       "procedure": [],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/stefans-law/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Verification of Stefan’s law To Verify Stefan’s law",
-      "downloadedAt": "2026-12-12T16:16:30.549Z"
+      "downloadedAt": "2026-12-12T21:26:52.549Z"
     },
     {
       "id": "phys-basics-of-physics__4",
@@ -62,7 +75,7 @@
       "procedure": [],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/liquid-viscosity/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Finding Viscosity of Liquid To find Viscosity of Liquid",
-      "downloadedAt": "2026-12-12T16:16:30.397Z"
+      "downloadedAt": "2026-12-12T21:26:54.843Z"
     },
     {
       "id": "phys-basics-of-physics__5",
@@ -70,7 +83,7 @@
       "url": "https://bop-iitk.vlabs.ac.in/exp/fresnel-biprism/",
       "extractedTitle": "Measurement of the wavelength of monochromatic source of light with the help of Fresnel’s Bi prism",
       "aim": "Physical Sciences Basics of Physics Measurement of the wavelength of monochromatic source of light with the help of Fresnel’s Bi prism Measurement of the wavelength of monochromatic source of light with the help of Fresnel’s Bi prism",
-      "theory": "",
+      "theory": "Physical Sciences Basics of Physics Measurement of the wavelength of monochromatic source of light with the help of Fresnel’s Bi prism Fresnel’s bi Prism is a glass prism consisting of one angle approximately 179 0 and other two angles approx 0.5 0 . Light coming from monochromatic light Source(Sodium Light approx wavelength 5896 A 0 ) falls symmetrically on the biprism, the biprism divides the incident wave-front into two parts which on passing through the upper half and the lower half of the biprism appear to diverge from the virtual images S 1 and S 2 . The distance between these virtual images is of ‘mm’ order. These two images serve as the two coherent sources. Consequently, interference fringes are observed on the overlapping region of the two emergent beams of light. In the case of bi-prism experiment the mean wavelength of the light source is given by: Where, ω = fringe width 2d = distance between the two virtual sources D = distance between the slit and the eyepiece Distanced between the virtual sources is given by 2d = √ (d 1 .d 2 ) d 1 = distance between the two image formed by the convex lens in the first position. d 2 = distance between the two image formed by the convex lens in the second position",
       "procedure": [
         "Click the “Turn on” button",
         "Click on “Light source” button",
@@ -84,9 +97,9 @@
         "Click “Calculate” button to calculate the wavelength of light.",
         "Click “% error” button to calculate error in the calculated wave length."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/fresnel-biprism/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Measurement of the wavelength of monochromatic source of light with the help of Fresnel’s Bi prism Measurement of the wavelength of monochromatic source of light with the help of Fresnel’s Bi prism",
-      "downloadedAt": "2026-12-12T16:16:32.473Z"
+      "downloadedAt": "2026-12-12T21:26:52.856Z"
     },
     {
       "id": "phys-basics-of-physics__6",
@@ -109,7 +122,7 @@
       ],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/focal-length-measurement/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Measurement of focal length of the combination of the two lenses separated by a distance Measurement of focal length of the combination of the two lenses separated by a distance",
-      "downloadedAt": "2026-12-12T07:57:19.435Z"
+      "downloadedAt": "2026-12-12T21:26:52.752Z"
     },
     {
       "id": "phys-basics-of-physics__7",
@@ -133,7 +146,7 @@
       ],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/cane-sugar-rotation/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics To measure the specific rotation of cane sugar using Polarimeter To measure the specific rotation of cane sugar using Polarimeter",
-      "downloadedAt": "2026-12-12T07:57:18.930Z"
+      "downloadedAt": "2026-12-12T21:26:52.263Z"
     },
     {
       "id": "phys-basics-of-physics__8",
@@ -158,7 +171,7 @@
       ],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/condenser-leakage-method/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Measurement of high resistance by the method of leakage of a condenser Measurement of high resistance by the method of leakage of a condenser",
-      "downloadedAt": "2026-12-12T16:16:30.353Z"
+      "downloadedAt": "2026-12-12T21:26:54.910Z"
     },
     {
       "id": "phys-basics-of-physics__9",
@@ -178,7 +191,7 @@
       ],
       "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/he-ne-laser-polarization/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics To study polarization of light using He-Ne Laser To study polarization of light using He-Ne Laser",
-      "downloadedAt": "2026-12-12T07:57:18.962Z"
+      "downloadedAt": "2026-12-12T21:26:52.372Z"
     },
     {
       "id": "phys-basics-of-physics__10",
@@ -187,10 +200,23 @@
       "extractedTitle": "Measurement of Numerical aperture of optical fibre",
       "aim": "Physical Sciences Basics of Physics Measurement of Numerical aperture of optical fibre To Measure Numerical aperture and attenuation constant of optical fibre",
       "theory": "Physical Sciences Basics of Physics Measurement of Numerical aperture of optical fibre An Optical fiber consists of a cylindrical core of refractive index n 1 and an outer cladding of refractive index n 2 such that n 1 > n 2 . The propagation of a signal is based on the phenomenon of Total Internal reflection as shown in the figure below: The numerical aperture relates the acceptance angle and refractive indices of the three media involved (the core, cladding and air) and is a basic descriptive characteristic of an optical fiber. Numerical aperture represents the size or degree of openness of the input acceptance cone. Mathematically it is defined as the sine half angle of the acceptance cone and is a very useful measure of light-collecting ability of a fiber. It can be represented as follows: α max = the half acceptance angle, n 0 = the refractive index of air n 1 = the refractive index of the core n 2 = the refractive index of the cladding D = the diameter of the spot on the screen L = the distance between the output end of the fiber and the screen. If the incident angle α < α max , the ray undergoes multiple internal reflections at core and cladding interface and it is called the guided ray. If α < α max , the ray undergoes only partial reflection at core cladding interface. In short length of straight fiber, ideally a ray launched at angle α at the input end should come out at the same angle α from output end. Therefore, the far field at the output end will also appear as a cone of semi angle αmax emanating from the fiber end. If the incident angle α >α max then the signal can enter but cannot propagate through the fiber, it will get distorted.",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Click on “Emitter” button.",
+        "Click on “Fiber Stand”",
+        "Click on “Fiber Cable”",
+        "Click on “Output Screen”",
+        "Click the “Start Button”",
+        "Select Fiber cable/Glass cable",
+        "Drag the slider to set distance of screen in mm.",
+        "Note the diameter on the “Message” screen",
+        "Enter the value distance of screen and diameter in the table.",
+        "Repeat the procedure to complete the data table",
+        "Click on “Draw Graph” button",
+        "Enter the standard value of numerical aperture in the “Final Numeric Aperture” box."
+      ],
+      "simulationUrl": "https://bop-iitk.vlabs.ac.in/exp/numerical-aperture-measurement/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Measurement of Numerical aperture of optical fibre To Measure Numerical aperture and attenuation constant of optical fibre",
-      "downloadedAt": "2026-12-12T16:16:32.473Z"
+      "downloadedAt": "2026-12-12T21:26:54.893Z"
     }
   ]
 }

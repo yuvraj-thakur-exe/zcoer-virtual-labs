@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/interlocking-level-loop/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design High/Low selector for interlocking in process industry for level control system Design High/Low selector for interlocking in process industry for level control system",
-      "downloadedAt": "2026-12-12T16:15:11.029Z"
+      "downloadedAt": "2026-12-12T21:26:22.142Z"
     },
     {
       "id": "ee-process-loop-component-for-high-low-selector-and-alarm-annunciat__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/interlocking-pressure-loop/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design High/Low selector for interlocking in process industry for pressure control system Design High/Low selector for interlocking in process industry for pressure control system",
-      "downloadedAt": "2026-12-12T16:15:09.928Z"
+      "downloadedAt": "2026-12-12T21:26:22.068Z"
     },
     {
       "id": "ee-process-loop-component-for-high-low-selector-and-alarm-annunciat__3",
@@ -60,10 +60,23 @@
       "extractedTitle": "Design High/Low selector for interlocking in process industry for flow control system",
       "aim": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design High/Low selector for interlocking in process industry for flow control system Design High/Low selector for interlocking in process industry for flow control system",
       "theory": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design High/Low selector for interlocking in process industry for flow control system High Low Selector High Low Limiter Rate Limiter Introduction: In any process industry the safety of the plant is of prime concern. Every care is being taken while designing the control strategy to ensure safety of the plant. In any plant three types of safety aspects are designed and implemented. These are Regulatory control Safety Instrumented Systems (SIS) Interlocks come under the first level of safety. The purpose of interlocks (Either hard wired or soft interlocks through programming) is to ensure that in any case the process parameter remains in the safe region of operation. In case the plant need to be shut down , due to any reason, like failure of process loop component, regulatory system failure, or malfunctioning of the safety systems, then a systematic approach is to be designed, deployed, and tested for its effective working. The components under study are from that family of process loop components which need to study properly so as to select appropriate component for an appropriate application. To select these components a clear understanding of working of these components are essential. In this experiment a step by step approach is developed so as to gain the confidence in working of the components and then selecting them for a particular application. Mainly the components used for interlocks are catagorised in following sections: Selectors: A component used to select the required parameter level based on the application demand and pass the value to regulatory controller for its",
-      "procedure": [],
+      "procedure": [
+        "Learn the type of Selector and Limiter. \\",
+        "Select the type of selector or limiter. \\",
+        "Select No. of Inputs for selector OR Select Limit Value i.e. X for limiter. \\",
+        "Select output according to selected type and click \"check operation\" button. \\",
+        "Identify Symbol from the given symbol library. \\",
+        "Take readings for inputs i.e. for a, b, c, and d by changing slider values and observe the output. After that click \"next\" button. Follow similar steps to learn all the types of selector and limiter. Once you done with this, go to the configuration step. \\",
+        "select Application to configure selector or limiter into that application. \\",
+        "Read the problem statements given. And select the correct component for each problem statement. \\",
+        "Click the \"Configure Plant\" button to place the selected components into the application. \\",
+        "Select \"Rate Limiter\" value. \\",
+        "Take some readings by changing the slider value and observe the all readings in given diagram. \\",
+        "Once you observe all the components, click the \"Check Output\" button to cross check your answer for given problem statement."
+      ],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/interlocking-flow-loop/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design High/Low selector for interlocking in process industry for flow control system Design High/Low selector for interlocking in process industry for flow control system",
-      "downloadedAt": "2026-12-12T16:15:11.199Z"
+      "downloadedAt": "2026-12-12T21:26:22.939Z"
     },
     {
       "id": "ee-process-loop-component-for-high-low-selector-and-alarm-annunciat__4",
@@ -88,7 +101,7 @@
       ],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/interlocking-temperature-loop/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design High/Low selector for interlocking in process industry for temperature control system Design High/Low selector for interlocking in process industry for temperature control system",
-      "downloadedAt": "2026-12-12T16:15:10.128Z"
+      "downloadedAt": "2026-12-12T21:26:22.498Z"
     },
     {
       "id": "ee-process-loop-component-for-high-low-selector-and-alarm-annunciat__5",
@@ -100,7 +113,7 @@
       "procedure": [],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/annunciator-level-control/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design an alarm annunciator for level control system Design an alarm annunciator for level control system",
-      "downloadedAt": "2026-12-12T16:15:10.779Z"
+      "downloadedAt": "2026-12-12T21:26:22.097Z"
     },
     {
       "id": "ee-process-loop-component-for-high-low-selector-and-alarm-annunciat__6",
@@ -112,7 +125,7 @@
       "procedure": [],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/annunciator-pressure-control/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design an alarm annunciator for pressure control system Design an alarm annunciator for pressure control system",
-      "downloadedAt": "2026-12-12T16:15:09.808Z"
+      "downloadedAt": "2026-12-12T21:26:22.636Z"
     },
     {
       "id": "ee-process-loop-component-for-high-low-selector-and-alarm-annunciat__7",
@@ -124,7 +137,7 @@
       "procedure": [],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/annunciator-flow-control/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design an alarm annunciator for flow control system Design an alarm annunciator for flow control system",
-      "downloadedAt": "2026-12-12T16:15:10.182Z"
+      "downloadedAt": "2026-12-12T21:26:23.787Z"
     },
     {
       "id": "ee-process-loop-component-for-high-low-selector-and-alarm-annunciat__8",
@@ -132,11 +145,11 @@
       "url": "https://plchla-coep.vlabs.ac.in/exp/annunciator-temperature-control/",
       "extractedTitle": "Design an alarm annunciator for temperature control system",
       "aim": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design an alarm annunciator for temperature control system Design an alarm annunciator for temperature control system",
-      "theory": "",
+      "theory": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design an alarm annunciator for temperature control system In process industry the information about the event which may lead to a catastrophic situation need to be acknowledged with utmost care. The alarm annunciator is such a component which will inform operator using audio and visual indication. As we all are aware that the process plants are divided into two major areas viz. plant area and control room area. Generally control rooms are always away from the plant for safety reasons. The operators who are operating the plant are remotely operating the plant seating in the control room. It will not be always possible for the operator to monitor the process parameters continuously. In case, due to malfunction of regulatory controller or any process component, the operator has to take control of the plant and drive it smoothly to the safe region. The main hurdle in this crucial task is to indicate the occurrence of the event to the operator in shortest possible time. It is also true that the attention of the operator needs to be drawn to the console in such a situation. This task can be accomplished by two ways, by flashing a window or switching on the hooter. The ISA (International Society for Automation) standardized the sequence of operation to attain the uniformity in handling safety issues across the globe. The ISA published the standard for annunciator ISA-18.1-1979 (R2004) Formerly ISA-18.1-1979 (R1992). The standard clearly defines in which situation which sequence f event to take place. Alarm Annunciator: It is a device which indicates occurrence of fault to the",
       "procedure": [],
       "simulationUrl": "https://plchla-coep.vlabs.ac.in/exp/annunciator-temperature-control/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Components for the High Low Selector and Alarm Annunciator Design an alarm annunciator for temperature control system Design an alarm annunciator for temperature control system",
-      "downloadedAt": "2026-12-12T16:15:11.533Z"
+      "downloadedAt": "2026-12-12T21:26:22.153Z"
     }
   ]
 }

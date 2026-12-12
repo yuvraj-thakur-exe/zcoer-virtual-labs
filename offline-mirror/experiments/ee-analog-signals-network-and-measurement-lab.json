@@ -19,9 +19,9 @@
         "Now compute the load current I L applying Norton theorem.",
         "Compare the above computed load current with its observed value in step (2) and verify the theorem."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-norton-theorem/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Norton Theorem Aim of the experiment To Verify Norton Theorem.",
-      "downloadedAt": "2026-12-12T16:15:01.924Z"
+      "downloadedAt": "2026-12-12T21:26:16.121Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__2",
@@ -44,7 +44,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-thevenin-theorem/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Thevenin Theorem Aim of the experiment To Verify Thevenin's Theorem.",
-      "downloadedAt": "2026-12-12T16:14:59.827Z"
+      "downloadedAt": "2026-12-12T21:26:16.306Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__3",
@@ -61,14 +61,14 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-tellegen-theorem/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Tellegen's Theorem Aim of the experiment To Verify Tellegen's Theorem.",
-      "downloadedAt": "2026-12-12T16:14:59.907Z"
+      "downloadedAt": "2026-12-12T21:26:16.080Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__4",
       "name": "Verification of Superposition Theorem",
       "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-superposition-theorem/index.html",
       "extractedTitle": "Verification of Superposition Theorem",
-      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Superposition Theorem If a number of voltage or current source are acting simultaneously in a linear network, the resultant current in any branch is the algebraic sum of the currents that would be produced in it, when each source acts alone replacing all other independent sources by their internal resistances. Circuit Diagram: Fig.1 : Circuit for analysis of Superposition theorem Fig.2 : Circuit with only V 2 short circuited In given figure 1 apply superposition theorem , let us first take the sources V 1 alone at first replacing V 2 by short cir",
+      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Superposition Theorem Aim of the experiment To Verify Superposition Theorem.",
       "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Superposition Theorem If a number of voltage or current source are acting simultaneously in a linear network, the resultant current in any branch is the algebraic sum of the currents that would be produced in it, when each source acts alone replacing all other independent sources by their internal resistances. Circuit Diagram: Fig.1 : Circuit for analysis of Superposition theorem Fig.2 : Circuit with only V 2 short circuited In given figure 1 apply superposition theorem , let us first take the sources V 1 alone at first replacing V 2 by short circuit as shown in figure 2.Here, $$ I_{1'} = \\frac{V_1}{\\frac{R_2*R_3}{R_2+R_3}+R_1} $$ $$ I_{2'} = I_{1'}* \\frac{R_3}{R_2+R_3} $$ $$ I_{3'} = I_{1'} - I_{2'} $$ Fig.3 : Circuit with only V 1 short circuited Next, removing V 1 by short circuit, let the circuit be energized by V 2 only as shown in figure 3. Then, $$ I_{2''} = \\frac{V_2}{\\frac{R_2*R_3}{R_2+R_3}+R_2} $$ $$ I_{1''} = I_{2''}* \\frac{R_3}{R_1+R_3} $$ $$ I_{3''} = I_{2''} - I_{1''} $$ As per superposition theorem, $$ I_{3} = I_{3'} + I_{3''} $$ $$ I_{2} = I_{2'} - I_{2''} $$ $$ I_{1} = I_{1'} - I_{1''} $$",
       "procedure": [
         "Connect the circuit as shown in the diagram, keeping the switches open and resistance at their maximum positions.",
@@ -79,8 +79,8 @@
         "Repeat the step (2) to (6) for five different values of resistance for each three rheostats."
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-superposition-theorem/simulation/index.html",
-      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Superposition Theorem If a number of voltage or current source are acting simultaneously in a linear network, the resultant current in any branch is the algebraic sum of the currents that would be produced in it, when each source acts alone replacing all other independent sources by their internal resistances. Circuit Diagram: Fig.1 : Circuit for analysis of Superposition theorem Fig.2 : Circuit with only V 2 short circuited In given figure 1 apply superposition theorem , let us first take the sources V 1 alone at first replacing V 2 by short cir",
-      "downloadedAt": "2026-12-12T16:15:02.550Z"
+      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Superposition Theorem Aim of the experiment To Verify Superposition Theorem.",
+      "downloadedAt": "2026-12-12T21:26:15.773Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__5",
@@ -98,7 +98,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-millman-theorem/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Millman's Theorem Aim of the experiment To Verify Millman's Theorem.",
-      "downloadedAt": "2026-12-12T16:14:59.813Z"
+      "downloadedAt": "2026-12-12T21:26:15.539Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__6",
@@ -122,7 +122,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/three-phase-power-measurement/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Three Phase Power Measurement Aim of the experiment Three phase power measurement by two wattmeter method.",
-      "downloadedAt": "2026-12-12T16:15:01.275Z"
+      "downloadedAt": "2026-12-12T21:26:15.502Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__7",
@@ -141,7 +141,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/rlc-circuit-analysis/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory R-L-C Circuit Analysis Aim of the experiment To study the behaviour of a series R-L-C circuit.",
-      "downloadedAt": "2026-12-12T16:14:59.876Z"
+      "downloadedAt": "2026-12-12T21:26:15.490Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__8",
@@ -159,14 +159,14 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/single-phase-transformer/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Tests on Single Phase Transformer Aim of the experiment To Determine the Efficiency and Regulation of a Single Phase Transformer of the rating: 1.5KVA,110/220V,50Hz by conducting (a) Open Circuit Test and (b) Short Circuit Test.",
-      "downloadedAt": "2026-12-12T16:15:01.195Z"
+      "downloadedAt": "2026-12-12T21:26:15.602Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__9",
       "name": "Verification of Compensation Theorem",
       "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-compensation-theorem/index.html",
       "extractedTitle": "Verification of Compensation Theorem",
-      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Compensation Theorem In a linear time invariant network when the resistance `(R)` of an uncoupled branch, carrying current (I), is changed by ΔR L , the currents in all the branches would change and can be obtained by assuming that an ideal voltage source of V c has been connected such that V c =IΔR L in series with R+ΔR L when all other sources in the network are replaced by their internal resistances. Explanation : Let us assume a load `R_L` connected to a dc source network whose thevenin's equivalent gives V o as the Thevenin's voltage and R T",
+      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Compensation Theorem Aim of the experiment To Verify the Compensation Theorem.",
       "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Compensation Theorem In a linear time invariant network when the resistance `(R)` of an uncoupled branch, carrying current (I), is changed by ΔR L , the currents in all the branches would change and can be obtained by assuming that an ideal voltage source of V c has been connected such that V c =IΔR L in series with R+ΔR L when all other sources in the network are replaced by their internal resistances. Explanation : Let us assume a load `R_L` connected to a dc source network whose thevenin's equivalent gives V o as the Thevenin's voltage and R Th as Thevenin resistance. [ Fig. 1. Thevenin Equivalent Circuit ] [ Fig.2 (a) . Explanation of Compensation theorem ] [ Fig.2 (b) . Explanation of Compensation theorem ] Let the load resistance R l be changed to R+ΔR L .Since the rest of the circuit remains unchanged,the Thevenin equivalent network remains the same.This Change of current being termed as ΔI , we find $$\\Delta I = I' - I$$ $$= \\frac{V_o}{(R_{Th} + R_L + \\Delta R_L)} - \\frac{V_o}{(R_{Th} + R_L)}$$ $$= \\frac{V_o (-\\Delta R_L)}{(R_{Th} + R_L)(R_{Th} + R_L + \\Delta R_L)}$$ $$= -\\frac{V_c}{R_{Th} + R_L + \\Delta R_L} .......(3)$$ $$V_c = I \\Delta R_L$$ This voltage V c is termed as compensating voltage.",
       "procedure": [
         "[Fig.1 The circuit diagram for verification of Compensation Theorem]",
@@ -175,23 +175,23 @@
         "case 3: Simulate the circuit. Observe the varying current (difference between case 1 and case 2) in compensating circuit."
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-compensation-theorem/simulation/index.html",
-      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Compensation Theorem In a linear time invariant network when the resistance `(R)` of an uncoupled branch, carrying current (I), is changed by ΔR L , the currents in all the branches would change and can be obtained by assuming that an ideal voltage source of V c has been connected such that V c =IΔR L in series with R+ΔR L when all other sources in the network are replaced by their internal resistances. Explanation : Let us assume a load `R_L` connected to a dc source network whose thevenin's equivalent gives V o as the Thevenin's voltage and R T",
-      "downloadedAt": "2026-12-12T16:15:02.636Z"
+      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Compensation Theorem Aim of the experiment To Verify the Compensation Theorem.",
+      "downloadedAt": "2026-12-12T21:26:15.772Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__10",
       "name": "Verification of Reciprocity Theorem",
       "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-reciprocity-theorem/index.html",
       "extractedTitle": "Verification of Reciprocity Theorem",
-      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Reciprocity Theorem In any branch of a network , the current (I) due to a single source of voltage (V) elsewhere in the network is equal to the current through the branch in which the source was originally placed when the source is placed in the branch in which the current (I) was originally obtained. In simple sence , the location of the voltage source and the through current maybe interchange without a change in current . However the polarity of the voltage source should have identically with the dirction of branch current in each position.The ",
+      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Reciprocity Theorem Aim of the experiment To Verify Reciprocity Theorem.",
       "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Reciprocity Theorem In any branch of a network , the current (I) due to a single source of voltage (V) elsewhere in the network is equal to the current through the branch in which the source was originally placed when the source is placed in the branch in which the current (I) was originally obtained. In simple sence , the location of the voltage source and the through current maybe interchange without a change in current . However the polarity of the voltage source should have identically with the dirction of branch current in each position.The limitation of this theorem is that it is applicable only to single source natworks and not in multisource network. Moreover, the network where reciprocity theorem is applied should be linear one containing resistors, inductors, capacitors and coupled circuits. In figure 1, apply a small voltage at a-a and measure the short circuit current at b-b. Check the ratio =V a-a /I b-b [Fig 1: Circuit for analysis of reciprocity theorem with source along a-a] In figure 2, apply a small voltage at b-b and measure the short circuit current at a-a. Check the ratio = V b-b /I a-a . [Fig 2: Circuit for analysis of reciprocity theorem with source along b-b]",
       "procedure": [
         "Simulate any network with suitable value of R, L, and C such that the short circuit currents in all branches are within safe limit. Apply a small voltage at a-a and measure the short circuit current at b-b. Check the ratio =V a-a /I b-b .",
         "Now apply a voltage across c-c after open circuiting it and measure the current through d-d after shorting them. find the ratio=V c-c /I d-d ."
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-reciprocity-theorem/simulation/index.html",
-      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Reciprocity Theorem In any branch of a network , the current (I) due to a single source of voltage (V) elsewhere in the network is equal to the current through the branch in which the source was originally placed when the source is placed in the branch in which the current (I) was originally obtained. In simple sence , the location of the voltage source and the through current maybe interchange without a change in current . However the polarity of the voltage source should have identically with the dirction of branch current in each position.The ",
-      "downloadedAt": "2026-12-12T16:15:03.735Z"
+      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Reciprocity Theorem Aim of the experiment To Verify Reciprocity Theorem.",
+      "downloadedAt": "2026-12-12T21:26:16.112Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__11",
@@ -207,14 +207,14 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/maximum-power-transfer-theorem/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Maximum Power Transfer Theorem Aim of the experiment Verification of Maximum Power Transfer Theorem.",
-      "downloadedAt": "2026-12-12T16:15:00.458Z"
+      "downloadedAt": "2026-12-12T21:26:16.136Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__12",
       "name": "Determination of different parameters of Two-port network and verification of their interrelations",
       "url": "https://asnm-iitkgp.vlabs.ac.in/exp/two-port-network/index.html",
       "extractedTitle": "Determination of different parameters of Two-port network and verification of their interrelations",
-      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Determination of different parameters of Two-port network and verification of their interrelations Consider a passive two-port (4-terminal ) network as shown in figure 1. Fig.1 : Circuit diagram The voltage V 1 , V 2 and current I 1 , I 2 can be related in terms of Z-parameters as shown below. $$\\begin{gather} \\begin {bmatrix} \\end {bmatrix} = \\begin {bmatrix} Z_{11} & Z_{12} \\\\ Z_{21} & Z_{22} \\end {bmatrix}* \\begin {bmatrix} \\end{bmatrix} \\end{gather}$$ $$ Z_{11} = ( \\frac { V_1 } { I_1 } )_{ I_2 = 0 } \\quad Z_{12} = ( \\frac { V_1 } { I_2 } ) _ { I_1 = 0} $$ $",
+      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Determination of different parameters of Two-port network and verification of their interrelations Aim of the experiment To determine Y, Z ,h and ABCD parameters of single and cascaded two-Port networks experimentally and verify their interrelationships.",
       "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Determination of different parameters of Two-port network and verification of their interrelations Consider a passive two-port (4-terminal ) network as shown in figure 1. Fig.1 : Circuit diagram The voltage V 1 , V 2 and current I 1 , I 2 can be related in terms of Z-parameters as shown below. $$\\begin{gather} \\begin {bmatrix} \\end {bmatrix} = \\begin {bmatrix} Z_{11} & Z_{12} \\\\ Z_{21} & Z_{22} \\end {bmatrix}* \\begin {bmatrix} \\end{bmatrix} \\end{gather}$$ $$ Z_{11} = ( \\frac { V_1 } { I_1 } )_{ I_2 = 0 } \\quad Z_{12} = ( \\frac { V_1 } { I_2 } ) _ { I_1 = 0} $$ $$ Z_{21} = ( \\frac { V_2 } { I_1 } )_{ I_2 = 0 } \\quad Z_{22} = ( \\frac { V_2 } { I_2 } ) _ { I_1 = 0} $$ Similarly, current I 1 and I 2 can be expressed in terms of volatge V 1 and V 2 using Y parameters. $$\\begin{gather} \\begin {bmatrix} \\end {bmatrix} = \\begin {bmatrix} Y_{11} & Y_{12} \\\\ Y_{21} & Y_{22} \\end {bmatrix} * \\begin {bmatrix} \\end {bmatrix} \\end{gather}$$ $$ Y_{11} = ( \\frac { I_1 } { V_1 } )_{ v_2 = 0 } \\quad Y_{12} = ( \\frac { I_1 } { V_2 } ) _ { V_1 = 0} $$ $$ Y_{21} = ( \\frac { I_2 } { V_1 } )_{ v_2 = 0 } \\quad Y_{22} = ( \\frac { I_2 } { V_2 } ) _ { V_1 = 0} $$ Similarly, voltage V 1 and current I 2 can be expressed in terms of current I 1 and voltage V 2 using h parameters as below. $$\\begin{gather} \\begin {bmatrix} \\end {bmatrix} = \\begin {bmatrix} h_{11} & h_{12} \\\\ h_{21} & h_{22} \\end {bmatrix} * \\begin {bmatrix} \\end {bmatrix} \\end{gather}$$ $$ h_{11} = ( \\frac { v_1 } { I_1 } )_{ v_2 = 0 } \\quad h_{12} = ( \\frac { V_1 } { V_2 } ) _ { I_1 = 0} $$ $$ h_{21} = ( \\frac { I_2 } { I_1 } )_{ v_2 = 0 } \\quad h_{22}",
       "procedure": [
         "Enter the supply voltage and frequency.",
@@ -223,8 +223,8 @@
         "Under \"Controls\" Choose the desired network parameter (Z / Y / h / ABCD) in \"Parameter Select\".Respective instruction box will be appeared.Follow them to find out respective parameter values. For ex:-"
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/two-port-network/simulation/index.html",
-      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Determination of different parameters of Two-port network and verification of their interrelations Consider a passive two-port (4-terminal ) network as shown in figure 1. Fig.1 : Circuit diagram The voltage V 1 , V 2 and current I 1 , I 2 can be related in terms of Z-parameters as shown below. $$\\begin{gather} \\begin {bmatrix} \\end {bmatrix} = \\begin {bmatrix} Z_{11} & Z_{12} \\\\ Z_{21} & Z_{22} \\end {bmatrix}* \\begin {bmatrix} \\end{bmatrix} \\end{gather}$$ $$ Z_{11} = ( \\frac { V_1 } { I_1 } )_{ I_2 = 0 } \\quad Z_{12} = ( \\frac { V_1 } { I_2 } ) _ { I_1 = 0} $$ $",
-      "downloadedAt": "2026-12-12T16:15:02.640Z"
+      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Determination of different parameters of Two-port network and verification of their interrelations Aim of the experiment To determine Y, Z ,h and ABCD parameters of single and cascaded two-Port networks experimentally and verify their interrelationships.",
+      "downloadedAt": "2026-12-12T21:26:16.349Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__13",
@@ -243,9 +243,9 @@
         "Click on Clear button to clear datas.",
         "Set the value of Ri=10KΩ,Click on Calculate button to see the change in Q value.Repeat the above steps."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/second-order-active-filters/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Frequency Response of second order Active Filters Aim of the experiment To familiarize with second order Sallen Key active Low pass filters and to measure their frequency responses.",
-      "downloadedAt": "2026-12-12T16:15:02.047Z"
+      "downloadedAt": "2026-12-12T21:26:15.741Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__14",
@@ -269,7 +269,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/fourier-coefficients-periodic-signal/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Estimation of Fourier Coefficients of a Periodic Signal Aim of the experiment Experimental verification of Fourier Coefficients of a square wave Signal using passive network.",
-      "downloadedAt": "2026-12-12T16:14:59.973Z"
+      "downloadedAt": "2026-12-12T21:26:15.855Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__15",
@@ -277,11 +277,11 @@
       "url": "https://asnm-iitkgp.vlabs.ac.in/exp/rlc-series-circuit/index.html",
       "extractedTitle": "Frequency response of R-L-C series Circuit",
       "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Frequency response of R-L-C series Circuit Experimental verification of frequency response of R-L-C series Circuit",
-      "theory": "",
+      "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Frequency response of R-L-C series Circuit Introduction Series RLC circuits consist of a resistance, a capacitance and an inductance connected in series across an alternating supply. Series RLC circuits are classed as second-order circuits because they contain two energy storage elements, an inductance L and a capacitance C. Consider the RLC circuit below. In this experiment a circuit(Fig 1) will be provided. A p-p sinusoidal signal of amplitude 3V will be applied to it and its frequency response would be verified . Figure 1:Circuit diagram The above R, L, C series circuit forms a second order system.The transfer function of this circuit is given by, $$H(s) = \\frac{\\frac{1}{LC}}{s^2 + (\\frac{R}{L})s + \\frac{1}{LC}}$$ can be compared with general equation. $$H(s) = \\frac{\\omega_n^2} {s^2 + 2 \\zeta \\omega_n s + \\omega_n^2} \\ where \\ \\omega_n \\ = \\frac{1}{\\sqrt{LC}}$$ The gain and phase response against frequency will be typical of second order system. The expected maximum gain for each ζ can be observed from the plot in the experiment. Theoretical expression for obtaining maximum gain is, $$M_m = \\frac{1}{2 \\omega \\sqrt{1 - \\zeta^2}}$$ $$Occurring \\ at \\ \\omega_m = \\omega_n \\sqrt{1 - 2 \\zeta^2}$$",
       "procedure": [],
-      "simulationUrl": "",
+      "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/rlc-series-circuit/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Frequency response of R-L-C series Circuit Experimental verification of frequency response of R-L-C series Circuit",
-      "downloadedAt": "2026-12-12T16:15:02.076Z"
+      "downloadedAt": "2026-12-12T21:26:15.778Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__16",
@@ -299,7 +299,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/carey-foster-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Capacitance by Carey Foster Bridge To determine the capacitance of an unknown capacitor in-terms of standard mutual inductance.",
-      "downloadedAt": "2026-12-12T16:14:59.963Z"
+      "downloadedAt": "2026-12-12T21:26:16.463Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__17",
@@ -308,10 +308,15 @@
       "extractedTitle": "Measurement of Self Inductance of High Quality Factor Coil by Hay's Bridge",
       "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance of High Quality Factor Coil by Hay's Bridge To determine the self inductance of a high quality factor unknown coil.",
       "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance of High Quality Factor Coil by Hay's Bridge Introduction To determine the self inductance of a high quality factor unknown coil. The Hay's bridge is a modification of Maxwell's bridge. The connection diagram is shown in figure 1. This bridge uses a resistance in series with the standard capacitor (unlike the Maxwell bridge which uses a resistance in parallel with capacitor). Circuit Diagram Fig 1: Circuit diagram for measurement of self inductance of high quality factor coil by Hay's bridge L 1 = Unknown inductance having resistance R 1 . R 2 , R 3 , R 4 = known non inductive resistance. C 4 = Standard capacitor. $$ (R_1 + j * \\omega * L_1) * (R_4 - \\frac{j}{\\omega * C_4 }) = R_2 * R_3 $$ $$ R_1 * R_4 + \\frac{L_1}{C_4} + j * \\omega * L_1 * R_4 - j * \\frac{R_1}{(\\omega * C_4) }= R_2 * R_3 $$ separating the real and imaginary terms, we get $$ R_1R_4 + \\frac{L_1}{C_4} = R_2R_3 . . . . . . . . . (1) $$ $$ j * \\omega * L_1R_4 - \\frac{jR_1}{\\omega C_4 } = 0 . . . . . . (2) $$ Solving the above two equations(1) and (2), we have, $$ L_1 =\\frac{R_2R_3C_4}{1 + \\omega^2 C_4^2 R_4^2} $$ $$ R_1 = \\frac{\\omega^2C_4^2R_4R_2R_3}{1 + \\omega^2C_4^2R_4^2} $$ The Quality factor of the coil $$ Q = \\frac{\\omega L_1}{R_1} = \\frac{1}{\\omega C_4R_4} $$",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Connect all the components and the air cored coil as shown in the Fig. 1.",
+        "Set the voltage at a convenient value (say, V=3V) . Set the resistances R 2 , and R 3 at a convenient value and obtain the balance by varying R 4 and C 4 .",
+        "Decide the ranges for R 4 and C 4 through which they can varied until milivoltmeter (mV) value would be zero.",
+        "Repeat the procedure with different values of the product R 2 R 3 and decide upon readings that permit maximum accuracy for the measurement."
+      ],
+      "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/high-quality-factor-coil/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance of High Quality Factor Coil by Hay's Bridge To determine the self inductance of a high quality factor unknown coil.",
-      "downloadedAt": "2026-12-12T16:15:02.156Z"
+      "downloadedAt": "2026-12-12T21:26:16.932Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__18",
@@ -331,7 +336,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/low-resistance-measurement/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory To study the Kelvin Double Bridge for Low resistance measurement To measure Low resistance using Kelvin's double bridge",
-      "downloadedAt": "2026-12-12T16:14:59.962Z"
+      "downloadedAt": "2026-12-12T21:26:15.990Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__19",
@@ -345,7 +350,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/measurement-self-inductance/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self-Inductance by Maxwell's Bridge Measurement of Self-Inductance by Maxwell's Bridge.",
-      "downloadedAt": "2026-12-12T16:15:00.054Z"
+      "downloadedAt": "2026-12-12T21:26:16.015Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__20",
@@ -359,9 +364,9 @@
         "$$ Q_(meas)=\\frac{\\omega_0L}{R+R_(sh)} $$",
         "$$ Q_(true)=\\frac{\\omega_0L}{R} $$"
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/q-meter-experiment/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Q meter Experiment To determine accurate Quality Factor of an unknown coil.",
-      "downloadedAt": "2026-12-12T16:15:02.224Z"
+      "downloadedAt": "2026-12-12T21:26:16.018Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__21",
@@ -369,13 +374,13 @@
       "url": "https://asnm-iitkgp.vlabs.ac.in/exp/wien-series-bridge/index.html",
       "extractedTitle": "Measurement of Capacitance by Wien Series Bridge",
       "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Capacitance by Wien Series Bridge To determine the capacitance of an unknown capacitor.",
-      "theory": "",
+      "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Capacitance by Wien Series Bridge Fig.1 : Circuit diagram for measurement of capacitance by Wien Series Bridge C 1 = Capacitor whose capacitance is to be measured, R 1 = A series resistance representing the loss in the capacitor C 1 , C 4 = A standard capacitance with series resistance of R 4 , R 2 and R 3 = Non-inductive resistances. $$(R_1 +\\frac{1}{(jωC_1)}) * R_3 = (R_4 + \\frac{1}{ (jωC_4)}) * R_2 ..........(1)$$ $$R_1R_3+\\frac{R_3}{jωC_1}=R_2R_4+\\frac{R_2}{jωC_4} ..........(2)$$ Equating the real and imaginary terms, $$R_1R_3=R_2R_4$$ $$R_1=\\frac{R_2R_4}{R_3}$$ and , $$ \\frac{R3}{jωC1}= \\frac{R2}{jωC4} $$ $$C_1=\\frac{C_4R_3}{R_2}$$ If the bridge in Fig.1 is used to measure capacitance , it may be written as $$C_1=\\frac{C_4R_3}{R_2}..........(3)$$ $$R_1=\\frac{R_2R_4}{R_3}..........(4)$$ The dissipation factor of capacitance C1 is defined as, $$D_1=ωC_1R_1..........(5)$$ While in measurement of capacitance C 1 , R 1 is not a separate unit but represents the equivalent series resistance of the capacitor and thus can be determined in terms of the elements of the bridge.",
       "procedure": [
         "Fig.1 Circuit digram of experimental set-up for Wien Series Capacitance measurement Bridge"
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/wien-series-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Capacitance by Wien Series Bridge To determine the capacitance of an unknown capacitor.",
-      "downloadedAt": "2026-12-12T16:15:02.030Z"
+      "downloadedAt": "2026-12-12T21:26:16.369Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__22",
@@ -395,7 +400,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/de-sauty-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Capacitance by De Sauty's Modified Bridge In this bridge, a capacitance is measured with a standard variable capacitance.",
-      "downloadedAt": "2026-12-12T16:15:00.164Z"
+      "downloadedAt": "2026-12-12T21:26:16.017Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__23",
@@ -410,7 +415,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/owen-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance by Owen Bridge To determine the self-inductance of an unknown coil.",
-      "downloadedAt": "2026-12-12T16:15:00.096Z"
+      "downloadedAt": "2026-12-12T21:26:18.002Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__24",
@@ -429,7 +434,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/maxwell-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance by Maxwell Bridge To determine the self-inductance of an unknown coil.",
-      "downloadedAt": "2026-12-12T16:15:00.464Z"
+      "downloadedAt": "2026-12-12T21:26:16.135Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__25",
@@ -442,9 +447,9 @@
         "Fig. 1. Circuit digram of experimental set-up for Capacitance measurement by Schering Bridge.",
         "$$ \\omega * C * r \\ Where, \\omega = 2 \\pi f $$"
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/schering-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Capacitance by Schering Bridge To Determine the Capacitance of an unknown Capacitor.",
-      "downloadedAt": "2026-12-12T16:15:02.366Z"
+      "downloadedAt": "2026-12-12T21:26:16.118Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__26",
@@ -453,10 +458,13 @@
       "extractedTitle": "Measurement of Self Inductance accurately by Anderson's Bridge",
       "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance accurately by Anderson's Bridge To accurate self inductance measurement of an unknown coil.",
       "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance accurately by Anderson's Bridge This bridge is a modification of the maxwell's inductive and capacitive bridge. In this method, the self inductance is measured in terms of a standard capacitor. This method is applicable for precise measurement of self inductance over wide range of values. Figure 1 shows the circuit diagram of the bridge for balance conditions. Fig 1: Circuit diagram for Measurement of Self Inductance by Anderson's Bridge L 1 =Self inductance is to be measured. R 1 = Resistance of self inductor. r 1 = Resistance connected in series with self inductor. r,R 2 ,R 3 ,R 4 = Known non inductive resistances. C = Fixed standard capacitor. I 1 = I 3 and I 2 =I C +I 4 $$ I_1R_3 =I_C/(j \\omega C) \\ then I_C=I_1 j \\omega CR_3...(1) $$ Writing the other balance equations, $$ I_1(r_1+R_1+j \\omega L_1) = I_2R_2+rI_C...(2) $$ $$ I_C(r+\\frac{1}{j \\omega C}) = (I_2-I_C)R_4 $$ Substituting the value of I C in equation (2) , we get $$ I_1(r_1+R_1+j \\omega L_1) = I_2R_2+I_1 j \\omega CrR_3 $$ $$ I_1(r_1+R_1+j \\omega L_1-j \\omega CrR_3) = I_2R_2...(3) $$ $$ j \\omega CR_3I_1(r+\\frac{1}{j \\omega C}) = (I_2-I_1j \\omega CR_3)R_4 $$ $$ I_1(j \\omega CrR_3+j \\omega CR_3R_4) = I_2R_4...(4) $$ From equations (3) and (4) , we get by equating real and imaginary parts, $$ R_1 = \\frac{R_2R_3}{R_4-r_1}...(5) $$ $$ L_1 = C \\frac{R_3}{R_4}[r(R_4+R_2)+R_2R_4]...(6) $$ An examination of balance equation reveals that to obtain easy convergence of balance , alternate adjustments of r 1 and r should be done as they appear in only equ. (1) and (2).",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Fig. 1. Circuit digram of experimental set-up for Measurement of Self Inductance by Anderson's Bridge",
+        "$$ \\frac{\\omega L}{r} \\ Where, \\omega=2 \\pi f $$"
+      ],
+      "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/anderson-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement of Self Inductance accurately by Anderson's Bridge To accurate self inductance measurement of an unknown coil.",
-      "downloadedAt": "2026-12-12T16:15:02.415Z"
+      "downloadedAt": "2026-12-12T21:26:16.305Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__27",
@@ -470,7 +478,7 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/megohm-bridge-method/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Measurement Of High Resistance by Megohm Bridge method To determine the High Resistance by Megohm Bridge method.",
-      "downloadedAt": "2026-12-12T16:15:02.559Z"
+      "downloadedAt": "2026-12-12T21:26:16.166Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__28",
@@ -493,14 +501,14 @@
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/robinson-frequency-bridge/simulation/index.html",
       "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory To Study the Wien Robinson's frequency Bridge To Study Wien Robinson's frequency Bridge.",
-      "downloadedAt": "2026-12-12T16:15:01.532Z"
+      "downloadedAt": "2026-12-12T21:26:16.313Z"
     },
     {
       "id": "ee-analog-signals-network-and-measurement-lab__29",
       "name": "Verification of Millman’s Theorem",
       "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-millman-theorem/",
-      "extractedTitle": "Verification of Millman’s Theorem",
-      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Millman's Theorem To Verify Millman's Theorem. This theorem is a combination of Thevenin's and Norton's theorems. When a number of voltage sources (`V 1 `,`V 2 `,...,`V n `) are in parallel having internal resistances (`R 1 `,`R 2 `,...,`R n `) respectively, the arrangement can be replaced by a single equivalent voltage source ` V m ` in series with an equivalent series resistance ` R m ` as given below in Fig.1 and Fig.2. Fig.1 A number of voltage source fading power to a load Fig.2 Equivalent voltage and resistance of the source network followi",
+      "extractedTitle": "Verification of Millman's Theorem",
+      "aim": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Millman's Theorem Aim of the experiment To Verify Millman's Theorem.",
       "theory": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Millman's Theorem To Verify Millman's Theorem. This theorem is a combination of Thevenin's and Norton's theorems. When a number of voltage sources (`V 1 `,`V 2 `,...,`V n `) are in parallel having internal resistances (`R 1 `,`R 2 `,...,`R n `) respectively, the arrangement can be replaced by a single equivalent voltage source ` V m ` in series with an equivalent series resistance ` R m ` as given below in Fig.1 and Fig.2. Fig.1 A number of voltage source fading power to a load Fig.2 Equivalent voltage and resistance of the source network following millman's theorem As per Millman's Theorem , $$V_m = \\frac{(+- V_1G_1 +- V_2G_2 +-.........+- V_nG_n)}{(G_1+G_2+.........+G_n)}$$ where $$G_i = \\frac{1}{R_i}$$, $$i = 1,2,....,n$$ $$R_m = \\frac{1}{G} = \\frac{1}{(G_1+G_2+.........+G_n)}$$ This voltage represents the Millman's equivalent voltage ` V m `. The resistance ` R m ` can be found , as usual , by replacing each voltage source by a short circuit. If there is a load resistance ` R L ` across the terminals A and B , then the load current ` I L ` is given by $$I_L = \\frac{V_m}{(R_m + R_L)}$$",
       "procedure": [
         "Keep all the resistance values between 1 - 10 kΩ.",
@@ -510,8 +518,8 @@
         "Now compute the load current. Applying Millman's theorem."
       ],
       "simulationUrl": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-millman-theorem/simulation/index.html",
-      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Millman's Theorem To Verify Millman's Theorem. This theorem is a combination of Thevenin's and Norton's theorems. When a number of voltage sources (`V 1 `,`V 2 `,...,`V n `) are in parallel having internal resistances (`R 1 `,`R 2 `,...,`R n `) respectively, the arrangement can be replaced by a single equivalent voltage source ` V m ` in series with an equivalent series resistance ` R m ` as given below in Fig.1 and Fig.2. Fig.1 A number of voltage source fading power to a load Fig.2 Equivalent voltage and resistance of the source network followi",
-      "downloadedAt": "2026-12-12T16:15:02.661Z"
+      "summary": "Electrical Engineering Analog Signals, Network and Measurement Virtual Laboratory Verification of Millman's Theorem Aim of the experiment To Verify Millman's Theorem.",
+      "downloadedAt": "2026-12-12T21:26:16.211Z"
     }
   ]
 }

@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Probability and Random Process Preliminaries Preliminaries Random Variables The aim of this experiment is to introduce students with the basics of random variables. The experiment would begin with an introduction to set theory, basics of probability, which will be useful for other experiments in this lab as well. We will then introduce the definition of random variables and also introduce various associated parameters such as sample space, event, and probability measure. The experiments include construting sigma algebra, inverse image of a function and identifying valid random variables. Constructing ",
-      "downloadedAt": "2026-12-12T07:56:34.261Z"
+      "downloadedAt": "2026-12-12T21:19:39.743Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Probability and Random Process Part 2 Modelling RV Part 2 Modelling RV Discrete and Continuous Random Variables The aim of this experiment is to comprehensively study and analyze the properties and behaviors of both discrete and continuous random variables. We aim to explore their respective probability distributions, cumulative distribution functions (CDFs), and expected values. The experiments include: Visualizing Cumulative Distribution Function (CDF) Properties of CDF Probability Distribution and Mass Functions (PDF and PMF) Modelling of various RV",
-      "downloadedAt": "2026-12-12T07:56:33.910Z"
+      "downloadedAt": "2026-12-12T21:26:06.091Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Probability and Random Process Functions of a Random Variable The goal of this experiment is to explore and understand the characteristics and behavior of functions of random variables. Specifically, the experiment aims to: Determine the Range and PMF of Transformed Variables: Utilize the Law of the Unconscious Statistician (LOTUS): Analyze Transformations of Two Random Variables:",
-      "downloadedAt": "2026-12-12T07:56:33.922Z"
+      "downloadedAt": "2026-12-12T21:19:36.171Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__4",
@@ -98,9 +98,9 @@
         "Observe how changing the mean vector repositions the entire distribution, while adjusting the covariance matrix values changes its shape, spread, and orientation.",
         "Any input errors or parameter observations will be displayed in the \"Observations\" section."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://prp-iiith.vlabs.ac.in/exp/gaussian-random-vectors/simulation/index.html",
       "summary": "Electronics and Communication Engineering Probability and Random Process Gaussian Random Vectors The aim of the experiment is to explore and understand 1D and 2D Gaussian Random Variables and learn some of their important properties. Specifically, the experiment aims to help understand: The meaning of mean and variance of Gaussian RVs visually The statistical properties of a Gaussian RV",
-      "downloadedAt": "2026-12-12T07:56:34.257Z"
+      "downloadedAt": "2026-12-12T21:26:04.649Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__5",
@@ -121,9 +121,9 @@
         "The red line shows the theoretical mean (µ) and the blue plot shows the sample mean.",
         "Watch how the sample mean converges to µ as n increases"
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://prp-iiith.vlabs.ac.in/exp/convergence-of-random-variables/simulation/index.html",
       "summary": "Electronics and Communication Engineering Probability and Random Process Convergence of Random Variables This experiment introduces students to the concept of convergence of sequences of random variables . Using intuitive explanations, mathematical definitions, and visual animations, the experiment illustrates how random variables evolve with increasing index or sample size and under what conditions they converge. The Experiments include: Visualization of different forms of Convergence Demonstration of Weak Law of Large Numbers (WLLN)",
-      "downloadedAt": "2026-12-12T07:56:34.061Z"
+      "downloadedAt": "2026-12-12T21:26:04.919Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__6",
@@ -146,14 +146,14 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Probability and Random Process Central Limit Theorem The experiment aims to provide the user an introduction to the Central Limit Theorem, its proof and how widely this theorem is applicable in real-life scenarios. More specifically, the experiment aims to: Illustrate the Central Limit Theorem Show the Application of the Central Limit Theorem in real world scenario",
-      "downloadedAt": "2026-12-12T07:56:35.612Z"
+      "downloadedAt": "2026-12-12T21:26:06.118Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__7",
       "name": "Poisson Process",
       "url": "https://prp-iiith.vlabs.ac.in/exp/poisson-process/",
       "extractedTitle": "Poisson Process",
-      "aim": "Electronics and Communication Engineering Probability and Random Process Poisson Process The Poisson distribution arises naturally as a limit of the binomial distribution when the number of trials becomes large and the success probability becomes small, such that the expected number of successes remains constant. This is a key idea in stochastic processes and models real-world arrivald such as radioactive decay, call arrivals, and queue arrivals. Let X n ∼ Bin ( n , p ) X_n \\sim \\text{Bin}(n, p) X n ​ ∼ Bin ( n , p ) denote a binomial random variable, where: n n n is the number of independent Bernoulli trials. p p p is the probability of succ",
+      "aim": "Electronics and Communication Engineering Probability and Random Process Poisson Process The aim of this experiment is to provide students with a comprehensive understanding of the Poisson random process , a fundamental stochastic process widely used in modeling random events occurring over time or space. Through this experiment, students will: Visualize the emergence of Poisson Process form Bernoulli Process Analysis of Posisson Process and properties from real world phenomenon. Analysis of Inter-Arrival Times.",
       "theory": "Electronics and Communication Engineering Probability and Random Process Poisson Process The Poisson distribution arises naturally as a limit of the binomial distribution when the number of trials becomes large and the success probability becomes small, such that the expected number of successes remains constant. This is a key idea in stochastic processes and models real-world arrivald such as radioactive decay, call arrivals, and queue arrivals. Let X n ∼ Bin ( n , p ) X_n \\sim \\text{Bin}(n, p) X n ​ ∼ Bin ( n , p ) denote a binomial random variable, where: n n n is the number of independent Bernoulli trials. p p p is the probability of success. λ = n p \\lambda = np λ = n p is the expected number of successes. We are interested in the behavior of X n X_n X n ​ as n → ∞ n \\to \\infty n → ∞ , such that λ = n p \\lambda = np λ = n p is held constant. Let X n ∼ Bin ( n , λ / n ) X_n \\sim \\text{Bin}(n, \\lambda/n) X n ​ ∼ Bin ( n , λ / n ) . Then: lim ⁡ n → ∞ P ( X n = k ) = e − λ λ k k ! , for all k ∈ { 0 , 1 , 2 , . . . . } . \\begin{equation} \\lim_{n \\to \\infty} \\mathbb{P}(X_n = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}, \\quad \\text{for all } k \\in \\{0,1,2,....\\}. \\end{equation} n → ∞ lim ​ P ( X n ​ = k ) = k ! e − λ λ k ​ , for all k ∈ { 0 , 1 , 2 , .... } . ​ ​ P ( X n = k ) = ( n k ) ( λ n ) k ( 1 − λ n ) n − k = n ( n − 1 ) … ( n − k + 1 ) k ! ⋅ ( λ k n k ) ⋅ ( 1 − λ n ) n ⋅ ( 1 − λ n ) − k . \\begin{equation} \\begin{aligned} \\mathbb{P}(X_n = k) &= \\binom{n}{k} \\left(\\frac{\\lambda}{n}\\right)^k \\left(1 - \\frac{\\lambda}{n}\\right)^{n - k} \\\\ &= \\frac{n(n-1)\\dots(n-k+1)}{k!} \\cdot \\left(\\frac{\\lambda^k}{n^k}\\right) \\cdot \\left(1 - \\frac{\\lambda}{n}\\right)^n \\cdot \\left(1 -",
       "procedure": [
         "Start with a small value of ( n ) — the distribution should resemble a Bernoulli/Binomial behavior.",
@@ -169,9 +169,9 @@
         "Set a rate (λ) using the slider, the inter arrival time you want to map and press Start .",
         "Observe the Distribution Analysis chart : As events are recorded, watch the blue histogram of sampled inter-arrival times take the shape of the theoretical orange curve (the Exponential PDF)."
       ],
-      "simulationUrl": "",
-      "summary": "Electronics and Communication Engineering Probability and Random Process Poisson Process The Poisson distribution arises naturally as a limit of the binomial distribution when the number of trials becomes large and the success probability becomes small, such that the expected number of successes remains constant. This is a key idea in stochastic processes and models real-world arrivald such as radioactive decay, call arrivals, and queue arrivals. Let X n ∼ Bin ( n , p ) X_n \\sim \\text{Bin}(n, p) X n ​ ∼ Bin ( n , p ) denote a binomial random variable, where: n n n is the number of independent Bernoulli trials. p p p is the probability of succ",
-      "downloadedAt": "2026-12-12T07:56:35.967Z"
+      "simulationUrl": "https://prp-iiith.vlabs.ac.in/exp/poisson-process/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Probability and Random Process Poisson Process The aim of this experiment is to provide students with a comprehensive understanding of the Poisson random process , a fundamental stochastic process widely used in modeling random events occurring over time or space. Through this experiment, students will: Visualize the emergence of Poisson Process form Bernoulli Process Analysis of Posisson Process and properties from real world phenomenon. Analysis of Inter-Arrival Times.",
+      "downloadedAt": "2026-12-12T21:26:03.204Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__8",
@@ -180,23 +180,10 @@
       "extractedTitle": "Autocorrelation and Power Spectral Density",
       "aim": "Electronics and Communication Engineering Probability and Random Process Autocorrelation and Power Spectral Density To help students develop an intuitive understanding of Wide-Sense Stationary (WSS) random processes through the visualization of their Autocorrelation functions and Power Spectral Densities (PSD) . This experiment highlights the relationship between time-domain and frequency-domain representations of second-order statistics in random processes. Through the simulations we aim that students will learn to: Distinguish between stationary and wide-sense stationary random processes. Visualize the autocorrelation function as a function of time-lag (τ) in WSS processes. Demonstrate how the power spectral density is obtained as the Fourier Transform of the autocorrelation function.",
       "theory": "Electronics and Communication Engineering Probability and Random Process Autocorrelation and Power Spectral Density The Autocorrelation Function (ACF) , denoted R X ( τ ) R_X(\\tau) R X ​ ( τ ) quantifies how a random process X ( t ) X(t) X ( t ) correlates with a time-shifted version of itself: R X ( τ ) = E [ X ( t ) X ( t + τ ) ] \\begin{equation} R_X(\\tau) = \\mathbb{E}[X(t) \\, X(t + \\tau)] \\end{equation} R X ​ ( τ ) = E [ X ( t ) X ( t + τ )] ​ ​ If the process has a non-zero mean μ X = E [ X ( t ) ] \\mu_X = \\mathbb{E}[X(t)] μ X ​ = E [ X ( t )] , then: C X ( τ ) = E [ ( X ( t ) − μ X ) ( X ( t + τ ) − μ X ) ] = R X ( τ ) − μ X 2 \\begin{equation} C_X(\\tau) = \\mathbb{E}[(X(t) - \\mu_X)(X(t + \\tau) - \\mu_X)] = R_X(\\tau) - \\mu_X^2 \\end{equation} C X ​ ( τ ) = E [( X ( t ) − μ X ​ ) ( X ( t + τ ) − μ X ​ )] = R X ​ ( τ ) − μ X 2 ​ ​ ​ 1 Key Properties of a Valid ACF (for a real-valued WSS process): Maximum at Zero Lag: ∣ R X ( τ ) ∣ ≤ R X ( 0 ) \\begin{equation} |R_X(\\tau)| \\le R_X(0) \\end{equation} ∣ R X ​ ( τ ) ∣ ≤ R X ​ ( 0 ) ​ ​ Even Symmetry: R X ( τ ) = R X ( − τ ) \\begin{equation} R_X(\\tau) = R_X(-\\tau) \\end{equation} R X ​ ( τ ) = R X ​ ( − τ ) ​ ​ Non-Negative Power Spectrum: S X ( f ) ≥ 0 ∀ f \\begin{equation} S_X(f) \\ge 0 \\quad \\forall f \\end{equation} S X ​ ( f ) ≥ 0 ∀ f ​ ​ 2 Power Spectral Density (PSD) The Power Spectral Density (PSD) describes how the power of a random process is distributed over frequency. S X ( f ) = ∫ − ∞ ∞ R X ( τ ) e − j 2 π f τ d τ \\begin{equation} S_X(f) = \\int_{-\\infty}^{\\infty} R_X(\\tau) e^{-j 2\\pi f \\tau} \\, d\\tau \\end{equation} S X ​ ( f ) = ∫ − ∞ ∞ ​ R X ​ ( τ ) e − j 2 π f τ d τ ​ ​ Inverse relation: R X ( τ ) = ∫ − ∞ ∞ S X ( f )",
-      "procedure": [
-        "Press the \"Generate New Problem\" button to begin. This will display four different graphs.",
-        "Carefully analyze each of the four functions. Check if they satisfy the required properties of an ACF: Is the function symmetric about the y-axis (τ=0)?",
-        "Does the function have its maximum absolute value at the origin (τ=0)?",
-        "Click on the single graph that you believe represents a valid ACF.",
-        "The Observations panel will provide immediate feedback. If you are correct, it will confirm your choice.",
-        "If you are incorrect, it will explain why your selection was invalid and highlight the correct graph, explaining why it satisfies the ACF properties.",
-        "Press \"Generate New Problem\" to try again with a new set of functions.",
-        "Select a \"Mystery Process\" from the buttons at the top to load a problem.",
-        "The panel will display the mathematical equation for the random process X(t) or X[n] , along with definitions for all its variables (e.g., constants, random variables).",
-        "Analyze the equation and the properties of its components to determine the process's stationarity. Does the mean depend on time?",
-        "Does the autocorrelation depend on absolute time or only the time lag?",
-        "Are the underlying random variables Independent and Identically Distributed (IID)?"
-      ],
+      "procedure": [],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Probability and Random Process Autocorrelation and Power Spectral Density To help students develop an intuitive understanding of Wide-Sense Stationary (WSS) random processes through the visualization of their Autocorrelation functions and Power Spectral Densities (PSD) . This experiment highlights the relationship between time-domain and frequency-domain representations of second-order statistics in random processes. Through the simulations we aim that students will learn to: Distinguish between stationary and wide-sense stationary random processes. Visualize the autocorrelation function as a function",
-      "downloadedAt": "2026-12-12T07:56:34.263Z"
+      "downloadedAt": "2026-12-12T21:26:05.745Z"
     },
     {
       "id": "ece-probability-and-random-processes-virtual-lab-new__9",
@@ -219,9 +206,9 @@
         "Also observe the noise signal varriations with the filter strength.",
         "Navigate to the Sub Experiment - 3 tab."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://prp-iiith.vlabs.ac.in/exp/additive-white-gaussian-noise/simulation/index.html",
       "summary": "Electronics and Communication Engineering Probability and Random Process Additive White Gaussian Noise This experiment will introduce students to Additive White Gaussian Noise (AWGN). This involves the explanation using animation why the thermal noise generated as a result of the thermal agitation of the electrons inside an electrical conductor at non-zero temperatures. This experiment is divided into three parts - Thermal noise is additive white Gaussian Autocorrelation and power spectral density of AWGN Additive nature of the noise",
-      "downloadedAt": "2026-12-12T07:56:34.607Z"
+      "downloadedAt": "2026-12-12T21:26:04.865Z"
     }
   ]
 }

@@ -18,7 +18,7 @@
       ],
       "simulationUrl": "https://he-coep.vlabs.ac.in/exp/various-arithmetic-circuits/simulation/index.html",
       "summary": "Electronics and Communication Engineering Hybrid Electronics Lab Design and Implementation of Different Arithmetic Circuits Aim : Implementation of Arithmetic circuits Pre-Requisites Knowledge of number system NI LabVIEW tool To understand the arithmetic and logical operations. To understand architecture of ALU.",
-      "downloadedAt": "2026-12-12T07:56:33.291Z"
+      "downloadedAt": "2026-12-12T21:26:04.613Z"
     },
     {
       "id": "ece-hybrid-electronics-lab__2",
@@ -34,7 +34,7 @@
       ],
       "simulationUrl": "https://he-coep.vlabs.ac.in/exp/various-code-converters/simulation/index.html",
       "summary": "Electronics and Communication Engineering Hybrid Electronics Lab Design and Simulate Various Code Converters Aim: To Design and Simulate binary to gray, gray to binary, BCD to Excess 3, Excess 3 to BCD code converters. Pre-Requisites Knowledge of number system NI LabVIEW tool Objective To understand different codes. To understand different codes. To simulate various code converters. To understand the importance of code converters in real life applications.",
-      "downloadedAt": "2026-12-12T07:56:33.521Z"
+      "downloadedAt": "2026-12-12T21:26:01.575Z"
     },
     {
       "id": "ece-hybrid-electronics-lab__3",
@@ -42,7 +42,7 @@
       "url": "https://he-coep.vlabs.ac.in/exp/shift-registers/",
       "extractedTitle": "Design and Simulation of Various Counters and Shift Registers",
       "aim": "Electronics and Communication Engineering Hybrid Electronics Lab Design and Simulation of Various Counters and Shift Registers To design and simulate 4 bit binary counter, BCD counter, Johnson counter, ring counter and Universal shift register Pre-Requisites Knowledge of number system NI LabVIEW tool To study of different counters To design various counters using gates and flip-flop To simulate various counters and shift registers To understand various applications of counter and shift register",
-      "theory": "Electronics and Communication Engineering Hybrid Electronics Lab Design and Simulation of Various Counters and Shift Registers Counter is the most useful and versatile subsystem of digital branch. Counter is going to count number of clock pulses applied to it. Maximum count that binary counter can count is 2n- 1. Clock pulses occur at regular time interval, so that counter can be used to measure time or frequency. Digital counters are integrated circuits (ICs) that count events in computers and other digital systems. Because they must remember past states, digital counters include memory. Generally, digital counters consist of bistable devices or bistable multi vibrators called flip-flops. The number of flip-flops and the way in which they are connected determines the number of states and the sequence of states that digital counters complete in each full cycle. Counters can be subdivided into 2 groups: Asynchronous Counters Synchronous Counters The way in which devices are clocked determines whether digital counters are categorized as synchronous or asynchronous. In synchronous devices (such as synchronous BCD counters and synchronous decade counters), one clock triggers all of the flip-flops simultaneously. With asynchronous devices, often called asynchronous ripple counters an external clock pulse triggers only the first first-flop. Each successive flip-flop is then clocked by one of the outputs (Q or Q') of the previous flip-flop. Digital counters are configured as UP (counting in increasing sequence), DOWN (counting in decreasing sequence) or Bidirectional (UP / DOWN). Synchronous / Asynchronous counter can be subdivided into following subgroups: Sequential Counters:",
+      "theory": "",
       "procedure": [
         "Select appropriate counter and shift register from the tab menu.",
         "Select and set appropriate clock period and understand its significance.",
@@ -50,9 +50,9 @@
         "Repeat the procedure and observe the counter outputs.",
         "Repeat the procedure for universal register."
       ],
-      "simulationUrl": "https://he-coep.vlabs.ac.in/exp/shift-registers/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Hybrid Electronics Lab Design and Simulation of Various Counters and Shift Registers To design and simulate 4 bit binary counter, BCD counter, Johnson counter, ring counter and Universal shift register Pre-Requisites Knowledge of number system NI LabVIEW tool To study of different counters To design various counters using gates and flip-flop To simulate various counters and shift registers To understand various applications of counter and shift register",
-      "downloadedAt": "2026-12-12T07:56:33.079Z"
+      "downloadedAt": "2026-12-12T21:19:40.767Z"
     },
     {
       "id": "ece-hybrid-electronics-lab__4",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://he-coep.vlabs.ac.in/exp/arithmetic-logic-unit/simulation/index.html",
       "summary": "Electronics and Communication Engineering Hybrid Electronics Lab Design and Simulation of Arithmetic Logic Unit To Study Arithmatic Logic Unit Pre-Requisites Basic Boolean Theory.",
-      "downloadedAt": "2026-12-12T07:56:33.141Z"
+      "downloadedAt": "2026-12-12T21:26:01.996Z"
     },
     {
       "id": "ece-hybrid-electronics-lab__5",
@@ -89,7 +89,7 @@
       ],
       "simulationUrl": "https://he-coep.vlabs.ac.in/exp/decoders-encodersmultiplexer-demultiplexer/simulation/index.html",
       "summary": "Electronics and Communication Engineering Hybrid Electronics Lab Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer To study decoders, encoders, multiplexer and demultiplexer Pre-Requisites Knowledge of number system NI LabVIEW tool Implement and simulate decoder and encoder Implement and Simulate multiplexer and demultiplexer",
-      "downloadedAt": "2026-12-12T07:56:33.334Z"
+      "downloadedAt": "2026-12-12T21:26:01.388Z"
     },
     {
       "id": "ece-hybrid-electronics-lab__6",
@@ -112,7 +112,7 @@
       ],
       "simulationUrl": "https://he-coep.vlabs.ac.in/exp/digital-analog-converter/simulation/index.html",
       "summary": "Electronics and Communication Engineering Hybrid Electronics Lab Design and simulate analog to digital converter and digital to analog converter Simulate analog to digital converter and digital to analog converter Pre-Requisites Knowledge of number system NI LabVIEW tool Understand A/D and D/A converter Simulate A/D and D/a converter",
-      "downloadedAt": "2026-12-12T07:56:33.102Z"
+      "downloadedAt": "2026-12-12T21:26:01.600Z"
     },
     {
       "id": "ece-hybrid-electronics-lab__7",
@@ -130,7 +130,7 @@
       ],
       "simulationUrl": "https://he-coep.vlabs.ac.in/exp/monostable-astable-oscillator/simulation/index.html",
       "summary": "Electronics and Communication Engineering Hybrid Electronics Lab Implementation of monostable and astable oscillator using IC 555 Implementation of monostable and astable oscillator using IC 555 Implementation of astable multivibrator using IC 555 Implementation of monostable multivibrator using IC 555",
-      "downloadedAt": "2026-12-12T07:56:33.583Z"
+      "downloadedAt": "2026-12-12T21:26:02.182Z"
     }
   ]
 }

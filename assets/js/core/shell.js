@@ -223,12 +223,13 @@
             </ul>
           </div>
           <div>
-            <h4 class="footer-head">Ecosystem</h4>
+            <h4 class="footer-head">Ecosystem &amp; Mirrors</h4>
             <ul class="footer-links">
+              <li><a href="offline-mirror/iitb/index.html">IITB VLab Clone (Offline)</a></li>
+              <li><a href="offline-mirror/iitb/discipline.html">IITB Directory Table Clone</a></li>
+              <li><a href="offline-mirror/iitb/beta_labs.html">IITB Beta Labs Table</a></li>
               <li><a href="https://github.com/virtual-labs" target="_blank" rel="noopener">MoE Virtual Labs GitHub</a></li>
               <li><a href="https://iitb.vlabs.co.in/" target="_blank" rel="noopener">IIT Bombay Virtual Labs</a></li>
-              <li><a href="https://iitb.vlabs.co.in/outreachportal/" target="_blank" rel="noopener">IITB Outreach Portal</a></li>
-              <li><a href="https://vlabsdev.in/" target="_blank" rel="noopener">VLabsDev Portal</a></li>
               <li><a href="https://zcoer.in/" target="_blank" rel="noopener">ZCOER Official Website</a></li>
             </ul>
           </div>
@@ -359,7 +360,7 @@
     input.addEventListener('input', () => renderResults(input.value));
 
     document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (modal.classList.contains('open')) closeModal(); else openModal();
       } else if (e.key === 'Escape' && modal.classList.contains('open')) {

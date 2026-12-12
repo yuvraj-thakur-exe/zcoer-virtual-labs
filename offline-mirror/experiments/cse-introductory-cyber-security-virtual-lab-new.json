@@ -19,7 +19,7 @@
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/md5-data-transformation/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab Data transformation within the MD5 hashing algorithm The primary aim of this exercise is to provide a hands-on understanding of how the MD5 hashing algorithm processes input data to generate a unique hash value. This experiment will help in grasping the concept of cryptographic hashing, including how small changes in input data lead to significantly different hash outputs.",
-      "downloadedAt": "2026-12-12T16:14:56.777Z"
+      "downloadedAt": "2026-12-12T21:26:12.496Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__2",
@@ -44,14 +44,14 @@
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/cryptographic-hash-properties/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab Cryptographic Hash Function Properties The primary aim of this exercise is to provide students with a hands-on experience of message hashing and to showcase the important qualities of hash functions in ensuring data security and integrity.",
-      "downloadedAt": "2026-12-12T16:14:56.418Z"
+      "downloadedAt": "2026-12-12T21:26:12.911Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__3",
       "name": "Exploring Buffer Overflow Vulnerabilities and Exploits",
       "url": "https://ics-amrt.vlabs.ac.in/exp/buffer-overflow-vulnerabilities/",
-      "extractedTitle": "Exploring Buffer Overflow Vulnerabilities and Exploits",
-      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits Buffer overflow is a common security vulnerability that occurs when more data is written to a buffer than it can hold. A buffer is a contiguous block of memory that is allocated to store data temporarily, such as a string of text or an array of integers. When a program writes data beyond the bounds of a buffer, it can overwrite adjacent memory locations, leading to unpredictable behavior. This vulnerability is particularly prevalent in languages like C and C++, where memory management is manual, and there are no built-in safeguards to",
+      "extractedTitle": "Buffer Overflow Vulnerabilities and Exploits",
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits The primary aim of this exercise is to provide students with hands-on experience in understanding buffer overflow vulnerabilities, their impact, and the importance of secure coding practices. Additionally, this experiment will help students learn how to implement preventive measures to mitigate buffer overflow risks effectively.",
       "theory": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits Buffer overflow is a common security vulnerability that occurs when more data is written to a buffer than it can hold. A buffer is a contiguous block of memory that is allocated to store data temporarily, such as a string of text or an array of integers. When a program writes data beyond the bounds of a buffer, it can overwrite adjacent memory locations, leading to unpredictable behavior. This vulnerability is particularly prevalent in languages like C and C++, where memory management is manual, and there are no built-in safeguards to prevent overwriting memory. Key Concepts of Buffer Overflow Memory Management: In programming languages like C and C++, memory management is handled manually. This means developers must allocate and deallocate memory as needed. If they allocate a buffer but don't ensure that the data written to it fits within its boundaries, a buffer overflow can occur. Stack: Buffers often reside in the stack, a memory region used for local variables and function call management. Stack-based buffer overflows are the most common because local variables are stored contiguously. When a buffer overflows, it can overwrite adjacent memory in the stack frame, including critical elements like return addresses and function pointers, leading to unpredictable behavior or exploitation. How Buffer Overflow Happens? Lack of Bounds Checking: Many standard C library functions, such as strcpy, gets, and scanf, do not check the size of the destination buffer. For instance, if a program uses strcpy to copy a 20-character string into a 10-character buffer, the extra",
       "procedure": [
         "Read the instructions and prepare input Enter your text into the input field.",
@@ -68,8 +68,8 @@
         "This time, the buffer should not overflow."
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/buffer-overflow-vulnerabilities/simulation/index.html",
-      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits Buffer overflow is a common security vulnerability that occurs when more data is written to a buffer than it can hold. A buffer is a contiguous block of memory that is allocated to store data temporarily, such as a string of text or an array of integers. When a program writes data beyond the bounds of a buffer, it can overwrite adjacent memory locations, leading to unpredictable behavior. This vulnerability is particularly prevalent in languages like C and C++, where memory management is manual, and there are no built-in safeguards to",
-      "downloadedAt": "2026-12-12T16:14:58.264Z"
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Buffer Overflow Vulnerabilities and Exploits The primary aim of this exercise is to provide students with hands-on experience in understanding buffer overflow vulnerabilities, their impact, and the importance of secure coding practices. Additionally, this experiment will help students learn how to implement preventive measures to mitigate buffer overflow risks effectively.",
+      "downloadedAt": "2026-12-12T21:26:12.596Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__4",
@@ -88,7 +88,7 @@
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/format-string-vulnerabilities/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab Format String Vulnerabilities Experiment to understand how format string vulnerabilities are caused and how they can be exploited",
-      "downloadedAt": "2026-12-12T16:14:56.696Z"
+      "downloadedAt": "2026-12-12T21:26:12.961Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__5",
@@ -100,7 +100,7 @@
       "procedure": [],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/sql-injection-vulnerabilities/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab SQL injection vulnerabilities The primary aim of this exercise is to familiarize students with SQL injection attacks, their consequences. Students will learn to recognize vulnerable SQL queries and understand how attackers exploit these weaknesses.",
-      "downloadedAt": "2026-12-12T16:14:56.490Z"
+      "downloadedAt": "2026-12-12T21:26:12.751Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__6",
@@ -123,7 +123,7 @@
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/cross-site-scripting-vulnerabilities/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab Cross-Site Scripting Vulnerabilities To understand how Stored Cross-Site Scripting (XSS) vulnerabilities occur by simulating an attack where a malicious script is injected into a blog. This experiment demonstrates how the script affects other users and highlights essential prevention techniques to secure web applications.",
-      "downloadedAt": "2026-12-12T16:14:58.032Z"
+      "downloadedAt": "2026-12-12T21:26:13.102Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__7",
@@ -141,14 +141,14 @@
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/os-command-injection/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab OS command injection To understand how OS Command Injection vulnerabilities occur and how to mitigate them. This involves exploring how malicious users can inject arbitrary commands into a system and execute them with unintended privileges.",
-      "downloadedAt": "2026-12-12T16:14:56.659Z"
+      "downloadedAt": "2026-12-12T21:26:13.106Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__8",
       "name": "Broken Authentication Via Cookie Manipulation",
       "url": "https://ics-amrt.vlabs.ac.in/exp/broken-authentication-cookie-manipulation/",
       "extractedTitle": "Broken Authentication Via Cookie Manipulation",
-      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation Overview of Broken Authentication Broken Authentication occurs when an application fails to correctly implement authentication or session management. This can allow attackers to bypass login mechanisms, hijack sessions, or gain access to sensitive accounts or functionality (like administrative dashboards). Common causes include: Weak or guessable passwords Exposed session IDs Reuse of credentials across multiple accounts Poorly implemented login mechanisms (e.g., no rate limiting) Key Concepts Session Management Refers to how applica",
+      "aim": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation To understand how Broken Authentication via Cookie Manipulation works and how it can lead to unauthorized access. This experiment demonstrates how modifying session cookies can allow a user to escalate privileges. Users will learn how to identify and exploit such vulnerabilities.",
       "theory": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation Overview of Broken Authentication Broken Authentication occurs when an application fails to correctly implement authentication or session management. This can allow attackers to bypass login mechanisms, hijack sessions, or gain access to sensitive accounts or functionality (like administrative dashboards). Common causes include: Weak or guessable passwords Exposed session IDs Reuse of credentials across multiple accounts Poorly implemented login mechanisms (e.g., no rate limiting) Key Concepts Session Management Refers to how applications handle user sessions after a successful login. Proper session management ensures that session IDs are unique, randomly generated, expire after inactivity, and are protected from interception or tampering. Example of poor session management: using predictable session IDs like user123 or session1 . Authentication The process of verifying a user’s identity. Methods include passwords, multi-factor authentication (MFA), and biometric verification. Weak authentication mechanisms make it easier for attackers to impersonate legitimate users. Authorization Determines what resources a user can access once authenticated. Broken authorization can allow normal users to perform administrative actions or access confidential data. Cookie-Based Authentication Cookies are commonly used to manage user sessions in web applications. When a user logs in: The server creates a session and generates a unique session ID . The session ID is stored in a cookie on the client-side. Every time the client makes a request, the cookie is sent to the server to",
       "procedure": [
         "Log in with any username and password using the form .",
@@ -163,8 +163,8 @@
         "Click \"Update Cookie\" to overwrite your session with the modified Base64-encoded value, effectively changing your user privileges."
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/broken-authentication-cookie-manipulation/simulation/index.html",
-      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation Overview of Broken Authentication Broken Authentication occurs when an application fails to correctly implement authentication or session management. This can allow attackers to bypass login mechanisms, hijack sessions, or gain access to sensitive accounts or functionality (like administrative dashboards). Common causes include: Weak or guessable passwords Exposed session IDs Reuse of credentials across multiple accounts Poorly implemented login mechanisms (e.g., no rate limiting) Key Concepts Session Management Refers to how applica",
-      "downloadedAt": "2026-12-12T16:14:58.273Z"
+      "summary": "Computer Science and Engineering Introductory Cyber Security Lab Broken Authentication Via Cookie Manipulation To understand how Broken Authentication via Cookie Manipulation works and how it can lead to unauthorized access. This experiment demonstrates how modifying session cookies can allow a user to escalate privileges. Users will learn how to identify and exploit such vulnerabilities.",
+      "downloadedAt": "2026-12-12T21:26:12.599Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__9",
@@ -180,9 +180,9 @@
         "Step 4: Read the instructions, copy the given command, paste it into the terminal, and run it.",
         "Step 5: Observe the results from the previous step."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/identify-libraries-network-malicious-binaries/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab Identifying Libraries and Network Connections in Malicious Binaries To understand how to analyze a binary by identifying libraries and network connections, particularly through examining the Import Table, and to identify potentially malicious behavior. This involves examining the imported functions and libraries to detect suspicious patterns or APIs commonly associated with malware, enhancing our ability to assess the binary's intent and potential security risks.",
-      "downloadedAt": "2026-12-12T16:14:58.363Z"
+      "downloadedAt": "2026-12-12T21:26:12.404Z"
     },
     {
       "id": "cse-introductory-cyber-security-virtual-lab-new__10",
@@ -202,7 +202,7 @@
       ],
       "simulationUrl": "https://ics-amrt.vlabs.ac.in/exp/malicious-traffic-detection-log-analysis/simulation/index.html",
       "summary": "Computer Science and Engineering Introductory Cyber Security Lab Malicious Traffic Detection via Log Analysis The aim of this experiment is to analyze and detect malicious network traffic by examining network logs for potential security threats. Users will gain hands-on experience in identifying and differentiating between normal and malicious activity, with a specific focus on detecting SSH brute force attacks hidden within regular traffic and take appropriate measures to investigate and respond to security threats effectively.",
-      "downloadedAt": "2026-12-12T16:14:56.518Z"
+      "downloadedAt": "2026-12-12T21:26:14.182Z"
     }
   ]
 }

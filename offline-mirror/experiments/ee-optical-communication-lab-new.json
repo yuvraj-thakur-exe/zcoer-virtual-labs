@@ -10,10 +10,15 @@
       "extractedTitle": "Characterisation of LED.",
       "aim": "Electrical Engineering Optical Communication Characterisation of LED. To study the Characteristics of LED and Plot the graph of V-I characteristics of LED in Forward Bias Condition.",
       "theory": "Electrical Engineering Optical Communication Characterisation of LED. Introduction A Light Emitting Diode (LED) is a semiconductor diode that emits light when an electric current is applied in forward direction of the device as in simple LED circuit. The effect is a form of electroluminescence where incoherent and narrow-spectrum light is emitted from the p-n junction. For optical communication systems requiring bit rates less than approximately 100-200 Mb/s together with multimode fiber-coupled optical power in tens of microwatts, semiconductor light-emitting diodes (LEDs) are usually the best light source choice. LEDs require less complex drive circuitry than laser diodes since no thermal or optical stabilization circuits are needed and they can be fabricated less expensively with higher yields. To be useful in fiber transmission applications and LED must have a high radiance output, a fast emission response time and high quantum efficiency. To achieve a high radiance and a high quantum efficiency, the LED structure must provide a means of confining the charge carriers and the stimulated optical emission to the active region of the pn junction where radiative recombination takes place. The two basic LED configurations being used for fiber optics are surface emitters and edge emitters. Figure 1: Light Emitting Diodes I-V Characteristics Figure 2: Set up for Characterisation of LED",
-      "procedure": [],
+      "procedure": [
+        "Connect the circuit as shown in the figure 1 using LED.",
+        "Apply the supply voltage from DC regulated power supply (V in ) from 0V to 10V.",
+        "Tabulate the readings by measuring the the voltage (V f ) across the diode and current (I f ) through the diode for diffrent steps of applied voltage (V in ).",
+        "Plot a graph between the voltage across the diode (V f ) and current passing through the diode (I f )."
+      ],
       "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/characterization-led/simulation/index.html",
       "summary": "Electrical Engineering Optical Communication Characterisation of LED. To study the Characteristics of LED and Plot the graph of V-I characteristics of LED in Forward Bias Condition.",
-      "downloadedAt": "2026-12-12T16:15:09.017Z"
+      "downloadedAt": "2026-12-12T21:26:19.841Z"
     },
     {
       "id": "ee-optical-communication-lab-new__2",
@@ -30,9 +35,9 @@
         "Plot the graph P o Vs. log I f .",
         "Determine the slopes prior to lasing and after lasing. Record the laser threshold current."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/characterization-laser-diode/simulation/index.html",
       "summary": "Electrical Engineering Optical Communication Characterisation of LASER Diode. To find the characteristics of Optical Power (P o ) of LASER diode vs LASER diode forward current (I f ).",
-      "downloadedAt": "2026-12-12T16:15:09.187Z"
+      "downloadedAt": "2026-12-12T21:26:19.974Z"
     },
     {
       "id": "ee-optical-communication-lab-new__3",
@@ -51,7 +56,7 @@
       ],
       "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/intensity-modulation/simulation/index.html",
       "summary": "Electrical Engineering Optical Communication Intensity Modulation of Laser Output through an Optical Fiber. To study the AC Characteristics of an Intensity Modulation of Laser and Fiber Optic System.",
-      "downloadedAt": "2026-12-12T16:15:07.348Z"
+      "downloadedAt": "2026-12-12T21:26:20.273Z"
     },
     {
       "id": "ee-optical-communication-lab-new__4",
@@ -76,7 +81,7 @@
       ],
       "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/measurement-digital-optical/simulation/index.html",
       "summary": "Electrical Engineering Optical Communication Measurement of Data Rate for Digital Optical Link. To measure the data rate for digital optical link using Optical Fiber Link.",
-      "downloadedAt": "2026-12-12T16:15:08.319Z"
+      "downloadedAt": "2026-12-12T21:26:19.812Z"
     },
     {
       "id": "ee-optical-communication-lab-new__5",
@@ -94,14 +99,14 @@
       ],
       "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/measurement-numerical-aperture/simulation/index.html",
       "summary": "Electrical Engineering Optical Communication Measurement of Numerical Aperture. To determine the Numerical Aperture (NA) of the optical fibers available.",
-      "downloadedAt": "2026-12-12T16:15:09.020Z"
+      "downloadedAt": "2026-12-12T21:26:19.786Z"
     },
     {
       "id": "ee-optical-communication-lab-new__6",
       "name": "Measurement of losses in plastic fiber",
       "url": "https://oc-iitr.vlabs.ac.in/exp/measurement-losses-plastic-fiber/",
-      "extractedTitle": "Measurement of losses in plastic fiber",
-      "aim": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Introduction Attenuation is the loss of optical power as a result of absorption, scattering, bending, and other loss mechanisms as the light travels through the fiber. The total attenuation is a function of the wavelength λ of the light. The total attenuation A between two arbitrary points X and Y on the fiber is A(dB) = 10 log10 (Px/Py). Px is the power output at point X. Py is the power output at point Y. Point X is assumed to be closer to the optical source than point Y. The attenuation coefficient or attenuation rate α is given by α(dB/km) = A/L. Here L i",
+      "extractedTitle": "Measurement of Losses in Plastic Fiber.",
+      "aim": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Measurement of Propagation or Attenuation Loss in the optical fiber.",
       "theory": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Introduction Attenuation is the loss of optical power as a result of absorption, scattering, bending, and other loss mechanisms as the light travels through the fiber. The total attenuation is a function of the wavelength λ of the light. The total attenuation A between two arbitrary points X and Y on the fiber is A(dB) = 10 log10 (Px/Py). Px is the power output at point X. Py is the power output at point Y. Point X is assumed to be closer to the optical source than point Y. The attenuation coefficient or attenuation rate α is given by α(dB/km) = A/L. Here L is the distance between points X and Y. Figure 1: Set up for Measurement of Losses in Plastic Fiber",
       "procedure": [
         "Make the connections as mentioned below. Connect the Function Generator 1 KHz sine wave output to emitter input.",
@@ -115,27 +120,38 @@
         "Measure the amplitude at the receiver side again at output of amplifier. Note this value end name it V2 Calculate the propagation (attenuation) loss with the help of following formula. α = - [log (V1 / V2 )] / (L1 + L2) Where, a = loss in nepers / meter 1 nepers = 8.686 dB L1 = length of shorter cable (1 m) L2 = Length of longer cable (5 m)"
       ],
       "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/measurement-losses-plastic-fiber/simulation/index.html",
-      "summary": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Introduction Attenuation is the loss of optical power as a result of absorption, scattering, bending, and other loss mechanisms as the light travels through the fiber. The total attenuation is a function of the wavelength λ of the light. The total attenuation A between two arbitrary points X and Y on the fiber is A(dB) = 10 log10 (Px/Py). Px is the power output at point X. Py is the power output at point Y. Point X is assumed to be closer to the optical source than point Y. The attenuation coefficient or attenuation rate α is given by α(dB/km) = A/L. Here L i",
-      "downloadedAt": "2026-12-12T16:15:08.296Z"
+      "summary": "Electrical Engineering Optical Communication Measurement of Losses in Plastic Fiber. Measurement of Propagation or Attenuation Loss in the optical fiber.",
+      "downloadedAt": "2026-12-12T21:26:20.262Z"
     },
     {
       "id": "ee-optical-communication-lab-new__7",
       "name": "Characteristics of APD",
       "url": "https://oc-iitr.vlabs.ac.in/exp/characteristics-apd/",
-      "extractedTitle": "Characteristics of APD",
-      "aim": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). Introduction If a photon having adequate energy [should be greater than the band gap] is absorbed by a p-n junction, an electron will be transferred to the conduction band, thereby forming a hole in the valence band. As a result, an open circuit voltage is created and a current will flow, provided the circuit is closed through a load resistor. In case of reverse bias p-n junction, the transit time can be made small and it will produce current linearly proportional to the incident photon energy. The frequency response can be improved if the p-n junctio",
+      "extractedTitle": "Characteristics of Avalanche Photo Diode (APD).",
+      "aim": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). To study the Reverse Bias Characteristics of Avalanche Photo Diode(APD) and plot the VI Characteristics and to determine the Responsivity and Quantum efficiency.",
       "theory": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). Introduction If a photon having adequate energy [should be greater than the band gap] is absorbed by a p-n junction, an electron will be transferred to the conduction band, thereby forming a hole in the valence band. As a result, an open circuit voltage is created and a current will flow, provided the circuit is closed through a load resistor. In case of reverse bias p-n junction, the transit time can be made small and it will produce current linearly proportional to the incident photon energy. The frequency response can be improved if the p-n junction is separated by an intrinsic region. The introduction of the intrinsic region decreases the junction capacitance. This is called ‘Positive Intrinsic Negative’ [PIN] photo diode. For high frequency operation, the PIN diode can be made as small as practical, to match the size of the spot of the optical beam. A reverse bias junction can produce secondary emission under high field conditions. It can result in a noiseless gain and a large reverse current will flow across the junction. This is known as ‘Avalanche action’ and the diode is referred to as ‘Avalanche Photo diode’ [APD]. It has internal gain and its responsivity is better than that of PN or PIN photodiode. Its internal gain yields much better S/N. Figure 1: Set up for Characteristics of Avalanche Photo Diode(APD)",
-      "procedure": [],
+      "procedure": [
+        "Make the set-up as in the diagram and connect the 1KΩ resistor across V L .",
+        "set the bias voltage at 10 V.",
+        "Set the power source in CW mode and adjust to get maximum output. Connect the 1m ST-ST patch cord between source and power meter and adjust the power to -18dBm.",
+        "Connect the optical fiber cable to the PD module and measure the voltage across R L [1KΩ] and note as V L .",
+        "Vary the bias voltage from 10 V in steps of 20 V up to 140 V and note down the corresponding V L .",
+        "Calculate I R = V L / (1 x 10 3 ).",
+        "Plot the graph : V BIAS Vs I R .",
+        "Repeat steps 4 to 7 for different input powers say -25 dBm, -40 dBm, etc.",
+        "Calculate the responsivity from : R λ = V L /(R L *PS) A/W where PS is the power in Watts.",
+        "From the average value of R λ , calculate the quantum efficiency using: ηC = (R λ hν/e) x 1/100 % where h=6.63 x 10 -3 Js; e = 1.6 x 10 -19 C; ν = c/λ = 3 x 10 8 /λ"
+      ],
       "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/characteristics-apd/simulation/index.html",
-      "summary": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). Introduction If a photon having adequate energy [should be greater than the band gap] is absorbed by a p-n junction, an electron will be transferred to the conduction band, thereby forming a hole in the valence band. As a result, an open circuit voltage is created and a current will flow, provided the circuit is closed through a load resistor. In case of reverse bias p-n junction, the transit time can be made small and it will produce current linearly proportional to the incident photon energy. The frequency response can be improved if the p-n junctio",
-      "downloadedAt": "2026-12-12T16:15:10.749Z"
+      "summary": "Electrical Engineering Optical Communication Characteristics of Avalanche Photo Diode (APD). To study the Reverse Bias Characteristics of Avalanche Photo Diode(APD) and plot the VI Characteristics and to determine the Responsivity and Quantum efficiency.",
+      "downloadedAt": "2026-12-12T21:26:19.510Z"
     },
     {
       "id": "ee-optical-communication-lab-new__8",
       "name": "Optical Power Measurements",
       "url": "https://oc-iitr.vlabs.ac.in/exp/optical-power-measurements/",
-      "extractedTitle": "Optical Power Measurements",
-      "aim": "Electrical Engineering Optical Communication Optical Power Measurements. Introduction It is well-known that when an optical beam is incident normally from a medium with refractive index n 1 onto another medium with refractive index n 2 , part of the beam is reflected and part of it is transmitted. Note that the incident beam encounters a single interface only. The reflectivity R 1 and transmissivity T 1 in this case are given by: R 1 =P r /P i =(n 1 -n 2 /n 1 +n 2 )2 ----(1) T 1 =P t /P i =1-R 1 =4n 1 n 2 /(n 1 +n 2 )2 ----(2) Where P i , P r and P t denote the incident, reflected and transmitted powers, respectively. The subscripts in R 1 an",
+      "extractedTitle": "Optical Power Measurements.",
+      "aim": "Electrical Engineering Optical Communication Optical Power Measurements. The aim is to understand the basic concepts of Optical power measurements using Optical Power Meter.",
       "theory": "Electrical Engineering Optical Communication Optical Power Measurements. Introduction It is well-known that when an optical beam is incident normally from a medium with refractive index n 1 onto another medium with refractive index n 2 , part of the beam is reflected and part of it is transmitted. Note that the incident beam encounters a single interface only. The reflectivity R 1 and transmissivity T 1 in this case are given by: R 1 =P r /P i =(n 1 -n 2 /n 1 +n 2 )2 ----(1) T 1 =P t /P i =1-R 1 =4n 1 n 2 /(n 1 +n 2 )2 ----(2) Where P i , P r and P t denote the incident, reflected and transmitted powers, respectively. The subscripts in R 1 and T 1 denote reflection and transmission through a single interface. The situation becomes more involved when light passes through a slab of material with a non-zero thickness d, as shown in Figure below this paragraph. The refractive index of the slab is assumed to be 2 n and the refractive index of the surrounding material is assumed to be 1 n. This type of problem is different from the single interface problem shown in Figure1, because in this particular case, the light beam encounters two parallel interfaces, leading to multiple reflections inside the slab. Figure 1:Light Transmission and Reflection through a Slab with Two Parallel Interfaces According to theory, the transmissivity T 2 of the slab shown in Figure above is given by: T 2 =P t /P i =(1-R) 2 /(1-R) 2 +4R 1 sin 2 δ ----(3) Where R 1 is the reflectivity of a single interface, which is given by equation (1), δ= k o n 2 d = (2π/λ)n 2 d and λ is the free space wavelength. The subscript in T 2 indicates the presence of two parallel interfaces. According to equation (3),",
       "procedure": [
         "Turn on the optical power meter and the HeNe Laser. Wait for about 15 minutes in order for the HeNe laser output to stabilize.",
@@ -151,8 +167,8 @@
         "Discuss the results, write comments and some conclusions."
       ],
       "simulationUrl": "https://oc-iitr.vlabs.ac.in/exp/optical-power-measurements/simulation/index.html",
-      "summary": "Electrical Engineering Optical Communication Optical Power Measurements. Introduction It is well-known that when an optical beam is incident normally from a medium with refractive index n 1 onto another medium with refractive index n 2 , part of the beam is reflected and part of it is transmitted. Note that the incident beam encounters a single interface only. The reflectivity R 1 and transmissivity T 1 in this case are given by: R 1 =P r /P i =(n 1 -n 2 /n 1 +n 2 )2 ----(1) T 1 =P t /P i =1-R 1 =4n 1 n 2 /(n 1 +n 2 )2 ----(2) Where P i , P r and P t denote the incident, reflected and transmitted powers, respectively. The subscripts in R 1 an",
-      "downloadedAt": "2026-12-12T16:15:08.392Z"
+      "summary": "Electrical Engineering Optical Communication Optical Power Measurements. The aim is to understand the basic concepts of Optical power measurements using Optical Power Meter.",
+      "downloadedAt": "2026-12-12T21:26:19.604Z"
     }
   ]
 }

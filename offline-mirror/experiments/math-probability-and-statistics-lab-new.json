@@ -10,10 +10,16 @@
       "extractedTitle": "Discrete and Continuous Type Random Variables",
       "aim": "Probability and Statistics Discrete and Continuous Type Random Variables This experiment aims to investigate the probability distributions of discrete and continuous random variables. Specifically, the focus is on understanding the graphical representation of Probability Mass Functions and Probability Density Functions.",
       "theory": "Probability and Statistics Discrete and Continuous Type Random Variables",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "In the simulation step, choose the type of distribution of the random variable, which can be either Discrete or Continuous.",
+        "Set all the parameters according to the selected distribution. For example, for the Poisson distribution, ensure that the lambda parameter is set to a value greater than 0.",
+        "For Probability Mass Function (PMF), set the individual probabilities for each outcome and click 'save'. Click 'show data' to view the complete distribution table. For the Probability Density Function (PDF), set the interval for which the graph of the PDF needs to be visualized.",
+        "Initiate the experiment by clicking the 'Draw' button. This will generate the graphical representation of the selected distribution based on the parameters and entries you've set.",
+        "After clicking 'Draw,' observe the graphical representation of the selected distribution. This graph will illustrate the probabilities associated with different outcomes or events within the distribution."
+      ],
+      "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/discrete-continuous-random/simulation/index.html",
       "summary": "Probability and Statistics Discrete and Continuous Type Random Variables This experiment aims to investigate the probability distributions of discrete and continuous random variables. Specifically, the focus is on understanding the graphical representation of Probability Mass Functions and Probability Density Functions.",
-      "downloadedAt": "2026-12-12T16:17:29.871Z"
+      "downloadedAt": "2026-12-12T21:26:57.994Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__2",
@@ -22,10 +28,18 @@
       "extractedTitle": "Cumulative Distribution Function",
       "aim": "Probability and Statistics Cumulative Distribution Function This experiment aims to provide a graphical representation of the cumulative distribution function for the corresponding random variable and to calculate the probability of a certain event using the cumulative distribution function.",
       "theory": "Probability and Statistics Cumulative Distribution Function",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "To run the experiment, one needs to follow the steps outlined below:",
+        "In the simulation step, you will first need to choose the distribution of the random variable. You can select either a Discrete or Continuous distribution for the distribution plot.",
+        "After selecting the distribution type, proceed to set all the parameters according to the chosen distribution. These parameters define the shape, location, and scale of the distribution.",
+        "Next, set the event whose probability needs to be evaluated. Depending on the experiment, this event could vary. For example, it could be finding the probability of obtaining a certain value or falling within a specific range.",
+        "Once all parameters and the event are set, click the 'Go' button to start the experiment. This will trigger the calculation of the cumulative distribution function based on the selected distribution and parameters.",
+        "After the experiment is initiated, the graphical representation of the cumulative distribution function will be displayed. This representation provides insight into the probability distribution of the random variable and how it relates to the defined event.",
+        "By following these steps sequentially, users can effectively experiment and observe the behavior of the cumulative distribution function based on different distributions and parameters."
+      ],
+      "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/cumulative-distribution-function/simulation/index.html",
       "summary": "Probability and Statistics Cumulative Distribution Function This experiment aims to provide a graphical representation of the cumulative distribution function for the corresponding random variable and to calculate the probability of a certain event using the cumulative distribution function.",
-      "downloadedAt": "2026-12-12T16:17:29.873Z"
+      "downloadedAt": "2026-12-12T21:26:58.448Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__3",
@@ -44,7 +58,7 @@
       ],
       "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/moments-random-variable/simulation/index.html",
       "summary": "Probability and Statistics Moments of the Random Variable Aim of the experiment is to calculate the rth moment of a random variable around k.",
-      "downloadedAt": "2026-12-12T07:57:30.850Z"
+      "downloadedAt": "2026-12-12T21:26:58.109Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__4",
@@ -59,7 +73,7 @@
       ],
       "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/standard-distributions/simulation/index.html",
       "summary": "Probability and Statistics Standard distributions Aim of the experiment is to provide graphical visualization of standard distributions both theoretically and with random data, and to calulate the probability of an event under selected distribution.",
-      "downloadedAt": "2026-12-12T07:57:30.802Z"
+      "downloadedAt": "2026-12-12T21:26:57.243Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__5",
@@ -75,9 +89,9 @@
         "Initiate the experiment by clicking the 'Go' button. This will trigger the experiment to generate random samples from the specified distribution based on the parameters and sample size you've set.",
         "After clicking 'Go', observe the graphical representation of the Central Limit Theorem. This graph illustrates how the distribution of the sample means approaches a normal distribution as the sample size increases, irrespective of the underlying distribution of the population."
       ],
-      "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/central-limit-theorem/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Probability and Statistics Central limit theorem The aim of the experiment is to look at the central limit theorem from a computational simulation perspective.",
-      "downloadedAt": "2026-12-12T16:17:29.735Z"
+      "downloadedAt": "2026-12-12T21:20:36.268Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__6",
@@ -94,8 +108,14 @@
         "After clicking 'Calculate', observe the descriptive statistics of the entered data. This includes measures such as mean, median, mode, variance, standard deviation, quartiles, etc., depending on what you selected in Step 1."
       ],
       "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/descriptive-statistics/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Open Descriptive Statistics Simulations",
+          "url": "https://ps-iitd.vlabs.ac.in/exp/descriptive-statistics/simulation/Experiments/Descriptive/mean/mean.html"
+        }
+      ],
       "summary": "Probability and Statistics Descriptive statistics The aim of the experment is to describe the basic statistical features of the data and summaries about the sample and the measures together with the graphical analysis.",
-      "downloadedAt": "2026-12-12T07:57:31.073Z"
+      "downloadedAt": "2026-12-12T21:20:32.755Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__7",
@@ -104,10 +124,22 @@
       "extractedTitle": "Estimation",
       "aim": "Probability and Statistics This experiment aims to teach students the principles of point and interval estimation, enabling them to calculate precise point estimates and construct reliable confidence intervals for population parameters based on sample data.",
       "theory": "Probability and Statistics",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "In the simulation step, choose the type of estimation you want to perform: Point estimation or Interval estimation.",
+        "Specify the number of samples you want to take, the confidence interval (for interval estimation), and the type of distribution from which the samples will be drawn.",
+        "Enter the sample data obtained from the population you are interested in estimating.",
+        "Choose the parameter from the population that you want to estimate based on the sample data. This could include parameters such as the mean, variance, proportion, etc.",
+        "After completing the above steps, view the graphical representation of the sample data and the required estimates. This visualization may include plots of the sample data, confidence intervals (for interval estimation), and point estimates (for point estimation)."
+      ],
+      "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/estimation/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Estimation",
+          "url": "https://ps-iitd.vlabs.ac.in/exp/estimation/simulation/Experiments/Descriptive/mean/mean.html"
+        }
+      ],
       "summary": "Probability and Statistics This experiment aims to teach students the principles of point and interval estimation, enabling them to calculate precise point estimates and construct reliable confidence intervals for population parameters based on sample data.",
-      "downloadedAt": "2026-12-12T16:17:31.136Z"
+      "downloadedAt": "2026-12-12T21:20:32.605Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__8",
@@ -123,8 +155,14 @@
         "Input the actual data obtained from the samples into the system. This dataset is used to conduct the hypothesis test and evaluate the null hypothesis based on the chosen test and significance level."
       ],
       "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/hypothesis-testing/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Hypothesis Testing",
+          "url": "https://ps-iitd.vlabs.ac.in/exp/hypothesis-testing/simulation/Experiments/Descriptive/mean/mean.html"
+        }
+      ],
       "summary": "Probability and Statistics Hypothesis Testing The experiment aims to assess the statistical significance of a hypothesis by analyzing sample data and drawing conclusions about the population from which the sample was taken.",
-      "downloadedAt": "2026-12-12T07:57:31.139Z"
+      "downloadedAt": "2026-12-12T21:20:32.682Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__9",
@@ -145,8 +183,14 @@
         "Click on the \"Calculate Pearson's correlation coefficient\" button to compute the correlation coefficient based on the provided grouped data. The result for the correlation coefficient can then be viewed and analyzed."
       ],
       "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/correlation/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Correlation Coefficient",
+          "url": "https://ps-iitd.vlabs.ac.in/exp/correlation/simulation/Experiments/Descriptive/mean/mean.html"
+        }
+      ],
       "summary": "Probability and Statistics The aim of the experiment is to quantify the strength and direction of a relationship between two variables through the use of correlation coefficients.",
-      "downloadedAt": "2026-12-12T07:57:30.663Z"
+      "downloadedAt": "2026-12-12T21:20:33.289Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__10",
@@ -166,8 +210,14 @@
         "Click on the \"Linear Regression\" button to perform linear regression analysis based on the provided grouped data. The result for the regression, including the regression equation and coefficients, can then be viewed and analyzed."
       ],
       "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/regression/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Linear Regression",
+          "url": "https://ps-iitd.vlabs.ac.in/exp/regression/simulation/Experiments/Descriptive/mean/mean.html"
+        }
+      ],
       "summary": "Probability and Statistics The aim of the experiment is to model and analyze the relationship between a dependent variable and one or more independent variables, facilitating prediction and understanding of their associations.",
-      "downloadedAt": "2026-12-12T07:57:30.388Z"
+      "downloadedAt": "2026-12-12T21:20:32.757Z"
     }
   ]
 }

@@ -21,16 +21,16 @@
         "Click on the CHECK button to calculate the average percolation rate.",
         "The final result will be displayed below."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/percolation-test/simulation/index.html",
       "summary": "Civil Engineering Ground Water Engineering Lab Percolation Rate Test To find the percolation rate of the soil samples.",
-      "downloadedAt": "2026-12-12T16:15:36.999Z"
+      "downloadedAt": "2026-12-12T21:26:37.044Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__2",
       "name": "Infiltration test using simple (tube type) infiltrometer",
       "url": "https://gwe-nitk.vlabs.ac.in/exp/simple-infiltrometer/",
       "extractedTitle": "Infiltration test using simple (tube type) infiltrometer",
-      "aim": "Civil Engineering Ground Water Engineering Lab Infiltration test using simple (tube type) infiltrometer INTRODUCTION Infiltration is the process by which water flows from the soil surface into the ground, while the subsequent movement of water through the subsurface soil is termed percolation. Infiltration followed by percolation contributes to groundwater recharge, which ultimately supports streamflow. The rate at which water enters the soil is known as the infiltration rate. Measurement of the infiltration rate is essential in various applications, including runoff estimation, irrigation planning, seepage analysis, soil erosion control, lea",
+      "aim": "Civil Engineering Ground Water Engineering Lab Infiltration test using simple (tube type) infiltrometer To measure the rate of infiltration or the rate at which water enters in soil.",
       "theory": "Civil Engineering Ground Water Engineering Lab Infiltration test using simple (tube type) infiltrometer INTRODUCTION Infiltration is the process by which water flows from the soil surface into the ground, while the subsequent movement of water through the subsurface soil is termed percolation. Infiltration followed by percolation contributes to groundwater recharge, which ultimately supports streamflow. The rate at which water enters the soil is known as the infiltration rate. Measurement of the infiltration rate is essential in various applications, including runoff estimation, irrigation planning, seepage analysis, soil erosion control, leaching, and drainage. Hence, accurate determination of infiltration rate is of considerable importance. Infiltration can be measured using flooding-type infiltrometers. The flooding-type infiltrometer experiment is an in-situ method conducted to observe the rate at which water enters the soil at different time intervals. Infiltrometers are broadly classified into two types: Simple or tube-type infiltrometer double-ring infiltrometer. The tube-type infiltrometer is commonly referred to as a single-ring infiltrometer. It consists of a metallic ring driven into the ground to a specified depth and filled with water up to a marked level. The reduction in water level and the corresponding change in volume are recorded over time. To maintain consistent conditions, the water level is restored to its initial mark by adding water, allowing measurement of the rate of change of water depth with time. The experiment is continued until a steady-state infiltration condition is achieved. Although the double-ring infiltrometer is more widely used for",
       "procedure": [
         "Open the Single Ring Infiltrometer Test and hover over the description to read it. Click on the arrow at the bottom-right corner to proceed to the next step.",
@@ -47,8 +47,8 @@
         "Answer the pop-up question by selecting the correct option."
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/simple-infiltrometer/simulation/index.html",
-      "summary": "Civil Engineering Ground Water Engineering Lab Infiltration test using simple (tube type) infiltrometer INTRODUCTION Infiltration is the process by which water flows from the soil surface into the ground, while the subsequent movement of water through the subsurface soil is termed percolation. Infiltration followed by percolation contributes to groundwater recharge, which ultimately supports streamflow. The rate at which water enters the soil is known as the infiltration rate. Measurement of the infiltration rate is essential in various applications, including runoff estimation, irrigation planning, seepage analysis, soil erosion control, lea",
-      "downloadedAt": "2026-12-12T16:15:36.125Z"
+      "summary": "Civil Engineering Ground Water Engineering Lab Infiltration test using simple (tube type) infiltrometer To measure the rate of infiltration or the rate at which water enters in soil.",
+      "downloadedAt": "2026-12-12T21:26:36.791Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__3",
@@ -57,10 +57,23 @@
       "extractedTitle": "Infiltration test using double-ring infiltrometer",
       "aim": "Civil Engineering Ground Water Engineering Lab Infiltration test using double-ring infiltrometer To determine the rate of infiltration, i.e., the rate at which water enters the soil.",
       "theory": "Civil Engineering Ground Water Engineering Lab Infiltration test using double-ring infiltrometer Introduction Infiltration is the process by which water enters the soil from the ground surface. When precipitation reaches the ground, it initially wets the soil to satisfy its moisture requirement. After this condition is met, water begins to penetrate into the soil surface in the form of infiltration. The excess water then moves downward into the subsurface soil under the action of gravity; this process is known as percolation. The rate at which water is absorbed by the soil is termed the infiltration rate. This rate depends on several factors, including land cover (vegetation), soil type, hydraulic conductivity, texture, and structure. Since different soils have different infiltration rates, infiltration plays an important role in the generation of runoff. Runoff is the flow of accumulated water over the surface when it exceeds the infiltration rate. Whenever the infiltration rate of a particular soil is less than the rainfall intensity at a given time, it results in a higher rate of surface runoff. In addition, soil conditions significantly influence infiltration: compacted soils, resulting from agricultural activities or human movement, have lower infiltration rates, whereas naturally vegetated land exhibits higher infiltration rates. Generally, the infiltration rate is higher at the beginning and decreases exponentially with time until it reaches a constant value. During rainy periods, the infiltration rate is higher on the first day due to dry soil conditions and decreases gradually in subsequent days as the soil becomes saturated. The infiltration rate is defined as",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Open the Double Ring Infiltrometer Test and hover over the description to read the definition. Click on the arrow at the bottom-right corner to proceed to the next step.",
+        "Select one of the given field options and click the arrow at the bottom-right corner to continue.",
+        "Click on the inner ring to place it on the selected field.",
+        "Click on the driving plate to place it over the inner ring.",
+        "Click on the hand icon to hammer the inner ring into the soil using the driving plate.",
+        "Click on the driving plate to remove it from the top of the inner ring.",
+        "Answer the pop-up question by selecting the correct option.",
+        "Click on the arrow at the bottom-right corner to proceed to the next step.",
+        "Click on the outer ring to place it around the inner ring.",
+        "Click on the driving plate to place it over the outer ring.",
+        "Click on the hand icon to hammer the outer ring into the soil using the driving plate.",
+        "Click on the driving plate to remove it from the top of the outer ring."
+      ],
+      "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/double-ring-infiltrometer/simulation/index.html",
       "summary": "Civil Engineering Ground Water Engineering Lab Infiltration test using double-ring infiltrometer To determine the rate of infiltration, i.e., the rate at which water enters the soil.",
-      "downloadedAt": "2026-12-12T16:15:37.002Z"
+      "downloadedAt": "2026-12-12T21:26:37.352Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__4",
@@ -80,7 +93,7 @@
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/transmissivity-aquifer/simulation/index.html",
       "summary": "Civil Engineering Ground Water Engineering Lab Determination of transmissivity of a highly permeable soil in an aquifer To determine the transmissivity of a highly permeable soil in an aquifer and thereby evaluate the pumping characteristics of the aquifer.",
-      "downloadedAt": "2026-12-12T16:15:35.930Z"
+      "downloadedAt": "2026-12-12T21:26:37.349Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__5",
@@ -105,7 +118,7 @@
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/hydraulic-conductivity-aquifer/simulation/index.html",
       "summary": "Civil Engineering Ground Water Engineering Lab Determination of coeficient of Permeability by constant head permeability test To determine coefficient of permeability of given soil sample by constant head permeability test.",
-      "downloadedAt": "2026-12-12T16:15:35.874Z"
+      "downloadedAt": "2026-12-12T21:26:39.095Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__6",
@@ -130,7 +143,7 @@
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/hydraulic-conductivity-aquifer-falling-head-test/simulation/index.html",
       "summary": "Civil Engineering Ground Water Engineering Lab Determination of Hydraulic Conductivity of the Aquifer using Falling head test To determine coefficient of permeability of given soil sample by constant head permeability test.",
-      "downloadedAt": "2026-12-12T16:15:35.955Z"
+      "downloadedAt": "2026-12-12T21:26:37.643Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__7",
@@ -153,14 +166,14 @@
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/groundwater-level-identification/simulation/index.html",
       "summary": "Civil Engineering Ground Water Engineering Lab Geo-resistivity test for Groundwater level identification Determination of Ground water Level through Georesistivity method",
-      "downloadedAt": "2026-12-12T16:15:36.126Z"
+      "downloadedAt": "2026-12-12T21:26:36.505Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__8",
       "name": "Geo-resistivity test for bedrock identification",
       "url": "https://gwe-nitk.vlabs.ac.in/exp/bedrock-identification/",
       "extractedTitle": "Geo-resistivity test for bedrock identification",
-      "aim": "Civil Engineering Ground Water Engineering Lab Geo-resistivity test for bedrock identification INTRODUCTION The electrical resistivity test is a useful technique for investigating subsurface structures by analyzing variations in their resistance to the flow of electric current, thereby aiding in the identification of groundwater. The primary objectives of this method in groundwater exploration include: Identification of groundwater-bearing formations Determination of the thickness and lateral extent of aquifers Estimation of the depth to the water table Delineation of wetlands Determination of the depth to bedrock Identification of subsurface",
+      "aim": "Civil Engineering Ground Water Engineering Lab Geo-resistivity test for bedrock identification To obtain the resistivity of the ground with the help of Georesistivity meter.",
       "theory": "Civil Engineering Ground Water Engineering Lab Geo-resistivity test for bedrock identification INTRODUCTION The electrical resistivity test is a useful technique for investigating subsurface structures by analyzing variations in their resistance to the flow of electric current, thereby aiding in the identification of groundwater. The primary objectives of this method in groundwater exploration include: Identification of groundwater-bearing formations Determination of the thickness and lateral extent of aquifers Estimation of the depth to the water table Delineation of wetlands Determination of the depth to bedrock Identification of subsurface structures and stratigraphic conditions such as fractures and dykes Assessment of the distribution and configuration of the saltwater–freshwater interface Thus, the electrical resistivity method serves as an important tool for understanding subsurface geological and hydrogeological conditions. The resistivity values of rocks are governed by several factors, including the chemical composition of minerals, density, porosity, water content, water quality, and temperature. In general, the distance between the current electrodes is proportional to the depth of investigation. Typically, the effective depth of the soil sample is approximately one-third of the distance between the electrodes. The geoelectrical method operates on the principle of injecting electrical current into the ground. The electrode system consists of two current electrodes (C 1 and C 2 ) that introduce the electric current into the subsurface, and two potential electrodes (P 1 and P 2 ) that measure the resulting potential difference after the current passes through",
       "procedure": [
         "When you click greoresistivity test file, a new window will open as shown below.",
@@ -173,15 +186,15 @@
         "Now choose the final result from the dropdown. and Repeat same Procedure for trial2 and trial3."
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/bedrock-identification/simulation/index.html",
-      "summary": "Civil Engineering Ground Water Engineering Lab Geo-resistivity test for bedrock identification INTRODUCTION The electrical resistivity test is a useful technique for investigating subsurface structures by analyzing variations in their resistance to the flow of electric current, thereby aiding in the identification of groundwater. The primary objectives of this method in groundwater exploration include: Identification of groundwater-bearing formations Determination of the thickness and lateral extent of aquifers Estimation of the depth to the water table Delineation of wetlands Determination of the depth to bedrock Identification of subsurface",
-      "downloadedAt": "2026-12-12T16:15:36.211Z"
+      "summary": "Civil Engineering Ground Water Engineering Lab Geo-resistivity test for bedrock identification To obtain the resistivity of the ground with the help of Georesistivity meter.",
+      "downloadedAt": "2026-12-12T21:26:37.980Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__9",
       "name": "Subsurface investigation using ground penetrating radar",
       "url": "https://gwe-nitk.vlabs.ac.in/exp/subsurface-investigation/",
-      "extractedTitle": "Subsurface investigation using ground penetrating radar",
-      "aim": "Civil Engineering Ground Water Engineering Lab Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping INTRODUCTION Ground Penetrating Radar (GPR) Ground Penetrating Radar (GPR) is a non-destructive geophysical technique that uses electromagnetic radiation in the microwave frequency range to image subsurface features. The principle of GPR is based on the interaction of electromagnetic waves with subsurface materials, resulting in reflections, refractions, and diffractions of the wavefront. By measuring the time delay and amplitude of these reflected signals, information about the subsurface structure can be obtained. Compo",
+      "extractedTitle": "Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping",
+      "aim": "Civil Engineering Ground Water Engineering Lab Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping",
       "theory": "Civil Engineering Ground Water Engineering Lab Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping INTRODUCTION Ground Penetrating Radar (GPR) Ground Penetrating Radar (GPR) is a non-destructive geophysical technique that uses electromagnetic radiation in the microwave frequency range to image subsurface features. The principle of GPR is based on the interaction of electromagnetic waves with subsurface materials, resulting in reflections, refractions, and diffractions of the wavefront. By measuring the time delay and amplitude of these reflected signals, information about the subsurface structure can be obtained. Components of Ground Penetrating Radar A GPR system consists of a transmitter, a receiver, and an antenna. The transmitter generates short pulses of electromagnetic radiation, which are transmitted into the subsurface through the antenna. The electromagnetic pulse propagates through the subsurface until it encounters a boundary between materials having different dielectric properties, such as the interface between air and soil or between soil and rock. When the pulse reaches such a boundary, a portion of the energy is reflected back toward the surface. The reflected energy is detected by the receiver, which is also connected to an antenna. The receiver measures the amplitude and time delay of the reflected signal, and these measurements are used to generate a profile of the subsurface. The time delay between the transmitted pulse and the received signal is proportional to the depth of the reflecting interface. Working Principle of Ground Penetrating Radar The dielectric properties of subsurface materials influence both the velocity of the",
       "procedure": [
         "Click on the simulation button and this page will be displayed. Hover over the description button to get a brief explanation about the experiment.",
@@ -196,15 +209,15 @@
         "Click on the utilities and mark their respective positions from the ground."
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/subsurface-investigation/simulation/index.html",
-      "summary": "Civil Engineering Ground Water Engineering Lab Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping INTRODUCTION Ground Penetrating Radar (GPR) Ground Penetrating Radar (GPR) is a non-destructive geophysical technique that uses electromagnetic radiation in the microwave frequency range to image subsurface features. The principle of GPR is based on the interaction of electromagnetic waves with subsurface materials, resulting in reflections, refractions, and diffractions of the wavefront. By measuring the time delay and amplitude of these reflected signals, information about the subsurface structure can be obtained. Compo",
-      "downloadedAt": "2026-12-12T16:15:36.314Z"
+      "summary": "Civil Engineering Ground Water Engineering Lab Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping",
+      "downloadedAt": "2026-12-12T21:26:37.047Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__10",
       "name": "Groundwater level identification using ground penetrating radar",
       "url": "https://gwe-nitk.vlabs.ac.in/exp/ground-penetrating-radar/",
-      "extractedTitle": "Groundwater level identification using ground penetrating radar",
-      "aim": "Civil Engineering Ground Water Engineering Lab Groundwater level identification using Ground Penetrating Radar Introduction Ground Penetrating Radar (GPR) Ground Penetrating Radar (GPR) is a non-destructive geophysical technique that employs electromagnetic radiation in the microwave frequency range to visualize subsurface structures. The fundamental principle of GPR revolves around the interaction of electromagnetic waves with subsurface materials and change in dielectric constant, resulting in reflections that provide valuable information about the subsurface structure. A typical GPR system consists of three main components: a transmitter a",
+      "extractedTitle": "Groundwater level identification using Ground Penetrating Radar",
+      "aim": "Civil Engineering Ground Water Engineering Lab Groundwater level identification using Ground Penetrating Radar To identify the position and depth of the underground utility with help of Ground penetrating Radar.",
       "theory": "Civil Engineering Ground Water Engineering Lab Groundwater level identification using Ground Penetrating Radar Introduction Ground Penetrating Radar (GPR) Ground Penetrating Radar (GPR) is a non-destructive geophysical technique that employs electromagnetic radiation in the microwave frequency range to visualize subsurface structures. The fundamental principle of GPR revolves around the interaction of electromagnetic waves with subsurface materials and change in dielectric constant, resulting in reflections that provide valuable information about the subsurface structure. A typical GPR system consists of three main components: a transmitter and receiver, a controller unit, and a laptop for user interaction. The transmitter emits short pulses of electromagnetic radiation, which are transmitted into the subsurface through an antenna. The system is battery-operated and controlled by the controller unit. Data collected in the field can be visualized in real time on the laptop display. Additionally, the device records the distance traversed using an attached odometer connected to a wheel. Working Principle of Ground Penetrating Radar The dielectric properties of subsurface materials influence both the velocity of the electromagnetic pulse and the amount of energy reflected. These properties are governed by electrical conductivity and permittivity. Reflections from boundaries between materials with contrasting dielectric properties are detected by the receiver. By analyzing the amplitude and time delay of these reflections, a profile of the subsurface is generated. The time delay is directly proportional to the depth of the reflecting interface (Gurel & Oguz, 2002). Materials",
       "procedure": [
         "Click on the simulation button and this page will be displayed. Hover over the description button to get a brief explanation about the experiment.",
@@ -215,8 +228,8 @@
         "Click on the new job icon to start a new set of data collection and click on ok."
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/ground-penetrating-radar/simulation/index.html",
-      "summary": "Civil Engineering Ground Water Engineering Lab Groundwater level identification using Ground Penetrating Radar Introduction Ground Penetrating Radar (GPR) Ground Penetrating Radar (GPR) is a non-destructive geophysical technique that employs electromagnetic radiation in the microwave frequency range to visualize subsurface structures. The fundamental principle of GPR revolves around the interaction of electromagnetic waves with subsurface materials and change in dielectric constant, resulting in reflections that provide valuable information about the subsurface structure. A typical GPR system consists of three main components: a transmitter a",
-      "downloadedAt": "2026-12-12T16:15:36.498Z"
+      "summary": "Civil Engineering Ground Water Engineering Lab Groundwater level identification using Ground Penetrating Radar To identify the position and depth of the underground utility with help of Ground penetrating Radar.",
+      "downloadedAt": "2026-12-12T21:26:37.635Z"
     },
     {
       "id": "civil-ground-water-engineering-virtual-lab-new__11",
@@ -237,7 +250,7 @@
       ],
       "simulationUrl": "https://gwe-nitk.vlabs.ac.in/exp/specific-yield-open-well/simulation/index.html",
       "summary": "Civil Engineering Ground Water Engineering Lab Determination of Specific Yield of Open well To determination of Specific Yield of Open well",
-      "downloadedAt": "2026-12-12T16:15:35.829Z"
+      "downloadedAt": "2026-12-12T21:26:36.894Z"
     }
   ]
 }

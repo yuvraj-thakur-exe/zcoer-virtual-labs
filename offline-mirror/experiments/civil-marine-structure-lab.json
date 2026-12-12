@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/pile-based-breakwater/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Wave Attenuation in Pile Based Breakwater To understand the wave attenuation pattern in single row and double row pile based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
-      "downloadedAt": "2026-12-12T16:15:36.241Z"
+      "downloadedAt": "2026-12-12T21:26:37.749Z"
     },
     {
       "id": "civil-marine-structure-lab__2",
@@ -35,10 +35,20 @@
       "extractedTitle": "Wave Attenuation in Vegetation Based Breakwater",
       "aim": "Civil Engineering Marine Structures Wave Attenuation in Vegetation Based Breakwater To understand the wave attenuation pattern in, with vegetation and without vegetation based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
       "theory": "Civil Engineering Marine Structures Wave Attenuation in Vegetation Based Breakwater INTRODUCTION Coastal vegetation aids in shoreline protection by damping the incoming waves and dissipating the energy. Vegetation characteristics, wave conditions, and the water depth are the function of wave attenuation by vegetation. The vegetation characteristics include stem density, leaf structure, geometry, stiffness and the wave conditions include wave period, wave height, water depth and direction. The variability of wave damping is very large and it is difficult to define a generalized behaviour of the \"plant-induced dissipation\" as wave attenuation depends on the characteristics of the plant (geometry, buoyancy, density, stiffness, degrees of freedom and spatial configuration) as well as wave parameters (mainly wave height, period and direction). One such structure that helps in wave attenuation is vegetation breakwater. Vegetation breakwater is usually located away from the beach and it attenuates wave energy due to the turbulence caused by the wave structure interaction. They allow the incoming waves to pass through the gaps and hence reflection decreases, and also water circulation occurs within the protected area with no blocking or obstructing of any moving objects / organisms. Due to these reasons they are constructed for the protection of coast, without spoiling the beauty of the natural beach. For solving the above problems, Computational Fluid Dynamics (CFD) is introduced, wherein full scaled, three dimensional perspective of the interactions can be obtained using a three dimensional numerical simulation. The concept of CFD is nothing but utilisation of advanced",
-      "procedure": [],
-      "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/vegetation-based-breakwater/simulation/index.html",
+      "procedure": [
+        "Click on Wave attenuation in Vegetation Based Breakwater, go through the description and then click on NEXT button shown at the bottom right corner.",
+        "Hover mouse pointer on the experimental setup to know the naming of the setup.",
+        "Now select the answer from the given option and click on NEXT button.",
+        "Again select the condition to carry out the test, note the frequency and eccentricity value from wave calibration table and then click NEXT button.",
+        "Now set the selected frequency using speed knob.",
+        "Set the eccentricity by adjusting the knob.",
+        "Click on \"ON\" button to switch on the machine.",
+        "View the wave attenuation pattern in the wave flume and click on zoom button to view in zoomed view.",
+        "View the wave attenuation pattern on zoomed view."
+      ],
+      "simulationUrl": "",
       "summary": "Civil Engineering Marine Structures Wave Attenuation in Vegetation Based Breakwater To understand the wave attenuation pattern in, with vegetation and without vegetation based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
-      "downloadedAt": "2026-12-12T16:15:37.973Z"
+      "downloadedAt": "2026-12-12T21:26:41.154Z"
     },
     {
       "id": "civil-marine-structure-lab__3",
@@ -47,23 +57,10 @@
       "extractedTitle": "Specific Gravity of Cement and Aggregates",
       "aim": "Civil Engineering Marine Structures Specific Gravity of Cement and Aggregates To determine the specific gravity of cement and aggregates using Le-Chatelier flask and Pycnometer respectively.",
       "theory": "Civil Engineering Marine Structures Specific Gravity of Cement and Aggregates INTRODUCTION Specific Gravity of Cement : Specific Gravity is ratio of weight of a volume of a particular material to the weight of the same volume of water at a specified temperature. Every material has solid particles and pores which may contain water in it. Normally nominal mix design is based on the value of Specific Gravity of cement as 3.15. The value will change over time if the cement is exposed to various weather conditions. So it is essential to determine the Specific Gravity of Cement before using it. We all know that water cement ratio is an important factor which is directly proportional to workability and the strength of a bonding. If the cement has already more moisture in it then, the value of water cement ratio will actually affect the workability and strength rather than increasing it. If the Specific Gravity of cement is greater than 3.19 then, the cement is either not minced finely as per the industry standard or it has more moisture content which will affect the mix and bonding. Kerosene is the reference material for determining the specific gravity of cement. The reason for the use of kerosene as the reference material is that, unlike water, kerosene does not undergo any reaction when added to cement (when water is added to cement, hydration occurs). Kerosene has a specific gravity of 0.79 g/cc. Standard Le-Chatelier flask conforming to the dimensions shown in figure is used to determine Specific Gravity of cement. The samples of the cement shall be taken in accordance with the requirements of IS : 3535-1986 and the relevant standard specification for the type of cement",
-      "procedure": [
-        "When you open specific gravity of cement experiment, a window will open as shown.",
-        "Move mouse pointer over the description to read and recall the basic terms. Now click on Le-Chatelier flask to place it in a weighing machine and then click on NEXT Button at the bottom right corner to proceed.",
-        "Here the empty weight (W 1 ) of the flask will be obtained, then select answer to the question displaying, then click NEXT Button.",
-        "Now click on the stopper to open it and then click on hand with cement setup to add cement (almost 64g) into the flask.",
-        "Click on the stopper again to place it in its position and then click on Le-Chatelier flask to place it on weighing machine, ie (W 2 ), then click NEXT Button.",
-        "Now open the stopper by clicking on it then click on beaker to pour kerosene into it (W 3 ).",
-        "Repeat the above steps and add only kerosene to the flask (W 4 ), then Click NEXT Button.",
-        "Same way add water to the flask and then click on it to place it in weighing machine (W 5 ).",
-        "Calculate the specific gravity value of cement from the given observation and for formula click on FORMULA, enter the value and then click on CHECK.",
-        "Repeat the same steps in further trials to get the average specific gravity of cement, enter the value and click CHECK to verify the answer.",
-        "When you open specific gravity of fine aggregate simulation, a window will open as shown.",
-        "Move mouse pointer over the description to read and recall the basic terms. click on NEXT Button at the bottom right corner to proceed."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/cement-and-aggregates/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Specific Gravity of Cement and Aggregates To determine the specific gravity of cement and aggregates using Le-Chatelier flask and Pycnometer respectively.",
-      "downloadedAt": "2026-12-12T16:15:37.731Z"
+      "downloadedAt": "2026-12-12T21:26:40.758Z"
     },
     {
       "id": "civil-marine-structure-lab__4",
@@ -88,7 +85,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/fineness-modulus-of-aggregates/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Fineness Modulus of Cement and Aggregates To determine the fineness modulus of cement, fine aggregate and course aggregate.",
-      "downloadedAt": "2026-12-12T16:15:36.354Z"
+      "downloadedAt": "2026-12-12T21:26:37.976Z"
     },
     {
       "id": "civil-marine-structure-lab__5",
@@ -113,7 +110,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/time-of-cement/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Standard Consistency and Initial Setting Time of Cement To determine standard consistency and initial setting time of a given cement sample by Vicat apparatus, and to analyse the effect on consistency of cement with increasing water content.",
-      "downloadedAt": "2026-12-12T16:15:36.459Z"
+      "downloadedAt": "2026-12-12T21:26:38.066Z"
     },
     {
       "id": "civil-marine-structure-lab__6",
@@ -137,7 +134,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/concrete-mix-design/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Concrete Mix Design To determine the mix proportion for selected grades of concrete, and to understand the effect of water-cement ratio on strength of concrete and effect under or over-designed concrete.",
-      "downloadedAt": "2026-12-12T16:15:37.003Z"
+      "downloadedAt": "2026-12-12T21:26:38.069Z"
     },
     {
       "id": "civil-marine-structure-lab__7",
@@ -162,7 +159,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/slump-test/simulation/index.html",
       "summary": "Civil Engineering Marine Structures To determine the workability of concrete mix.",
-      "downloadedAt": "2026-12-12T16:15:36.242Z"
+      "downloadedAt": "2026-12-12T21:26:38.218Z"
     }
   ]
 }

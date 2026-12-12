@@ -19,9 +19,9 @@
         "Click on the project raster tab to view the projected coordinate system entered and click on OK to proceed.",
         "Obtain the Inference and go through it."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/georeferencing-toposheet/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Georeferencing of Toposheet To understand the concept of georeferencing, by georeferencing the given toposheet of Mangalore.",
-      "downloadedAt": "2026-12-12T16:15:33.095Z"
+      "downloadedAt": "2026-12-12T21:26:33.815Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__2",
@@ -43,7 +43,7 @@
       ],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/gis-data/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Cartography of GIS data To perform the cartography of the given Digital Elevation Model (DEM) map and to ensure the desired amount of knowledge in its spatial relationship.",
-      "downloadedAt": "2026-12-12T16:15:32.239Z"
+      "downloadedAt": "2026-12-12T21:26:32.157Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__3",
@@ -62,7 +62,7 @@
       ],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/leaf-area-index/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS LAI using leaf area index meter To calculate the LAI of the vegetation using leaf area index meter",
-      "downloadedAt": "2026-12-12T16:15:31.346Z"
+      "downloadedAt": "2026-12-12T21:26:32.334Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__4",
@@ -83,9 +83,9 @@
         "Click on the watershed to view Basins.",
         "Click on the selected map to view a subbasins."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/digital-elevation-model/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Extraction of Topographical features using DEM data To extract the topographical features and delineate watershed from the Shuttle Radar Topographic Mission (SRTM) Digital Elevation Method.",
-      "downloadedAt": "2026-12-12T16:15:32.973Z"
+      "downloadedAt": "2026-12-12T21:20:04.063Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__5",
@@ -110,7 +110,7 @@
       ],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/gis-vector-layers/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Digitization of feature classes in GIS through Vector Layers To digitize the given map using the appropriate vector layer",
-      "downloadedAt": "2026-12-12T16:15:32.212Z"
+      "downloadedAt": "2026-12-12T21:26:34.657Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__6",
@@ -135,14 +135,14 @@
       ],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/photogrammetry/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Photogrammetry: RGB data capturing using UAV To obtain an orthomosaic map using photogrammetric drones.",
-      "downloadedAt": "2026-12-12T16:15:31.024Z"
+      "downloadedAt": "2026-12-12T21:26:34.765Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__7",
       "name": "Georeferencing aerial maps using DGPS (Differential GPS)",
       "url": "https://ars-nitk.vlabs.ac.in/exp/differential-gps/",
       "extractedTitle": "Georeferencing aerial maps using DGPS (Differential GPS)",
-      "aim": "Civil Engineering Advanced Remote Sensing and GIS Georeferencing aerial maps using DGPS (Differential GPS) Introduction An enhancement to the Global Positioning System (GPS) which provides improved location accuracy, in the range of operations of each system, from the 15m nominal GPS accuracy to about 1–3 cm in case of the best implementations. DGPS uses a network of fixed ground-based reference stations to broadcast the difference between the positions indicated by the GPS satellite system and known fixed positions. DGPS (Differential GPS) is essentially a system to provide positional corrections to GPS signals. DGPS uses a fixed, known posi",
+      "aim": "Civil Engineering Advanced Remote Sensing and GIS Georeferencing aerial maps using DGPS (Differential GPS) To learn the procedure of how to set up the base station in a DGPS survey.",
       "theory": "Civil Engineering Advanced Remote Sensing and GIS Georeferencing aerial maps using DGPS (Differential GPS) Introduction An enhancement to the Global Positioning System (GPS) which provides improved location accuracy, in the range of operations of each system, from the 15m nominal GPS accuracy to about 1–3 cm in case of the best implementations. DGPS uses a network of fixed ground-based reference stations to broadcast the difference between the positions indicated by the GPS satellite system and known fixed positions. DGPS (Differential GPS) is essentially a system to provide positional corrections to GPS signals. DGPS uses a fixed, known position to adjust real-time GPS signals to eliminate pseudorange errors. GPS signals coming from satellites down to the ground have to travel through layers of the earth’s atmosphere - subjected to delays. Affects the time taken for the signal to travel from any given satellite to a GPS receiver. The error in distance due to this phenomenon is called pseudorange errors. These corrections are then transmitted to the receivers which are usually short range. Pseudorange error correction mechanism in DGPS System Errors that can be compensated with DGPS system are: Signal noise 0-30m - All removed Clock drift 0-1.5m - All removed Multipath 0-1m - All removed Ephemeris data 1-5m - All removed Troposphere 0-30m - All removed Ionosphere 0-30m - Mostly removed Image depicting various sources of error in GPS Signals",
       "procedure": [
         "When you open Setting up the Base Station simulation, a window will open as shown below, click on Description to understand the terminologies, click on NEXT button to proceed.",
@@ -159,8 +159,8 @@
         "Select the correct answer to proceed with the simulation."
       ],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/differential-gps/simulation/index.html",
-      "summary": "Civil Engineering Advanced Remote Sensing and GIS Georeferencing aerial maps using DGPS (Differential GPS) Introduction An enhancement to the Global Positioning System (GPS) which provides improved location accuracy, in the range of operations of each system, from the 15m nominal GPS accuracy to about 1–3 cm in case of the best implementations. DGPS uses a network of fixed ground-based reference stations to broadcast the difference between the positions indicated by the GPS satellite system and known fixed positions. DGPS (Differential GPS) is essentially a system to provide positional corrections to GPS signals. DGPS uses a fixed, known posi",
-      "downloadedAt": "2026-12-12T16:15:32.603Z"
+      "summary": "Civil Engineering Advanced Remote Sensing and GIS Georeferencing aerial maps using DGPS (Differential GPS) To learn the procedure of how to set up the base station in a DGPS survey.",
+      "downloadedAt": "2026-12-12T21:26:34.853Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__8",
@@ -169,23 +169,10 @@
       "extractedTitle": "Solar Panel monitoring using datas from UAV with thermal camera",
       "aim": "Civil Engineering Advanced Remote Sensing and GIS Solar Panel monitoring using datas from UAV with thermal camera To obtain a thermal map using a UAV with a thermal camera.",
       "theory": "Civil Engineering Advanced Remote Sensing and GIS Solar Panel monitoring using datas from UAV with thermal camera A thermal camera is a device that creates an image using infrared radiation, similar to a normal camera that forms an image using visible light. Instead of the 400–700 nanometre (nm) range of the visible light camera, infrared cameras are sensitive to wavelengths from about 1,000 nm to about 14,000 nm. Special thermal sensors in the cameras read these waves, and the data is processed to produce a visible image, acting much like traditional optical cameras. However, unlike regular RGB cameras, a thermal camera collects light waves that we can view with our eyes. Heat and light are both parts of the electromagnetic spectrum, but a camera that can detect visible light won't see thermal energy and vice versa. Thermal cameras capture infrared energy and use the data to create images through digital or analog video outputs. The principle of infrared thermography is based on the physical phenomenon that anybody of a temperature above absolute zero (-273.15 °C) emits electromagnetic radiation. There is a clear correlation between the surface of a body and the intensity and spectral composition of its emitted radiation. Thermal cameras have been just as instrumental in industrial inspection, where they have been used to track temperature differences during pipeline inspections and monitor infrared radiation from power lines. The ability to read heat and watch the temperature difference of a subject is an invaluable resource. Though drones with traditional cameras have been leveraged in the real estate market for years, thermal drones can also prove valuable. The",
-      "procedure": [
-        "Note down the Objectives and Apparatus used. Click on Next to proceed.",
-        "Click on the antennas of the transmitter to unfold them. Click on Next.",
-        "Click on the device to place it on the holder of the transmitter.",
-        "Click on the battery to insert the battery into the transmitter. Click on Next.",
-        "Click on the button to remove the drone from the box",
-        "Click on the arms to get them to position, click on the arm to lock the arm",
-        "Click on the propeller to fix it to the motor by rotating it.",
-        "Click on the battery to insert it in the slot in the drone",
-        "Click on the landing pad to place the drone before flying.",
-        "Click on the knob to remove the knob and place the camera in the slot.",
-        "Click on the start button to start the mission planning.",
-        "Click on the aOpen the Flight planning Mission, Enter the name of the project. Click on Fly and select the flight height from the drop-down menu. Note down the corresponding resolution, and flight time. Click on Show Area to note down the area to be surveyed."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/solar-panel-monitoring/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Solar Panel monitoring using datas from UAV with thermal camera To obtain a thermal map using a UAV with a thermal camera.",
-      "downloadedAt": "2026-12-12T16:15:31.489Z"
+      "downloadedAt": "2026-12-12T21:26:35.278Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__9",
@@ -210,7 +197,7 @@
       ],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/volume-estimation/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Volume estimation using aerial LIDAR To estimate the volume using Drone LiDAR",
-      "downloadedAt": "2026-12-12T16:15:31.568Z"
+      "downloadedAt": "2026-12-12T21:26:32.086Z"
     },
     {
       "id": "civil-advanced-remote-sensing-and-gis-lab-new__10",
@@ -235,7 +222,7 @@
       ],
       "simulationUrl": "https://ars-nitk.vlabs.ac.in/exp/multispectral-uav/simulation/index.html",
       "summary": "Civil Engineering Advanced Remote Sensing and GIS Precision agriculture using Multispectral UAV To monitor plant health using a Multispectral camera in a photogrammetry survey.",
-      "downloadedAt": "2026-12-12T16:15:31.081Z"
+      "downloadedAt": "2026-12-12T21:26:32.268Z"
     }
   ]
 }

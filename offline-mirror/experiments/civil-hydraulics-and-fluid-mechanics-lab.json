@@ -20,7 +20,7 @@
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/bernoullis/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Bernoulli's Experiment The primary aim of this experiment is to verify Bernoulli's theorem by experimentally demonstrating the principle of conservation of energy in fluid flow. This involves observing the relationship between pressure, velocity, and elevation in a steady, incompressible fluid as it flows through a converging-diverging pipe section. Understanding this principle is fundamental to the study of hydraulics and fluid mechanics, providing a practical foundation for civil engineering applications.",
-      "downloadedAt": "2026-12-12T16:15:37.162Z"
+      "downloadedAt": "2026-12-12T21:26:38.031Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__2",
@@ -39,7 +39,7 @@
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/venturi-meter/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Venturi-Meter Experiment The primary aim of this experiment is to study the working principle of a Venturi meter and to determine the rate of flow of fluid through a pipe using pressure differences. The experiment demonstrates the application of Bernoulli's theorem and the continuity equation by observing the relationship between pressure head and discharge in a converging-diverging passage. This provides a practical understanding of flow measurement techniques widely used in hydraulic engineering.",
-      "downloadedAt": "2026-12-12T16:15:36.136Z"
+      "downloadedAt": "2026-12-12T21:26:37.629Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__3",
@@ -48,10 +48,17 @@
       "extractedTitle": "Orifices Experiment",
       "aim": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Orifices Experiment The primary aim of this experiment is to study the flow of water through an orifice and to determine its coefficient of discharge. The experiment demonstrates the conversion of pressure energy into kinetic energy as fluid emerges from an opening under a constant head. Understanding the hydraulic behaviour of orifices is essential for the design and analysis of flow-measuring and discharge-control structures.",
       "theory": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Orifices Experiment An orifice is a small opening of regular shape provided in the side or bottom of a tank through which a liquid flows under the action of gravity. The pressure exerted by the liquid above the opening causes the fluid to emerge as a free jet. As the liquid passes through the orifice, its pressure energy is converted into kinetic energy. The velocity and discharge of the jet depend on the head of liquid above the orifice and the characteristics of the opening. In practice, the jet contracts after leaving the orifice and experiences energy losses due to friction and turbulence. Consequently, the actual flow differs from the ideal theoretical prediction. The Orifices experiment studies these effects and determines the coefficients that describe the behaviour of the flowing jet. Everyday Intuition The flow through an orifice can be observed in many common situations. Water flowing from a hole in a storage tank. Leakage through a small opening in a pipe. Water emerging from a reservoir outlet. Flow through irrigation outlets. In each case, a greater water level above the opening produces a higher velocity of the issuing jet. The jet initially contracts to a smaller cross-section before gradually expanding as it moves through the air. This contraction and subsequent expansion are characteristic features of orifice flow. Experimental Relevance The objective of the Orifices experiment is to study the discharge of water through an orifice under a constant head and to determine the coefficients governing the flow. The experiment involves: Measuring the actual discharge through the",
-      "procedure": [],
+      "procedure": [
+        "Click/Tap on the Start button to start the experiment.",
+        "The water shall start flowing through the flow channel. The level in the two tubes shall start rising accordingly. Notice closely the flow of water after it encounters the orifice.",
+        "Eventually the water will reach the maximum height for each tube.",
+        "Try to change the flow speed by using Control flow speed glider. Bringing the glider to the left will slow down the water flow whereas bringing it to the right will speed it up!",
+        "The Control flow speed glider is dynamic and can be changed midway when the water is filling up too.",
+        "Click/Tap on the Reset button to restart the expeirment afresh, i.e., with empty apparatus."
+      ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/orifices/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Orifices Experiment The primary aim of this experiment is to study the flow of water through an orifice and to determine its coefficient of discharge. The experiment demonstrates the conversion of pressure energy into kinetic energy as fluid emerges from an opening under a constant head. Understanding the hydraulic behaviour of orifices is essential for the design and analysis of flow-measuring and discharge-control structures.",
-      "downloadedAt": "2026-12-12T16:15:37.932Z"
+      "downloadedAt": "2026-12-12T21:26:37.773Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__4",
@@ -70,7 +77,7 @@
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/mouthpieces/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Mouthpieces Experiment The primary aim of this experiment is to study the flow of water through a mouthpiece and to determine its coefficient of discharge. A mouthpiece is an attachment to an orifice that increases the rate of discharge by modifying the flow pattern. This experiment helps in understanding the hydraulic characteristics of mouthpieces and their practical applications in fluid transport systems.",
-      "downloadedAt": "2026-12-12T16:15:36.960Z"
+      "downloadedAt": "2026-12-12T21:26:36.892Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__5",
@@ -89,7 +96,7 @@
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/weirs/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Weirs Experiment The primary aim of this experiment is to study the flow of water over a broad-crested weir and to determine its coefficient of discharge. Weirs are commonly used for measuring and controlling the flow of water in open channels. This experiment provides practical knowledge of discharge measurement and the hydraulic behaviour of flow over weirs.",
-      "downloadedAt": "2026-12-12T16:15:37.709Z"
+      "downloadedAt": "2026-12-12T21:26:37.146Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__6",
@@ -108,7 +115,7 @@
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/channels/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Channels Experiment The primary aim of this experiment is to study the measurement of discharge in an open channel using sharp-crested weirs. The experiment demonstrates the relationship between the head of water over the weir crest and the corresponding discharge, providing practical understanding of open-channel flow measurement techniques used in hydraulic engineering.",
-      "downloadedAt": "2026-12-12T16:15:36.762Z"
+      "downloadedAt": "2026-12-12T21:26:38.204Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__7",
@@ -128,14 +135,14 @@
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/reynolds/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Reynold's Experiment The primary aim of this experiment is to verify Reynolds' experiment and to determine the different regimes of fluid flow in a pipe. By observing the behaviour of a dye filament under varying flow conditions, the experiment demonstrates the transition between laminar, transitional, and turbulent flow based on the Reynolds number. This concept is fundamental to the study of fluid mechanics and pipe flow analysis.",
-      "downloadedAt": "2026-12-12T16:15:35.932Z"
+      "downloadedAt": "2026-12-12T21:26:37.756Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__8",
       "name": "Jets Experiment",
       "url": "https://eerc03-iiith.vlabs.ac.in/exp/jets/",
       "extractedTitle": "Jets Experiment",
-      "aim": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Jets Experiment A fluid in motion possesses momentum because of its mass and velocity. When a jet of water strikes a stationary or moving surface, the momentum of the fluid changes, producing a force on the surface. The magnitude of this force depends on: Mass flow rate of the jet, Velocity of the jet, Shape and orientation of the surface, Change in the direction of flow. The principle governing the impact of a jet is based on Newton's second law of motion, which states that the force acting on a body is equal to the rate of change of momentum. The Jets experiment ",
+      "aim": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Jets Experiment The primary aim of this experiment is to verify the momentum equation by studying the impact of a jet of water on different types of vanes. The experiment demonstrates the relationship between the force exerted by the jet and the change in momentum of the flowing fluid. This provides practical insight into the principles governing hydraulic machines and fluid propulsion systems.",
       "theory": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Jets Experiment A fluid in motion possesses momentum because of its mass and velocity. When a jet of water strikes a stationary or moving surface, the momentum of the fluid changes, producing a force on the surface. The magnitude of this force depends on: Mass flow rate of the jet, Velocity of the jet, Shape and orientation of the surface, Change in the direction of flow. The principle governing the impact of a jet is based on Newton's second law of motion, which states that the force acting on a body is equal to the rate of change of momentum. The Jets experiment demonstrates this principle by measuring the force exerted by a water jet on different target surfaces and comparing the experimental results with theoretical predictions. Everyday Intuition The effect of a moving fluid exerting force can be observed in many everyday situations. A garden hose pushes backward when water flows rapidly. A firefighter must firmly hold a high-pressure hose because of the reaction force of the jet. Water striking a paddle wheel causes it to rotate. River currents exert forces on bridge piers and hydraulic structures. In each case, the moving water transfers momentum to the object it strikes. The Jets experiment provides a controlled laboratory demonstration of this momentum transfer. Experimental Relevance The objective of the Jets experiment is to study the force exerted by a jet of water on different surfaces and verify the principle of linear momentum. The experiment involves: Producing a steady water jet, Directing the jet onto various target surfaces, Measuring the force exerted by the jet,",
       "procedure": [
         "Click/Tap on the Start button to start the experiment.",
@@ -146,8 +153,8 @@
         "Click/Tap on the Reset button to restart the expeirment afresh, i.e., with empty apparatus."
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/jets/simulation/index.html",
-      "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Jets Experiment A fluid in motion possesses momentum because of its mass and velocity. When a jet of water strikes a stationary or moving surface, the momentum of the fluid changes, producing a force on the surface. The magnitude of this force depends on: Mass flow rate of the jet, Velocity of the jet, Shape and orientation of the surface, Change in the direction of flow. The principle governing the impact of a jet is based on Newton's second law of motion, which states that the force acting on a body is equal to the rate of change of momentum. The Jets experiment ",
-      "downloadedAt": "2026-12-12T16:15:37.477Z"
+      "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Jets Experiment The primary aim of this experiment is to verify the momentum equation by studying the impact of a jet of water on different types of vanes. The experiment demonstrates the relationship between the force exerted by the jet and the change in momentum of the flowing fluid. This provides practical insight into the principles governing hydraulic machines and fluid propulsion systems.",
+      "downloadedAt": "2026-12-12T21:26:37.142Z"
     },
     {
       "id": "civil-hydraulics-and-fluid-mechanics-lab__9",
@@ -168,7 +175,7 @@
       ],
       "simulationUrl": "https://eerc03-iiith.vlabs.ac.in/exp/turbines/simulation/index.html",
       "summary": "Civil Engineering Hydraulics and Fluid Mechanics Lab Observations Observations Turbines Experiment The primary aim of this experiment is to study the performance characteristics of a hydraulic turbine by analysing the variation of output power and efficiency with speed under different operating conditions. The experiment provides practical understanding of energy conversion from hydraulic energy to mechanical energy and the factors affecting turbine performance.",
-      "downloadedAt": "2026-12-12T16:15:36.226Z"
+      "downloadedAt": "2026-12-12T21:26:37.381Z"
     }
   ]
 }

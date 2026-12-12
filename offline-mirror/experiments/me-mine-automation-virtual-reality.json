@@ -18,9 +18,9 @@
         "Then click on the \"Calculate\" button to measure the Psychrometric Properties for the dry_bulb_temp and wet_bulb_temp and the barometric pressure.",
         "After that reset all the fields for next measurement if you want to measure by clicking the button \"Reset\"."
       ],
-      "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/assmann-psychrometer/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Use of Assmann Psychrometer and Estimation of Psychrometer Properties Estimation of psychrometric properties of air relevant to climatic conditions of an environment and acquire skill for handling Assmann psychrometer.",
-      "downloadedAt": "2026-12-12T16:15:28.262Z"
+      "downloadedAt": "2026-12-12T21:20:04.630Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__2",
@@ -45,7 +45,7 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/method-factor-duct/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Determination of method factor of a duct Objective of this experiment is to find out the method factor of a duct so that from a single point measurement of velocity at the centre, average velocity of flow over the duct cross section can be obtained without traversing.",
-      "downloadedAt": "2026-12-12T16:15:28.202Z"
+      "downloadedAt": "2026-12-12T21:26:30.417Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__3",
@@ -70,14 +70,14 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/ventilation-system/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Performance Evaluation of Mine Evasee Present in a Ventilation System The objective of this experiment is to find out efficiency of an Evasee in terms of pressure recovery in a mine ventilation system.",
-      "downloadedAt": "2026-12-12T16:15:29.830Z"
+      "downloadedAt": "2026-12-12T21:26:29.984Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__4",
       "name": "Calibration of orifice plates",
       "url": "https://mv-iitkgp.vlabs.ac.in/exp/orifice-plates/",
-      "extractedTitle": "Calibration of orifice plates",
-      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Plate of orifice, containing a concentric circular cut, place into duct such that the plate of orifice is concentric with the duct (Figure1). Air quantity following through the duct with the presence of plate of orifice is formulated as $$ Q= \\alpha A_2 \\sqrt{\\frac{2(\\delta P)}{\\rho - (1-m^2)}} -------------------- (1) $$ α = coefficient of discharge A2 = Area of cross-section of the opening of the orifice plate ΔP = Static pressure difference of the two sides of orifice plate i.e. (P1−P2). In this case, P1 is the static pressure before the plate and P2 is ",
+      "extractedTitle": "Calibration of Orifice Plates",
+      "aim": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Aim of the experiment Calibration of Orifice Plates",
       "theory": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Plate of orifice, containing a concentric circular cut, place into duct such that the plate of orifice is concentric with the duct (Figure1). Air quantity following through the duct with the presence of plate of orifice is formulated as $$ Q= \\alpha A_2 \\sqrt{\\frac{2(\\delta P)}{\\rho - (1-m^2)}} -------------------- (1) $$ α = coefficient of discharge A2 = Area of cross-section of the opening of the orifice plate ΔP = Static pressure difference of the two sides of orifice plate i.e. (P1−P2). In this case, P1 is the static pressure before the plate and P2 is the static pressure after the plate. ρ = Density of medium; in this case the medium is air so its value is 1. m = Cross-section area ratio of plate of orifice opening with the duct opening = A2/A1 where as A1 is the cross-section area of the opening of the duct. In this experiment the design is in such a way that the value of m is 0.5. In this experiment, the discharge coefficient will be determined from the equation1 with varying the air quantity by changing the throttling device at the end of the duct and calculating pressure difference by measuring pressures at the two sides of the plate of orifice. Air quantity will be determined by multiplying the area with air velocity measured by the anemometer. So from the equation1 the discharge coefficient α will be determined which is given below in equation2. $$ \\alpha = \\frac{Q}{A_2 \\sqrt{\\frac{2(\\delta P)}{\\rho - (1-m^2)}}} ----------------- (2) $$ Instruments: The required instruments in this experiment are given below. Orifice plate (Situated into the duct) Throttling devices U tube",
       "procedure": [
         "Fan in the duct will be started.",
@@ -88,8 +88,8 @@
         "Five reading i.e. air velocity and pressure different will be taken by varying air quantity with changing the throttling device."
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/orifice-plates/simulation/index.html",
-      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Plate of orifice, containing a concentric circular cut, place into duct such that the plate of orifice is concentric with the duct (Figure1). Air quantity following through the duct with the presence of plate of orifice is formulated as $$ Q= \\alpha A_2 \\sqrt{\\frac{2(\\delta P)}{\\rho - (1-m^2)}} -------------------- (1) $$ α = coefficient of discharge A2 = Area of cross-section of the opening of the orifice plate ΔP = Static pressure difference of the two sides of orifice plate i.e. (P1−P2). In this case, P1 is the static pressure before the plate and P2 is ",
-      "downloadedAt": "2026-12-12T16:15:30.800Z"
+      "summary": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Orifice Plates Aim of the experiment Calibration of Orifice Plates",
+      "downloadedAt": "2026-12-12T21:26:31.782Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__5",
@@ -111,7 +111,7 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/askania-minimeter/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Calibration of Inclined Tube Manometer using Askania Minimeter To Calibrate Inclined Tube Manometer using Askania Minimeter",
-      "downloadedAt": "2026-12-12T16:15:28.120Z"
+      "downloadedAt": "2026-12-12T21:20:01.845Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__6",
@@ -129,7 +129,7 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/mine-airways/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Frictional Co-efficient of Mine Airway To determine the frictional coefficient of duct for mine airways.",
-      "downloadedAt": "2026-12-12T16:15:28.203Z"
+      "downloadedAt": "2026-12-12T21:26:29.975Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__7",
@@ -149,7 +149,7 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/pitot-tube/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Precise Traversing in a Duct using Pitot Tube The purpose of this experiment is to finding the velocity profile of air flow in a ventilation duct and estimation of average velocity of air from the different point measurements in a cross-section.",
-      "downloadedAt": "2026-12-12T16:15:29.494Z"
+      "downloadedAt": "2026-12-12T21:26:30.135Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__8",
@@ -169,7 +169,7 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/air-velocity/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Establishment of the Relationship between Kata Cooling Power and Air Velocity The purpose of this experiment is to get familiarized with Kata thermometer and its operation, and then estimation of cooling power of any working environment. In addition this experiment also addresses how the wet bulb temperature (T W ) and velocity of air (v) influence the cooling power of the air.",
-      "downloadedAt": "2026-12-12T16:15:29.698Z"
+      "downloadedAt": "2026-12-12T21:26:33.359Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__9",
@@ -190,7 +190,7 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/drag-coefficient/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient The purpose of this experiment is to find out the amount of shock pressure loss occurs when a tub is present in the path of air flow. This experiment will also allow to determine the drag co-efficient (C D ) of shock pressure losses in presence of a single tub.",
-      "downloadedAt": "2026-12-12T16:15:28.234Z"
+      "downloadedAt": "2026-12-12T21:26:30.328Z"
     },
     {
       "id": "me-mine-automation-virtual-reality__10",
@@ -209,7 +209,7 @@
       ],
       "simulationUrl": "https://mv-iitkgp.vlabs.ac.in/exp/fan-rating-test/simulation/index.html",
       "summary": "Mechanical Engineering Mine Automation & Virtual Reality Theory of Fan Rating Test The objective of the experiment is the determination of fan characteristics such as finding out the fan static and total pressures, power input to the fan and total efficiency of the fan for various flow rates at the rated speed.",
-      "downloadedAt": "2026-12-12T16:15:28.811Z"
+      "downloadedAt": "2026-12-12T21:26:29.981Z"
     }
   ]
 }

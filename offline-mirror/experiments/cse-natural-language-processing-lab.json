@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/word-analysis/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study Word Analysis To understand and practice morphological analysis of words through interactive exploration of linguistic features across different languages. This experiment aims to help students develop proficiency in identifying and analyzing the morphological components of words, including roots, affixes, and grammatical features such as gender, number, person, case, and tense. Through hands-on interaction with words from English and Hindi, students will learn to decompose complex word forms into their constituent parts and understand how morphological",
-      "downloadedAt": "2026-12-12T16:14:57.256Z"
+      "downloadedAt": "2026-12-12T21:26:13.009Z"
     },
     {
       "id": "cse-natural-language-processing-lab__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/word-generation/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study Word Generation To understand and practice morphological generation of words through interactive exploration of linguistic features across different languages. This experiment aims to help students develop proficiency in identifying and combining morphological components to generate words, including roots, affixes, and grammatical features such as gender, number, person, case, and tense. Through hands-on interaction with words from English and Hindi, students will learn to construct complex word forms from their constituent parts and understand how morp",
-      "downloadedAt": "2026-12-12T16:14:57.757Z"
+      "downloadedAt": "2026-12-12T21:26:13.629Z"
     },
     {
       "id": "cse-natural-language-processing-lab__3",
@@ -60,10 +60,23 @@
       "extractedTitle": "Morphology",
       "aim": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study To understand and practice morphological analysis of Hindi words through interactive exploration of linguistic paradigms and the Add-Delete table methodology. This experiment aims to help students develop proficiency in identifying and analyzing the morphological components of Hindi words, including roots, affixes, and grammatical features such as gender, number, person, case, and tense. Through hands-on interaction with Hindi word paradigms and the Add-Delete table methodology, students will learn to decompose complex word forms into their constituent parts and understand how morphological features are encoded through systematic transformations.",
       "theory": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study Morphological analysis is a fundamental concept in linguistics and Natural Language Processing (NLP). It involves breaking down words into their smallest meaningful units called morphemes and understanding how these units combine to create different word forms. This experiment focuses specifically on Hindi morphology and the Add-Delete table methodology for systematic morphological analysis. 1. Morphological Analysis Fundamentals Definition and Scope Morphological Analysis is the process of identifying and describing the morphological structure of words by breaking them down into their constituent morphemes. A morpheme is the smallest meaningful linguistic unit that cannot be further divided without losing its meaning. Types of Morphemes Root Morphemes Carry the core meaning of the word Cannot be broken down further without losing meaning Example: बच्चा (bachchaa - \"child\"), खेल (khel - \"play\") Affix Morphemes Modify the meaning or grammatical function of the root Can be prefixes (before root) or suffixes (after root) Example: -ई (feminine suffix), -ए (plural suffix), ओं (oblique plural suffix) 2. Hindi Morphological Features Grammatical Categories Hindi words can be analyzed according to several grammatical features: Gender (लिंग) Masculine (पुल्लिंग) : लड़का (ladkaa - \"boy\"), घर (ghar - \"house\"), मकान (makaan - \"house\"), बाजार (bazaar - \"market\") Feminine (स्त्रीलिंग) : लड़की (ladkii - \"girl\"), पुस्तक (pustak - \"book\"), किताब (kitaab - \"book\"), मेज (mej - \"table\"), कुर्सी (kursi - \"chair\"), खिड़की (khidki - \"window\"), दुकान (dukaan - \"shop\") Number (वचन) Singular (एकवचन) : बच्चा",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Action : Click on the \"Select Word\" dropdown menu.",
+        "Options : Choose from the available Hindi words (e.g., बच्चा, लड़का, मकान, etc.).",
+        "Expected Result : The word will be displayed in the interface, and the paradigm table will show all its morphological variants.",
+        "Delete Column : What needs to be removed from the root word. If nothing is deleted, select None .",
+        "Add Column : What needs to be added to create the new form. If nothing is added, select None .",
+        "Number : Singular or Plural",
+        "Case : Direct or Oblique",
+        "For each row, compare the root word and the target form.",
+        "Select the appropriate deletion and addition from the dropdowns. Use None for unchanged forms.",
+        "Submit : Click the \"Submit\" button after filling all dropdowns.",
+        "Get Answer : The \"Get Answer\" button is always available. Clicking it will show the correct Add-Delete table and a supportive explanation, regardless of your input.",
+        "Supportive Explanation : After submitting correct answers or clicking \"Get Answer\", a detailed explanation will appear, clarifying why \"None\" is used for unchanged forms and describing the morphological rules."
+      ],
+      "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/morphology/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study To understand and practice morphological analysis of Hindi words through interactive exploration of linguistic paradigms and the Add-Delete table methodology. This experiment aims to help students develop proficiency in identifying and analyzing the morphological components of Hindi words, including roots, affixes, and grammatical features such as gender, number, person, case, and tense. Through hands-on interaction with Hindi word paradigms and the Add-Delete table methodology, students will learn to decompose complex word forms into their constituent ",
-      "downloadedAt": "2026-12-12T16:14:59.123Z"
+      "downloadedAt": "2026-12-12T21:26:16.115Z"
     },
     {
       "id": "cse-natural-language-processing-lab__4",
@@ -88,7 +101,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/n-grams/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study To understand and practice the computation and application of N-Gram models for natural language, focusing on bigram and trigram probability calculations. This experiment aims to help students develop proficiency in building and analyzing N-Gram models (such as bigrams and trigrams) for language data. Through hands-on interaction, students will learn how to compute N-Gram probabilities, apply the Markov assumption, and use these models to estimate the likelihood of word sequences in sentences. The experiment emphasizes both the theoretical foundation an",
-      "downloadedAt": "2026-12-12T16:14:57.439Z"
+      "downloadedAt": "2026-12-12T21:26:13.150Z"
     },
     {
       "id": "cse-natural-language-processing-lab__5",
@@ -113,7 +126,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/n-grams-smoothing/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study N-Grams Smoothing To understand and practice smoothing techniques for N-gram language models through interactive exploration of bigram probability estimation and handling of sparse data. This experiment aims to help students develop proficiency in applying smoothing methods (such as Add-One Smoothing) to N-gram models, analyze the impact of smoothing on probability distributions, and understand how smoothing addresses the problem of zero-probability N-grams in natural language processing.",
-      "downloadedAt": "2026-12-12T16:14:57.266Z"
+      "downloadedAt": "2026-12-12T21:26:13.699Z"
     },
     {
       "id": "cse-natural-language-processing-lab__6",
@@ -122,23 +135,10 @@
       "extractedTitle": "POS Tagging - Hidden Markov Model",
       "aim": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study POS Tagging - Hidden Markov Model To understand and practice Hidden Markov Models for Part-of-Speech tagging through interactive exploration of probabilistic sequence modeling. This experiment aims to help students develop proficiency in building and applying HMM-based POS taggers that automatically assign grammatical categories (noun, verb, adjective, etc.) to words in sentences. Through hands-on interaction with transition and emission probability matrices, students will learn to train HMM models, understand the Viterbi algorithm for sequence prediction, and analyze how contextual probabilities resolve ambiguous word classifications in natural language processing.",
       "theory": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study POS Tagging - Hidden Markov Model Part-of-Speech (POS) tagging is a fundamental task in Natural Language Processing that assigns grammatical categories to words in a sentence. Hidden Markov Models provide a probabilistic framework for this sequential labeling problem. 1. Part-of-Speech Tagging POS tagging involves assigning grammatical labels (noun, verb, adjective, etc.) to words based on their context and usage in a sentence. Example: Contextual Ambiguity The word \"park\" can have different POS tags depending on context: \"The boy is playing in the park .\" → park/NOUN \" Park the car here.\" → park/VERB \"We visited Park Avenue.\" → Park/PROPER_NOUN 2. Hidden Markov Model Framework An HMM for POS tagging treats the problem as a sequence labeling task where: Hidden States : POS tags (NOUN, VERB, ADJ, DET, etc.) Observations : Words in the sentence Goal : Find the most likely sequence of tags for a given sentence 3. HMM Components Transition Probabilities (A) The probability of moving from one POS tag to another: A = {a i,j = P(tag j | tag i )} Example: P(NOUN | DET) = 0.7 (high probability that a noun follows a determiner) Emission Probabilities (B) The probability of observing a word given a POS tag: B = {b i,k = P(word k | tag i )} Example: P(\"the\" | DET) = 0.6 (high probability that \"the\" is a determiner) Initial State Distribution (π) The probability distribution over starting POS tags: π = {π i = P(tag 1 = i)} 4. Training the HMM From Annotated Corpus Given a corpus with words tagged with their POS labels: They/PRON cut/VERB the/DET paper/NOUN ./PUNCT He/PRON asked/VERB for/PREP",
-      "procedure": [
-        "Corpus Display Area : Shows the training corpus with word/tag pairs",
-        "Transition Matrix : Displays probabilities of moving from one POS tag to another",
-        "Emission Matrix : Shows probabilities of observing words given POS tags",
-        "Input Section : Where you can enter sentences for POS tagging",
-        "Results Display : Shows the step-by-step Viterbi algorithm execution",
-        "Review the provided training corpus displayed in the interface",
-        "Observe how words are paired with their corresponding POS tags",
-        "Notice the format: word/tag for each token",
-        "Pay attention to special markers like EOS/eos (End of Sentence)",
-        "Examine the transition probabilities between POS tags",
-        "Each cell shows P(tag_j | tag_i) - probability of tag_j following tag_i",
-        "Notice how certain tag sequences are more likely than others"
-      ],
-      "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/markov-model/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study POS Tagging - Hidden Markov Model To understand and practice Hidden Markov Models for Part-of-Speech tagging through interactive exploration of probabilistic sequence modeling. This experiment aims to help students develop proficiency in building and applying HMM-based POS taggers that automatically assign grammatical categories (noun, verb, adjective, etc.) to words in sentences. Through hands-on interaction with transition and emission probability matrices, students will learn to train HMM models, understand the Viterbi algorithm for sequence predicti",
-      "downloadedAt": "2026-12-12T16:14:57.098Z"
+      "downloadedAt": "2026-12-12T21:26:16.648Z"
     },
     {
       "id": "cse-natural-language-processing-lab__7",
@@ -163,7 +163,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/viterbi-decoding/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study POS Tagging - Viterbi Decoding To understand and practice sequence decoding for Part-of-Speech (POS) tagging using the Viterbi algorithm in Natural Language Processing. This experiment aims to help students develop proficiency in applying the Viterbi algorithm to find the most probable sequence of POS tags for a given sentence, using emission and transition probabilities. Through interactive exercises, learners will gain hands-on experience with dynamic programming and sequence labeling in NLP.",
-      "downloadedAt": "2026-12-12T16:14:57.395Z"
+      "downloadedAt": "2026-12-12T21:26:12.964Z"
     },
     {
       "id": "cse-natural-language-processing-lab__8",
@@ -188,7 +188,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/pos-tagger/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study Building POS Tagger To understand and practice Part-of-Speech tagging through interactive exploration of machine learning algorithms and linguistic features across different languages. This experiment aims to help students develop proficiency in building and evaluating POS tagging systems that automatically assign grammatical categories (noun, verb, adjective, adverb, etc.) to words in natural language text. Through hands-on interaction with different algorithms, feature sets, and training corpora for English and Hindi, students will learn to configure ",
-      "downloadedAt": "2026-12-12T16:14:57.365Z"
+      "downloadedAt": "2026-12-12T21:26:13.228Z"
     },
     {
       "id": "cse-natural-language-processing-lab__9",
@@ -213,7 +213,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/chunking/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study To understand and practice syntactic chunking of sentences through interactive exploration of phrase structure across different languages. This experiment aims to help students develop proficiency in identifying and grouping words into syntactic chunks—such as noun phrases, verb phrases, and prepositional phrases—using the IOB tagging scheme. Through hands-on interaction with sentences from English and Hindi, students will learn to annotate chunk boundaries, compare chunking patterns across languages, and understand how chunking supports higher-level NL",
-      "downloadedAt": "2026-12-12T16:14:57.326Z"
+      "downloadedAt": "2026-12-12T21:26:13.104Z"
     },
     {
       "id": "cse-natural-language-processing-lab__10",
@@ -238,7 +238,7 @@
       ],
       "simulationUrl": "https://nlp-iiith.vlabs.ac.in/exp/building-chunker/simulation/index.html",
       "summary": "Computer Science and Engineering Natural Language Processing Extended Study Extended Study Building Chunker To understand and practice building a chunker for Natural Language Processing through interactive exploration of feature selection and training corpus size. This experiment aims to help students develop proficiency in constructing chunkers using machine learning models (HMM, CRF), analyzing how different features and corpus sizes affect chunking accuracy, and visualizing the impact of these choices through hands-on simulation. Learners will work with sentences from English and Hindi, experiment with model configurations, and interpret r",
-      "downloadedAt": "2026-12-12T16:14:58.889Z"
+      "downloadedAt": "2026-12-12T21:26:13.361Z"
     }
   ]
 }

@@ -16,14 +16,14 @@
       ],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/bipolar-transistor/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT) To study the voltage current characteristics of insulated gate bipolar transistor (IGBT).",
-      "downloadedAt": "2026-12-12T16:15:08.647Z"
+      "downloadedAt": "2026-12-12T21:26:22.328Z"
     },
     {
       "id": "ee-power-electronics-lab-new__2",
       "name": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/single-half-silicon/",
       "extractedTitle": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
-      "aim": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction Single Phase Half Wave Controlled Rectifier is a rectifier circuit which converts AC input into DC output only for positive half cycle of the AC input supply. The word “controlled” means that, we can change the starting point of load current by controlling the firing angle of SCR, the SCR turn ON at certain point of time when it is forward biased. A Single Phase Half Wave Controlled Rectifier circuit consists of SCR / thyristor, an AC voltage source and load. The load may be purely resistive, Inductive or a",
+      "aim": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To Study Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load.",
       "theory": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction Single Phase Half Wave Controlled Rectifier is a rectifier circuit which converts AC input into DC output only for positive half cycle of the AC input supply. The word “controlled” means that, we can change the starting point of load current by controlling the firing angle of SCR, the SCR turn ON at certain point of time when it is forward biased. A Single Phase Half Wave Controlled Rectifier circuit consists of SCR / thyristor, an AC voltage source and load. The load may be purely resistive, Inductive or a combination of resistance and inductance. Following points must be kept in mind while discussing controlled rectifier: The necessary condition for turn ON of SCR is that, it should be forward biased and gate signal must be applied. In other words, an SCR will only get turned ON when it is forward biased and fired or gated. SCR will only turn off when current through it reaches below holding current and reverse voltage is applied for a time period more than the SCR turn off time. 1. Single Phase Half Wave Controlled Rectifier with Resistive Load A logarithmic amplifier is an electronic circuit that produces an output that is proportional to the logarithm of the applied input. An op-amp based logarithmic amplifier produces a voltage at the output, which is proportional to the logarithm of the voltage applied to the resistor connected to its inverting terminal. The circuit diagram of op-amp based logarithmic amplifier is shown in figure 1. Fig. 1 Single Phase Half Wave Controlled Rectifier Circuit with R load The circuit is energized",
       "procedure": [
         "Single Phase Half Wave SCR with R Load",
@@ -31,8 +31,8 @@
         "Single Phase Half Wave SCR with RLE Load"
       ],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/single-half-silicon/simulation/index.html",
-      "summary": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction Single Phase Half Wave Controlled Rectifier is a rectifier circuit which converts AC input into DC output only for positive half cycle of the AC input supply. The word “controlled” means that, we can change the starting point of load current by controlling the firing angle of SCR, the SCR turn ON at certain point of time when it is forward biased. A Single Phase Half Wave Controlled Rectifier circuit consists of SCR / thyristor, an AC voltage source and load. The load may be purely resistive, Inductive or a",
-      "downloadedAt": "2026-12-12T16:15:09.810Z"
+      "summary": "Electrical Engineering Power Electronics Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To Study Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load.",
+      "downloadedAt": "2026-12-12T21:19:53.499Z"
     },
     {
       "id": "ee-power-electronics-lab-new__3",
@@ -48,7 +48,7 @@
       ],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/single-full-silicon/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To Study Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load.",
-      "downloadedAt": "2026-12-12T16:15:08.534Z"
+      "downloadedAt": "2026-12-12T21:26:23.740Z"
     },
     {
       "id": "ee-power-electronics-lab-new__4",
@@ -63,14 +63,14 @@
       ],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-half-silicon/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load To study the three phase half wave silicon controlled rectifier with R load and RL load.",
-      "downloadedAt": "2026-12-12T16:15:08.427Z"
+      "downloadedAt": "2026-12-12T21:26:21.433Z"
     },
     {
       "id": "ee-power-electronics-lab-new__5",
       "name": "Three Phase Full Wave Silicon Controlled Rectifier with R Load & RL Load",
       "url": "https://pe-iitr.vlabs.ac.in/exp/three-full-silicon/",
-      "extractedTitle": "Three Phase Full Wave Silicon Controlled Rectifier with R Load & RL Load",
-      "aim": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction A controlled rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC). It consists of power electronic devices, typically thyristors or silicon-controlled rectifiers (SCRs), which are controlled to switch the flow of current in a desired manner. The main function of a controlled rectifier is to control the magnitude and polarity of the output DC voltage. It is commonly used in various applications where precise control over the rectification process is required such ",
+      "extractedTitle": "Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "aim": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To study the three phase full wave silicon controlled rectifier with R load, RL load and RLE load.",
       "theory": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction A controlled rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC). It consists of power electronic devices, typically thyristors or silicon-controlled rectifiers (SCRs), which are controlled to switch the flow of current in a desired manner. The main function of a controlled rectifier is to control the magnitude and polarity of the output DC voltage. It is commonly used in various applications where precise control over the rectification process is required such as power supplies, motor drives, battery chargers, and voltage regulators. The controlled rectifier operates by using a triggering mechanism to turn on the thyristors at specific points in the AC waveform. Once the thyristors are triggered, they conduct current until the AC voltage crosses zero or until the thyristor is turned off. By controlling the timing of thyristor firing, the rectifier can vary the average DC output voltage. Three Phase Full Wave Controlled Bridge Rectifier Fig. 1 Three Phase Full Wave Silicon Controlled Rectifier A three-phase full-wave controlled rectifier, also known as a three-phase thyristor rectifier or six-pulse rectifier, is a type of rectifier circuit used to convert alternating current (AC) into direct current (DC). It utilizes six thyristors (also known as silicon-controlled rectifiers or SCR) to control the flow of current. Here's how a three-phase controlled rectifier works: Kirchhoff’s voltage law around any path shows that only one thyristor in the top half of the bridge may conduct at one time",
       "procedure": [
         "Three Phase Full Wave SCR with R Load",
@@ -78,8 +78,8 @@
         "Three Phase Full Wave SCR with RLE Load"
       ],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-full-silicon/simulation/index.html",
-      "summary": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load Introduction A controlled rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC). It consists of power electronic devices, typically thyristors or silicon-controlled rectifiers (SCRs), which are controlled to switch the flow of current in a desired manner. The main function of a controlled rectifier is to control the magnitude and polarity of the output DC voltage. It is commonly used in various applications where precise control over the rectification process is required such ",
-      "downloadedAt": "2026-12-12T16:15:09.867Z"
+      "summary": "Electrical Engineering Power Electronics Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load To study the three phase full wave silicon controlled rectifier with R load, RL load and RLE load.",
+      "downloadedAt": "2026-12-12T21:26:20.781Z"
     },
     {
       "id": "ee-power-electronics-lab-new__6",
@@ -94,7 +94,7 @@
       ],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/single-wave-mid/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Single Phase Full Wave Mid-point Converter with R Load and RL Load To study the single phase full wave mid-point converter with R load and RL load.",
-      "downloadedAt": "2026-12-12T16:15:08.649Z"
+      "downloadedAt": "2026-12-12T21:26:20.796Z"
     },
     {
       "id": "ee-power-electronics-lab-new__7",
@@ -104,9 +104,9 @@
       "aim": "Electrical Engineering Power Electronics Step-up Chopper with R Load To Study the Step-up Chopper with R Load.",
       "theory": "Electrical Engineering Power Electronics Step-up Chopper with R Load Introduction A step-up chopper, also known as a boost chopper, is a type of DC-DC converter used to increase the output voltage of a DC source. It is commonly employed in various power electronic applications to boost the voltage level efficiently and is considered the counterpart of the step-down chopper, which reduces the output voltage.The step-up chopper operates based on the principle of energy storage and transfer. It includes a switch (usually a semiconductor device such as a MOSFET or IGBT), an inductor, a diode, and a capacitor. Fig. 1 Circuit diagram of Step-up chopper Working Principle of Step-up Chopper To understand the working principle, let us first have a look at an equivalent circuit diagram of step-up chopper. This is shown in Fig. 2. Chopper is shown as a switch CH. During the ON time of the switch, the inductor current increases, and energy is stored in the inductor. When the switch is turned OFF, the inductor releases the stored energy, and the output voltage is boosted through the diode and capacitor. We will understand the working of this chopper in two steps: Switch ON period and Switch OFF period of chopper. Switch ON Period: When chopper (CH) is switched ON, the current will flow through the closed path formed by supply source V s , inductor L and chopper CH. During this period, no current will flow through the load. Only source current i s will flow and the value of load current i o will be ZERO during the ON period. This case is depicted in figure below. Fig. 2 Equivalent circuit of Step-up Chopper during the T ON During the TON period, energy is stored in the inductor L.",
       "procedure": [],
-      "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/step-up-chopper/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electrical Engineering Power Electronics Step-up Chopper with R Load To Study the Step-up Chopper with R Load.",
-      "downloadedAt": "2026-12-12T16:15:08.297Z"
+      "downloadedAt": "2026-12-12T21:26:24.364Z"
     },
     {
       "id": "ee-power-electronics-lab-new__8",
@@ -118,7 +118,7 @@
       "procedure": [],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/step-down-chopper/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Step-down Chopper with R Load To Study the Step-down Chopper with R Load.",
-      "downloadedAt": "2026-12-12T16:15:08.832Z"
+      "downloadedAt": "2026-12-12T21:26:22.687Z"
     },
     {
       "id": "ee-power-electronics-lab-new__9",
@@ -130,7 +130,7 @@
       "procedure": [],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/bipolar-pwm/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Bipolar PWM Single Phase Inverter with RL Load To Study Bipolar PWM Single Phase Inverter with RL Load.",
-      "downloadedAt": "2026-12-12T16:15:10.141Z"
+      "downloadedAt": "2026-12-12T21:26:22.765Z"
     },
     {
       "id": "ee-power-electronics-lab-new__10",
@@ -142,7 +142,7 @@
       "procedure": [],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/unipolar-pwm/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Unipolar PWM Single Phase Inverter with RL Load To Study Unipolar PWM Single Phase Inverter with RL Load.",
-      "downloadedAt": "2026-12-12T16:15:08.551Z"
+      "downloadedAt": "2026-12-12T21:26:21.341Z"
     },
     {
       "id": "ee-power-electronics-lab-new__11",
@@ -154,7 +154,7 @@
       "procedure": [],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-phase-conduction/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Three Phase VSI with 120° and 180° Conduction Mode To Study the three phase voltage source inverter with 120° & 180° conduction mode.",
-      "downloadedAt": "2026-12-12T16:15:08.289Z"
+      "downloadedAt": "2026-12-12T21:26:20.760Z"
     },
     {
       "id": "ee-power-electronics-lab-new__12",
@@ -166,7 +166,7 @@
       "procedure": [],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/three-phase-spwm/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Three Phase Voltage Source Inverter with SPWM To Study the three phase voltage source inverter with Sinusoidal Pulse Width Modulation.",
-      "downloadedAt": "2026-12-12T16:15:09.002Z"
+      "downloadedAt": "2026-12-12T21:26:23.791Z"
     },
     {
       "id": "ee-power-electronics-lab-new__13",
@@ -183,7 +183,7 @@
       ],
       "simulationUrl": "https://pe-iitr.vlabs.ac.in/exp/single-semi-converter/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics Single Phase Semi-Converter with R Load, RL Load and RLE Load To study the single phase semi-converter with R load, RL load and RLE load.",
-      "downloadedAt": "2026-12-12T16:15:08.591Z"
+      "downloadedAt": "2026-12-12T21:26:21.302Z"
     }
   ]
 }

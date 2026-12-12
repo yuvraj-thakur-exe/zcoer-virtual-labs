@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/rutherford-scattering-experiment/simulation/index.html",
       "summary": "Chemical Sciences Basic Chemistry Laboratory-II To simulate Rutherford backscattering experiment and find the size of nuclei from scattering probability To simulate Rutherford backscattering experiment and find the size of nuclei from scattering probability",
-      "downloadedAt": "2026-12-12T16:17:18.599Z"
+      "downloadedAt": "2026-12-12T21:26:56.021Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/planck-constant/simulation/index.html",
       "summary": "Chemical Sciences Basic Chemistry Laboratory-II Determination of Planck constant To determine the value of Planck's constant",
-      "downloadedAt": "2026-12-12T16:17:18.844Z"
+      "downloadedAt": "2026-12-12T21:26:55.769Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__3",
@@ -60,10 +60,22 @@
       "extractedTitle": "Electronic spectra of conjugated dye and test of free electron model",
       "aim": "Chemical Sciences Basic Chemistry Laboratory-II Electronic spectra of conjugated dye and test of free electron model To study Electronic spectra of conjugated dye and to test free electron model",
       "theory": "Chemical Sciences Basic Chemistry Laboratory-II Electronic spectra of conjugated dye and test of free electron model Absorption in the visible region of the spectrum correspond to transitions from the ground electronic state of a molecule to an excited electronic state. For π-conjugated organic molecule, the transition is typically π-π* in nature, and they appeared to be colored. Some of these compounds that will be investigated are – 1,4 – diphenyl – 1,3 – butadiene 1,6 – diphenyl – 1,3,5 – hexatriene 1,8 – diphenyl – 1,3,5,7 – octatetraene We shall present here the simple free-electron model first proposed by Kuhn for successfully determining the energy of absorption for molecules like a conjugated dye. We shall assume that the potential energy is constant along the chain and that it rises sharply to infinity at the ends; i.e., the π electron system is replaced by the free electrons moving in a one- dimensional box of length L. The quantum mechanical solution for the energy levels of this model is E n = (n 2 h 2 /8mL 2 ) ;n = 1,2,3 ... ...(1) where m is the mass of an electron, n is quantum number and h is the Planck constant. Since the Pauli exclusion principle limits the number of electrons in any given energy level to two (these two have opposite spins: +½, -½) the ground state of a molecule with N π-electrons will have the N/2 lowest levels filled and all higher levels empty. When the molecule absorbs light, this is associated with one electron jump from the highest filled level (n 1 = N/2) to the lowest empty level (n 2 = N/2 + 1). The energy change for the transition is ΔE = E N/2+1 - E N/2 = (h 2 /8mL 2 ) [(N/2+1) 2 - (N/2) 2 ] = (N+1)h 2 /8mL 2 ...(2) Since ΔE",
-      "procedure": [],
+      "procedure": [
+        "Procedure in Simulation :",
+        "Procedure in Laboratory : 1. Apparatus : A) UV-Vis Spectrophotometer",
+        "2. Laboratory diagram Procedure :",
+        "3. Procedure in laboratory : 4. Data and the analysis :",
+        "5. Analysis : A. Electronic spectra of conjugated dye B. Test of free electron model"
+      ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/free-electron-model/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Start",
+          "url": "https://bc2-iitk.vlabs.ac.in/exp/free-electron-model/simulation/step.html"
+        }
+      ],
       "summary": "Chemical Sciences Basic Chemistry Laboratory-II Electronic spectra of conjugated dye and test of free electron model To study Electronic spectra of conjugated dye and to test free electron model",
-      "downloadedAt": "2026-12-12T16:17:19.407Z"
+      "downloadedAt": "2026-12-12T21:20:28.264Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__4",
@@ -87,7 +99,7 @@
       ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/diffraction-method/simulation/index.html",
       "summary": "Chemical Sciences Basic Chemistry Laboratory-II Determination of wavelength of light by diffraction method To determine wavelength of light by diffraction method",
-      "downloadedAt": "2026-12-12T16:17:18.009Z"
+      "downloadedAt": "2026-12-12T21:26:55.841Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__5",
@@ -100,24 +112,40 @@
         "Determine the dependence of incident light wavelength on scattering light intensity.",
         "Check if it follows (1/λ) 4 dependency."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/scattering-experiment/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Next",
+          "url": "https://bc2-iitk.vlabs.ac.in/exp/scattering-experiment/simulation/Vl20%20main.html"
+        }
+      ],
       "summary": "Chemical Sciences Basic Chemistry Laboratory-II Scattering experiment to understand why sky is blue To estimate that the scattering light intensity is inversely proportional to the fourth power of the wavelength of the incident light.",
-      "downloadedAt": "2026-12-12T16:17:19.540Z"
+      "downloadedAt": "2026-12-12T21:20:28.693Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__6",
       "name": "Estimation of entropy and free energy change of a reaction",
       "url": "https://bc2-iitk.vlabs.ac.in/exp/estimation-of-entropy/",
       "extractedTitle": "Estimation of entropy and free energy change of a reaction",
-      "aim": "Chemical Sciences Basic Chemistry Laboratory-II Estimation of entropy and free energy change of a reaction Borax is sparingly soluble in water. The equilibrium expression for the process that gives two sodium ions, one borate ion, B 4 O 5 (OH) 4 -2 , and ten water molecules is: The reaction can be written in simplified form as: Since liquid water and solid borax are not included in the K sp expression, the solubility product expression associated with this reaction is: The concentration of the borate ion in equilibrium will be determined by titration with standardized HCl according to the equation: According to equation (4), two moles of HCl ",
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-II Estimation of entropy and free energy change of a reaction To estimate the entropy and free energy change of a reaction",
       "theory": "Chemical Sciences Basic Chemistry Laboratory-II Estimation of entropy and free energy change of a reaction Borax is sparingly soluble in water. The equilibrium expression for the process that gives two sodium ions, one borate ion, B 4 O 5 (OH) 4 -2 , and ten water molecules is: The reaction can be written in simplified form as: Since liquid water and solid borax are not included in the K sp expression, the solubility product expression associated with this reaction is: The concentration of the borate ion in equilibrium will be determined by titration with standardized HCl according to the equation: According to equation (4), two moles of HCl are required for 1 mol of borate. Thus, Also from the stoichiometric relationship in equation (1): 1 mole borate ≡ 2 mole Na + . Thus, K sp of borax can be calculated from the values of [B 4 O 5 (OH) 4 2- ] and [Na + ]. The K sp for borax will be evaluated at room temperature (T 1 ) and at about 278 K (T 2 ). K sp values at two temperatures allows the evaluation of the enthalpy change using Equation (7). Knowing the solubility product constant at two different temperatures also allows the evaluation of the Gibbs free energy change (ΔG°) at each of the two temperatures using Equation 8. Remember that ΔH and ΔS are not supposed to change with temperature. On the other hand, ΔG usually does change appreciably with temperature. Once ΔHº (same as ΔH) and ΔGº values are known for each temperature, the values of the entropy change, ΔSº, at each temperature can be evaluated using equation (9). Laboratory Procedure : 1) Apparatus : A. Temperature controlled water bath. B. Volumetric flask C. Conical flask E. Micropipette F. Measuring cylinder",
       "procedure": [
         "Hover over the instruments to understand their functions, then click Start to begin the experiment.",
         "Choose one of the following options: • Standardize Your HCl Solution → Click Standardization of HCl • Directly Jump to Main Experiment → Click Main Experiment"
       ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/estimation-of-entropy/simulation/index.html",
-      "summary": "Chemical Sciences Basic Chemistry Laboratory-II Estimation of entropy and free energy change of a reaction Borax is sparingly soluble in water. The equilibrium expression for the process that gives two sodium ions, one borate ion, B 4 O 5 (OH) 4 -2 , and ten water molecules is: The reaction can be written in simplified form as: Since liquid water and solid borax are not included in the K sp expression, the solubility product expression associated with this reaction is: The concentration of the borate ion in equilibrium will be determined by titration with standardized HCl according to the equation: According to equation (4), two moles of HCl ",
-      "downloadedAt": "2026-12-12T16:17:18.836Z"
+      "subSimulations": [
+        {
+          "title": "Standardization of HCl",
+          "url": "https://bc2-iitk.vlabs.ac.in/exp/estimation-of-entropy/simulation/simulate.html"
+        },
+        {
+          "title": "Main Experiment",
+          "url": "https://bc2-iitk.vlabs.ac.in/exp/estimation-of-entropy/simulation/simulate2.html"
+        }
+      ],
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-II Estimation of entropy and free energy change of a reaction To estimate the entropy and free energy change of a reaction",
+      "downloadedAt": "2026-12-12T21:20:30.620Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__7",
@@ -142,14 +170,14 @@
       ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/potentiometric-method/simulation/index.html",
       "summary": "Chemical Sciences Basic Chemistry Laboratory-II Determine the pI of a glycine using potentiometric method To Determine the pI of Glycine Using the Potentiometric Method",
-      "downloadedAt": "2026-12-12T16:17:18.330Z"
+      "downloadedAt": "2026-12-12T21:26:56.058Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__8",
       "name": "Conductometric Titration of HCI vs NaOH",
       "url": "https://bc2-iitk.vlabs.ac.in/exp/conductometric-titration/",
-      "extractedTitle": "Conductometric Titration of HCI vs NaOH",
-      "aim": "Chemical Sciences Basic Chemistry Laboratory-II Conductometric titration of HCl vs NaOH An electrolytic solution is capable to conduct current due to the presence of ions that act as a charge carrier in the solution. For such a system it is more convenient to describe the current flowing capacity by the conductance, L, (in mhos or ohms–1), rather than by the resistance, R. Nevertheless, they are related as : The resistance (R) depends upon the nature and geometry of the conductor and κ is the specific conductance, i.e., the conductance of a tube of material 1 cm long having a cross section of 1 cm 2 . The unit of κ is mho cm –1 . The equivale",
+      "extractedTitle": "Conductometric titration of HCl vs NaOH",
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-II Conductometric titration of HCl vs NaOH Students will understand how to measure conductance and how to follow a reaction using conductometry.",
       "theory": "Chemical Sciences Basic Chemistry Laboratory-II Conductometric titration of HCl vs NaOH An electrolytic solution is capable to conduct current due to the presence of ions that act as a charge carrier in the solution. For such a system it is more convenient to describe the current flowing capacity by the conductance, L, (in mhos or ohms–1), rather than by the resistance, R. Nevertheless, they are related as : The resistance (R) depends upon the nature and geometry of the conductor and κ is the specific conductance, i.e., the conductance of a tube of material 1 cm long having a cross section of 1 cm 2 . The unit of κ is mho cm –1 . The equivalent conductance (Λ: cm 2 Ohm –1 mole –1 ) is defined as the conductance of a solution containing 1 gm-equivalent of electrolyte such that the entire solution is placed between two electrodes 1 cm apart. The specific conductance of an electrolyte solution is related to equivalent conductance by : Strong electrolytes, such as HCl, dissociate fully into ions when dissolved in water and the conductance of this solution can be written as the summation of the individual ionic conductance : The principle of conductometric titration is based on the fact that during the titration, one of the ions is replaced by the other and invariably these two ions differ in the ionic conductivity with the result that conductivity of the solution varies during the course of titration. The equivalence point may be located graphically by plotting the change in conductance as a function of the volume of titrant added. Figure 1. Conductometric titration of HCl with NaOH Now consider the case where HCl is being titrated with a strong base NaOH as titrant. Before",
       "procedure": [
         "Apparatus & Chemicals : A. Conductivity meter B. Conductivity cell C. Burette, Funnel, pipette, Beaker D. 0.1(N) NaOH (pre-calibrated) E. HCl solution F. Distilled Water",
@@ -160,15 +188,21 @@
         "where V HCl = Volume of HCl taken (25ml), N HCl = Conc. we have to find out, V NaOH = Volume of NaOH added (2.8 ml), N NaOH = Conc. of NaOH in normality (0.1 N)"
       ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/conductometric-titration/simulation/index.html",
-      "summary": "Chemical Sciences Basic Chemistry Laboratory-II Conductometric titration of HCl vs NaOH An electrolytic solution is capable to conduct current due to the presence of ions that act as a charge carrier in the solution. For such a system it is more convenient to describe the current flowing capacity by the conductance, L, (in mhos or ohms–1), rather than by the resistance, R. Nevertheless, they are related as : The resistance (R) depends upon the nature and geometry of the conductor and κ is the specific conductance, i.e., the conductance of a tube of material 1 cm long having a cross section of 1 cm 2 . The unit of κ is mho cm –1 . The equivale",
-      "downloadedAt": "2026-12-12T16:17:18.814Z"
+      "subSimulations": [
+        {
+          "title": "Start",
+          "url": "https://bc2-iitk.vlabs.ac.in/exp/conductometric-titration/simulation/simulation.html"
+        }
+      ],
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-II Conductometric titration of HCl vs NaOH Students will understand how to measure conductance and how to follow a reaction using conductometry.",
+      "downloadedAt": "2026-12-12T21:20:28.607Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__9",
       "name": "Synthesis of Aspirin",
       "url": "https://bc2-iitk.vlabs.ac.in/exp/synthesis-of-aspirin/",
       "extractedTitle": "Synthesis of Aspirin",
-      "aim": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of Aspirin The discovery of aspirin was inspired by Felix Hoffman's attempt to find a drug to ease his father's arthritis without causing the severe stomach irritation associated with the standard anti-arthritis drug of the time, sodium salicylate. The name aspirin is believed to be derived from the \"A\" of acetyl and the \"spir\" of spiraea, the botanical name of the meadowsweet plant from which salicylic acid was first chemically isolated. Aspirin is one of the oldest and most useful drugs known. Salicylates are antipyretics; that is, they lower the body temperature of one who has a fev",
+      "aim": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of Aspirin To study the process of synthesis of aspirin.",
       "theory": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of Aspirin The discovery of aspirin was inspired by Felix Hoffman's attempt to find a drug to ease his father's arthritis without causing the severe stomach irritation associated with the standard anti-arthritis drug of the time, sodium salicylate. The name aspirin is believed to be derived from the \"A\" of acetyl and the \"spir\" of spiraea, the botanical name of the meadowsweet plant from which salicylic acid was first chemically isolated. Aspirin is one of the oldest and most useful drugs known. Salicylates are antipyretics; that is, they lower the body temperature of one who has a fever but has little effect if the temperature is normal. Salicylates are also mild analgesics, which relieve certain types of pain (such as headache, neuralgia, and rheumatism). The best-known form of aspirin is Alka Seltzer, which also contains citric acid and sodium bicarbonate. Aspirin is not very soluble in water; its solubility is only about 0.25 g/100 ml. The bicarbonate reacts with aspirin to form its sodium salt, thereby making it water-soluble and quicker in action. The bicarbonate reacts with citric acid to form carbon dioxide and the citric acid makes the taste of aspirin. Aspirin can simply be prepared in the laboratory by acetylation of salicylic acid. In this preparation, we will heat a mixture of salicylic acid and acetic anhydride with a little concentrated sulfuric as catalyst. The formed acetylsalicylic acid can be redissolved in ethanol and then recrystallized further from water. Acetylsalicylic acid crystallizes as needle-like crystals with a melting point of 135°C. It is odorless, but in moist air it gradually",
       "procedure": [
         "Weighing balance",
@@ -185,8 +219,8 @@
         "Add 50 ml water to the flask and swirl for two minutes and filter."
       ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/synthesis-of-aspirin/simulation/index.html",
-      "summary": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of Aspirin The discovery of aspirin was inspired by Felix Hoffman's attempt to find a drug to ease his father's arthritis without causing the severe stomach irritation associated with the standard anti-arthritis drug of the time, sodium salicylate. The name aspirin is believed to be derived from the \"A\" of acetyl and the \"spir\" of spiraea, the botanical name of the meadowsweet plant from which salicylic acid was first chemically isolated. Aspirin is one of the oldest and most useful drugs known. Salicylates are antipyretics; that is, they lower the body temperature of one who has a fev",
-      "downloadedAt": "2026-12-12T16:17:18.962Z"
+      "summary": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of Aspirin To study the process of synthesis of aspirin.",
+      "downloadedAt": "2026-12-12T21:26:56.250Z"
     },
     {
       "id": "chemsci-basic-chemistry-laboratory-ii-new__10",
@@ -195,10 +229,18 @@
       "extractedTitle": "Synthesis of fluorescein and its spectroscopy",
       "aim": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of fluorescein and its spectroscopy To synthesize fluorescein and study its spectroscopy",
       "theory": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of fluorescein and its spectroscopy Fluorescein is a brown-red to yellow powder, which is poorly soluble in water. In sodium or potassium hydroxide solution or in ethanol, it readily dissolves giving an intense greenish yellow fluorescence. Two forms of the compound are known, the more stable quinoid dark-red acid free form and a less stable lactoide form, which is yellow in color. On acidification of the fluorescent solution, the fluorescence decreases as only the anion carries the characteristic fluorescence. The dye absorbs light in the blue range of the visible spectrum, with absorption peaking at 490 nm (blue). An additional peak is also observed at 460 nm. It emits light at 530 nm (yellow). The fluorescence and absorbance of fluorescein is quite pH sensitive. Fluorescein can be synthesized through the reaction between phthalic anhydride and resorcinol through the following pathway in the presence of acid as a catalyst. Fluorescein angiography, also known as \"the yellow dye test\" is a way of assessing various disease states in the retina and choroid of the human eye. Actually, the sodium salt of fluorescein is used for angiography. A small amount of sodium fluorescein dye is injected into a vein in the patient’s arm (normal adult dosage is 500 mg). A special camera is used to view the retina of the eye. The blue-colored light coming from the camera causes the sodium fluorescein dye to glow in a yellow-green color. As the sequence begins, the image is black because no sodium fluorescein is present in the vessels. A second or so after reaching the choroid, the dye begins to fill the retinal vessels. The",
-      "procedure": [],
+      "procedure": [
+        "Apparatus : A. 50 ml round bottom flask and a beaker B. A dropper C. A magnetic stirrer with a heater D. A magnetic bead E. A condenser for reflux",
+        "Chemicals : A. 0.5g phthalic anhydride B. 0.75 g of resorcinol. C. Conc. H2SO4 D. Distilled water E. Ammonia solution (5ml)",
+        "Procedure in laboratory : (diagram)",
+        "Results : After column chromatography of the resulted solution a dark red solid product is obtained. The mass of the resulted product is 0.70g.",
+        "Yield calculation : 1 mol of phthalic anhydride reacts to give 1 mol of fluorescein. So, 148.1g of phthalic anhydride reacts to give 332.31g of fluorescein. 0.5g of phthalic anhydride should give 1.122g of fluorescein if the yield is 100%.",
+        "For 0.7g of product the yield is (0.7/1.122)×100 ≈62%.",
+        "The absorption peak is observed at 490 nm and the emission maxima is around 521 nm in ethanolic solution of fluorescein, which matches with the reported values."
+      ],
       "simulationUrl": "https://bc2-iitk.vlabs.ac.in/exp/synthesis-of-fluorescein/simulation/index.html",
       "summary": "Chemical Sciences Basic Chemistry Laboratory-II Synthesis of fluorescein and its spectroscopy To synthesize fluorescein and study its spectroscopy",
-      "downloadedAt": "2026-12-12T16:17:19.980Z"
+      "downloadedAt": "2026-12-12T21:26:55.368Z"
     }
   ]
 }

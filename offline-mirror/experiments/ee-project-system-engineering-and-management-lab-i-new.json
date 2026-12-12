@@ -7,8 +7,8 @@
       "id": "ee-project-system-engineering-and-management-lab-i-new__1",
       "name": "Design and develop a P&ID for Spray drying pilot plant",
       "url": "https://psem1-coep.vlabs.ac.in/exp/pid-spray-drying/",
-      "extractedTitle": "Design and develop a P&ID for Spray drying pilot plant",
-      "aim": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Spray drying pilot plant The theory covers basic aspects about the design and running of spray dryer pilot plant. A spray dryer pilot plant is a small-scale facility designed to test and optimize the spray drying process for various products, such as food, pharmaceuticals, and chemicals. The pilot plant is a scaled-down version of a commercial spray dryer, allowing for the development and refinement of new products, processes, and formulations in a controlled and cost-effective environment. Design Aspects: Layout and Configuration: The pi",
+      "extractedTitle": "Design and develop a P & I D for Spray drying pilot plant",
+      "aim": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Spray drying pilot plant To Design and develop a P&I Diagram for the Spray drying pilot plant as per customer requirements To study various process and instruments related to a spray dryer pilot plant To identify process components essential for the development of spray drying plant To select various filed instruments and control system components To run the plant and learn dynamics of the process",
       "theory": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Spray drying pilot plant The theory covers basic aspects about the design and running of spray dryer pilot plant. A spray dryer pilot plant is a small-scale facility designed to test and optimize the spray drying process for various products, such as food, pharmaceuticals, and chemicals. The pilot plant is a scaled-down version of a commercial spray dryer, allowing for the development and refinement of new products, processes, and formulations in a controlled and cost-effective environment. Design Aspects: Layout and Configuration: The pilot plant is typically designed as a compact, modular unit with a footprint of around 100-200 square feet. The layout is optimized for ease of operation, maintenance, and cleaning. Drying Chamber: The heart of the pilot plant is the drying chamber, where the spray drying process takes place. The chamber is designed to accommodate various spray dryer configurations, including co-current, counter-current and mixed flow arrangements. Atomization System: The atomization system is responsible for breaking down the liquid feed into a spray of droplets. The pilot plant may feature different atomization technologies, such as two-fluid nozzles, rotary atomizers, or ultrasonic atomizers. Heating and Cooling Systems: The pilot plant is equipped with heating and cooling systems to control the temperature and humidity of the drying process. These systems may include heat exchangers, steam generators, and chillers. Powder Collection and Handling: The pilot plant features a powder collection system, which may include cyclones, bag filters, or",
       "procedure": [
         "Configure all parameters for the piping diagram. In which you need to identify vessels and equipment to run the plant.",
@@ -25,15 +25,15 @@
         "Try three times before proceeding to the Simulation section."
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/pid-spray-drying/simulation/index.html",
-      "summary": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Spray drying pilot plant The theory covers basic aspects about the design and running of spray dryer pilot plant. A spray dryer pilot plant is a small-scale facility designed to test and optimize the spray drying process for various products, such as food, pharmaceuticals, and chemicals. The pilot plant is a scaled-down version of a commercial spray dryer, allowing for the development and refinement of new products, processes, and formulations in a controlled and cost-effective environment. Design Aspects: Layout and Configuration: The pi",
-      "downloadedAt": "2026-12-12T16:15:11.893Z"
+      "summary": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Spray drying pilot plant To Design and develop a P&I Diagram for the Spray drying pilot plant as per customer requirements To study various process and instruments related to a spray dryer pilot plant To identify process components essential for the development of spray drying plant To select various filed instruments and control system components To run the plant and learn dynamics of the process",
+      "downloadedAt": "2026-12-12T21:26:23.761Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__2",
       "name": "Design and develop a P&ID for Boiler and Heat Exchanger pilot plant",
       "url": "https://psem1-coep.vlabs.ac.in/exp/pid-boiler-heat-exchanger/",
-      "extractedTitle": "Design and develop a P&ID for Boiler and Heat Exchanger pilot plant",
-      "aim": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Boiler and Heat Exchanger pilot plant A boiler is an enclosed vessel that provides a means for combustion heat to be transferred into water until it becomes heated water or steam. The hot water or steam under pressure is then usable for transferring the heat to a process. Water is a useful and cheap medium for transferring heat to a process. When water is boiled into steam its volume increases about 1,600 times, producing a force that is almost as explosive as gunpowder. This causes the boiler to be extremely dangerous equipment that must",
+      "extractedTitle": "Design and develop a P & I D for Boiler and Heat Exchanger pilot plant",
+      "aim": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Boiler and Heat Exchanger pilot plant To design and development of P & I Diagram and automation strategy for boiler and heat exchanger pilot plant To study various process and instruments related to a \"Boiler and Heat Exchanger\" pilot plant To identify process components essential for the development of \"Boiler and Heat Exchanger\" pilot plant To select various field instruments and control system components To run the plant and learn dynamics of the process",
       "theory": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Boiler and Heat Exchanger pilot plant A boiler is an enclosed vessel that provides a means for combustion heat to be transferred into water until it becomes heated water or steam. The hot water or steam under pressure is then usable for transferring the heat to a process. Water is a useful and cheap medium for transferring heat to a process. When water is boiled into steam its volume increases about 1,600 times, producing a force that is almost as explosive as gunpowder. This causes the boiler to be extremely dangerous equipment that must be treated with utmost care. The process of heating a liquid until it reaches its gaseous state is called evaporation. Heat is transferred from one body to another by means of radiation, which is the transfer of heat from a hot body to a cold body without a conveying medium, convection, the transfer of heat by a conveying medium, such as air or water and conduction, transfer of heat by actual physical contact, molecule to molecule. Boiler Make & Year: Non IBR Boiler & 2012 MCR(Maximum Continuous Rating) : 30 Kg/hr Rated Working Pressure: 3.5 Bar Type of Boiler: Drum Boiler Boiler Specifications: The heating surface is any part of the boiler metal that has hot gases of combustion on one side and water on the other. Any part of the boiler metal that actually contributes to making steam is heating surface. The amount of heating surface of a boiler is expressed in square meters. Indian Boiler Regulation: The Indian Boilers Act was enacted to consolidate and amend the law relating to steam boilers. Indian Boilers Regulation (IBR) was",
       "procedure": [
         "Configure all parameters for the piping diagram. In which you need to identify vessels and equipment to run the plant",
@@ -50,8 +50,8 @@
         "You have three attempts to verify whether the sequence is correct or otherwise"
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/pid-boiler-heat-exchanger/simulation/index.html",
-      "summary": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Boiler and Heat Exchanger pilot plant A boiler is an enclosed vessel that provides a means for combustion heat to be transferred into water until it becomes heated water or steam. The hot water or steam under pressure is then usable for transferring the heat to a process. Water is a useful and cheap medium for transferring heat to a process. When water is boiled into steam its volume increases about 1,600 times, producing a force that is almost as explosive as gunpowder. This causes the boiler to be extremely dangerous equipment that must",
-      "downloadedAt": "2026-12-12T16:15:11.903Z"
+      "summary": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Boiler and Heat Exchanger pilot plant To design and development of P & I Diagram and automation strategy for boiler and heat exchanger pilot plant To study various process and instruments related to a \"Boiler and Heat Exchanger\" pilot plant To identify process components essential for the development of \"Boiler and Heat Exchanger\" pilot plant To select various field instruments and control system components To run the plant and learn dynamics of the process",
+      "downloadedAt": "2026-12-12T21:26:23.458Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/pid-batch-bottle-filling/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Batch and Bottle Filling pilot plant To Design and develop a P&I Diagram for the batch and bottle filling plant as per customer requirements To study various process and instruments related to a batch and bottle filling pilot plant To identify process components essential for the development of batch and bottle filling plant To select various filed instruments and control system components To run the plant and learn dynamics of the process",
-      "downloadedAt": "2026-12-12T16:15:10.179Z"
+      "downloadedAt": "2026-12-12T21:26:23.528Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/pid-binary-batch-distillation/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I Design and develop a P & I D for Binary Batch Distillation Column pilot plant To design and development of P & I Diagram for binary batch distillation column To study various process and instruments related to a Distillation pilot plant To identify process components essential for the development of Distillation pilot plant To select various field instruments and control system components To run the plant and learn dynamics of the process",
-      "downloadedAt": "2026-12-12T16:15:10.781Z"
+      "downloadedAt": "2026-12-12T21:26:23.568Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__5",
@@ -126,7 +126,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/pfd-study/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I To study and prepare Process Flow Diagram To study and prepare Process Flow Diagram for the project under consideration To list all the documents required to prepare the process flow diagram for the project To decide the chronological sequence for the activities involved in preparing process flow diagram To identify various interconnections associated with the process flow diagram To implement the sample activities and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:10.816Z"
+      "downloadedAt": "2026-12-12T21:26:23.867Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__6",
@@ -148,7 +148,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/doc-sow-wbs-org/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I SOW/WBS/Organization structure for any I & C project To study and prepare documents for SOW (Statement of Work)/ WBS (Work Breakdown structure) and organisation structure for the project under consideration To list all the documents required to prepare the SOW/WBS for the project To decide the chronological sequence for the activities involved in preparing process flow diagram To identify various interconnections associated with the process flow diagram To implement the sample activities and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:10.859Z"
+      "downloadedAt": "2026-12-12T21:26:23.586Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__7",
@@ -173,7 +173,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/energy-material-balance-sheet/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I Interpret the Energy Balance sheet and Material Balance sheet To study and interpret energy balance and material balance sheet for the project under consideration To list all the documents required to prepare the energy balance and material balance sheet for the project To decide the chronological sequence for the activities involved in preparing energy and material balance sheet To identify various interconnections associated with the energy and material balance sheet To interpret the sample energy and material balance sheets and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:10.088Z"
+      "downloadedAt": "2026-12-12T21:26:23.571Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__8",
@@ -193,7 +193,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/activity-charts-pi-project/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I Develop activity charts for process and instrumentation project To develop activity charts for process Instrumentation project To understand importance of developing activity charts To decide the chronological sequence for these activities To identify the impact of wrong sequence To implement the sample activities and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:10.527Z"
+      "downloadedAt": "2026-12-12T21:26:24.044Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__9",
@@ -206,9 +206,9 @@
         "Instrument Name",
         "Brief Specification If you want to add a new row, click on \"Add Row\"."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/procurement-docs/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I To prepare documents for Procurement activities: Inquiry, Quotation, Comparative statement, Purchase orders for a typical project To create procurement documents Inquiry, Quotation, Comparative Statement, Purchase Order for a typical project To list all the documents required for the purchase of any item in the plant To decide the chronological sequence for these documents To identify the interlinking between these documents To implement the sample activities and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:12.067Z"
+      "downloadedAt": "2026-12-12T21:26:23.671Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__10",
@@ -233,7 +233,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/test-docs-fat-sat-cat/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I Create documents for tests like FAT/SAT or CAT To create documents for FAT (Factory Acceptance Test), SAT (Site Acceptance Test) and CAT (Commissioning Acceptance Test) for a plant To list all the documents required for the FAT,SAT and CAT of a plant To decide the chronological sequence for these activities To identify the impact of wrong sequence To implement the sample activities and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:10.763Z"
+      "downloadedAt": "2026-12-12T21:26:23.558Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__11",
@@ -252,7 +252,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/commissioning-docs/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I Prepare and validate the commissioning documents To learn and implement procedure for commissioning activities for a plant To list all the documents required for the commissioning of a plant To decide the chronological sequence for these activities To identify the impact of wrong sequence To implement the sample activities and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:10.737Z"
+      "downloadedAt": "2026-12-12T21:26:23.570Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-lab-i-new__12",
@@ -276,7 +276,7 @@
       ],
       "simulationUrl": "https://psem1-coep.vlabs.ac.in/exp/cost-estimation-sheet/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - I Prepare the cost estimation sheet for the project under consideration To prepare cost estimation sheet for the project under consideration To list all the documents required to prepare for the cost estimation sheet for the project To decide the chronological sequence for these activities To identify various stakeholders for preparing cost estimation sheet To implement the sample activities and check its efficacy",
-      "downloadedAt": "2026-12-12T16:15:10.897Z"
+      "downloadedAt": "2026-12-12T21:26:23.473Z"
     }
   ]
 }

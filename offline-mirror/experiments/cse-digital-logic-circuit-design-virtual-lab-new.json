@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Logic Simplification Objective is to simplify a comparatively complex Boolean Logic Circuit into a simpler logic circuit with same Boolean output. In the simulator both circuit could be designed together side by side to compare the output for the same input combination.",
-      "downloadedAt": "2026-12-12T16:14:55.889Z"
+      "downloadedAt": "2026-12-12T21:26:09.407Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__2",
@@ -49,7 +49,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Combinational Logic Design The main objective of this experiment is to understand the operation of a ripple carry adder, specifically how the carry ripples through the adder. Examining the behaviour of the working module to understand how the carry ripples through the adder stages Examining the behaviour of the working module of the carry-lookahead adder To design a ripple carry adder and carry-lookahead adder using full adders to mimic the behaviour of the working module The adders will add two 4-bit numbers Loading data in the ripple carry adder (refer to the procedur",
-      "downloadedAt": "2026-12-12T16:14:54.056Z"
+      "downloadedAt": "2026-12-12T21:26:12.193Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__3",
@@ -69,7 +69,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Serial and Parallel Adders The objective of this experiment is to design a serial and parallel adder circuit and simulate the same in the simulator.",
-      "downloadedAt": "2026-12-12T16:14:54.614Z"
+      "downloadedAt": "2026-12-12T21:26:11.256Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__4",
@@ -85,7 +85,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Edge triggered FF The objective here is to implement and test a positive edge triggered flip-flop using NAND gates.",
-      "downloadedAt": "2026-12-12T16:14:54.684Z"
+      "downloadedAt": "2026-12-12T21:26:12.288Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__5",
@@ -104,7 +104,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Ripple and Synchronous counters The objective of this experiment is to design a ripple counter and a synchronous counter and simulate the same in the simulator.",
-      "downloadedAt": "2026-12-12T16:14:54.610Z"
+      "downloadedAt": "2026-12-12T21:26:12.285Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__6",
@@ -120,7 +120,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Shift registers The aim of this experiment is to design a shift register circuit and simulate the same.",
-      "downloadedAt": "2026-12-12T16:14:54.462Z"
+      "downloadedAt": "2026-12-12T21:26:12.234Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__7",
@@ -145,7 +145,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Finite state machines The objective here is to design a finite state machine and simulate the same with the simulator.",
-      "downloadedAt": "2026-12-12T16:14:53.793Z"
+      "downloadedAt": "2026-12-12T21:26:09.210Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__8",
@@ -161,7 +161,7 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Design of synchronous FSM The objective here is to show the design procedure of a synchronous finite state machine, implement and simulate the same on the simulator.",
-      "downloadedAt": "2026-12-12T16:14:53.927Z"
+      "downloadedAt": "2026-12-12T21:26:10.526Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__9",
@@ -184,14 +184,14 @@
       ],
       "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Digital Comparator The objective here is to implement a one bit comparator and a 4 bit comparator in the simulator and analyze different aspects of the comparator circuits.",
-      "downloadedAt": "2026-12-12T16:14:54.378Z"
+      "downloadedAt": "2026-12-12T21:26:09.226Z"
     },
     {
       "id": "cse-digital-logic-circuit-design-virtual-lab-new__10",
       "name": "Parity Checker / Generator",
       "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/parity-checker-generator/",
-      "extractedTitle": "Parity Checker / Generator",
-      "aim": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Parity checker / generator In digital systems, when binary data is transmitted and processed, data may be subjected to noise so that such noise can alter 0s (of data bits) to 1s and 1s to 0s. Hence, a Parity Bit is added to the word containing data in order to make number of 1s either even or odd. The message containing the data bits along with parity bit is transmitted from transmitter to the receiver. At the receiving end, the number of 1s in the message is counted and if it doesn’t match with the transmitted one, it means there is an error in the data. Thus, the Pari",
+      "extractedTitle": "Parity checker / generator",
+      "aim": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Parity checker / generator The objective of this experiment is to design and parity checker and parity generator circuit and test with simulator.",
       "theory": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Parity checker / generator In digital systems, when binary data is transmitted and processed, data may be subjected to noise so that such noise can alter 0s (of data bits) to 1s and 1s to 0s. Hence, a Parity Bit is added to the word containing data in order to make number of 1s either even or odd. The message containing the data bits along with parity bit is transmitted from transmitter to the receiver. At the receiving end, the number of 1s in the message is counted and if it doesn’t match with the transmitted one, it means there is an error in the data. Thus, the Parity Bit it is used to detect errors, during the transmission of binary data. A Parity Generator is a combinational logic circuit that generates the parity bit in the transmitter. On the other hand, a circuit that checks the parity in the receiver is called Parity Checker. The sum of the data bits and parity bits can be even or odd. In even parity, the added parity bit will make the total number of 1s an even number, whereas in odd parity, the added parity bit will make the total number of 1s an odd number. Here is the truth table for even parity generator for a 3 bit message: 3-bit message Even parity bit generator (P) Boolean expression for even parity generator P = A ⊕ B ⊕ C Here is the even parity checker truth table for a 4 bit message including parity bit. If number of 1’s is even in the message, then error is false else error is true. 4-bit received message Parity error check Boolean expression for even parity checker (A ⊕ B) ⊕ (C ⊕ P)",
       "procedure": [
         "Design the below Parity generator and Parity checker circuits",
@@ -200,9 +200,9 @@
         "Below is the even parity checker circuit diagram for a 4 bit message. The bit represented by label 26 shows if there is any error (Green) or not (Red). It is clearly visible, if there is even number of 1’s in the data, then parity checked is low means no error. Otherwise it is high means there is some error in the data.",
         "Manual --> Click Here"
       ],
-      "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/exp/parity-checker-generator/simulation/index.html",
-      "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Parity checker / generator In digital systems, when binary data is transmitted and processed, data may be subjected to noise so that such noise can alter 0s (of data bits) to 1s and 1s to 0s. Hence, a Parity Bit is added to the word containing data in order to make number of 1s either even or odd. The message containing the data bits along with parity bit is transmitted from transmitter to the receiver. At the receiving end, the number of 1s in the message is counted and if it doesn’t match with the transmitted one, it means there is an error in the data. Thus, the Pari",
-      "downloadedAt": "2026-12-12T16:14:56.091Z"
+      "simulationUrl": "https://dlcd-iitkgp.vlabs.ac.in/",
+      "summary": "Computer Science and Engineering Digital Logic Circuit Design Virtual Lab Parity checker / generator The objective of this experiment is to design and parity checker and parity generator circuit and test with simulator.",
+      "downloadedAt": "2026-12-12T21:26:09.305Z"
     }
   ]
 }

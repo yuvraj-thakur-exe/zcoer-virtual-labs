@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/carrier-mobility/simulation/index.html",
       "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Transport Carrier motion under non-equilibrium conditions in the semiconductor is determined by carrier concentration gradient as well as applied electric field. Current flow in semiconductor is a function of material property (carrier concentration, mobility, diffusivity) as well as externally applied voltage/electric field and carrier concentration gradient. This set of virtual labs will help the student learn- how current is affected if any of the input or external parameters is changed. Students will learn about the carrier drift and diffusion curr",
-      "downloadedAt": "2026-12-12T07:56:33.071Z"
+      "downloadedAt": "2026-12-12T21:26:01.684Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__3",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/non-uniform-doping-semiconductor/simulation/index.html",
       "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Non Uniform Doping Of Semiconductor In this section we will understand that in semiconductors when the doping varies with position (i.e. non-uniformly doped semiconductor), internal electric fields and internal electrostatic potentials arise after initial drift and diffusion currents.",
-      "downloadedAt": "2026-12-12T07:56:33.168Z"
+      "downloadedAt": "2026-12-12T21:26:01.723Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__5",
@@ -160,23 +160,10 @@
       "extractedTitle": "Carrier Dynamics in Energy Wavevector Space",
       "aim": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Dynamics in Energy Wavevector Space To visualize and analyze the energy–wavevector (E–k) relationship in semiconductors by calculating group velocity, momentum, and effective mass, and to explore variations in bandgap energy across different materials to understand charge carrier dynamics.",
       "theory": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Dynamics in Energy Wavevector Space In crystalline solids, the motion of charge carriers can be conveniently described using the relationship between their energy (E) and wavevector (k) , commonly depicted in the E–k diagram . This approach helps determine important physical parameters such as group velocity , momentum , effective mass , and the energy band gap , all of which are crucial in semiconductor physics. Pre-text (room temperature bandgaps): At 300 K the approximate bandgap energies are: Silicon (Si) — 1.12 eV (indirect), Gallium Arsenide (GaAs) — 1.42 eV (direct), and Germanium (Ge) — 0.66 eV (indirect). Germanium therefore has the smallest bandgap at room temperature. Group Velocity and Momentum from the E–k Diagram Group velocity is the velocity of a wave packet. A wave packet is a linear combination of constant energy (E) wave function solutions around energy E with unity probability of finding the particle in the packet. The group velocity of an electron wave packet in a crystal is obtained from the slope of the E–k curve: v g = 1 ℏ d E d k v_g = \\frac{1}{\\hbar} \\frac{dE}{dk} v g ​ = ℏ 1 ​ d k d E ​ v g v_g v g ​ → Group velocity ℏ \\hbar ℏ → Reduced Planck's constant d E d k \\frac{dE}{dk} d k d E ​ → Slope of the E–k curve Interpretation of the slope: A steep slope ⇒ high group velocity A flat slope ⇒ low or zero group velocity (e.g., at the top of the valence band or bottom of the conduction band) The crystal momentum ( p p p is momentum of carrier in the crystal) is related to the wavevector k k k by: Electrons occupy states in the conduction band above the",
-      "procedure": [
-        "Click on the \"Band Structure\" tab if not already active",
-        "The main visualization displays: E-k Diagram : Interactive energy vs momentum plot",
-        "Band Curvature Visualization : Real-time curvature analysis",
-        "Effective Mass Calculator : Dynamic effective mass computation",
-        "Material Property Panel : Key semiconductor parameters",
-        "Material Selection : Choose from dropdown: Silicon (Si), Germanium (Ge), or Gallium Arsenide (GaAs)",
-        "Each material shows different band structures and effective masses",
-        "Observe characteristic differences in band curvature",
-        "K-point Navigation : Use the k-vector slider to move along the band structure",
-        "Click on specific points in the E-k diagram for detailed analysis",
-        "Watch real-time updates of energy, momentum, and velocity values",
-        "Band Structure Features : Identify conduction band minimum and valence band maximum"
-      ],
-      "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/group-velocity-momentum-effective-mass-bandgap/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Dynamics in Energy Wavevector Space To visualize and analyze the energy–wavevector (E–k) relationship in semiconductors by calculating group velocity, momentum, and effective mass, and to explore variations in bandgap energy across different materials to understand charge carrier dynamics.",
-      "downloadedAt": "2026-12-12T07:56:32.699Z"
+      "downloadedAt": "2026-12-12T21:17:12.567Z"
     },
     {
       "id": "ece-foundations-in-semiconductor-physics-lab-i-new__8",
@@ -201,7 +188,7 @@
       ],
       "simulationUrl": "https://fsp1-iiith.vlabs.ac.in/exp/temperature-dependence-carrier-fermi-level/simulation/index.html",
       "summary": "Electronics and Communication Engineering Foundations in Semiconductors Physics - I Carrier Concentration and Energy Level Concepts in Semiconductors To understand how carrier concentration, Fermi energy levels, and equilibrium relationships in semiconductors vary with temperature, doping concentration, and intrinsic material properties, and to analyze their impact on semiconductor device behavior using theoretical models and energy band concepts.",
-      "downloadedAt": "2026-12-12T07:56:32.804Z"
+      "downloadedAt": "2026-12-12T21:26:02.058Z"
     }
   ]
 }

@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/blockchain-vs-conventional-databases/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Differentiating Blockchain Databases from Conventional Databases The main objective of this experiment is to examine the properties of blockchain and understand how it differs from conventional database.",
-      "downloadedAt": "2026-12-12T07:56:36.624Z"
+      "downloadedAt": "2026-12-12T21:26:06.179Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/consensus-algorithms-analysis/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Comparative Analysis of Consensus Algorithms To simulate and compare the functioning of two blockchain consensus algorithms Proof of Work (PoW) and Proof of Stake (PoS) by observing their workflows, validator selection mechanisms, and block creation processes.",
-      "downloadedAt": "2026-12-12T07:56:36.200Z"
+      "downloadedAt": "2026-12-12T21:26:07.727Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__3",
@@ -74,7 +74,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/double-spending-problem-blockchain/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Double Spending and Its Prevention in Blockchain To demonstrate how blockchain prevents double spending through transparency, immutability, and consensus by comparing an honest chain with more miners (faster growth) and a secret chain with fewer miners (slower growth) against centralized systems.",
-      "downloadedAt": "2026-12-12T07:56:36.188Z"
+      "downloadedAt": "2026-12-12T21:26:07.683Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__4",
@@ -99,7 +99,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/ethereum-ecosystem-metamask/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Transaction on an Ethereum wallet using MetaMask The aim of this experiment is to gain hands-on experience with the Ethereum ecosystem by testing digital wallets such as MetaMask and performing a test transaction on the Ethereum test network.",
-      "downloadedAt": "2026-12-12T07:56:35.891Z"
+      "downloadedAt": "2026-12-12T21:26:07.754Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__5",
@@ -122,7 +122,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/smart-contract/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Smart Contract Create and Deploy a smart contract (implementation of data addition and data retrieval in smart contract)",
-      "downloadedAt": "2026-12-12T07:56:37.702Z"
+      "downloadedAt": "2026-12-12T21:19:38.597Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__6",
@@ -142,7 +142,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/smart-contract-automation/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Smart Contract Automation Use smart contracts to automatically trace the journey of a particular medication from manufacturer to patient, ensuring authenticity and preventing counterfeiting.",
-      "downloadedAt": "2026-12-12T07:56:37.749Z"
+      "downloadedAt": "2026-12-12T21:26:08.801Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__7",
@@ -167,19 +167,32 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/smart-contract-syntax-coding/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Understand the Syntax and Coding Process of Smart Contracts The aim of this experiment is to familiarize students with the syntax and coding process of Solidity smart contracts by introducing fundamental programming constructs and execution concepts of blockchain-based applications.",
-      "downloadedAt": "2026-12-12T07:56:36.262Z"
+      "downloadedAt": "2026-12-12T21:26:06.416Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__8",
       "name": "Advanced Smart Contract Writing",
       "url": "https://bc-amrt.vlabs.ac.in/exp/advanced-smart-contract-writing/",
       "extractedTitle": "Advanced Smart Contract Writing",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "aim": "Computer Science and Engineering Blockchain Lab Advanced Smart Contract Writing The aim of this experiment is to understand the fundamental programming constructs of Solidity smart contracts. This includes learning the syntax of Solidity, exploring Mapping, Array, and Struct , gaining initial exposure to transactions and gas fees, and applying these concepts by coding simple applications such as Car Rental, Land Buy/Sell, and KYC Verification for hands-on experience.",
+      "theory": "Computer Science and Engineering Blockchain Lab Advanced Smart Contract Writing Solidity is a high-level, contract-oriented programming language specifically designed for writing smart contracts on the Ethereum blockchain. It enables developers to define logic, rules, and data structures for decentralized applications (dApps). Its syntax is similar to JavaScript, making it accessible for developers with basic programming experience. A smart contract is a self-executing program stored on the blockchain. Once deployed, it automatically executes predefined rules, enabling operations such as transactions, record-keeping, and data validation without intermediaries. In advanced smart contract development, data management is essential, and Solidity provides mappings, arrays, and structs to store and manipulate structured information effectively. Hands-On Focus of This Experiment: Students will implement key–value data storage where values can be efficiently retrieved using unique keys (e.g., mapping student IDs to details). Students will declare and manipulate both fixed-size and dynamic arrays to store sequential data (e.g., maintaining a list of registered users). Learn to group multiple related variables into a single data type, allowing for complex data representation (e.g., storing student name, age, and grade in one struct). Integration of Data Structures: Students will combine mappings, arrays, and structs in practical contracts to handle real-world requirements. Practical Applications: Student Records Management – add, update, and retrieve student information. Voting System – maintain voter details and track votes securely. Asset Tracking – register and transfer",
+      "procedure": [
+        "Click the Files button in the left sidebar.",
+        "Under the Contracts section, select Struct.sol .",
+        "The Advanced Smart Contract Development welcome screen is displayed, confirming the tutorial is loaded.",
+        "After selecting Struct.sol , the Struct – Logic page opens.",
+        "Observe the interactive flowchart that visually represents the conditional execution flow: You can drag the canvas to move the flowchart.",
+        "Scroll to zoom in or out for better visibility.",
+        "Click Proceed to Exercise after understanding the execution flow.",
+        "The Struct – Exercise panel appears on the right side of the screen.",
+        "Question 1 asks you to define a struct named Student.",
+        "Enter the required struct keyword to complete the struct definition as shown.",
+        "Click the Next button to proceed to the next exercise.",
+        "Question 2 asks you to declare an array of type Student ."
+      ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/advanced-smart-contract-writing/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:42.158Z"
+      "summary": "Computer Science and Engineering Blockchain Lab Advanced Smart Contract Writing The aim of this experiment is to understand the fundamental programming constructs of Solidity smart contracts. This includes learning the syntax of Solidity, exploring Mapping, Array, and Struct , gaining initial exposure to transactions and gas fees, and applying these concepts by coding simple applications such as Car Rental, Land Buy/Sell, and KYC Verification for hands-on experience.",
+      "downloadedAt": "2026-12-12T21:26:06.234Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__9",
@@ -202,7 +215,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/proxy-contract-approach/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Proxy Contract Approach To study and implement the Proxy Contract approach by separating the storage layer and the logic layer in smart contracts.",
-      "downloadedAt": "2026-12-12T07:56:36.492Z"
+      "downloadedAt": "2026-12-12T21:26:06.216Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__10",
@@ -227,7 +240,7 @@
       ],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/smart-contract-vulnerabilities/simulation/index.html",
       "summary": "Computer Science and Engineering Blockchain Lab Smart contract vulnerabilities (Re-entrance, Arithmetic overflow and underflow, Accessing private data) The aim of this experiment is to explore common vulnerabilities in smart contracts—self-executing programs that run on blockchain platforms by examining re-entrancy attacks, integer overflow and underflow, and unauthorized access to private data. The experiment demonstrates how these vulnerabilities can be exploited and highlights their potential impact on the security and reliability of smart contracts.",
-      "downloadedAt": "2026-12-12T07:56:36.061Z"
+      "downloadedAt": "2026-12-12T21:26:06.212Z"
     }
   ]
 }

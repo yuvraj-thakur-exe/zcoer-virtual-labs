@@ -24,9 +24,9 @@
         "Login Request : User credentials are submitted to the server.",
         "Input Validation : The system checks for empty fields or invalid formats."
       ],
-      "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/user-authentication-mechanisms/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Computer Science and Engineering Database Security Implementation and Analysis of User Authentication Mechanisms in Database Systems The objective of this experiment is to understand how database systems authenticate users. The outcome of this experiment lies in the ability to configure and manage database user authentication mechanisms.",
-      "downloadedAt": "2026-12-12T16:14:53.163Z"
+      "downloadedAt": "2026-12-12T21:26:12.235Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/db-access-control/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Access Control in Databases The objective of this experiment is to understand how database systems control and restrict access to data using different access control mechanisms. Specifically, the experiment aims to: Role-Based Access Control (RBAC): To learn how to assign privileges based on user roles in order to simplify privilege management and enforce the principle of least privilege. Discretionary Access Control (DAC): To explore fine-grained access control using GRANT and REVOKE commands and understand how access rights can be flexibly granted and revoked in relational databases. Mandat",
-      "downloadedAt": "2026-12-12T16:14:53.431Z"
+      "downloadedAt": "2026-12-12T21:26:09.045Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__3",
@@ -76,14 +76,14 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/virtual-private-db/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Design and Implementation of Virtual Private Databases for Row-Level Access Control To implement row-level access control based on user identity in order to restrict unauthorized access and protect confidential data.",
-      "downloadedAt": "2026-12-12T16:14:53.683Z"
+      "downloadedAt": "2026-12-12T21:26:09.046Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__4",
       "name": "Auditing and Monitoring User Activities in Database Systems",
       "url": "https://ds-amrt.vlabs.ac.in/exp/auditing-monitoring-user-activities/",
       "extractedTitle": "Auditing and Monitoring User Activities in Database Systems",
-      "aim": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems Introduction Database auditing involves the monitoring and recording of user activities within a database system. It is a critical component of a comprehensive database security strategy, enabling organizations to track who accessed or modified data, what specific actions were performed, and when they occurred. The primary goal of auditing is to ensure accountability, detect unauthorized access or anomalous behavior, and comply with various industry regulations and data protection standards (e.g., GDPR, HIPAA, SOX). Types of Auditing",
+      "aim": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems To implement user activity and access log tracking in order to monitor system usage and detect policy violations or unauthorized system access.",
       "theory": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems Introduction Database auditing involves the monitoring and recording of user activities within a database system. It is a critical component of a comprehensive database security strategy, enabling organizations to track who accessed or modified data, what specific actions were performed, and when they occurred. The primary goal of auditing is to ensure accountability, detect unauthorized access or anomalous behavior, and comply with various industry regulations and data protection standards (e.g., GDPR, HIPAA, SOX). Types of Auditing Standard/Mandatory Auditing: This level of auditing usually tracks baseline activities, such as user logons and logoffs, structural changes to the database schema (DDL operations), and changes to user privileges. Fine-Grained Auditing (FGA): FGA allows for more granular tracking. It can log specific Data Manipulation Language (DML) operations (like SELECT , INSERT , UPDATE , DELETE ) based on specific conditions, such as the time of day, the specific columns accessed, or the IP address of the user. Key Concepts in Monitoring User Activities Auditing DDL vs. DML Operations: Data Definition Language (DDL) operations (e.g., CREATE , ALTER , DROP table) modify the structure of the database. Auditing these is crucial to prevent unauthorized schema changes that could compromise data integrity or availability. Data Manipulation Language (DML) operations (e.g., SELECT , INSERT , UPDATE , DELETE ) affect the actual data stored within the tables. Auditing DML is vital for tracking data breaches, unauthorized modifications, or identifying",
       "procedure": [
         "Navigate to the simulation start page.",
@@ -100,8 +100,8 @@
         "Click Login as user to enter the restricted database environment."
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/auditing-monitoring-user-activities/simulation/index.html",
-      "summary": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems Introduction Database auditing involves the monitoring and recording of user activities within a database system. It is a critical component of a comprehensive database security strategy, enabling organizations to track who accessed or modified data, what specific actions were performed, and when they occurred. The primary goal of auditing is to ensure accountability, detect unauthorized access or anomalous behavior, and comply with various industry regulations and data protection standards (e.g., GDPR, HIPAA, SOX). Types of Auditing",
-      "downloadedAt": "2026-12-12T16:14:55.169Z"
+      "summary": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems To implement user activity and access log tracking in order to monitor system usage and detect policy violations or unauthorized system access.",
+      "downloadedAt": "2026-12-12T21:26:08.810Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__5",
@@ -126,7 +126,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/database-encryption-techniques/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Securing Sensitive Information through Database Encryption Techniques To protect sensitive data by implementing encryption techniques for securing data-at-rest using database encryption tools.",
-      "downloadedAt": "2026-12-12T16:14:54.797Z"
+      "downloadedAt": "2026-12-12T21:26:09.319Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__6",
@@ -151,7 +151,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/statistical-inference-control/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Statistical Inference Control The objective of this experiment is to understand and prevent data leakage in statistical databases by analyzing how aggregate query patterns can expose sensitive individual information and by implementing defense mechanisms such as noise addition, k-anonymity (query-set-size control), rate limiting, and differencing protection.",
-      "downloadedAt": "2026-12-12T16:14:53.483Z"
+      "downloadedAt": "2026-12-12T21:26:11.610Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__7",
@@ -176,7 +176,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/sql-injection-mitigation/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security SQL Injection Attack Simulation and Mitigation Techniques To understand SQL injection attacks and implement appropriate countermeasures to identify and prevent SQL injection vulnerabilities in applications.",
-      "downloadedAt": "2026-12-12T16:14:53.277Z"
+      "downloadedAt": "2026-12-12T21:26:08.752Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__8",
@@ -185,23 +185,10 @@
       "extractedTitle": "Covert Channels and Information Leakage",
       "aim": "Computer Science and Engineering Database Security Covert Channels and Information Leakage To demonstrate covert channels as unintended communication paths for information leakage in computer systems through simulation. The experiment examines both storage and timing covert channels, allowing observation of hidden data transmission and identification of leakage through system behavior and audit logs.",
       "theory": "Computer Science and Engineering Database Security Covert Channels and Information Leakage Covert channels are unintended communication paths through which information can leak in a computer system without using authorized data transfer paths. Unlike normal communication channels that follow defined system policies and access controls, covert channels exploit shared system resources or observable system behaviors to transmit information indirectly. Such channels do not rely on authorized message passing mechanisms. Instead, they enable a sender process and a receiver process to exchange information through indirect signals such as changes in system state or variations in execution time. For successful communication to occur, there must be a prior agreement between the sender and receiver. This agreement defines how information is encoded (e.g., what specific state or timing interval represents a '0' or '1') and the synchronization protocols needed for reliable data transfer. Without this shared understanding, the receiver would be unable to correctly decode the transmitted signals. Covert channels are an important concern in information leakage analysis and security modeling , as they demonstrate how sensitive data may be exposed even when access control mechanisms and security policies are correctly enforced. Based on the method used to transmit hidden information, covert channels are broadly classified into two categories: Storage Covert Channels Timing Covert Channels Storage Covert Channels Storage covert channels enable information leakage by modifying the state of a shared storage resource that is accessible or observable by multiple processes. This shared resource",
-      "procedure": [
-        "Observe the introduction: Why Covert Channels are Used panel which outlines the sequence of attempting a direct but restricted data transfer.",
-        "In the left panel (🛡️ HIGH SECURITY - Data Sender) : Select a piece of sensitive data (e.g., \"User Account Password\") from the list.",
-        "Click Attempt Data Transfer .",
-        "In the center panel (Reference Monitor - KERNEL MODE) : Observe that the system evaluates the request against the Mandatory Access Control (MAC) policy.",
-        "Note that the No-Write-Down rule (Bell-LaPadula model) is enforced, and the request is blocked.",
-        "In the right panel (🔓 LOW SECURITY - Data Receiver) : Observe that the Input Stream displays Access Denied — Transfer Blocked , indicating that the primary transfer mechanism is controlled.",
-        "At the bottom section of the screen , review the System Kernel Logs to observe how the kernel records the security violation.",
-        "Click Simulate Covert Channel to proceed to specialized simulations for bypassing these direct controls.",
-        "In the top navigation area , select the Storage Channel option.",
-        "In the left panel (DATA SENDER - HIGH SECURITY) , configure the transmission: Message Type: Choose between Predefined Messages (select a classified ID like M1, M2) or Custom Message (enter your own secret text).",
-        "Observe the Binary Conversion display, which shows how the message is converted into a sequence of bits (0s and 1s).",
-        "Review the Transmission Rule : Bit 1 : The sender executes an INSERT query to add a record to the shared database."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/covert-channels-information-leakage/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Covert Channels and Information Leakage To demonstrate covert channels as unintended communication paths for information leakage in computer systems through simulation. The experiment examines both storage and timing covert channels, allowing observation of hidden data transmission and identification of leakage through system behavior and audit logs.",
-      "downloadedAt": "2026-12-12T16:14:53.121Z"
+      "downloadedAt": "2026-12-12T21:26:12.033Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__9",
@@ -226,7 +213,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/secure-encrypted-db-connectivity/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Configuring Secure Connectivity for Encrypted Client–Server Database Communication To implement secure communication between client and server by encrypting data transmission, and to establish secure channels for database communication in order to prevent eavesdropping and unauthorized access.",
-      "downloadedAt": "2026-12-12T16:14:53.801Z"
+      "downloadedAt": "2026-12-12T21:26:10.965Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__10",
@@ -251,7 +238,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/db-honeypot-intrusion-detection/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Honeypots for Database Attack Detection To design and implement a database honeypot system that detects unauthorized access attempts by creating decoy sensitive tables and monitoring suspicious database interactions, thereby demonstrating the effectiveness of deception-based security mechanisms in database systems.",
-      "downloadedAt": "2026-12-12T16:14:53.018Z"
+      "downloadedAt": "2026-12-12T21:26:08.847Z"
     }
   ]
 }

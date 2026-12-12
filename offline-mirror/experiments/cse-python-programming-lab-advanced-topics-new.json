@@ -10,10 +10,13 @@
       "extractedTitle": "Complex Datatypes",
       "aim": "Computer Science and Engineering Python Lab - Advanced Topics Complex Datatypes To learn complex Data Types in Python comprising of List, Dictionary and Set",
       "theory": "Computer Science and Engineering Python Lab - Advanced Topics Complex Datatypes In this experiment we are going to learn about complex data types in python, using Sanjay's real world examples. Image 1 . Represents that sanjay is a 2nd year engineering student, as a part of his coursework, he was learning a subject known as “python programming”, one day while attending python programming class, the professor asked the entire class to create a railway management program by utilising all the complex data types which are available in python and demonstrate the working of the program in the document, this was a part of their assignment which carries maximum weightage. Image 2 . As Sanjay was absent during the lectures where the professor had taught complex data types in python, he starts panicking but decides to learn complex data types all by himself by taking help from the internet. In this article, we are going to understand 3 complex data types in python i.e lists, tuples and dictionaries. Let us first try to understand what are lists in python? Lists are one example of a built in data types which are available in python , the other built in datatypes which are available in python are Tuple, Set, Dictionary all can be used based on client requirements. Python lists are mutable i.e we can modify the list elements even after the creation of list One can store different types of collections in a list i.e it is possible to store elements of different data types(string, integer,float etc) inside a single list. For eg: you want to store individual college student details such as his/her name, roll no, stream, family income etc then at this point of time you can use list ,",
-      "procedure": [],
+      "procedure": [
+        "Learn - This is the learn tab which teaches you how to program using complex datatypes. Drag the options and Complete the program to get the required output.",
+        "Practice - This is the practice tab which lets you explore all functionalities of complex datatypes. Enter any function with the syntax given and see how it affects the respective data type."
+      ],
       "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/complex-datatypes/simulation/index.html",
       "summary": "Computer Science and Engineering Python Lab - Advanced Topics Complex Datatypes To learn complex Data Types in Python comprising of List, Dictionary and Set",
-      "downloadedAt": "2026-12-12T16:15:00.272Z"
+      "downloadedAt": "2026-12-12T21:26:14.474Z"
     },
     {
       "id": "cse-python-programming-lab-advanced-topics-new__2",
@@ -27,7 +30,7 @@
       ],
       "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/higher-order-functions/simulation/index.html",
       "summary": "Computer Science and Engineering Python Lab - Advanced Topics Higher Order Functions To learn more about higher order functions and how they can help make code more modular and organized.",
-      "downloadedAt": "2026-12-12T16:14:58.514Z"
+      "downloadedAt": "2026-12-12T21:26:14.426Z"
     },
     {
       "id": "cse-python-programming-lab-advanced-topics-new__3",
@@ -36,10 +39,13 @@
       "extractedTitle": "Lambda Functions",
       "aim": "Computer Science and Engineering Python Lab - Advanced Topics Lambda Functions This experiment aims at learning the concept of lambda functions, a very useful concept taken from functional programming.",
       "theory": "Computer Science and Engineering Python Lab - Advanced Topics Lambda Functions In Image 1, Punit is depicted as a part-time librarian in a college responsible for managing the library's book inventory. Being a software engineer himself, he decided to simplify his task by developing a library management application. As a proficient Python programmer, he chose to utilize lambda functions for the following reasons: They offer a concise and inline method to define small, anonymous functions, resulting in less complex code and improved logic comprehension. Moreover, lambda functions enable compact code focused on specific tasks, eliminating the need for separate function definitions and reducing cognitive load. Let us explore more about lambda functions What are lambda functions? Lambda functions in Python are considered a special type of function that do not have a function name. The syntax of lambda expression is lambda input:expression , where lambda is the keyword, input is the user input, and in the expression part defines the action to perform with the user input. For example, if we want to write a lambda function to calculate square root, it would be y=lambda x : x**2 → Here, ‘x’ the user input would be stored in variable ‘x’, and we define the formula to calculate square root. If we want to find the square root of 3, we need to call the function i.e y(3), the output would be 9. If we want to write a lambda function which adds 2 numbers, it would be z=lambda x,y:x+y → here x and y are the 2 inputs which would be provided by the user, and x+y adds the 2 numbers and returns the output. If we want to add 2 numbers i.e 3 & 4, we call the function z(3,4), the output would",
-      "procedure": [],
+      "procedure": [
+        "To perform this experiment, you just need to observe how different lambda functions works on different inputs.",
+        "You can change the input values and see how the output changes. Select a value from the dropdown to change the lambda function as well."
+      ],
       "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/lambda-functions/simulation/index.html",
       "summary": "Computer Science and Engineering Python Lab - Advanced Topics Lambda Functions This experiment aims at learning the concept of lambda functions, a very useful concept taken from functional programming.",
-      "downloadedAt": "2026-12-12T16:15:00.256Z"
+      "downloadedAt": "2026-12-12T21:26:14.535Z"
     },
     {
       "id": "cse-python-programming-lab-advanced-topics-new__4",
@@ -70,7 +76,7 @@
       ],
       "simulationUrl": "https://python-iiith.vlabs.ac.in/exp/sacrificial-electrodes-mfc/simulation/index.html",
       "summary": "Computer Science and Engineering Python Lab - Advanced Topics Exception Handling In this experiment, the user will learn the concepts of exception handling",
-      "downloadedAt": "2026-12-12T16:14:58.873Z"
+      "downloadedAt": "2026-12-12T21:26:14.500Z"
     }
   ]
 }

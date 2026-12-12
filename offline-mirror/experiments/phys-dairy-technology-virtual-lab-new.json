@@ -25,8 +25,18 @@
         "Observe the test tubes after 2 hr for decolourization /reduction of dye"
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/platform-tests-milk/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "🧪 COB Test Check milk stability and acidity.",
+          "url": "https://dt-iitk.vlabs.ac.in/exp/platform-tests-milk/simulation/cob-test.html"
+        },
+        {
+          "title": "🧫 MBRT Test Measure bacterial activity.",
+          "url": "https://dt-iitk.vlabs.ac.in/exp/platform-tests-milk/simulation/mbrt-test.html"
+        }
+      ],
       "summary": "Physical Sciences Dairy Technology Lab Platform Tests of milk Platform Tests of milk [COB and MBRT Tests]",
-      "downloadedAt": "2026-12-12T07:57:20.009Z"
+      "downloadedAt": "2026-12-12T21:20:26.181Z"
     },
     {
       "id": "phys-dairy-technology-virtual-lab-new__2",
@@ -51,7 +61,7 @@
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/fat-content-milk/simulation/index.html",
       "summary": "Physical Sciences Dairy Technology Lab Determination of fat content in milk and milk products Determination of fat content in milk and milk products",
-      "downloadedAt": "2026-12-12T07:57:19.981Z"
+      "downloadedAt": "2026-12-12T21:26:54.842Z"
     },
     {
       "id": "phys-dairy-technology-virtual-lab-new__3",
@@ -76,7 +86,7 @@
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/snf-content-milk/simulation/index.html",
       "summary": "Physical Sciences Dairy Technology Lab Determination of SNF Content in Milk Determination of SNF Content in Milk",
-      "downloadedAt": "2026-12-12T07:57:20.292Z"
+      "downloadedAt": "2026-12-12T21:26:53.537Z"
     },
     {
       "id": "phys-dairy-technology-virtual-lab-new__4",
@@ -99,7 +109,7 @@
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/titratable-acidity-milk/simulation/index.html",
       "summary": "Physical Sciences Dairy Technology Lab Determination of Titratable Acidity in Milk Determination of Titratable Acidity in milk",
-      "downloadedAt": "2026-12-12T07:57:20.103Z"
+      "downloadedAt": "2026-12-12T21:26:54.748Z"
     },
     {
       "id": "phys-dairy-technology-virtual-lab-new__5",
@@ -122,7 +132,7 @@
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/overrun-icecream/simulation/index.html",
       "summary": "Physical Sciences Dairy Technology Lab Determination of Overrun in Icecream Determination of Overrun in Icecream",
-      "downloadedAt": "2026-12-12T07:57:20.329Z"
+      "downloadedAt": "2026-12-12T21:26:55.841Z"
     },
     {
       "id": "phys-dairy-technology-virtual-lab-new__6",
@@ -147,7 +157,7 @@
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/testing-of-butter/simulation/index.html",
       "summary": "Physical Sciences Dairy Technology Lab Quality Testing of Butter Quality Testing of Butter",
-      "downloadedAt": "2026-12-12T07:57:20.010Z"
+      "downloadedAt": "2026-12-12T21:26:55.806Z"
     },
     {
       "id": "phys-dairy-technology-virtual-lab-new__7",
@@ -172,7 +182,7 @@
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/testing-of-butter-oil/simulation/index.html",
       "summary": "Physical Sciences Dairy Technology Lab Quality Testing of Butter oil / Ghee Quality Testing of Butter oil / Ghee",
-      "downloadedAt": "2026-12-12T07:57:20.053Z"
+      "downloadedAt": "2026-12-12T21:26:55.842Z"
     },
     {
       "id": "phys-dairy-technology-virtual-lab-new__8",
@@ -196,8 +206,22 @@
         "Appearance of distinct yellow color in milk sample shows the urea adulteration."
       ],
       "simulationUrl": "https://dt-iitk.vlabs.ac.in/exp/adulteration-milk/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "🧪 Starch Detection in Milk Check for starch adulteration using iodine test.",
+          "url": "https://dt-iitk.vlabs.ac.in/exp/adulteration-milk/simulation/8A.html"
+        },
+        {
+          "title": "🧪 Urea Detection in Milk Identify added urea with DMAB reagent.",
+          "url": "https://dt-iitk.vlabs.ac.in/exp/adulteration-milk/simulation/8B.html"
+        },
+        {
+          "title": "🧪 Detergent Detection in Milk Test for detergent using methylene blue and chloroform.",
+          "url": "https://dt-iitk.vlabs.ac.in/exp/adulteration-milk/simulation/8C.html"
+        }
+      ],
       "summary": "Physical Sciences Dairy Technology Lab Analysis of Adulteration in Milk and Milk products Analysis of Adulteration in Milk and Milk products",
-      "downloadedAt": "2026-12-12T07:57:20.102Z"
+      "downloadedAt": "2026-12-12T21:20:25.924Z"
     }
   ]
 }

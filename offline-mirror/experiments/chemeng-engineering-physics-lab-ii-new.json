@@ -7,25 +7,46 @@
       "id": "chemeng-engineering-physics-lab-ii-new__1",
       "name": "Quincke’s Method: Mass Susceptibility of Paramagnetic Solution",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/quincke-method/",
-      "extractedTitle": "Quincke’s Method: Mass Susceptibility of Paramagnetic Solution",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "extractedTitle": "Susceptibility of paramagnetic solution by Quinckes method.",
+      "aim": "Chemical Engineering Engineering Physics II Susceptibility of paramagnetic solution by Quinckes method. AIM: To determine the mass susceptibility of paramagnetic solution by Quincke's method.",
+      "theory": "Chemical Engineering Engineering Physics II Susceptibility of paramagnetic solution by Quinckes method. Quincke's tube fitted on stand, Electromagnet with power supply, Gauss meter, Travelling microscope and experimental solutions. Experimental set up:",
+      "procedure": [
+        "Put the tube on stand and fix it with clamp.",
+        "Insert the narrow limb of the Quincke's tube vertically between the pole pieces of the electromagnet such that the meniscus is in the central region of the uniform magnetic field or in the center of the poles, and the wide limb is placed outside the field as shown in the experimental setup diagram.",
+        "Illuminate the meniscus level with an ordinary bulb and view it with a travelling microscope. Adjust the horizontal cross wire of the eyepiece of the microscope on the meniscus and note this reading of the microscope. It will be the initial position of the meniscus. Record this reading in the table as shown below.",
+        "Switch ON the electromagnet power supply and adjust the current, say at 0 amp. Bring the cross wire again on the meniscus and also record this reading in the table by moving the microscope downwards.",
+        "Increase the power supply current in steps of 0.5 amp, i.e., say 0.5, 1.0, 1.5, ....3.0, and note the corresponding position of the level of the liquid. Note all these readings in the table.",
+        "Repeat the experiment for different concentrations of the solution.",
+        "Finally, put the magnetic field sensor between the pole pieces. Switch on the gauss meter and read the magnetic field corresponding to each value of current & note it in the table.",
+        "Mass of specific gravity bottle = W 1",
+        "Mass of specific gravity bottle + water = W 3",
+        "Mass of specific gravity bottle + solution = W 2",
+        "ρ = ( W 2 - W 1 ) / ( W 3 - W 1 )"
+      ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/quincke-method/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:15:50.110Z"
+      "summary": "Chemical Engineering Engineering Physics II Susceptibility of paramagnetic solution by Quinckes method. AIM: To determine the mass susceptibility of paramagnetic solution by Quincke's method.",
+      "downloadedAt": "2026-12-12T21:26:42.228Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__2",
       "name": "Measurement of Magnetic Susceptibility by Gouy’s Method",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/gouys-method/",
-      "extractedTitle": "Measurement of Magnetic Susceptibility by Gouy’s Method",
-      "aim": "Chemical Engineering Engineering Physics II Measurement of magnetic susceptibility by Gouy’s method Gouy balance setup, paramagnetic sample, electromagnet, analytical balance, power supply. Formula Used: Magnetic susceptibility (χm) can be determined using the formula: χm = (2 × Δm × g) / (μ₀ × H² × l) χm = Magnetic susceptibility Δm = Change in mass (mass reading with and without the sample) g = Acceleration due to gravity μ₀ = Permeability of free space (4π × 10⁻⁷ T·m/A) H = Magnetic field strength l = Length of the sample The Gouy balance method is based on the principle that a paramagnetic substance experiences a force when placed in a no",
+      "extractedTitle": "Measurement of magnetic susceptibility by Gouy’s method",
+      "aim": "Chemical Engineering Engineering Physics II Measurement of magnetic susceptibility by Gouy’s method AIM: To determine the magnetic susceptibility of a given paramagnetic sample using a Gouy balance.",
       "theory": "Chemical Engineering Engineering Physics II Measurement of magnetic susceptibility by Gouy’s method Gouy balance setup, paramagnetic sample, electromagnet, analytical balance, power supply. Formula Used: Magnetic susceptibility (χm) can be determined using the formula: χm = (2 × Δm × g) / (μ₀ × H² × l) χm = Magnetic susceptibility Δm = Change in mass (mass reading with and without the sample) g = Acceleration due to gravity μ₀ = Permeability of free space (4π × 10⁻⁷ T·m/A) H = Magnetic field strength l = Length of the sample The Gouy balance method is based on the principle that a paramagnetic substance experiences a force when placed in a non-uniform magnetic field, causing an apparent change in its mass. This change can be measured using an analytical balance. The force acting on the sample is proportional to its magnetic susceptibility, which can be determined using the observed mass change and the known properties of the magnetic field. When a paramagnetic sample is placed in a magnetic field, it becomes magnetized due to the alignment of magnetic dipoles within the sample. The degree of this magnetization depends on the material's magnetic susceptibility, χm. The force on the sample in a magnetic field gradient can be expressed as: F = (χm × V × H × dH/dx) / μ₀ Where V is the volume of the sample and dH/dx is the gradient of the magnetic field. In practice, this force is measured as an apparent change in the mass of the sample on the balance.",
-      "procedure": [],
-      "simulationUrl": "",
-      "summary": "Chemical Engineering Engineering Physics II Measurement of magnetic susceptibility by Gouy’s method Gouy balance setup, paramagnetic sample, electromagnet, analytical balance, power supply. Formula Used: Magnetic susceptibility (χm) can be determined using the formula: χm = (2 × Δm × g) / (μ₀ × H² × l) χm = Magnetic susceptibility Δm = Change in mass (mass reading with and without the sample) g = Acceleration due to gravity μ₀ = Permeability of free space (4π × 10⁻⁷ T·m/A) H = Magnetic field strength l = Length of the sample The Gouy balance method is based on the principle that a paramagnetic substance experiences a force when placed in a no",
-      "downloadedAt": "2026-12-12T16:15:51.209Z"
+      "procedure": [
+        "Set up the Gouy balance with the electromagnet and analytical balance.",
+        "Ensure that the balance is zeroed and calibrated properly.",
+        "Measure the mass of the sample tube without the paramagnetic sample and record it.",
+        "Fill the sample tube with the paramagnetic sample and place it in the magnetic field.",
+        "Record the new mass reading.",
+        "Calculate the change in mass (Δm) as the difference between the two readings.",
+        "Note the field strength (H) provided by the electromagnet's specifications or measure it using a Gaussmeter.",
+        "Use the formula provided to calculate the magnetic susceptibility, χm."
+      ],
+      "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/gouys-method/simulation/index.html",
+      "summary": "Chemical Engineering Engineering Physics II Measurement of magnetic susceptibility by Gouy’s method AIM: To determine the magnetic susceptibility of a given paramagnetic sample using a Gouy balance.",
+      "downloadedAt": "2026-12-12T21:26:42.107Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__3",
@@ -49,8 +70,8 @@
       "id": "chemeng-engineering-physics-lab-ii-new__4",
       "name": "Divergence of Given Laser Beam",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/divergence-laser-beam/",
-      "extractedTitle": "Divergence of Given Laser Beam",
-      "aim": "Chemical Engineering Engineering Physics II To determine the divergence of Given Laser Beam Lasers are known for their incredibly focused beams of light. Ideally, a Laser would be perfectly parallel and focuses all its energy in a single spot. However, achieving this perfect parallelism in real-world situations is quite challenging. Laser also has the natural tendency for its beam to spread out, or diverge, with distance. This divergence weakens the beam's intensity as the laser source the farther it travels. In this experiment, a Helium-Neon (He-Ne) laser will be used. He-Ne laser has a wavelength of 632.8 nanometers (nm). The laser beam wil",
+      "extractedTitle": "To determine the divergence of Given Laser Beam",
+      "aim": "Chemical Engineering Engineering Physics II To determine the divergence of Given Laser Beam To determine the divergence of a laser beam.",
       "theory": "Chemical Engineering Engineering Physics II To determine the divergence of Given Laser Beam Lasers are known for their incredibly focused beams of light. Ideally, a Laser would be perfectly parallel and focuses all its energy in a single spot. However, achieving this perfect parallelism in real-world situations is quite challenging. Laser also has the natural tendency for its beam to spread out, or diverge, with distance. This divergence weakens the beam's intensity as the laser source the farther it travels. In this experiment, a Helium-Neon (He-Ne) laser will be used. He-Ne laser has a wavelength of 632.8 nanometers (nm). The laser beam will be focused at a screen and measure the size of the spot it creates, denoted as d1 and a1 for the distance from the laser and the spot size, respectively. Then, we'll move the screen to a new position further away, d2, and record the new spot size, a2. This process will be repeated multiple times, with the screen being moved at consistent intervals. By taking measurements at different distances, we can create a table that shows the relationship between the screen's position and the corresponding size of the laser beam's spot. This data will allow us to calculate the actual divergence of our He-Ne laser. The light emitted by a laser is confined to a rather narrow cone. In principle, highly directional nature of a laser \"Directionality \"is the characteristic of laser light that causes it to travel in a single direction within a narrow cone of divergence. In reality, perfectly parallel beams of directional light, cannot be produced. All light beams diverge as they move through space. LASER is more highly collimated; it is more",
       "procedure": [
         "Click the start button.",
@@ -61,15 +82,15 @@
         "Take readings similarly for x = 10, 20, 30, 40 and 50."
       ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/divergence-laser-beam/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics II To determine the divergence of Given Laser Beam Lasers are known for their incredibly focused beams of light. Ideally, a Laser would be perfectly parallel and focuses all its energy in a single spot. However, achieving this perfect parallelism in real-world situations is quite challenging. Laser also has the natural tendency for its beam to spread out, or diverge, with distance. This divergence weakens the beam's intensity as the laser source the farther it travels. In this experiment, a Helium-Neon (He-Ne) laser will be used. He-Ne laser has a wavelength of 632.8 nanometers (nm). The laser beam wil",
-      "downloadedAt": "2026-12-12T16:15:50.160Z"
+      "summary": "Chemical Engineering Engineering Physics II To determine the divergence of Given Laser Beam To determine the divergence of a laser beam.",
+      "downloadedAt": "2026-12-12T21:26:42.123Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__5",
       "name": "Charge to Mass Ratio of Electrons",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/mass-ratio-electrons/",
-      "extractedTitle": "Charge to Mass Ratio of Electrons",
-      "aim": "Chemical Engineering Engineering Physics II To determine the charge to mass ratio of electrons The charge-to-mass ratio of an electron is a fundamental property in physics, which helps in understanding the behavior of electrons in electric and magnetic fields. When a charged particle, like an electron, moves in the presence of a uniform magnetic field, it experiences a Lorentz force, causing it to travel in a circular path. The centripetal force required for circular motion is provided by the magnetic force. The charge-to-mass ratio can be calculated by knowing the magnetic field, the accelerating voltage, and the radius of the circular path ",
+      "extractedTitle": "To determine the charge to mass ratio of electrons",
+      "aim": "Chemical Engineering Engineering Physics II To determine the charge to mass ratio of electrons Aim: To determine the charge to mass ratio of electrons",
       "theory": "Chemical Engineering Engineering Physics II To determine the charge to mass ratio of electrons The charge-to-mass ratio of an electron is a fundamental property in physics, which helps in understanding the behavior of electrons in electric and magnetic fields. When a charged particle, like an electron, moves in the presence of a uniform magnetic field, it experiences a Lorentz force, causing it to travel in a circular path. The centripetal force required for circular motion is provided by the magnetic force. The charge-to-mass ratio can be calculated by knowing the magnetic field, the accelerating voltage, and the radius of the circular path traced by the electron. The importance of this experiment lies in its ability to provide insight into the intrinsic properties of the electron, which was a major discovery in atomic physics. Precise measurement of the charge-to-mass ratio was crucial in confirming the electron as a fundamental particle and helped develop our understanding of electron dynamics in electromagnetic fields. Furthermore, this experiment is important for demonstrating the interaction between electric charges and magnetic fields and visualizing concepts like magnetic forces and centripetal acceleration. In the experimental setup, a Helmholtz coil generates the magnetic field, and the apparatus also includes an electron gun and a voltage supply. The electrons travel in a circular path inside a vacuum tube, where the magnetic field is varied by changing the current in the Helmholtz coils. The radius of the electron’s circular path is measured, and multiple trials are conducted by varying the accelerating voltage and magnetic field to determine the",
       "procedure": [
         "Follow the instructions and take the readings.",
@@ -78,70 +99,78 @@
         "Compare standard and calculated value of e/m"
       ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/mass-ratio-electrons/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics II To determine the charge to mass ratio of electrons The charge-to-mass ratio of an electron is a fundamental property in physics, which helps in understanding the behavior of electrons in electric and magnetic fields. When a charged particle, like an electron, moves in the presence of a uniform magnetic field, it experiences a Lorentz force, causing it to travel in a circular path. The centripetal force required for circular motion is provided by the magnetic force. The charge-to-mass ratio can be calculated by knowing the magnetic field, the accelerating voltage, and the radius of the circular path ",
-      "downloadedAt": "2026-12-12T16:15:48.349Z"
+      "summary": "Chemical Engineering Engineering Physics II To determine the charge to mass ratio of electrons Aim: To determine the charge to mass ratio of electrons",
+      "downloadedAt": "2026-12-12T21:26:42.117Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__6",
       "name": "Planck’s Constant to Electron Charge Value and Work Function",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/planck-constant/",
-      "extractedTitle": "Planck’s Constant to Electron Charge Value and Work Function",
-      "aim": "Chemical Engineering Engineering Physics II To determine Planck’s Constant and the work function using the photoelectric effect. Experimental setup for the measurement of Planck’s constant, filters of different colors. Formula Used: h = Planck’s constant ν = Frequency of the light used Stopping potential equation: Vs = h/e ν-ϕ Vs = Stopping potential e = Electronic charge ν = Frequency of the light ϕ = Work function The slope of the straight line obtained by plotting a graph of Vs as a function of ν yields h/e, and the intercept at ν = 0 gives the work function ϕ of the Cesium-Antimony (Cs-Sb) film. In 1905, it was observed that metals emit e",
+      "extractedTitle": "To determine Planck’s Constant and the work function using the photoelectric effect.",
+      "aim": "Chemical Engineering Engineering Physics II To determine Planck’s Constant and the work function using the photoelectric effect. AIM: To determine Planck’s Constant and the work function using the photoelectric effect.",
       "theory": "Chemical Engineering Engineering Physics II To determine Planck’s Constant and the work function using the photoelectric effect. Experimental setup for the measurement of Planck’s constant, filters of different colors. Formula Used: h = Planck’s constant ν = Frequency of the light used Stopping potential equation: Vs = h/e ν-ϕ Vs = Stopping potential e = Electronic charge ν = Frequency of the light ϕ = Work function The slope of the straight line obtained by plotting a graph of Vs as a function of ν yields h/e, and the intercept at ν = 0 gives the work function ϕ of the Cesium-Antimony (Cs-Sb) film. In 1905, it was observed that metals emit electrons when exposed to radiation, a phenomenon known as photoelectric emission. The detailed study of this effect revealed: 1. The emission process depends strongly on the frequency of the radiation. 2. Each metal has a critical frequency below which no electrons are emitted, while frequencies above this threshold always emit electrons. 3. The emission occurs almost instantaneously after the radiation hits the metal, and the number of emitted electrons is proportional to the intensity of the radiation. These observations provide strong evidence that the electromagnetic field is quantized and consists of energy quanta E = hν, where h is Planck’s constant and ν is the frequency of radiation. These energy quanta are called photons. If electrons are bound inside the metal with an energy eϕ (where ϕ is the work function), it follows that: If hν > eϕ, electrons are ejected. If hν < eϕ, electron ejection is not possible. The excess energy of the photon becomes the kinetic energy of the ejected electron, expressed as: hν = (1/2)mv² + eϕ",
-      "procedure": [],
+      "procedure": [
+        "Insert the red filter (635 nm), set the light intensity switch to strong light, voltage direction switch to ‘-’, and display mode to current display.",
+        "Set the de-accelerating voltage to 0V and set the current multiplier to X0.001. Gradually increase the de-accelerating voltage until the photo current reaches zero. Record this stopping potential (Vs) for 635 nm. Repeat the procedure for different wavelengths and distances (e.g., 40 cm and 30 cm).",
+        "The value of Planck’s constant h is found to be … J·s.",
+        "The work function ϕ is … V."
+      ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/planck-constant/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics II To determine Planck’s Constant and the work function using the photoelectric effect. Experimental setup for the measurement of Planck’s constant, filters of different colors. Formula Used: h = Planck’s constant ν = Frequency of the light used Stopping potential equation: Vs = h/e ν-ϕ Vs = Stopping potential e = Electronic charge ν = Frequency of the light ϕ = Work function The slope of the straight line obtained by plotting a graph of Vs as a function of ν yields h/e, and the intercept at ν = 0 gives the work function ϕ of the Cesium-Antimony (Cs-Sb) film. In 1905, it was observed that metals emit e",
-      "downloadedAt": "2026-12-12T16:15:50.684Z"
+      "summary": "Chemical Engineering Engineering Physics II To determine Planck’s Constant and the work function using the photoelectric effect. AIM: To determine Planck’s Constant and the work function using the photoelectric effect.",
+      "downloadedAt": "2026-12-12T21:26:42.040Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__7",
       "name": "Michelson Interferometer: Wavelength and Refractive Index Measurement",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/michelson-interferometer/",
-      "extractedTitle": "Michelson Interferometer: Wavelength and Refractive Index Measurement",
-      "aim": "Chemical Engineering Engineering Physics II Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air Equipment required: He-Ne laser source Michelson interferometer apparatus Beam splitter Adjustable mirrors Vacuum chamber (for refractive index measurement) Pressure gauge Ruler or micrometer for distance measurement The Michelson interferometer is an optical device that splits a beam of light into two paths, reflects them back, and recombines them to create an interference pattern. By analyzing these patterns, precise measurements of the wavelength of light and the",
+      "extractedTitle": "Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refracti",
+      "aim": "Chemical Engineering Engineering Physics II Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air.",
       "theory": "Chemical Engineering Engineering Physics II Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air Equipment required: He-Ne laser source Michelson interferometer apparatus Beam splitter Adjustable mirrors Vacuum chamber (for refractive index measurement) Pressure gauge Ruler or micrometer for distance measurement The Michelson interferometer is an optical device that splits a beam of light into two paths, reflects them back, and recombines them to create an interference pattern. By analyzing these patterns, precise measurements of the wavelength of light and the refractive index of air can be made. The interference fringes shift when the optical path difference between the two beams changes, allowing for the measurement of minute distances and wavelength calculations. The Michelson Interferometer experiment is a crucial demonstration of the interference of light, instrumental in understanding both the wave nature of light and the precise measurement of physical properties. In this experiment, a beam of monochromatic light, such as from a He-Ne laser, is split into two beams using a beam splitter. These beams travel along different paths, are reflected by mirrors, and then recombine to produce an interference pattern of alternating bright and dark fringes. This pattern results from the constructive and destructive interference of the recombined light waves. During the procedure, the user can adjust the position of one of the mirrors, changing the path length of one beam, which shifts the interference fringes. By counting the number of fringes that move as the mirror is displaced, the",
-      "procedure": [],
+      "procedure": [
+        "Follow the instructions and identify the components.",
+        "Follow the instructions and take all the required readings."
+      ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/michelson-interferometer/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics II Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air Equipment required: He-Ne laser source Michelson interferometer apparatus Beam splitter Adjustable mirrors Vacuum chamber (for refractive index measurement) Pressure gauge Ruler or micrometer for distance measurement The Michelson interferometer is an optical device that splits a beam of light into two paths, reflects them back, and recombines them to create an interference pattern. By analyzing these patterns, precise measurements of the wavelength of light and the",
-      "downloadedAt": "2026-12-12T16:15:50.107Z"
+      "summary": "Chemical Engineering Engineering Physics II Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air.",
+      "downloadedAt": "2026-12-12T21:26:42.426Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__8",
       "name": "Young’s Double Slit Experiment for Measuring Wavelength of Light",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/young-double-slit/",
-      "extractedTitle": "Young’s Double Slit Experiment for Measuring Wavelength of Light",
-      "aim": "Chemical Engineering Engineering Physics II Measurement of wavelength of light using Young’s double slit experiment The Young's Double Slit Experiment is a classic demonstration of the wave nature of light, revealing the phenomenon of interference. In this experiment, a beam of monochromatic light passes through two narrow slits, creating an interference pattern of alternating bright and dark fringes on a screen placed behind the slits. This pattern results from the constructive and destructive interference of the light waves. In the procedure, the user selects the wavelength of light using a slider, adjusts the distance between the slits and",
+      "extractedTitle": "Measurement of wavelength of light using Young’s double slit experiment",
+      "aim": "Chemical Engineering Engineering Physics II Measurement of wavelength of light using Young’s double slit experiment To measure the wavelength of light using Young’s double slit experiment",
       "theory": "Chemical Engineering Engineering Physics II Measurement of wavelength of light using Young’s double slit experiment The Young's Double Slit Experiment is a classic demonstration of the wave nature of light, revealing the phenomenon of interference. In this experiment, a beam of monochromatic light passes through two narrow slits, creating an interference pattern of alternating bright and dark fringes on a screen placed behind the slits. This pattern results from the constructive and destructive interference of the light waves. In the procedure, the user selects the wavelength of light using a slider, adjusts the distance between the slits and the screen, and sets the slit width. The user is also tasked with measuring the distance of the first and second-order maxima from the central maximum. Using these measurements, the wavelength of light can be calculated with the interference formula. The experiment is significant because it was one of the first to provide clear evidence that light behaves as a wave, contradicting earlier particle theories of light and forming a foundational concept in the study of wave optics. λ - Wavelength of the light used Y n – distance between central spot to n th maxima n – order of diffraction L – distance between slit and screen.",
       "procedure": [
         "Move the sliders and observe the changes with respect to d, distance between slit and screen and wavelength.",
         "Add five entries in oberservation table"
       ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/young-double-slit/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics II Measurement of wavelength of light using Young’s double slit experiment The Young's Double Slit Experiment is a classic demonstration of the wave nature of light, revealing the phenomenon of interference. In this experiment, a beam of monochromatic light passes through two narrow slits, creating an interference pattern of alternating bright and dark fringes on a screen placed behind the slits. This pattern results from the constructive and destructive interference of the light waves. In the procedure, the user selects the wavelength of light using a slider, adjusts the distance between the slits and",
-      "downloadedAt": "2026-12-12T16:15:50.084Z"
+      "summary": "Chemical Engineering Engineering Physics II Measurement of wavelength of light using Young’s double slit experiment To measure the wavelength of light using Young’s double slit experiment",
+      "downloadedAt": "2026-12-12T21:26:43.199Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__9",
       "name": "Characteristic Curve of a Forward Biased P-N Junction Diode",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/resistance-diode/",
-      "extractedTitle": "Characteristic Curve of a Forward Biased P-N Junction Diode",
-      "aim": "",
-      "theory": "",
+      "extractedTitle": "To study P-N junction diode Characteristics",
+      "aim": "Chemical Engineering Engineering Physics II To study P-N junction diode Characteristics To study P-N junction diode Characteristics",
+      "theory": "Chemical Engineering Engineering Physics II To study P-N junction diode Characteristics PN diode is formed by joining p-type semiconductor with n type semiconductor. It is done by various techniques. The diode works only when some potential is applied to it. Forward Biasing: When p-type is connected to positive terminal and n-type is connected to negative terminal of battery. Diode is said to be forward biased as a result width of potential barrier is reduced there and small forward voltage is needed to overcome the barrier potential. Barrier is eliminated current starts flowing. Reverse Biasing: When p-type is connected to negative terminal and N-type is connected positive terminal of the battery diode is said to be reverse biased. As a result the width of potential barrier in diode is increased and it prevents across the junction. Thus, a high resistance path is established for circuit and hence current is continued to increase then electrons get enough kinetic energy. Forward Biased Characteristics: Assemble the circuits as shown in the figure. The switch just side of the voltmeter is kept towards the F.B. side and the other switch below the ammeter is termed as towards the 10mA side. Now increase the voltage (V f ) and note the current (I f ). A graph is plotted between V f and I f . It will be similar to the one shown in the figure. Reverse Biased Characteristics: Assemble the circuit as shown in the figure. The switch just side of the voltmeter is kept towards the R.B. side and the other switch below the ammeter is towards the µa side. Now, the voltage V R is increased gradually and the corresponding current I R is noted. A graph is plotted between V R and I R . It",
       "procedure": [
         "The forward characteristic of the diode is shown in the figure.",
         "Knee voltage is found to be ____ V.",
         "Forward resistance of the diode is ____ Ω."
       ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/resistance-diode/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:15:50.108Z"
+      "summary": "Chemical Engineering Engineering Physics II To study P-N junction diode Characteristics To study P-N junction diode Characteristics",
+      "downloadedAt": "2026-12-12T21:26:42.828Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-ii-new__10",
       "name": "Characteristics of an NPN/PNP Transistor in Common Emitter Mode",
       "url": "https://ep2-iitb.vlabs.ac.in/exp/transistor-emitter-mode/",
-      "extractedTitle": "Characteristics of an NPN/PNP Transistor in Common Emitter Mode",
-      "aim": "Chemical Engineering Engineering Physics II To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i) the current gain (β) and (ii) the voltage gain of the transistor. BJT (BC-547B), Bread board, resistor (1KΩ, 100KΩ), connecting wires, Ammeters (0‐10mA, 0‐100μ A), DC power supply (0‐30V) and multimeter. The transistor is a two junction, three terminal semiconductor device which has three regions namely the emitter region, the base region, and the collector region. There are two types of transistors. An NPN transistor has an N type emitter, a P type base and an N type collector w",
+      "extractedTitle": "To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i",
+      "aim": "Chemical Engineering Engineering Physics II To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i) the current gain (β) and (ii) the voltage gain of the transistor. AIM: To study input and output characteristics of a NPN Bipolar Junction Transistor (BJT) in CE/CB configuration",
       "theory": "Chemical Engineering Engineering Physics II To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i) the current gain (β) and (ii) the voltage gain of the transistor. BJT (BC-547B), Bread board, resistor (1KΩ, 100KΩ), connecting wires, Ammeters (0‐10mA, 0‐100μ A), DC power supply (0‐30V) and multimeter. The transistor is a two junction, three terminal semiconductor device which has three regions namely the emitter region, the base region, and the collector region. There are two types of transistors. An NPN transistor has an N type emitter, a P type base and an N type collector while a PNP transistor has a P type emitter, an N type base and a P type collector. The emitter is heavily doped, base region is thin and lightly doped and collector is moderately doped and is the largest. The current conduction in transistors takes place due to both charge carriers- that is electrons and holes and hence they are named Bipolar Junction Transistors (BJT). BJTs are extensively used in all types of electronic circuits. The aim of this part of the experiment is to familiarize you with the basic modes of operation and features of a BJT. The BJT that you will be using in this experiment is BC 547 (the pin diagram is shown in Fig.), which has a typical current rating of 100 mA (maximum).Two of the most important applications for the transistor are as an amplifier in analog electronic systems, and as a switch in digital systems. Basic Concepts The operation of the BJT is based on the principles of the PN junction. In the NPN BJT, electrons are injected from the forward-biased emitter into the thin base region where, as",
       "procedure": [
         "Make the circuit connection as shown in the circuit diagram.",
@@ -158,8 +187,8 @@
         "Small-Signal Current Gain: β = ΔI C / ΔI B with V CE at a constant voltage."
       ],
       "simulationUrl": "https://ep2-iitb.vlabs.ac.in/exp/transistor-emitter-mode/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics II To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i) the current gain (β) and (ii) the voltage gain of the transistor. BJT (BC-547B), Bread board, resistor (1KΩ, 100KΩ), connecting wires, Ammeters (0‐10mA, 0‐100μ A), DC power supply (0‐30V) and multimeter. The transistor is a two junction, three terminal semiconductor device which has three regions namely the emitter region, the base region, and the collector region. There are two types of transistors. An NPN transistor has an N type emitter, a P type base and an N type collector w",
-      "downloadedAt": "2026-12-12T16:15:51.115Z"
+      "summary": "Chemical Engineering Engineering Physics II To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i) the current gain (β) and (ii) the voltage gain of the transistor. AIM: To study input and output characteristics of a NPN Bipolar Junction Transistor (BJT) in CE/CB configuration",
+      "downloadedAt": "2026-12-12T21:26:42.838Z"
     }
   ]
 }

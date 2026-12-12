@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://ss-iiith.vlabs.ac.in/exp/signal-representation/simulation/index.html",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab Signal representation and orthogonality Understand orthogonality of signals Look at some common orthogonal signals Learn how orthogonal signals are used in signal representations",
-      "downloadedAt": "2026-12-12T07:56:34.290Z"
+      "downloadedAt": "2026-12-12T21:26:02.893Z"
     },
     {
       "id": "ece-signals-and-systems-virtual-lab-new__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://ss-iiith.vlabs.ac.in/exp/impulse-and-response/simulation/index.html",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab LTI systems in time domain Understand linear and time invariant (LTI) systems in time domain Understand impulse response and step response of LTI sytems Study some common LTI systems Build desired LTI systems using basic blocks",
-      "downloadedAt": "2026-12-12T07:56:34.009Z"
+      "downloadedAt": "2026-12-12T21:26:04.739Z"
     },
     {
       "id": "ece-signals-and-systems-virtual-lab-new__3",
@@ -69,7 +69,7 @@
       ],
       "simulationUrl": "https://ss-iiith.vlabs.ac.in/exp/filter-interpretation/simulation/index.html",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab LTI systems in frequency domain Understand LTI system representation in frequency domain Understand magnitude response and phase response of LTI systems Study some common LTI systems in frequency domain Build some LTI systems in frequency domain",
-      "downloadedAt": "2026-12-12T07:56:34.285Z"
+      "downloadedAt": "2026-12-12T21:26:04.885Z"
     },
     {
       "id": "ece-signals-and-systems-virtual-lab-new__4",
@@ -91,7 +91,7 @@
       ],
       "simulationUrl": "https://ss-iiith.vlabs.ac.in/exp/periodic-signals/simulation/index.html",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab Periodic Signals Study Fourier series representation of periodic signals Study LTI systems using periodic signal inputs Find period of periodic and quasi-periodic signals",
-      "downloadedAt": "2026-12-12T07:56:33.872Z"
+      "downloadedAt": "2026-12-12T21:26:04.967Z"
     },
     {
       "id": "ece-signals-and-systems-virtual-lab-new__5",
@@ -116,7 +116,7 @@
       ],
       "simulationUrl": "https://ss-iiith.vlabs.ac.in/exp/signal-synthesis/simulation/index.html",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab Music Signal synthesis Synthesize and listen to sinusoidal signals Study effect of amplitude envelop on sounds Synthesize and listen to musical notes",
-      "downloadedAt": "2026-12-12T07:56:34.355Z"
+      "downloadedAt": "2026-12-12T21:19:36.780Z"
     },
     {
       "id": "ece-signals-and-systems-virtual-lab-new__6",
@@ -139,7 +139,7 @@
       ],
       "simulationUrl": "https://ss-iiith.vlabs.ac.in/exp/laplace-transform/simulation/index.html",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab Laplace transform Study Laplace transform Application of Laplace transform for system analysis – Causality and stability Frequency analysis and geometric interpretation",
-      "downloadedAt": "2026-12-12T07:56:34.615Z"
+      "downloadedAt": "2026-12-12T21:19:36.549Z"
     },
     {
       "id": "ece-signals-and-systems-virtual-lab-new__7",
@@ -162,7 +162,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab Study z \\text{z} z -transform Understand z \\text{z} z -transform for LTI systems Perform system stability analysis using z \\text{z} z -transform Design filters using placement of poles & zeros – Low pass filter, High pass filter",
-      "downloadedAt": "2026-12-12T07:56:35.940Z"
+      "downloadedAt": "2026-12-12T21:26:06.554Z"
     },
     {
       "id": "ece-signals-and-systems-virtual-lab-new__8",
@@ -187,7 +187,7 @@
       ],
       "simulationUrl": "https://ss-iiith.vlabs.ac.in/exp/stability-of-systems/simulation/index.html",
       "summary": "Electronics and Communication Engineering Signals and Systems Lab System Stability Study stability of systems Apply stability analysis to LTI systems Understand some feedback systems and their stability",
-      "downloadedAt": "2026-12-12T07:56:34.364Z"
+      "downloadedAt": "2026-12-12T21:26:04.888Z"
     }
   ]
 }

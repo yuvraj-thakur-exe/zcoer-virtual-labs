@@ -8,12 +8,18 @@
       "name": "Expression Evaluation",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/cp-expression-evaluation/",
       "extractedTitle": "Expression Evaluation",
-      "aim": "Computer Science and Engineering Computer Programming Expression Evaluation Expression evaluation is the process of computing the final value of an expression by following operator precedence, associativity, and parentheses. 1) What is an expression? An expression is made of: Operands : constants, variables, or function-call results Operators : symbols such as + , * , % , && , | , ? : Example: a + b * c 2) Operator categories (quick recap) Arithmetic : + , - , * , / , % Relational : > , < , >= , <= , == , != Logical : && , || , ! Bitwise : & , | , ^ , ~ , << , >> Conditional (ternary) : condition ? expr1 : expr2 Assignment : = , += , -= , *= ",
+      "aim": "Computer Science and Engineering Computer Programming Expression Evaluation The aim of this experiment is to accurately evaluate mathematical and logical expressions in programming. This includes parsing the expression, understanding its structure (operators, operands, and precedence), and executing the calculations to obtain the correct final result.",
       "theory": "Computer Science and Engineering Computer Programming Expression Evaluation Expression evaluation is the process of computing the final value of an expression by following operator precedence, associativity, and parentheses. 1) What is an expression? An expression is made of: Operands : constants, variables, or function-call results Operators : symbols such as + , * , % , && , | , ? : Example: a + b * c 2) Operator categories (quick recap) Arithmetic : + , - , * , / , % Relational : > , < , >= , <= , == , != Logical : && , || , ! Bitwise : & , | , ^ , ~ , << , >> Conditional (ternary) : condition ? expr1 : expr2 Assignment : = , += , -= , *= , /= , %= , &= , ^= , |= , <<= , >>= 3) Precedence and associativity Precedence decides which operator is evaluated first. Associativity decides direction when operators are on the same precedence level. Parentheses always have priority and can override default order. a + b * c -> b * c first (higher precedence of * ) a - b - c -> (a - b) - c (left to right) a = b = c -> a = (b = c) (right to left) 4) Operator precedence table Associativity 1 [] , . , () , ++ , -- Postfix/member/call Left to Right 2 ++ , -- , + , - , ! , ~ Unary operators Right to Left 3 () (cast), new Cast/object creation Right to Left 4 * , / , % Multiplicative Left to Right 5 + , - Additive Left to Right 6 << , >> Shift Left to Right 7 < , <= , > , >= Relational Left to Right 8 == , != Equality Left to Right 9 & Bitwise AND Left to Right 10 ^ Bitwise XOR Left to Right 11 | Bitwise OR Left to Right 12 && Logical AND Left to Right 13 || Logical OR Left to Right 14 ?: Conditional Right to Left 15 = , += , -= , *= , /= , %= , &= , ^= , |= , <<= , >>= Assignment Right",
-      "procedure": [],
+      "procedure": [
+        "Select the type of operators and the datatype you want to work with from the top bar.",
+        "Edit the values of variables by pressing the edit button.",
+        "Choose an expression from the dropdown menu. The expression field is read-only and only the listed expressions can be used.",
+        "Press Next to view the step-by-step evaluation of the selected expression in the central panel, along with the corresponding reasoning in the right panel.",
+        "Press Stop if you want to abort the experiment and start over."
+      ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/cp-expression-evaluation/simulation/index.html",
-      "summary": "Computer Science and Engineering Computer Programming Expression Evaluation Expression evaluation is the process of computing the final value of an expression by following operator precedence, associativity, and parentheses. 1) What is an expression? An expression is made of: Operands : constants, variables, or function-call results Operators : symbols such as + , * , % , && , | , ? : Example: a + b * c 2) Operator categories (quick recap) Arithmetic : + , - , * , / , % Relational : > , < , >= , <= , == , != Logical : && , || , ! Bitwise : & , | , ^ , ~ , << , >> Conditional (ternary) : condition ? expr1 : expr2 Assignment : = , += , -= , *= ",
-      "downloadedAt": "2026-12-12T16:14:50.604Z"
+      "summary": "Computer Science and Engineering Computer Programming Expression Evaluation The aim of this experiment is to accurately evaluate mathematical and logical expressions in programming. This includes parsing the expression, understanding its structure (operators, operands, and precedence), and executing the calculations to obtain the correct final result.",
+      "downloadedAt": "2026-12-12T21:26:11.139Z"
     },
     {
       "id": "cse-computer-programming-lab__2",
@@ -37,27 +43,40 @@
       ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/basic-control-flow/simulation/index.html",
       "summary": "Computer Science and Engineering Computer Programming Basic Control Flow A computer program is a sequence of instructions that a computer follows to solve a problem. However, the order in which instructions are written and the order in which they are executed may differ. If every program executed instructions strictly in sequence, it would always run the same way. To create more complex programs that can make decisions based on user input or variable values, we need mechanisms to alter the flow of execution. This is known as control flow. For example, consider a real-life scenario: \"If the traffic light is green, keep moving; if yellow, then ",
-      "downloadedAt": "2026-12-12T07:56:38.827Z"
+      "downloadedAt": "2026-12-12T21:26:08.028Z"
     },
     {
       "id": "cse-computer-programming-lab__3",
       "name": "Advanced Control Flow",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/advanced-control-flow/",
       "extractedTitle": "Advanced Control Flow",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "aim": "Computer Science and Engineering Computer Programming Advanced Control Flow A computer program is a sequence of instructions that a computer follows to solve a problem. However, the order in which instructions are written and the order in which they are executed may differ. If every program executed instructions strictly in sequence, it would always run the same way. To create more complex programs that can make decisions based on user input or variable values, we need mechanisms to alter the flow of execution. This is known as control flow. For example, consider a real-life scenario: \"If the traffic light is green, keep moving; if yellow, then wait; if red, then stop.\" In programming, decision-making means choosing which statement to execute next based on the value of a variable or an expression. Constructs like 'if' and 'switch' allow p",
+      "theory": "Computer Science and Engineering Computer Programming Advanced Control Flow In order to understand the working of looping constructs, it is important to understand the term block. A group of code statements that are associated and intended to be executed as a unit is referred to as a block. In C, the beginning of a block of code is denoted by writing a set of statements with in curly braces. It is not necessary to place a semicolon after the end of a block. Blocks can be left empty. A block and can be written inside another block of statements, in such a case the former block is said to be nesting inside the other block. A loop is a construct that instructs the computer to repeatedly execute a certain block of code until a certain condition is met or for a certain fixed number of times. Every such repetition is called an iteration. Break statement can be used to exit a looping construct and a Continue statement can used to start another iteration at any point. A looping construct typically has three sections: An Initialization part where variables are initialized before looping is started. These are executed only once. A Test expression which determines when to exit the looping construct. An update section where variables are updated before the next iteration of the loop. The following are the most commonly used looping constructs used in C programming: In a for loop, the initialization, test expression and update expressions sections are written together in a single line : for(initialization; test expression; update statements) { statements1; This improves the readability of the construct. The initialization expression is executed only once and is immediately followed",
+      "procedure": [
+        "Factorial Calculation using Loops",
+        "Pyramid Pattern using Nested Loops",
+        "Start with the default mode (Simple Loop for factorial, Nested Loop for pyramid)",
+        "Or switch to the other mode using the switch button",
+        "By default, the simulation opens in the Simple Loop mode.",
+        "Select the loop type ( for , while , or do-while ) from the dropdown menu.",
+        "Enter the number P whose factorial you want to calculate. P must be a whole number from 0 to 12 , because 13! is too large to store in a C int .",
+        "Click Start to begin the simulation.",
+        "The code for the selected loop will be displayed, and the Next button will be enabled.",
+        "Click Next repeatedly to execute the code step by step. The line shown in red is the line that has just been executed, and the local variables p , i and fact show their values after that line. A short note below the variables explains the step, e.g. check i>=1 → 0>=1 is false .",
+        "The working of each multiplication (e.g. fact = 1 * 3 = 3 ) is listed in the output box, and the value printed by the program is shown as Output .",
+        "When the program ends, the message Execution finished. Press Start to run again. appears. You can then choose another loop type or value and click Start again."
+      ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/advanced-control-flow/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:52.017Z"
+      "summary": "Computer Science and Engineering Computer Programming Advanced Control Flow A computer program is a sequence of instructions that a computer follows to solve a problem. However, the order in which instructions are written and the order in which they are executed may differ. If every program executed instructions strictly in sequence, it would always run the same way. To create more complex programs that can make decisions based on user input or variable values, we need mechanisms to alter the flow of execution. This is known as control flow. For example, consider a real-life scenario: \"If the traffic light is green, keep moving; if yellow, th",
+      "downloadedAt": "2026-12-12T21:26:11.138Z"
     },
     {
       "id": "cse-computer-programming-lab__4",
       "name": "Numerical Approximation",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/numerical-approximation/",
       "extractedTitle": "Numerical Approximation",
-      "aim": "",
-      "theory": "",
+      "aim": "Computer Science and Engineering Computer Programming Numerical Approximation To understand and implement numerical approximation techniques for estimating the area under a curve and other mathematical problems, especially when exact analytical solutions are not possible. The aim is to achieve accurate, practical results using computational methods.",
+      "theory": "Computer Science and Engineering Computer Programming Numerical Approximation Finding the area under a curve involves calculating the region between a given curve and the x-axis (the line y = 0 y=0 y = 0 ), within two specified limits, x = a x=a x = a and x = b x=b x = b . Mathematically, this is typically solved by integrating the function and evaluating the result at these limits. The difference gives the exact area under the curve. However, not all functions can be integrated analytically, and this method works best for smooth, well-behaved functions. In many practical situations, especially in computer programming, we use numerical approximation methods to estimate the area under a curve. These methods are essential when an exact analytical solution is not possible or is too complex to obtain. The basic idea behind numerical approximation is to divide the interval [ a , b ] [a, b] [ a , b ] into n n n equal segments, each of width l = b − a n l = \\frac{b-a}{n} l = n b − a ​ . The area under the curve in each segment is approximated by a simple geometric shape, such as a rectangle or a trapezoid. The height of each rectangle can be taken as the value of the function at the start, end, or midpoint of the segment. The total area is then the sum of the areas of all these shapes. For example, the rectangle (midpoint) rule estimates the area as: e x t A r e a ≈ ∑ i = 0 n − 1 f ( x i ) ⋅ l ext{Area} \\approx \\sum_{i=0}^{n-1} f(x_i) \\cdot l e x t A re a ≈ i = 0 ∑ n − 1 ​ f ( x i ​ ) ⋅ l where x i x_i x i ​ is a sample point in the i i i -th segment. As the number of segments n n n increases (i.e., as the width l l l decreases), the approximation becomes more accurate. In the",
       "procedure": [
         "Read the Problem Statement The problem statement is shown on the left side of the simulation.",
         "Initialize the Experiment Enter the lower and upper limits of integration ( a and b ) in the input fields provided.",
@@ -71,15 +90,15 @@
         "Repeat or Reset You can change the input values and repeat the simulation as needed."
       ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/numerical-approximation/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:51.066Z"
+      "summary": "Computer Science and Engineering Computer Programming Numerical Approximation To understand and implement numerical approximation techniques for estimating the area under a curve and other mathematical problems, especially when exact analytical solutions are not possible. The aim is to achieve accurate, practical results using computational methods.",
+      "downloadedAt": "2026-12-12T21:26:08.046Z"
     },
     {
       "id": "cse-computer-programming-lab__5",
       "name": "Functions",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/functions/",
       "extractedTitle": "Functions",
-      "aim": "Computer Science and Engineering Computer Programming A function is an independent piece of code that takes input variables, performs a specific computation, and returns a result. Functions help break down large programs into smaller, manageable, and reusable modules. This makes code easier to maintain, debug, and extend. Defining a function involves specifying its characteristics in a function prototype. The prototype describes the return type, function name, and the datatypes of input variables: return_type Function_name(datatype1, datatype2, ...); For example, a function to compute the total payable amount after applying sales tax may have",
+      "aim": "Computer Science and Engineering Computer Programming Writing large programs effectively requires decomposing the code into several independent modules. This makes the program easier to maintain and edit. This is done by breaking the problem into small, manageable pieces. A function is a portion of code within a larger program that performs a specific task and is relatively independent of the remaining code. This helps in decomposing the code into smaller independent modules. The task performed by a function can be summarized as taking a set of input variables and returning a value after performing computations with these values. The values of the input variables may also be updated during the computation. Since functions are written independently of the main code, the same function can be called from the main program with different input",
       "theory": "Computer Science and Engineering Computer Programming A function is an independent piece of code that takes input variables, performs a specific computation, and returns a result. Functions help break down large programs into smaller, manageable, and reusable modules. This makes code easier to maintain, debug, and extend. Defining a function involves specifying its characteristics in a function prototype. The prototype describes the return type, function name, and the datatypes of input variables: return_type Function_name(datatype1, datatype2, ...); For example, a function to compute the total payable amount after applying sales tax may have the following prototype: float compute_total(float subtotal, float tax_rate); The function definition specifies how the computation is performed: float compute_total(float subtotal, float tax_rate) { float total; total = subtotal * (1 + (tax_rate / 100)); return total; Here, the function accepts two float variables as input and returns a float value. The function can be called from the main program as: total = compute_total(1000, 8); A complete C program using functions typically looks like: // Function prototypes float compute_total(float, float); int main() { float subtotal = 1000; float tax_rate = 8; float total = compute_total(subtotal, tax_rate); printf(\"Total payable: %f\\n\", total); // Function definitions float compute_total(float subtotal, float tax_rate) { float total = subtotal * (1 + (tax_rate / 100)); return total;",
       "procedure": [
         "Click on the square to define a function for calculating the area of a square.",
@@ -89,56 +108,102 @@
         "Press execute to execute the code and see the output"
       ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/functions/simulation/index.html",
-      "summary": "Computer Science and Engineering Computer Programming A function is an independent piece of code that takes input variables, performs a specific computation, and returns a result. Functions help break down large programs into smaller, manageable, and reusable modules. This makes code easier to maintain, debug, and extend. Defining a function involves specifying its characteristics in a function prototype. The prototype describes the return type, function name, and the datatypes of input variables: return_type Function_name(datatype1, datatype2, ...); For example, a function to compute the total payable amount after applying sales tax may have",
-      "downloadedAt": "2026-12-12T16:14:51.948Z"
+      "summary": "Computer Science and Engineering Computer Programming Writing large programs effectively requires decomposing the code into several independent modules. This makes the program easier to maintain and edit. This is done by breaking the problem into small, manageable pieces. A function is a portion of code within a larger program that performs a specific task and is relatively independent of the remaining code. This helps in decomposing the code into smaller independent modules. The task performed by a function can be summarized as taking a set of input variables and returning a value after performing computations with these values. The values o",
+      "downloadedAt": "2026-12-12T21:26:08.615Z"
     },
     {
       "id": "cse-computer-programming-lab__6",
       "name": "Pointers",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/pointers/",
       "extractedTitle": "Pointers",
-      "aim": "Computer Science and Engineering Computer Programming Pointers are a fundamental concept in C programming. A pointer stores the memory address of another variable, which allows direct access to data in memory. This is essential for writing efficient programs, passing data to functions, and building dynamic data structures. Memory Address of Variables Every variable is stored at some memory location. Here, A has: A value ( 10 ) An address (obtained using &A ) In the simulation, this is shown in the Memory Map where variable names, addresses, and bytes are displayed together. Declaring, Referencing, and Dereferencing Pointers A pointer is decla",
+      "aim": "Computer Science and Engineering Computer Programming When a variable is declared, a certain number of bytes are allocated to it depending on its datatype (e.g., an int takes 4 bytes, a char takes 1 byte). Arrays allow allocation of larger blocks of memory. Each byte in memory has a unique address. A pointer is a datatype that can store the address of a memory location, allowing it to reference data contained in other variables. Pointers are useful for many applications, such as allowing functions to modify data directly (without making a copy) and enabling the creation of linked data structures. Aim of this experiment is to understand the concept of pointers in C programming, their declaration, usage, and applications in referencing and manipulating memory addresses.",
       "theory": "Computer Science and Engineering Computer Programming Pointers are a fundamental concept in C programming. A pointer stores the memory address of another variable, which allows direct access to data in memory. This is essential for writing efficient programs, passing data to functions, and building dynamic data structures. Memory Address of Variables Every variable is stored at some memory location. Here, A has: A value ( 10 ) An address (obtained using &A ) In the simulation, this is shown in the Memory Map where variable names, addresses, and bytes are displayed together. Declaring, Referencing, and Dereferencing Pointers A pointer is declared using * : Assign an address to the pointer using & (address-of operator): Now P stores the address of A . Dereferencing accesses the value at that address: printf(\"%d\\n\", *P); After *P = 20 , the value of A also becomes 20 because P points to A . Call by Value vs Call by Reference (Simulation Context) In Call By Value , a function receives copies of values. Modifying copies does not change original variables in the caller. In Call By Reference (using pointers), a function receives addresses of variables: swap(&A, &B); Inside the function, pointer parameters dereference those addresses and modify original data. That is why values of A and B get swapped in caller memory. This directly demonstrates pointer referencing ( & ) and dereferencing ( * ) in practical function design. Pointers and Arrays Array name behaves like a pointer to the first element. int arr[100]; arr[3] and *(arr + 3) refer to the same element. Pointer arithmetic advances by element size, not by one byte for all types. Dynamic Memory Allocation Pointers are",
-      "procedure": [],
+      "procedure": [
+        "Call By Reference",
+        "Click Start to begin execution.",
+        "Observe the first highlighted code line in the Program Code panel.",
+        "Click Next to move to the next execution step.",
+        "At each step, observe all three panels together: Program Code : currently executing line is highlighted.",
+        "Memory Map : addresses and stored byte values are updated.",
+        "Code Output / Explanation : printed output and reasoning for that step.",
+        "Continue clicking Next to trace declaration of A , declaration of pointer P , assignment P = &A , dereferencing *P , and update of A through pointer.",
+        "Use Back to revisit previous steps and verify how values and addresses change in reverse order.",
+        "Continue until program execution completes; the simulation resets to initial state for a fresh run.",
+        "Click Next to step through main() and the function call to swap(&A, &B) .",
+        "Observe pointer variables in the swap function ( Pa , Pb ) and the temporary variable ( temp ) in the Memory Map ."
+      ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/pointers/simulation/index.html",
-      "summary": "Computer Science and Engineering Computer Programming Pointers are a fundamental concept in C programming. A pointer stores the memory address of another variable, which allows direct access to data in memory. This is essential for writing efficient programs, passing data to functions, and building dynamic data structures. Memory Address of Variables Every variable is stored at some memory location. Here, A has: A value ( 10 ) An address (obtained using &A ) In the simulation, this is shown in the Memory Map where variable names, addresses, and bytes are displayed together. Declaring, Referencing, and Dereferencing Pointers A pointer is decla",
-      "downloadedAt": "2026-12-12T16:14:51.924Z"
+      "summary": "Computer Science and Engineering Computer Programming When a variable is declared, a certain number of bytes are allocated to it depending on its datatype (e.g., an int takes 4 bytes, a char takes 1 byte). Arrays allow allocation of larger blocks of memory. Each byte in memory has a unique address. A pointer is a datatype that can store the address of a memory location, allowing it to reference data contained in other variables. Pointers are useful for many applications, such as allowing functions to modify data directly (without making a copy) and enabling the creation of linked data structures. Aim of this experiment is to understand the co",
+      "downloadedAt": "2026-12-12T21:26:08.048Z"
     },
     {
       "id": "cse-computer-programming-lab__7",
       "name": "Arrays",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/arrays/",
       "extractedTitle": "Arrays",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "aim": "Computer Science and Engineering Computer Programming Aim of this experiment is to understand the concept, declaration, and usage of arrays in computer programming, and to learn how arrays can be used to efficiently store, access, and manipulate collections of data of the same type. Arrays are fundamental data structures that allow programmers to store multiple values under a single variable name, with each value accessible by its index. For example, an integer array can store a sequence of numbers such as students' marks, sensor readings, or any list of values. Suppose we declare an integer array in C: int myArray[5]; myArray[0] = 10; myArray[1] = 20; myArray[2] = 30; myArray[3] = 40; myArray[4] = 50; Here, myArray can store 5 integers. The first element is accessed with index 0, and the last element with index 4 (since array indices sta",
+      "theory": "Computer Science and Engineering Computer Programming What is an Array? An array is a data structure that stores a collection of elements of the same datatype in contiguous memory locations. Each element in an array can be uniquely identified and accessed using an integer index. This makes arrays efficient for storing and processing large amounts of data. Memory Layout and Indexing The memory for an array is allocated contiguously. For example, an array of 10 integers (indices 0 through 9) might be stored at memory addresses 2000, 2004, 2008, ..., 2036 (assuming 4 bytes per integer). The address of the element at index i i i is given by: e x t A d d r e s s o f a r r [ i ] = Base Address + ( Size of each element ) × i ext{Address of arr}[i] = \\text{Base Address} + (\\text{Size of each element}) \\times i e x t A dd resso f a rr [ i ] = Base Address + ( Size of each element ) × i Example: Declaring and Using Arrays arr[0] = 10; arr[1] = 20; arr[2] = 30; arr[3] = 40; arr[4] = 50; Here, arr is an integer array of size 5. The valid indices are 0 to 4. Multidimensional Arrays Arrays can also be multidimensional. For example, a 2D array is an array of arrays: int arr[10][20]; arr[5][3] = 1; Here, arr is a 2D array with 10 rows and 20 columns. arr[5][3] refers to the 4th element of the 6th row (since indexing starts at 0). Similarly, a 3D array can be declared as: int arr[10][20][30]; arr[2][3][4] = 1; This is an array of 10 blocks, each containing 20 arrays of 30 integers. Traversing Arrays You can access all elements of a multidimensional array using nested loops: for (int i = 0; i < 10; i++) for (int j = 0; j < 20; j++) for (int k = 0; k < 30; k++) arr[i][j][k] = 0; Arrays vs.",
+      "procedure": [
+        "Enter the size of array for selected problem and press OK.",
+        "Use Enter values to enter your own values in the box provided below or press Generate random values to generate a set of random values.",
+        "Press Start to start the experiment.",
+        "Click Next to get a step by step execution of the code.",
+        "Enter the size of rows and columns for array A and press OK.",
+        "Press Generate random values to generate a set of random values.",
+        "Enter the size of columns for array B and press OK."
+      ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/arrays/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:52.526Z"
+      "summary": "Computer Science and Engineering Computer Programming Aim of this experiment is to understand the concept, declaration, and usage of arrays in computer programming, and to learn how arrays can be used to efficiently store, access, and manipulate collections of data of the same type. Arrays are fundamental data structures that allow programmers to store multiple values under a single variable name, with each value accessible by its index. For example, an integer array can store a sequence of numbers such as students' marks, sensor readings, or any list of values. Suppose we declare an integer array in C: int myArray[5]; myArray[0] = 10; myArra",
+      "downloadedAt": "2026-12-12T21:26:08.287Z"
     },
     {
       "id": "cse-computer-programming-lab__8",
       "name": "Structures",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/structures/",
       "extractedTitle": "Structures",
-      "aim": "Computer Science and Engineering Computer Programming In C programming, arrays are useful when you need to store many values of the same type. However, many real-world records contain different kinds of data that belong together. A student record, for example, may include a name, roll number, gender, course, and marks. These values are related, but they are not all of the same type. C structures are designed for exactly this situation. A structure is a user-defined data type that groups variables of different data types under one name. This makes programs easier to organize, read, and maintain. Instead of handling each related value separatel",
+      "aim": "Computer Science and Engineering Computer Programming In programming, variables like int or char can only store one value of a specific type. Arrays allow you to store many values, but all must be of the same type. However, real-world data often involves related items of different types. For example, a student's record may include a name (text), roll number (number), and grade (character). Structures in C let you combine different types of data into a single unit. This makes it easier to handle complex information, such as a student record, by grouping all related data together. You can also create arrays of structures to manage multiple records at once. This experiment will show you how to define, use, and access structures in C. The aim of the experiment is to understand how to use structures in C programming to group different types of",
       "theory": "Computer Science and Engineering Computer Programming In C programming, arrays are useful when you need to store many values of the same type. However, many real-world records contain different kinds of data that belong together. A student record, for example, may include a name, roll number, gender, course, and marks. These values are related, but they are not all of the same type. C structures are designed for exactly this situation. A structure is a user-defined data type that groups variables of different data types under one name. This makes programs easier to organize, read, and maintain. Instead of handling each related value separately, you can treat the whole record as one unit. For example, a student record can be defined as: struct student_record { char name[100]; int rollnumber; char gender; char stream[100]; float marks; This definition creates a structure type named student_record . You can then declare variables of this type: struct student_record student1; struct student_record student2; If you need to handle many students, you can also create an array of structures: struct student_record students[100]; To access members of a structure, use the dot ( . ) operator: strcpy(student1.name, \"Abc\"); student1.rollnumber = 24; student1.gender = 'm'; strcpy(student1.stream, \"Computer Science\"); student1.marks = 84.5; Structures are stored as a group of related fields in memory. When one structure variable is assigned to another, all the members are copied together. For example, student2 = student1; copies the complete record from student1 to student2 . Why structures are useful Structures are better than arrays when a single logical entity has multiple pieces of",
-      "procedure": [],
+      "procedure": [
+        "Define a structure",
+        "Declare structure variables",
+        "Write a function that fills or updates a structure",
+        "Use structures to handle related data",
+        "Read the instruction shown in the top panel for the current step.",
+        "Write the required C code in the editor area.",
+        "Click Check Solution to verify your answer.",
+        "Compare your code with the ideal solution shown in the right panel.",
+        "Click Yes to continue to the next step.",
+        "Click No if you want to remain on the same step and try again.",
+        "After Step 4, the simulation returns to Step 1 so you can repeat the full workflow.",
+        "Step 1 introduces the syntax for defining a structure."
+      ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/structures/simulation/index.html",
-      "summary": "Computer Science and Engineering Computer Programming In C programming, arrays are useful when you need to store many values of the same type. However, many real-world records contain different kinds of data that belong together. A student record, for example, may include a name, roll number, gender, course, and marks. These values are related, but they are not all of the same type. C structures are designed for exactly this situation. A structure is a user-defined data type that groups variables of different data types under one name. This makes programs easier to organize, read, and maintain. Instead of handling each related value separatel",
-      "downloadedAt": "2026-12-12T16:14:53.049Z"
+      "summary": "Computer Science and Engineering Computer Programming In programming, variables like int or char can only store one value of a specific type. Arrays allow you to store many values, but all must be of the same type. However, real-world data often involves related items of different types. For example, a student's record may include a name (text), roll number (number), and grade (character). Structures in C let you combine different types of data into a single unit. This makes it easier to handle complex information, such as a student record, by grouping all related data together. You can also create arrays of structures to manage multiple reco",
+      "downloadedAt": "2026-12-12T21:26:08.333Z"
     },
     {
       "id": "cse-computer-programming-lab__9",
       "name": "Recursion",
       "url": "https://cse02-iiith.vlabs.ac.in/exp/cp-recursion/",
       "extractedTitle": "Recursion",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "aim": "Computer Science and Engineering Computer Programming Tower of Hanoi Tower of Hanoi The aim of this experiment is to help you understand the concept of recursion in programming. Recursion is a technique where a function solves a problem by calling itself with smaller or simpler inputs, until it reaches a base case that can be solved directly. This approach allows us to break down complex problems into simpler ones and build up the solution step by step. For example, to compute the x th x^{\\text{th}} x th number in the Fibonacci sequence, we need to find the ( x − 1 ) th (x-1)^{\\text{th}} ( x − 1 ) th and ( x − 2 ) th (x-2)^{\\text{th}} ( x − 2 ) th numbers first. By repeatedly breaking the main problem into smaller instances of the same problem, we eventually reach cases that are easy to solve. We then use these simple solutions to constru",
+      "theory": "Computer Science and Engineering Computer Programming Tower of Hanoi Tower of Hanoi Recursion is a fundamental programming technique where a function calls itself to solve a problem. The function continues to call itself with smaller or simpler inputs until it reaches a base case—a condition where the answer is straightforward and no further recursion is needed. Recursion works by breaking a complex problem into smaller sub-problems of the same type. Each recursive call solves a smaller part, and the results are combined to solve the original problem. This approach is especially useful for problems that naturally divide into similar sub-tasks, such as mathematical sequences, tree traversals, and sorting algorithms. Imagine you have a set of nesting dolls, each placed inside a larger doll. The smallest doll is the base case. To count all dolls, you can define a function that counts the current doll and then calls itself to count the dolls inside. This continues until you reach the smallest doll, which has no contents. Simple Recursive Function: To calculate the sum of numbers from 1 to n: return n + sum(n-1) How it works: Base case : When n is 0 or less, the function returns 0. This stops the recursion. Recursive case : When n is greater than 0, the function calls itself with n-1. This repeats until the base case is reached. Solution : The function adds n to the sum of numbers from 1 to n-1, building up the answer step by step. For example, calling sum(4) will compute 4 + sum(3), then 3 + sum(2), and so on, until sum(0) returns 0. The final result is 10. Key Points for Writing Recursive Functions: Define a clear base case that stops the recursion. Write the recursive case",
+      "procedure": [
+        "Problem Selection: Four problems are available, listed in the left column: Sum of Numbers - Power of a Number - Factorial of a Number - Fibonacci Series",
+        "Select one problem from the four options.",
+        "The problem objectives and detailed statements are provided in the center column.",
+        "Simulation Instructions: After selecting a problem, review the instructions for running the simulation, located in the top bar.",
+        "Language Selection: Choose one of the three programming languages (C, Python, or JavaScript) for the code block.",
+        "Code Display: Upon language selection, the corresponding code will be displayed in the \"Code Block\" section.",
+        "Code Completion: Complete the code by filling in the options provided in the dropdown menus within the code. Ensure your selections align with the logic of the chosen problem.",
+        "Navigation and Control: All control buttons are located in the bottom right corner of the page.",
+        "Code Execution and Analysis: Click \"Run\" to execute your code and check its correctness. The following information will be displayed: - Variable Values: Details of the program's variables. - Max-Size: The value of 'n' selected. - Stack: Visualization of stack usage for the provided values.",
+        "Step-Through Execution: Use the \"<\" and \">\" buttons to navigate backward and forward through the program's execution.",
+        "Reset: Click \"Reset\" to reset the entire simulation."
+      ],
       "simulationUrl": "https://cse02-iiith.vlabs.ac.in/exp/cp-recursion/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:14:52.194Z"
+      "summary": "Computer Science and Engineering Computer Programming Tower of Hanoi Tower of Hanoi The aim of this experiment is to help you understand the concept of recursion in programming. Recursion is a technique where a function solves a problem by calling itself with smaller or simpler inputs, until it reaches a base case that can be solved directly. This approach allows us to break down complex problems into simpler ones and build up the solution step by step. For example, to compute the x th x^{\\text{th}} x th number in the Fibonacci sequence, we need to find the ( x − 1 ) th (x-1)^{\\text{th}} ( x − 1 ) th and ( x − 2 ) th (x-2)^{\\text{th}} ( x − 2",
+      "downloadedAt": "2026-12-12T21:26:08.712Z"
     }
   ]
 }

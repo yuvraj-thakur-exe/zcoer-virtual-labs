@@ -22,7 +22,7 @@
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/tensile-test-strain/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Tensile Test and Stress Strain Curve of Steel To understand the working and components of a standard tensile testing system. Also to utilize this system to conduct tensile test of steel",
-      "downloadedAt": "2026-12-12T07:57:23.658Z"
+      "downloadedAt": "2026-12-12T21:26:54.030Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__2",
@@ -43,7 +43,7 @@
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/stress-strain-materials/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Stress-Strain Curve of Various Materials To study the stress-strain curves of different behaviour",
-      "downloadedAt": "2026-12-12T07:57:22.204Z"
+      "downloadedAt": "2026-12-12T21:20:26.648Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__3",
@@ -61,7 +61,7 @@
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/strain-ageing/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Strain Ageing and Yield Point Phenomenon in Mild Steel To study the strain aging behavior of mild steel (associated with the yield-point phenomena) using load-extension (and therefore stress-strain) curve obtained from tensile test",
-      "downloadedAt": "2026-12-12T07:57:22.907Z"
+      "downloadedAt": "2026-12-12T21:20:26.376Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__4",
@@ -73,7 +73,7 @@
       "procedure": [],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/strain-work-hardening/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Strain and Work Hardening in Materials To understand the work hardening behavior of aluminum using tensile tests",
-      "downloadedAt": "2026-12-12T07:57:22.405Z"
+      "downloadedAt": "2026-12-12T21:26:54.038Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__5",
@@ -85,14 +85,14 @@
       "procedure": [],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/charpy-izod/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Charpy and Izod Impact Testing of Materials To understand the working and components of a standard Impact testing machine. Also, to utilize this system to conduct impact testing of materials.",
-      "downloadedAt": "2026-12-12T07:57:23.702Z"
+      "downloadedAt": "2026-12-12T21:26:55.294Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__6",
       "name": "Creep High Temperature Test of Materials",
       "url": "https://mec-met-iitk.vlabs.ac.in/exp/creep-temperature/",
       "extractedTitle": "Creep High Temperature Test of Materials",
-      "aim": "Physical Sciences Mechanical Metallurgy Creep High Temperature Test of Materials Brief Description of the Equipment/Machine The equipment (from Start Testing Systems) to perform creep testing is shown in Fig. 1. The equipment has a furnace, provision for pin loading and a temperature controller. The image at the center shows the sample loaded with tow pins. Creep is defined as the time-dependent and permanent deformation of materials when subjected to a constant load or stress. Creep is observed in all metals, provided that the operating temperature (T) exceeds 0.3 Tm, where Tm is the absolute melting temperature in Kelvin. Creep behavior of ",
+      "aim": "Physical Sciences Mechanical Metallurgy Creep High Temperature Test of Materials To understand the working and components of a standard creep testing system. Also, to utilize this system to conduct creep testing of materials",
       "theory": "Physical Sciences Mechanical Metallurgy Creep High Temperature Test of Materials Brief Description of the Equipment/Machine The equipment (from Start Testing Systems) to perform creep testing is shown in Fig. 1. The equipment has a furnace, provision for pin loading and a temperature controller. The image at the center shows the sample loaded with tow pins. Creep is defined as the time-dependent and permanent deformation of materials when subjected to a constant load or stress. Creep is observed in all metals, provided that the operating temperature (T) exceeds 0.3 Tm, where Tm is the absolute melting temperature in Kelvin. Creep behavior of a material is the most important consideration for choosing it for high temperature application. Creep rate in fine grained alloys is always higher than that of coarser grained alloys. Creep properties of a material are generally determined by means of a test in which a constant uniaxial load or stress is applied to the specimen, which is maintained at high temperature, and the resulting strain is recorded as a function of time. Even if the stress is below yield strength, the specimen deforms and accumulate strain with time. Most tests are of constant load type, which yield information of an engineering nature. Typical shape of a creep curve is shown in Fig. 2. When the load is applied, an instantaneous strain (ε 0 ) develops in the material and gives rise to the strain at time t = 0. The resulting creep curve consists of three regions, each of which has its own distinctive strain-time feature. * Stage I or primary creep or transient creep The material deforms with a continuously decreasing creep rate i.e., the slope of the curve",
       "procedure": [
         "Take Gauge length of the sample",
@@ -109,8 +109,8 @@
         "Now, right click on the machine to pin."
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/creep-temperature/simulation/index.html",
-      "summary": "Physical Sciences Mechanical Metallurgy Creep High Temperature Test of Materials Brief Description of the Equipment/Machine The equipment (from Start Testing Systems) to perform creep testing is shown in Fig. 1. The equipment has a furnace, provision for pin loading and a temperature controller. The image at the center shows the sample loaded with tow pins. Creep is defined as the time-dependent and permanent deformation of materials when subjected to a constant load or stress. Creep is observed in all metals, provided that the operating temperature (T) exceeds 0.3 Tm, where Tm is the absolute melting temperature in Kelvin. Creep behavior of ",
-      "downloadedAt": "2026-12-12T07:57:24.084Z"
+      "summary": "Physical Sciences Mechanical Metallurgy Creep High Temperature Test of Materials To understand the working and components of a standard creep testing system. Also, to utilize this system to conduct creep testing of materials",
+      "downloadedAt": "2026-12-12T21:26:53.594Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__7",
@@ -126,7 +126,7 @@
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/fatigue-cyclic/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Fatigue Cyclic Load Test of Materials To understand the working and components of a standard fatigue testing system. Also, to utilize this system to conduct fatigue testing of materials To understand the working and components of a standard fatigue testing system. Also, to utilize this system to conduct fatigue testing of materials",
-      "downloadedAt": "2026-12-12T07:57:21.971Z"
+      "downloadedAt": "2026-12-12T21:26:55.385Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__8",
@@ -145,7 +145,7 @@
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/bulk-micro-hardness/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Bulk and Micro Hardness Test of Materials To understand the working and components of a standard hardness system. Also, to utilize this system to conduct hardness testing of materials.",
-      "downloadedAt": "2026-12-12T07:57:22.261Z"
+      "downloadedAt": "2026-12-12T21:26:56.633Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__9",
@@ -170,7 +170,7 @@
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/age-hardening-aluminium/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Age Hardening in Aluminum Alloys To understand the age hardening behavior of aluminum alloys and obtaining aging curve",
-      "downloadedAt": "2026-12-12T07:57:22.801Z"
+      "downloadedAt": "2026-12-12T21:26:53.888Z"
     },
     {
       "id": "phys-mechanical-metallurgy-lab-new__10",
@@ -188,7 +188,7 @@
       ],
       "simulationUrl": "https://mec-met-iitk.vlabs.ac.in/exp/indentation-of-materials/simulation/index.html",
       "summary": "Physical Sciences Mechanical Metallurgy Instrumented Indentation of Materials To perform instrumented nanoindentation and micro-indentation of material",
-      "downloadedAt": "2026-12-12T07:57:22.088Z"
+      "downloadedAt": "2026-12-12T21:26:55.470Z"
     }
   ]
 }

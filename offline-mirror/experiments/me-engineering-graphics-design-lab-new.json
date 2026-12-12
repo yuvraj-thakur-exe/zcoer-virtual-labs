@@ -22,7 +22,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/engineering-drawing/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Introduction to Engineering Drawing 1. To study the fundamentals of engineering drawing. 2. To understand about various tools used in engineering drawing.",
-      "downloadedAt": "2026-12-12T16:15:18.601Z"
+      "downloadedAt": "2026-12-12T21:26:25.272Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__2",
@@ -46,8 +46,14 @@
         "Lettering with powers, the height of index is half of height of a base letter."
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/lettering/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Start",
+          "url": "https://eg-dei.vlabs.ac.in/exp/lettering/simulation/letterpage.html"
+        }
+      ],
       "summary": "Mechanical Engineering Engineering Graphics Lab To learn standard lettering for engineering drawings.",
-      "downloadedAt": "2026-12-12T16:15:18.493Z"
+      "downloadedAt": "2026-12-12T21:19:57.379Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__3",
@@ -72,7 +78,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/geometrical-constructions/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Geometrical Constructions To construct various geometrical shapes, lines and polygons with the help of standard methods and construction rules.",
-      "downloadedAt": "2026-12-12T16:15:18.511Z"
+      "downloadedAt": "2026-12-12T21:26:27.499Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__4",
@@ -97,7 +103,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/conic-sections/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Conic Sections To study about the different types of conic sections and construct them with the help of methods and rules of construction.",
-      "downloadedAt": "2026-12-12T16:15:18.602Z"
+      "downloadedAt": "2026-12-12T21:26:26.117Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__5",
@@ -122,7 +128,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/special-curves/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Special Curves To study about the different types of special curves and construct them with the help of methods and rules of construction.",
-      "downloadedAt": "2026-12-12T16:15:18.746Z"
+      "downloadedAt": "2026-12-12T21:26:28.027Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__6",
@@ -147,7 +153,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/scales/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab To study and construct different types of scales.",
-      "downloadedAt": "2026-12-12T16:15:18.598Z"
+      "downloadedAt": "2026-12-12T21:19:57.764Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__7",
@@ -172,7 +178,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-points/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Points To study about points and draw projection of points.",
-      "downloadedAt": "2026-12-12T16:15:18.814Z"
+      "downloadedAt": "2026-12-12T21:26:27.483Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__8",
@@ -197,7 +203,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-straight-lines/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Straight Lines To understand and draw the projection of straight lines.",
-      "downloadedAt": "2026-12-12T16:15:18.525Z"
+      "downloadedAt": "2026-12-12T21:26:25.707Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__9",
@@ -222,7 +228,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-planes/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Planes To study about planes and draw projection of planes.",
-      "downloadedAt": "2026-12-12T16:15:18.603Z"
+      "downloadedAt": "2026-12-12T21:26:25.967Z"
     },
     {
       "id": "me-engineering-graphics-design-lab-new__10",
@@ -247,7 +253,7 @@
       ],
       "simulationUrl": "https://eg-dei.vlabs.ac.in/exp/projection-of-solids/simulation/index.html",
       "summary": "Mechanical Engineering Engineering Graphics Lab Projection of Solids To study about different types of solids and their various kinds of projections.",
-      "downloadedAt": "2026-12-12T16:15:18.638Z"
+      "downloadedAt": "2026-12-12T21:26:25.883Z"
     }
   ]
 }

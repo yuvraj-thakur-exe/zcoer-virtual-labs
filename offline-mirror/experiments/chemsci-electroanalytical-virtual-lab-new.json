@@ -51,23 +51,13 @@
       "id": "chemsci-electroanalytical-virtual-lab-new__3",
       "name": "Cyclic Voltammetry of Ferricyanide System",
       "url": "https://ea-dei.vlabs.ac.in/exp/modified-carbon-paste/",
-      "extractedTitle": "Cyclic Voltammetry of Ferricyanide System",
-      "aim": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic Voltammetry (CV) is an electrochemical technique used to investigate the oxidation–reduction behavior of molecular species and to analyze electron-transfer processes in catalytic reactions. It records the current response (I) as a function of the applied potential (V). The plot of the current charge versus the varying voltage is defined as a voltammogram. For an electrode, a minimum potential is required to initiate a reduction or oxidation reaction. Voltammetric cell comprises of three electrodes system: Working Electrode Auxiliary electrode (Cou",
+      "extractedTitle": "Cyclic Voltammetry of ferricyanide system",
+      "aim": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic voltammetry of ferrocyanide/ferricyanide redox system.",
       "theory": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic Voltammetry (CV) is an electrochemical technique used to investigate the oxidation–reduction behavior of molecular species and to analyze electron-transfer processes in catalytic reactions. It records the current response (I) as a function of the applied potential (V). The plot of the current charge versus the varying voltage is defined as a voltammogram. For an electrode, a minimum potential is required to initiate a reduction or oxidation reaction. Voltammetric cell comprises of three electrodes system: Working Electrode Auxiliary electrode (Counter) Reference electrode Various geometries & material from small Hg drops to flat Pt disks Passes all the current needed to balance the current observed at the working electrode Give information about reversible half reaction. E.g. Calomel electrode Mainly used materials Au, Pt, Glassy carbon electrode Measuring & controlling of working electrode potential. A typical voltammogram of a reversible redox couple displays a pair of well-defined oxidation and reduction peaks, where the anodic peak corresponds to oxidation, and the cathodic peak represents reduction of the electroactive species. The separation between the anodic and cathodic peak potentials (ΔEp = Ea − Ec) is an important indicator of reversibility, with smaller values signifying faster electron-transfer kinetics and a more reversible system. The anodic peak current (iₐ) and cathodic peak current (ic) represent the maximum oxidation and reduction currents, respectively, while Ea and Ec denote the corresponding peak potentials. Additionally, the linear dependence of peak",
-      "procedure": [
-        "Prepare the solution by weighing 0.32 g of potassium ferricyanide.",
-        "Transfer it to a 100ml volumetric flask, and make up with distilled water.",
-        "Pour the prepared potassium ferricyanide solution into the electrochemical cell.",
-        "Deoxygenate the solution by purging with N₂/Ar gas for 8–12 min in a fume hood to remove dissolved oxygen that interferes with CV.",
-        "Clean the electrode carefully before performing the experiment.",
-        "Immense the reference electrode(Ag/AgCl), counter electrode(Pt wire), and working electrode(GCE/Pt/Au) into the deoxygenated solution.",
-        "Open NOVA 1.11 interface & feed the potential range in the window.",
-        "Run the CV scan and record the voltammogram.",
-        "After performing the experiment, dispose solution in the specified waste container."
-      ],
-      "simulationUrl": "https://ea-dei.vlabs.ac.in/exp/modified-carbon-paste/simulation/index.html",
-      "summary": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic Voltammetry (CV) is an electrochemical technique used to investigate the oxidation–reduction behavior of molecular species and to analyze electron-transfer processes in catalytic reactions. It records the current response (I) as a function of the applied potential (V). The plot of the current charge versus the varying voltage is defined as a voltammogram. For an electrode, a minimum potential is required to initiate a reduction or oxidation reaction. Voltammetric cell comprises of three electrodes system: Working Electrode Auxiliary electrode (Cou",
-      "downloadedAt": "2026-12-12T16:17:22.120Z"
+      "procedure": [],
+      "simulationUrl": "https://ea-dei.vlabs.ac.in/",
+      "summary": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic voltammetry of ferrocyanide/ferricyanide redox system.",
+      "downloadedAt": "2026-12-12T21:20:32.045Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__4",

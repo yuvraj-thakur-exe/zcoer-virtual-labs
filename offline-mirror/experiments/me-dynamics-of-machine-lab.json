@@ -21,14 +21,14 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/four-bar-mechanism/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Dynamic Analysis of Four Bar Mechanism The purpose of this experiment is to analyze offset, acceleration of center of gravity of links, forces on each link of four bar mechanism, with the help of position, velocity and acceleration diagram.",
-      "downloadedAt": "2026-12-12T16:15:16.590Z"
+      "downloadedAt": "2026-12-12T21:26:24.528Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__2",
       "name": "Dynamics analysis of slider crank mechanism",
       "url": "https://dom-nitk.vlabs.ac.in/exp/slider-crank-mechanism/",
-      "extractedTitle": "Dynamics analysis of slider crank mechanism",
-      "aim": "Mechanical Engineering Dynamics of Machine Dynamic Analysis of Slider Crank Mechanism INTRODUCTION Learning Objectives: To identify all the forces acting on all the links of the slider crank. To calculate the velocity, acceleration and force acting on each link. To examine the calculated values with the simulation results. To evaluate how change in length, angle and driving force results in change of acceleration, velocity and work done by the mechanism The slider crank mechanism is one of the most basic forms of closed loop mechanisms, it is modification of the basic four bar chain. It has a single degree of freedom and is often used to conv",
+      "extractedTitle": "Dynamic Analysis of Slider Crank Mechanism",
+      "aim": "Mechanical Engineering Dynamics of Machine Dynamic Analysis of Slider Crank Mechanism The purpose of this experiment is to analyze offset, acceleration of center of gravity of links, forces on each link of slider crank mechanism, with the help of position, velocity and acceleration diagram.",
       "theory": "Mechanical Engineering Dynamics of Machine Dynamic Analysis of Slider Crank Mechanism INTRODUCTION Learning Objectives: To identify all the forces acting on all the links of the slider crank. To calculate the velocity, acceleration and force acting on each link. To examine the calculated values with the simulation results. To evaluate how change in length, angle and driving force results in change of acceleration, velocity and work done by the mechanism The slider crank mechanism is one of the most basic forms of closed loop mechanisms, it is modification of the basic four bar chain. It has a single degree of freedom and is often used to convert rotary motion into linear motion by varying link lengths. It is, usually, found in reciprocating steam engine mechanism. From an application perspective it is very important to understand the dynamics of such a system. The kinematics of the system is largely governed by the link length and so is the dynamics of the system. [1] Through the process of the simulation, one would understand how to calculate the forces on each link for a constant angular velocity as input. The dynamic analysis of the slider crank mechanism is covered after understanding the kinematic analysis since the acceleration of the links are required to calculate the forces on the link. [1] Equations/formulas: The slider crank mechanism is shown in Fig. (a). Let P be the force on the piston due to gas pressure and the angular velocity of link 2, be known. Points , , and are the centers of mass of links 2, 3, and 4. We are interested to find the torque , which the crank 2 exerts on the crankshaft and the shaking force. The velocity and acceleration polygons are",
       "procedure": [
         "In order to view the variable section click on the Variable icon. and to change the variables click on the Next or Previous button inside the variable section.",
@@ -40,8 +40,8 @@
         "Click on the Stop Experiment button to Reset or exit the experiment"
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/slider-crank-mechanism/simulation/index.html",
-      "summary": "Mechanical Engineering Dynamics of Machine Dynamic Analysis of Slider Crank Mechanism INTRODUCTION Learning Objectives: To identify all the forces acting on all the links of the slider crank. To calculate the velocity, acceleration and force acting on each link. To examine the calculated values with the simulation results. To evaluate how change in length, angle and driving force results in change of acceleration, velocity and work done by the mechanism The slider crank mechanism is one of the most basic forms of closed loop mechanisms, it is modification of the basic four bar chain. It has a single degree of freedom and is often used to conv",
-      "downloadedAt": "2026-12-12T16:15:17.601Z"
+      "summary": "Mechanical Engineering Dynamics of Machine Dynamic Analysis of Slider Crank Mechanism The purpose of this experiment is to analyze offset, acceleration of center of gravity of links, forces on each link of slider crank mechanism, with the help of position, velocity and acceleration diagram.",
+      "downloadedAt": "2026-12-12T21:26:24.684Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__3",
@@ -62,7 +62,7 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/proell-governet/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Proell Governor To visualize the working and effect of speed change of proell governor through simulation.",
-      "downloadedAt": "2026-12-12T16:15:16.756Z"
+      "downloadedAt": "2026-12-12T21:26:24.703Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__4",
@@ -81,7 +81,7 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/porter-governer/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Porter Governor To visualize the working and effect of speed change of porter governor through simulation.",
-      "downloadedAt": "2026-12-12T16:15:16.399Z"
+      "downloadedAt": "2026-12-12T21:26:24.956Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__5",
@@ -99,7 +99,7 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/hartnell-governer/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Hartnell Governor To visualize the working and effect of speed change of hartnell governor through simulation.",
-      "downloadedAt": "2026-12-12T16:15:17.368Z"
+      "downloadedAt": "2026-12-12T21:26:27.621Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__6",
@@ -115,7 +115,7 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/multiple-mass-in-single-plane/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Balancing of Multiple Mass in Single Plane The purpose of the experiment is to determine the phase angle, position and mass to balance the effect of the centrifugal forces caused by rotating masses in a single plane.",
-      "downloadedAt": "2026-12-12T16:15:16.370Z"
+      "downloadedAt": "2026-12-12T21:26:25.011Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__7",
@@ -131,7 +131,7 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/muliple-mass-in-multiple-plane/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Balancing of Multiple Mass in Multiple Plane The purpose of this experiment is to take an unbalanced system with rotating masses and adjust the radii of the two outer masses, calculate their mass and angular positions to balance the system.",
-      "downloadedAt": "2026-12-12T16:15:17.037Z"
+      "downloadedAt": "2026-12-12T21:19:56.334Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__8",
@@ -146,7 +146,7 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/disc-type-flywheel/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Disc Type Flywheel The aim of the simulation is to calculate and compare the experimental and theoretical moment of inertia by varying the radius of disc type flywheel and mass of the metal ball.",
-      "downloadedAt": "2026-12-12T16:15:16.652Z"
+      "downloadedAt": "2026-12-12T21:26:26.344Z"
     },
     {
       "id": "me-dynamics-of-machine-lab__9",
@@ -161,7 +161,7 @@
       ],
       "simulationUrl": "https://dom-nitk.vlabs.ac.in/exp/rim-type-flywheel/simulation/index.html",
       "summary": "Mechanical Engineering Dynamics of Machine Rim Type Flywheel The aim of the simulation is to calculate and compare the experimental and theoretical moment of inertia by varying the radius of rim type flywheel and the mass of the metal ball.",
-      "downloadedAt": "2026-12-12T16:15:16.716Z"
+      "downloadedAt": "2026-12-12T21:26:24.739Z"
     }
   ]
 }

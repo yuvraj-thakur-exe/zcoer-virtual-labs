@@ -7,8 +7,8 @@
       "id": "ece-analog-and-digital-electronics-lab-ii-new__1",
       "name": "Characteristic parameters of Op-Amp",
       "url": "https://ade2-iitr.vlabs.ac.in/exp/characteristic-parameters/",
-      "extractedTitle": "Characteristic parameters of Op-Amp",
-      "aim": "Electronics and Communication Engineering Analog and Digital Electronics II Characteristics and parameters of Op-Amp Introduction An operational amplifier is a direct coupled high gain amplifier usually consisting of one or more differential amplifiers and followed by a level translator and an output stage. The output stage is generally a push-pull or push-pull complementary-symmetry pair. An operational amplifier is available as a single integrated circuit package. The operational amplifier is a versatile device that can be used to amplify dc as well as ac input signals and was originally designed for performing mathematical operations such ",
+      "extractedTitle": "Characteristics and parameters of Op-Amp",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics II Characteristics and parameters of Op-Amp To study and measure the characteristics and parameters of an Op-amp (IC-741): (a) Input bias current at inverting terminal (b) Input bias current at non-inverting terminal (c) Input offset current (d) Input offset voltage (e) Slew rate",
       "theory": "Electronics and Communication Engineering Analog and Digital Electronics II Characteristics and parameters of Op-Amp Introduction An operational amplifier is a direct coupled high gain amplifier usually consisting of one or more differential amplifiers and followed by a level translator and an output stage. The output stage is generally a push-pull or push-pull complementary-symmetry pair. An operational amplifier is available as a single integrated circuit package. The operational amplifier is a versatile device that can be used to amplify dc as well as ac input signals and was originally designed for performing mathematical operations such as addition, subtraction, multiplication and integration. Thus, the word operational amplifier stems for its original use for these mathematical operations and is abbreviated to op-amp. With the addition of suitable external feedback components, the modern day op-amp can be used for a variety of applications, such as ac and dc signal amplification, active filters, oscillators, comparators, regulators and others. Since an op-amp is a multistage amplifier, it can be represented by a block diagram as shown in Fig. 1. Fig-1: Block diagram of op-amp The input stage is the dual input, balanced-output differential amplifier. This stage generally provides most of the voltage gain of an amplifier and also establishes the input resistance of the op-amp. The intermediate stage is usually another differential amplifier, which is driven by the output of the first stage. In most amplifiers the intermediate stage is the dual input, unbalanced (single-ended) output. Because direct coupling is used, the dc voltage at the output of the intermediate",
       "procedure": [
         "1. Click on the components button to place the component on the table.",
@@ -23,15 +23,15 @@
         "5. Click on 'Result' button and enter the calculated value. 6. The input bias current I B hence, can be calculated using the formula:"
       ],
       "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/characteristic-parameters/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog and Digital Electronics II Characteristics and parameters of Op-Amp Introduction An operational amplifier is a direct coupled high gain amplifier usually consisting of one or more differential amplifiers and followed by a level translator and an output stage. The output stage is generally a push-pull or push-pull complementary-symmetry pair. An operational amplifier is available as a single integrated circuit package. The operational amplifier is a versatile device that can be used to amplify dc as well as ac input signals and was originally designed for performing mathematical operations such ",
-      "downloadedAt": "2026-12-12T16:13:47.834Z"
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics II Characteristics and parameters of Op-Amp To study and measure the characteristics and parameters of an Op-amp (IC-741): (a) Input bias current at inverting terminal (b) Input bias current at non-inverting terminal (c) Input offset current (d) Input offset voltage (e) Slew rate",
+      "downloadedAt": "2026-12-12T21:25:58.075Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-ii-new__2",
       "name": "Mathematical operations using Op-Amp",
       "url": "https://ade2-iitr.vlabs.ac.in/exp/mathematical-operations/",
-      "extractedTitle": "Mathematical operations using Op-Amp",
-      "aim": "Electronics and Communication Engineering Analog and Digital Electronics II Mathematical operations using Op-Amp. Introduction An operational amplifier is an amplifier which has high open loop gain, very high input impedance, very low output impedance and large bandwidth. This amplifier is a direct coupled device with differential inputs and a single ended output. The amplifier responds only to the difference voltage between the two input terminals. Fig.1(a) shows the most widely used symbol for a circuit with two inputs and one output. For simplicity, power supply and other pin connections are omitted. Since the input differential amplifier ",
+      "extractedTitle": "Mathematical operations using Op-Amp.",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics II Mathematical operations using Op-Amp. To study the following mathematical operations using Operational Amplifier (a) Addition (b) Subtraction (c) Multiplication/division by a constant",
       "theory": "Electronics and Communication Engineering Analog and Digital Electronics II Mathematical operations using Op-Amp. Introduction An operational amplifier is an amplifier which has high open loop gain, very high input impedance, very low output impedance and large bandwidth. This amplifier is a direct coupled device with differential inputs and a single ended output. The amplifier responds only to the difference voltage between the two input terminals. Fig.1(a) shows the most widely used symbol for a circuit with two inputs and one output. For simplicity, power supply and other pin connections are omitted. Since the input differential amplifier stage of the op-amp is designed to be operated in the differential mode, the differential inputs are designated by the (+) and (-) notations. The (+) input is the non-inverting input. An ac signal (or dc voltage) applied to this input produces an in phase (or same polarity) signal at the output. On the other hand, the (-) input is the inverting input because an ac signal (or dc voltage) applied to this input produces an 180\" out-of-phase (or opposite polarity) signal at the output. InFig. 1(a), V b = Voltage at the non-inverting input (volts) V a = Voltage at the inverting input (volts) V o = Output voltage (volts) All these voltages are measured with respect to ground. A = Large-signal voltage gain, which is specified on the data sheet for an op-amp Fig. 1(b) shows an equivalent circuit of an op-amp. This circuit includes important values from the data sheets: A, Rin, and Rout. Here AV in is an equivalent Thevenin voltage source, and Rout is the Thevenin equivalent resistance looking back into the output terminal of an op-amp. The",
       "procedure": [
         "1. Click on the components button to place the component on the table. 2 . Make connections as per the circuit diagram or connection table.",
@@ -46,8 +46,8 @@
         "Table 3: Connection table for multiplication/division by a constant."
       ],
       "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/mathematical-operations/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog and Digital Electronics II Mathematical operations using Op-Amp. Introduction An operational amplifier is an amplifier which has high open loop gain, very high input impedance, very low output impedance and large bandwidth. This amplifier is a direct coupled device with differential inputs and a single ended output. The amplifier responds only to the difference voltage between the two input terminals. Fig.1(a) shows the most widely used symbol for a circuit with two inputs and one output. For simplicity, power supply and other pin connections are omitted. Since the input differential amplifier ",
-      "downloadedAt": "2026-12-12T16:13:49.390Z"
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics II Mathematical operations using Op-Amp. To study the following mathematical operations using Operational Amplifier (a) Addition (b) Subtraction (c) Multiplication/division by a constant",
+      "downloadedAt": "2026-12-12T21:26:00.908Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-ii-new__3",
@@ -65,21 +65,27 @@
         "f = (1/(2*C1*(R3+R4)))*(R2/R1)",
         "7. Compare the calculated frequency with the experimentally measured frequency by clicking on 'Show result' button. Enter experimentally measured frequency."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/sawtooth-wave/simulation/index.html",
       "summary": "Electronics and Communication Engineering Analog and Digital Electronics II Generation of Sawtooth wave using Op-Amp. To generate the Sawtooth wave using Op-Amp IC-741 To measure frequency of the generated sawtooth wave",
-      "downloadedAt": "2026-12-12T16:13:46.254Z"
+      "downloadedAt": "2026-12-12T21:25:58.362Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-ii-new__4",
       "name": "To design a Touch sensor circuit using Bipolar Junction Transistor (BJT)",
       "url": "https://ade2-iitr.vlabs.ac.in/exp/bjt-transistor/",
-      "extractedTitle": "To design a Touch sensor circuit using Bipolar Junction Transistor (BJT)",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
+      "extractedTitle": "To design a touch sensor circuit using BJT transistor.",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics II To design a touch sensor circuit using BJT transistor. To design a Touch sensor circuit using Bipolar Junction Transistor (BJT)",
+      "theory": "Electronics and Communication Engineering Analog and Digital Electronics II To design a touch sensor circuit using BJT transistor. Introduction Machines need some sensing elements to interact with their surroundings. This became possible with the invention of sensors. Today we have sensors that can sense motion, light, humidity, temperature, smoke, etc. Sensors have brought a revolutionary change in the size and cost of various control systems. One of such sensors is the Touch sensor. An electronic sensor that is capable enough of capturing and recording the physical touch made by the operator can be defined as a touch sensor. They operate as a switch when touched. Touch sensors offer an intuitive user interface. These are simple to design, low cost and are produced in large scale. With the advance in technology, these sensors are rapidly replacing the mechanical switches. They are used in a wide range of display applications, from smart homes and appliances to security and industrial solutions. Touch sensors, unlike mechanical devices, do not contain moving parts. Hence, they are more durable than mechanical input devices. Touch sensors are robust as there are no openings for humidity and dust to enter. Working principle of Touch Sensor Touch sensors are sensitive to any pressure or force applied or touched. The principle of touch is similar to that of a switch. When the switch is closed, the current flows otherwise there is no chance of the current to flow. Similarly, when the touch sensor senses the touch or proximity is captured then it acts like a closed switch otherwise it acts as an open switch. These sensors are also known as ‘Tactile Sensors’. The working",
+      "procedure": [
+        "Click on the Components button to place components on the table.",
+        "Make connections as per the circuit diagram or according to connection table.",
+        "Click on Check Connections button. If connections are right, click on 'OK' , then Simulation will become active.",
+        "Touch the Sensor by using mouse pointer and observe its output.",
+        "Click on the Reset button to reset the page."
+      ],
       "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/bjt-transistor/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:13:49.271Z"
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics II To design a touch sensor circuit using BJT transistor. To design a Touch sensor circuit using Bipolar Junction Transistor (BJT)",
+      "downloadedAt": "2026-12-12T21:25:58.645Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-ii-new__5",
@@ -104,7 +110,7 @@
       ],
       "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/astable-multivibrator/simulation/index.html",
       "summary": "Electronics and Communication Engineering Analog and Digital Electronics II To design astable multivibrator using 555 timer IC. To construct and study the operation of an Astable Multivibrator by using 555 Timer IC.",
-      "downloadedAt": "2026-12-12T16:13:44.714Z"
+      "downloadedAt": "2026-12-12T21:25:59.675Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-ii-new__6",
@@ -123,7 +129,7 @@
       ],
       "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/delay-timer-circuit/simulation/index.html",
       "summary": "Electronics and Communication Engineering Analog and Digital Electronics II To design a delay timer circuit using 555 timer IC. To design a delay before turn on circuit using 555 timer IC",
-      "downloadedAt": "2026-12-12T16:13:44.670Z"
+      "downloadedAt": "2026-12-12T21:26:01.101Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-ii-new__7",
@@ -132,10 +138,17 @@
       "extractedTitle": "Bistable Multivibrator using 555-Timer IC.",
       "aim": "Electronics and Communication Engineering Analog and Digital Electronics II Bistable Multivibrator using 555-Timer IC. To study the bistable multivibrator using 555 Timer IC",
       "theory": "Electronics and Communication Engineering Analog and Digital Electronics II Bistable Multivibrator using 555-Timer IC. Introduction Multivibrator An electronic circuit that generates square waves or other non-sinusoidal waves such as rectangular, saw-tooth waves is known as multivibrator. A multivibrator is a switching circuit which depends on positive feedback. It is basically two stage amplifier with output of one feedback to the input of other as shown in figure 1. The circuit operates in two states (viz ON and OFF) controlled by circuit conditions. Each amplifier stage supplies feedback to the other in such a manner that will drive the transistor of one stage to saturation (ON state) and the other to cut off (OFF state). Fig.1- Block diagram of multivibrator After a certain time controlled by circuit conditions, the action is reserved i.e. saturated stage is driven to cut off and the cutoff stage is driven to saturation. The output can be taken across either stage and may be rectangular or square wave depending upon the circuit conditions. Fig. 1 shows the block diagram of a multivibrator. It is a two stage amplifier with 100% positive feedback. Suppose output is taken across the transistor Q 2 . At any particular instant, one transistor is ON and conducts I c(sat) while the other is OFF. Suppose Q 2 is ON and Q 1 is OFF. The collector current in Q 2 will be I c(sat) as shown in figure 2. This condition will prevail for a time (bc in this case) determined by circuit conditions. After this time, transistor Q 2 is cut off and Q 1 is turned ON. The collector current in Q 2 is now ICEO as shown. The circuit will stay in this condition for a time de. Again Q 2 is turned",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "1. Fill the truth table and click on Check button. 2. Click on the components button to place the component on the table.",
+        "Fig. 1: Components",
+        "3. Make connections as per the circuit diagram or connection table.",
+        "Fig. 2: Circuit diagram of bistable multivibrator.",
+        "Table 1: Connection table of bistable multivibrator",
+        "4. Once the connections are made, click on ' Check Connections ' button. If connections are right, the ' Start Simulation ' button will become active. Click on it to start the simulation. 5. Click on 'Set' and 'Reset' tactile buttons to provide inputs to the circuit."
+      ],
+      "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/bistable-multivibrator/simulation/index.html",
       "summary": "Electronics and Communication Engineering Analog and Digital Electronics II Bistable Multivibrator using 555-Timer IC. To study the bistable multivibrator using 555 Timer IC",
-      "downloadedAt": "2026-12-12T16:13:46.801Z"
+      "downloadedAt": "2026-12-12T21:26:00.967Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-ii-new__8",
@@ -154,7 +167,7 @@
       ],
       "simulationUrl": "https://ade2-iitr.vlabs.ac.in/exp/regulated-power-supply/simulation/index.html",
       "summary": "Electronics and Communication Engineering Analog and Digital Electronics II To design a regulated power supply. To design a regulated power supply and study the capacitor and output DC waveform in the CRO.",
-      "downloadedAt": "2026-12-12T16:13:44.661Z"
+      "downloadedAt": "2026-12-12T21:19:33.571Z"
     }
   ]
 }

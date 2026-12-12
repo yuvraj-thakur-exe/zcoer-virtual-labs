@@ -10,10 +10,23 @@
       "extractedTitle": "Design and develop a P & ID for Flow sensors calibration set-up",
       "aim": "Electrical Engineering Project and System Engineering and Management - II Design and develop a P & ID for Flow sensors calibration set-up Design, built, and commission the developed P & I Diagram for the flow sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
       "theory": "Electrical Engineering Project and System Engineering and Management - II Design and develop a P & ID for Flow sensors calibration set-up 1. Orifice Flow Meter Orifice meter is type of variable head meter. In this meter the obstruction to the flow consist of an engineering constriction in the metered fluid which causes a reduction in the flow pressure. An orifice plate is a conduit and a restriction to create a pressure drop. It uses the same principle as a Venturi tube namely Bernoulli's principle which states that there is a relationship between the pressure of the fluid and the velocity of the fluid. When the velocity increases, the pressure decreases and vice versa. 2. Venturi Flow Meter Venturi tube is a device used for measuring the rate of flow of a fluid through a pipe. The basic principle on which a venturi tube works is that by reducing the cross sectional area of the flow of passage, a pressure difference is created and the measurement of the pressure difference enables the determination of the discharge through a pipe. 3. Pitot Flow Meter The basic pitot tube consists of a tube pointing directly into the fluid flow. As this tube contains fluid, a pressure can be measured; the moving fluid is brought to rest (stagnates) as there is no outlet to allow flow to continue. This pressure is the stagnation pressure of the fluid, also known as the total pressure or (particularly in aviation) the pitot pressure. 4. Magnetic Flow Meter The principle of operation for the magnetic flowmeter is based on the Faraday’s Law of Electromagnetic Induction. An electrical current (I) is applied to a coil package inside the flowmeter. As a result, a magnetic field (B) is created",
-      "procedure": [],
+      "procedure": [
+        "Configure all parameters for the piping diagram. In which you need to identify vessels and equipment to run the plant.",
+        "Click on the \"Verify Components\" button.",
+        "If all configuration parameters are correct, the \"Next Level\" button will be visible.",
+        "The button is placed below the \"Verify Components\" button.",
+        "Click on the \"Next Level\" button to proceed.",
+        "Follow the same steps as above to configure the instrument diagram, In this you will have identify the instruments required to run the plant.",
+        "Click on the \"Verify Instruments\" button.",
+        "Click on the \"Next Level\" button to continue.",
+        "Read the \"Prior Knowledge Assessment\" statements carefully.",
+        "Enter the appropriate sequence number in the provided text box. The system will not allow you to write the duplicate numbers. Hence be careful",
+        "Click on the \"Submit\" button.",
+        "You have three attempts to verify whether the sequence is correct or otherwise."
+      ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/pid-flow/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Design and develop a P & ID for Flow sensors calibration set-up Design, built, and commission the developed P & I Diagram for the flow sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
-      "downloadedAt": "2026-12-12T16:15:11.534Z"
+      "downloadedAt": "2026-12-12T21:26:24.111Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__2",
@@ -38,7 +51,7 @@
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/pid-level/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Design and develop a P & ID for Level sensors calibration set-up Design, built, and commission the developed P & I Diagram for the level sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
-      "downloadedAt": "2026-12-12T16:15:10.030Z"
+      "downloadedAt": "2026-12-12T21:26:24.142Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__3",
@@ -63,7 +76,7 @@
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/pid-pressure-vacuum/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Design and develop a P & ID for Pressure and Vacuum sensors calibration set-up Design, built, and commission the developed P & I Diagram for the pressure and vacuum sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
-      "downloadedAt": "2026-12-12T16:15:10.822Z"
+      "downloadedAt": "2026-12-12T21:26:23.506Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__4",
@@ -88,7 +101,7 @@
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/pid-temperature/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Design and develop a P & ID for Temperature sensors calibration set-up Design, built, and commission the developed P & I Diagram for the temperature sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
-      "downloadedAt": "2026-12-12T16:15:10.181Z"
+      "downloadedAt": "2026-12-12T21:26:22.927Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__5",
@@ -113,14 +126,14 @@
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/instrument-index/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Develop an Instrument Index sheet To prepare the detailed instrument Index sheet for the sensor calibration facility to be created and as per P & I Diagram supplied by the consultant To understand the P & ID To validate it satisfies the customer requirements To prepare the Instrument Index sheet as per standard To seek approval from the Manager Instrumentation",
-      "downloadedAt": "2026-12-12T16:15:09.945Z"
+      "downloadedAt": "2026-12-12T21:26:24.151Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__6",
       "name": "Develop Specification sheets for given instruments for a calibration lab",
       "url": "https://psem2-coep.vlabs.ac.in/exp/specification-sheets/",
       "extractedTitle": "Develop Specification sheets for given instruments for a calibration lab",
-      "aim": "Electrical Engineering Project and System Engineering and Management - II Develop Specification sheets for given instruments for a calibration lab An instrument specification is a high-level document that provides a general overview of the instrument and its capabilities, whereas an instrument datasheet is a detailed document that provides specific information about the instrument's design, materials, and operating parameters. An instrument specification sheet is a document that gives the technical details of an instrument or device. A datasheet will tell you everything you need to know about the instrument’s features and technical specificat",
+      "aim": "Electrical Engineering Project and System Engineering and Management - II Develop Specification sheets for given instruments for a calibration lab Prepare the specification sheets for the instruments identified in the P & I Diagram Understand the standard specification sheet as per ISA standard Prepare the specification sheet for the instruments identified in the P & I Diagram Compare the identified instrument's specification sheet with a make and model of a standard equivalent instrument Identify make and model of the readily available instrument in the market",
       "theory": "Electrical Engineering Project and System Engineering and Management - II Develop Specification sheets for given instruments for a calibration lab An instrument specification is a high-level document that provides a general overview of the instrument and its capabilities, whereas an instrument datasheet is a detailed document that provides specific information about the instrument's design, materials, and operating parameters. An instrument specification sheet is a document that gives the technical details of an instrument or device. A datasheet will tell you everything you need to know about the instrument’s features and technical specifications. The specification sheet contains considerably more detailed information that is tailored to the application. A project will be successful if the selected instruments are strictly as per the process requirements. It is essential that the selected instrument must be as close as possible to the requirement of the plant as regards to span, environmental conditions, enclosure class, accuracy, output, process connection, material of construction, and regulatory requirements. The instrumentation specification sheet contributes to enhanced process monitoring and plant security. The instrument data sheet is created by the instrumentation engineer. Once we create a specification sheet for a particular instrument, the same is delivered along with a request to many vendors. When giving their estimates, based on requirements, vendors will list a variety of models and manufacturers. The job of the instrument engineer is to look at each quote and choose the one that meets technical standards and process requirements. After technical and",
       "procedure": [
         "Identify the purpose and intended use of the instrument. This will help you focus on the most relevant information to include in the datasheet. For this step you will have to refer to Process Description Document (PDD) and Process Flow Diagram (PFD).",
@@ -133,8 +146,8 @@
         "Review the Specification sheet for accuracy and completeness, and make any necessary revisions. To take care of this aspect generally specification sheet will have three signatures viz. prepared by, checked by, and approved by. Ensure this document goes under all three entities."
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/specification-sheets/simulation/index.html",
-      "summary": "Electrical Engineering Project and System Engineering and Management - II Develop Specification sheets for given instruments for a calibration lab An instrument specification is a high-level document that provides a general overview of the instrument and its capabilities, whereas an instrument datasheet is a detailed document that provides specific information about the instrument's design, materials, and operating parameters. An instrument specification sheet is a document that gives the technical details of an instrument or device. A datasheet will tell you everything you need to know about the instrument’s features and technical specificat",
-      "downloadedAt": "2026-12-12T16:15:11.796Z"
+      "summary": "Electrical Engineering Project and System Engineering and Management - II Develop Specification sheets for given instruments for a calibration lab Prepare the specification sheets for the instruments identified in the P & I Diagram Understand the standard specification sheet as per ISA standard Prepare the specification sheet for the instruments identified in the P & I Diagram Compare the identified instrument's specification sheet with a make and model of a standard equivalent instrument Identify make and model of the readily available instrument in the market",
+      "downloadedAt": "2026-12-12T21:26:22.296Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__7",
@@ -159,7 +172,7 @@
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/hook-up-drawing/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Develop Hook up drawings (Control valve, Thermowell, orifice plate, DPT etc.) Prepare a hook up diagram for the selected field instruments Understand the requirements of hook up diagram for field instruments Prepare the Bill of Material (BoM) for the selected instruments Draw the hook up diagram for the field instrument Identify the faults in the hook up diagram",
-      "downloadedAt": "2026-12-12T16:15:09.677Z"
+      "downloadedAt": "2026-12-12T21:26:23.345Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__8",
@@ -176,9 +189,9 @@
         "Follow the same process for the remaining instruments.",
         "Sum up all the cable lengths to get the final total length in meters."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/ga-drawings-interpretation/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Interpret GA drawings for a process plant Interpret GA (General Arrangement) drawing of the process plant under consideration To study various aspects related to General Arrangement drawing of a pilot plant To identify locations of field instruments mounted on various vessels and pipes To comment on the suitability of the location mapped on GA drawing with reference to maintenance To modify the location based on customer’s suggestions and create as built drawing",
-      "downloadedAt": "2026-12-12T16:15:11.793Z"
+      "downloadedAt": "2026-12-12T21:26:22.374Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__9",
@@ -199,14 +212,14 @@
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/loop-wiring-diagram/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Create Loop Wiring Diagram for a specific project To create loop wiring diagram for the plant/set-up under consideration To understand various field instruments To validate the control system satisfies the customer requirements To prepare the loop wiring diagram as per standard To seek approval from the Manager Instrumentation",
-      "downloadedAt": "2026-12-12T16:15:10.018Z"
+      "downloadedAt": "2026-12-12T21:26:23.355Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__10",
       "name": "Develop GA and mimic diagram of a control panel",
       "url": "https://psem2-coep.vlabs.ac.in/exp/ga-mimic-diagram/",
       "extractedTitle": "Develop GA and mimic diagram of a control panel",
-      "aim": "Electrical Engineering Project and System Engineering and Management - II Develop GA and mimic diagram of a control panel Introduction to GA Drawing and Mimic Diagram of a control panel A General Arrangement (GA) drawing is a detailed drawing that shows the layout and arrangement of components, instruments, and equipment on a control panel. It is an essential document used in the design, construction, and operation of industrial control systems. A mimic diagram, on the other hand, is a graphical representation of a plant's layout and process flows, displayed on a control panel or Human-Machine Interface (HMI). It provides a visual representat",
+      "aim": "Electrical Engineering Project and System Engineering and Management - II Develop GA and mimic diagram of a control panel Interpret GA (General Arrangement) drawing mimic diagram of a control panel of the process plant under consideration To study various aspects related to General Arrangement drawing of a control panel To identify locations of panel mounted instruments and control system To comment on the suitability and standard practices followed while developing mimic diagram of a plant To develop a method to suggest modifications if any after commissioning",
       "theory": "Electrical Engineering Project and System Engineering and Management - II Develop GA and mimic diagram of a control panel Introduction to GA Drawing and Mimic Diagram of a control panel A General Arrangement (GA) drawing is a detailed drawing that shows the layout and arrangement of components, instruments, and equipment on a control panel. It is an essential document used in the design, construction, and operation of industrial control systems. A mimic diagram, on the other hand, is a graphical representation of a plant's layout and process flows, displayed on a control panel or Human-Machine Interface (HMI). It provides a visual representation of the plant's operation, allowing operators to quickly identify and respond to process changes and alarms. Creation of GA Drawing and Mimic Diagram The creation of a GA drawing and mimic diagram involves a thorough understanding of the plant's layout, process flows, and control system architecture. The design process typically begins with a review of the plant's Piping and Instrumentation Diagrams (P&IDs), process flow diagrams, and control system documentation. The designer then uses specialized software, such as Computer-Aided Design (CAD) or HMI development tools, to create the GA drawing and mimic diagram. The drawing and diagram must be designed in accordance with international standards and best practices, ensuring clarity, consistency, and accuracy. Standards and Best Practices The development of GA drawings and mimic diagrams must adhere to international standards and best practices. The International Electrotechnical Commission (IEC) and the International Society of Automation (ISA) provide guidelines and standards for",
       "procedure": [
         "Review the project documentation, including the control panel design specifications, instrument specifications, and installation details.",
@@ -223,15 +236,15 @@
         "Include any necessary annotations, such as tag numbers, instrument names, and connection details."
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/ga-mimic-diagram/simulation/index.html",
-      "summary": "Electrical Engineering Project and System Engineering and Management - II Develop GA and mimic diagram of a control panel Introduction to GA Drawing and Mimic Diagram of a control panel A General Arrangement (GA) drawing is a detailed drawing that shows the layout and arrangement of components, instruments, and equipment on a control panel. It is an essential document used in the design, construction, and operation of industrial control systems. A mimic diagram, on the other hand, is a graphical representation of a plant's layout and process flows, displayed on a control panel or Human-Machine Interface (HMI). It provides a visual representat",
-      "downloadedAt": "2026-12-12T16:15:11.803Z"
+      "summary": "Electrical Engineering Project and System Engineering and Management - II Develop GA and mimic diagram of a control panel Interpret GA (General Arrangement) drawing mimic diagram of a control panel of the process plant under consideration To study various aspects related to General Arrangement drawing of a control panel To identify locations of panel mounted instruments and control system To comment on the suitability and standard practices followed while developing mimic diagram of a plant To develop a method to suggest modifications if any after commissioning",
+      "downloadedAt": "2026-12-12T21:26:24.216Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__11",
       "name": "To learn procedure to perform pre-commissioning activities",
       "url": "https://psem2-coep.vlabs.ac.in/exp/precommissioning-procedure/",
       "extractedTitle": "To learn procedure to perform pre-commissioning activities",
-      "aim": "Electrical Engineering Project and System Engineering and Management - II To learn procedure to perform pre-commissioning activities Pre-commissioning is a prior step to make any plant fully functional. The steps involved during pre-commissioning are listed below. Every step and its sequence is very important and in case the engineer in-charge misses any step it will lead to further complication and delay in pre-commissioning. 1. Documentation Review Review of project documents, including: P&IDs (Piping and Instrumentation Diagrams) Process flow diagrams Instrumentation and electrical diagrams Mechanical and piping drawings Vendor documentati",
+      "aim": "Electrical Engineering Project and System Engineering and Management - II To learn procedure to perform pre-commissioning activities To learn and implement procedure for pre-commissioning activities for a plant To list all the documents required for the pre-commissioning of a plant To decide the chronological sequence for these activities To identify the impact of wrong sequence To implement the sample activities and check its efficacy",
       "theory": "Electrical Engineering Project and System Engineering and Management - II To learn procedure to perform pre-commissioning activities Pre-commissioning is a prior step to make any plant fully functional. The steps involved during pre-commissioning are listed below. Every step and its sequence is very important and in case the engineer in-charge misses any step it will lead to further complication and delay in pre-commissioning. 1. Documentation Review Review of project documents, including: P&IDs (Piping and Instrumentation Diagrams) Process flow diagrams Instrumentation and electrical diagrams Mechanical and piping drawings Vendor documentation Operation and maintenance manuals It is always a recommended practice to keep all the documents which are up to date (latest version) for ready reference. It is quite likely that the team need to refer these documents quite frequently. It is assumed that you are spear heading this project since its inception. The experience of many experienced site engineer reveals that the biggest hurdle is faced by site engineers is unavailability or previous versions of the documents available with the team. 2. Site Preparation Ensure site is ready for commissioning, including: Clearing of construction debris Installation of necessary utilities (e.g. power, water, air) Provision of access roads and walkways Installation of safety equipment (e.g. fire extinguishers, first aid kits) Before mobilizing or announcing the pre-commissioning schedule it is essential to check the ground realities. It is expected that the site is ready may not 100% but the clearance for few test set-ups must be ensured. The most important aspect of readiness is",
       "procedure": [
         "Begin the simulation process by clicking the \"Start\" button.",
@@ -243,15 +256,15 @@
         "Click on the \"Download Report\" button to save the results."
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/precommissioning-procedure/simulation/index.html",
-      "summary": "Electrical Engineering Project and System Engineering and Management - II To learn procedure to perform pre-commissioning activities Pre-commissioning is a prior step to make any plant fully functional. The steps involved during pre-commissioning are listed below. Every step and its sequence is very important and in case the engineer in-charge misses any step it will lead to further complication and delay in pre-commissioning. 1. Documentation Review Review of project documents, including: P&IDs (Piping and Instrumentation Diagrams) Process flow diagrams Instrumentation and electrical diagrams Mechanical and piping drawings Vendor documentati",
-      "downloadedAt": "2026-12-12T16:15:11.835Z"
+      "summary": "Electrical Engineering Project and System Engineering and Management - II To learn procedure to perform pre-commissioning activities To learn and implement procedure for pre-commissioning activities for a plant To list all the documents required for the pre-commissioning of a plant To decide the chronological sequence for these activities To identify the impact of wrong sequence To implement the sample activities and check its efficacy",
+      "downloadedAt": "2026-12-12T21:26:23.508Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__12",
       "name": "Develop a fault-finding and maintenance schedule for a process plant",
       "url": "https://psem2-coep.vlabs.ac.in/exp/fault-maintenance-schedule/",
-      "extractedTitle": "Develop a fault-finding and maintenance schedule for a process plant",
-      "aim": "Electrical Engineering Project and System Engineering and Management - II Develop a fault finding and maintenance schedule for a process plant Fault finding and maintenance are critical aspects of ensuring the reliability, efficiency, and safety of process plants. Unplanned downtime, equipment failures, and process disruptions can result in significant losses, damage to equipment, and even pose risks to human life. Therefore, it is essential to develop a comprehensive fault finding and maintenance schedule for process plants to minimize downtime, reduce maintenance costs, and improve overall plant performance. Importance of Fault Finding and ",
+      "extractedTitle": "Develop a fault finding and maintenance schedule for a process plant",
+      "aim": "Electrical Engineering Project and System Engineering and Management - II Develop a fault finding and maintenance schedule for a process plant Develop a fault finding and maintenance schedule for the process plant under consideration To study various methods used for finding faults in the plant To identify faults in a process plant and suggest remedial actions To create a maintenance schedule for a control system deployed in a process plant To create a mechanism to track the efficiency of the maintenance work based on the service Level Agreement (SLA) if any",
       "theory": "Electrical Engineering Project and System Engineering and Management - II Develop a fault finding and maintenance schedule for a process plant Fault finding and maintenance are critical aspects of ensuring the reliability, efficiency, and safety of process plants. Unplanned downtime, equipment failures, and process disruptions can result in significant losses, damage to equipment, and even pose risks to human life. Therefore, it is essential to develop a comprehensive fault finding and maintenance schedule for process plants to minimize downtime, reduce maintenance costs, and improve overall plant performance. Importance of Fault Finding and Maintenance Fault finding and maintenance are crucial for process plants as they help to: Identify and rectify faults before they cause significant damage or downtime Reduce maintenance costs by detecting and addressing issues early Improve plant reliability and availability Enhance safety by preventing accidents and near-misses Optimize process performance and efficiency Extend the lifespan of equipment and reduce replacement costs Methods for Fault Finding Various methods are used for fault finding in process plants, including: Visual inspections and observations Instrumentation and sensor-based monitoring Data analytics and trend analysis Root Cause Analysis (RCA) and Failure Mode and Effects Analysis (FMEA) Predictive maintenance techniques, such as vibration analysis and thermal imaging Operator feedback and reporting Identifying Faults and Suggesting Remedial Actions Identifying faults in a process plant requires a thorough understanding of the plant's layout, process flows, and equipment operation. Common faults in process",
       "procedure": [
         "Begin the simulation process.",
@@ -264,8 +277,8 @@
         "Save the final report."
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/fault-maintenance-schedule/simulation/index.html",
-      "summary": "Electrical Engineering Project and System Engineering and Management - II Develop a fault finding and maintenance schedule for a process plant Fault finding and maintenance are critical aspects of ensuring the reliability, efficiency, and safety of process plants. Unplanned downtime, equipment failures, and process disruptions can result in significant losses, damage to equipment, and even pose risks to human life. Therefore, it is essential to develop a comprehensive fault finding and maintenance schedule for process plants to minimize downtime, reduce maintenance costs, and improve overall plant performance. Importance of Fault Finding and ",
-      "downloadedAt": "2026-12-12T16:15:11.806Z"
+      "summary": "Electrical Engineering Project and System Engineering and Management - II Develop a fault finding and maintenance schedule for a process plant Develop a fault finding and maintenance schedule for the process plant under consideration To study various methods used for finding faults in the plant To identify faults in a process plant and suggest remedial actions To create a maintenance schedule for a control system deployed in a process plant To create a mechanism to track the efficiency of the maintenance work based on the service Level Agreement (SLA) if any",
+      "downloadedAt": "2026-12-12T21:26:22.522Z"
     },
     {
       "id": "ee-project-system-engineering-and-management-ii-new__13",
@@ -286,7 +299,7 @@
       ],
       "simulationUrl": "https://psem2-coep.vlabs.ac.in/exp/event-alarm-diagram/simulation/index.html",
       "summary": "Electrical Engineering Project and System Engineering and Management - II Interpret the event and alarm diagram for smooth running of a plant Interpret the event and alarm diagrams for the smooth running of the process plant under consideration To study various events which can lead to tripping of the plant To List sequence of alarms which will need attention of the operator To create an escalation matrix for event sequence for a process plant To devise a mechanism for the actions to be taken by every role in the process plant",
-      "downloadedAt": "2026-12-12T16:15:11.710Z"
+      "downloadedAt": "2026-12-12T21:26:22.550Z"
     }
   ]
 }

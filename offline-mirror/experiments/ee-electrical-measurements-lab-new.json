@@ -15,7 +15,7 @@
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/measuring-instruments/simulation/index.html",
       "summary": "Electrical Engineering Electrical Measurements Familiarization with Measuring Instruments. To Familiarize With Measuring Instruments.",
-      "downloadedAt": "2026-12-12T16:15:04.687Z"
+      "downloadedAt": "2026-12-12T21:26:19.079Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__2",
@@ -29,23 +29,33 @@
         "M 2 of MCB - Main 2"
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/wheatstone-bridge/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Wheatstone Bridge (With Kit)",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/wheatstone-bridge/simulation/wheatstone%20kit.html"
+        },
+        {
+          "title": "Wheatstone Bridge (With Circuit)",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/wheatstone-bridge/simulation/Wheatstone%20Circuit/wheatstone.html"
+        }
+      ],
       "summary": "Electrical Engineering Electrical Measurements Measurement of unknown resistance by Wheatstone’s Bridge. To Study and perform an experiment to measure the unknown resistance by Wheatstone’s Bridge",
-      "downloadedAt": "2026-12-12T16:15:04.441Z"
+      "downloadedAt": "2026-12-12T21:18:00.599Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__3",
       "name": "Measurement of low resistance by Kelvin's double bridge",
       "url": "https://elms-iitr.vlabs.ac.in/exp/kelvin-sdouble-bridge/",
-      "extractedTitle": "Measurement of low resistance by Kelvin's double bridge",
-      "aim": "Electrical Engineering Electrical Measurements Measurement of low resistance by Kelvin’s Double Bridge. Introduction A kelvin bridge or kelvin double bridge is a modified version of the Wheatstone bridge, which can measure resistance values in the range between 1 to 0.00001 ohms with high accuracy. It is named because it uses another set of ratio arms and a galvanometer to measure the unknown resistance value. The basic operation of the Kelvin double bridge can be understood from the basic construction and operation of the kelvin bridge. Principle of Kelvin Bridge A Wheatstone bridge is used to measure resistance equal to or greater than 1 oh",
+      "extractedTitle": "Measurement of low resistance by Kelvin’s Double Bridge.",
+      "aim": "Electrical Engineering Electrical Measurements Measurement of low resistance by Kelvin’s Double Bridge. The Aim of this experiment is to measurement of low resistance by Kelvin’s Double Bridge",
       "theory": "Electrical Engineering Electrical Measurements Measurement of low resistance by Kelvin’s Double Bridge. Introduction A kelvin bridge or kelvin double bridge is a modified version of the Wheatstone bridge, which can measure resistance values in the range between 1 to 0.00001 ohms with high accuracy. It is named because it uses another set of ratio arms and a galvanometer to measure the unknown resistance value. The basic operation of the Kelvin double bridge can be understood from the basic construction and operation of the kelvin bridge. Principle of Kelvin Bridge A Wheatstone bridge is used to measure resistance equal to or greater than 1 ohm, but if we want to measure the resistance below 1 ohm, it becomes difficult because the leads which are connected to the galvanometer adds up the resistance of the device along with the resistance of leads leading to variation in the measurement of the actual value of resistance. Hence, In order to overcome this problem, we can use a modified bridge called kelvin bridge. Derivation for Finding Unknown Resistance Value The Kelvin bridge is of resistance “r” which connects “R” ( unknown resistor ) to standard resistor “S”. The resistance value can be viewed in the galvanometer (from “m to n”). If the pointer in the galvanometer shows at “m”. It means, the resistance value is less and if the pointer shows at “n” means the resistance value is high. Hence rather by connecting galvanometer to “ m and n “ we choose another intermediate point “d” in kelvin bridge as shown in Fig. 1 Fig. 1 Kelvin Bridge The value of resistance can be calculated as follows: $$\\frac{r_1}{r_2} = \\frac{P}{Q}……(1)$$ $$R + r_1 = \\frac{P}{Q} * (S+r_2)$$",
       "procedure": [
         "STEP 1 : Make connections as per the instructions given below:",
         "NOTE: If wire is wrongly connected, Click on node number to detach the wire."
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/kelvin-sdouble-bridge/simulation/index.html",
-      "summary": "Electrical Engineering Electrical Measurements Measurement of low resistance by Kelvin’s Double Bridge. Introduction A kelvin bridge or kelvin double bridge is a modified version of the Wheatstone bridge, which can measure resistance values in the range between 1 to 0.00001 ohms with high accuracy. It is named because it uses another set of ratio arms and a galvanometer to measure the unknown resistance value. The basic operation of the Kelvin double bridge can be understood from the basic construction and operation of the kelvin bridge. Principle of Kelvin Bridge A Wheatstone bridge is used to measure resistance equal to or greater than 1 oh",
-      "downloadedAt": "2026-12-12T16:15:06.671Z"
+      "summary": "Electrical Engineering Electrical Measurements Measurement of low resistance by Kelvin’s Double Bridge. The Aim of this experiment is to measurement of low resistance by Kelvin’s Double Bridge",
+      "downloadedAt": "2026-12-12T21:26:18.636Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__4",
@@ -63,8 +73,18 @@
         "X 2 - S 2 of Capacitor"
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/schering-bridge/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Schering Bridge (With Kit)",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/schering-bridge/simulation/Schering.html"
+        },
+        {
+          "title": "Schering Bridge (With Circuit)",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/schering-bridge/simulation/Schering%20Bridge/Schering_bridge.html"
+        }
+      ],
       "summary": "Electrical Engineering Electrical Measurements Measurement of Capacitance by Schering Bridge. To Determine the Capacitance of an unknown Capacitor by Schering Bridge",
-      "downloadedAt": "2026-12-12T16:15:05.071Z"
+      "downloadedAt": "2026-12-12T21:17:59.459Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__5",
@@ -81,9 +101,9 @@
         "COM - D of Circuit Diagram",
         "L 1 - Coil of Circuit Diagram"
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/andersons-bridge/simulation/index.html",
       "summary": "Electrical Engineering Electrical Measurements Measurement of unknown inductance using Anderson’s Bridge. To measure the value of unknown inductance with the help of Anderson’s Bridge",
-      "downloadedAt": "2026-12-12T16:15:06.425Z"
+      "downloadedAt": "2026-12-12T21:26:21.503Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__6",
@@ -101,8 +121,18 @@
         "L - D of Circuit Diagram"
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/maxwells-bridge/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Maxwell Bridge (With Kit)",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/maxwells-bridge/simulation/maxwell.html"
+        },
+        {
+          "title": "Maxwell Bridge (With Circuit)",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/maxwells-bridge/simulation/Maxwell%20Bridge/b_maxwell.html"
+        }
+      ],
       "summary": "Electrical Engineering Electrical Measurements Measurement of unknown inductance using a Maxwell’s Bridge. Measurement of unknown inductance using a Maxwell’s Bridge",
-      "downloadedAt": "2026-12-12T16:15:04.790Z"
+      "downloadedAt": "2026-12-12T21:18:00.711Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__7",
@@ -124,8 +154,18 @@
         "NOTE : If wire is wrongly connected, Click on node number to detach the wire."
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/three-phase-power/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Balanced Load",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/three-phase-power/simulation/balanced.html"
+        },
+        {
+          "title": "Unbalanced Load",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/three-phase-power/simulation/unbalanced.html"
+        }
+      ],
       "summary": "Electrical Engineering Electrical Measurements Three Phase Power Measurement Using Two Wattmeter Method. * To demonstrate the line and phase relations in 3-phase balanced and unbalanced networks * To study and demonstrate the two wattmeter method of measuring the power in 3-phase balanced and unbalanced networks",
-      "downloadedAt": "2026-12-12T16:15:04.707Z"
+      "downloadedAt": "2026-12-12T21:17:59.365Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__8",
@@ -143,7 +183,7 @@
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/energy-meter/simulation/index.html",
       "summary": "Electrical Engineering Electrical Measurements Calibration and Testing of Single Phase Energy Meter. * Understanding the use of Energy-meter * In depth knowledge on Energy metering * Understanding the calculation of Energy meter error in three types of loading conditions",
-      "downloadedAt": "2026-12-12T16:15:04.966Z"
+      "downloadedAt": "2026-12-12T21:26:21.558Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__9",
@@ -165,8 +205,14 @@
         "NOTE : If combination is wrong then select another combination."
       ],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/weins-bridge/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Wein Series Bridge",
+          "url": "https://elms-iitr.vlabs.ac.in/exp/weins-bridge/simulation/wein_series.html"
+        }
+      ],
       "summary": "Electrical Engineering Electrical Measurements Measurement of Unknown Capacitance and Resistance Using Wein's Bridge. The Aim of this experiment is to measure Unknown Capacitance and Resistance Using Wein Bridge",
-      "downloadedAt": "2026-12-12T16:15:04.418Z"
+      "downloadedAt": "2026-12-12T21:19:51.518Z"
     },
     {
       "id": "ee-electrical-measurements-lab-new__10",
@@ -175,17 +221,10 @@
       "extractedTitle": "Measurement of High Resistance using the Loss of Charge Method.",
       "aim": "Electrical Engineering Electrical Measurements Measurement of High Resistance using the Loss of Charge Method. The aim of this experiment is to measure High Resistance using the Loss of Charge Method",
       "theory": "Electrical Engineering Electrical Measurements Measurement of High Resistance using the Loss of Charge Method. Introduction The Loss of Charge Method is used to measure resistance greater than 100KΩ or 0.1MΩ. The drawback of the Wheatstone bridge is that it cannot be used to measure the high value of resistance of the order of 1MΩ because of the reduction in the sensitivity to unbalance caused by the high resistance values. Also, the high resistance measurements are inaccurate due to leakage over the insulation of the bridge arms. Fig. 1 Loss of Charge Method Hence, In order to avoid the above problems while doing high resistance measurement the following methods are used: Loss of Charge Method Direct Deflection Method Megohm bridge Method The basic idea is based on the charging and discharging of a known value capacitor. The figure 1 above shows the circuit connections for the loss of charge method. Where, R is the unknown resistance to be measured, C is a known value capacitor placed across R, V is a voltmeter to measure the voltage across the parallel combination of R and C. The circuit is driven by a battery having a voltage(V). S1 and S2 are the switches used for charging and discharging the capacitor. It is assumed that the internal resistance of the voltmeter and leakage resistance of the capacitor is infinite. The sequence of operation can be explained as follows: When Switch S1 Closed and S2 Open: With switch S1 closed and S2 open, the capacitor charges to a particular voltage. The voltage across C is measured by the voltmeter V and is noted down. When Switch S1 Open and S2 Closed: With switch S1 open and S2 closed, the battery is disconnected and the unknown",
-      "procedure": [
-        "STEP 1 : Make Connections as per the instructions given below:",
-        "1. P 1 of Power supply - P 3 of Circuit Diagram",
-        "2. P 2 of Power supply - P 4 of Circuit Diagram",
-        "3. M 1 of Multimeter - M 3 of Circuit Diagram",
-        "4. M 2 of Multimeter - M 4 of Circuit Diagram",
-        "NOTE : If wire is wrongly connected, Click on node number to detach the wire."
-      ],
+      "procedure": [],
       "simulationUrl": "https://elms-iitr.vlabs.ac.in/exp/loss-of-charge-method/simulation/index.html",
       "summary": "Electrical Engineering Electrical Measurements Measurement of High Resistance using the Loss of Charge Method. The aim of this experiment is to measure High Resistance using the Loss of Charge Method",
-      "downloadedAt": "2026-12-12T16:15:04.443Z"
+      "downloadedAt": "2026-12-12T21:26:21.687Z"
     }
   ]
 }

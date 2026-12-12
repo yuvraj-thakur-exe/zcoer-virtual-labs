@@ -20,9 +20,12 @@ const MIRROR_INDEX = path.join(ROOT, 'offline-mirror', 'manifest.json');
 
 const IITB_URLS = [
   ['https://iitb.vlabs.co.in/index.html', 'index.html'],
+  ['https://iitb.vlabs.co.in/beta_labs.html', 'beta_labs.html'],
   ['https://iitb.vlabs.co.in/discipline.html', 'discipline.html'],
   ['https://iitb.vlabs.co.in/excel_to_json.json', 'excel_to_json.json'],
+  ['https://iitb.vlabs.co.in/excel_to_json_beta.json', 'excel_to_json_beta.json'],
   ['https://iitb.vlabs.co.in/assets/js/main_ts/discipline.js', 'assets/js/main_ts/discipline.js'],
+  ['https://iitb.vlabs.co.in/assets/js/main_ts/beta_discipline.js', 'assets/js/main_ts/beta_discipline.js'],
   ['https://iitb.vlabs.co.in/assets/js/main_ts/script.js', 'assets/js/main_ts/script.js'],
   ['https://iitb.vlabs.co.in/assets/js/header_ts/header.js', 'assets/js/header_ts/header.js'],
   ['https://iitb.vlabs.co.in/assets/js/footer_ts/footer.js', 'assets/js/footer_ts/footer.js'],
@@ -31,6 +34,14 @@ const IITB_URLS = [
   ['https://iitb.vlabs.co.in/assets/css/custom_css/header.css', 'assets/css/custom_css/header.css'],
   ['https://iitb.vlabs.co.in/assets/css/custom_css/footer.css', 'assets/css/custom_css/footer.css'],
   ['https://iitb.vlabs.co.in/assets/css/template_css/styles.css', 'assets/css/template_css/styles.css']
+];
+
+const IITB_BINARY_ASSETS = [
+  ['https://iitb.vlabs.co.in/assets/images/header_img/vlabs-favicon.jpg', 'assets/images/header_img/vlabs-favicon.jpg'],
+  ['https://iitb.vlabs.co.in/assets/images/header_img/IITB_OP-logo.png', 'assets/images/header_img/IITB_OP-logo.png'],
+  ['https://iitb.vlabs.co.in/assets/images/header_img/vlabs-logo2.png', 'assets/images/header_img/vlabs-logo2.png'],
+  ['https://iitb.vlabs.co.in/assets/images/main_img/home-img.jpeg', 'assets/images/main_img/home-img.jpeg'],
+  ['https://iitb.vlabs.co.in/assets/images/main_img/map-screenshot.png', 'assets/images/main_img/map-screenshot.png']
 ];
 
 const IITB_DISCIPLINES = [
@@ -74,20 +85,44 @@ function cleanHtmlText(html) {
   return paras.join(' ').slice(0, 950).trim();
 }
 
-async function fetchTextSafe(url, timeoutMs = 4500) {
+const DEAD_ORIGINS = new Set();
+
+async function fetchTextSafe(url, timeoutMs = 3800, retries = 0) {
+  let origin = '';
+  try { origin = new URL(url).origin; } catch {}
+  if (origin && DEAD_ORIGINS.has(origin)) {
+    throw new Error('Cached unreachable host');
+  }
   const tryUrl = async (u) => {
     const res = await fetch(u, { signal: AbortSignal.timeout(timeoutMs), redirect: 'follow' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.text();
   };
-  try {
-    return await tryUrl(url);
-  } catch (e) {
-    if (url.startsWith('http://')) {
-      return await tryUrl('https://' + url.slice(7));
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await tryUrl(url);
+    } catch (e) {
+      lastErr = e;
+      if (url.startsWith('http://')) {
+        try {
+          return await tryUrl('https://' + url.slice(7));
+        } catch (e2) {
+          lastErr = e2;
+        }
+      }
     }
-    throw e;
   }
+  if (origin && lastErr && !/HTTP \d{3}/.test(String(lastErr.message || ''))) {
+    DEAD_ORIGINS.add(origin);
+  }
+  throw lastErr;
+}
+
+async function fetchBufferSafe(url, timeoutMs = 8000) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), redirect: 'follow' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
 }
 
 function isValidExpUrl(u) {
@@ -268,16 +303,69 @@ function extractSimIframeUrl(simHtml, simPageUrl) {
   return '';
 }
 
+function extractSubSimulations(html, pageUrl) {
+  if (!html || looksLike404Html(html)) return [];
+  const cleanHtml = String(html).replace(/<!--[\s\S]*?-->/g, ' ');
+  const results = [];
+  const seenUrls = new Set();
+  const addItem = (title, rawHref) => {
+    const abs = resolveAbsUrl(rawHref, pageUrl);
+    if (!abs) return;
+    if (/googletagmanager|google-analytics|youtube\.com|youtu\.be|vlab\.co\.in/i.test(abs)) return;
+    if (/\/(index|aim|theory|procedure|pretest|posttest|references?|feedback|contributors)\.html?$/i.test(abs)) return;
+    const norm = normalizeExpUrl(abs);
+    if (seenUrls.has(norm)) return;
+    seenUrls.add(norm);
+    const cleanTitle = decodeBasicEntities(String(title || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (!cleanTitle || NAV_NOISE_RE.test(cleanTitle)) return;
+    results.push({ title: cleanTitle.slice(0, 140), url: abs });
+  };
+
+  // Match elements whose opening tag actually contains onclick="..." (prevents outer wrapper <div> from swallowing children)
+  const tagWithAttrRe = /<(li|button|a|span|div)\b([^>]*\bonclick\s*=[^>]*)>([\s\S]*?)<\/\1>/gi;
+  let m;
+  while ((m = tagWithAttrRe.exec(cleanHtml)) !== null) {
+    const attrs = m[2];
+    const onclickMatch = attrs.match(/\bonclick\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (onclickMatch) {
+      const handler = onclickMatch[1] || onclickMatch[2] || '';
+      const openMatch = handler.match(/window\.open\s*\(\s*['"]([^'"]+)['"]/i);
+      if (openMatch) addItem(m[3], openMatch[1]);
+    }
+  }
+  // Also match <input type="button" value="..." onclick="window.open(...)">
+  const inputOpenRe = /<input\b([^>]*)>/gi;
+  while ((m = inputOpenRe.exec(cleanHtml)) !== null) {
+    const attrs = m[1];
+    const onclickMatch = attrs.match(/\bonclick\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (!onclickMatch) continue;
+    const handler = onclickMatch[1] || onclickMatch[2] || '';
+    const openMatch = handler.match(/window\.open\s*\(\s*['"]([^'"]+)['"]/i);
+    const valMatch = attrs.match(/\bvalue\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (openMatch && valMatch) addItem(valMatch[1] || valMatch[2], openMatch[1]);
+  }
+  // Also match sub-menu anchors inside dedicated /simulation/ hub pages
+  if (/\/simulation(\/|\/index\.html?)?$/i.test(pageUrl)) {
+    const subAnchorRe = /<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    while ((m = subAnchorRe.exec(cleanHtml)) !== null) {
+      if (/\.(html?|php)$/i.test(m[1].split('?')[0])) {
+        addItem(m[2], m[1]);
+      }
+    }
+  }
+  return results.slice(0, 24);
+}
+
 async function fetchExperimentEntry(ex) {
   const url = String(ex.url || '').trim();
   if (!isValidExpUrl(url)) return null;
 
-  let html = await fetchTextSafe(url, 2200).catch(() => '');
+  let html = await fetchTextSafe(url, 3800, 0).catch(() => '');
   const baseExp = url.replace(/\/(index|aim)\.html?$/i, '').replace(/\/+$/, '');
   let aimText = extractRichText(html, 900) || cleanHtmlText(html);
 
   if (aimText.length < 45) {
-    const aimHtml = await fetchTextSafe(`${baseExp}/aim.html`, 1800).catch(() => '');
+    const aimHtml = await fetchTextSafe(`${baseExp}/aim.html`, 3200, 0).catch(() => '');
     if (aimHtml && !looksLike404Html(aimHtml)) {
       const altAim = extractRichText(aimHtml, 900) || cleanHtmlText(aimHtml);
       if (altAim.length > aimText.length) aimText = altAim;
@@ -291,9 +379,9 @@ async function fetchExperimentEntry(ex) {
   const simPageUrl = discovered.simulation || `${baseExp}/simulation.html`;
 
   const [theoryRes, procRes, simRes] = await Promise.allSettled([
-    fetchTextSafe(theoryUrl, 2000).catch(() => ''),
-    fetchTextSafe(procUrl, 2000).catch(() => ''),
-    fetchTextSafe(simPageUrl, 2200).catch(() => '')
+    fetchTextSafe(theoryUrl, 3400, 0).catch(() => ''),
+    fetchTextSafe(procUrl, 3400, 0).catch(() => ''),
+    fetchTextSafe(simPageUrl, 3800, 0).catch(() => '')
   ]);
 
   const theoryHtml = theoryRes.status === 'fulfilled' ? theoryRes.value : '';
@@ -305,18 +393,34 @@ async function fetchExperimentEntry(ex) {
   if (!simulationUrl && discovered.simulation && discovered.simulation !== `${baseExp}/simulation.html`) {
     simulationUrl = discovered.simulation;
   }
-  if (!simulationUrl && !discovered.simulation) {
-    const simAltUrl = `${baseExp}/simulation/index.html`;
-    const simAltHtml = await fetchTextSafe(simAltUrl, 1800).catch(() => '');
-    if (simAltHtml && !looksLike404Html(simAltHtml) && simAltHtml.length > 350) {
-      simulationUrl = simAltUrl;
+  let subSimulations = extractSubSimulations(simHtml, effectiveSimPageUrl);
+
+  // If simulationUrl points to a child page (like .../simulation/index.html), inspect it for nested sub-topics
+  if (simulationUrl && normalizeExpUrl(simulationUrl) !== normalizeExpUrl(effectiveSimPageUrl)) {
+    const childHtml = await fetchTextSafe(simulationUrl, 3600, 0).catch(() => '');
+    if (childHtml && !looksLike404Html(childHtml)) {
+      const nestedSubs = extractSubSimulations(childHtml, simulationUrl);
+      if (nestedSubs.length > subSimulations.length) subSimulations = nestedSubs;
+    }
+  }
+
+  if (!simulationUrl) {
+    const altResults = await Promise.all([`${baseExp}/simulation/index.html`, `${baseExp}/simulator.html`, `${baseExp}/sim/index.html`]
+      .map(async (candidate) => ({ candidate, html: await fetchTextSafe(candidate, 3000, 0).catch(() => '') })));
+    for (const r of altResults) {
+      if (r.html && !looksLike404Html(r.html) && r.html.length > 260) {
+        simulationUrl = extractSimIframeUrl(r.html, r.candidate) || r.candidate;
+        const altSubs = extractSubSimulations(r.html, r.candidate);
+        if (altSubs.length > subSimulations.length) subSimulations = altSubs;
+        break;
+      }
     }
   }
 
   const theoryText = extractRichText(theoryHtml, 1700);
   const procedureSteps = extractProcedureSteps(procHtml);
 
-  if (!html && !aimText && !theoryText && !procedureSteps.length && !simulationUrl) return null;
+  if (!html && !aimText && !theoryText && !procedureSteps.length && !simulationUrl && !subSimulations.length) return null;
   const extractedTitle = extractPageTitle(html);
   const summary = (aimText || theoryText || cleanHtmlText(html)).slice(0, 650);
 
@@ -329,6 +433,7 @@ async function fetchExperimentEntry(ex) {
     theory: theoryText,
     procedure: procedureSteps,
     simulationUrl: simulationUrl || '',
+    subSimulations: subSimulations.length ? subSimulations : undefined,
     summary,
     downloadedAt: new Date().toISOString()
   };
@@ -414,7 +519,21 @@ async function main() {
       console.warn(`  [skip] discipline ${qVal}: ${e.message}`);
     }
   }
+  for (const [url, relPath] of IITB_BINARY_ASSETS) {
+    try {
+      const buf = await fetchBufferSafe(url, 8000);
+      const outPath = path.join(MIRROR_IITB, relPath);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, buf);
+      iitbSaved++;
+    } catch (e) {
+      console.warn(`  [skip] binary ${url}: ${e.message}`);
+    }
+  }
   console.log(`[OK] Saved ${iitbSaved} IITB portal pages/assets to offline-mirror/iitb/.`);
+
+  const recoverOnly = process.argv.includes('--recover') || process.argv.includes('--hubs');
+  const hubsOnly = process.argv.includes('--hubs');
 
   // Load 306 labs catalog
   const sandbox = { window: {} };
@@ -437,20 +556,28 @@ async function main() {
       const idx = cursor++;
       const lab = allLabs[idx];
       try {
+        const prevFile = path.join(MIRROR_LABS, `${lab.id}.json`);
+        if (recoverOnly && fs.existsSync(prevFile)) {
+          const old = JSON.parse(fs.readFileSync(prevFile, 'utf8'));
+          if (old && old.introduction && old.objective) {
+            detailsMap[lab.id] = { intro: old.introduction, objective: old.objective };
+            okCount++;
+            if ((idx + 1) % 60 === 0 || idx + 1 === allLabs.length) {
+              console.log(`  Progress: ${idx + 1}/${allLabs.length} labs checked (${okCount} downloaded/cached, ${failCount} unreachable)`);
+            }
+            continue;
+          }
+        }
         const snap = await fetchLabBundle(lab);
         if (snap) {
           detailsMap[lab.id] = { intro: snap.introduction, objective: snap.objective };
           okCount++;
+        } else if (fs.existsSync(prevFile)) {
+          const old = JSON.parse(fs.readFileSync(prevFile, 'utf8'));
+          detailsMap[lab.id] = { intro: old.introduction, objective: old.objective };
+          okCount++;
         } else {
-          // Load previously mirrored file if offline/unreachable right now
-          const prevFile = path.join(MIRROR_LABS, `${lab.id}.json`);
-          if (fs.existsSync(prevFile)) {
-            const old = JSON.parse(fs.readFileSync(prevFile, 'utf8'));
-            detailsMap[lab.id] = { intro: old.introduction, objective: old.objective };
-            okCount++;
-          } else {
-            failCount++;
-          }
+          failCount++;
         }
       } catch (_) {
         failCount++;
@@ -509,15 +636,25 @@ async function main() {
       const idx = expCursor++;
       const t = uniqueTasks[idx];
       try {
-        const entry = await fetchExperimentEntry(t.ex);
-        if (entry) {
-          fetchedByNorm.set(t.norm, entry);
-          expOk++;
-        } else if (cachedByNormUrl.has(t.norm)) {
-          fetchedByNorm.set(t.norm, cachedByNormUrl.get(t.norm));
+        const cached = cachedByNormUrl.get(t.norm);
+        const isSimHub = cached && cached.simulationUrl && (/\/simulation(\/|\/index\.html?)?$/i.test(cached.simulationUrl) || /iitkgp\.vlabs\.ac\.in/i.test(t.norm));
+        const shouldSkip = hubsOnly
+          ? !(cached && isSimHub && !Array.isArray(cached.subSimulations))
+          : (recoverOnly && cached && cached.simulationUrl && (!isSimHub || Array.isArray(cached.subSimulations)));
+        if (shouldSkip) {
+          fetchedByNorm.set(t.norm, cached);
           expOk++;
         } else {
-          expFail++;
+          const entry = await fetchExperimentEntry(t.ex);
+          if (entry) {
+            fetchedByNorm.set(t.norm, entry);
+            expOk++;
+          } else if (cached) {
+            fetchedByNorm.set(t.norm, cached);
+            expOk++;
+          } else {
+            expFail++;
+          }
         }
       } catch (_) {
         if (cachedByNormUrl.has(t.norm)) {
@@ -552,14 +689,16 @@ async function main() {
           theory: hit.theory || '',
           procedure: Array.isArray(hit.procedure) ? hit.procedure : [],
           simulationUrl: hit.simulationUrl || '',
+          subSimulations: Array.isArray(hit.subSimulations) && hit.subSimulations.length ? hit.subSimulations : undefined,
           summary: hit.summary,
           downloadedAt: hit.downloadedAt
         });
-        if (((hit.summary && hit.summary.length >= 30) || hit.simulationUrl) && !expDetailsMap[norm]) {
+        if (((hit.summary && hit.summary.length >= 30) || hit.simulationUrl || (hit.subSimulations && hit.subSimulations.length)) && !expDetailsMap[norm]) {
           expDetailsMap[norm] = {
             title: hit.extractedTitle && hit.extractedTitle !== ex.name ? hit.extractedTitle : '',
             summary: (hit.aim || hit.summary || '').slice(0, 210),
-            simUrl: hit.simulationUrl || ''
+            simUrl: hit.simulationUrl || '',
+            subSims: Array.isArray(hit.subSimulations) && hit.subSimulations.length ? hit.subSimulations : undefined
           };
         }
       }

@@ -59,6 +59,7 @@
             <option value="13.5px" selected>Font 13.5px</option>
             <option value="15px">Font 15px</option>
           </select>
+          <button id="cmpShortcutsBtn" type="button" class="btn btn-secondary btn-sm">Shortcuts</button>
           <button id="cmpClearCodeBtn" type="button" class="btn btn-secondary btn-sm">Clear Editor</button>
           <button id="cmpDownloadBtn" type="button" class="btn btn-secondary btn-sm">Download File</button>
           <button id="cmpRunBtn" type="button" class="btn btn-primary btn-sm">Run Code (Ctrl+Enter)</button>
@@ -74,6 +75,10 @@
           <div class="cmp-editor-wrap">
             <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
             <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Write your program here and click Run Code (Ctrl+Enter)..." aria-label="Source code editor"></textarea>
+          </div>
+          <div id="cmpEditorStatus" class="cmp-editor-footer">
+            <span id="cmpCursorPos">Ln 1, Col 1</span>
+            <span>Spaces: 2 | UTF-8 | <kbd class="cmp-kbd">Ctrl+/</kbd> Comment | <kbd class="cmp-kbd">Alt+Up/Dn</kbd> Move | <kbd class="cmp-kbd">Ctrl+`</kbd> Terminal</span>
           </div>
         </section>
 
@@ -95,14 +100,18 @@
 
           <div class="cmp-pane" style="flex:1;">
             <div class="cmp-pane-head">
-              <span class="cmp-pane-title" id="cmpOutHeading">Console Output</span>
+              <span class="cmp-pane-title" id="cmpOutHeading">Integrated Terminal</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button id="cmpCopyOutBtn" type="button" class="btn btn-ghost btn-sm">Copy</button>
                 <button id="cmpClearOutBtn" type="button" class="btn btn-ghost btn-sm">Clear</button>
               </div>
             </div>
             <iframe id="cmpWebFrame" class="cmp-web-frame" sandbox="allow-scripts" title="Live HTML CSS JS Preview" style="display:none;"></iframe>
-            <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite">Click "Run Code" or press Ctrl+Enter to execute without local installation.</div>
+            <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite">ZCOER Virtual Terminal ready. Type 'help', 'run', 'gcc', 'python', or 'node', or press Ctrl+Enter in editor.</div>
+            <div class="cmp-term-prompt-row">
+              <span class="cmp-term-prompt">student@zcoer-lab:~$</span>
+              <input id="cmpTermInput" type="text" class="cmp-term-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter command (help, run, gcc, python, node, ls, clear)..." aria-label="Integrated terminal command input" />
+            </div>
           </div>
         </section>
       </div>
@@ -113,6 +122,32 @@
           <select id="cmpReportExpSelect" class="select" style="width:auto; min-width:220px; max-width:100%;" aria-label="Target experiment for report attachment"></select>
         </div>
         <button id="cmpAttachReportBtn" type="button" class="btn btn-success btn-sm">Log Run to Experiment Observations</button>
+      </div>
+    </div>
+
+    <div id="cmpShortcutsModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpShortcutsTitle">
+      <div class="cmp-shortcuts-dialog">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <h2 id="cmpShortcutsTitle" style="font-size:17px; font-weight:700;">VS Code Editor Shortcuts</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Standard IDE keybindings active inside the ZCOER Virtual Compiler and Integrated Terminal.</p>
+          </div>
+          <button id="cmpShortcutsCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <div class="cmp-shortcuts-grid">
+          <div class="cmp-shortcut-row"><span>Run Active Program</span><span><kbd class="cmp-kbd">Ctrl+Enter</kbd> / <kbd class="cmp-kbd">F5</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Toggle Line Comment</span><kbd class="cmp-kbd">Ctrl + /</kbd></div>
+          <div class="cmp-shortcut-row"><span>Move Line Up / Down</span><kbd class="cmp-kbd">Alt + Up / Down</kbd></div>
+          <div class="cmp-shortcut-row"><span>Copy Line Up / Down</span><kbd class="cmp-kbd">Shift + Alt + Up / Down</kbd></div>
+          <div class="cmp-shortcut-row"><span>Delete Line</span><kbd class="cmp-kbd">Ctrl + Shift + K</kbd></div>
+          <div class="cmp-shortcut-row"><span>Select Word / Next Match</span><kbd class="cmp-kbd">Ctrl + D</kbd></div>
+          <div class="cmp-shortcut-row"><span>Select Current Line</span><kbd class="cmp-kbd">Ctrl + L</kbd></div>
+          <div class="cmp-shortcut-row"><span>Format / Auto-Indent Document</span><kbd class="cmp-kbd">Alt + Shift + F</kbd></div>
+          <div class="cmp-shortcut-row"><span>Indent / Outdent Line</span><span><kbd class="cmp-kbd">Tab</kbd> / <kbd class="cmp-kbd">Ctrl+]</kbd> / <kbd class="cmp-kbd">Ctrl+[</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Save Draft &amp; Download File</span><kbd class="cmp-kbd">Ctrl + S</kbd></div>
+          <div class="cmp-shortcut-row"><span>Focus Terminal / Editor</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Auto-Close Brackets &amp; Quotes</span><kbd class="cmp-kbd">() [] {} "" ''</kbd></div>
+        </div>
       </div>
     </div>
   </main>

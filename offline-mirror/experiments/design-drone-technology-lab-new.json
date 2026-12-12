@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/assembling-electrical-components/simulation/index.html",
       "summary": "Design Engineering Drone Technology Assembling of Electrical Components of Drone Assembling of Electrical Components of Drone",
-      "downloadedAt": "2026-12-12T07:57:30.701Z"
+      "downloadedAt": "2026-12-12T21:26:59.902Z"
     },
     {
       "id": "design-drone-technology-lab-new__2",
@@ -38,19 +38,19 @@
       "procedure": [],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/assembling-software-based-components/simulation/index.html",
       "summary": "Design Engineering Drone Technology Assembling of Software-Based Components of a Drone This section explains the process of assembling the software-based components required for drone operation.",
-      "downloadedAt": "2026-12-12T07:57:31.465Z"
+      "downloadedAt": "2026-12-12T21:27:00.086Z"
     },
     {
       "id": "design-drone-technology-lab-new__3",
       "name": "Drone’s Software Download, Installation and Calibration",
       "url": "https://drone-iitd.vlabs.ac.in/exp/software-download-installation-calibration/",
       "extractedTitle": "Drone’s Software Download, Installation and Calibration",
-      "aim": "Design Engineering Drone Technology Drone’s Software Download, Installation and Calibration Before piloting your drone outside for the first time, you must calibrate the drone’s compass. Calibration is also needed if your drone has been flying inconsistently or not flying like it usually does. Many experts believe that a drone needs calibrating each time that it operates, especially if it will be flying in a new location. WHEN TO CALIBRATE YOUR DRONE Knowing when to calibrate your drone will make a massive difference in performance. Here are a few tips that can help you determine if your drone needs calibrating. It is the drone’s first flight",
+      "aim": "Design Engineering Drone Technology Drone’s Software Download, Installation and Calibration Drone's Software Download, Installation & Callibration.",
       "theory": "Design Engineering Drone Technology Drone’s Software Download, Installation and Calibration Before piloting your drone outside for the first time, you must calibrate the drone’s compass. Calibration is also needed if your drone has been flying inconsistently or not flying like it usually does. Many experts believe that a drone needs calibrating each time that it operates, especially if it will be flying in a new location. WHEN TO CALIBRATE YOUR DRONE Knowing when to calibrate your drone will make a massive difference in performance. Here are a few tips that can help you determine if your drone needs calibrating. It is the drone’s first flight. It has been more than a month since you have flown your drone. The compass displays interference warnings after changing the location Your flying location is more than six miles from the last flight location There are irregularities, the drone is not flying straight, or after any crash THINGS THAT YOU WILL NEED TO CALIBRATE YOUR DRONE Calibrating your drone is quite simple. However, there are certain things you will need for a successful calibration. A wide-open area for a good line of sight A fully charged battery. Batteries for your remote control. A cold climate is preferred to prevent overheating. A device such as your tablet or phone for programming. The drone should never be hot when calibrating. The aircraft needs to be shut off for at least ten minutes after it has been running. Make sure you have a level surface. Prep the drone by removing the propellers, removing the gimble guard, and turning on naza-m v2 and the remote, depending on the brand. There are two types of calibration, IMU calibration, and Compass Calibration.",
       "procedure": [],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/software-download-installation-calibration/simulation/index.html",
-      "summary": "Design Engineering Drone Technology Drone’s Software Download, Installation and Calibration Before piloting your drone outside for the first time, you must calibrate the drone’s compass. Calibration is also needed if your drone has been flying inconsistently or not flying like it usually does. Many experts believe that a drone needs calibrating each time that it operates, especially if it will be flying in a new location. WHEN TO CALIBRATE YOUR DRONE Knowing when to calibrate your drone will make a massive difference in performance. Here are a few tips that can help you determine if your drone needs calibrating. It is the drone’s first flight",
-      "downloadedAt": "2026-12-12T07:57:32.941Z"
+      "summary": "Design Engineering Drone Technology Drone’s Software Download, Installation and Calibration Drone's Software Download, Installation & Callibration.",
+      "downloadedAt": "2026-12-12T21:26:58.289Z"
     },
     {
       "id": "design-drone-technology-lab-new__4",
@@ -62,7 +62,7 @@
       "procedure": [],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/drones-take-off-flight-landing-basics/simulation/index.html",
       "summary": "Design Engineering Drone Technology Drone’s Take-off, Flight and Landing Basics To Learn how Drone's Take-off, Flight & Landing Basics.",
-      "downloadedAt": "2026-12-12T07:57:31.270Z"
+      "downloadedAt": "2026-12-12T21:26:59.951Z"
     },
     {
       "id": "design-drone-technology-lab-new__5",
@@ -74,7 +74,7 @@
       "procedure": [],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/operation-agricultural-drone/simulation/index.html",
       "summary": "Design Engineering Drone Technology Operation of Agricultural Drone To Operating Agricultural Drone for Spraying Pesticides & Fertilizers.",
-      "downloadedAt": "2026-12-12T07:57:30.708Z"
+      "downloadedAt": "2026-12-12T21:27:00.245Z"
     },
     {
       "id": "design-drone-technology-lab-new__6",
@@ -97,9 +97,9 @@
         "Replace damaged components such as cables or connectors.",
         "Secure all connections and reassemble the drone."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/drone-repairing-and-maintenance-i/simulation/index.html",
       "summary": "Design Engineering Drone Technology Drone repairing and maintenance - I To identify and troubleshoot battery and Power Management Unit (PMU) issues in drones by inspecting physical components, checking electrical connections, and performing necessary repairs to ensure proper functionality.",
-      "downloadedAt": "2026-12-12T07:57:32.882Z"
+      "downloadedAt": "2026-12-12T21:26:58.778Z"
     },
     {
       "id": "design-drone-technology-lab-new__7",
@@ -124,7 +124,7 @@
       ],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/drone-repairing-and-maintenance-ii/simulation/index.html",
       "summary": "Design Engineering Drone Technology Drone repairing and maintenance - II The aim of this experiment is to troubleshoot and repair motor and ESC (Electronic Speed Controller) issues in drones. This involves diagnosing issues such as non-spinning motors, checking electrical connections, detecting physical damage, and replacing faulty components.",
-      "downloadedAt": "2026-12-12T07:57:30.987Z"
+      "downloadedAt": "2026-12-12T21:26:58.398Z"
     },
     {
       "id": "design-drone-technology-lab-new__8",
@@ -149,7 +149,7 @@
       ],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/operation-of-camera-drone/simulation/index.html",
       "summary": "Design Engineering Drone Technology Operation of Camera Drone To study and perform the operation of a camera drone using DJI Phantom 4 Pro , including setup, activation, flight control, and video",
-      "downloadedAt": "2026-12-12T07:57:31.257Z"
+      "downloadedAt": "2026-12-12T21:26:58.288Z"
     },
     {
       "id": "design-drone-technology-lab-new__9",
@@ -174,7 +174,7 @@
       ],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/operation-of-delivery-drone/simulation/index.html",
       "summary": "Design Engineering Drone Technology Drone repairing and maintenance - III To understand and troubleshoot issues related to the Naza flight controller and receiver in drones, including checking connections with the ESC and PMU, identifying physical damage, and using LED indicators for diagnosis.",
-      "downloadedAt": "2026-12-12T07:57:30.774Z"
+      "downloadedAt": "2026-12-12T21:27:01.052Z"
     },
     {
       "id": "design-drone-technology-lab-new__10",
@@ -199,7 +199,7 @@
       ],
       "simulationUrl": "https://drone-iitd.vlabs.ac.in/exp/operation-of-mapping-drone/simulation/index.html",
       "summary": "Design Engineering Drone Technology Land Survey using Drone The aim of this experiment is to conduct a land survey using GNSS (Global Navigation Satellite System) base and rover units along with a drone. The objective is to gather accurate geospatial data for mapping, topographic surveys, and creating digital elevation models (DEMs) for analysis and planning purposes.",
-      "downloadedAt": "2026-12-12T07:57:31.052Z"
+      "downloadedAt": "2026-12-12T21:26:58.573Z"
     }
   ]
 }

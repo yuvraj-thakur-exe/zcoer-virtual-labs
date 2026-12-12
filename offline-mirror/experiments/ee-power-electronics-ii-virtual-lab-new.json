@@ -22,16 +22,16 @@
         "On the Experiment page:",
         "a) Click on the Resistance icon- ‘R’ to set the load."
       ],
-      "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/mosfet-switching-power/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electrical Engineering Power Electronics - 2 Characteristics of high frequency MOSFET switching power device. To study the performance characteristics of MOSFET: a) Output Characteristics (Drain current-vs-Drain-to-source voltage). b) Transfer Characteristics (Drain current-vs-Gate-to-source voltage). c) Switching Characteristics (Switch Current and Switch Voltage pattern during turn- ON/OFF transitions).",
-      "downloadedAt": "2026-12-12T16:15:08.409Z"
+      "downloadedAt": "2026-12-12T21:26:23.937Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__2",
       "name": "Characteristics of high frequency IGBT switching power device",
       "url": "https://pe2-iitd.vlabs.ac.in/exp/igbt-switching-power/",
       "extractedTitle": "Characteristics of high frequency IGBT switching power device",
-      "aim": "Electrical Engineering Power Electronics - 2 Characteristics of high frequency IGBT switching power device Representation of IGBT: Fig. 1(a) and 1(b) show the symbolic representation of IGBT and a typical IGBT package available in market. Fig. 1(a). Symbolic representation of IGBT. Fig. 1(b). A typical IGBT package. Introduction to IGBT: Fig. 2 shows the internal structure of an IGBT. Some of the key features of IGBT are compiled and given below. Fig. 2. Internal structure of IGBT. Insulated-Gate Bipolar Transistor (IGBT) is a semiconductor power device. It combines the advantages of a BJT and a MOSFET. It has high input impedance, like MOSFE",
+      "aim": "Electrical Engineering Power Electronics - 2 Characteristics of high frequency IGBT switching power device To study the performance characteristics of IGBT: a) Output Characteristics (Drain current-vs-Drain-to-source voltage). b) Transfer Characteristics (Drain current-vs-Gate-to-source voltage).",
       "theory": "Electrical Engineering Power Electronics - 2 Characteristics of high frequency IGBT switching power device Representation of IGBT: Fig. 1(a) and 1(b) show the symbolic representation of IGBT and a typical IGBT package available in market. Fig. 1(a). Symbolic representation of IGBT. Fig. 1(b). A typical IGBT package. Introduction to IGBT: Fig. 2 shows the internal structure of an IGBT. Some of the key features of IGBT are compiled and given below. Fig. 2. Internal structure of IGBT. Insulated-Gate Bipolar Transistor (IGBT) is a semiconductor power device. It combines the advantages of a BJT and a MOSFET. It has high input impedance, like MOSFET, and low on-state conduction losses, like BJT. However, it shows higher switching time especially during the turn-off transition. It has a four PNPN layer structure: a) Two P-type doped (p) layers. b) Two N-type doped layers- one is heavy doped (n+) and the other is lightly doped (n-). It has three junctions: n+-p (J 1 ), p-n- (J 2 ) and n--p (J 3 ). The SCR has three external terminals namely: Anode (A), Cathode (K) and Gate (G). Operating modes of IGBT: Forward Blocking State: An IGBT is a voltage controlled device. When the Collector voltage is made more positive with respect to the Emitter and the Gate current is zero, the Collector current is negligible. Forward Conducting State: When the Gate voltage is made more positive than the Emitter voltage, n carriers are drawn into the p-channel near the gate region; this results in a forward bias of the n-p and p-n junctions. Current freely flows from collector to emitter. During forward conduction, the IGBT will operate in any one of the following states, depending on the values of",
       "procedure": [
         "1. Output Characteristics using meters:",
@@ -46,8 +46,8 @@
         "a) Click on the Resistance icon- ‘R’ to set the load."
       ],
       "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/igbt-switching-power/simulation/index.html",
-      "summary": "Electrical Engineering Power Electronics - 2 Characteristics of high frequency IGBT switching power device Representation of IGBT: Fig. 1(a) and 1(b) show the symbolic representation of IGBT and a typical IGBT package available in market. Fig. 1(a). Symbolic representation of IGBT. Fig. 1(b). A typical IGBT package. Introduction to IGBT: Fig. 2 shows the internal structure of an IGBT. Some of the key features of IGBT are compiled and given below. Fig. 2. Internal structure of IGBT. Insulated-Gate Bipolar Transistor (IGBT) is a semiconductor power device. It combines the advantages of a BJT and a MOSFET. It has high input impedance, like MOSFE",
-      "downloadedAt": "2026-12-12T16:15:09.511Z"
+      "summary": "Electrical Engineering Power Electronics - 2 Characteristics of high frequency IGBT switching power device To study the performance characteristics of IGBT: a) Output Characteristics (Drain current-vs-Drain-to-source voltage). b) Transfer Characteristics (Drain current-vs-Gate-to-source voltage).",
+      "downloadedAt": "2026-12-12T21:26:21.320Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__3",
@@ -63,7 +63,7 @@
       ],
       "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/uncontrolled-bridge-rectifier/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance Measurement and Analysis of Single-phase AC-DC Uncontrolled Bridge Rectifier with Capacitive Filter To examine and understand the Diode Bridge Rectifier in respect of: a) Principle of operation. b) Performance measurement of Diode Bridge Rectifier with resistive (R) load. c) Performance measurement of Diode Bridge Rectifier with C-Filter. d) Performance comparison with and without C-Filter.",
-      "downloadedAt": "2026-12-12T16:15:09.507Z"
+      "downloadedAt": "2026-12-12T21:26:20.468Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__4",
@@ -83,7 +83,7 @@
       ],
       "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/controlled-bridge-rectifier-rl/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with R and RL Load To examine and understand the Controlled Bridge Rectifier in respect of: a) Principle of operation. b) Performance measurement of Controlled Rectifier with R-load. c) Performance measurement of Controlled Rectifier with RL-load. d) Performance comparison with R and RL load.",
-      "downloadedAt": "2026-12-12T16:15:08.361Z"
+      "downloadedAt": "2026-12-12T21:26:20.568Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__5",
@@ -104,9 +104,9 @@
         "Activate the load (by clicking on it)",
         "Select the firing angle followed by L and C filter values to fill the observation table"
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/controlled-bridge-rectifier-different-filters/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with different filters To examine and understand the single-phase controlled bridge rectifier. a) Principle of operation. b) Performance measurement of single-phase controlled bridge rectifier with C-Filter. c) Performance measurement of single-phase controlled bridge rectifier with L-C-Filter.",
-      "downloadedAt": "2026-12-12T16:15:09.686Z"
+      "downloadedAt": "2026-12-12T21:26:22.071Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__6",
@@ -129,7 +129,7 @@
       ],
       "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/buck-regulator/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of DC-DC buck regulator To study the performance characteristics of DC-DC buck converter in respect of: a) Principle of operation followed by voltage-gain expression. b) Effect of non-idealities (ESL, ESR, R DSON ,V FD , R) on converter operation. c) The loading effect on efficiency of the converter. d) Voltage and current stress of components on device selection.",
-      "downloadedAt": "2026-12-12T16:15:08.393Z"
+      "downloadedAt": "2026-12-12T21:26:20.615Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__7",
@@ -137,7 +137,7 @@
       "url": "https://pe2-iitd.vlabs.ac.in/exp/boost-regulator/",
       "extractedTitle": "Performance measurement and analysis of DC-DC boost regulator",
       "aim": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of DC-DC boost regulator To examine and understand the Boost Converter performance in respect of: a) Principle of operation followed by brief analysis to obtain the voltage gain characteristics of the boost converter. b) The impact of non-idealities (ESL, ESR, R DS(ON) ,V FD , R) on voltage boosting capability of the converter. c) The loading effect on efficiency of the converter. d) The voltage and current stress of components and device selection.",
-      "theory": "",
+      "theory": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of DC-DC boost regulator The circuit configuration of boost converter is given in Fig. 1. Fig. 1 Circuit Diagram of Boost Converter. Based on the modes of operation, the voltage gain formulation (in brief) is given below: Mode – I : Switch S:ON-state, Diode: OFF-state Fig. 2(a). Equivalent circuit in mode-I. Mode – II : Switch S:OFF-state, Diode: ON-state Fig. 2(b). Equivalent circuit in mode-II. a) Voltage conversion ratio or voltage gain (M) Voltage across inductor L: Applying volt-sec balance on inductor (eqn. 1 and 2) On simplifying the eqn. 3 b) Effect of non-idealities on voltage gain expression: Fig. 3. Circuit configuration of conventional boost converter with non-idealities. Voltage across inductor L: Applying volt-sec balance on inductor (eqn. 5 and 6) On solving eqn. 7 c) Voltage Regulation and Closed-loop Control: In the event of battery voltage/load fluctuations, load voltage varies. However, DC-loads require constant voltage for their feasible/efficient operation, which demands automatic control. A simple PI-controller (proportional plus integral controller [2], see Fig. 5(a)) is capable of maintaining a constant load voltage despite the fluctuations (battery voltage/load). Here, the controller adjusts the pulse width of the PWM signal [2] according to the input error signal. As shown in Fig. 5(b), the error signal is the difference between the reference voltage and actual load voltage. (\"For more Information on mathematical analysis, see references\")",
       "procedure": [
         "Select the correct placement for the highlighted component by “clicking” on the “block”. Selection of incorrect block: It becomes RED",
         "Selection of correct block: Component gets placed",
@@ -150,7 +150,7 @@
       ],
       "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/boost-regulator/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of DC-DC boost regulator To examine and understand the Boost Converter performance in respect of: a) Principle of operation followed by brief analysis to obtain the voltage gain characteristics of the boost converter. b) The impact of non-idealities (ESL, ESR, R DS(ON) ,V FD , R) on voltage boosting capability of the converter. c) The loading effect on efficiency of the converter. d) The voltage and current stress of components and device selection.",
-      "downloadedAt": "2026-12-12T16:15:09.489Z"
+      "downloadedAt": "2026-12-12T21:26:20.715Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__8",
@@ -171,7 +171,7 @@
       ],
       "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/single-phase-ac-voltage/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of single phase AC voltage controller To examine and understand AC Voltage Controller in respect of: a) Principle of operation. b) Performance measurement with resistive (R) load and its power control. c) Performance measurement with R-L load and its power control. d) Effect of firing angle on power control. e) Application of AC-voltage Controller: Illumination Control (Light Dimmer)",
-      "downloadedAt": "2026-12-12T16:15:08.425Z"
+      "downloadedAt": "2026-12-12T21:26:21.168Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__9",
@@ -186,7 +186,7 @@
       ],
       "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/push-pull-regulator/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of isolated DC-DC push-pull regulator To study the performance characteristics of DC-DC push-pull regulator in respect of: a) Principle of operation followed by voltage-gain expression. b) Effect of non-idealities (ESL, ESR, R DSON ,V FD , R) on converter operation. c) The loading effect on efficiency of the converter. d) Voltage and current stress of components on device selection.",
-      "downloadedAt": "2026-12-12T16:15:07.568Z"
+      "downloadedAt": "2026-12-12T21:26:20.409Z"
     },
     {
       "id": "ee-power-electronics-ii-virtual-lab-new__10",
@@ -203,9 +203,9 @@
         "Change “V in and M” to observe the waveforms at different operating conditions.",
         "Press “Download” button to download the files."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://pe2-iitd.vlabs.ac.in/exp/sinusoidal-pwm-control/simulation/index.html",
       "summary": "Electrical Engineering Power Electronics - 2 Performance measurement and analysis of 1-phase IGBT inverter with sinusoidal PWM control Study the performance of a single-phase inverter under sinusoidal PWM control and analyze a) Understanding the principle of operation of single-phase inverter b) Understanding the pulse width modulation (PWM) applicable to inverter c) Analyzing the non-sinusoidal AC load voltage waveform d) Computation of fundamental and harmonic components of the non-sinusoidal load voltage waveform e) Observing the variation of fundamental, harmonic components and total harmonic distortion (THD) with modulation index (MI).",
-      "downloadedAt": "2026-12-12T16:15:09.765Z"
+      "downloadedAt": "2026-12-12T21:26:20.526Z"
     }
   ]
 }

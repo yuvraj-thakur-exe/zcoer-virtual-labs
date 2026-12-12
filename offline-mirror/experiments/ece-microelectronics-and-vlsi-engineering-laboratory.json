@@ -21,7 +21,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/pmos-capacitor/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI PMOS Capacitor Band Diagram Aim of experiment To analyze energy band diagrams and surface potential of a Metal-Oxide-Semiconductor (MOS) capacitor.",
-      "downloadedAt": "2026-12-12T07:56:33.572Z"
+      "downloadedAt": "2026-12-12T21:26:02.689Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__2",
@@ -46,7 +46,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/bjit-characterization/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI BJT Characterization (Gummel Plot) Aim of experiment Exponential Behavior: In the active region, both I b and I c exhibit an exponential increase with V be , confirming the expected theoretical behavior. Parameter Extraction: From the slopes of the linear portions of the log-scale plots, parameters such as the saturation current I s and the current gain 𝛽 can be extracted. Deviation Analysis: Any deviation from the expected exponential behavior at high V be might indicate high injection effects or parasitic resistances.",
-      "downloadedAt": "2026-12-12T07:56:33.839Z"
+      "downloadedAt": "2026-12-12T21:26:02.480Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__3",
@@ -71,7 +71,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/npn-transistor/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI Output Characteristics of a NPN Transistor Aim of experiment To Study the Output Characteristics of an NPN Transistorin Common Emitter mode Configuration. Plot V CE Vs I c for different I B and determine the output dynamic resistance in each case at suitable operating points in the active region",
-      "downloadedAt": "2026-12-12T07:56:33.632Z"
+      "downloadedAt": "2026-12-12T21:26:04.821Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__4",
@@ -96,7 +96,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/p-channel-jfet/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI Reverse Biasing in a P-channel JFET Aim of experiment To investigate the behavior of a P-channel JFET (Junction Field Effect Transistor) under reverse bias conditions, analyze the impact of reverse bias on the gate-source junction, and measure its effect on the drain current and voltage characteristics.",
-      "downloadedAt": "2026-12-12T07:56:33.674Z"
+      "downloadedAt": "2026-12-12T21:26:02.268Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__5",
@@ -121,7 +121,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/n-channel-jfet/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI Output Characteristics of n-channel JFET Aim of experiment By measuring the drain current (I D ) as a function of the drain-source voltage (V DS ) for various gate-source voltage (V GS ) settings. The aim is to understand the device's behavior in different regions of operation, including the ohmic, active (saturation), and cutoff regions, and to analyze how these characteristics can be utilized in practical electronic applications.",
-      "downloadedAt": "2026-12-12T07:56:33.705Z"
+      "downloadedAt": "2026-12-12T21:26:02.666Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__6",
@@ -146,7 +146,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/pn-junction/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI Electrical Properties of pn Junction in Depletion Mode Aim of experiment To study and analyze the electrical properties of a pn junction diode in depletion mode by examining the band diagram, current-voltage characteristics, charge density, electric field, and carrier density profiles.",
-      "downloadedAt": "2026-12-12T07:56:33.429Z"
+      "downloadedAt": "2026-12-12T21:26:04.892Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__7",
@@ -171,7 +171,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/pn-junction-diode/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI IV characteristics of a PN junction diode Aim of experiment The IV characteristics of a PN junction diode experiment is to analyze the current-voltage relationship of the diode under both forward and reverse bias conditions. Specifically, this experiment aims to: Determine the threshold voltage at which the diode begins to conduct in the forward direction. Observe and record the exponential increase in current with increasing forward voltage. Measure the leakage current in the reverse bias condition. Identify the breakdown voltage where significant current flows in the reverse di",
-      "downloadedAt": "2026-12-12T07:56:33.888Z"
+      "downloadedAt": "2026-12-12T21:26:02.266Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__8",
@@ -196,7 +196,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/fermi-carrier/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI Variation of Fermi Energy Level and Carrier Concentration with Temperature Aim of experiment The objective of this experiment is to analyze and understand how the Fermi energy level and carrier concentration in a semiconductor material vary with temperature. By examining these variations, we aim to explore the relationship between temperature, intrinsic carrier concentration, and the position of the Fermi level in different types of semiconductors, such as intrinsic, n-type, and p-type materials. This will provide insight into the temperature dependence of electrical properties i",
-      "downloadedAt": "2026-12-12T07:56:34.150Z"
+      "downloadedAt": "2026-12-12T21:26:04.869Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__9",
@@ -221,7 +221,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/cv-pmos/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI C-V characterization of PMOS capacitors Aim of experiment The objective of the C-V characterization of PMOS capacitors simulated experiment is to analyze electrical properties such as threshold voltage, oxide thickness, and doping concentration by virtually sweeping the applied voltage and studying capacitance behavior across different operating modes.",
-      "downloadedAt": "2026-12-12T07:56:33.427Z"
+      "downloadedAt": "2026-12-12T21:26:02.405Z"
     },
     {
       "id": "ece-microelectronics-and-vlsi-engineering-laboratory__10",
@@ -245,7 +245,7 @@
       ],
       "simulationUrl": "https://mevlsi-iitkgp.vlabs.ac.in/exp/mosfet/simulation/index.html",
       "summary": "Electronics and Communication Engineering Microelectronics VLSI Output characteristics of an n-channel MOSFET Aim of experiment The objective of this simulation is to analyze the output characteristics of an n-channel MOSFET by plotting the drain current (I D ) versus the drain-to-source voltage (V DS ) for different gate-to-source voltages (V G ).",
-      "downloadedAt": "2026-12-12T07:56:33.456Z"
+      "downloadedAt": "2026-12-12T21:26:02.138Z"
     }
   ]
 }

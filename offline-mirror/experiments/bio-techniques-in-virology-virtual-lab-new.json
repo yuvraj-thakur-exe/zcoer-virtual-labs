@@ -16,7 +16,7 @@
       ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/isolation-virus/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Isolation of the Virus from the Sample Isolation of the virus from the sample",
-      "downloadedAt": "2026-12-12T16:16:29.752Z"
+      "downloadedAt": "2026-12-12T21:26:52.488Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__2",
@@ -41,7 +41,7 @@
       ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/rna-dna-extraction/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Viral RNA/DNA Extraction and Quantification Viral DNA/RNA Extraction Quantification",
-      "downloadedAt": "2026-12-12T16:16:29.869Z"
+      "downloadedAt": "2026-12-12T21:26:53.694Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__3",
@@ -64,9 +64,9 @@
         "Nuclease-free water",
         "A negative control (no template control) is included to check for contamination."
       ],
-      "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/qunatification-virus-pcr/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Quantification of Virus by Real-Time PCR (qPCR) To estimate the viral load in a given sample by using Real-Time Polymerase Chain Reaction (Real-Time PCR or qPCR).",
-      "downloadedAt": "2026-12-12T16:16:29.891Z"
+      "downloadedAt": "2026-12-12T21:20:27.790Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__4",
@@ -86,7 +86,7 @@
       ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/plaque-assay/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Plaque assay for the quantification of the virus Aim of the experiment To quantify the number of infectious viral particles in a given sample by determining the viral titre expressed as Plaque Forming Units per milliliter (PFU/mL)",
-      "downloadedAt": "2026-12-12T16:16:29.880Z"
+      "downloadedAt": "2026-12-12T21:26:54.516Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__5",
@@ -94,19 +94,31 @@
       "url": "https://tiv-iitg.vlabs.ac.in/exp/tcid-assay/",
       "extractedTitle": "Quantification of virus by TCID₅₀ assay",
       "aim": "Biotechnology and Biomedical Engineering Techniques in Virology Quantification of virus by TCID₅₀ assay Aim of the experiment To quantify infectious viral titre by TCID₅₀ assay",
-      "theory": "",
-      "procedure": [],
+      "theory": "Biotechnology and Biomedical Engineering Techniques in Virology Quantification of virus by TCID₅₀ assay A viral titer refers to the number of infectious virus particles per unit volume, where an infectious unit is the minimum amount of virus that produces visible effects, such as cytopathic effect (CPE) in host cells. The median tissue culture infectious dose (TCID₅₀) is the dilution of a virus required to infect 50% of a given cell culture [1]. This assay measures infectious virus titre. Viruses can only replicate within living host cells; therefore, cell culture systems are essential for determining viral infectivity. In the TCID₅₀ assay, a susceptible cell line is infected with serial dilutions of a virus sample. After infection, the cells are examined microscopically for virus-induced morphological changes such as cell rounding, detachment, syncytia formation, or cell lysis, collectively known as cytopathic effects. The TCID₅₀ assay is based on the probability of infection. As the virus is diluted, fewer infectious particles are present, leading to fewer wells showing CPE. The dilution at which 50% of the wells show CPE is calculated using methods such as the Reed-Muench or Spearman–Kärber methods. The final result is expressed as TCID₅₀ per millilitre (TCID₅₀/mL). Figure 1. Baby Hamster kidney cells-21 infected with Newcastle disease virus, showing cytopathic effect The TCID₅₀ assay is particularly useful for viruses that do not form clear plaques. It is commonly applied in virology research, vaccine development, antiviral screening, and virus standardization studies.",
+      "procedure": [
+        "Seed an appropriate number of cells in the 96-well round-bottom plate.",
+        "After 12 hours, prepare 10-fold serial dilutions of the virus (e.g., 1 0 − 1 10^{-1} 1 0 − 1 to 1 0 − 8 10^{-8} 1 0 − 8 ).",
+        "Add 900 µL of serum-free medium to each tube.",
+        "Add 100 µL of virus stock to the first tube to make a 1 0 − 1 10^{-1} 1 0 − 1 dilution.",
+        "Mix well, then transfer 100 µL from this tube to the next to prepare further serial dilutions.",
+        "Remove growth medium from the wells and add a fixed volume (e.g., 100 µL) of each virus dilution to multiple replicate wells, usually 3-4.",
+        "Incubate the plate for 72 hours at 37 °C with 5% CO₂.",
+        "Observe the cells for cytopathic effects (CPE) and record the number of CPE-positive and CPE-negative wells for each dilution [2].",
+        "Identify the dilution where percentage positive is just above 50% 1 0 − 4 10^{-4} 1 0 − 4 ( 75 % 75\\% 75% )",
+        "Identify the dilution where percentage positive is just below 50% 1 0 − 6 10^{-6} 1 0 − 6 ( 25 % 25\\% 25% )",
+        "TCID₅₀ endpoint = 1 0 − 3.5 10^{-3.5} 1 0 − 3.5 per inoculation volume"
+      ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/tcid-assay/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Quantification of virus by TCID₅₀ assay Aim of the experiment To quantify infectious viral titre by TCID₅₀ assay",
-      "downloadedAt": "2026-12-12T16:16:30.905Z"
+      "downloadedAt": "2026-12-12T21:26:52.261Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__6",
       "name": "Hemagglutination (HA) assay",
       "url": "https://tiv-iitg.vlabs.ac.in/exp/hemagglutination-assay/",
-      "extractedTitle": "Hemagglutination (HA) assay",
-      "aim": "",
-      "theory": "",
+      "extractedTitle": "Detection and Quantification of Virus by Haemagglutination (HA) Assay",
+      "aim": "Biotechnology and Biomedical Engineering Techniques in Virology Detection and Quantification of Virus by Haemagglutination (HA) Assay Aim of the experiment To detect and quantify the presence of haemagglutinating virus (Newcastle disease virus, NDV) by the haemagglutination assay.",
+      "theory": "Biotechnology and Biomedical Engineering Techniques in Virology Detection and Quantification of Virus by Haemagglutination (HA) Assay A hemagglutination assay (HA) is based on the ability of viruses to bind and aggregate erythrocytes, or red blood cells (RBCs). This assay exploits the natural capability of certain viruses, like influenza and Newcastle disease virus protein haemagglutinin/neuraminidase, to bind to sialic acid receptors present on RBCs. The binding results in the virus linking RBCs together, forming a visible clump. A hemagglutination assay (HA) is a macroscopically visible assay to detect the presence of hemagglutinating viruses. There is a lattice formation that increases with an increase in virus concentration, which typically settles down in a U-shaped or V-shaped microtiter plate well. In normal conditions without a virus, the RBCs settle down under gravity without the formation of a lattice or clump-like structure. Therefore, one can observe the presence (positive) or absence (negative) of the virus with the naked eye. Fig. Schematic representation of the haemagglutination assay showing, A. A Control (compact button of RBCs at the bottom of the V-bottom microtiter plate well, B. A positive result (diffuse mat of RBCs).",
       "procedure": [
         "Take chicken blood in 1.5 ml tubes and spin at 2000 rpm for 5 minutes.",
         "Remove the supernatant without disturbing the RBCs.",
@@ -120,8 +132,8 @@
         "[!NOTE] If the sample causes hemagglutination up to a 1:128 dilution, the HA titer will be 128 (2 7 )."
       ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/hemagglutination-assay/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:16:34.454Z"
+      "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Detection and Quantification of Virus by Haemagglutination (HA) Assay Aim of the experiment To detect and quantify the presence of haemagglutinating virus (Newcastle disease virus, NDV) by the haemagglutination assay.",
+      "downloadedAt": "2026-12-12T21:26:53.455Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__7",
@@ -143,7 +155,7 @@
       ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/hemagglutination-inhibition/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Hemagglutination Inhibition (HI) Assay To detect and quantify antibodies that inhibit virus using hemagglutination inhibition (HI) assay",
-      "downloadedAt": "2026-12-12T16:16:29.805Z"
+      "downloadedAt": "2026-12-12T21:26:53.717Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__8",
@@ -152,10 +164,23 @@
       "extractedTitle": "Virus Growth Curve (One-Step Growth Curve)",
       "aim": "Biotechnology and Biomedical Engineering Techniques in Virology Virus Growth Curve (One-Step Growth Curve) To study the replication pattern of a virus by constructing a one-step growth curve and to determine the different phases of viral growth, including the eclipse period, latent period, and burst size, using a suitable host system.",
       "theory": "Biotechnology and Biomedical Engineering Techniques in Virology Virus Growth Curve (One-Step Growth Curve) The virus growth curve experiment is performed to study the replication pattern of a virus inside a host cell over a period of time. Since viruses are obligate intracellular parasites, they can multiply only inside living cells. This experiment helps in understanding the different stages of viral replication and the time required for the production of new viral particles. The one-step growth curve was first described by Max Delbrück and Emory Ellis while working with bacteriophages infecting bacteria. In this method, all host cells are infected simultaneously by using a high multiplicity of infection (MOI). Because infection occurs at the same time in all cells, the replication process proceeds synchronously, allowing clear observation of different phases. The virus growth curve typically shows the following phases: Adsorption phase – The virus attaches to specific receptors on the host cell surface. Eclipse period – After penetration, the viral particle disassembles. No infectious virus particles are detected during this stage because new virions have not yet been assembled. Latent period – Viral components are synthesized and assembled inside the host cell. Infectious virus particles are still not released outside the cell. Rise (burst) period – Host cells lyse and release newly formed virions into the surrounding medium. Plateau phase – The number of infectious virus particles becomes constant because most host cells have already been lysed. The number of infectious viral particles is measured by a plaque assay and expressed as plaque-forming units per milliliter",
-      "procedure": [],
+      "procedure": [
+        "Actively growing host cells (e.g., bacterial culture for bacteriophage study)",
+        "Virus stock suspension",
+        "Suitable growth medium",
+        "Incubator at appropriate temperature",
+        "Sterile pipettes and tubes",
+        "Agar plates for plaque assay",
+        "Water bath (if required for phage adsorption)",
+        "Preparation of Host Cells The host cells are grown to the logarithmic phase to ensure active metabolism and optimal susceptibility to viral infection.",
+        "Infection of Host Cells A measured volume of virus suspension is added to the host cell culture at a high multiplicity of infection (MOI). The mixture is allowed to stand for a short time (usually 5–10 minutes) to permit adsorption of the virus to host cells.",
+        "Removal of Unadsorbed Virus The culture is centrifuged to separate infected cells from free virus particles. The supernatant containing unadsorbed viruses is discarded, and the infected cells are resuspended in fresh medium.",
+        "Incubation The infected culture is incubated at the appropriate temperature to allow viral replication.",
+        "Sampling at Regular Intervals Samples are withdrawn at fixed time intervals (for example, every 5 or 10 minutes). For determining intracellular virus, cells may be lysed before assay."
+      ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/virus-growth-curve/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Virus Growth Curve (One-Step Growth Curve) To study the replication pattern of a virus by constructing a one-step growth curve and to determine the different phases of viral growth, including the eclipse period, latent period, and burst size, using a suitable host system.",
-      "downloadedAt": "2026-12-12T16:16:31.185Z"
+      "downloadedAt": "2026-12-12T21:26:52.601Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__9",
@@ -180,7 +205,7 @@
       ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/western-blot/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Western Blot analysis for the detection of viral proteins To detect and quantify viral proteins using Western Blot technique",
-      "downloadedAt": "2026-12-12T16:16:30.010Z"
+      "downloadedAt": "2026-12-12T21:26:52.026Z"
     },
     {
       "id": "bio-techniques-in-virology-virtual-lab-new__10",
@@ -205,7 +230,7 @@
       ],
       "simulationUrl": "https://tiv-iitg.vlabs.ac.in/exp/viral-neutralization-assay/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Techniques in Virology Viral Neutralization Assay The aim of this experiment is to evaluate the presence and effectiveness of virus-specific neutralizing antibodies in a given serum sample by assessing their ability to inhibit viral infection in susceptible cell cultures.",
-      "downloadedAt": "2026-12-12T16:16:29.875Z"
+      "downloadedAt": "2026-12-12T21:20:24.496Z"
     }
   ]
 }

@@ -24,9 +24,23 @@
         "Start the experiment by clicking the Play button.",
         "Observe the extension of the specimen in the simulation window."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/tensile-test-experiment/simulation/index.html",
+      "subSimulations": [
+        {
+          "title": "Corten Steel",
+          "url": "https://eerc01-iiith.vlabs.ac.in/exp/tensile-test-experiment/simulation/corten.html"
+        },
+        {
+          "title": "Mild Steel",
+          "url": "https://eerc01-iiith.vlabs.ac.in/exp/tensile-test-experiment/simulation/mild.html"
+        },
+        {
+          "title": "Comparison",
+          "url": "https://eerc01-iiith.vlabs.ac.in/exp/tensile-test-experiment/simulation/comparison.html"
+        }
+      ],
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Tensile Test Experiment To perform a tensile test on a standard test specimen using a Universal Testing Machine (UTM) and determine its mechanical properties such as Young’s Modulus, Yield Strength, Ultimate Tensile Strength, Percentage Elongation, and Percentage Reduction in Area from the stress–strain relationship.",
-      "downloadedAt": "2026-12-12T16:15:33.096Z"
+      "downloadedAt": "2026-12-12T21:20:03.283Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__2",
@@ -51,7 +65,7 @@
       ],
       "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-experiment/simulation/index.html",
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test Experiment To perform a compression test on a standard test specimen using a Universal Testing Machine (UTM) and determine its compressive strength, proportional limit, elastic limit, yield strength (where applicable), and deformation characteristics from the load–deformation relationship.",
-      "downloadedAt": "2026-12-12T16:15:31.007Z"
+      "downloadedAt": "2026-12-12T21:26:32.391Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__3",
@@ -76,7 +90,7 @@
       ],
       "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/shear-test-experiment/simulation/index.html",
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Shear Test Experiment To perform a shear test on a standard test specimen using a Universal Testing Machine (UTM) with a shear test attachment and determine its shear strength from the load at shear failure.",
-      "downloadedAt": "2026-12-12T16:15:31.908Z"
+      "downloadedAt": "2026-12-12T21:26:32.518Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__4",
@@ -85,10 +99,23 @@
       "extractedTitle": "Torsion Test Experiment",
       "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Torsion Test Experiment To perform a torsion test on a circular specimen using a torsion testing machine and determine its mechanical properties such as the Modulus of Rigidity (Shear Modulus), the relationship between applied torque and angle of twist, and the torsional behaviour of the material within its elastic limit.",
       "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Torsion Test Experiment Introduction Many engineering components such as transmission shafts, axles, screwdrivers, drill bits, propeller shafts, and steering columns are subjected to twisting forces during operation. These twisting forces produce torque , which causes the member to rotate about its longitudinal axis and develop internal shear stresses. A torsion test is performed to study the behaviour of a material when subjected to torque. The test helps determine the relationship between the applied torque and the resulting angle of twist and is used to evaluate the Modulus of Rigidity (Shear Modulus) of the material. The experiment is carried out using a Torsion Testing Machine , which applies a gradually increasing torque while measuring the corresponding angle of twist. Physical Concept Consider a prismatic shaft fixed at one end and subjected to a torque at the other end. Figure 1. Twisting of a shaft due to an applied torque. When torque is applied, Every cross-section of the shaft rotates through a small angle. The free end twists relative to the fixed end. Internal resisting shear stresses develop throughout the shaft. The maximum shear stress occurs at the outer surface, while the stress at the centre is zero. Within the elastic limit, the angle of twist is directly proportional to the applied torque. Figure 2. Circular shaft used in the derivation of the torsion equation. Everyday Intuition Twisting action is commonly experienced in everyday life. Examples include: Tightening or loosening a bolt using a spanner. Turning a screwdriver. Rotating a door handle.",
-      "procedure": [],
+      "procedure": [
+        "Measure the overall length and the diameter of the test specimen at about three locations, and calculate the average diameter.",
+        "Draw a longitudinal line along the test section of the specimen using chalk. This serves as a visual aid to observe the degree of twist during loading.",
+        "Select the appropriate driving dogs to suit the size of the specimen and clamp the specimen securely in the machine using the sliding spindle.",
+        "Select the appropriate torque range using the capacity change lever.",
+        "Set the maximum load pointer to zero.",
+        "Set the protector to zero for convenience and secure it using the knurled screw.",
+        "Apply the load by rotating the hand wheel in either direction.",
+        "Increase the load in suitable increments, noting the applied torque and the corresponding angle of twist.",
+        "Plot a graph between the applied torque and the corresponding angle of twist, and calculate the Modulus of Rigidity ( G G G ) using the following relation:",
+        "T T T = Applied torque",
+        "J J J = Polar moment of inertia of the shaft,",
+        "G G G = Modulus of Rigidity (Shear Modulus) of the material"
+      ],
       "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/torsion-test-experiment/simulation/index.html",
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Torsion Test Experiment To perform a torsion test on a circular specimen using a torsion testing machine and determine its mechanical properties such as the Modulus of Rigidity (Shear Modulus), the relationship between applied torque and angle of twist, and the torsional behaviour of the material within its elastic limit.",
-      "downloadedAt": "2026-12-12T16:15:32.949Z"
+      "downloadedAt": "2026-12-12T21:26:33.542Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__5",
@@ -136,7 +163,7 @@
       ],
       "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/creep-test-experiment/simulation/index.html",
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Creep Test Experiment To perform the creep test on a lead specimen under a constant load and study its time-dependent deformation by measuring the extension at regular time intervals.",
-      "downloadedAt": "2026-12-12T16:15:31.441Z"
+      "downloadedAt": "2026-12-12T21:26:34.025Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__7",
@@ -161,7 +188,7 @@
       ],
       "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/fatigue-test-experiment/simulation/index.html",
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Fatigue Test Experiment To determine the endurance limit of a given specimen by subjecting it to repeated cyclic loading and studying its fatigue behaviour.",
-      "downloadedAt": "2026-12-12T16:15:31.163Z"
+      "downloadedAt": "2026-12-12T21:26:34.999Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__8",
@@ -185,7 +212,7 @@
       ],
       "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-spring-experiment/simulation/index.html",
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Compression Test on Spring Experiment To study the compression behaviour of a close-coiled helical spring under gradually increasing axial load and determine its stiffness (spring constant), deflection, and strain energy stored within the elastic limit.",
-      "downloadedAt": "2026-12-12T16:15:31.487Z"
+      "downloadedAt": "2026-12-12T21:26:32.294Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__9",
@@ -203,14 +230,14 @@
       ],
       "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/principal-stresses-experiment/simulation/index.html",
       "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Observations Observations Principal Stresses Experiment To determine the principal stresses and principal planes for a member subjected to plane stress, and to compare the yielding behaviour predicted by the Tresca and Von Mises failure criteria for ductile materials.",
-      "downloadedAt": "2026-12-12T16:15:31.447Z"
+      "downloadedAt": "2026-12-12T21:26:35.329Z"
     },
     {
       "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__10",
       "name": "Rockwell Hardness Experiment",
       "url": "https://eerc01-iiith.vlabs.ac.in/exp/rockwell-hardness-experiment/",
-      "extractedTitle": "Rockwell Hardness Experiment",
-      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Rockwell test was developed by the Wilson instrument co U.S.A in 1920. This test is an indentation test used for smaller specimens and harder materials. The test is subject of IS: 1586. The hardness of a material is resistance to penetration under a localized pressure or resistance to abrasion. Hardness tests provide an accurate, rapid and economical way of determining the resistance of materials to deformation. There are three general types of hardness measurements depending upon the manner in which the test is conducted: Scratch hardness measurement : ",
+      "extractedTitle": "Rockwell-Hardness",
+      "aim": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Structural elements and machine components made of a ductile material arc usually designed so that the ma¬terial will not yield under the expected loading conditions. When the element or component is under uniaxial stress (Fig. 1), the value of the normal stress σx, which will cause the material to yield, may be obtained readily from a tensile test conducted on a specimen of the same material, since the test specimen and the structural element or machine component are in the same state of stress. Thus, regardless of the actual mechanism which causes the mate¬rial to yield, we may state that the element or component will be safe as long as σx<σY, where σY is the yield strength of the test specimen.",
       "theory": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Rockwell test was developed by the Wilson instrument co U.S.A in 1920. This test is an indentation test used for smaller specimens and harder materials. The test is subject of IS: 1586. The hardness of a material is resistance to penetration under a localized pressure or resistance to abrasion. Hardness tests provide an accurate, rapid and economical way of determining the resistance of materials to deformation. There are three general types of hardness measurements depending upon the manner in which the test is conducted: Scratch hardness measurement : The materials are rated on their ability to scratch one another and it is usually used by mineralogists only. Rebound hardness measurement : A standard body is usually dropped on to the material surface and the hardness is measured in terms of the height of its rebound. Indentation hardness measurement : The general means of judging the hardness is measuring the resistance of a material to indentation.",
       "procedure": [
         "Examine the hardness testing machine.",
@@ -224,9 +251,9 @@
         "An observation table is provided with different trials and mean rockwell hardness number is calculated.",
         "The experiment allows you to pause/play/restart the simulation to view the values of different parameters at every stage of simulation."
       ],
-      "simulationUrl": "https://eerc01-iiith.vlabs.ac.in/exp/rockwell-hardness-experiment/simulation/index.html",
-      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Rockwell test was developed by the Wilson instrument co U.S.A in 1920. This test is an indentation test used for smaller specimens and harder materials. The test is subject of IS: 1586. The hardness of a material is resistance to penetration under a localized pressure or resistance to abrasion. Hardness tests provide an accurate, rapid and economical way of determining the resistance of materials to deformation. There are three general types of hardness measurements depending upon the manner in which the test is conducted: Scratch hardness measurement : ",
-      "downloadedAt": "2026-12-12T16:15:33.616Z"
+      "simulationUrl": "",
+      "summary": "Civil Engineering Basic Engineering Mechanics and Strength Of Materials Rockwell-Hardness Structural elements and machine components made of a ductile material arc usually designed so that the ma¬terial will not yield under the expected loading conditions. When the element or component is under uniaxial stress (Fig. 1), the value of the normal stress σx, which will cause the material to yield, may be obtained readily from a tensile test conducted on a specimen of the same material, since the test specimen and the structural element or machine component are in the same state of stress. Thus, regardless of the actual mechanism which causes the ",
+      "downloadedAt": "2026-12-12T21:26:36.014Z"
     }
   ]
 }

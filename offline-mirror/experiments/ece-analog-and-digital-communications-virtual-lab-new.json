@@ -7,26 +7,13 @@
       "id": "ece-analog-and-digital-communications-virtual-lab-new__1",
       "name": "Understand various matrix operations, matrix decompositions, factorization, and related operations",
       "url": "https://adc-iitd.vlabs.ac.in/exp/matrix-decompositions/",
-      "extractedTitle": "Understand various matrix operations, matrix decompositions, factorization, and related operations",
-      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations Matrices play a fundamental role in signal processing, serving as the backbone of many algorithms and techniques. Basic matrices such as the identity matrix act as a neutral element in matrix multiplication, preserving original signal values during transformations. Diagonal matrices allow independent scaling of signal components, simplifying computations and making operations more efficient. Matrix operations are essential for signal processing tasks. Matrix m",
+      "extractedTitle": "Understand various matrix operations, matrix decompositions, factorization and related operations",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations To explore and understand various matrix operations, decompositions, and factorizations, and to apply these techniques in solving linear systems and simplifying matrix computations.",
       "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations Matrices play a fundamental role in signal processing, serving as the backbone of many algorithms and techniques. Basic matrices such as the identity matrix act as a neutral element in matrix multiplication, preserving original signal values during transformations. Diagonal matrices allow independent scaling of signal components, simplifying computations and making operations more efficient. Matrix operations are essential for signal processing tasks. Matrix multiplication enables filtering, convolution, and linear transformations, with convolution matrices specifically representing the effect of filters or kernels on signals. LU decomposition is crucial for solving linear equations, inverting matrices, and computing determinants, which in turn support tasks like filter design, system identification, signal reconstruction, and Fourier transforms. Similarly, row echelon form simplifies the analysis of linear systems and helps determine matrix rank, assisting in various matrix-based computations. Advanced matrix techniques such as Singular Value Decomposition (SVD) and Principal Component Analysis (PCA) are widely used for noise reduction, data compression, and feature extraction. Linear systems solved through these decompositions also form the foundation of estimation and prediction methods like Kalman filtering, providing a structured framework for efficient signal analysis and manipulation. Collectively, these matrix concepts and operations enable precise computation, representation, and",
-      "procedure": [
-        "The simulations are divided into four sections: 1. Basic Matrix Operations",
-        "2. Two Matrix Operations",
-        "3. Matrix Decompositions",
-        "4. System of Equations Calculator",
-        "1. For each section , you can input your matrix element values in two ways: Textarea : Enter values directly into the provided textarea.",
-        "Separate matrix elements by spaces.",
-        "Start a new row by pressing the Enter key.",
-        "Cells : To use cell input mode, click on the \"Cell\" button in the simulator.",
-        "2. After entering the matrix values, select the desired operation by clicking the corresponding button: Available operations include :",
-        "a. i.e., for Basic Matrix Operations :",
-        "Determinant, inverse, transpose, etc.",
-        "b. for Two Matrix Operations :"
-      ],
-      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/matrix-decompositions/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations Matrices play a fundamental role in signal processing, serving as the backbone of many algorithms and techniques. Basic matrices such as the identity matrix act as a neutral element in matrix multiplication, preserving original signal values during transformations. Diagonal matrices allow independent scaling of signal components, simplifying computations and making operations more efficient. Matrix operations are essential for signal processing tasks. Matrix m",
-      "downloadedAt": "2026-12-12T07:56:33.630Z"
+      "procedure": [],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Understand various matrix operations, matrix decompositions, factorization and related operations To explore and understand various matrix operations, decompositions, and factorizations, and to apply these techniques in solving linear systems and simplifying matrix computations.",
+      "downloadedAt": "2026-12-12T21:17:00.799Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__2",
@@ -49,37 +36,56 @@
       "id": "ece-analog-and-digital-communications-virtual-lab-new__3",
       "name": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
       "url": "https://adc-iitd.vlabs.ac.in/exp/statistical-properties/",
-      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
-      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/statistical-properties/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:13:49.757Z"
+      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide sense stationary",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study the statistical properties of the output response of a system when the input is wide sense stationary To analyze the statistical properties of the output response of a system when the input is wide-sense stationary, under different conditions: linear time-invariant (LTI) systems, and systems modeled as ARMA",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study the statistical properties of the output response of a system when the input is wide sense stationary Understanding and modeling time-dependent data is crucial in many fields. This document outlines the foundational concepts of time series analysis, starting with the building blocks of random variables and stochastic processes, and progressing to the widely used AR, MA, and ARMA models. These tools allow us to characterize, predict, and analyze data that evolves randomly over time. Random Variables and Stochastic Processes A random variable is a function that assigns a real number to each outcome in a sample space of a random experiment. It's a mathematical representation of a quantity whose value is subject to variations due to chance. Random variables are typically classified as discrete or continuous. A stochastic process is a collection of random variables indexed by time, denoted as {X t | t ∈ T}. Each random variable X t represents the state of a system at time t . Stochastic processes are fundamental for modeling systems that evolve randomly over time. Probability Distributions A Probability Density Function (PDF) describes the likelihood of a continuous random variable taking on a value within a specific range. For a continuous random variable X , the probability that X lies between a and b is the integral of its PDF, f(x), from a to b . The Gaussian (or Normal) distribution is a symmetric, bell-shaped curve defined by its mean (μ) and variance (σ²). It is widely used because many natural phenomena approximate this distribution. Stationarity in Time Series For a",
+      "procedure": [
+        "Input Parameters: Number of Samples: Use the input field to enter the total number of discrete data points that represent the signal over a certain time period.",
+        "Mean: Use the input field to enter the mean value of the signal, which represents its average amplitude.",
+        "Variance: Use the input field to enter the variance of the signal, which measures the spread or power of the signal values around the mean.",
+        "Channel Impulse Response: Enter the impulse response values or coefficients that describe how the channel affects the transmitted signal.",
+        "AR Coefficients: Specify the coefficients for the Auto-Regressive (AR) part of the ARMA model, which defines how past signal values influence the current value.",
+        "MA Coefficients: Specify the coefficients for the Moving Average (MA) part of the ARMA model, which defines how past noise terms influence the current value of the signal.",
+        "ARMA Coefficients: Specify the coefficients for the ARMA model, which combine both AR and MA effects to define how past signal values and noise terms influence the current value.",
+        "Noisy Sinusoidal Parameters: Specify the amplitude and frequency values for the noisy sinusoidal signal if it is selected from the 'Choose Input Type' dropdown.",
+        "1. Generate the WSS Signal: Click the “Generate WSS” button to create a WSS signal has statistical properties (like mean and autocorrelation) that do not change with time shifts.",
+        "2. Generate the Channel Impulse Response: Click the “Generate CIR” button to generate the impulse response values or coefficients.",
+        "3. Generate Output Signal when System is LTI: Click the “Generate Output” button to perform the convolution of the input WSS signal with the LTI channel coefficients. The resulting signal is the output.",
+        "4. Check Auto-correlation for the Input Signal: Click the “Check Auto-correlation for Input” button to measure the similarity between the input WSS signal and a time-shifted version of itself."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study the statistical properties of the output response of a system when the input is wide sense stationary To analyze the statistical properties of the output response of a system when the input is wide-sense stationary, under different conditions: linear time-invariant (LTI) systems, and systems modeled as ARMA",
+      "downloadedAt": "2026-12-12T21:16:58.226Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__4",
       "name": "Analog amplitude, frequency, and phase modulation and demodulation with spectrum analysis",
       "url": "https://adc-iitd.vlabs.ac.in/exp/spectrum-analysis/",
-      "extractedTitle": "Analog amplitude, frequency, and phase modulation and demodulation with spectrum analysis",
-      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis The purpose of a communication system is to transmit signals that carry information from a transmitter to a receiver through a communication channel. These signals, which represent the original message or information from the source, are sometimes referred to as low-frequency or original signals . To transmit these signals efficiently, their frequency range is shifted to higher frequencies suitable for the communication channel, and then shifted back to the original ra",
+      "extractedTitle": "Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis To explore and analyze the principles of analog amplitude, frequency, and phase modulation and demodulation, along with spectrum analysis to understand their effects on signal properties and applications in communication systems",
       "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis The purpose of a communication system is to transmit signals that carry information from a transmitter to a receiver through a communication channel. These signals, which represent the original message or information from the source, are sometimes referred to as low-frequency or original signals . To transmit these signals efficiently, their frequency range is shifted to higher frequencies suitable for the communication channel, and then shifted back to the original range at the receiver. For example, a radio system operates at frequencies above 30 kHz, whereas the original signal typically contains audio frequencies. This frequency shift is necessary for successful transmission. This shift is achieved using modulation , which is the process of varying a characteristic of a carrier signal according to the original message signal. A common carrier is a sinusoidal wave, and such a process is called continuous-wave modulation. The output of this process is called the modulated signal . Modulation is performed at the transmitting end of the communication system. At the receiver, the original message signal is recovered using demodulation , which reverses the modulation process. In Amplitude Modulation (AM) , the amplitude of the sinusoidal carrier is varied according to the message signal. Frequency Modulation (FM) and Phase Modulation (PM) involve varying the instantaneous frequency or phase of the carrier according to the message signal. Amplitude Modulation Frequency Modulation Phase Modulation",
       "procedure": [],
-      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/spectrum-analysis/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis The purpose of a communication system is to transmit signals that carry information from a transmitter to a receiver through a communication channel. These signals, which represent the original message or information from the source, are sometimes referred to as low-frequency or original signals . To transmit these signals efficiently, their frequency range is shifted to higher frequencies suitable for the communication channel, and then shifted back to the original ra",
-      "downloadedAt": "2026-12-12T07:56:33.383Z"
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Analog amplitude, frequency and phase modulation and demodulation with spectrum analysis To explore and analyze the principles of analog amplitude, frequency, and phase modulation and demodulation, along with spectrum analysis to understand their effects on signal properties and applications in communication systems",
+      "downloadedAt": "2026-12-12T21:17:00.406Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__5",
       "name": "DSB-SC, SSB-SC Modulator & Detector",
       "url": "https://adc-iitd.vlabs.ac.in/exp/dsb-sc-ssb-sc/",
       "extractedTitle": "DSB-SC, SSB-SC Modulator & Detector",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
-      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/dsb-sc-ssb-sc/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:13:49.442Z"
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab DSB-SC, SSB-SC Modulator & Detector To implement and analyze DSB-SC and SSB-SC modulation and demodulation techniques",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab DSB-SC, SSB-SC Modulator & Detector Similar to amplitude-modulated (AM) signals, double sideband full carrier (DSB-FC) signals include both the upper and lower sidebands along with the carrier signal. In contrast, double sideband suppressed carrier (DSB-SC) modulation transmits only the sidebands of the modulated signal, omitting the carrier signal itself. In single sideband suppressed carrier (SSB-SC) modulation, the original message signal can be reconstructed using only one sideband—either the upper or the lower. In this case, only the selected sideband is transmitted. Hence, the transmission bandwidth can be reduced by half if one sideband is entirely suppressed. This leads to single sideband (SSB) modulation. In SSB modulation, bandwidth savings are accompanied by a considerable increase in equipment complexity. DSB-SC Modulation SSB-SC Modulation",
+      "procedure": [
+        "1. Generate Message Signal: Click the “Generate Message” button to generate the message signal.",
+        "2. Generate Carrier Signal: Click the “Generate Carrier” button to generate the carrier signal.",
+        "3. Generate Modulated Signal Once the frequencies are selected, click on the \"Generate Modulated Signal\" button. This action will display the DSB-SC or SSB-SC modulated signal based on the selected modulation technique.",
+        "4. View Frequency Spectrums If you wish to analyze the frequency components, click on the \"Show Frequency Spectrums\" button. This will generate and display the frequency spectrums of the message signal, the modulated signal, and the demodulated signal.",
+        "5. Perform Demodulation To recover the original message signal, click on the \"Perform Demodulation\" button. This will execute the demodulation process and display the demodulated signal."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab DSB-SC, SSB-SC Modulator & Detector To implement and analyze DSB-SC and SSB-SC modulation and demodulation techniques",
+      "downloadedAt": "2026-12-12T21:16:58.648Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__6",
@@ -108,13 +114,13 @@
       "id": "ece-analog-and-digital-communications-virtual-lab-new__7",
       "name": "Amplitude Shift Keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
       "url": "https://adc-iitd.vlabs.ac.in/exp/amplitude-shift-keying/",
-      "extractedTitle": "Amplitude Shift Keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
-      "aim": "",
+      "extractedTitle": "Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
       "theory": "",
       "procedure": [],
-      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/amplitude-shift-keying/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:13:49.612Z"
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
+      "downloadedAt": "2026-12-12T21:17:00.510Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__8",
@@ -143,30 +149,32 @@
       "id": "ece-analog-and-digital-communications-virtual-lab-new__9",
       "name": "Study of the effect of the channel on the system with various modulations",
       "url": "https://adc-iitd.vlabs.ac.in/exp/effect-of-channel/",
-      "extractedTitle": "Study of the effect of the channel on the system with various modulations",
-      "aim": "",
-      "theory": "",
-      "procedure": [],
-      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/effect-of-channel/simulation/index.html",
-      "summary": "",
-      "downloadedAt": "2026-12-12T16:13:50.669Z"
+      "extractedTitle": "Study of effect of channel on system with various modulation",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of effect of channel on system with various modulation To analyze the impact of Rayleigh Fading (due to multi-path) and AWGN on the performance of different modulation schemes, focusing on how multipath interference influences signal and bit error rates (BER).",
+      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of effect of channel on system with various modulation Impact of Rayleigh Fading and AWGN on Digital Communication Systems Understanding the digital communication process involves several key stages. Each stage is crucial for ensuring that the message signal is transmitted effectively and accurately. Below is a detailed overview of each stage in the process: 1. Message Signal: This is the original data or information that needs to be transmitted from the sender to the receiver. It can be in the form of text, audio, video, or any other type of data. The message signal, denoted as x(t) , is the input to the communication system, representing the content that the sender wants to convey. For digital systems, this often means a sequence of binary bits (0s and 1s). 2. Modulation: To prepare the message signal for transmission over a communication channel, it must be modulated onto a carrier signal. Modulation involves varying a property (amplitude, frequency, or phase) of a high-frequency carrier wave in accordance with the message signal. This process converts the baseband message signal into a passband signal suitable for transmission. Let the original message signal (after digital-to-analog conversion or symbol mapping) be m(t) . A common carrier signal is a sinusoid: A c cos(2πf c t) , where A c is the carrier amplitude and f c is the carrier frequency. For example, in Binary Phase Shift Keying (BPSK), the modulated signal x(t) might be: x(t) = A c cos(2πf c t + φ(t)) Where φ(t) is the phase shift determined by m(t) (e.g., 0 for a '1' and π for a '0'). Common digital modulation",
+      "procedure": [
+        "SNR (dB): Enter the desired signal-to-noise ratio in decibels.",
+        "Number of Multipaths: Input the number of multipath components in the channel to simulate Rayleigh fading.",
+        "Excess Delay (ms): Specify the delay experienced by each multipath in milliseconds.",
+        "Bit Rate (bps): The bit rate of the message signal in bits is fixed at 100 bits per second.",
+        "The signal affected by Rayleigh fading + AWGN noise .",
+        "The signal affected by AWGN noise only ."
+      ],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of effect of channel on system with various modulation To analyze the impact of Rayleigh Fading (due to multi-path) and AWGN on the performance of different modulation schemes, focusing on how multipath interference influences signal and bit error rates (BER).",
+      "downloadedAt": "2026-12-12T21:16:59.519Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__10",
       "name": "Study of Modulation schemes with Memory, like MSK, GMSK, etc.",
       "url": "https://adc-iitd.vlabs.ac.in/exp/modulation-schemes/",
-      "extractedTitle": "Study of Modulation schemes with Memory, like MSK, GMSK, etc.",
-      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. Minimum Shift Keying (MSK) In digital modulation, minimum-shift keying (MSK) is a type of continuous-phase frequency-shift keying. Similar to OQPSK, MSK is encoded with bits alternating between quadrature components, with the Q component delayed by half the symbol period. However, instead of square pulses as OQPSK uses, MSK encodes each bit as a half sinusoid. This results in a constant-modulus signal, which reduces problems caused by non-linear distortion. In addition to being viewed as related ",
-      "theory": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. Minimum Shift Keying (MSK) In digital modulation, minimum-shift keying (MSK) is a type of continuous-phase frequency-shift keying. Similar to OQPSK, MSK is encoded with bits alternating between quadrature components, with the Q component delayed by half the symbol period. However, instead of square pulses as OQPSK uses, MSK encodes each bit as a half sinusoid. This results in a constant-modulus signal, which reduces problems caused by non-linear distortion. In addition to being viewed as related to OQPSK, MSK can also be viewed as a continuous phase frequency shift keyed (CPFSK) signal with a frequency separation of one half the bit rate. This specific frequency separation ensures that the phase shift over a bit period is exactly ±π/2. Mathematical representation: The resulting MSK signal can be represented by the formula: $$s(t) = a_I(t) \\cos\\left(\\frac{\\pi t}{2T}\\right) \\cos(\\omega_c t) - a_Q(t) \\sin\\left(\\frac{\\pi t}{2T}\\right) \\sin(\\omega_c t)$$ where \\( a_I(t) \\) and \\( a_Q(t) \\) encode the even and odd information respectively with a sequence of square pulses of duration \\( 2T \\), and \\( \\omega_c \\) is the carrier angular frequency. Using the trigonometric identity, this can be rewritten in a form where the phase and frequency modulation are more obvious: where the continuously-varying phase \\( \\phi_k(t) \\) is given by: $$\\phi_k(t) = b(t) \\frac{\\pi t}{2T} + \\phi_0$$ So, this can be rewritten in a form where the phase and frequency modulation are more obvious, s(t) = \\cos \\Bigg( \\omega_c t + b(t) \\frac{\\pi t}{2T} +",
-      "procedure": [
-        "Number of Bits: Enter the desired number of bits you want to generate (e.g., 100).",
-        "Carrier Frequency (Hz): Input the carrier frequency for the modulation (e.g., 1000 Hz).",
-        "Baud Rate (Hz): Specify the baud rate for the transmission (e.g., 200).",
-        "Modulation Type: Select the modulation type from the dropdown menu (either MSK or GMSK)."
-      ],
-      "simulationUrl": "https://adc-iitd.vlabs.ac.in/exp/modulation-schemes/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. Minimum Shift Keying (MSK) In digital modulation, minimum-shift keying (MSK) is a type of continuous-phase frequency-shift keying. Similar to OQPSK, MSK is encoded with bits alternating between quadrature components, with the Q component delayed by half the symbol period. However, instead of square pulses as OQPSK uses, MSK encodes each bit as a half sinusoid. This results in a constant-modulus signal, which reduces problems caused by non-linear distortion. In addition to being viewed as related ",
-      "downloadedAt": "2026-12-12T07:56:31.766Z"
+      "extractedTitle": "Study of Modulation schemes with Memory, like MSK, GMSK etc.",
+      "aim": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. The aim of this experiment is to study and analyze modulation schemes with memory, specifically Minimum Shift Keying (MSK) and Gaussian Minimum Shift Keying (GMSK).",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "https://adc-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Analog and Digital Communications Virtual Lab Study of Modulation schemes with Memory, like MSK, GMSK etc. The aim of this experiment is to study and analyze modulation schemes with memory, specifically Minimum Shift Keying (MSK) and Gaussian Minimum Shift Keying (GMSK).",
+      "downloadedAt": "2026-12-12T21:17:00.515Z"
     },
     {
       "id": "ece-analog-and-digital-communications-virtual-lab-new__11",

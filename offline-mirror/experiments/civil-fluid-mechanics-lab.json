@@ -26,14 +26,14 @@
       ],
       "simulationUrl": "https://fm-nitk.vlabs.ac.in/exp/calibration-of-v-notch/simulation/index.html",
       "summary": "Civil Engineering Fluid Mechanics Lab Calibration of V-Notch To determine the coefficient of discharge of V-notch.",
-      "downloadedAt": "2026-12-12T16:15:34.731Z"
+      "downloadedAt": "2026-12-12T21:26:38.312Z"
     },
     {
       "id": "civil-fluid-mechanics-lab__2",
       "name": "Calibration of Rectangular notch",
       "url": "https://fm-nitk.vlabs.ac.in/exp/calibration-rectangular-notch/",
-      "extractedTitle": "Calibration of Rectangular notch",
-      "aim": "Civil Engineering Fluid Mechanics Lab Calibration of Rectangular Notch INTRODUCTION A Notch is a device used for measuring the rate of flow of a liquid through a small channel or a tank. It may be defined as an opening in the side of a tank or vessel such as liquid surface in the tank is below the level of opening. Notches can be of different shapes such as triangular, rectangular, trapezoidal, stepped notch, etc. the bottom of the notch over which the water flows is known as crest or sill and the thin sheet of water flowing through the notch is known as nappe or vein. The edges of the notch are bevelled on the downstream side so as to have a",
+      "extractedTitle": "Calibration of Rectangular Notch",
+      "aim": "Civil Engineering Fluid Mechanics Lab Calibration of Rectangular Notch To determine the coefficient of discharge of Rectangular notch.",
       "theory": "Civil Engineering Fluid Mechanics Lab Calibration of Rectangular Notch INTRODUCTION A Notch is a device used for measuring the rate of flow of a liquid through a small channel or a tank. It may be defined as an opening in the side of a tank or vessel such as liquid surface in the tank is below the level of opening. Notches can be of different shapes such as triangular, rectangular, trapezoidal, stepped notch, etc. the bottom of the notch over which the water flows is known as crest or sill and the thin sheet of water flowing through the notch is known as nappe or vein. The edges of the notch are bevelled on the downstream side so as to have a sharp-edged sides and crest resulting in minimum contact with the flowing fluid. The discharge over notch is measured by measuring the head acting over the notch. As water approaches the notch, its surface becomes curved. Therefore, the head over the notch is to be measured at the upstream of the notch where the effect of curvature is minimum. Also, it should be close to the notch so that the loss of energy between head measuring section and notch is negligible. In practical, the head over notch is measured at a distance of 3 to 4 times the maximum head from the notch. Classifications of notch: Rectangular notch: It takes its name from the shape of its notch. The discharge through a weir or notch is directly related to the water depth or head (H). This head is affected by the condition of the crest, the contraction, the velocity of approaching stream and the elevation of the water surface downstream from the weir. Trapezoidal or Cipolletti notch: The Cipolletti notch is trapezoidal in shape. The slope of the sides, inclined",
       "procedure": [
         "Open the Calibration of Rectangular notch experiment and click on the next button shown at the bottom right corner.",
@@ -46,31 +46,21 @@
         "Calculate coefficient of discharge for rectangular notch.",
         "Repeat the same procedure, after certain trials, click on the red button to stop the pump."
       ],
-      "simulationUrl": "https://fm-nitk.vlabs.ac.in/exp/calibration-rectangular-notch/simulation/index.html",
-      "summary": "Civil Engineering Fluid Mechanics Lab Calibration of Rectangular Notch INTRODUCTION A Notch is a device used for measuring the rate of flow of a liquid through a small channel or a tank. It may be defined as an opening in the side of a tank or vessel such as liquid surface in the tank is below the level of opening. Notches can be of different shapes such as triangular, rectangular, trapezoidal, stepped notch, etc. the bottom of the notch over which the water flows is known as crest or sill and the thin sheet of water flowing through the notch is known as nappe or vein. The edges of the notch are bevelled on the downstream side so as to have a",
-      "downloadedAt": "2026-12-12T16:15:35.814Z"
+      "simulationUrl": "",
+      "summary": "Civil Engineering Fluid Mechanics Lab Calibration of Rectangular Notch To determine the coefficient of discharge of Rectangular notch.",
+      "downloadedAt": "2026-12-12T21:26:38.828Z"
     },
     {
       "id": "civil-fluid-mechanics-lab__3",
       "name": "Impact of jet",
       "url": "https://fm-nitk.vlabs.ac.in/exp/impact-of-jet/",
-      "extractedTitle": "Impact of jet",
-      "aim": "Civil Engineering Fluid Mechanics Lab Impact of Jet INTRODUCTION The liquid comes out in the form of a jet from the outlet of a nozzle, which is fitted to a pipe through which the liquid if flowing under pressure. If some plate, which may be fixed or moving, is placed in the path of the jet, a force is exerted by the jet on the plate. This force is obtained from Newton’s second law of motion or from impulse-moment equation. Thus impact of jet means the force exerted by the jet on a plate which may be stationary or moving. In this chapter, the following cases of the impact jet i.e., the force exerted by the jet on a plate, will be considered: ",
+      "extractedTitle": "Impact of Jet",
+      "aim": "Civil Engineering Fluid Mechanics Lab Impact of Jet To determine the coefficient of impact of jet on vanes.",
       "theory": "Civil Engineering Fluid Mechanics Lab Impact of Jet INTRODUCTION The liquid comes out in the form of a jet from the outlet of a nozzle, which is fitted to a pipe through which the liquid if flowing under pressure. If some plate, which may be fixed or moving, is placed in the path of the jet, a force is exerted by the jet on the plate. This force is obtained from Newton’s second law of motion or from impulse-moment equation. Thus impact of jet means the force exerted by the jet on a plate which may be stationary or moving. In this chapter, the following cases of the impact jet i.e., the force exerted by the jet on a plate, will be considered: Force exerted by a jet on a stationary plate when Plate is vertical to the jet, Plate is inclined to the jet, and Plate is curved. Force is exerted by the jet on the moving plate, when Plate is vertical to the jet, Plate is inclined to the jet, and Plate is curved Force exerted by a jet on a stationary vertical plate : Consider a jet of water coming out of the nozzle, strikes a flat vertical plate as shown in the Figure 1. The jet after striking the plate will move along the plate. But the plate is right angles to the jet. Hence the jet after striking will get deflected by 90°. Hence the component of the velocity of the jet, in the direction of the jet, after striking will be zero. The force exerted by the jet on the plate in the direction of the jet = (initial momentum - final momentum)/ time For deriving the above equation, we have taken initial velocity minus final velocity and not final velocity minus initial velocity. If the force exerted on the jet is to be calculated then final minus the initial velocity is taken. But if the",
-      "procedure": [
-        "Open Impact of Jet on Vanes experiment, a window will appear as shown.",
-        "Select the type of vanes to be used in the experiment, then click NEXT button",
-        "Click on spirit level, and then click on counter balance to move it and make the arm horizontal.",
-        "Here to measure the length of weighing pan and counter balance distance click on scale, then click NEXT button.",
-        "Click on pan, the region will get zoomed, again click on weight to add it to the weighing pan.",
-        "Now open the inlet valve and adjust the counter balance to make arm horizontal.",
-        "Click on tank outlet valve to measure the discharge by closing the valve and record time taken for 5cm rise.",
-        "The observation and calculation of the trial is given here. Now repeat the same procedure for other trials.",
-        "Click on graph title to plot the graph."
-      ],
-      "simulationUrl": "https://fm-nitk.vlabs.ac.in/exp/impact-of-jet/simulation/index.html",
-      "summary": "Civil Engineering Fluid Mechanics Lab Impact of Jet INTRODUCTION The liquid comes out in the form of a jet from the outlet of a nozzle, which is fitted to a pipe through which the liquid if flowing under pressure. If some plate, which may be fixed or moving, is placed in the path of the jet, a force is exerted by the jet on the plate. This force is obtained from Newton’s second law of motion or from impulse-moment equation. Thus impact of jet means the force exerted by the jet on a plate which may be stationary or moving. In this chapter, the following cases of the impact jet i.e., the force exerted by the jet on a plate, will be considered: ",
-      "downloadedAt": "2026-12-12T16:15:36.592Z"
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Civil Engineering Fluid Mechanics Lab Impact of Jet To determine the coefficient of impact of jet on vanes.",
+      "downloadedAt": "2026-12-12T21:20:08.912Z"
     },
     {
       "id": "civil-fluid-mechanics-lab__4",
@@ -92,7 +82,7 @@
       ],
       "simulationUrl": "https://fm-nitk.vlabs.ac.in/exp/friction-in-pipes/simulation/index.html",
       "summary": "Civil Engineering Fluid Mechanics Lab Friction in Pipes To determine friction in pipes.",
-      "downloadedAt": "2026-12-12T16:15:33.646Z"
+      "downloadedAt": "2026-12-12T21:26:35.828Z"
     },
     {
       "id": "civil-fluid-mechanics-lab__5",
@@ -114,7 +104,7 @@
       ],
       "simulationUrl": "https://fm-nitk.vlabs.ac.in/exp/venturimeter/simulation/index.html",
       "summary": "Civil Engineering Fluid Mechanics Lab Venturimeter To determine the coefficient of discharge of given venturimeter.",
-      "downloadedAt": "2026-12-12T16:15:34.708Z"
+      "downloadedAt": "2026-12-12T21:26:38.310Z"
     }
   ]
 }

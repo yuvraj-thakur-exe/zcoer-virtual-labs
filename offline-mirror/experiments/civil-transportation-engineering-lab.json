@@ -26,14 +26,14 @@
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/crushing-value/simulation/index.html",
       "summary": "Civil Engineering Transportation Engineering Crushing Value of Aggregate To assess the strength of coarse aggregates used in the pavement components under gradually applied load and to determine the aggregates crushing value of the given sample of aggregates.",
-      "downloadedAt": "2026-12-12T16:15:38.501Z"
+      "downloadedAt": "2026-12-12T21:26:39.471Z"
     },
     {
       "id": "civil-transportation-engineering-lab__2",
       "name": "Impact Test on Aggregate",
       "url": "https://ts-nitk.vlabs.ac.in/exp/impact-test/",
       "extractedTitle": "Impact Test on Aggregate",
-      "aim": "Civil Engineering Transportation Engineering Impact Test on Aggregate INTRODUCTION Aggregates undergo significant wear and tear throughout their life. Aggregates must be hard and tough enough to resist crushing, degradation and disintegration and be able to transmit loads from the pavement surface to the underlying layers and eventually the subgrade. Testing the strength of parent rock alone does not exactly indicate the strength of aggregates in concrete. For this reason assessment of strength of the aggregates are made by using a sample bulk aggregates in standardized manner.Several tests are thus performed to assess the stability and quali",
+      "aim": "Civil Engineering Transportation Engineering Impact Test on Aggregate To evaluate the toughness of aggregates to break down under application of impact and to determine aggregate impact value of the given sample of aggregate.",
       "theory": "Civil Engineering Transportation Engineering Impact Test on Aggregate INTRODUCTION Aggregates undergo significant wear and tear throughout their life. Aggregates must be hard and tough enough to resist crushing, degradation and disintegration and be able to transmit loads from the pavement surface to the underlying layers and eventually the subgrade. Testing the strength of parent rock alone does not exactly indicate the strength of aggregates in concrete. For this reason assessment of strength of the aggregates are made by using a sample bulk aggregates in standardized manner.Several tests are thus performed to assess the stability and quality of roads. The Aggregate Impact Value Test is one such test. The impact test is a type of quality control test for highway pavements that is used to determine the suitability of aggregates for use in highway pavement construction. The principal mechanical property of aggregate required in any construction is Satisfactory resistance to crushing under the roller during construction Adequate resistance to surface abrasion under traffic Aggregates used in road construction should be strong enough to resist abrasion and crushing and also the impact load. If aggregates are weak, then the stability of pavement structure will be adversely affected. The toughness of aggregate is its ability to resist sudden load acting on it. The movement of vehicles on the road sometimes gives rise to impact loading which results in breaking of aggregates into smaller pieces. Therefore the aggregates should have sufficient toughness to resist their disintegration due to impact. This characteristic of aggregate is measured by impact value test. Aggregate",
       "procedure": [
         "When you open Impact Test on Aggregates simulation, a window will open as shown below, click on Description to understand the terminologies, click on NEXT button to proceed.",
@@ -50,8 +50,8 @@
         "Place the cylinder in the setup by clicking on the cylinder, then click on the screw to remove it."
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/impact-test/simulation/index.html",
-      "summary": "Civil Engineering Transportation Engineering Impact Test on Aggregate INTRODUCTION Aggregates undergo significant wear and tear throughout their life. Aggregates must be hard and tough enough to resist crushing, degradation and disintegration and be able to transmit loads from the pavement surface to the underlying layers and eventually the subgrade. Testing the strength of parent rock alone does not exactly indicate the strength of aggregates in concrete. For this reason assessment of strength of the aggregates are made by using a sample bulk aggregates in standardized manner.Several tests are thus performed to assess the stability and quali",
-      "downloadedAt": "2026-12-12T16:15:40.038Z"
+      "summary": "Civil Engineering Transportation Engineering Impact Test on Aggregate To evaluate the toughness of aggregates to break down under application of impact and to determine aggregate impact value of the given sample of aggregate.",
+      "downloadedAt": "2026-12-12T21:26:42.058Z"
     },
     {
       "id": "civil-transportation-engineering-lab__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/los-angeles-abrasion/simulation/index.html",
       "summary": "Civil Engineering Transportation Engineering Los Angeles Abrasion Test on Aggregate To determine the abrasion value of coarse aggregate by using Los - Angeles testing machine with an abrasive charge.",
-      "downloadedAt": "2026-12-12T16:15:38.641Z"
+      "downloadedAt": "2026-12-12T21:26:40.907Z"
     },
     {
       "id": "civil-transportation-engineering-lab__4",
@@ -98,7 +98,7 @@
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/ductility-test/simulation/index.html",
       "summary": "Civil Engineering Transportation Engineering Ductility Test on Bitumen To determine the ductility value of asphaltic bitumen.",
-      "downloadedAt": "2026-12-12T16:15:38.507Z"
+      "downloadedAt": "2026-12-12T21:26:39.455Z"
     },
     {
       "id": "civil-transportation-engineering-lab__5",
@@ -120,7 +120,7 @@
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/softening-point-test/simulation/index.html",
       "summary": "Civil Engineering Transportation Engineering Softening Point of Bitumen To determine the softening point of the given sample of bitumen.",
-      "downloadedAt": "2026-12-12T16:15:38.485Z"
+      "downloadedAt": "2026-12-12T21:26:41.042Z"
     },
     {
       "id": "civil-transportation-engineering-lab__6",
@@ -140,7 +140,7 @@
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/penetration-test/simulation/index.html",
       "summary": "Civil Engineering Transportation Engineering Penetration Test on Bitumen To determine consistency of bitumen or the grade of the bitumen by penetration test.",
-      "downloadedAt": "2026-12-12T16:15:37.953Z"
+      "downloadedAt": "2026-12-12T21:26:39.346Z"
     },
     {
       "id": "civil-transportation-engineering-lab__7",
@@ -163,7 +163,7 @@
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/specific-gravity-test/simulation/index.html",
       "summary": "Civil Engineering Transportation Engineering Specific Gravity Test on Bitumen To determine the specific gravity of the given sample of bitumen.",
-      "downloadedAt": "2026-12-12T16:15:37.880Z"
+      "downloadedAt": "2026-12-12T21:26:39.938Z"
     },
     {
       "id": "civil-transportation-engineering-lab__8",
@@ -188,7 +188,7 @@
       ],
       "simulationUrl": "https://ts-nitk.vlabs.ac.in/exp/california-bearing-ratio-test/simulation/index.html",
       "summary": "Civil Engineering Transportation Engineering California Bearing Ratio Test on Soil To determine California Bearing Ratio value of soil by conducting load penetration test.",
-      "downloadedAt": "2026-12-12T16:15:38.050Z"
+      "downloadedAt": "2026-12-12T21:26:39.405Z"
     }
   ]
 }

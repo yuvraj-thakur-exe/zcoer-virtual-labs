@@ -13,7 +13,7 @@
       "procedure": [],
       "simulationUrl": "https://fm-kif-iitb.vlabs.ac.in/exp/continuity-equation/simulation/index.html",
       "summary": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Introduction to continuity equation AIM: To study continuity equation.",
-      "downloadedAt": "2026-12-12T16:15:52.417Z"
+      "downloadedAt": "2026-12-12T21:26:45.622Z"
     },
     {
       "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__2",
@@ -25,7 +25,7 @@
       "procedure": [],
       "simulationUrl": "https://fm-kif-iitb.vlabs.ac.in/exp/velocity-acceleration/simulation/index.html",
       "summary": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Kinematics of Flow and Ideal flow: Velocity and Acceleration AIM: To find velocity and acceleration.",
-      "downloadedAt": "2026-12-12T16:15:53.470Z"
+      "downloadedAt": "2026-12-12T21:26:45.966Z"
     },
     {
       "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__3",
@@ -33,7 +33,7 @@
       "url": "https://fm-kif-iitb.vlabs.ac.in/exp/velocity-stream/",
       "extractedTitle": "Velocity Potential Function and Stream Function",
       "aim": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Velocity Potential Function and Stream Function AIM: To study velocity potential function and stream function.",
-      "theory": "",
+      "theory": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Velocity Potential Function and Stream Function 1. Velocity Potential Function It is defined as a scalar function of space and time such that its negative derivative with respect to any direction gives the fluid velocity in that direction. It is defined by Φ(Phi). Mathematically, the velocity, Potential is defined as Φ = f(x,y,z) for steady flow such that u = -\\frac{\\partial\\phi}{∂x},\\ \\ v = -\\frac{\\partial\\phi}{∂y}, \\ w = -\\frac{\\partial\\phi}{∂z} \\quad \\quad \\quad ...equ(1) where u, v and w are the components of velocity in x, y and z directions respectively. The velocity components in cylindrical polar co-ordinates in terms of velocity potential function are given by u_r = \\frac{\\partial\\phi}{∂r}, \\ \\ u_{\\theta} = \\frac{1}{r} \\frac{∂ϕ}{∂\\theta} \\quad \\quad \\quad ...equ(1.1) u r = velocity component in radial direction (i.e., in r direction) u θ = velocity component in tangential direction (i.e., in θ direction) The continuity equation for an incompressible steady flow is $$\\frac{∂u}{∂x} + \\frac{∂v}{∂y} + \\frac{∂w}{∂z} = 0.$$ Substituting the values of u, w and w from equation (1), we get $$\\frac{\\partial}{∂x}\\left(-\\frac{∂\\phi}{∂x}\\right) + \\frac{\\partial}{∂y}\\left(-\\frac{∂\\phi}{∂y}\\right) + \\frac{\\partial}{∂z}\\left(-\\frac{∂\\phi}{∂z}\\right) = 0 $$ $$ \\frac{\\partial^2 \\phi}{∂x^2} + \\frac{\\partial^2 \\phi}{∂y^2} + \\frac{\\partial^2 \\phi}{∂z^2} = 0 \\quad \\quad \\quad ...equ(2) $$ Equation (2) is a Laplace equation. For two-dimension case, equation (2) reduces to $$\\frac{\\partial^2 \\phi}{∂x^2} + \\frac{\\partial^2 \\phi}{∂y^2} = 0 \\quad \\quad \\quad ...equ(3) $$ If any value of Φ that satisfies the Laplace",
       "procedure": [
         "Step 1 : Click next to start.",
         "Step 2 : Enter the expression",
@@ -46,9 +46,9 @@
         "Step 9 : Enter the integration",
         "Step 10 : Calculate"
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://fm-kif-iitb.vlabs.ac.in/exp/velocity-stream/simulation/index.html",
       "summary": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Velocity Potential Function and Stream Function AIM: To study velocity potential function and stream function.",
-      "downloadedAt": "2026-12-12T16:15:54.350Z"
+      "downloadedAt": "2026-12-12T21:26:45.758Z"
     },
     {
       "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__4",
@@ -60,19 +60,19 @@
       "procedure": [],
       "simulationUrl": "https://fm-kif-iitb.vlabs.ac.in/exp/shear-strain/simulation/index.html",
       "summary": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Rotational, Irrotational flow and Shear strain AIM: To study Rotational, Irrotational flow and Shear strain.",
-      "downloadedAt": "2026-12-12T16:15:52.566Z"
+      "downloadedAt": "2026-12-12T21:26:48.257Z"
     },
     {
       "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__5",
       "name": "Vortex Flow",
       "url": "https://fm-kif-iitb.vlabs.ac.in/exp/vortex-flow/",
-      "extractedTitle": "Vortex Flow",
-      "aim": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Kinematics of Flow and Ideal flow: Vortex Flow",
+      "extractedTitle": "Kinematics of Flow and Ideal flow: Vortex Flow",
+      "aim": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Kinematics of Flow and Ideal flow: Vortex Flow AIM: To study vortex flow.",
       "theory": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Kinematics of Flow and Ideal flow: Vortex Flow",
       "procedure": [],
       "simulationUrl": "https://fm-kif-iitb.vlabs.ac.in/exp/vortex-flow/simulation/index.html",
-      "summary": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Kinematics of Flow and Ideal flow: Vortex Flow",
-      "downloadedAt": "2026-12-12T16:15:54.129Z"
+      "summary": "Chemical Engineering Fluid Mechanics - Kinematics of Flow and Ideal Flow Kinematics of Flow and Ideal flow: Vortex Flow AIM: To study vortex flow.",
+      "downloadedAt": "2026-12-12T21:26:45.637Z"
     }
   ]
 }

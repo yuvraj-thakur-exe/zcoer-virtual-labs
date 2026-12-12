@@ -25,10 +25,14 @@
       "extractedTitle": "Iterative Deepening Depth First Search",
       "aim": "Computer Science and Engineering Artificial Intelligence II Iterative Deepening Depth First Search Understand the Iterative Deepening Depth-First Search algorithm and its iterative nature: Learn the working principles of the Iterative Deepening Depth-First Search algorithm, focusing on its iterative approach to exploring the search space. Explore the depth-limited search and iterative deepening: Understand how IDDFS performs a series of depth-limited searches, gradually increasing the depth limit with each iteration until the goal node is found. Visualize the search process and path history: Observe the step-by-step search process of the Iterative Deepening Depth-First Search algorithm on a graph, highlighting the nodes expanded, the path taken, and the depth limit for each iteration.",
       "theory": "Computer Science and Engineering Artificial Intelligence II Iterative Deepening Depth First Search Introduction Iterative Deepening Depth-First Search (IDDFS) is an uninformed search algorithm that is used to explore or search through a graph. The key feature of IDDFS is its iterative approach, where the depth limit is progressively increased during each iteration. This method combines the memory efficiency of Depth-First Search (DFS) with the completeness and optimality properties of Breadth-First Search (BFS). IDDFS is particularly effective for large graphs where the depth is unknown or potentially infinite. IDDFS is a strategy where a depth-limited search is performed iteratively with increasing depth limits until the goal node is found. The algorithm uses Depth-First Search (DFS) at each iteration but restricts the search to a specific depth. STEP 1: Set the initial depth limit to 0. STEP 2: Perform a Depth-Limited Depth-First Search (DLDFS) from the starting node, restricting the search to the current depth limit. In DLDFS, the search is confined to a maximum depth, and nodes beyond that depth are not considered. STEP 3: If the goal node is encountered during DLDFS, return the path from the start node to the goal node. STEP 4: If the goal node is not found within the current depth limit, increase the depth limit by 1 and repeat steps 2 and 3. STEP 5: If the goal node is not found and the depth limit exceeds a predefined maximum depth or the depth of the tree, terminate the search process. Reference: Section 3.4.5 of Reference 1 Optimality and Completeness Since IDDFS explores the graph level by level (depth by depth), it will always find the shallowest solution",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Start Vertex: Initial state for the beginning of the algorithm.",
+        "End Vertex: Goal state, reaching which the algorithm halts. Step 2:",
+        "Click on the Start IDDFS button to begin the experiment. Step 3: View the central canvas and changes as you keep clicking the Next button. View the Instructions section for details about the controls. View the Information section for details about the algorithm."
+      ],
+      "simulationUrl": "https://ai2-iiith.vlabs.ac.in/exp/iterative-deepening-dfs/simulation/simulation.html",
       "summary": "Computer Science and Engineering Artificial Intelligence II Iterative Deepening Depth First Search Understand the Iterative Deepening Depth-First Search algorithm and its iterative nature: Learn the working principles of the Iterative Deepening Depth-First Search algorithm, focusing on its iterative approach to exploring the search space. Explore the depth-limited search and iterative deepening: Understand how IDDFS performs a series of depth-limited searches, gradually increasing the depth limit with each iteration until the goal node is found. Visualize the search process and path history: Observe the step-by-step search process of the Iter",
-      "downloadedAt": "2026-12-12T16:14:34.240Z"
+      "downloadedAt": "2026-12-12T21:19:37.774Z"
     },
     {
       "id": "cse-artificial-intelligence-ii-lab-new__3",
@@ -43,9 +47,9 @@
         "Click on the Start A* button to begin the experiment.",
         "View the central canvas and changes as you keep clicking the Next button. View the Information and Path History sections for more details."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ai2-iiith.vlabs.ac.in/exp/a-star-search/simulation/simulation.html",
       "summary": "Computer Science and Engineering Artificial Intelligence II This experiment is structured to demonstrate the A* search algorithm applied on a simple graph search setting. It provides a step-by-step understanding of the A* algorithm, its heuristic function, and how it can be used to find the shortest path between two nodes in a graph. Master the A* Search Algorithm : Develop a thorough understanding of the A* search algorithm, including its step-by-step execution and the mathematical principles underlying its combination of cost (g(n)) and heuristic (h(n)) functions. Explore the Role of Heuristics : Analyze heuristic functions, their impact on",
-      "downloadedAt": "2026-12-12T16:14:34.553Z"
+      "downloadedAt": "2026-12-12T21:19:37.699Z"
     },
     {
       "id": "cse-artificial-intelligence-ii-lab-new__4",
@@ -95,9 +99,9 @@
         "Click \"Next\" to calculate the Best Heuristic Value for the next state in the current iteration. Click \"Next\" again to move to the next state. When a terminal state is reached, the simulation stops and can be reset to start again by clicking \"Reset\" .",
         "Start beam search algorithm and type the answer in the observation tab when it stops. It will automatically proceed if the answer is correct."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ai2-iiith.vlabs.ac.in/exp/local-beam-search/simulation/simulation.html",
       "summary": "Computer Science and Engineering Artificial Intelligence II This experiment is structured to demonstrate the Beam Search algorithm applied to a simple N Queens problem. It provides a step-by-step understanding of the Beam Search algorithm, the heuristic function it uses, and how it balances between breadth-first and greedy search strategies. The experiment also illustrates how Beam Search can efficiently navigate large search spaces and the trade-offs associated with limiting the beam width. Understand the Beam Search Algorithm : Develop a thorough understanding of the Beam Search algorithm, including its iterative execution, the use of heuri",
-      "downloadedAt": "2026-12-12T16:14:34.534Z"
+      "downloadedAt": "2026-12-12T21:19:38.246Z"
     }
   ]
 }

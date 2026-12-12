@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/adder-circuit-verilog/simulation/index.html",
       "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of Adder circuit using Verilog To design and implement half adder and full adder circuits using Verilog, demonstrating their functionality through simulation.",
-      "downloadedAt": "2026-12-12T07:56:32.648Z"
+      "downloadedAt": "2026-12-12T21:26:01.146Z"
     },
     {
       "id": "ece-dld-with-verilog-virtual-laboratory-new__2",
@@ -51,14 +51,14 @@
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/multiplexer-verilog/simulation/index.html",
       "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of a Multiplexer using Verilog To design and implement a multiplexer circuit using Verilog, demonstrating its functionality through simulation.",
-      "downloadedAt": "2026-12-12T07:56:32.096Z"
+      "downloadedAt": "2026-12-12T21:26:02.259Z"
     },
     {
       "id": "ece-dld-with-verilog-virtual-laboratory-new__3",
       "name": "Design of ALU using Verilog",
       "url": "https://dldv-iiith.vlabs.ac.in/exp/alu-verilog/",
       "extractedTitle": "Design of ALU using Verilog",
-      "aim": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of ALU using Verilog This page provides a comprehensive overview of ALU design and implementation in Verilog, focusing on arithmetic and logical operations with different data types and precision levels. Understanding ALU An Arithmetic Logic Unit (ALU) is a fundamental component in digital systems that performs arithmetic and logical operations. The ALU is a critical part of the processor that handles all mathematical and logical computations. Basic ALU Operations The ALU performs the following fundamental operations: Arithmetic Operations Addition ( A + B A ",
+      "aim": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of ALU using Verilog To design and implement an arithmetic logic unit (ALU) using Verilog, demonstrating its functionality through simulation.",
       "theory": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of ALU using Verilog This page provides a comprehensive overview of ALU design and implementation in Verilog, focusing on arithmetic and logical operations with different data types and precision levels. Understanding ALU An Arithmetic Logic Unit (ALU) is a fundamental component in digital systems that performs arithmetic and logical operations. The ALU is a critical part of the processor that handles all mathematical and logical computations. Basic ALU Operations The ALU performs the following fundamental operations: Arithmetic Operations Addition ( A + B A + B A + B ) Subtraction ( A − B A - B A − B ) Multiplication ( A × B A \\times B A × B ) Division ( A ÷ B A \\div B A ÷ B ) Logical Operations AND ( A ⋅ B A \\cdot B A ⋅ B ) OR ( A + B A + B A + B ) XOR ( A ⊕ B A \\oplus B A ⊕ B ) NOT ( A ‾ \\overline{A} A ) ALU Function Table S 1 S_1 S 1 ​ S 0 S_0 S 0 ​ ( A + B ) % 2 (A + B)\\%2 ( A + B ) %2 C o u t C_{out} C o u t ​ A ⋅ B A \\cdot B A ⋅ B A + B A + B A + B A ⊕ B A \\oplus B A ⊕ B Data Types and Precision IEEE 754 Floating-Point Formats Half Precision (16-bit) 5 exponent bits 10 mantissa bits Range: ± 2 − 14 \\pm 2^{-14} ± 2 − 14 to ± 65504 \\pm 65504 ± 65504 Precision: ~3.3 decimal digits Single Precision (32-bit) 8 exponent bits 23 mantissa bits Range: ± 2 − 126 \\pm 2^{-126} ± 2 − 126 to ± 2 128 \\pm 2^{128} ± 2 128 Precision: ~7.2 decimal digits Double Precision (64-bit) 11 exponent bits 52 mantissa bits Range: ± 2 − 1022 \\pm 2^{-1022} ± 2 − 1022 to ± 2 1024 \\pm 2^{1024} ± 2 1024 Precision: ~15.9 decimal digits Fixed-Point Representation Q m . n m.n m . n format where: m m m : number of",
       "procedure": [
         "ALU Design: A combinational circuit that performs different arithmetic and logic operations on two inputs based on control signals.",
@@ -75,8 +75,8 @@
         "Select the appropriate signals: Inputs: A, B (data inputs), S0, S1 (select inputs)"
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/alu-verilog/simulation/index.html",
-      "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of ALU using Verilog This page provides a comprehensive overview of ALU design and implementation in Verilog, focusing on arithmetic and logical operations with different data types and precision levels. Understanding ALU An Arithmetic Logic Unit (ALU) is a fundamental component in digital systems that performs arithmetic and logical operations. The ALU is a critical part of the processor that handles all mathematical and logical computations. Basic ALU Operations The ALU performs the following fundamental operations: Arithmetic Operations Addition ( A + B A ",
-      "downloadedAt": "2026-12-12T07:56:34.300Z"
+      "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of ALU using Verilog To design and implement an arithmetic logic unit (ALU) using Verilog, demonstrating its functionality through simulation.",
+      "downloadedAt": "2026-12-12T21:26:00.545Z"
     },
     {
       "id": "ece-dld-with-verilog-virtual-laboratory-new__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/counter-verilog/simulation/index.html",
       "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of an Up-Counter using Verilog To design and implement an up-counter using Verilog, and to demonstrate its functionality through simulation.",
-      "downloadedAt": "2026-12-12T07:56:32.194Z"
+      "downloadedAt": "2026-12-12T21:19:33.308Z"
     },
     {
       "id": "ece-dld-with-verilog-virtual-laboratory-new__5",
@@ -126,7 +126,7 @@
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/comparator-verilog/simulation/index.html",
       "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of Comparator using Verilog To design and implement a digital comparator using Verilog, and to demonstrate its functionality through simulation.",
-      "downloadedAt": "2026-12-12T07:56:32.161Z"
+      "downloadedAt": "2026-12-12T21:26:02.264Z"
     },
     {
       "id": "ece-dld-with-verilog-virtual-laboratory-new__6",
@@ -151,7 +151,7 @@
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/flip-flops-verilog/simulation/index.html",
       "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design Of D-Flip Flop Using Verilog To design and implement a D flip-flop using Verilog, and to demonstrate its functionality through simulation.",
-      "downloadedAt": "2026-12-12T07:56:32.214Z"
+      "downloadedAt": "2026-12-12T21:26:00.355Z"
     },
     {
       "id": "ece-dld-with-verilog-virtual-laboratory-new__7",
@@ -176,7 +176,7 @@
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/register-verilog/simulation/index.html",
       "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of Register using Verilog The aim of this experiment is to design and simulate a 4-bit Serial In Serial Out (SISO) register using Verilog HDL. Through this experiment, students will: Understand the concept of sequential circuits and registers Learn how to implement a SISO register using Verilog Study the behavior of shift registers through simulation Analyze the timing characteristics of sequential circuits Gain hands-on experience with Verilog coding for sequential logic",
-      "downloadedAt": "2026-12-12T07:56:32.428Z"
+      "downloadedAt": "2026-12-12T21:26:00.359Z"
     },
     {
       "id": "ece-dld-with-verilog-virtual-laboratory-new__8",
@@ -201,7 +201,7 @@
       ],
       "simulationUrl": "https://dldv-iiith.vlabs.ac.in/exp/multiplier-verilog/simulation/index.html",
       "summary": "Electronics and Communication Engineering DLD with Verilog Virtual Laboratory Design of a Multiplier using Verilog To design and implement a multiplier circuit using Verilog, and to demonstrate its functionality through simulation.",
-      "downloadedAt": "2026-12-12T07:56:32.441Z"
+      "downloadedAt": "2026-12-12T21:26:00.357Z"
     }
   ]
 }
