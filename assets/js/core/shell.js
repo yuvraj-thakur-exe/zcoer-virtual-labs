@@ -23,7 +23,7 @@
         </a>`
       : `<a href="login.html" class="pill-btn" aria-label="Sign in with College ZPRN">
           ${ZCOER.icon('user', 15)}
-          <span>ZPRN Login</span>
+          <span>Login</span>
         </a>`;
   }
 
@@ -46,7 +46,7 @@
             <img src="assets/images/vlabs-logo.png" alt="Virtual Labs MoE Logo" class="brand-crest-img" />
           </span>
           <span class="brand-text">
-            <span class="brand-title">ZCOER Virtual Labs</span>
+            <span class="brand-title">ZCOER <span class="brand-title-extra">Virtual </span>Labs</span>
             <span class="brand-subtitle">Zeal College of Engineering &amp; Research, Pune</span>
           </span>
         </a>
@@ -222,7 +222,7 @@
       vlabMatches.forEach(({ disc, lab, ex }) => {
         const href = ex.localRepo
           ? `lab.html?repo=${encodeURIComponent(ex.localRepo)}`
-          : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+          : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
         rows.push(`<a class="cmd-item" href="${href}">
           <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(ex.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(disc.short)} &middot; ${escapeHtml(lab.name)} (${escapeHtml(lab.pic)})</div></div>
           <span class="badge badge-success">VLab Exp</span></a>`);

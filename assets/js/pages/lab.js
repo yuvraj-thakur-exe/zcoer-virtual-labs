@@ -383,7 +383,7 @@
           const refBanner = (refMeta.title || refMeta.lab) ? `
             <div class="card" style="padding:12px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:3px solid var(--primary);">
               <div>
-                <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Verified Subject Workbench &middot; ${esc(refMeta.pic || 'Virtual Labs')}${refMeta.disc ? ` &middot; ${esc(refMeta.disc)}` : ''}</div>
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Verified Subject Workbench &middot; ${esc(refMeta.pic || 'Virtual Labs')}${refMeta.disc ? ` &middot; ${esc(refMeta.disc)}` : ''}</div>
                 <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(refMeta.title || refMeta.lab)}</div>
                 ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}${current.exp.matchedEngineTitle ? ` &middot; Instrument Engine: ${esc(current.exp.matchedEngineTitle)}` : ''}</div>` : ''}
               </div>

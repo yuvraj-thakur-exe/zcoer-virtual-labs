@@ -85,8 +85,8 @@
           <div class="branch-row-left">
             <span class="icon-well">${ZCOER.icon(d.icon, 18)}</span>
             <div style="min-width:0;">
-              <div style="font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(d.short)}</div>
-              <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(d.name)}</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(d.short)}</div>
+              <div style="font-size:12px; color:var(--muted); line-height:1.25; margin-top:1px;">${esc(d.name)}</div>
             </div>
           </div>
           <span style="color:var(--muted); flex-shrink:0;">${ZCOER.icon('chevronRight', 16)}</span>
@@ -94,11 +94,11 @@
       `).join('');
     }
 
-    // All 11 National Virtual Labs Disciplines Grid
+    // All 11 National Virtual Labs Disciplines Grid + 12th Summary Action Card (Symmetric 4x3)
     const broadGrid = document.getElementById('broadDisciplinesGrid');
     if (broadGrid && ZCOER.vlabCatalog) {
-      broadGrid.innerHTML = ZCOER.vlabCatalog.map((d) => `
-        <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+      const discCards = ZCOER.vlabCatalog.map((d) => `
+        <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
             <div style="display:flex; align-items:center; gap:11px; min-width:0;">
               <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="disc-icon" aria-label="${esc(d.name)}">
@@ -118,10 +118,36 @@
           </div>
         </article>
       `).join('');
+
+      const summaryCard = `
+        <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; gap:10px; background:var(--bg-subtle); border-style:dashed;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+            <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+              <a href="labs.html" class="disc-icon" aria-label="Complete Directory">
+                ${ZCOER.icon('layers', 20)}
+              </a>
+              <div style="min-width:0;">
+                <h3 style="font-size:15px; font-weight:700; line-height:1.25;">Full Consortium Matrix</h3>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;">All ${stats.disciplineCount} Disciplines · Offline Cached</div>
+              </div>
+            </div>
+            <span class="badge badge-success tnum" style="flex-shrink:0;">${stats.labCount} &middot; ${stats.experimentCount.toLocaleString()}</span>
+          </div>
+          <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">Search across all ${stats.experimentCount.toLocaleString()} experiments, ${simCount} HiDPI interactive benches &amp; ${repoCount} cloned MoE repositories.</p>
+          <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
+            <a href="labs.html" class="btn btn-primary btn-sm">Open Experiments Table</a>
+            <a href="labs.html?source=local-repo" class="btn btn-secondary btn-sm">${repoCount} MoE Repos</a>
+          </div>
+        </article>
+      `;
+
+      broadGrid.innerHTML = discCards + summaryCard;
     }
 
-    // Filterable 17 Interactive Simulators Suite
+    // Filterable 17 Interactive Simulators Suite (Compact 6-Card Showcase + Expand Toggle)
     const featuredGrid = document.getElementById('featuredLabsGrid');
+    const simsMoreWrap = document.getElementById('homeSimsMoreWrap');
+    const FEATURED_PRIORITY = ['kirchhoff-kcl-kvl', 'sorting-algo', 'diode-opamp', 'bst-graph', 'planar-2dof-robot', 'fluid-bernoulli'];
     const simGroupMap = {
       comp: 'cs', it: 'cs', aids: 'cs', aiml: 'cs',
       entc: 'ee', ece: 'ee', elec: 'ee',
@@ -129,17 +155,25 @@
       chem: 'sci', sci: 'sci'
     };
     let activeSimGroup = 'all';
+    let showAllSims = false;
 
     function renderSimGrid() {
       if (!featuredGrid || !ZCOER.experiments) return;
-      const list = Object.values(ZCOER.experiments).filter((e) => {
+      const allMatching = Object.values(ZCOER.experiments).filter((e) => {
         if (activeSimGroup === 'all') return true;
         return (simGroupMap[e.deptId] || 'sci') === activeSimGroup;
       });
-      featuredGrid.innerHTML = list.map((e) => {
+      const prioritized = activeSimGroup === 'all' && !showAllSims
+        ? [
+            ...FEATURED_PRIORITY.map((id) => ZCOER.experiments[id]).filter(Boolean),
+            ...allMatching.filter((e) => !FEATURED_PRIORITY.includes(e.id))
+          ].slice(0, 6)
+        : allMatching;
+
+      featuredGrid.innerHTML = prioritized.map((e) => {
         const done = ZCOER.storage.isCompleted(e.id);
         return `
-          <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
             <div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
                 <span class="badge">${esc(e.department)}</span>
@@ -155,6 +189,23 @@
           </article>
         `;
       }).join('');
+
+      if (simsMoreWrap) {
+        if (activeSimGroup === 'all' && allMatching.length > 6) {
+          simsMoreWrap.innerHTML = `
+            <button id="toggleAllSimsBtn" type="button" class="btn btn-secondary btn-sm">
+              ${showAllSims ? 'Collapse to 6 Flagship Benches' : `Show All ${allMatching.length} Interactive Benches (${allMatching.length - 6} More)`}
+            </button>
+            <a href="labs.html?source=native" class="btn btn-ghost btn-sm">Open Benches in Directory ${ZCOER.icon('arrowRight', 13)}</a>
+          `;
+          document.getElementById('toggleAllSimsBtn').addEventListener('click', () => {
+            showAllSims = !showAllSims;
+            renderSimGrid();
+          });
+        } else {
+          simsMoreWrap.innerHTML = '';
+        }
+      }
     }
 
     document.querySelectorAll('#homeSimFilterPills [data-simgrp]').forEach((btn) => {

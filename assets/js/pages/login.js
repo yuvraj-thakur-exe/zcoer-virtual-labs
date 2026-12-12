@@ -52,17 +52,17 @@
                       </button>
                     </div>
                   </div>
-                  <div class="grid-3" style="gap:8px;">
+                  <div>
+                    <label for="stuName" style="display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:4px;">Full Name (for first-time ZPRN activation)</label>
+                    <input id="stuName" class="input" type="text" placeholder="Student Full Name" />
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
                     <div>
-                      <label for="stuName" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">Full Name (first-time)</label>
-                      <input id="stuName" class="input" type="text" placeholder="Student Name" />
-                    </div>
-                    <div>
-                      <label for="stuDept" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">Department</label>
+                      <label for="stuDept" style="display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:4px;">Department</label>
                       <input id="stuDept" class="input" type="text" value="Computer Engineering" />
                     </div>
                     <div>
-                      <label for="stuDiv" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">Batch / Div</label>
+                      <label for="stuDiv" style="display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:4px;">Batch / Division</label>
                       <input id="stuDiv" class="input" type="text" value="SE-A / B1" />
                     </div>
                   </div>
@@ -149,15 +149,15 @@
               </div>
               <div style="display:flex; flex-direction:column; gap:7px;">
                 ${[
-                  ['ZPRN2024CS001', 'Zcoer@2024', 'student', 'Student · Computer Engineering (Aarav Sharma)'],
-                  ['ZPRN2024EC002', 'Zcoer@2024', 'student', 'Student · E&TC Engineering (Diya Deshmukh)'],
-                  ['ZPRN2024EE003', 'Zcoer@2024', 'student', 'Student · Electrical Engineering (Rohan Kulkarni)'],
-                  ['FAC-ZCOER-01', 'Zeal@Faculty1', 'teacher', 'Approved Coordinator · Lab Lecture & Presenty']
-                ].map(([z, p, mode, lbl]) => `
+          ['ZPRN2024CS001', 'Zcoer@2024', 'student', 'Student · Computer Engineering (Aarav Sharma)'],
+          ['ZPRN2024EC002', 'Zcoer@2024', 'student', 'Student · E&TC Engineering (Diya Deshmukh)'],
+          ['ZPRN2024EE003', 'Zcoer@2024', 'student', 'Student · Electrical Engineering (Rohan Kulkarni)'],
+          ['FAC-ZCOER-01', 'Zeal@Faculty1', 'teacher', 'Approved Coordinator · Lab Lecture & Presenty']
+        ].map(([z, p, mode, lbl]) => `
                   <button type="button" class="exp-row quick-fill-btn" data-z="${z}" data-p="${p}" data-mode="${mode}" style="background:var(--surface); border:1px solid var(--border); text-align:left; cursor:pointer; width:100%;">
                     <div>
                       <div class="mono" style="font-size:12.5px; font-weight:700; color:var(--primary);">${z}</div>
-                      <div style="font-size:11.5px; color:var(--muted);">${lbl}</div>
+                      <div style="font-size:12px; color:var(--muted);">${lbl}</div>
                     </div>
                     <span class="badge" style="white-space:nowrap; flex-shrink:0;">Fill Login</span>
                   </button>
@@ -318,31 +318,31 @@
                 <h2 style="font-size:16px; font-weight:700; margin-bottom:10px;">Conduct New Lab Lecture Session</h2>
                 <form id="createLecForm" style="display:flex; flex-direction:column; gap:9px;">
                   <div>
-                    <label for="lecTitle" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Lab Lecture / Topic Name</label>
+                    <label for="lecTitle" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">Lab Lecture / Topic Name</label>
                     <input id="lecTitle" class="input" type="text" required placeholder="e.g. KCL & KVL Circuit Analysis Lab" />
                   </div>
                   <div class="grid-2" style="gap:8px;">
                     <div>
-                      <label for="lecDept" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Department</label>
+                      <label for="lecDept" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">Department</label>
                       <input id="lecDept" class="input" type="text" required value="${esc(user.department || 'Computer Engineering')}" />
                     </div>
                     <div>
-                      <label for="lecDiv" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Batch / Division</label>
+                      <label for="lecDiv" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">Batch / Division</label>
                       <input id="lecDiv" class="input" type="text" required value="SE-A / B1" />
                     </div>
                   </div>
                   <div class="grid-2" style="gap:8px;">
                     <div>
-                      <label for="lecDate" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Date</label>
+                      <label for="lecDate" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">Date</label>
                       <input id="lecDate" class="input" type="date" required value="${new Date().toISOString().slice(0, 10)}" />
                     </div>
                     <div>
-                      <label for="lecSlot" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Time Slot</label>
+                      <label for="lecSlot" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">Time Slot</label>
                       <input id="lecSlot" class="input" type="text" required value="10:30 AM - 12:30 PM" />
                     </div>
                   </div>
                   <div>
-                    <label for="lecExp" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Linked Practical Simulation</label>
+                    <label for="lecExp" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">Linked Practical Simulation</label>
                     <select id="lecExp" class="select">
                       <option value="">General Lab Session</option>
                       ${exps.map((e) => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join('')}
@@ -362,11 +362,11 @@
                   <label for="cpUserGhost" style="display:none;">ZPRN</label>
                   <input id="cpUserGhost" type="text" autocomplete="username" value="${esc(user.zprn)}" style="display:none;" aria-hidden="true" tabindex="-1" />
                   <div>
-                    <label for="cpOld" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">Current Password</label>
+                    <label for="cpOld" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">Current Password</label>
                     <input id="cpOld" class="input" type="password" required autocomplete="current-password" placeholder="Current Password" />
                   </div>
                   <div>
-                    <label for="cpNew" style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:3px;">New Password</label>
+                    <label for="cpNew" style="display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:3px;">New Password</label>
                     <input id="cpNew" class="input" type="password" required minlength="6" autocomplete="new-password" placeholder="New Password (min 6 chars)" />
                   </div>
                   <button type="submit" class="btn btn-secondary btn-sm">Update Teacher Password</button>
@@ -601,9 +601,9 @@
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
               ${lectures.slice(0, 5).map((l) => {
-                const st = myPresenty[l.id] || 'Absent';
-                const isPres = st === 'Present';
-                return `
+        const st = myPresenty[l.id] || 'Absent';
+        const isPres = st === 'Present';
+        return `
                   <div class="exp-row" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:10px 12px;">
                     <div>
                       <div style="font-size:14px; font-weight:700;">${esc(l.title)}</div>
@@ -615,7 +615,7 @@
                     </div>
                   </div>
                 `;
-              }).join('') || '<div style="font-size:13px; color:var(--muted);">No scheduled lab lectures right now.</div>'}
+      }).join('') || '<div style="font-size:13px; color:var(--muted);">No scheduled lab lectures right now.</div>'}
             </div>
           </div>
 
@@ -680,7 +680,7 @@
           .map(([dept, stat]) => {
             const pct = Math.round((stat.done / Math.max(1, stat.total)) * 100);
             return `<div>
-              <div style="display:flex; justify-content:space-between; font-size:11.5px; gap:6px;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(dept)}</span><span class="mono" style="flex-shrink:0;">${stat.done}/${stat.total}</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; gap:6px;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(dept)}</span><span class="mono" style="flex-shrink:0;">${stat.done}/${stat.total}</span></div>
               <div style="height:6px; border-radius:99px; background:var(--border); overflow:hidden; margin-top:3px;"><div style="height:100%; width:${pct}%; background:${stat.done ? 'var(--success)' : 'var(--primary)'};"></div></div>
             </div>`;
           }).join('') + `</div>`;

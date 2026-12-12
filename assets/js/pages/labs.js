@@ -141,6 +141,8 @@
         <div style="display:flex; flex-direction:column; gap:4px;">
           ${matchingExps.map((ex, idx) => {
             const simObj = ZCOER.experiments[ex.simId];
+            const normUrl = String(ex.url || '').trim().replace(/\/+$/, '').toLowerCase();
+            const hasSummary = Boolean(ZCOER.vlabExpDetails && ZCOER.vlabExpDetails[normUrl]);
             const wbHref = `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
             const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
             return `
@@ -150,7 +152,7 @@
                     <span class="mono" style="color:var(--muted); margin-right:6px;">${idx + 1}.</span>${esc(ex.name)}
                   </div>
                   <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                    Sim Workbench: <span style="color:var(--primary); font-weight:600;">${esc(simObj ? simObj.title : ex.simId)}</span>
+                    Sim Workbench: <span style="color:var(--primary); font-weight:600;">${esc(simObj ? simObj.title : ex.simId)}</span>${hasSummary ? ' &middot; <span style="color:var(--success); font-weight:600;">Offline Summary Cached</span>' : ''}
                   </div>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; flex-shrink:0; align-items:center;">
@@ -273,7 +275,7 @@
                         </td>
                         <td>
                           <div style="font-weight:600; color:var(--ink);">${esc(lab.name)}</div>
-                          <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" style="font-size:11.5px; color:var(--muted); display:inline-flex; align-items:center; gap:3px; margin-top:2px;">Official Lab ${ZCOER.icon('externalLink', 11)}</a>
+                          <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" style="font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:3px; margin-top:2px;">Official Lab ${ZCOER.icon('externalLink', 11)}</a>
                         </td>
                         <td>
                           <a href="${wbHref}" style="font-weight:600; color:var(--primary); display:inline-block; line-height:1.4;">${esc(ex.name)}</a>
@@ -572,7 +574,7 @@
                       <td>
                         <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span>
                         ${r.completed ? `<span class="badge badge-success" style="margin-left:4px;">${ZCOER.icon('check', 11)} Done</span>` : ''}
-                        ${r.obsCount ? `<span class="mono" style="margin-left:6px; font-size:11.5px; color:var(--muted);">${r.obsCount} obs</span>` : ''}
+                        ${r.obsCount ? `<span class="mono" style="margin-left:6px; font-size:12px; color:var(--muted);">${r.obsCount} obs</span>` : ''}
                       </td>
                       <td><a href="${esc(r.href)}" class="btn btn-primary btn-sm">Open ${ZCOER.icon('arrowRight', 13)}</a></td>
                     </tr>
@@ -589,7 +591,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span>
                 <div style="display:flex; gap:6px; align-items:center;">
-                  ${r.obsCount ? `<span class="mono" style="font-size:11.5px; color:var(--muted);">${r.obsCount} obs</span>` : ''}
+                  ${r.obsCount ? `<span class="mono" style="font-size:12px; color:var(--muted);">${r.obsCount} obs</span>` : ''}
                   ${r.completed ? `<span class="badge badge-success">${ZCOER.icon('check', 11)} Completed</span>` : ''}
                 </div>
               </div>

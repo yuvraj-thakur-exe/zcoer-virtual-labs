@@ -86,8 +86,8 @@ function inferSimId(discId, labName, expName) {
     if (/(speech|audio|spectrum|formant|fourier transform|signal processing|ssp)/.test(txt)) return 'signal-dsp';
     if (/(neural|perceptron|hopfield|som|self organizing|machine learning|deep learning|fuzzy|soft computing|clustering|data science|pattern recognition|ai |classification|regression|genetic algorithm|segmentation)/.test(txt)) return 'linear-regression-ml';
     if (/(matrix|affine|image arithmetic|histogram|point operation|neighbourhood|eigen|vector|linear)/.test(txt)) return 'linear-algebra';
-    if (/(crypt|cipher|aes|des|rsa|hash|signature|diffie|otp|one-time|mac |security|forensic|blockchain|ieee|float|integer representation|virtual memory|mips|arm |cpu|assembly)/.test(txt)) return 'crypto-arch';
-    if (/(coa|computer organisation|computer organization|adder|ripple carry|carry-look|wallace|karnaugh|quine|flip flop|counter|cache|alu|logic|boolean)/.test(txt)) return 'logic-gates';
+    if (/(crypt|cipher|aes|des|rsa|hash|signature|diffie|otp|one-time|mac |security|forensic|blockchain|ieee|float|integer representation|virtual memory|mips|arm |cpu|assembly|computer architecture|pipeline|hazard|instruction|scheduling|superscalar|tomasulo|scoreboard|cache)/.test(txt)) return 'crypto-arch';
+    if (/(coa|computer organisation|computer organization|adder|ripple carry|carry-look|wallace|karnaugh|quine|flip flop|counter|alu|logic|boolean)/.test(txt)) return 'logic-gates';
     if (/(graph|dijkstra|bfs|dfs|breadth|depth|tree|bst|red black|2-3 tree|tries|suffix|spanning|topological|network|parse|pos tag|chunking|automata|dfa|nfa|turing|distributed|routing)/.test(txt)) return 'bst-graph';
     return 'sorting-algo';
   }
@@ -213,8 +213,7 @@ function loadExistingCatalog() {
   vm.runInNewContext(code, sandbox);
   const z = sandbox.window.ZCOER_VL || {};
   return {
-    catalog: Array.isArray(z.vlabCatalog) ? z.vlabCatalog : [],
-    upstream: Array.isArray(z.upstreamExperiments) ? z.upstreamExperiments : []
+    catalog: Array.isArray(z.vlabCatalog) ? z.vlabCatalog : []
   };
 }
 
@@ -232,7 +231,7 @@ function mergeCatalogData(rawRows, sectionsInput, sourceMode) {
     ? sectionsInput
     : (fs.existsSync(SCRAPED_JSON) ? (JSON.parse(fs.readFileSync(SCRAPED_JSON, 'utf8')).sections || {}) : {});
 
-  const { catalog, upstream } = loadExistingCatalog();
+  const { catalog } = loadExistingCatalog();
   const discById = new Map(catalog.map((d) => [d.id, d]));
 
   const existingExpUrls = new Set();
@@ -328,7 +327,7 @@ function mergeCatalogData(rawRows, sectionsInput, sourceMode) {
   fs.mkdirSync(path.dirname(SCRAPED_JSON), { recursive: true });
   fs.writeFileSync(SCRAPED_JSON, JSON.stringify({ syncMeta, sections, rows: validRows }, null, 2), 'utf8');
 
-  const outJs = `/**\n * ZCOER Virtual Labs — Complete National MoE & IITB Virtual Labs Catalog\n * Offline Bundle: ${stats.disciplineCount} Disciplines, ${stats.labCount} Labs, ${stats.experimentCount} Experiments\n * Synced with open portal: ${IITB_BASE} (${syncMeta.lastScrapedAt})\n */\n(function (global) {\n  'use strict';\n  const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});\n  ZCOER.vlabCatalog = ${JSON.stringify(catalog)};\n  ZCOER.vlabStats = ${JSON.stringify(stats)};\n  ZCOER.vlabSyncMeta = ${JSON.stringify(syncMeta)};\n  ZCOER.vlabOfficialSections = ${JSON.stringify(sections)};\n  ZCOER.upstreamExperiments = ${JSON.stringify(upstream, null, 2)};\n})(window);\n`;
+  const outJs = `/**\n * ZCOER Virtual Labs — Complete National MoE & IITB Virtual Labs Catalog\n * Offline Bundle: ${stats.disciplineCount} Disciplines, ${stats.labCount} Labs, ${stats.experimentCount} Experiments\n * Synced with open portal: ${IITB_BASE} (${syncMeta.lastScrapedAt})\n */\n(function (global) {\n  'use strict';\n  const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});\n  ZCOER.vlabCatalog = ${JSON.stringify(catalog)};\n  ZCOER.vlabStats = ${JSON.stringify(stats)};\n  ZCOER.vlabSyncMeta = ${JSON.stringify(syncMeta)};\n  ZCOER.vlabOfficialSections = ${JSON.stringify(sections)};\n})(window);\n`;
 
   fs.writeFileSync(CATALOG_JS, outJs, 'utf8');
   return { stats, syncMeta, sections };

@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v25';
+const CACHE_NAME = 'zcoer-vlabs-pc-v26';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -23,7 +23,10 @@ const CORE_PRECACHE = [
   '/assets/css/workbench.css',
   '/assets/images/zes-logo.png',
   '/assets/images/vlabs-logo.png',
-  '/assets/images/vlabs-moe-logo.jpg',
+  '/assets/images/iitb/iitb-logo.png',
+  '/assets/images/iitb/vlabs-logo2.png',
+  '/assets/images/iitb/home-img.jpeg',
+  '/assets/images/iitb/nodal-map.png',
   '/assets/images/icon-192.png',
   '/assets/images/icon-512.png',
   '/assets/vendor/jquery.min.js',
@@ -47,6 +50,7 @@ const CORE_PRECACHE = [
   '/assets/js/data/curriculum.js',
   '/assets/js/data/experiments.js',
   '/assets/js/data/vlab-catalog.js',
+  '/assets/js/data/vlab-lab-details.js',
   '/assets/js/pages/home.js',
   '/assets/js/pages/labs.js',
   '/assets/js/pages/lab.js',

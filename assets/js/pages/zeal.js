@@ -212,11 +212,11 @@
                 <label for="admUserGhost" style="display:none;">Admin</label>
                 <input id="admUserGhost" type="text" autocomplete="username" value="ZCOER-ADMIN" style="display:none;" aria-hidden="true" tabindex="-1" />
                 <div>
-                  <label for="admOldPass" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">Current Passcode</label>
+                  <label for="admOldPass" style="display:block; font-size:12px; color:var(--muted); margin-bottom:3px;">Current Passcode</label>
                   <input id="admOldPass" class="input" type="password" required autocomplete="current-password" placeholder="Current Admin Passcode" />
                 </div>
                 <div>
-                  <label for="admNewPass" style="display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px;">New Passcode (min 6 chars)</label>
+                  <label for="admNewPass" style="display:block; font-size:12px; color:var(--muted); margin-bottom:3px;">New Passcode (min 6 chars)</label>
                   <input id="admNewPass" class="input" type="password" required minlength="6" autocomplete="new-password" placeholder="New Admin Passcode" />
                 </div>
                 <button type="submit" class="btn btn-secondary btn-sm">Update Admin Passcode</button>
