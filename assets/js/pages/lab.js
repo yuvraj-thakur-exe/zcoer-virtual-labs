@@ -73,22 +73,74 @@
     }
   };
 
+  function escRegexFuzzy(s) {
+    return String(s || '')
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/z/gi, '[zs]')
+      .replace(/\s+/g, '\\s+');
+  }
+
   function stripLeadingBreadcrumb(text, expTitle, labName, discName) {
     let out = String(text || '').replace(/\s+/g, ' ').trim();
     if (!out) return '';
-    const prefixes = [discName, labName, expTitle]
+    const normFuzzy = (s) => String(s || '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/is(e|ed|es|ing|ation|ations)\b/g, 'iz$1')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const stripFuzzyPrefix = (str, cand) => {
+      const fCand = normFuzzy(cand);
+      if (!fCand || fCand.length < 4) return str;
+      const candWords = fCand.split(' ');
+      const words = str.split(/\s+/);
+      if (words.length < candWords.length) return str;
+      const head = words.slice(0, candWords.length).join(' ');
+      if (normFuzzy(head) === fCand) {
+        return words.slice(candWords.length).join(' ').replace(/^[\s:\-·–>.]+/, '').trim();
+      }
+      return str;
+    };
+
+    const rawDiscs = [
+      discName,
+      'Electronics and Communications Engineering',
+      'Electronics and Communication Engineering',
+      'Computer Science and Engineering',
+      'Electrical Engineering',
+      'Mechanical Engineering',
+      'Civil Engineering',
+      'Chemical Engineering',
+      'Biotechnology and Biomedical Engineering',
+      'Physical Sciences',
+      'Chemical Sciences'
+    ];
+    const candidates = [...rawDiscs, labName, expTitle]
       .filter(Boolean)
-      .map((s) => s.replace(/\s*\([^)]*\)\s*/g, '').trim())
+      .map((s) => String(s).replace(/\s*\([^)]*\)\s*/g, '').trim())
       .filter((s) => s.length >= 4);
-    for (const p of prefixes) {
-      if (out.toLowerCase().startsWith(p.toLowerCase())) {
-        out = out.slice(p.length).replace(/^[\s:\-·–>]+/, '').trim();
+
+    for (let pass = 0; pass < 2; pass++) {
+      for (const p of candidates) {
+        out = stripFuzzyPrefix(out, p);
       }
     }
-    // Trim repeated short prefix like "Biotechnology and Biomedical Engineering Bioinformatics..."
-    if (expTitle && out.toLowerCase().indexOf(expTitle.toLowerCase()) > 0 && out.toLowerCase().indexOf(expTitle.toLowerCase()) < 140) {
-      const idx = out.toLowerCase().indexOf(expTitle.toLowerCase()) + expTitle.length;
-      if (out.length - idx > 45) out = out.slice(idx).replace(/^[\s:\-·–>]+/, '').trim();
+
+    if (expTitle) {
+      const fOut = normFuzzy(out);
+      const fTitle = normFuzzy(expTitle);
+      const idx = fTitle.length >= 5 ? fOut.indexOf(fTitle) : -1;
+      if (idx > 0 && idx < 140) {
+        const after = fOut.slice(idx + fTitle.length).trim();
+        if (after.length > 45) {
+          const m = out.match(new RegExp(escRegexFuzzy(expTitle), 'i'));
+          if (m && m.index < 140) {
+            out = out.slice(m.index + m[0].length).replace(/^[\s:\-·–>.]+/, '').trim();
+          }
+        }
+      }
     }
     return out;
   }
@@ -102,23 +154,50 @@
     const introBlock = bulletSplit[0] || '';
     const bullets = bulletSplit.slice(1).map((b) => b.trim()).filter((b) => b.length > 4);
 
-    if (introBlock) {
-      const marked = introBlock.replace(
+    const pushParagraphs = (textBlock) => {
+      const marked = textBlock.replace(
         /\b(Learning Objectives|Introduction|Working Principle|Theoretical Background|Applications of [^:]+|Applications|Advantages|Observations|Formula|Principle)\s*:?/g,
         '\n\n$1: '
       );
-      const rawParas = marked.split(/\n{2,}/);
-      rawParas.forEach((rp) => {
+      marked.split(/\n{2,}/).forEach((rp) => {
         const sents = rp.trim().match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [rp.trim()];
         for (let i = 0; i < sents.length; i += 3) {
           const chunk = sents.slice(i, i + 3).join(' ').replace(/\s+/g, ' ').trim();
           if (chunk) parts.push(`<p style="margin-bottom:10px; line-height:1.7;">${escFn(chunk)}</p>`);
         }
       });
-    }
+    };
+
+    if (introBlock) pushParagraphs(introBlock);
 
     if (bullets.length) {
-      parts.push(`<ul style="margin:8px 0 12px; padding-left:20px;">${bullets.map((b) => `<li style="margin-bottom:5px;">${escFn(b)}</li>`).join('')}</ul>`);
+      let openList = [];
+      const flushList = () => {
+        if (openList.length) {
+          parts.push(`<ul style="margin:8px 0 12px; padding-left:20px;">${openList.map((li) => `<li style="margin-bottom:5px;">${escFn(li)}</li>`).join('')}</ul>`);
+          openList = [];
+        }
+      };
+      bullets.forEach((b) => {
+        const parenSplit = b.match(/^([^\n]{4,80}\([^)\n]{2,60}\))\s+([A-Z][\s\S]{50,})$/);
+        if (parenSplit) {
+          openList.push(parenSplit[1].trim());
+          flushList();
+          pushParagraphs(parenSplit[2].trim());
+          return;
+        }
+        if (b.length > 160 && bullets.length > 1) {
+          const dotIdx = b.indexOf('. ');
+          if (dotIdx > 10 && dotIdx < 95) {
+            openList.push(b.slice(0, dotIdx + 1).trim());
+            flushList();
+            pushParagraphs(b.slice(dotIdx + 2).trim());
+            return;
+          }
+        }
+        openList.push(b);
+      });
+      flushList();
     }
     return parts.join('');
   }
@@ -888,6 +967,58 @@
       `;
     }
 
+    function renderUnitPagerHtml(unitId) {
+      const idx = SECTIONS.findIndex((s) => s.id === unitId);
+      const prev = idx > 0 ? SECTIONS[idx - 1] : null;
+      const next = idx >= 0 && idx < SECTIONS.length - 1 ? SECTIONS[idx + 1] : null;
+      return `
+        <nav class="ws-unit-pager" aria-label="Unit page navigation">
+          <div>
+            ${prev ? `<a href="${esc(buildUnitHref(prev.id))}" class="btn btn-secondary btn-sm">${ZCOER.icon('chevronLeft', 14)} Prev: ${esc(prev.label)}</a>` : '<span></span>'}
+          </div>
+          <span class="ws-unit-pager-meta">Unit ${idx + 1} of ${SECTIONS.length} &middot; Dedicated Page</span>
+          <div>
+            ${next ? `<a href="${esc(buildUnitHref(next.id))}" class="btn btn-primary btn-sm">Next: ${esc(next.label)} ${ZCOER.icon('chevronRight', 14)}</a>` : '<span></span>'}
+          </div>
+        </nav>
+      `;
+    }
+
+    function wireFrameLoader(wrapEl, frameEl, canFallbackOffline) {
+      if (!wrapEl || !frameEl) return null;
+      const overlay = document.createElement('div');
+      overlay.className = 'sim-frame-overlay';
+      overlay.innerHTML = `
+        <div class="badge badge-primary">Initializing Simulation Frame...</div>
+        <div style="font-size:13px; color:var(--muted); max-width:440px;">Loading interactive workbench assets into this page.</div>
+        ${canFallbackOffline ? '<button type="button" class="btn btn-secondary btn-sm" data-overlay-offline>Use Instant Offline PC Bench Instead</button>' : ''}
+      `;
+      wrapEl.appendChild(overlay);
+      const fallbackBtn = overlay.querySelector('[data-overlay-offline]');
+      if (fallbackBtn) {
+        fallbackBtn.addEventListener('click', () => {
+          simMode = 'local';
+          userSelectedSimMode = true;
+          global.history.replaceState({}, '', buildUnitHref(activeSection, { sim: 'local' }));
+          renderSidebar();
+          renderSection();
+        });
+      }
+      const hideOverlay = () => overlay.classList.add('is-hidden');
+      frameEl.addEventListener('load', hideOverlay, { once: true });
+      const slowTimer = setTimeout(() => {
+        if (!overlay.classList.contains('is-hidden') && canFallbackOffline) {
+          const msgEl = overlay.querySelector('div:nth-child(2)');
+          if (msgEl) msgEl.textContent = 'Remote portal is taking longer than expected. Switch to the built-in Offline PC Bench or keep waiting.';
+        }
+      }, 6500);
+      return () => {
+        clearTimeout(slowTimer);
+        frameEl.removeEventListener('load', hideOverlay);
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      };
+    }
+
     function renderInlineRecorderHtml(observations, expId, noteText) {
       const latest = observations.length ? observations[observations.length - 1] : null;
       const latestPreview = latest
@@ -1150,11 +1281,7 @@
 
           <h3>Virtual Apparatus &amp; Pre-Lab Setup</h3>
           <ul>${apparatus.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
-
-          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
-            <button id="jTheory" type="button" class="btn btn-primary btn-sm">Theory &amp; Equations ${ZCOER.icon('arrowRight', 14)}</button>
-            <button id="jSim" type="button" class="btn btn-secondary btn-sm">Open Interactive Simulation</button>
-          </div>
+          ${renderUnitPagerHtml('aim')}
         </div>`;
 
         mainEl.querySelectorAll('[data-chk-key]').forEach((cb) => {
@@ -1163,24 +1290,21 @@
             cb.closest('.ws-check-item').classList.toggle('is-done', cb.checked);
           });
         });
-        mainEl.querySelector('#jTheory').addEventListener('click', () => setTab('theory'));
-        mainEl.querySelector('#jSim').addEventListener('click', () => setTab('simulation'));
       } else if (activeSection === 'theory') {
         mainEl.innerHTML = `<div class="ws-prose">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
             <span class="badge badge-primary">Phase-3 Unit: Theory &amp; Equations</span>
-            <button id="jProcT" type="button" class="btn btn-secondary btn-sm">View Procedure (${(exp.procedure || []).length} Steps)</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="jSimT" type="button" class="btn btn-primary btn-sm">Open Interactive Simulation</button>
+              <button id="jProcT" type="button" class="btn btn-secondary btn-sm">Procedure (${(exp.procedure || []).length} Steps)</button>
+            </div>
           </div>
           <h2>Theoretical Background &amp; Governing Equations</h2>
           ${exp.theory}
-          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
-            <button id="jSimT" type="button" class="btn btn-primary btn-sm">Launch Simulation ${ZCOER.icon('arrowRight', 14)}</button>
-            <button id="jProcT2" type="button" class="btn btn-secondary btn-sm">Go to Procedure &amp; Observation Log</button>
-          </div>
+          ${renderUnitPagerHtml('theory')}
         </div>`;
         mainEl.querySelector('#jSimT').addEventListener('click', () => setTab('simulation'));
         mainEl.querySelector('#jProcT').addEventListener('click', () => setTab('procedure'));
-        mainEl.querySelector('#jProcT2').addEventListener('click', () => setTab('procedure'));
       } else if (activeSection === 'simulation') {
         if (exp.isLocalRepo) {
           mainEl.innerHTML = `
@@ -1199,11 +1323,15 @@
             ${renderGuideDrawerHtml(exp)}
             <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage"><iframe id="wsRepoFrame" src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="eager"></iframe></div></div>
             ${renderInlineRecorderHtml(observations, exp.id, 'Log parameters as you perform trials')}
+            ${renderUnitPagerHtml('simulation')}
           `;
           const reloadBtn = mainEl.querySelector('#reloadRepoIframe');
           const frameEl = mainEl.querySelector('#wsRepoFrame');
+          const wrapEl = mainEl.querySelector('#simIframeWrap');
           if (reloadBtn && frameEl) reloadBtn.addEventListener('click', () => { frameEl.src = frameEl.src; showToast('Simulation frame reloaded'); });
-          simCleanup = attachIframeStage(mainEl.querySelector('#simIframeWrap'), mainEl.querySelector('#simIframeStage'), frameEl, mainEl.querySelector('#simScaleBtn'), true);
+          const cleanOverlay = wireFrameLoader(wrapEl, frameEl, false);
+          const cleanStage = attachIframeStage(wrapEl, mainEl.querySelector('#simIframeStage'), frameEl, mainEl.querySelector('#simScaleBtn'), true);
+          simCleanup = () => { if (cleanOverlay) cleanOverlay(); if (cleanStage) cleanStage(); };
           bindInlineRecorder(exp);
         } else {
           const canShowOfficial = !!(exp.officialSimUrl && (refMeta.title || exp.hasOfficialSim));
@@ -1249,11 +1377,15 @@
                 <iframe id="wsOfficialFrame" src="${esc(exp.officialSimUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
               </div></div>
               ${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline PC Bench above.')}
+              ${renderUnitPagerHtml('simulation')}
             `;
             const relBtn = mainEl.querySelector('#reloadOfficialFrame');
             const fEl = mainEl.querySelector('#wsOfficialFrame');
+            const wrapEl = mainEl.querySelector('#simIframeWrap');
             if (relBtn && fEl) relBtn.addEventListener('click', () => { fEl.src = fEl.src; showToast('Official simulation reloaded'); });
-            simCleanup = attachIframeStage(mainEl.querySelector('#simIframeWrap'), mainEl.querySelector('#simIframeStage'), fEl, mainEl.querySelector('#simScaleBtn'), false);
+            const cleanOverlay = wireFrameLoader(wrapEl, fEl, true);
+            const cleanStage = attachIframeStage(wrapEl, mainEl.querySelector('#simIframeStage'), fEl, mainEl.querySelector('#simScaleBtn'), false);
+            simCleanup = () => { if (cleanOverlay) cleanOverlay(); if (cleanStage) cleanStage(); };
             bindInlineRecorder(exp);
           } else {
             mainEl.innerHTML = `
@@ -1273,6 +1405,7 @@
               ` : ''}
               ${renderGuideDrawerHtml(exp)}
               <div id="simMount"></div>
+              ${renderUnitPagerHtml('simulation')}
             `;
             const resetBtn = mainEl.querySelector('#wsResetSimBtn');
             if (resetBtn) resetBtn.addEventListener('click', () => { renderSection(); showToast('Workbench parameters reset'); });
@@ -1298,6 +1431,8 @@
               if (nextMode && nextMode !== simMode) {
                 simMode = nextMode;
                 userSelectedSimMode = true;
+                global.history.replaceState({}, '', buildUnitHref(activeSection, { sim: nextMode }));
+                renderSidebar();
                 renderSection();
               }
             });
@@ -1358,6 +1493,7 @@
               </div>
             </div>
           </div>
+          ${renderUnitPagerHtml('procedure')}
         </div>`;
 
         mainEl.querySelectorAll('[data-step-chk]').forEach((cb) => {
@@ -1447,10 +1583,40 @@
               <span class="badge ${isDone ? 'badge-success' : 'badge-primary'}">${isDone ? 'Completed' : 'Draft Preview'}</span>
             </div>
             <p style="font-size:13px; margin-bottom:10px;"><strong>Aim:</strong> ${esc(exp.aim)}</p>
+            <p id="repPreviewAuthor" style="font-size:12.5px; color:var(--ink-2); margin-bottom:8px;${(st.profile.name || st.profile.prn) ? '' : ' display:none;'}"></p>
+            <p id="repPreviewResult" style="font-size:12.5px; color:var(--ink-2); margin-bottom:8px;${resultSummary ? '' : ' display:none;'}"></p>
+            <p id="repPreviewNote" style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;${note ? '' : ' display:none;'}"></p>
             ${numericStats.length ? `<p style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;"><strong>Statistics:</strong> ${numericStats.map((s) => `${esc(formatCol(s.col))}: Mean ${esc(s.mean)} (Min ${esc(s.min)}, Max ${esc(s.max)})`).join(' &middot; ')}</p>` : ''}
             ${renderObsTable(observations, false)}
           </div>
+          ${renderUnitPagerHtml('report')}
         </div>`;
+
+        const syncPreviewFields = () => {
+          const nameVal = (mainEl.querySelector('#repName').value || '').trim();
+          const prnVal = (mainEl.querySelector('#repPrn').value || '').trim();
+          const divVal = (mainEl.querySelector('#repDiv').value || '').trim();
+          const resVal = (mainEl.querySelector('#repResult').value || '').trim();
+          const noteVal = (mainEl.querySelector('#repNote').value || '').trim();
+          const aEl = mainEl.querySelector('#repPreviewAuthor');
+          const rEl = mainEl.querySelector('#repPreviewResult');
+          const nEl = mainEl.querySelector('#repPreviewNote');
+          if (aEl) {
+            if (nameVal || prnVal) {
+              aEl.style.display = '';
+              aEl.innerHTML = `<strong>Prepared By:</strong> ${esc(nameVal || 'Student')}${prnVal ? ` (<span class="mono">${esc(prnVal)}</span>)` : ''}${divVal ? ` &middot; ${esc(divVal)}` : ''}`;
+            } else aEl.style.display = 'none';
+          }
+          if (rEl) {
+            if (resVal) { rEl.style.display = ''; rEl.innerHTML = `<strong>Result:</strong> ${esc(resVal)}`; }
+            else rEl.style.display = 'none';
+          }
+          if (nEl) {
+            if (noteVal) { nEl.style.display = ''; nEl.innerHTML = `<strong>Conclusion:</strong> ${esc(noteVal)}`; }
+            else nEl.style.display = 'none';
+          }
+        };
+        syncPreviewFields();
 
         const saveProf = () => {
           const p = ZCOER.storage.setProfile({
@@ -1463,8 +1629,18 @@
           const nv = mainEl.querySelector('#repNote').value;
           if (ZCOER.storage.setResult) ZCOER.storage.setResult(exp.id, resTxt);
           ZCOER.storage.setNote(exp.id, nv);
+          syncPreviewFields();
           return { p, nv, resTxt };
         };
+        let autoSaveTimer = null;
+        ['#repName', '#repPrn', '#repDept', '#repDiv', '#repResult', '#repNote'].forEach((sel) => {
+          const el = mainEl.querySelector(sel);
+          if (el) el.addEventListener('input', () => {
+            syncPreviewFields();
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(saveProf, 250);
+          });
+        });
         mainEl.querySelector('#repToggleDoneBtn').addEventListener('click', () => {
           const next = ZCOER.storage.toggleCompleted(exp.id);
           if (next && ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
@@ -1542,10 +1718,13 @@
               </div>
             ` : ''}
           </div>
+          ${renderUnitPagerHtml('references')}
         </div>`;
 
         const jumpOff = mainEl.querySelector('#jumpOfflineBench');
-        if (jumpOff) jumpOff.addEventListener('click', () => { simMode = 'local'; userSelectedSimMode = true; setTab('simulation'); });
+        if (jumpOff) jumpOff.addEventListener('click', () => {
+          global.location.href = buildUnitHref('simulation', { sim: 'local' });
+        });
         mainEl.querySelector('#bugBtn').addEventListener('click', () => {
           const m = mainEl.querySelector('#bugMsg').value.trim();
           if (!m) return;
@@ -1580,7 +1759,7 @@
           if (aimLeadEl) aimLeadEl.textContent = hydratedExp.aim;
           renderSidebar();
           const shouldReloadSim = activeSection === 'simulation' && ((info && info.simUrlChanged) || prevMode !== simMode);
-          if (activeSection === 'aim' || activeSection === 'theory' || activeSection === 'procedure' || shouldReloadSim) {
+          if (activeSection === 'aim' || activeSection === 'theory' || activeSection === 'procedure' || (activeSection === 'references' && info && info.simUrlChanged) || shouldReloadSim) {
             renderSection();
           }
         });
@@ -1590,7 +1769,7 @@
     expSwitcher.addEventListener('change', (e) => {
       const val = e.target.value;
       const u = new URL(global.location.href);
-      ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl'].forEach((k) => u.searchParams.delete(k));
+      ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl', 'sim'].forEach((k) => u.searchParams.delete(k));
       refMeta.title = ''; refMeta.lab = ''; refMeta.labId = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
       if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
       else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }

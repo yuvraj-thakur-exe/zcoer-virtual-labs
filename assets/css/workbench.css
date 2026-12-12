@@ -436,3 +436,37 @@ input[type="range"] {
   padding: 16px 18px;
   margin-top: 16px;
 }
+.sim-frame-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: var(--surface);
+  color: var(--ink);
+  transition: opacity 200ms ease;
+}
+.sim-frame-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.ws-unit-pager {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ws-unit-pager-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
