@@ -28,7 +28,7 @@ git clone --depth 1 https://github.com/yuvraj-thakur-exe/zcoer-virtual-labs.git
 cd zcoer-virtual-labs
 npm install --omit=dev && npm run setup && npm start
 ```
-On Windows, double-click **`Start-ZCOER-Virtual-Labs.bat`** to start locally anytime, or run **`Sync-IITB-And-Launch.bat`** (`npm run sync:iitb`) to re-scrape open catalog updates from `https://iitb.vlabs.co.in/` and launch cleanly.
+On Windows, double-click **`Start-ZCOER-Virtual-Labs.bat`** to start locally anytime, run **`Scrape-Browser-All-Pages.bat`** (`npm run crawl:iitb`) to crawl every navigation & DataTable page of `https://iitb.vlabs.co.in/` in real Chrome/Edge link-by-link, or run **`Sync-IITB-And-Launch.bat`** (`npm run sync:iitb`) for instant JSON sync.
 
 ## Key Features
 - **Automatic Local PC Caching (`sw.js` + `node:sqlite`)**: Every page, simulation bench, vendor asset, cloned MoE experiment, and the complete `2,788`-experiment directory caches silently on the first launch so labs load reliably offline on the PC.

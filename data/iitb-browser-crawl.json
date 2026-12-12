@@ -1,0 +1,130 @@
+{
+  "crawledAt": "2026-12-12T07:15:56.935Z",
+  "elapsedMs": 13097,
+  "browserExecutable": "chrome.exe",
+  "mode": "headless",
+  "visitedPagesCount": 10,
+  "navLinksDiscovered": [
+    {
+      "text": "Intro",
+      "href": "https://iitb.vlabs.co.in/index.html#home"
+    },
+    {
+      "text": "Labs",
+      "href": "https://iitb.vlabs.co.in/index.html#disciplines"
+    },
+    {
+      "text": "Beta Labs",
+      "href": "https://iitb.vlabs.co.in/beta_labs.html"
+    },
+    {
+      "text": "About Us",
+      "href": "https://iitb.vlabs.co.in/index.html#about"
+    },
+    {
+      "text": "VLabsDev",
+      "href": "https://vlabsdev.in/"
+    },
+    {
+      "text": "Outreachportal",
+      "href": "https://iitb.vlabs.co.in/outreachportal/"
+    },
+    {
+      "text": "",
+      "href": "https://iitb.vlabs.co.in/index.html"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/VlabsIITB"
+    },
+    {
+      "text": "",
+      "href": "https://twitter.com/vlabsiitb"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/vlabsiitb/"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/vlabsiitb/"
+    }
+  ],
+  "visitedPages": [
+    {
+      "url": "https://iitb.vlabs.co.in/index.html",
+      "title": "Virtual Labs",
+      "navLinksCount": 11,
+      "disciplineLinksCount": 9
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Electronics_%26_Communications",
+      "discipline": "Electronics & Communications",
+      "tablePagesWalked": 2,
+      "rowsCaptured": 116
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Computer_Science_%26_Engineering",
+      "discipline": "Computer Science & Engineering",
+      "tablePagesWalked": 2,
+      "rowsCaptured": 139
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Electrical_Engineering",
+      "discipline": "Electrical Engineering",
+      "tablePagesWalked": 2,
+      "rowsCaptured": 152
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Mechanical_Engineering",
+      "discipline": "Mechanical Engineering",
+      "tablePagesWalked": 2,
+      "rowsCaptured": 133
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Chemical_Engineering",
+      "discipline": "Chemical Engineering",
+      "tablePagesWalked": 2,
+      "rowsCaptured": 181
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Biotechnology_and_Biomedical_Engineering",
+      "discipline": "Biotechnology & Biomedical Engineering",
+      "tablePagesWalked": 3,
+      "rowsCaptured": 223
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Civil_Engineering",
+      "discipline": "Civil Engineering",
+      "tablePagesWalked": 2,
+      "rowsCaptured": 136
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Physical_Sciences",
+      "discipline": "Physical Sciences",
+      "tablePagesWalked": 1,
+      "rowsCaptured": 88
+    },
+    {
+      "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Chemical_Sciences",
+      "discipline": "Chemical Sciences",
+      "tablePagesWalked": 1,
+      "rowsCaptured": 71
+    }
+  ],
+  "mergedStats": {
+    "disciplineCount": 11,
+    "labCount": 306,
+    "experimentCount": 2788
+  },
+  "syncMeta": {
+    "sourceUrl": "https://iitb.vlabs.co.in",
+    "sourceMode": "live-browser-cdp",
+    "lastScrapedAt": "2026-12-12T07:15:56.924Z",
+    "scrapedRawCount": 1237,
+    "scrapedValidCount": 1236,
+    "skippedInvalidCount": 1,
+    "addedLabs": 0,
+    "addedExps": 0
+  }
+}

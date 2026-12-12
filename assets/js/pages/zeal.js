@@ -239,10 +239,10 @@
             <div class="grid-3" style="gap:10px; margin-bottom:14px;">
               <div class="kpi-box"><div class="kpi-label">IITB Open Source</div><div class="kpi-val tnum" style="font-size:15px;">${syncMeta.scrapedValidCount || 1238} scraped rows</div></div>
               <div class="kpi-box"><div class="kpi-label">Offline Bundle Total</div><div class="kpi-val tnum" style="font-size:15px;">${stats.labCount} Labs &middot; ${stats.experimentCount}</div></div>
-              <div class="kpi-box"><div class="kpi-label">One-Click Windows Batch</div><div class="kpi-val mono" style="font-size:13px;">Sync-IITB-And-Launch.bat</div></div>
+              <div class="kpi-box"><div class="kpi-label">One-Click Windows Batch</div><div class="kpi-val mono" style="font-size:13px;">Scrape-Browser-All-Pages.bat</div></div>
             </div>
             <div id="zealDevLiveHost" style="font-size:12.5px; color:var(--muted);">
-              Run <code class="mono">Sync-IITB-And-Launch.bat</code> (or <code class="mono">npm run sync:iitb</code>) on your Windows PC to re-scrape live open datasets from <strong class="mono">${esc(syncMeta.sourceUrl || 'https://iitb.vlabs.co.in')}</strong> and rebuild offline cache.
+              Run <code class="mono">Scrape-Browser-All-Pages.bat</code> (or <code class="mono">npm run crawl:iitb</code> / <code class="mono">Sync-IITB-And-Launch.bat</code>) on your Windows PC to navigate &amp; scrape <strong class="mono">${esc(syncMeta.sourceUrl || 'https://iitb.vlabs.co.in')}</strong> page-by-page in real Chrome/Edge and rebuild offline cache.
             </div>
           </section>
         </div>

@@ -105,7 +105,8 @@
             <div class="brand-link" style="margin-bottom: 12px;">
               <span class="brand-crest-wrap">
                 <img src="assets/images/zes-logo.png" alt="Zeal Education Society Pune Crest" class="brand-crest-img" />
-                <img src="assets/images/vlabs-moe-logo.jpg" alt="MoE Virtual Labs Logo" class="brand-crest-img" />
+                <img src="assets/images/iitb/iitb-logo.png" alt="IIT Bombay Virtual Labs Logo" class="brand-crest-img" />
+                <img src="assets/images/iitb/vlabs-logo2.png" alt="MoE Virtual Labs Wordmark" class="brand-crest-img" />
               </span>
               <span class="brand-text">
                 <span class="brand-title">ZCOER Virtual Labs</span>
@@ -141,8 +142,9 @@
             <h4 class="footer-head">Ecosystem</h4>
             <ul class="footer-links">
               <li><a href="https://github.com/virtual-labs" target="_blank" rel="noopener">MoE Virtual Labs GitHub</a></li>
-              <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener">Central VLab Portal</a></li>
               <li><a href="https://iitb.vlabs.co.in/" target="_blank" rel="noopener">IIT Bombay Virtual Labs</a></li>
+              <li><a href="https://iitb.vlabs.co.in/outreachportal/" target="_blank" rel="noopener">IITB Outreach Portal</a></li>
+              <li><a href="https://vlabsdev.in/" target="_blank" rel="noopener">VLabsDev Portal</a></li>
               <li><a href="https://zcoer.in/" target="_blank" rel="noopener">ZCOER Official Website</a></li>
             </ul>
           </div>

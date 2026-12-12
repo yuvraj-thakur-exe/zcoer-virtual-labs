@@ -218,36 +218,8 @@ function loadExistingCatalog() {
   };
 }
 
-async function main() {
-  console.log(`[IITB Scraper] Connecting to ${IITB_BASE} ...`);
-
-  let rawRows = [];
-  let indexHtml = '';
-  let discHtml = '';
-  let sourceMode = 'live-http';
-
-  try {
-    const [jsonRes, idxRes, dscRes] = await Promise.all([
-      fetch(`${IITB_BASE}/excel_to_json.json`),
-      fetch(`${IITB_BASE}/index.html`),
-      fetch(`${IITB_BASE}/discipline.html`)
-    ]);
-    if (!jsonRes.ok) throw new Error(`HTTP ${jsonRes.status} from excel_to_json.json`);
-    rawRows = await jsonRes.json();
-    indexHtml = idxRes.ok ? await idxRes.text() : '';
-    discHtml = dscRes.ok ? await dscRes.text() : '';
-  } catch (err) {
-    if (fs.existsSync(SCRAPED_JSON)) {
-      console.warn(`[IITB Scraper] Offline fallback: using cached ${path.relative(ROOT, SCRAPED_JSON)} (${err.message})`);
-      const cached = JSON.parse(fs.readFileSync(SCRAPED_JSON, 'utf8'));
-      rawRows = cached.rows || [];
-      sourceMode = 'offline-cache';
-    } else {
-      throw err;
-    }
-  }
-
-  const validRows = rawRows.filter((r) => {
+function mergeCatalogData(rawRows, sectionsInput, sourceMode) {
+  const validRows = (rawRows || []).filter((r) => {
     const expName = String(r.ExperimentName || '').trim();
     const labName = String(r.LabName || '').trim();
     const expUrl = String(r.ExperimentURL || '').trim();
@@ -256,14 +228,13 @@ async function main() {
     return true;
   });
 
-  const sections = (indexHtml || discHtml)
-    ? extractOfficialSections(indexHtml, discHtml)
+  const sections = (sectionsInput && Object.keys(sectionsInput).length)
+    ? sectionsInput
     : (fs.existsSync(SCRAPED_JSON) ? (JSON.parse(fs.readFileSync(SCRAPED_JSON, 'utf8')).sections || {}) : {});
 
   const { catalog, upstream } = loadExistingCatalog();
   const discById = new Map(catalog.map((d) => [d.id, d]));
 
-  // Index existing URLs and lab+exp names cleanly
   const existingExpUrls = new Set();
   const existingExpKeys = new Set();
   for (const d of catalog) {
@@ -296,7 +267,6 @@ async function main() {
 
     if (existingExpUrls.has(normExpUrl) || existingExpKeys.has(key)) continue;
 
-    // Locate target lab in disc by base lab name (strip "(New)" for matching)
     const stripNew = (s) => s.toLowerCase().replace(/\s*\(new\)\s*/g, '').trim();
     let lab = disc.labs.find((l) => stripNew(l.name) === stripNew(cleanLabName) || l.labUrl.replace(/\/+$/, '').toLowerCase() === cleanLabUrl.replace(/\/+$/, '').toLowerCase());
     if (!lab) {
@@ -346,11 +316,11 @@ async function main() {
 
   const syncMeta = {
     sourceUrl: IITB_BASE,
-    sourceMode,
+    sourceMode: sourceMode || 'live-http',
     lastScrapedAt: new Date().toISOString(),
-    scrapedRawCount: rawRows.length,
+    scrapedRawCount: (rawRows || []).length,
     scrapedValidCount: validRows.length,
-    skippedInvalidCount: rawRows.length - validRows.length,
+    skippedInvalidCount: (rawRows || []).length - validRows.length,
     addedLabs,
     addedExps
   };
@@ -361,12 +331,50 @@ async function main() {
   const outJs = `/**\n * ZCOER Virtual Labs — Complete National MoE & IITB Virtual Labs Catalog\n * Offline Bundle: ${stats.disciplineCount} Disciplines, ${stats.labCount} Labs, ${stats.experimentCount} Experiments\n * Synced with open portal: ${IITB_BASE} (${syncMeta.lastScrapedAt})\n */\n(function (global) {\n  'use strict';\n  const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});\n  ZCOER.vlabCatalog = ${JSON.stringify(catalog)};\n  ZCOER.vlabStats = ${JSON.stringify(stats)};\n  ZCOER.vlabSyncMeta = ${JSON.stringify(syncMeta)};\n  ZCOER.vlabOfficialSections = ${JSON.stringify(sections)};\n  ZCOER.upstreamExperiments = ${JSON.stringify(upstream, null, 2)};\n})(window);\n`;
 
   fs.writeFileSync(CATALOG_JS, outJs, 'utf8');
-  console.log(`[OK] Scraped ${validRows.length} valid IITB rows (skipped ${syncMeta.skippedInvalidCount} broken rows) via ${sourceMode}.`);
-  console.log(`[OK] Added ${addedLabs} new labs, ${addedExps} new experiments. Totals: ${stats.disciplineCount} disciplines, ${stats.labCount} labs, ${stats.experimentCount} experiments.`);
+  return { stats, syncMeta, sections };
+}
+
+async function main() {
+  console.log(`[IITB Scraper] Connecting to ${IITB_BASE} ...`);
+
+  let rawRows = [];
+  let indexHtml = '';
+  let discHtml = '';
+  let sourceMode = 'live-http';
+
+  try {
+    const [jsonRes, idxRes, dscRes] = await Promise.all([
+      fetch(`${IITB_BASE}/excel_to_json.json`),
+      fetch(`${IITB_BASE}/index.html`),
+      fetch(`${IITB_BASE}/discipline.html`)
+    ]);
+    if (!jsonRes.ok) throw new Error(`HTTP ${jsonRes.status} from excel_to_json.json`);
+    rawRows = await jsonRes.json();
+    indexHtml = idxRes.ok ? await idxRes.text() : '';
+    discHtml = dscRes.ok ? await dscRes.text() : '';
+  } catch (err) {
+    if (fs.existsSync(SCRAPED_JSON)) {
+      console.warn(`[IITB Scraper] Offline fallback: using cached ${path.relative(ROOT, SCRAPED_JSON)} (${err.message})`);
+      const cached = JSON.parse(fs.readFileSync(SCRAPED_JSON, 'utf8'));
+      rawRows = cached.rows || [];
+      sourceMode = 'offline-cache';
+    } else {
+      throw err;
+    }
+  }
+
+  const sections = (indexHtml || discHtml) ? extractOfficialSections(indexHtml, discHtml) : {};
+  const { stats, syncMeta } = mergeCatalogData(rawRows, sections, sourceMode);
+  console.log(`[OK] Scraped ${syncMeta.scrapedValidCount} valid IITB rows (skipped ${syncMeta.skippedInvalidCount} broken rows) via ${syncMeta.sourceMode}.`);
+  console.log(`[OK] Added ${syncMeta.addedLabs} new labs, ${syncMeta.addedExps} new experiments. Totals: ${stats.disciplineCount} disciplines, ${stats.labCount} labs, ${stats.experimentCount} experiments.`);
   console.log(`[OK] Saved snapshot to data/iitb-scraped.json & rebuilt assets/js/data/vlab-catalog.js.`);
 }
 
-main().catch((err) => {
-  console.error('[ERR] IITB scrape failed:', err);
-  process.exit(1);
-});
+module.exports = { mergeCatalogData, extractOfficialSections, inferSimId, normalizePic };
+
+if (require.main === module) {
+  main().catch((err) => {
+    console.error('[ERR] IITB scrape failed:', err);
+    process.exit(1);
+  });
+}

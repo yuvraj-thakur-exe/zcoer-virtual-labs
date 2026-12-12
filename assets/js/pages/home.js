@@ -186,6 +186,20 @@
       });
     });
 
+    // Consortium Showcase Media Switcher (IITB local assets merged into ZCOER)
+    const iitbImg = document.getElementById('iitbShowcaseImg');
+    document.querySelectorAll('[data-iitbview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-iitbview]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const view = btn.getAttribute('data-iitbview');
+        if (iitbImg) {
+          iitbImg.src = view === 'map' ? 'assets/images/iitb/nodal-map.png' : 'assets/images/iitb/home-img.jpeg';
+          iitbImg.alt = view === 'map' ? 'Virtual Labs National Nodal Centers Map' : 'Virtual Labs IIT Bombay Interactive Lab Environment';
+        }
+      });
+    });
+
     // Nodal Form
     const form = document.getElementById('nodalContactForm');
     if (form) {
