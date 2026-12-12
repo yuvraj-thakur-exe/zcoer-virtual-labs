@@ -26,17 +26,21 @@
     let vlabLayout = params.get('layout') === 'cards' ? 'cards' : 'table';
     let flatLayout = params.get('layout') === 'table' ? 'table' : 'cards';
     let activeStatus = 'all';
+    let activeYear = 'all';
     let searchTerm = params.get('q') || '';
     let pageSize = 25;
     let currentPage = 1;
 
     const deptPills = document.getElementById('deptPills');
     const instSelect = document.getElementById('instFilterSelect');
+    const yearWrap = document.getElementById('yearFilterWrap');
     const statusWrap = document.getElementById('statusFilterWrap');
     const searchInput = document.getElementById('labsSearchInput');
     const countBadge = document.getElementById('labsCountBadge');
     const outputHost = document.getElementById('labsOutputHost');
     const heading = document.getElementById('labsHeading');
+    const descEl = document.getElementById('labsDesc');
+    const crumbEl = document.getElementById('labsBreadcrumb');
     const liveRow = document.getElementById('liveGithubRow');
     const liveInput = document.getElementById('liveGithubInput');
     const layoutWrap = document.getElementById('layoutSwitchWrap');
@@ -46,6 +50,13 @@
     const nativeCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
     const vlabStats = ZCOER.vlabStats || { labCount: 306, experimentCount: 2788 };
+
+    function updateHeaderMeta(crumbTitle, descText) {
+      if (crumbEl) {
+        crumbEl.innerHTML = `<a href="index.html">Home</a><span class="breadcrumb-sep">/</span><a href="labs.html">Departments &amp; Labs</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">${esc(crumbTitle)}</span>`;
+      }
+      if (descEl && descText) descEl.textContent = descText;
+    }
 
     function updateTabLabels() {
       const bmCount = ZCOER.storage ? ZCOER.storage.getBookmarks().length : 0;
@@ -161,7 +172,7 @@
                     ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 14)}
                   </button>
                   ${ex.localRepo ? `<a href="simulation.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Local MoE</a>` : ''}
-                  <a href="${wbHref}" class="btn btn-primary btn-sm">Run Sim ${ZCOER.icon('arrowRight', 13)}</a>
+                  <a href="${wbHref}" class="btn btn-primary btn-sm">Start Experiment ${ZCOER.icon('arrowRight', 13)}</a>
                   <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Official Virtual Labs Page" aria-label="Official Virtual Labs Page">${ZCOER.icon('externalLink', 13)}</a>
                 </div>
               </div>
@@ -197,9 +208,16 @@
       const catalog = (ZCOER.vlabCatalog || []).filter((d) => activeDisc === 'all' || d.id === activeDisc);
 
       const discTitleObj = (ZCOER.vlabCatalog || []).find((d) => d.id === activeDisc);
-      heading.textContent = discTitleObj
-        ? `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)`
-        : `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`;
+      const deptTitleObj = (ZCOER.departments || []).find((d) => d.id === activeDept);
+      heading.textContent = deptTitleObj
+        ? `${deptTitleObj.name} — Virtual Labs`
+        : (discTitleObj
+          ? `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)`
+          : `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`);
+      updateHeaderMeta(
+        deptTitleObj ? deptTitleObj.name : (discTitleObj ? discTitleObj.name : 'All 11 Disciplines'),
+        deptTitleObj ? deptTitleObj.desc : (discTitleObj ? discTitleObj.desc : 'Browse all 11 National Virtual Labs disciplines, 17 HiDPI benches, and 17 local institute repositories.')
+      );
 
       if (vlabLayout === 'table') {
         const flatExps = [];
@@ -448,7 +466,14 @@
 
     function buildFlatRows() {
       const rows = [];
+      const labYearByExp = {};
+      (ZCOER.labs || []).forEach((l) => {
+        if (l.featuredExpId && l.semester) {
+          labYearByExp[l.featuredExpId] = l.semester.startsWith('TE') ? 'TE' : 'SE';
+        }
+      });
       Object.values(ZCOER.experiments).forEach((e) => {
+        const lvl = /advanced|hard/i.test(e.difficulty || '') ? 'TE' : (labYearByExp[e.id] || 'SE');
         rows.push({
           id: e.id,
           deptId: e.deptId,
@@ -456,6 +481,8 @@
           lab: e.labName,
           title: e.title,
           aim: e.aim,
+          year: lvl,
+          difficulty: e.difficulty || 'Interactive',
           completed: Boolean(ZCOER.storage && ZCOER.storage.isCompleted(e.id)),
           obsCount: ZCOER.storage ? ZCOER.storage.getObservations(e.id).length : 0,
           sourceLabel: 'ZCOER Interactive Bench',
@@ -488,16 +515,18 @@
           (activeDept === 'ece' && r.deptId === 'entc') ||
           (activeDept === 'civil' && r.deptId === 'mech' && r.sourceType === 'native');
         const matchSrc = r.sourceType === activeSource;
+        const matchYear = activeSource !== 'native' || activeYear === 'all' || r.year === activeYear;
         const matchStatus = activeSource !== 'native' || activeStatus === 'all' || (activeStatus === 'completed' ? r.completed : !r.completed);
         const matchQ = !q || r.discipline.toLowerCase().includes(q) || r.lab.toLowerCase().includes(q) || r.title.toLowerCase().includes(q) || r.sourceLabel.toLowerCase().includes(q);
-        return matchDept && matchSrc && matchStatus && matchQ;
+        return matchDept && matchSrc && matchYear && matchStatus && matchQ;
       });
     }
 
     async function runLiveGithubSearch() {
       const q = (liveInput.value || 'ph3-exp').trim();
       countBadge.textContent = 'Querying GitHub...';
-      outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">Searching github.com/virtual-labs...</div>';
+      updateHeaderMeta('Live GitHub Repositories', 'Searching open-source repositories under github.com/virtual-labs.');
+      outputHost.innerHTML = `<div class="grid-3">${[1, 2, 3].map(() => `<div class="card" style="padding:18px; display:flex; flex-direction:column; gap:10px;"><div class="skeleton-line" style="width:45%;"></div><div class="skeleton-line" style="width:85%; height:18px;"></div><div class="skeleton-line" style="width:100%;"></div><div class="skeleton-line" style="width:70%;"></div></div>`).join('')}</div>`;
       try {
         const resp = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(`org:virtual-labs ${q}`)}&sort=stars&order=desc&per_page=18`);
         const data = await resp.json();
@@ -531,15 +560,20 @@
       syncLayoutButtons();
       liveRow.style.display = activeSource === 'github-live' ? 'flex' : 'none';
       if (instSelect) instSelect.style.display = activeSource === 'vlab' ? 'inline-block' : 'none';
+      if (yearWrap) yearWrap.style.display = activeSource === 'native' ? 'flex' : 'none';
       if (statusWrap) statusWrap.style.display = activeSource === 'native' ? 'flex' : 'none';
       if (layoutWrap) layoutWrap.style.display = (activeSource === 'vlab' || activeSource === 'native' || activeSource === 'local-repo') ? 'flex' : 'none';
 
       if (activeSource === 'github-live') { runLiveGithubSearch(); return; }
       if (activeSource === 'vlab') { renderVlabDirectory(); return; }
-      if (activeSource === 'bookmarks') { renderBookmarks(); return; }
+      if (activeSource === 'bookmarks') { updateHeaderMeta('Bookmarked Experiments', 'Saved virtual experiments pinned on this workstation.'); renderBookmarks(); return; }
 
       const dObj = ZCOER.departments.find((d) => d.id === activeDept);
       heading.textContent = dObj ? `${dObj.name} — Virtual Labs` : (activeSource === 'native' ? `ZCOER Interactive Benches (${nativeCount})` : `Cloned MoE Repositories (${repoCount})`);
+      updateHeaderMeta(
+        dObj ? dObj.name : (activeSource === 'native' ? 'Interactive Benches' : 'Cloned MoE Repos'),
+        dObj ? dObj.desc : (activeSource === 'native' ? 'Offline-capable interactive hardware, circuit, mechanics, and algorithm benches.' : 'Local Phase-3 simulation repositories cloned directly from MoE Virtual Labs.')
+      );
 
       const rows = filterFlatRows();
       countBadge.textContent = `${rows.length} experiment${rows.length === 1 ? '' : 's'}`;
@@ -585,22 +619,23 @@
           </div>
         `;
       } else {
-        outputHost.innerHTML = `<div class="grid-3">${rows.map((r) => `
+        outputHost.innerHTML = `<div class="grid-3">${rows.map((r, idx) => `
           <article class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}">${esc(r.sourceLabel)}</span>
+                <span class="badge ${r.sourceType === 'native' ? 'badge-primary' : 'badge-accent'}"><span class="mono">#${String(idx + 1).padStart(2, '0')}</span> &middot; ${esc(r.sourceLabel)}</span>
                 <div style="display:flex; gap:6px; align-items:center;">
+                  ${r.year ? `<span class="badge">${esc(r.year)}</span>` : ''}
                   ${r.obsCount ? `<span class="mono" style="font-size:12px; color:var(--muted);">${r.obsCount} obs</span>` : ''}
                   ${r.completed ? `<span class="badge badge-success">${ZCOER.icon('check', 11)} Completed</span>` : ''}
                 </div>
               </div>
-              <h3 style="font-size:15px; font-weight:700; margin:10px 0 6px; color:var(--ink);">${esc(r.title)}</h3>
-              <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(r.aim)}</p>
+              <h3 style="font-size:15.5px; font-weight:700; margin:10px 0 6px; color:var(--ink);">${esc(r.title)}</h3>
+              <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">${esc(r.aim)}</p>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
               <span style="font-size:12px; color:var(--muted);">${esc(r.discipline)}</span>
-              <a href="${esc(r.href)}" class="btn btn-primary btn-sm">Open ${ZCOER.icon('arrowRight', 13)}</a>
+              <a href="${esc(r.href)}" class="btn btn-primary btn-sm">Start Experiment ${ZCOER.icon('arrowRight', 13)}</a>
             </div>
           </article>
         `).join('')}</div>`;
@@ -634,6 +669,15 @@
         document.querySelectorAll('[data-status]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         activeStatus = btn.getAttribute('data-status');
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-year]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-year]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeYear = btn.getAttribute('data-year');
         render();
       });
     });

@@ -4,10 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#0B1F3A" />
   <title>ZCOER Virtual Labs — Zeal College of Engineering &amp; Research, Pune</title>
   <meta name="description"
-    content="Open-access Virtual Laboratories for Zeal College of Engineering &amp; Research (ZCOER), Pune — 306 Labs and 2,788 Interactive Experiments across 11 disciplines." />
+    content="Open-access Virtual Laboratories for Zeal College of Engineering &amp; Research (ZCOER), Pune — 306 Labs, 2,788 Interactive Experiments, and Zero-Install Compiler." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -19,39 +22,71 @@
   <header id="site-header"></header>
 
   <main>
-    <!-- 1. Editorial Institute Hero -->
-    <section id="home" class="hero-band bg-blueprint">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge badge-primary">Zeal College of Engineering &amp; Research, Pune</span>
-          <h1 class="hero-title">Engineering &amp; Science <span>Virtual Laboratories</span></h1>
-          <p class="hero-sub">
-            Open-access interactive engineering and science laboratories built on the <strong>MoE Virtual Labs</strong>
-            ecosystem — zero login or signup required. Explore <strong>306 laboratories and 2,788 experiments</strong>
-            across 11 disciplines and launch live simulations directly in your browser.
-          </p>
-          <div class="hero-cta">
-            <a href="labs.html" class="btn btn-primary">Explore Directory (306 Labs)</a>
-            <a href="simulation.html?exp=kirchhoff-kcl-kvl" class="btn btn-secondary">Open Interactive Workbench</a>
-            <a href="compiler.html" class="btn btn-secondary">Open Virtual Compiler</a>
+    <!-- 1. Editorial Institute Hero with Radial Blueprint Grid & Inline Search -->
+    <section id="home" class="hero-band bg-blueprint-fade">
+      <div class="container">
+        <div class="hero-inner">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span class="badge badge-crimson"><span class="dot"></span> An Autonomous Institute &bull; Affiliated to SPPU, Pune</span>
+            <span class="badge badge-primary">NAAC A+ Accredited</span>
           </div>
-          <div class="hero-meta-strip">
-            <span class="hero-meta-chip">Autonomous Institute</span>
-            <span class="hero-meta-chip">NAAC A+ Accredited</span>
-            <span class="hero-meta-chip">SPPU Affiliated</span>
-            <span class="hero-meta-chip">Partner Consortium: IITB, IITD, IITKGP, IIITH, NITK &amp; COEP</span>
+          <h1 class="hero-title">Interactive Virtual Laboratories for <span>Modern Engineering</span></h1>
+          <p class="hero-sub">
+            24/7 browser-based access to calibrated engineering simulations, structured laboratory manuals,
+            a zero-install multi-language compiler, and downloadable observation reports &mdash; no hardware wait or signup required.
+          </p>
+
+          <div class="hero-search-wrap">
+            <form id="heroSearchForm" class="hero-search-form" role="search" aria-label="Search virtual experiments">
+              <span style="display:inline-flex; padding-left:10px; color:var(--muted);" id="heroSearchIcon"></span>
+              <input id="heroSearchInput" class="hero-search-input" type="search" autocomplete="off"
+                placeholder="Search experiments (e.g., Ohm's Law, Logic Gates, Sorting, Cantilever, Python)..."
+                aria-label="Search experiments" />
+              <button type="submit" class="btn btn-primary btn-sm">Find Lab</button>
+            </form>
+            <div id="heroSearchResults" class="hero-search-results" role="listbox" aria-label="Instant experiment suggestions"></div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="labs.html" class="btn btn-primary btn-lg">Explore Virtual Labs</a>
+            <a href="#departments" class="btn btn-secondary btn-lg">Browse by Department</a>
+            <a href="compiler.html" class="btn btn-navy btn-lg">Open Virtual Compiler</a>
+          </div>
+        </div>
+
+        <!-- Quick Stats Bar -->
+        <div class="stats-strip" aria-label="Platform Statistics">
+          <div class="stat-card">
+            <div class="stat-label">Departments Covered</div>
+            <div class="stat-val" id="statDeptsVal">10 + FE</div>
+            <div class="stat-sub">Across 11 National Disciplines</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Virtual Experiments</div>
+            <div class="stat-val" id="statExpsVal">2,788</div>
+            <div class="stat-sub">306 IIT / IIIT / NIT Laboratories</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Interactive Workbenches</div>
+            <div class="stat-val">17 + 17</div>
+            <div class="stat-sub">HiDPI Engines &amp; Cloned MoE Repos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">24/7 Browser Access</div>
+            <div class="stat-val">Zero Install</div>
+            <div class="stat-sub">Offline Ready &amp; Built-In Code IDE</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Continue / Pinned Bookmarks Shelf -->
+    <!-- Quick Resume / Bookmarks Shelf -->
     <section id="recentBookmarksSection" class="section" style="display:none; padding:28px 0 8px;">
       <div class="container">
         <div class="section-header" style="margin-bottom:14px;">
           <div>
             <div class="section-eyebrow">Quick Resume</div>
-            <h2 class="section-title" style="font-size:19px;">Recently Opened &amp; Bookmarked Practicals</h2>
+            <h2 class="section-title" style="font-size:20px;">Recently Opened &amp; Bookmarked Practicals</h2>
           </div>
           <a href="labs.html?source=bookmarks" class="btn btn-secondary btn-sm">View Bookmarks</a>
         </div>
@@ -59,37 +94,68 @@
       </div>
     </section>
 
-    <!-- 2. Organized Directory: ZCOER Departments & 11 National Disciplines -->
-    <section id="disciplines" class="section">
+    <!-- 2. How It Works (3-Step Academic Workflow) -->
+    <section class="section" style="padding-bottom: 24px;">
       <div class="container">
         <div class="section-header" style="margin-bottom:16px;">
           <div>
+            <div class="section-eyebrow">Guided Practical Flow</div>
+            <h2 class="section-title">How Every Virtual Lab Works</h2>
+          </div>
+          <a href="simulation.html?exp=kirchhoff-kcl-kvl" class="btn btn-secondary btn-sm">Try Sample Workbench</a>
+        </div>
+        <div class="how-steps">
+          <article class="how-step card-hover">
+            <span class="how-num">01 &middot; Prepare</span>
+            <h3 style="font-size:16px; font-weight:700; color:var(--ink);">Read Theory &amp; Procedure</h3>
+            <p style="font-size:13.5px; color:var(--muted); line-height:1.6;">Inspect experiment aim, governing formulas, virtual apparatus diagrams, and interactive procedure checklists on dedicated study pages.</p>
+          </article>
+          <article class="how-step card-hover">
+            <span class="how-num">02 &middot; Experiment</span>
+            <h3 style="font-size:16px; font-weight:700; color:var(--ink);">Run Interactive Simulation</h3>
+            <p style="font-size:13.5px; color:var(--muted); line-height:1.6;">Vary circuit values, beam loads, algorithms, or execute C, C++, Python &amp; Java code directly in calibrated browser benches.</p>
+          </article>
+          <article class="how-step card-hover">
+            <span class="how-num">03 &middot; Document</span>
+            <h3 style="font-size:16px; font-weight:700; color:var(--ink);">Record Observations &amp; Export</h3>
+            <p style="font-size:13.5px; color:var(--muted); line-height:1.6;">Log multi-trial tables with live mean/min/max statistics, review conceptual Viva Q&amp;A, and export printable HTML/PDF lab reports.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ZCOER Departments Directory & National Disciplines -->
+    <section id="departments" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
             <div class="section-eyebrow">Academic Structure</div>
-            <h2 class="section-title">ZCOER Departments Quick Jump</h2>
+            <h2 class="section-title">ZCOER Departments Directory</h2>
+            <p class="section-desc">Launch curated department workbenches, interactive simulations, and MoE consortium labs tailored to ZCOER Pune programs.</p>
           </div>
           <a href="labs.html" class="btn btn-secondary btn-sm">Open Full 2,788-Exp Directory</a>
         </div>
-        <div id="disciplinesGrid" class="grid-5" style="margin-bottom:34px;"></div>
+        <div id="disciplinesGrid" class="grid-3" style="margin-bottom:40px;"></div>
 
-        <div class="section-header">
+        <div id="disciplines" class="section-header">
           <div>
             <div class="section-eyebrow">MoE National Virtual Labs Catalog</div>
             <h2 class="section-title">11 Engineering &amp; Science Disciplines</h2>
-            <p class="section-desc">Structured repository directory across IIT Bombay, IIT Delhi, IIT Kharagpur, IIT
-              Roorkee, IIT Kanpur, IIITH, NITK &amp; COEP.</p>
+            <p class="section-desc">Structured repository directory across IIT Bombay, IIT Delhi, IIT Kharagpur, IIT Roorkee, IIT Kanpur, IIITH, NITK &amp; COEP.</p>
           </div>
         </div>
         <div id="broadDisciplinesGrid" class="grid-3"></div>
       </div>
     </section>
 
-    <!-- 3. Filterable Interactive Simulators -->
+    <!-- 4. Featured / Popular Experiments -->
     <section id="simulators" class="section-band">
       <div class="container">
         <div class="section-header">
           <div>
             <div class="section-eyebrow">Interactive Simulation Suite</div>
-            <h2 class="section-title">17 HiDPI Instrument Benches</h2>
+            <h2 class="section-title">Popular Virtual Experiments</h2>
+            <p class="section-desc">Calibrated 100% browser-based interactive benches with offline telemetry and report logging.</p>
           </div>
           <div id="homeSimFilterPills" class="filter-pills" role="tablist" aria-label="Filter Benches by Group">
             <button type="button" class="filter-pill active" data-simgrp="all">All (17)</button>
@@ -101,49 +167,45 @@
         </div>
         <div id="featuredLabsGrid" class="grid-3"></div>
         <div id="homeSimsMoreWrap"
-          style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"></div>
+          style="margin-top:18px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"></div>
       </div>
     </section>
 
-    <!-- 4. Core Platform Capabilities -->
+    <!-- 5. Core Capabilities Strip -->
     <section id="features" class="section" style="padding-bottom: 18px;">
       <div class="container">
         <div class="grid-4">
           <article class="feature-card">
             <div class="feature-icon" id="featIcon1"></div>
             <h3 style="font-size:15px; font-weight:700;">Instant Browser Workbench</h3>
-            <p style="font-size:13px; color:var(--muted);">Run interactive simulations, theory manuals, and observation
-              logs immediately without extra installs.</p>
+            <p style="font-size:13px; color:var(--muted);">Separate dedicated pages for Simulation, Aim, Theory, Procedure, Report, and References.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" id="featIcon2"></div>
             <h3 style="font-size:15px; font-weight:700;">Calibrated Instruments</h3>
-            <p style="font-size:13px; color:var(--muted);">Interactive KCL/KVL, Op-Amp, DC Motor, Venturi Flow, Wave
-              Optics, BST/Dijkstra &amp; RSA benches.</p>
+            <p style="font-size:13px; color:var(--muted);">Interactive KCL/KVL, Op-Amp, DC Motor, Venturi Flow, Wave Optics, BST/Dijkstra &amp; RSA benches.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" id="featIcon3"></div>
-            <h3 style="font-size:15px; font-weight:700;">Structured Catalog</h3>
-            <p style="font-size:13px; color:var(--muted);">All 306 consortium laboratories organized across 11
-              disciplines with instant command search.</p>
+            <h3 style="font-size:15px; font-weight:700;">Zero-Install Code Compiler</h3>
+            <p style="font-size:13px; color:var(--muted);">Compile &amp; run C, C++ 17, Python 3 (Cloud + WASM), Java 21, JS, SQL &amp; Web labs directly in-browser.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" id="featIcon4"></div>
             <h3 style="font-size:15px; font-weight:700;">Reports &amp; Attendance</h3>
-            <p style="font-size:13px; color:var(--muted);">Record trial readings, export CSV data &amp; printable
-              PDF/HTML lab reports, and log session attendance without login.</p>
+            <p style="font-size:13px; color:var(--muted);">Record trial readings, export CSV data &amp; printable PDF/HTML lab reports, and log session attendance.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. Institutional Info & Nodal Proposal -->
-    <section id="contact" class="section">
-      <div class="container grid-2" style="align-items:start; gap:20px;">
+    <!-- 6. About Consortium, IITB Partner Showcase & Campus Nodal Coordination -->
+    <section id="about" class="section">
+      <div id="contact" class="container grid-2" style="align-items:start; gap:20px;">
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div class="card about-panel">
             <div class="section-eyebrow">About the Initiative</div>
-            <h2 style="font-size:19px; font-weight:700; margin-bottom:12px;">Pedagogy &amp; Objectives</h2>
+            <h2 style="font-size:20px; font-weight:700; margin-bottom:12px;">Pedagogy &amp; Objectives</h2>
             <div id="aboutTabBar" class="filter-pills" role="tablist" aria-label="Institutional Information"
               style="margin-bottom:14px;">
               <button type="button" class="filter-pill active" data-about="overview">Virtual Labs</button>
@@ -151,7 +213,7 @@
               <button type="button" class="filter-pill" data-about="objectives">Objectives</button>
               <button type="button" class="filter-pill" data-about="philosophy">Philosophy</button>
             </div>
-            <p id="aboutTabBody" style="font-size:13.5px; color:var(--ink-2); line-height:1.65;">
+            <p id="aboutTabBody" style="font-size:14px; color:var(--ink-2); line-height:1.7;">
               Virtual Labs deliver physical modeling, interactive apparatus simulations, and measured engineering
               behaviors directly on student workstations without equipment scarcity or setup overhead.
             </p>
@@ -165,8 +227,7 @@
                     alt="Virtual Labs MoE Wordmark" style="height:22px; width:auto;" /></span>
                 <div>
                   <div style="font-size:13.5px; font-weight:700;">MoE &amp; IIT Bombay Consortium</div>
-                  <div style="font-size:12px; color:var(--muted);">Partner Nodal Ecosystem (Mumbai 76 &amp; ZCOER Pune)
-                  </div>
+                  <div style="font-size:12px; color:var(--muted);">Partner Nodal Ecosystem (Mumbai 76 &amp; ZCOER Pune)</div>
                 </div>
               </div>
               <div class="filter-pills" role="tablist" aria-label="Consortium Media">
@@ -197,10 +258,8 @@
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div class="card" style="padding:22px;">
             <div class="section-eyebrow">Faculty Coordination</div>
-            <h2 style="font-size:19px; font-weight:700; margin-bottom:6px;">Nodal Proposal / Workshop Request</h2>
-            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Log faculty practical proposals or
-              workshop
-              schedules directly to the local ZCOER PC database.</p>
+            <h2 style="font-size:20px; font-weight:700; margin-bottom:6px;">Nodal Proposal / Workshop Request</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Log faculty practical proposals or workshop schedules directly to the local ZCOER PC database.</p>
             <form id="nodalContactForm" style="display:flex; flex-direction:column; gap:11px;">
               <div><label for="ncName"
                   style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Name</label><input
@@ -214,11 +273,10 @@
                     id="ncEmail" class="input" type="email" required placeholder="name@zealeducation.com" /></div>
               </div>
               <div><label for="ncMsg"
-                  style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Proposal /
-                  Message</label><textarea id="ncMsg" class="textarea" rows="3" required
-                  placeholder="Experiment idea or workshop date..."></textarea></div>
+                  style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Proposal / Message</label><textarea
+                  id="ncMsg" class="textarea" rows="3" required placeholder="Experiment idea or workshop date..."></textarea></div>
               <button type="submit" class="btn btn-primary btn-sm">Save Proposal Request</button>
-              <div id="ncStatus" style="display:none; font-size:13px; color:var(--success); font-weight:600;"></div>
+              <div id="ncStatus" style="display:none; font-size:13px; color:var(--success-text); font-weight:600;"></div>
             </form>
           </div>
 
@@ -236,8 +294,7 @@
               <div id="contactMailIcon" style="color:var(--primary); padding-top:2px;"></div>
               <div>
                 <div style="font-size:13.5px; font-weight:700;">Nodal Coordination Contact</div>
-                <div style="font-size:12.5px; color:var(--muted);">zcoer@zealeducation.com &middot; +91 020-67206000 /
-                  7558666663</div>
+                <div style="font-size:12.5px; color:var(--muted);">zcoer@zealeducation.com &middot; +91 020-67206000 / 7558666663</div>
               </div>
             </div>
           </div>

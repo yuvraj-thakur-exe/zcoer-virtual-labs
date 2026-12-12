@@ -1231,6 +1231,36 @@
       }
     }
 
+    function buildVivaFaqHtml(expObj, escFn) {
+      const steps = Array.isArray(expObj.procedure) ? expObj.procedure : [];
+      const objs = deriveObjectives(expObj);
+      const qas = [
+        {
+          q: `What is the primary engineering objective of "${expObj.title}"?`,
+          a: expObj.aim || (objs[0] || `Verify physical behavior and theoretical relationships in ${expObj.title}.`)
+        },
+        {
+          q: 'How should observations be structured to minimize experimental error across multiple trials?',
+          a: `Vary one independent input at a time across steady increments, wait for transient stability before recording readings in the Observation Log, and compare Mean/Min/Max trends against governing theoretical equations.`
+        },
+        {
+          q: 'Which apparatus & theoretical principle governs this virtual laboratory setup?',
+          a: `Module ${expObj.labName} (${expObj.department}) models this experiment interactively${steps.length ? ` in ${steps.length} guided calibration steps` : ''}, checking measured behavior directly against mathematical laws.`
+        }
+      ];
+      return `
+        <h3 style="margin-top:22px; display:flex; align-items:center; gap:8px;">${ZCOER.icon('helpCircle', 16)} Post-Lab Viva &amp; Conceptual Readiness</h3>
+        <div class="viva-list">
+          ${qas.map((item, idx) => `
+            <details class="viva-item" ${idx === 0 ? 'open' : ''}>
+              <summary><span>Q${idx + 1}. ${escFn(item.q)}</span>${ZCOER.icon('chevronDown', 15)}</summary>
+              <p>${escFn(item.a)}</p>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function renderSection() {
       if (simCleanup) { try { simCleanup(); } catch (e) {} simCleanup = null; }
       const exp = current.exp;
@@ -1238,6 +1268,11 @@
       document.title = `${secMeta ? secMeta.label : 'Workbench'} · ${exp.title} — ZCOER Virtual Labs`;
       titleEl.textContent = exp.title;
       metaEl.textContent = `${exp.department} · ${exp.labName} · ${exp.duration}`;
+      const wsCrumb = document.getElementById('wsBreadcrumb');
+      if (wsCrumb) {
+        const deptLink = exp.deptId ? `labs.html?dept=${encodeURIComponent(exp.deptId)}` : 'labs.html';
+        wsCrumb.innerHTML = `<a href="index.html">Home</a><span class="breadcrumb-sep">/</span><a href="labs.html">Directory</a><span class="breadcrumb-sep">/</span><a href="${esc(deptLink)}">${esc(exp.department)}</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">${esc(exp.title)}</span>`;
+      }
       updateBookmarkBtn();
       updateCompleteBtn();
 
@@ -1559,7 +1594,6 @@
           <h2>Lab Report Generator</h2>
           <div style="margin:10px 0 14px; padding:10px 14px; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--bg-subtle); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <span style="font-size:13px; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;">${ZCOER.icon('shieldCheck', 14)} Pre-fill Student Identity, Result Summary, and Conclusion — exports directly to print-ready HTML/PDF.</span>
-            <a href="login.html" class="btn btn-secondary btn-sm">My Progress &amp; Logbook</a>
           </div>
           <div class="grid-2" style="gap:12px; margin:14px 0;">
             <div><label for="repName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
@@ -1702,6 +1736,8 @@
             <table class="data-table"><thead><tr><th>Contributor / Institute</th><th>Role</th><th>Affiliation</th></tr></thead>
             <tbody>${(exp.contributors || []).map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.role)}</td><td>${esc(c.institute)}</td></tr>`).join('')}</tbody></table>
           </div>
+
+          ${buildVivaFaqHtml(exp, esc)}
 
           ${related.length ? `
             <h3>Related MoE Virtual Labs Experiments</h3>

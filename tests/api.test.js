@@ -132,7 +132,7 @@ test('POST /api/observations and /api/telemetry/launch persist and track activit
 });
 
 test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and block /server', async () => {
-  for (const route of ['/', '/labs', '/lab', '/simulation', '/aim', '/theory', '/procedure', '/report', '/references', '/compiler', '/reports', '/repos', '/mirrors']) {
+  for (const route of ['/', '/labs', '/lab', '/simulation', '/aim', '/theory', '/procedure', '/report', '/references', '/compiler', '/repos', '/mirrors']) {
     const res = await fetch(`${baseUrl}${route}`);
     assert.equal(res.status, 200, `Expected 200 for ${route}`);
     const text = await res.text();
@@ -145,10 +145,8 @@ test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and
   const blocked = await fetch(`${baseUrl}/server/config.js`);
   assert.equal(blocked.status, 403);
 
-  const loginPage = await fetch(`${baseUrl}/login`);
-  assert.equal(loginPage.status, 200);
-  const loginHtml = await loginPage.text();
-  assert.ok(loginHtml.includes('Progress, Reports &amp; Lab Presenty'));
+  const removedReports = await fetch(`${baseUrl}/reports`);
+  assert.equal(removedReports.status, 404);
 
   const manifestRes = await fetch(`${baseUrl}/manifest.webmanifest`);
   assert.equal(manifestRes.status, 200);

@@ -6,13 +6,13 @@
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
   const THEME_KEY = 'zcoer_vl_theme';
-  const META_LIGHT = '#1D4ED8';
-  const META_DARK = '#0B0F17';
+  const META_LIGHT = '#0B1F3A';
+  const META_DARK = '#090E1A';
 
   function preferredTheme() {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
-    return global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'light';
   }
 
   function updateMetaThemeColor(theme) {

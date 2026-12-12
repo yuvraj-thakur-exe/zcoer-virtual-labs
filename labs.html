@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#0B1F3A" />
   <title>306 Labs &amp; 2,788 Experiments — ZCOER Virtual Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -18,9 +21,12 @@
     <div class="container">
       <div class="section-header" style="margin-bottom:20px;">
         <div>
+          <nav id="labsBreadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">All Labs Directory</span>
+          </nav>
           <div class="section-eyebrow">Complete National Virtual Labs &amp; ZCOER Catalog</div>
           <h1 id="labsHeading" class="section-title">306 Labs &amp; 2,788 Experiments</h1>
-          <p class="section-desc">Browse all 11 National Virtual Labs disciplines loaded directly on your PC, launch 17 interactive simulations, run 17 cloned MoE repos, or search live GitHub.</p>
+          <p id="labsDesc" class="section-desc">Browse all 11 National Virtual Labs disciplines loaded directly on your PC, launch 17 interactive simulations, run 17 cloned MoE repos, or search live GitHub.</p>
         </div>
         <div class="filter-pills" role="tablist" aria-label="Source Switcher">
           <button type="button" class="filter-pill active" data-src="vlab">All 306 Labs (2,788)</button>
@@ -54,6 +60,11 @@
               <option value="Dayalbagh">DEI Agra</option>
               <option value="Amrita">Amrita Vishwa</option>
             </select>
+            <div class="filter-pills" id="yearFilterWrap" style="display:none;" aria-label="Filter by Year">
+              <button type="button" class="filter-pill active" data-year="all">All Years</button>
+              <button type="button" class="filter-pill" data-year="SE">SE (Sem III–IV)</button>
+              <button type="button" class="filter-pill" data-year="TE">TE (Sem V–VI)</button>
+            </div>
             <div class="filter-pills" id="statusFilterWrap" style="display:none;" aria-label="Progress filter">
               <button type="button" class="filter-pill active" data-status="all">All Status</button>
               <button type="button" class="filter-pill" data-status="completed">Completed</button>

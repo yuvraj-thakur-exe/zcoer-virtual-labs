@@ -537,8 +537,6 @@ function createApp() {
     '/report': 'report.html',
     '/references': 'references.html',
     '/compiler': 'compiler.html',
-    '/login': 'login.html',
-    '/reports': 'login.html',
     '/zeal': 'zeal.html',
     '/zeal.html': 'zeal.html',
     '/repos': 'zeal.html',

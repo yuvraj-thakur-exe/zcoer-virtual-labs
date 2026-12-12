@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#0B1F3A" />
   <title>Virtual Code Compiler — ZCOER Virtual Labs</title>
   <meta name="description"
     content="Zero-install browser Virtual Code Compiler for ZCOER students — run C, C++, Python 3, Java, JavaScript, TypeScript, SQL, and HTML/CSS/JS directly without setup." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -45,9 +48,6 @@
           <label for="cmpLangSelect" style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Language</label>
           <select id="cmpLangSelect" class="select" style="width:auto; min-width:175px;" aria-label="Select programming language"></select>
 
-          <label for="cmpTemplateSelect" style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Starter</label>
-          <select id="cmpTemplateSelect" class="select" style="width:auto; min-width:205px;" aria-label="Load starter program template"></select>
-
           <button id="cmpPyRuntimeBtn" type="button" class="btn btn-secondary btn-sm" style="display:none;" title="Switch between Instant Sandbox and 100% Browser Python WebAssembly">
             Runtime: Instant Sandbox
           </button>
@@ -59,7 +59,7 @@
             <option value="13.5px" selected>Font 13.5px</option>
             <option value="15px">Font 15px</option>
           </select>
-          <button id="cmpResetBtn" type="button" class="btn btn-secondary btn-sm">Reset Template</button>
+          <button id="cmpClearCodeBtn" type="button" class="btn btn-secondary btn-sm">Clear Editor</button>
           <button id="cmpDownloadBtn" type="button" class="btn btn-secondary btn-sm">Download File</button>
           <button id="cmpRunBtn" type="button" class="btn btn-primary btn-sm">Run Code (Ctrl+Enter)</button>
         </div>
@@ -73,7 +73,7 @@
           </div>
           <div class="cmp-editor-wrap">
             <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
-            <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Source code editor"></textarea>
+            <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Write your program here and click Run Code (Ctrl+Enter)..." aria-label="Source code editor"></textarea>
           </div>
         </section>
 

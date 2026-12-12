@@ -28,7 +28,6 @@ const ROOT_PUBLIC_FILES = [
   'report.html',
   'references.html',
   'compiler.html',
-  'login.html',
   'zeal.html',
   '404.html',
   'favicon.ico',

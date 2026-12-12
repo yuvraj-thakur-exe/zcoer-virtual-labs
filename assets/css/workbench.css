@@ -82,9 +82,12 @@
   box-shadow: var(--shadow-xs);
 }
 
-.ws-prose h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--ink); }
-.ws-prose h3 { font-size: 16px; font-weight: 600; margin: 18px 0 8px; color: var(--ink); }
-.ws-prose p, .ws-prose li { font-size: 14.5px; color: var(--ink-2); line-height: 1.65; margin-bottom: 8px; }
+.ws-prose {
+  max-width: 100%;
+}
+.ws-prose p, .ws-prose li { font-size: 14.5px; color: var(--ink-2); line-height: 1.68; margin-bottom: 8px; max-width: 78ch; }
+.ws-prose h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--ink); }
+.ws-prose h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
 .ws-prose ul, .ws-prose ol { padding-left: 20px; margin-bottom: 12px; }
 
 /* Simulation Bench Grid */
@@ -278,8 +281,9 @@ input[type="range"] {
 }
 .repo-iframe-wrap {
   position: relative;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
   background: #FFFFFF;
 }
@@ -294,8 +298,12 @@ input[type="range"] {
 }
 
 @media (max-width: 1024px) {
-  .ws-layout { grid-template-columns: minmax(0, 1fr); padding: 14px 12px 36px; }
-  .ws-sidebar { position: static; min-width: 0; }
+  .ws-layout { grid-template-columns: minmax(0, 1fr); padding: 14px 12px 36px; gap: 12px; }
+  .ws-sidebar { position: static; min-width: 0; padding: 12px; gap: 10px; }
+  #wsNavList { flex-direction: row !important; overflow-x: auto; gap: 6px !important; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #wsNavList::-webkit-scrollbar { display: none; }
+  .ws-nav-item { width: auto; flex-shrink: 0; white-space: nowrap; padding: 7px 12px; border-color: var(--border); background: var(--bg-subtle); }
+  .ws-nav-item.active { background: var(--primary-soft); }
   .sim-shell { grid-template-columns: minmax(0, 1fr); }
   .sim-controls { min-width: 0; }
 }
