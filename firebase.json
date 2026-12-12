@@ -9,8 +9,16 @@
     "cleanUrls": false,
     "trailingSlash": false,
     "redirects": [
-      { "source": "/developer", "destination": "/zeal.html?tab=platform", "type": 301 },
-      { "source": "/developer.html", "destination": "/zeal.html?tab=platform", "type": 301 }
+      {
+        "source": "/developer",
+        "destination": "/zeal.html?tab=platform",
+        "type": 301
+      },
+      {
+        "source": "/developer.html",
+        "destination": "/zeal.html?tab=platform",
+        "type": 301
+      }
     ],
     "rewrites": [
       {

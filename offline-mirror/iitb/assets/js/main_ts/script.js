@@ -65,4 +65,3 @@ function onScroll(event) {
     }
 }
 window.addEventListener('scroll', onScroll);
-//# sourceMappingURL=script.js.map

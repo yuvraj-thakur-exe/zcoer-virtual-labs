@@ -24,9 +24,13 @@ const IITB_URLS = [
   ['https://iitb.vlabs.co.in/excel_to_json.json', 'excel_to_json.json'],
   ['https://iitb.vlabs.co.in/assets/js/main_ts/discipline.js', 'assets/js/main_ts/discipline.js'],
   ['https://iitb.vlabs.co.in/assets/js/main_ts/script.js', 'assets/js/main_ts/script.js'],
+  ['https://iitb.vlabs.co.in/assets/js/header_ts/header.js', 'assets/js/header_ts/header.js'],
+  ['https://iitb.vlabs.co.in/assets/js/footer_ts/footer.js', 'assets/js/footer_ts/footer.js'],
+  ['https://iitb.vlabs.co.in/assets/js/template_js/main.js', 'assets/js/template_js/main.js'],
   ['https://iitb.vlabs.co.in/assets/css/custom_css/custom.css', 'assets/css/custom_css/custom.css'],
   ['https://iitb.vlabs.co.in/assets/css/custom_css/header.css', 'assets/css/custom_css/header.css'],
-  ['https://iitb.vlabs.co.in/assets/css/custom_css/footer.css', 'assets/css/custom_css/footer.css']
+  ['https://iitb.vlabs.co.in/assets/css/custom_css/footer.css', 'assets/css/custom_css/footer.css'],
+  ['https://iitb.vlabs.co.in/assets/css/template_css/styles.css', 'assets/css/template_css/styles.css']
 ];
 
 const IITB_DISCIPLINES = [
@@ -380,7 +384,19 @@ async function main() {
   let iitbSaved = 0;
   for (const [url, relPath] of IITB_URLS) {
     try {
-      const txt = await fetchTextSafe(url, 8000);
+      let txt = await fetchTextSafe(url, 8000);
+      if (relPath === 'assets/js/main_ts/discipline.js') {
+        txt = txt.replace(
+          /return urlParams\.get\(name\)\.split\('_'\)\.join\(' '\);/,
+          "const val = urlParams.get(name);\n    if (val) return val.split('_').join(' ');\n    const p = window.location.pathname || '';\n    if (p.includes('discipline-cse')) return 'Computer Science & Engineering';\n    if (p.includes('discipline-ece')) return 'Electronics & Communications';\n    if (p.includes('discipline-ee')) return 'Electrical Engineering';\n    if (p.includes('discipline-me')) return 'Mechanical Engineering';\n    if (p.includes('discipline-chemeng')) return 'Chemical Engineering';\n    if (p.includes('discipline-bio')) return 'Biotechnology and Biomedical Engineering';\n    if (p.includes('discipline-civil')) return 'Civil Engineering';\n    if (p.includes('discipline-phys')) return 'Physical Sciences';\n    if (p.includes('discipline-chemsci') || p.includes('discipline-chem')) return 'Chemical Sciences';\n    return 'All';"
+        );
+      }
+      if (/\.css$/i.test(relPath)) {
+        txt = txt.replace(/url\(\s*["']?\.\.\/images\/(?:banner|blog)\/[^"')]+["']?\s*\)/gi, 'none').replace(/\/\*# sourceMappingURL=.*?\*\//g, '');
+      }
+      if (/\.js$/i.test(relPath)) {
+        txt = txt.replace(/\r?\n?\/\/# sourceMappingURL=.*$/gm, '');
+      }
       const outPath = path.join(MIRROR_IITB, relPath);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, txt, 'utf8');

@@ -337,7 +337,7 @@ p {
    padding-top: 130px;
    padding-bottom: 80px;
    background: var(--primary-color);
-   background-image: url("../images/banner/banner-bg.svg");
+   background-image: none;
    background-position: center;
    background-repeat: no-repeat;
    background-size: cover;
@@ -774,7 +774,7 @@ only screen and (min-width: 1200px) and (max-width: 1399px) {
 }
 
 .ud-blog-quote {
-   background-image: url("../images/blog/quote-bg.svg");
+   background-image: none;
    background-repeat: no-repeat;
    background-size: cover;
    padding: 40px;
@@ -1309,4 +1309,3 @@ only screen and (min-width: 1200px) and (max-width: 1399px) {
    }
 }
 
-/*# sourceMappingURL=ud-styles.css.map */
