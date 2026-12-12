@@ -107,10 +107,10 @@
               </div>
             </div>
             <iframe id="cmpWebFrame" class="cmp-web-frame" sandbox="allow-scripts" title="Live HTML CSS JS Preview" style="display:none;"></iframe>
-            <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite">ZCOER Virtual Terminal ready. Type 'help', 'run', 'gcc', 'python', or 'node', or press Ctrl+Enter in editor.</div>
+            <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite">ZCOER Virtual Terminal ready. Run any manual command (e.g., help, gcc main.c -o app &amp;&amp; ./app, python -c "print(2+2)", node -e "console.log(42)", mkdir, ls).</div>
             <div class="cmp-term-prompt-row">
-              <span class="cmp-term-prompt">student@zcoer-lab:~$</span>
-              <input id="cmpTermInput" type="text" class="cmp-term-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter command (help, run, gcc, python, node, ls, clear)..." aria-label="Integrated terminal command input" />
+              <span id="cmpTermPrompt" class="cmp-term-prompt">student@zcoer-lab:~$</span>
+              <input id="cmpTermInput" type="text" class="cmp-term-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Run manual command (e.g., python -c &quot;print(1+1)&quot;, gcc main.c -o app && ./app, ls, cat)..." aria-label="Integrated terminal command input" />
             </div>
           </div>
         </section>

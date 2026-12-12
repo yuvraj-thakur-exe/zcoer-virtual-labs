@@ -144,7 +144,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
           <span style="font-size:12.5px; color:var(--muted);">PIC: <strong style="color:var(--ink);">${esc(lab.pic)}</strong> &middot; Launch inside ZCOER interactive workbench (offline-ready) or open official portal.</span>
           <div style="display:flex; gap:8px;">
-            <a href="simulation.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
+            <a href="aim.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
             <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Nodal Site ${ZCOER.icon('externalLink', 13)}</a>
           </div>
         </div>
@@ -154,7 +154,7 @@
             const simObj = ZCOER.experiments[ex.simId];
             const normUrl = String(ex.url || '').trim().replace(/\/+$/, '').toLowerCase();
             const hasSummary = Boolean(ZCOER.vlabExpDetails && ZCOER.vlabExpDetails[normUrl]);
-            const wbHref = `simulation.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+            const wbHref = `aim.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
             const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
             return `
               <div class="exp-row">
@@ -171,7 +171,7 @@
                     data-pin-id="${esc(ex.id)}" data-pin-title="${esc(ex.name)}" data-pin-sub="${esc(lab.name + ' · ' + lab.pic)}" data-pin-href="${esc(wbHref)}" title="Bookmark experiment" aria-label="Bookmark experiment">
                     ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 14)}
                   </button>
-                  ${ex.localRepo ? `<a href="simulation.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Local MoE</a>` : ''}
+                  ${ex.localRepo ? `<a href="aim.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Local MoE</a>` : ''}
                   <a href="${wbHref}" class="btn btn-primary btn-sm">Start Experiment ${ZCOER.icon('arrowRight', 13)}</a>
                   <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Official Virtual Labs Page" aria-label="Official Virtual Labs Page">${ZCOER.icon('externalLink', 13)}</a>
                 </div>
@@ -283,8 +283,8 @@
                 <tbody>
                   ${slice.map(({ disc, lab, ex }) => {
                     const wbHref = ex.localRepo
-                      ? `simulation.html?repo=${encodeURIComponent(ex.localRepo)}`
-                      : `simulation.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+                      ? `aim.html?repo=${encodeURIComponent(ex.localRepo)}`
+                      : `aim.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
                     const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
                     return `
                       <tr>
@@ -451,7 +451,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
             <button type="button" class="btn btn-ghost btn-sm rm-bm-btn" data-bm-id="${esc(b.id)}">Remove</button>
-            <a href="${esc(b.href || 'simulation.html')}" class="btn btn-primary btn-sm">Launch ${ZCOER.icon('arrowRight', 13)}</a>
+            <a href="${esc(b.href || 'aim.html')}" class="btn btn-primary btn-sm">Launch ${ZCOER.icon('arrowRight', 13)}</a>
           </div>
         </article>
       `).join('')}</div>`;
@@ -487,7 +487,7 @@
           obsCount: ZCOER.storage ? ZCOER.storage.getObservations(e.id).length : 0,
           sourceLabel: 'ZCOER Interactive Bench',
           sourceType: 'native',
-          href: `simulation.html?exp=${encodeURIComponent(e.id)}`
+          href: `aim.html?exp=${encodeURIComponent(e.id)}`
         });
       });
       (ZCOER.upstreamExperiments || []).forEach((u) => {
@@ -500,7 +500,7 @@
           aim: u.aim,
           sourceLabel: `${u.institute} (Local MoE)`,
           sourceType: 'local-repo',
-          href: `simulation.html?repo=${encodeURIComponent(u.repo)}`
+          href: `aim.html?repo=${encodeURIComponent(u.repo)}`
         });
       });
       return rows;

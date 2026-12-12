@@ -336,6 +336,7 @@ builtins.input = __zcoer_input
     const telTime = document.getElementById('cmpTelTime');
     const telExit = document.getElementById('cmpTelExit');
     const terminalEl = document.getElementById('cmpTerminal');
+    const termPromptEl = document.getElementById('cmpTermPrompt');
     const termInputEl = document.getElementById('cmpTermInput');
     const cursorPosEl = document.getElementById('cmpCursorPos');
     const shortcutsBtn = document.getElementById('cmpShortcutsBtn');
@@ -1024,96 +1025,716 @@ builtins.input = __zcoer_input
       }
     });
 
-    // Interactive Integrated Terminal Shell
-    const SHELL_CMDS = ['help', 'run', 'gcc', 'g++', 'python', 'python3', 'py', 'javac', 'java', 'node', 'tsc', 'sqlite3', 'ls', 'cat', 'lang', 'clear', 'cls', 'pwd', 'whoami', 'echo', 'date', 'shortcuts'];
+    // Interactive Integrated Terminal Shell with Virtual Workspace FS & Manual Commands
+    const VFS_KEY = 'zcoer_compiler_vfs_v1';
+    const SHELL_CMDS = [
+      'help', 'run', 'gcc', 'g++', 'python', 'python3', 'py', 'javac', 'java', 'node', 'tsc', 'sqlite3',
+      'ls', 'cd', 'pwd', 'mkdir', 'rmdir', 'touch', 'cat', 'echo', 'cp', 'mv', 'rm', 'head', 'tail',
+      'wc', 'grep', 'sort', 'open', 'code', 'lang', 'calc', 'expr', 'which', 'uname', 'whoami', 'id',
+      'env', 'date', 'history', 'shortcuts', 'clear', 'cls'
+    ];
     const cmdHistory = [];
     let historyPos = -1;
 
-    const runShellCommand = async (rawCmd) => {
-      const cmdLine = String(rawCmd || '').trim();
-      if (!cmdLine) return;
-      cmdHistory.push(cmdLine);
-      historyPos = cmdHistory.length;
-      appendTerm(`student@zcoer-lab:~$ ${cmdLine}`, 'cmp-term-cmd');
+    function loadVfs() {
+      try {
+        const raw = global.localStorage.getItem(VFS_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            dirs: p.dirs && typeof p.dirs === 'object' ? p.dirs : { '~': true },
+            files: p.files && typeof p.files === 'object' ? p.files : {},
+            bins: p.bins && typeof p.bins === 'object' ? p.bins : {}
+          };
+        }
+      } catch {}
+      return { dirs: { '~': true }, files: {}, bins: {} };
+    }
+    const vfs = loadVfs();
+    const saveVfs = () => { try { global.localStorage.setItem(VFS_KEY, JSON.stringify(vfs)); } catch {} };
+    let cwd = '~';
 
-      const parts = cmdLine.split(/\s+/);
-      const bin = parts[0].toLowerCase();
-      const rest = parts.slice(1).join(' ');
+    const updatePromptLabel = () => {
+      if (termPromptEl) termPromptEl.textContent = `student@zcoer-lab:${cwd}$`;
+    };
+
+    const normalizeVfsPath = (rawPath) => {
+      let s = String(rawPath || '').trim();
+      if (!s || s === '~') return '~';
+      if (s === '/home/zcoer/practical-workspace') return '~';
+      if (s.startsWith('/home/zcoer/practical-workspace/')) s = '~/' + s.slice(32);
+      const baseParts = s.startsWith('~/') ? ['~'] : (s.startsWith('/') ? ['~'] : cwd.split('/'));
+      const segs = (s.startsWith('~/') ? s.slice(2) : (s.startsWith('/') ? s.slice(1) : s)).split('/');
+      for (const seg of segs) {
+        if (!seg || seg === '.') continue;
+        if (seg === '..') { if (baseParts.length > 1) baseParts.pop(); }
+        else baseParts.push(seg);
+      }
+      return baseParts.join('/');
+    };
+
+    const splitParentBase = (vPath) => {
+      const idx = vPath.lastIndexOf('/');
+      return idx < 0 ? { parent: '~', name: vPath } : { parent: vPath.slice(0, idx), name: vPath.slice(idx + 1) };
+    };
+
+    const readVfsFile = (rawPath) => {
+      const vp = normalizeVfsPath(rawPath);
+      if (vp.startsWith('~/') && vp.lastIndexOf('/') === 1) {
+        const fname = vp.slice(2);
+        const editorMeta = LANGUAGES.find((l) => l.file === fname);
+        if (editorMeta) {
+          return { exists: true, vPath: vp, editorMeta, content: editorMeta.id === activeLang ? codeEl.value : ((drafts[editorMeta.id] && drafts[editorMeta.id].code) || '') };
+        }
+      }
+      if (Object.prototype.hasOwnProperty.call(vfs.files, vp)) {
+        return { exists: true, vPath: vp, editorMeta: null, content: vfs.files[vp] };
+      }
+      return { exists: false, vPath: vp, editorMeta: null, content: '' };
+    };
+
+    const writeVfsFile = (rawPath, content, append = false) => {
+      const vp = normalizeVfsPath(rawPath);
+      const { parent } = splitParentBase(vp);
+      if (!vfs.dirs[parent]) return { ok: false, error: `No such directory: ${parent}` };
+      if (vp.startsWith('~/') && vp.lastIndexOf('/') === 1) {
+        const fname = vp.slice(2);
+        const editorMeta = LANGUAGES.find((l) => l.file === fname);
+        if (editorMeta) {
+          const prev = editorMeta.id === activeLang ? codeEl.value : ((drafts[editorMeta.id] && drafts[editorMeta.id].code) || '');
+          const next = append ? prev + content : content;
+          drafts[editorMeta.id] = { code: next, stdin: (drafts[editorMeta.id] && drafts[editorMeta.id].stdin) || '' };
+          saveDrafts(drafts);
+          if (editorMeta.id === activeLang) { codeEl.value = next; syncGutter(); }
+          return { ok: true, vPath: vp };
+        }
+      }
+      vfs.files[vp] = append ? ((vfs.files[vp] || '') + content) : content;
+      saveVfs();
+      return { ok: true, vPath: vp };
+    };
+
+    const listDirEntries = (dirPath) => {
+      const dp = normalizeVfsPath(dirPath || cwd);
+      if (!vfs.dirs[dp]) return null;
+      const items = [];
+      Object.keys(vfs.dirs).forEach((d) => {
+        if (d !== dp && splitParentBase(d).parent === dp) items.push({ name: splitParentBase(d).name + '/', type: 'dir', vPath: d });
+      });
+      if (dp === '~') {
+        LANGUAGES.forEach((l) => items.push({ name: l.file, type: 'editor', lang: l.id, active: l.id === activeLang, vPath: `~/${l.file}` }));
+      }
+      Object.keys(vfs.files).forEach((f) => {
+        if (splitParentBase(f).parent === dp) items.push({ name: splitParentBase(f).name, type: 'file', vPath: f });
+      });
+      Object.keys(vfs.bins).forEach((b) => {
+        if (splitParentBase(b).parent === dp) items.push({ name: splitParentBase(b).name + '*', type: 'bin', vPath: b });
+      });
+      return items;
+    };
+
+    const splitShellChain = (line) => {
+      const steps = [];
+      let cur = '', quote = '', escNext = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (escNext) { cur += ch; escNext = false; continue; }
+        if (ch === '\\' && quote !== "'") { escNext = true; cur += ch; continue; }
+        if (quote) {
+          if (ch === quote) quote = '';
+          cur += ch;
+          continue;
+        }
+        if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
+        if (ch === '&' && line[i + 1] === '&') {
+          if (cur.trim()) steps.push({ cmd: cur.trim(), op: '&&' });
+          cur = ''; i++;
+          continue;
+        }
+        if (ch === ';') {
+          if (cur.trim()) steps.push({ cmd: cur.trim(), op: ';' });
+          cur = '';
+          continue;
+        }
+        cur += ch;
+      }
+      if (cur.trim()) steps.push({ cmd: cur.trim(), op: '' });
+      return steps;
+    };
+
+    const tokenizeCommand = (cmdStr) => {
+      const tokens = [];
+      let cur = '', quote = '', hadToken = false;
+      for (let i = 0; i < cmdStr.length; i++) {
+        const ch = cmdStr[i];
+        if (ch === '\\' && quote !== "'" && i + 1 < cmdStr.length) {
+          const nxt = cmdStr[++i];
+          cur += nxt === 'n' ? '\n' : (nxt === 't' ? '\t' : nxt);
+          hadToken = true;
+          continue;
+        }
+        if (quote) {
+          if (ch === quote) quote = '';
+          else cur += ch;
+          hadToken = true;
+          continue;
+        }
+        if (ch === '"' || ch === "'") { quote = ch; hadToken = true; continue; }
+        if ((ch === '|' || ch === '>' || ch === '<')) {
+          if (hadToken) { tokens.push(cur); cur = ''; hadToken = false; }
+          if (ch === '>' && cmdStr[i + 1] === '>') { tokens.push('>>'); i++; }
+          else tokens.push(ch);
+          continue;
+        }
+        if (/\s/.test(ch)) {
+          if (hadToken) { tokens.push(cur); cur = ''; hadToken = false; }
+          continue;
+        }
+        cur += ch;
+        hadToken = true;
+      }
+      if (hadToken) tokens.push(cur);
+      return tokens;
+    };
+
+    const applyFilterPipe = (text, pipeCmdTokens) => {
+      if (!pipeCmdTokens.length) return { out: text, err: '', exit: 0 };
+      const bin = pipeCmdTokens[0].toLowerCase();
+      const args = pipeCmdTokens.slice(1);
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      if (lines.length && lines[lines.length - 1] === '') lines.pop();
+
+      if (bin === 'grep') {
+        const flags = args.filter((a) => a.startsWith('-')).join('');
+        const pat = args.find((a) => !a.startsWith('-')) || '';
+        const re = new RegExp(pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), flags.includes('i') ? 'i' : '');
+        const matched = [];
+        lines.forEach((l, i) => {
+          if (re.test(l)) matched.push(flags.includes('n') ? `${i + 1}:${l}` : l);
+        });
+        return { out: matched.join('\n'), err: '', exit: matched.length ? 0 : 1 };
+      }
+      if (bin === 'wc') {
+        const f = args.join('');
+        const words = String(text || '').trim() ? String(text).trim().split(/\s+/).length : 0;
+        if (f.includes('l')) return { out: String(lines.length), err: '', exit: 0 };
+        if (f.includes('w')) return { out: String(words), err: '', exit: 0 };
+        if (f.includes('c')) return { out: String(String(text || '').length), err: '', exit: 0 };
+        return { out: `  ${lines.length}   ${words}  ${String(text || '').length}`, err: '', exit: 0 };
+      }
+      if (bin === 'head') {
+        const nIdx = args.indexOf('-n');
+        const count = nIdx >= 0 ? (parseInt(args[nIdx + 1], 10) || 10) : 10;
+        return { out: lines.slice(0, count).join('\n'), err: '', exit: 0 };
+      }
+      if (bin === 'tail') {
+        const nIdx = args.indexOf('-n');
+        const count = nIdx >= 0 ? (parseInt(args[nIdx + 1], 10) || 10) : 10;
+        return { out: lines.slice(-count).join('\n'), err: '', exit: 0 };
+      }
+      if (bin === 'sort') {
+        const desc = args.includes('-r');
+        const sorted = [...lines].sort((a, b) => desc ? b.localeCompare(a) : a.localeCompare(b));
+        return { out: sorted.join('\n'), err: '', exit: 0 };
+      }
+      return { out: '', err: `pipe '${bin}' unsupported (use grep, wc, head, tail, sort)`, exit: 127 };
+    };
+
+    const runDirectCodeAndReport = async (langId, sourceCode, stdinText) => {
+      if (langId === 'web') {
+        selectLanguage('web');
+        codeEl.value = sourceCode;
+        syncGutter();
+        persistCurrentDraft();
+        runWebPreview();
+        return { stdout: '[HTML/CSS/JS live preview updated]', stderr: '', exitCode: 0 };
+      }
+      telStatus.textContent = 'Running...';
+      telStatus.style.color = 'var(--primary)';
+      telTime.textContent = '...';
+      telExit.textContent = '-';
+      const res = await executeCode(langId, sourceCode, stdinText, pyMode);
+      telEngine.textContent = res.engine || langId;
+      const ok = Number(res.exitCode) === 0;
+      telStatus.textContent = ok ? 'Completed' : 'Error / Non-Zero';
+      telStatus.style.color = ok ? 'var(--success)' : 'var(--danger)';
+      telTime.textContent = typeof res.elapsedMs === 'number' ? `${res.elapsedMs} ms` : '-';
+      telExit.textContent = String(res.exitCode ?? '-');
+      return res;
+    };
+
+    const execSingleStatement = async (stmtStr) => {
+      const rawTokens = tokenizeCommand(stmtStr);
+      if (!rawTokens.length) return 0;
+
+      // Parse pipes & I/O redirections
+      const segments = [];
+      let curSeg = [];
+      for (const tok of rawTokens) {
+        if (tok === '|') { segments.push(curSeg); curSeg = []; }
+        else curSeg.push(tok);
+      }
+      segments.push(curSeg);
+
+      const mainTokens = segments[0];
+      let outFile = '', outAppend = false, inFile = '';
+      const cleanArgs = [];
+      for (let i = 0; i < mainTokens.length; i++) {
+        const t = mainTokens[i];
+        if ((t === '>' || t === '>>') && i + 1 < mainTokens.length) {
+          outAppend = t === '>>';
+          outFile = mainTokens[++i];
+        } else if (t === '<' && i + 1 < mainTokens.length) {
+          inFile = mainTokens[++i];
+        } else {
+          cleanArgs.push(t);
+        }
+      }
+      // Also support redirection on last pipe segment
+      if (segments.length > 1) {
+        const last = segments[segments.length - 1];
+        const filteredLast = [];
+        for (let i = 0; i < last.length; i++) {
+          if ((last[i] === '>' || last[i] === '>>') && i + 1 < last.length) {
+            outAppend = last[i] === '>>';
+            outFile = last[++i];
+          } else {
+            filteredLast.push(last[i]);
+          }
+        }
+        segments[segments.length - 1] = filteredLast;
+      }
+
+      if (!cleanArgs.length) return 0;
+      const binRaw = cleanArgs[0];
+      const bin = binRaw.toLowerCase();
+      const args = cleanArgs.slice(1);
+
+      let stdinOverride = stdinEl.value;
+      if (inFile) {
+        const r = readVfsFile(inFile);
+        if (!r.exists) { appendTerm(`bash: ${inFile}: No such file or directory`, 'cmp-terminal-err'); return 1; }
+        stdinOverride = r.content;
+      }
+
+      let outText = '';
+      let errText = '';
+      let exitCode = 0;
+      let suppressEmit = false;
 
       if (bin === 'clear' || bin === 'cls') {
         terminalEl.innerHTML = '';
         lastOutputText = '';
-        return;
+        return 0;
       }
       if (bin === 'help') {
-        appendTerm(
-          'Available ZCOER Terminal commands:\n' +
-          '  run | ./a.out           Execute current editor file\n' +
-          '  gcc / g++               Compile & run C / C++ editor program\n' +
-          '  python / python3 / py   Run Python 3 editor program\n' +
-          '  javac / java            Compile & run Main.java\n' +
-          '  node                    Execute JavaScript Worker\n' +
-          '  tsc                     Compile & run TypeScript\n' +
-          '  sqlite3                 Execute SQLite 3 query.sql\n' +
-          '  lang <id>               Switch language (c, cpp, python, java, javascript, typescript, sql, web)\n' +
-          '  ls | cat [file]         List workspace files or print current source\n' +
-          '  pwd | whoami | date     Print session environment info\n' +
-          '  shortcuts | clear       Open VS Code shortcut reference or clear screen',
-          'cmp-term-sys'
-        );
-        return;
+        outText =
+          'ZCOER Manual Terminal — Supported Commands & Workspace Shell:\n' +
+          '  Compilers & Evaluators:\n' +
+          '    run [file]                   Compile & run active file (or specified file)\n' +
+          '    gcc [file.c] [-o bin]        Compile C source (creates ./bin or ./a.out); chain with && ./bin\n' +
+          '    g++ [file.cpp] [-o bin]      Compile C++17 source; chain with && ./bin\n' +
+          '    python|python3|py [-c CODE]  Run inline Python (-c "...") or workspace .py file\n' +
+          '    node [-e CODE | file.js]     Run inline JavaScript (-e "...") or workspace .js file\n' +
+          '    javac <file.java> / java     Compile or run Java 21 program\n' +
+          '    tsc [file.ts] / sqlite3      TypeScript or SQLite 3 (sqlite3 "SELECT ...")\n' +
+          '  Manual Shell & Virtual Filesystem (~ = /home/zcoer/practical-workspace):\n' +
+          '    ls [-la] | pwd | cd <dir> | mkdir <dir> | rmdir <dir> | touch <file>\n' +
+          '    cat <file> | head [-n N] | tail [-n N] | wc [-lwc] | grep <pat> | sort\n' +
+          '    echo "..." [> f | >> f] | cp | mv | rm [-rf] | open <file> | lang <id>\n' +
+          '    calc <expr> | expr | which | whoami | uname | date | history | clear\n' +
+          '  Chaining & Redirection: cmd1 && cmd2, cmd1 ; cmd2, < stdin_file, > file, | grep/wc/head';
+        appendTerm(outText, 'cmp-term-sys');
+        return 0;
       }
-      if (bin === 'pwd') { appendTerm('/home/zcoer/practical-workspace'); return; }
-      if (bin === 'whoami') { appendTerm('student@zcoer-pune (Browser Zero-Install Sandbox)'); return; }
-      if (bin === 'date') { appendTerm(new Date().toLocaleString()); return; }
-      if (bin === 'echo') { appendTerm(rest); return; }
-      if (bin === 'shortcuts') { shortcutsModal?.classList.add('open'); return; }
-      if (bin === 'ls') {
-        const list = LANGUAGES.map((l) => (l.id === activeLang ? `* ${l.file}` : `  ${l.file}`)).join('   ');
-        appendTerm(list);
-        return;
-      }
-      if (bin === 'cat') {
-        const reqFile = rest.trim();
-        const found = reqFile ? LANGUAGES.find((l) => l.file.toLowerCase() === reqFile.toLowerCase()) : getLangMeta(activeLang);
-        if (!found) { appendTerm(`cat: ${reqFile}: No such workspace file`, 'cmp-terminal-err'); return; }
-        const content = found.id === activeLang ? codeEl.value : ((drafts[found.id] && drafts[found.id].code) || '');
-        appendTerm(content || `(${found.file} is currently empty)`, content ? '' : 'cmp-term-sys');
-        return;
-      }
-      if (bin === 'lang') {
-        const target = rest.trim().toLowerCase();
-        if (!LANGUAGES.some((l) => l.id === target)) {
-          appendTerm(`Usage: lang <${LANGUAGES.map((l) => l.id).join('|')}>`, 'cmp-terminal-err');
-          return;
+      if (bin === 'shortcuts') { shortcutsModal?.classList.add('open'); return 0; }
+      if (bin === 'pwd') {
+        outText = cwd === '~' ? '/home/zcoer/practical-workspace' : `/home/zcoer/practical-workspace/${cwd.slice(2)}`;
+      } else if (bin === 'whoami') {
+        outText = 'student';
+      } else if (bin === 'id') {
+        outText = 'uid=1000(student) gid=1000(zcoer-lab) groups=1000(zcoer-lab)';
+      } else if (bin === 'uname') {
+        outText = args.includes('-a') ? 'Linux zcoer-sandbox 6.8.0-wasm #1 SMP x86_64 ZCOER-WebOS GNU/Linux' : 'Linux';
+      } else if (bin === 'env') {
+        outText = `USER=student\nHOME=/home/zcoer/practical-workspace\nPWD=${cwd}\nLANG=en_US.UTF-8\nACTIVE_FILE=${getLangMeta(activeLang).file}`;
+      } else if (bin === 'date') {
+        outText = new Date().toString();
+      } else if (bin === 'history') {
+        outText = cmdHistory.map((c, i) => `  ${String(i + 1).padStart(3, ' ')}  ${c}`).join('\n');
+      } else if (bin === 'which') {
+        const q = (args[0] || '').toLowerCase();
+        if (!q) { errText = 'usage: which <command>'; exitCode = 1; }
+        else if (SHELL_CMDS.includes(q)) outText = `/usr/bin/${q}`;
+        else { errText = `${q} not found`; exitCode = 1; }
+      } else if (bin === 'echo' || bin === 'printf') {
+        const filteredArgs = (bin === 'echo' && args[0] === '-e') ? args.slice(1) : args;
+        const expanded = filteredArgs.map((a) => a.replace(/\$USER\b/g, 'student').replace(/\$PWD\b/g, cwd === '~' ? '/home/zcoer/practical-workspace' : cwd));
+        outText = expanded.join(bin === 'printf' ? '' : ' ');
+      } else if (bin === 'calc' || bin === 'expr') {
+        const exprStr = args.join(' ').trim();
+        if (!exprStr || !/^[0-9+\-*/%().\s]+$/.test(exprStr)) {
+          errText = `Invalid arithmetic expression: ${exprStr}`; exitCode = 1;
+        } else {
+          try { outText = String(Function(`"use strict"; return (${exprStr});`)()); }
+          catch (e) { errText = e.message; exitCode = 1; }
         }
-        selectLanguage(target);
-        appendTerm(`Switched workspace language to ${getLangMeta(target).label} (${getLangMeta(target).file})`, 'cmp-term-sys');
-        return;
+      } else if (bin === 'cd') {
+        const target = normalizeVfsPath(args[0] || '~');
+        if (!vfs.dirs[target]) { errText = `bash: cd: ${args[0]}: No such directory`; exitCode = 1; }
+        else { cwd = target; updatePromptLabel(); suppressEmit = true; }
+      } else if (bin === 'mkdir') {
+        const targets = args.filter((a) => !a.startsWith('-'));
+        if (!targets.length) { errText = 'mkdir: missing operand'; exitCode = 1; }
+        for (const t of targets) {
+          const vp = normalizeVfsPath(t);
+          if (args.includes('-p')) {
+            const parts = vp.split('/');
+            let acc = parts[0];
+            for (let i = 1; i < parts.length; i++) { acc += '/' + parts[i]; vfs.dirs[acc] = true; }
+          } else {
+            const { parent } = splitParentBase(vp);
+            if (!vfs.dirs[parent]) { errText = `mkdir: cannot create directory '${t}': No such file or directory`; exitCode = 1; break; }
+            vfs.dirs[vp] = true;
+          }
+        }
+        saveVfs();
+        suppressEmit = exitCode === 0;
+      } else if (bin === 'rmdir') {
+        const t = args[0];
+        const vp = normalizeVfsPath(t);
+        if (!t || vp === '~' || !vfs.dirs[vp]) { errText = `rmdir: failed to remove '${t || ''}': Invalid directory`; exitCode = 1; }
+        else { delete vfs.dirs[vp]; saveVfs(); suppressEmit = true; }
+      } else if (bin === 'touch') {
+        const targets = args.filter((a) => !a.startsWith('-'));
+        if (!targets.length) { errText = 'touch: missing file operand'; exitCode = 1; }
+        for (const t of targets) {
+          const existing = readVfsFile(t);
+          if (!existing.exists) {
+            const w = writeVfsFile(t, '', false);
+            if (!w.ok) { errText = w.error; exitCode = 1; break; }
+          }
+        }
+        suppressEmit = exitCode === 0;
+      } else if (bin === 'ls') {
+        const longFmt = args.some((a) => a.startsWith('-') && a.includes('l'));
+        const targetDir = args.find((a) => !a.startsWith('-')) || cwd;
+        const entries = listDirEntries(targetDir);
+        if (!entries) { errText = `ls: cannot access '${targetDir}': No such file or directory`; exitCode = 1; }
+        else if (longFmt) {
+          outText = entries.map((e) => {
+            const perm = e.type === 'dir' ? 'drwxr-xr-x' : (e.type === 'bin' ? '-rwxr-xr-x' : '-rw-r--r--');
+            const sz = e.type === 'dir' ? 4096 : readVfsFile(e.vPath).content.length;
+            return `${perm}  student  ${String(sz).padStart(6, ' ')}  ${e.name}${e.active ? '  (active)' : ''}`;
+          }).join('\n');
+        } else {
+          outText = entries.map((e) => (e.active ? `*${e.name}` : e.name)).join('   ');
+        }
+      } else if (bin === 'cat') {
+        if (!args.length) { errText = 'cat: missing file operand'; exitCode = 1; }
+        else {
+          const chunks = [];
+          for (const f of args.filter((a) => !a.startsWith('-'))) {
+            const r = readVfsFile(f);
+            if (!r.exists) { errText = `cat: ${f}: No such file or directory`; exitCode = 1; break; }
+            chunks.push(r.content);
+          }
+          outText = chunks.join('\n');
+        }
+      } else if (bin === 'head' || bin === 'tail' || bin === 'wc' || bin === 'grep' || bin === 'sort') {
+        let nVal = 10;
+        const nIdx = args.indexOf('-n');
+        const files = [];
+        for (let i = 0; i < args.length; i++) {
+          if (args[i] === '-n' && i + 1 < args.length) { nVal = parseInt(args[++i], 10) || 10; }
+          else if (!args[i].startsWith('-')) files.push(args[i]);
+        }
+        if (bin === 'grep') {
+          const pat = files[0];
+          const fname = files[1];
+          if (!pat || !fname) { errText = 'usage: grep [-i|-n] <pattern> <file>'; exitCode = 1; }
+          else {
+            const r = readVfsFile(fname);
+            if (!r.exists) { errText = `grep: ${fname}: No such file or directory`; exitCode = 1; }
+            else {
+              const res = applyFilterPipe(r.content, [bin, ...args.filter((a) => a.startsWith('-')), pat]);
+              outText = res.out; exitCode = res.exit;
+            }
+          }
+        } else {
+          const fname = files[0];
+          if (!fname) { errText = `${bin}: missing file operand`; exitCode = 1; }
+          else {
+            const r = readVfsFile(fname);
+            if (!r.exists) { errText = `${bin}: ${fname}: No such file or directory`; exitCode = 1; }
+            else {
+              const pipeArgs = bin === 'head' || bin === 'tail' ? [bin, '-n', String(nVal)] : [bin, ...args.filter((a) => a.startsWith('-'))];
+              const res = applyFilterPipe(r.content, pipeArgs);
+              outText = res.out; exitCode = res.exit;
+            }
+          }
+        }
+      } else if (bin === 'cp' || bin === 'mv') {
+        if (args.length < 2) { errText = `usage: ${bin} <source> <dest>`; exitCode = 1; }
+        else {
+          const src = readVfsFile(args[0]);
+          if (!src.exists) { errText = `${bin}: cannot stat '${args[0]}': No such file or directory`; exitCode = 1; }
+          else {
+            const wr = writeVfsFile(args[1], src.content, false);
+            if (!wr.ok) { errText = wr.error; exitCode = 1; }
+            else if (bin === 'mv' && !src.editorMeta) { delete vfs.files[src.vPath]; saveVfs(); suppressEmit = true; }
+            else suppressEmit = true;
+          }
+        }
+      } else if (bin === 'rm') {
+        const targets = args.filter((a) => !a.startsWith('-'));
+        if (!targets.length) { errText = 'rm: missing operand'; exitCode = 1; }
+        for (const t of targets) {
+          const vp = normalizeVfsPath(t);
+          if (vfs.files[vp] !== undefined) { delete vfs.files[vp]; saveVfs(); }
+          else if (vfs.bins[vp]) { delete vfs.bins[vp]; saveVfs(); }
+          else if (vfs.dirs[vp] && vp !== '~' && args.some((a) => a.includes('r'))) {
+            Object.keys(vfs.files).forEach((k) => { if (k.startsWith(vp + '/')) delete vfs.files[k]; });
+            Object.keys(vfs.dirs).forEach((k) => { if (k === vp || k.startsWith(vp + '/')) delete vfs.dirs[k]; });
+            saveVfs();
+          } else {
+            errText = `rm: cannot remove '${t}': No such user file (or built-in language tab)`; exitCode = 1; break;
+          }
+        }
+        suppressEmit = exitCode === 0;
+      } else if (bin === 'open' || bin === 'code') {
+        const fname = args[0];
+        if (!fname) { errText = `usage: ${bin} <file>`; exitCode = 1; }
+        else {
+          const foundLang = LANGUAGES.find((l) => l.file.toLowerCase() === fname.toLowerCase());
+          if (foundLang) {
+            selectLanguage(foundLang.id);
+            outText = `Opened ${foundLang.file} in editor.`;
+          } else {
+            const rf = readVfsFile(fname);
+            if (!rf.exists) { errText = `${bin}: ${fname}: No such file`; exitCode = 1; }
+            else {
+              codeEl.value = rf.content;
+              syncGutter();
+              persistCurrentDraft();
+              outText = `Loaded ${fname} into active editor buffer.`;
+            }
+          }
+        }
+      } else if (bin === 'lang') {
+        const target = (args[0] || '').toLowerCase();
+        if (!LANGUAGES.some((l) => l.id === target)) {
+          errText = `Usage: lang <${LANGUAGES.map((l) => l.id).join('|')}>`; exitCode = 1;
+        } else {
+          selectLanguage(target);
+          outText = `Switched workspace language to ${getLangMeta(target).label} (${getLangMeta(target).file})`;
+        }
+      } else if (bin === 'python' || bin === 'python3' || bin === 'py') {
+        if (args[0] === '-V' || args[0] === '--version') {
+          outText = pyMode === 'wasm' ? 'Python 3.12 (Pyodide Browser WASM)' : 'Python 3.15.2 (ZCOER Zero-Install Sandbox)';
+        } else if (args[0] === '-c') {
+          const snippet = args.slice(1).join(' ');
+          if (!snippet) { errText = 'python: argument expected for -c option'; exitCode = 2; }
+          else {
+            const res = await runDirectCodeAndReport('python', snippet, stdinOverride);
+            outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+          }
+        } else {
+          const fname = args.find((a) => !a.startsWith('-')) || 'main.py';
+          const rf = readVfsFile(fname);
+          if (!rf.exists) { errText = `python: can't open file '${fname}': No such file`; exitCode = 2; }
+          else if (!rf.content.trim()) { errText = `python: '${fname}' is empty`; exitCode = 1; }
+          else {
+            if (activeLang !== 'python' && fname === 'main.py') selectLanguage('python');
+            const res = await runDirectCodeAndReport('python', rf.content, stdinOverride);
+            outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+          }
+        }
+      } else if (bin === 'node') {
+        if (args[0] === '-v' || args[0] === '--version') {
+          outText = 'v22.0.0 (Browser ES23 Web Worker)';
+        } else if (args[0] === '-e' || args[0] === '-p') {
+          const rawSnippet = args.slice(1).join(' ');
+          const codeRun = args[0] === '-p' ? `console.log(${rawSnippet});` : rawSnippet;
+          const res = await runDirectCodeAndReport('javascript', codeRun, stdinOverride);
+          outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+        } else {
+          const fname = args.find((a) => !a.startsWith('-')) || 'main.js';
+          const rf = readVfsFile(fname);
+          if (!rf.exists) { errText = `Error: Cannot find module '${fname}'`; exitCode = 1; }
+          else if (!rf.content.trim()) { errText = `node: '${fname}' is empty`; exitCode = 1; }
+          else {
+            const res = await runDirectCodeAndReport('javascript', rf.content, stdinOverride);
+            outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+          }
+        }
+      } else if (bin === 'gcc' || bin === 'cc' || bin === 'g++') {
+        const isCpp = bin === 'g++';
+        const langId = isCpp ? 'cpp' : 'c';
+        let outName = 'a.out';
+        let srcFile = isCpp ? 'main.cpp' : 'main.c';
+        let explicitCompile = false;
+        for (let i = 0; i < args.length; i++) {
+          if (args[i] === '-o' && i + 1 < args.length) { outName = args[++i]; explicitCompile = true; }
+          else if (!args[i].startsWith('-')) { srcFile = args[i]; explicitCompile = true; }
+        }
+        const rf = readVfsFile(srcFile);
+        if (!rf.exists) { errText = `${bin}: error: ${srcFile}: No such file or directory`; exitCode = 1; }
+        else if (!rf.content.trim()) { errText = `${bin}: fatal error: ${srcFile} is empty`; exitCode = 1; }
+        else {
+          const res = await runDirectCodeAndReport(langId, rf.content, stdinOverride);
+          exitCode = Number(res.exitCode ?? 0);
+          if (exitCode !== 0) {
+            errText = res.stderr || `${bin}: compilation failed`;
+          } else {
+            const binVPath = normalizeVfsPath(outName);
+            vfs.bins[binVPath] = { langId, srcFile, code: rf.content, updatedAt: Date.now() };
+            saveVfs();
+            if (explicitCompile) {
+              outText = `Compiled ${srcFile} -> ${outName} (execute with ./${outName.replace(/^\.\//, '')})`;
+            } else {
+              outText = res.stdout || '';
+              if (!outText && !res.stderr) suppressEmit = false;
+            }
+            if (res.stderr) errText = res.stderr;
+          }
+        }
+      } else if (bin === 'javac') {
+        const srcFile = args.find((a) => !a.startsWith('-')) || 'Main.java';
+        const rf = readVfsFile(srcFile);
+        if (!rf.exists || !rf.content.trim()) { errText = `javac: file not found or empty: ${srcFile}`; exitCode = 1; }
+        else {
+          const res = await runDirectCodeAndReport('java', rf.content, stdinOverride);
+          exitCode = Number(res.exitCode ?? 0);
+          if (exitCode !== 0) errText = res.stderr || 'javac: compilation failed';
+          else {
+            const clsMatch = rf.content.match(/\b(?:public\s+)?class\s+([A-Za-z_$][\w$]*)/);
+            const clsName = clsMatch ? clsMatch[1] : 'Main';
+            vfs.bins[normalizeVfsPath(clsName)] = { langId: 'java', srcFile, code: rf.content, updatedAt: Date.now() };
+            saveVfs();
+            outText = `Compiled ${srcFile} -> ${clsName}.class (run with: java ${clsName})`;
+          }
+        }
+      } else if (bin === 'java') {
+        const clsName = (args[0] || 'Main').replace(/\.class$/i, '');
+        const binEntry = vfs.bins[normalizeVfsPath(clsName)];
+        const javaCode = binEntry ? binEntry.code : readVfsFile('Main.java').content;
+        if (!javaCode.trim()) { errText = `Error: Could not find or load main class ${clsName}`; exitCode = 1; }
+        else {
+          const res = await runDirectCodeAndReport('java', javaCode, stdinOverride);
+          outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+        }
+      } else if (bin === 'tsc' || bin === 'ts-node') {
+        const fname = args.find((a) => !a.startsWith('-')) || 'main.ts';
+        const rf = readVfsFile(fname);
+        if (!rf.exists || !rf.content.trim()) { errText = `${bin}: file not found or empty: ${fname}`; exitCode = 1; }
+        else {
+          const res = await runDirectCodeAndReport('typescript', rf.content, stdinOverride);
+          outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+        }
+      } else if (bin === 'sqlite3') {
+        const argSql = args.find((a) => /SELECT|CREATE|INSERT|UPDATE|DELETE|PRAGMA|WITH/i.test(a));
+        const fname = !argSql ? (args.find((a) => !a.startsWith('-')) || 'query.sql') : '';
+        const sqlText = argSql || readVfsFile(fname).content;
+        if (!sqlText || !sqlText.trim()) { errText = `sqlite3: empty query (${fname || 'inline'})`; exitCode = 1; }
+        else {
+          const res = await runDirectCodeAndReport('sql', sqlText, '');
+          outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+        }
+      } else if (bin === 'run') {
+        const targetArg = args[0] ? args[0].toLowerCase() : '';
+        if (targetArg) {
+          const byId = LANGUAGES.find((l) => l.id === targetArg);
+          const byFile = LANGUAGES.find((l) => l.file.toLowerCase() === targetArg);
+          const meta = byId || byFile;
+          if (meta) {
+            if (meta.id !== activeLang) selectLanguage(meta.id);
+          } else {
+            errText = `run: unknown file or language '${args[0]}'`; exitCode = 1;
+          }
+        }
+        if (exitCode === 0) {
+          if (!codeEl.value.trim()) { errText = 'Editor is empty. Write your code before running.'; exitCode = 1; }
+          else {
+            const res = await runDirectCodeAndReport(activeLang, codeEl.value, stdinOverride);
+            outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+          }
+        }
+      } else if (binRaw.startsWith('./') || binRaw.startsWith('~/') || bin === 'a.out') {
+        const normTarget = normalizeVfsPath(binRaw.startsWith('./') ? binRaw.slice(2) : binRaw);
+        const compiled = vfs.bins[normTarget];
+        if (compiled) {
+          const res = await runDirectCodeAndReport(compiled.langId, compiled.code, stdinOverride);
+          outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+        } else if (bin === './a.out' || bin === 'a.out') {
+          if (!codeEl.value.trim()) { errText = 'bash: ./a.out: No compiled binary found and editor is empty.'; exitCode = 127; }
+          else {
+            const res = await runDirectCodeAndReport(activeLang, codeEl.value, stdinOverride);
+            outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+          }
+        } else {
+          errText = `bash: ${binRaw}: No such executable in workspace. Compile first with gcc/g++ -o.`;
+          exitCode = 127;
+        }
+      } else {
+        errText = `bash: ${binRaw}: command not found. Type 'help' to see supported shell & compiler commands.`;
+        exitCode = 127;
       }
 
-      const COMPILER_MAP = {
-        run: activeLang, './a.out': activeLang, 'a.out': activeLang,
-        gcc: 'c', cc: 'c', 'g++': 'cpp',
-        python: 'python', python3: 'python', py: 'python',
-        javac: 'java', java: 'java',
-        node: 'javascript', tsc: 'typescript', sqlite3: 'sql'
-      };
-      if (COMPILER_MAP[bin]) {
-        const targetLang = COMPILER_MAP[bin];
-        if (targetLang !== activeLang) selectLanguage(targetLang);
-        await handleRun(true);
-        return;
+      // Apply filter pipes if provided (cmd | grep ... | wc ...)
+      for (let p = 1; p < segments.length; p++) {
+        if (!segments[p].length) continue;
+        const piped = applyFilterPipe(outText, segments[p]);
+        outText = piped.out;
+        if (piped.err) errText = (errText ? errText + '\n' : '') + piped.err;
+        if (piped.exit !== 0 && p === segments.length - 1) exitCode = piped.exit;
       }
 
-      appendTerm(`bash: ${bin}: command not found. Type 'help' to list built-in compiler commands.`, 'cmp-terminal-err');
+      // Redirection output > or >>
+      if (outFile && !errText) {
+        const wr = writeVfsFile(outFile, outText + (outText && !outText.endsWith('\n') ? '\n' : ''), outAppend);
+        if (!wr.ok) { appendTerm(wr.error, 'cmp-terminal-err'); return 1; }
+        return exitCode;
+      }
+
+      if (!suppressEmit) {
+        if (outText) appendTerm(outText);
+        if (errText) appendTerm(errText, 'cmp-terminal-err');
+      }
+      return exitCode;
+    };
+
+    let shellQueue = Promise.resolve();
+    const runShellCommand = (rawCmd) => {
+      const cmdLine = String(rawCmd || '').trim();
+      if (!cmdLine) return Promise.resolve();
+      shellQueue = shellQueue.then(async () => {
+        cmdHistory.push(cmdLine);
+        historyPos = cmdHistory.length;
+        appendTerm(`${termPromptEl ? termPromptEl.textContent : 'student@zcoer-lab:~$'} ${cmdLine}`, 'cmp-term-cmd');
+
+        const chain = splitShellChain(cmdLine);
+        let lastStatus = 0;
+        for (let i = 0; i < chain.length; i++) {
+          const item = chain[i];
+          if (i > 0 && chain[i - 1].op === '&&' && lastStatus !== 0) break;
+          lastStatus = await execSingleStatement(item.cmd);
+        }
+      });
+      return shellQueue;
     };
 
     if (termInputEl) {
+      updatePromptLabel();
       termInputEl.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && (e.key === '`' || e.code === 'Backquote' || String(e.key || '').toLowerCase() === 'j')) {
           e.preventDefault();
           codeEl.focus();
+          return;
+        }
+        if (e.ctrlKey && String(e.key || '').toLowerCase() === 'c' && !termInputEl.value) {
+          e.preventDefault();
+          appendTerm(`${termPromptEl ? termPromptEl.textContent : 'student@zcoer-lab:~$'} ^C`, 'cmp-term-sys');
           return;
         }
         if (e.key === 'Enter') {
@@ -1138,11 +1759,18 @@ builtins.input = __zcoer_input
           }
         } else if (e.key === 'Tab') {
           e.preventDefault();
-          const cur = termInputEl.value.trim().toLowerCase();
-          if (!cur) return;
-          const allMatches = SHELL_CMDS.concat(LANGUAGES.map((l) => l.file));
-          const hit = allMatches.find((m) => m.toLowerCase().startsWith(cur));
-          if (hit) termInputEl.value = hit + ' ';
+          const rawVal = termInputEl.value;
+          const parts = rawVal.split(/\s+/);
+          const last = parts[parts.length - 1] || '';
+          const lastLower = last.toLowerCase();
+          if (!lastLower) return;
+          const dirEntries = (listDirEntries(cwd) || []).map((x) => x.name.replace(/\*$/, ''));
+          const pool = parts.length <= 1 ? SHELL_CMDS.concat(dirEntries) : dirEntries.concat(SHELL_CMDS);
+          const hit = pool.find((m) => m.toLowerCase().startsWith(lastLower));
+          if (hit) {
+            parts[parts.length - 1] = hit;
+            termInputEl.value = parts.join(' ') + (hit.endsWith('/') ? '' : ' ');
+          }
         }
       });
     }

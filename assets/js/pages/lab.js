@@ -8,12 +8,12 @@
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
 
   const SECTIONS = [
-    { id: 'simulation', file: 'simulation.html', label: 'Interactive Simulation', icon: 'sliders' },
-    { id: 'aim', file: 'aim.html', label: 'Aim & Objectives', icon: 'target' },
-    { id: 'theory', file: 'theory.html', label: 'Theory & Equations', icon: 'bookOpen' },
-    { id: 'procedure', file: 'procedure.html', label: 'Procedure & Observation Log', icon: 'listChecks' },
-    { id: 'report', file: 'report.html', label: 'Lab Report Export', icon: 'fileText' },
-    { id: 'references', file: 'references.html', label: 'References & Upstream', icon: 'gitBranch' }
+    { id: 'aim', file: 'aim.html', label: 'Aim & Objectives', short: 'Aim', num: '01', icon: 'target' },
+    { id: 'theory', file: 'theory.html', label: 'Theory & Equations', short: 'Theory', num: '02', icon: 'bookOpen' },
+    { id: 'procedure', file: 'procedure.html', label: 'Process & Observations', short: 'Process', num: '03', icon: 'listChecks' },
+    { id: 'simulation', file: 'simulation.html', label: 'Interactive Simulation', short: 'Simulation', num: '04', icon: 'sliders' },
+    { id: 'report', file: 'report.html', label: 'Lab Report', short: 'Lab Report', num: '05', icon: 'fileText' },
+    { id: 'references', file: 'references.html', label: 'References', short: 'References', num: '06', icon: 'gitBranch' }
   ];
   const UNIT_PAGE_MAP = Object.fromEntries(SECTIONS.map((s) => [s.id, s.file]));
 
@@ -859,8 +859,8 @@
     const pageUnitAttr = (document.body && document.body.getAttribute('data-unit')) || 'auto';
     let activeSection = UNIT_PAGE_MAP[pageUnitAttr]
       ? pageUnitAttr
-      : (params.get('tab') || 'simulation');
-    if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'simulation';
+      : (params.get('tab') || 'aim');
+    if (!SECTIONS.some((s) => s.id === activeSection)) activeSection = 'aim';
     const simParam = params.get('sim');
     let simMode = (simParam === 'local' || simParam === 'official')
       ? simParam
@@ -882,7 +882,7 @@
     const toastEl = document.getElementById('wsToast');
 
     function buildUnitHref(unitId, extraParams) {
-      const targetFile = UNIT_PAGE_MAP[unitId] || 'simulation.html';
+      const targetFile = UNIT_PAGE_MAP[unitId] || 'aim.html';
       const q = new URLSearchParams(global.location.search);
       q.delete('tab');
       if (extraParams && typeof extraParams === 'object') {
@@ -980,6 +980,23 @@
       `;
     }
 
+    function renderStageStepperHtml(unitId) {
+      const activeIdx = SECTIONS.findIndex((s) => s.id === unitId);
+      return `
+        <nav class="ws-flow-bar" aria-label="Experiment Workflow Order">
+          ${SECTIONS.map((s, idx) => {
+            const cls = idx === activeIdx ? 'active' : (idx < activeIdx ? 'is-past' : '');
+            return `
+              <a href="${esc(buildUnitHref(s.id))}" class="ws-flow-step ${cls}" ${idx === activeIdx ? 'aria-current="step"' : ''}>
+                <span class="ws-flow-num">${esc(s.num)}</span>
+                <span style="overflow:hidden; text-overflow:ellipsis;">${esc(s.short)}</span>
+              </a>
+            `;
+          }).join('')}
+        </nav>
+      `;
+    }
+
     function renderUnitPagerHtml(unitId) {
       const idx = SECTIONS.findIndex((s) => s.id === unitId);
       const prev = idx > 0 ? SECTIONS[idx - 1] : null;
@@ -989,7 +1006,7 @@
           <div>
             ${prev ? `<a href="${esc(buildUnitHref(prev.id))}" class="btn btn-secondary btn-sm">${ZCOER.icon('chevronLeft', 14)} Prev: ${esc(prev.label)}</a>` : '<span></span>'}
           </div>
-          <span class="ws-unit-pager-meta">Unit ${idx + 1} of ${SECTIONS.length} &middot; Dedicated Page</span>
+          <span class="ws-unit-pager-meta">Step ${idx + 1} of ${SECTIONS.length} &middot; ${esc(SECTIONS[idx] ? SECTIONS[idx].short : '')}</span>
           <div>
             ${next ? `<a href="${esc(buildUnitHref(next.id))}" class="btn btn-primary btn-sm">Next: ${esc(next.label)} ${ZCOER.icon('chevronRight', 14)}</a>` : '<span></span>'}
           </div>
@@ -1300,7 +1317,14 @@
           : (exp.hasOfficialSim ? 'Official Sim + Offline Bench' : '100% Offline HiDPI Bench');
 
         mainEl.innerHTML = `<div class="ws-prose">
-          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: Aim &amp; Objectives</span>
+          ${renderStageStepperHtml('aim')}
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="badge badge-primary">Step 01 &middot; Aim &amp; Objectives</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="jTheoryA" type="button" class="btn btn-primary btn-sm">Next: Theory &amp; Equations ${ZCOER.icon('chevronRight', 13)}</button>
+              <button id="jSimA" type="button" class="btn btn-secondary btn-sm">Skip to Simulation</button>
+            </div>
+          </div>
           <h2>Experiment Aim</h2>
           <div class="card" style="padding:16px; border-left:4px solid var(--primary); margin:10px 0 16px;">
             <p style="font-size:15px; color:var(--ink); margin:0; line-height:1.65;">${esc(exp.aim)}</p>
@@ -1338,13 +1362,16 @@
             cb.closest('.ws-check-item').classList.toggle('is-done', cb.checked);
           });
         });
+        mainEl.querySelector('#jTheoryA')?.addEventListener('click', () => setTab('theory'));
+        mainEl.querySelector('#jSimA')?.addEventListener('click', () => setTab('simulation'));
       } else if (activeSection === 'theory') {
         mainEl.innerHTML = `<div class="ws-prose">
+          ${renderStageStepperHtml('theory')}
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-            <span class="badge badge-primary">Phase-3 Unit: Theory &amp; Equations</span>
+            <span class="badge badge-primary">Step 02 &middot; Theory &amp; Equations</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button id="jSimT" type="button" class="btn btn-primary btn-sm">Open Interactive Simulation</button>
-              <button id="jProcT" type="button" class="btn btn-secondary btn-sm">Procedure (${(exp.procedure || []).length} Steps)</button>
+              <button id="jProcT" type="button" class="btn btn-primary btn-sm">Next: Process (${(exp.procedure || []).length} Steps) ${ZCOER.icon('chevronRight', 13)}</button>
+              <button id="jSimT" type="button" class="btn btn-secondary btn-sm">Open Simulation</button>
             </div>
           </div>
           <h2>Theoretical Background &amp; Governing Equations</h2>
@@ -1366,6 +1393,7 @@
 
         if (exp.isLocalRepo) {
           mainEl.innerHTML = `
+            ${renderStageStepperHtml('simulation')}
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
               <div>
                 <span class="badge badge-accent" style="margin-bottom:6px;">Local Cloned MoE Repository &middot; ${esc(exp.institute)}</span>
@@ -1451,6 +1479,7 @@
 
           if (useOfficial) {
             mainEl.innerHTML = `
+              ${renderStageStepperHtml('simulation')}
               ${refBanner}
               ${modeBar}
               ${subTopicBarHtml}
@@ -1486,6 +1515,7 @@
             bindInlineRecorder(exp);
           } else {
             mainEl.innerHTML = `
+              ${renderStageStepperHtml('simulation')}
               ${refBanner}
               ${modeBar}
               ${!canShowOfficial ? `
@@ -1540,11 +1570,15 @@
         const steps = exp.procedure || [];
         const stats = computeObservationStats(observations);
         mainEl.innerHTML = `<div class="ws-prose">
+          ${renderStageStepperHtml('procedure')}
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-            <span class="badge badge-primary">Phase-3 Unit: Procedure &amp; Observation Log</span>
-            <button id="resetStepsBtn" type="button" class="btn btn-ghost btn-sm">Reset Checklist</button>
+            <span class="badge badge-primary">Step 03 &middot; Process &amp; Observation Log</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="jSimP" type="button" class="btn btn-primary btn-sm">Next: Interactive Simulation ${ZCOER.icon('chevronRight', 13)}</button>
+              <button id="resetStepsBtn" type="button" class="btn btn-ghost btn-sm">Reset Checklist</button>
+            </div>
           </div>
-          <h2>Step-by-Step Procedure</h2>
+          <h2>Experimental Process &amp; Step-by-Step Procedure</h2>
           <div class="ws-check-list">
             ${steps.map((s, idx) => {
               const k = `step:${idx}`;
@@ -1601,6 +1635,7 @@
             renderSidebar();
           });
         });
+        mainEl.querySelector('#jSimP')?.addEventListener('click', () => setTab('simulation'));
         mainEl.querySelector('#resetStepsBtn').addEventListener('click', () => {
           ZCOER.storage.resetStepChecks(exp.id);
           renderSidebar(); renderSection();
@@ -1635,8 +1670,9 @@
         const numericStats = computeObservationStats(observations);
 
         mainEl.innerHTML = `<div class="ws-prose">
+          ${renderStageStepperHtml('report')}
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-            <span class="badge badge-success">ZCOER Practical Submission Studio</span>
+            <span class="badge badge-success">Step 05 &middot; Lab Report Generator</span>
             <button id="repToggleDoneBtn" type="button" class="btn ${isDone ? 'btn-success' : 'btn-secondary'} btn-sm">
               ${ZCOER.icon(isDone ? 'checkCircle' : 'check', 14)} ${isDone ? 'Completed' : 'Mark Practical Completed'}
             </button>
@@ -1769,7 +1805,8 @@
         const savedFeedback = ZCOER.storage.getFeedbackFor ? ZCOER.storage.getFeedbackFor(exp.id) : [];
 
         mainEl.innerHTML = `<div class="ws-prose">
-          <span class="badge badge-primary" style="margin-bottom:10px;">Phase-3 Unit: References &amp; Upstream</span>
+          ${renderStageStepperHtml('references')}
+          <span class="badge badge-primary" style="margin-bottom:10px;">Step 06 &middot; References, Viva &amp; Upstream</span>
           <h2>References, Portal Links &amp; Contributors</h2>
           <ul>${(exp.references || []).map((r) => `<li>${linkifyReferenceItem(r, esc)}</li>`).join('')}</ul>
 
@@ -1796,7 +1833,7 @@
                 <div style="font-size:14px; font-weight:700;">${esc(u.title)}</div>
                 <div class="mono" style="font-size:12px; color:var(--muted); margin:4px 0 10px;">${esc(u.institute)} &middot; ${esc(u.repo)}</div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <a href="simulation.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Simulation</a>
+                  <a href="aim.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Practical</a>
                   <a href="${esc(u.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
                 </div>
               </div>`).join('')}

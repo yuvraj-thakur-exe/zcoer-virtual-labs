@@ -85,6 +85,67 @@
 .ws-prose {
   max-width: 100%;
 }
+.ws-flow-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-subtle);
+}
+.ws-flow-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.ws-flow-step:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.ws-flow-step.is-past {
+  color: var(--success-text);
+}
+.ws-flow-step.active {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  box-shadow: var(--shadow-xs);
+}
+.ws-flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.ws-flow-step.is-past .ws-flow-num {
+  background: color-mix(in srgb, var(--success) 16%, transparent);
+  color: var(--success-text);
+}
+.ws-flow-step.active .ws-flow-num {
+  background: var(--primary);
+  color: #FFFFFF;
+}
 .ws-prose p, .ws-prose li { font-size: 14.5px; color: var(--ink-2); line-height: 1.68; margin-bottom: 8px; max-width: 78ch; }
 .ws-prose h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--ink); }
 .ws-prose h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
@@ -299,6 +360,7 @@ input[type="range"] {
 
 @media (max-width: 1024px) {
   .ws-layout { grid-template-columns: minmax(0, 1fr); padding: 14px 12px 36px; gap: 12px; }
+  .ws-flow-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ws-sidebar { position: static; min-width: 0; padding: 12px; gap: 10px; }
   #wsNavList { flex-direction: row !important; overflow-x: auto; gap: 6px !important; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   #wsNavList::-webkit-scrollbar { display: none; }

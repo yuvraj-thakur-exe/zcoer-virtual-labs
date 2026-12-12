@@ -105,8 +105,8 @@
   position: relative;
   display: flex;
   flex: 1;
-  min-height: 460px;
-  max-height: 640px;
+  min-height: 390px;
+  max-height: 495px;
   background: var(--bg);
 }
 
@@ -159,11 +159,12 @@
 
 .cmp-stdin-box {
   width: 100%;
-  min-height: 86px;
+  min-height: 66px;
+  max-height: 120px;
   resize: vertical;
   border: none;
   outline: none;
-  padding: 12px 14px;
+  padding: 10px 14px;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -173,8 +174,8 @@
 
 .cmp-terminal {
   flex: 1;
-  min-height: 240px;
-  max-height: 360px;
+  min-height: 210px;
+  max-height: 268px;
   overflow: auto;
   padding: 12px 14px;
   background: var(--bg);
