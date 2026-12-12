@@ -772,6 +772,7 @@
       ? simParam
       : ((current.exp.hasOfficialSim && navigator.onLine !== false) ? 'official' : 'local');
     let userSelectedSimMode = !!simParam;
+    let iframeFitMode = true;
     let simCleanup = null;
 
     const expSwitcher = document.getElementById('wsExpSelect');
@@ -896,6 +897,104 @@
           ${latestPreview ? `<div style="font-size:12px; color:var(--muted); margin-top:8px;">Last saved: <code class="mono">${esc(latestPreview)}</code></div>` : ''}
         </div>
       `;
+    }
+
+    function attachIframeStage(wrapEl, stageEl, frameEl, scaleBtn, isSameOrigin) {
+      if (!wrapEl || !stageEl || !frameEl) return null;
+      const DESK_W = 1380;
+      const DESK_H = 880;
+
+      const updateScaleBtn = () => {
+        if (!scaleBtn) return;
+        scaleBtn.className = iframeFitMode ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+        scaleBtn.textContent = iframeFitMode ? 'Fit Screen: ON' : 'Native 1:1';
+      };
+
+      const applyFit = () => {
+        const wrapW = Math.max(300, wrapEl.clientWidth);
+        if (isSameOrigin) {
+          let natW = 0;
+          let natH = 0;
+          try {
+            const doc = frameEl.contentDocument;
+            if (doc && doc.documentElement) {
+              natW = Math.max(doc.documentElement.scrollWidth || 0, doc.body ? doc.body.scrollWidth : 0);
+              natH = Math.max(doc.documentElement.scrollHeight || 0, doc.body ? doc.body.scrollHeight : 0);
+            }
+          } catch (e) {}
+
+          if (natW > wrapW + 4 && iframeFitMode) {
+            const scale = Math.max(0.24, Math.min(1, wrapW / natW));
+            const h = Math.max(680, natH + 16);
+            frameEl.style.width = `${natW}px`;
+            frameEl.style.height = `${h}px`;
+            frameEl.style.transform = `scale(${scale})`;
+            frameEl.style.transformOrigin = 'top left';
+            stageEl.style.height = `${Math.ceil(h * scale)}px`;
+            wrapEl.style.overflowX = 'hidden';
+          } else if (natW > wrapW + 4 && !iframeFitMode) {
+            const h = Math.max(680, natH + 16);
+            frameEl.style.width = `${natW}px`;
+            frameEl.style.height = `${h}px`;
+            frameEl.style.transform = 'none';
+            stageEl.style.height = `${h}px`;
+            wrapEl.style.overflowX = 'auto';
+          } else {
+            const h = Math.max(680, Math.min(1380, natH ? natH + 16 : 680));
+            frameEl.style.width = '100%';
+            frameEl.style.height = `${h}px`;
+            frameEl.style.transform = 'none';
+            stageEl.style.height = `${h}px`;
+            wrapEl.style.overflowX = 'hidden';
+          }
+          return;
+        }
+
+        if (iframeFitMode && wrapW < DESK_W) {
+          const scale = Math.max(0.24, wrapW / DESK_W);
+          frameEl.style.width = `${DESK_W}px`;
+          frameEl.style.height = `${DESK_H}px`;
+          frameEl.style.transform = `scale(${scale})`;
+          frameEl.style.transformOrigin = 'top left';
+          stageEl.style.height = `${Math.ceil(DESK_H * scale)}px`;
+          wrapEl.style.overflowX = 'hidden';
+        } else if (iframeFitMode) {
+          frameEl.style.width = '100%';
+          frameEl.style.height = `${DESK_H}px`;
+          frameEl.style.transform = 'none';
+          stageEl.style.height = `${DESK_H}px`;
+          wrapEl.style.overflowX = 'hidden';
+        } else {
+          frameEl.style.width = '100%';
+          frameEl.style.height = '760px';
+          frameEl.style.transform = 'none';
+          stageEl.style.height = '760px';
+          wrapEl.style.overflowX = 'auto';
+        }
+      };
+
+      updateScaleBtn();
+      applyFit();
+      const onLoad = () => { applyFit(); setTimeout(applyFit, 350); };
+      frameEl.addEventListener('load', onLoad);
+      global.addEventListener('resize', applyFit);
+      let ro = null;
+      if (typeof global.ResizeObserver === 'function') {
+        ro = new global.ResizeObserver(applyFit);
+        ro.observe(wrapEl);
+      }
+      if (scaleBtn) {
+        scaleBtn.addEventListener('click', () => {
+          iframeFitMode = !iframeFitMode;
+          updateScaleBtn();
+          applyFit();
+        });
+      }
+      return () => {
+        frameEl.removeEventListener('load', onLoad);
+        global.removeEventListener('resize', applyFit);
+        if (ro) ro.disconnect();
+      };
     }
 
     function bindInlineRecorder(exp) {
@@ -1074,18 +1173,20 @@
                 <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale simulation cleanly to fit screen without horizontal clipping">Fit Screen: ON</button>
                 <button id="reloadRepoIframe" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload Frame</button>
                 <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>
                 <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Source ${ZCOER.icon('externalLink', 13)}</a>
               </div>
             </div>
             ${renderGuideDrawerHtml(exp)}
-            <div class="repo-iframe-wrap"><iframe id="wsRepoFrame" src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="eager"></iframe></div>
+            <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage"><iframe id="wsRepoFrame" src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="eager"></iframe></div></div>
             ${renderInlineRecorderHtml(observations, exp.id, 'Log parameters as you perform trials')}
           `;
           const reloadBtn = mainEl.querySelector('#reloadRepoIframe');
           const frameEl = mainEl.querySelector('#wsRepoFrame');
           if (reloadBtn && frameEl) reloadBtn.addEventListener('click', () => { frameEl.src = frameEl.src; showToast('Simulation frame reloaded'); });
+          simCleanup = attachIframeStage(mainEl.querySelector('#simIframeWrap'), mainEl.querySelector('#simIframeStage'), frameEl, mainEl.querySelector('#simScaleBtn'), true);
           bindInlineRecorder(exp);
         } else {
           const canShowOfficial = !!(exp.officialSimUrl && (refMeta.title || exp.hasOfficialSim));
@@ -1115,7 +1216,7 @@
                 </button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                ${useOfficial ? `<button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
+                ${useOfficial ? `<button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale official desktop simulation cleanly to fit screen">Fit Screen: ON</button><button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a href="${esc(exp.officialSimUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fullscreen Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
                 <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
               </div>
             </div>
@@ -1127,14 +1228,15 @@
               ${modeBar}
               <p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:10px;">${esc(exp.aim)}</p>
               ${renderGuideDrawerHtml(exp)}
-              <div class="repo-iframe-wrap">
+              <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage">
                 <iframe id="wsOfficialFrame" src="${esc(exp.officialSimUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
-              </div>
+              </div></div>
               ${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline PC Bench above.')}
             `;
             const relBtn = mainEl.querySelector('#reloadOfficialFrame');
             const fEl = mainEl.querySelector('#wsOfficialFrame');
             if (relBtn && fEl) relBtn.addEventListener('click', () => { fEl.src = fEl.src; showToast('Official simulation reloaded'); });
+            simCleanup = attachIframeStage(mainEl.querySelector('#simIframeWrap'), mainEl.querySelector('#simIframeStage'), fEl, mainEl.querySelector('#simScaleBtn'), false);
             bindInlineRecorder(exp);
           } else {
             mainEl.innerHTML = `
