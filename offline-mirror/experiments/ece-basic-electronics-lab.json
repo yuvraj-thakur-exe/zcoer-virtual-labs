@@ -1,0 +1,143 @@
+{
+  "labId": "ece-basic-electronics-lab",
+  "name": "Basic Electronics Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ece-basic-electronics-lab__1",
+      "name": "Familiarisation with Resistor",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-resistor/",
+      "extractedTitle": "Familiarisation with Resistor",
+      "summary": "At the end of the experiment the student would be able to Explain the function and unit of Resistors Measure the Tolerance of a Resistor",
+      "downloadedAt": "2026-12-12T07:26:12.131Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__2",
+      "name": "Familiarisation with Capacitor",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-capacitor/",
+      "extractedTitle": "Familiarisation with Capacitor",
+      "summary": "After the end of this module the student would be able to Provide a definition of capacitor and name its units Explain how a capacitor can be constructed to give a particular value of capacitance Explain why a capacitor has maximum working voltage Determine experimentally the energy stored in a capacitor Identify the value and type of capacitor Identify the polarity of terminals",
+      "downloadedAt": "2026-12-12T07:26:12.117Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__3",
+      "name": "Familiarisation with Inductor",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/familiarisation-inductor/",
+      "extractedTitle": "Familiarisation with Inductor",
+      "summary": "At the end of the module, the student would be able to Explain the factors influencing inductance",
+      "downloadedAt": "2026-12-12T07:26:12.183Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__4",
+      "name": "Ohm's Law",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/ohm-law/",
+      "extractedTitle": "Ohms Law",
+      "summary": "At the end of the experiment, the student would be able to Explain Ohm's Law for Resistance in series Explain Ohm's Law for Resistance in parallel",
+      "downloadedAt": "2026-12-12T07:26:12.170Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__5",
+      "name": "VI Characteristics of a Diode",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/characteristics-diode/",
+      "extractedTitle": "VI Characteristics of a Diode",
+      "summary": "At the end of the experiment, the student should be able to Explain the structure of a P-N junction diode Explain the function of a P-N junction diode Explain forward and reverse biased characteristics of a Silicon diode Explain forward and reverse biased characteristics of a Germanium diode",
+      "downloadedAt": "2026-12-12T07:26:12.137Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__6",
+      "name": "Half Wave Rectification",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/half-wave-rectification/",
+      "extractedTitle": "Half Wave Rectification",
+      "summary": "At the end of the module the student would be able to Explain Half Wave Rectification:For Positive Half Cycle Explain Half Wave Rectification:For Negative Half Cycle",
+      "downloadedAt": "2026-12-12T07:26:12.150Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__7",
+      "name": "Full Wave Rectification",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/full-wave-rectification/",
+      "extractedTitle": "Full Wave Rectification",
+      "summary": "At the end of the module the student would be able to Explain Center Tapped Full Wave Rectification Explain Bridge Full Wave Rectification",
+      "downloadedAt": "2026-12-12T07:26:12.161Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__8",
+      "name": "Capacitative Rectification",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/capacitative-rectification/",
+      "extractedTitle": "Capacitative Rectification",
+      "summary": "Learn Filtering of Rectified signal Ripple Voltage and Ripple Factor",
+      "downloadedAt": "2026-12-12T07:26:12.171Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__9",
+      "name": "Zener Diode-Voltage Regulator",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/voltage-regulator/",
+      "extractedTitle": "Zener Diode-Voltage Regulator",
+      "summary": "At the end of the experiment, the student will be able to Explain the function of a Zener diode Explain Zener Diode as Voltage Regulator",
+      "downloadedAt": "2026-12-12T07:26:12.183Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__10",
+      "name": "BJT Common Emitter Characteristics",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/common-emitter-characteristics/",
+      "extractedTitle": "BJT Common Emitter Characteristics",
+      "summary": "BJT Common Emitter Characteristics At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Emitter characteristics of a BJT",
+      "downloadedAt": "2026-12-12T07:26:12.234Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__11",
+      "name": "BJT Common Base Characteristics",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/common-base-characteristics/",
+      "extractedTitle": "BJT Common Base Characteristics",
+      "summary": "At the end of the module the student would be able to explain Explain structure of Bipolar Junction Transistor Explain Operation of Bipolar Junction Transistor Explain Common Base characteristics of a BJT",
+      "downloadedAt": "2026-12-12T07:26:12.199Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__12",
+      "name": "Studies on BJT CE Amplifier",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/ce-amplifier/",
+      "extractedTitle": "Studies on BJT CE Amplifier",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.283Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__13",
+      "name": "RC Frequency Response",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/frequency-response/",
+      "extractedTitle": "RC Frequency Response",
+      "summary": "At the end of the module, the student would be able to Explain RC Circuit as a Low Pass Filter Explain RC Circuit as a High Pass Filter",
+      "downloadedAt": "2026-12-12T07:26:12.205Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__14",
+      "name": "RC Differentiator and Integrator",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/differentiator-integrator/",
+      "extractedTitle": "RC Differentiator and Integrator",
+      "summary": "RC Differentiator and Integrator At the end of this module the student would be able to Explain charging of RC circuit with DC source Explain discharging of RC circuit with DC source Explain Square wave response of RC circuit Explain RC circuit as Integrator Explain RC circuit as Differentiator",
+      "downloadedAt": "2026-12-12T07:26:12.206Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__15",
+      "name": "Black Box",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/black-box/",
+      "extractedTitle": "Black Box",
+      "summary": "At the end of the experiment, the student will be able to Measure and confirm Unknown device",
+      "downloadedAt": "2026-12-12T07:26:12.229Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__16",
+      "name": "Study of basic properties of Operational Amplifier: Inverting and Non-Inverting Amplifiers",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/non-inverting-amplifiers/",
+      "extractedTitle": "Study of basic properties of operational amplifier: inverting and non-inverting amplifiers",
+      "summary": "Study of basic properties of operational amplifier: inverting and non-inverting amplifiers At the end of the experiment, the student will be able to",
+      "downloadedAt": "2026-12-12T07:26:12.232Z"
+    },
+    {
+      "id": "ece-basic-electronics-lab__17",
+      "name": "Study of Differentiator and Integrator using Operational Amplifier",
+      "url": "https://be-iitkgp.vlabs.ac.in/exp/operational-amplifier/",
+      "extractedTitle": "Study of Differentiator and Integrator using Operational Amplifier",
+      "summary": "Study of Differentiator and Integrator using Operational Amplifier At the end of the experiment, the student will be able to Explain Differentiator using Opamp",
+      "downloadedAt": "2026-12-12T07:26:12.233Z"
+    }
+  ]
+}

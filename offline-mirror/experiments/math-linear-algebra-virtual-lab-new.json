@@ -1,0 +1,87 @@
+{
+  "labId": "math-linear-algebra-virtual-lab-new",
+  "name": "Linear Algebra Virtual Lab (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "math-linear-algebra-virtual-lab-new__1",
+      "name": "Euclidean Space as a Vector Space",
+      "url": "https://al-dei.vlabs.ac.in/exp/euclidean-space-vector/",
+      "extractedTitle": "Euclidean space as a vector space",
+      "summary": "Euclidean space as a vector space The aim is to appreciate 2-dimensional Euclidean space as a vector space over R by visualizing connection between R 2 and the plane, and to extend this understanding to higher-dimensional spaces.",
+      "downloadedAt": "2026-12-12T07:26:46.207Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__2",
+      "name": "Subspace of a Vector Space",
+      "url": "https://al-dei.vlabs.ac.in/exp/subspace-vector/",
+      "extractedTitle": "Subspace of a vector space",
+      "summary": "The aim is to understand the notion of subspace of a vector space and to visualize subspaces of the vector space R n over R , n ∈ N .",
+      "downloadedAt": "2026-12-12T07:26:46.230Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__3",
+      "name": "Linear Combination and Span",
+      "url": "https://al-dei.vlabs.ac.in/exp/linear-combination-span/",
+      "extractedTitle": "Linear combination and span",
+      "summary": "The aim is to understand the concept of linear combination and span, used in defining the notion of basis of a vector space.",
+      "downloadedAt": "2026-12-12T07:26:46.231Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__4",
+      "name": "Linear Independence, Basis, Dimension and Coordinates",
+      "url": "https://al-dei.vlabs.ac.in/exp/linear-dimension-coordinates/",
+      "extractedTitle": "Linear independence, basis, dimension and co-ordinates",
+      "summary": "Linear independence, basis, dimension and co-ordinates The aim of this experiment is to study some of the fundamental notions in Linear Algebra namely, linear independence, basis, dimension and co-ordinates.",
+      "downloadedAt": "2026-12-12T07:26:46.495Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__5",
+      "name": "Linear Transformations and Their Connection with Matrices",
+      "url": "https://al-dei.vlabs.ac.in/exp/linear-transformation-matrices/",
+      "extractedTitle": "Linear transformation and matrices",
+      "summary": "Linear transformation and matrices The aim is to understand the notion of linear transformation and its association with matrices.",
+      "downloadedAt": "2026-12-12T07:26:46.495Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__6",
+      "name": "Rank and Nullity of Linear Transformations and Matrices",
+      "url": "https://al-dei.vlabs.ac.in/exp/rank-nullity/",
+      "extractedTitle": "Rank and nullity of linear transformations and matrices",
+      "summary": "Rank and nullity of linear transformations and matrices The aim is to understand the notion of rank and nullity of a linear transformation and a matrix.",
+      "downloadedAt": "2026-12-12T07:26:46.220Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__7",
+      "name": "Linear Map Equation and Its Solution",
+      "url": "https://al-dei.vlabs.ac.in/exp/linear-map-equation/",
+      "extractedTitle": "Linear map equation and its solution",
+      "summary": "Linear map equation and its solution The aim is to understand condition for consistency and nature of solutions of linear map equations.",
+      "downloadedAt": "2026-12-12T07:26:46.259Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__8",
+      "name": "Solution of System of Linear Equations using Linear Map Equation",
+      "url": "https://al-dei.vlabs.ac.in/exp/solution-system-linear-equation/",
+      "extractedTitle": "Solution of system of linear equations using linear map equation",
+      "summary": "Solution of system of linear equations using linear map equation The aim of this experiment is to demonstrate the understanding of consistency of a system of linear equations. Examples have been given to supplement the theory.",
+      "downloadedAt": "2026-12-12T07:26:46.231Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__9",
+      "name": "Eigen Values, Eigen Vectors and Diagonalization",
+      "url": "https://al-dei.vlabs.ac.in/exp/eigen-diagonalization/",
+      "extractedTitle": "Eigen values, eigen vectors and diagonalization",
+      "summary": "Eigen values, eigen vectors and diagonalization The aim is to study the eigenvalues of matrices and the eigenvalues of linear transformations and relationship between the two. A similar study has been carried out for eigenvectors also.",
+      "downloadedAt": "2026-12-12T07:26:46.258Z"
+    },
+    {
+      "id": "math-linear-algebra-virtual-lab-new__10",
+      "name": "Application to Ordinary Linear Differential Equations and Engineering Problems",
+      "url": "https://al-dei.vlabs.ac.in/exp/ordinary-linear-differential/",
+      "extractedTitle": "Application to Ordinary Linear Differential Equations and Engineering Problems",
+      "summary": "Application to Ordinary Linear Differential Equations and Engineering Problems The aim of this experiment is to understand the mathematical principles of linear algebra behind the standard methods used to solve ordinary linear differential equations with constant coefficients which frequently arise in engineering applications.",
+      "downloadedAt": "2026-12-12T07:26:46.257Z"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "labId": "bio-introduction-to-bioinformatics-algorithms-new",
+  "name": "Introduction to Bioinformatics Algorithms (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__1",
+      "name": "Phylogenetic Tree Reconstruction Using the Fitch-Margoliash (FM) Algorithm",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/fm-tree/",
+      "extractedTitle": "Phylogenetic Tree Reconstruction Using the Fitch-Margoliash (FM) Algorithm",
+      "summary": "Phylogenetic Tree Reconstruction Using the Fitch-Margoliash (FM) Algorithm • To learn the basics of the FM algorithm and to study the application of the algorithm to infer evolutionary relationships between multiple sequence alignments. • To understand the phylogenetic trees' significance in evolutionary relationships between sequences.",
+      "downloadedAt": "2026-12-12T07:26:36.520Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__2",
+      "name": "Implementation of the Neighbor-Joining (NJ) Algorithm for Phylogenetic Tree Construction",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/nj-tree/",
+      "extractedTitle": "Implementation of the Neighbor-Joining (NJ) Algorithm For Phylogenetic Tree Construction",
+      "summary": "Implementation of the Neighbor-Joining (NJ) Algorithm For Phylogenetic Tree Construction • Explain the principles behind the Neighbor-Joining (NJ) algorithm and its role in phylogenetic tree construction. • Apply the NJ algorithm to generate a guide tree by progressively merging taxa into internal nodes. • Interpret the evolutionary relationships represented by an NJ tree.",
+      "downloadedAt": "2026-12-12T07:26:36.500Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__3",
+      "name": "Exploring RNA Secondary Structure Prediction using the Nussinov Algorithm",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/rna-nussinov/",
+      "extractedTitle": "Exploring RNA Secondary Structure Prediction using the Nussinov Algorithm",
+      "summary": "Exploring RNA Secondary Structure Prediction using the Nussinov Algorithm Understanding the importance of RNA secondary structure in biological processes. Learning the principles of the Nussinov algorithm for RNA folding. Implementing the computational approach, Nussinov algorithm for predicting the RNA secondary structure.",
+      "downloadedAt": "2026-12-12T07:26:36.534Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__4",
+      "name": "Determining groups for Gene Expression Analysis using Genetic algorithm (GA)",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/ga-groups/",
+      "extractedTitle": "Determining Groups for Gene Expression Analysis Using Genetic Algorithm (GA)",
+      "summary": "Determining Groups for Gene Expression Analysis Using Genetic Algorithm (GA) Understand the concept of genetic algorithms (GAs) and their application in biological data analysis. Learn the principles of gene expression analysis and clustering techniques Application of GA-based optimization methods to determine gene expression groups",
+      "downloadedAt": "2026-12-12T07:26:36.521Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__5",
+      "name": "Construction of De Bruijn Graphs for Sequence Assembly",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/debruijn-graph/",
+      "extractedTitle": "Construction of de Bruijn Graphs for Sequence Assembly",
+      "summary": "Construction of de Bruijn Graphs for Sequence Assembly • To understand de Bruijn graphs and their role in sequence assembly. • To learn to construct a simple de Bruijn graph from the fragments of a given DNA sequence.",
+      "downloadedAt": "2026-12-12T07:26:36.537Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__6",
+      "name": "Exploring the Viterbi Algorithm for exon-intron prediction",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/viterbi-exons/",
+      "extractedTitle": "Exploring the Viterbi Algorithm for Exon - Intron Prediction",
+      "summary": "Exploring the Viterbi Algorithm for Exon - Intron Prediction • To understand the dynamic programming approach used in the Viterbi algorithm for sequence alignment. • To learn exon-intron prediction in DNA sequence using the Viterbi algorithm. • To understand the components of an HMM and its application in biological sequence analysis.",
+      "downloadedAt": "2026-12-12T07:26:36.536Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__7",
+      "name": "Analyze network topology by implementing Dijkstra’s Algorithm",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/dijkstra-net/",
+      "extractedTitle": "Analyze Network Topology by Implementing Dijkstra’s Algorithm",
+      "summary": "Analyze Network Topology by Implementing Dijkstra’s Algorithm Understanding the basic concepts of network topology and its significance in gene-gene interactions. Learning the principles of Dijkstra's Algorithm and its role in finding the shortest path in a network. To implement Dijkstra’s Algorithm for analyzing gene-level interaction networks, enabling the identification of key regulatory or functionally significant genes.",
+      "downloadedAt": "2026-12-12T07:26:36.560Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__8",
+      "name": "Efficient RNA Secondary Structure Prediction Using the Zuker Algorithm",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/zuker-rna/",
+      "extractedTitle": "Efficient RNA secondary structure prediction using the Zuker Algorithm",
+      "summary": "Efficient RNA secondary structure prediction using the Zuker Algorithm Understanding the basic concepts on the molecular level of Ribonucleic Acid. Learning the thermodynamic basis and the role of free energy minimization in RNA folding. Understanding the fundamental principles of RNA secondary structure prediction using Zuker’s Algorithm.",
+      "downloadedAt": "2026-12-12T07:26:36.561Z"
+    },
+    {
+      "id": "bio-introduction-to-bioinformatics-algorithms-new__9",
+      "name": "Branch-and-Bound Algorithm for Cyclopeptide Sequencing",
+      "url": "https://iba-amrt.vlabs.ac.in/exp/bnb-cyclo/",
+      "extractedTitle": "Branch-and-Bound Algorithm for Cyclopeptide Sequencing",
+      "summary": "Branch-and-Bound Algorithm for Cyclopeptide Sequencing • To describe the fundamental concepts of the Branch-and-Bound algorithm. • To analyse and predict cyclopeptide sequences from mass spectrometry data using branch and bound algorithms. • To understand the sequencing process of cyclic peptides and to facilitate better comprehension of their structural properties.",
+      "downloadedAt": "2026-12-12T07:26:36.565Z"
+    }
+  ]
+}

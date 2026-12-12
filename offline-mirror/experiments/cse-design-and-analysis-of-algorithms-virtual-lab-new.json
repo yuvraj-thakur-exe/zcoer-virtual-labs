@@ -1,0 +1,87 @@
+{
+  "labId": "cse-design-and-analysis-of-algorithms-virtual-lab-new",
+  "name": "Design and Analysis of Algorithms Virtual Lab (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__1",
+      "name": "Introduction to Computational Complexity",
+      "url": "https://daa-dei.vlabs.ac.in/exp/computational-complexity/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "To study and analyze different time complexities of Algorithms. Comparison of Linear, Polynomial and Exponential Time Complexities.",
+      "downloadedAt": "2026-12-12T07:26:16.070Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__2",
+      "name": "Recursion vs Iteration: Fibonacci Numbers",
+      "url": "https://daa-dei.vlabs.ac.in/exp/recursion-iteration/",
+      "extractedTitle": "Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods",
+      "summary": "Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods To study and compare the Fibonacci series generation using iterative and recursive approaches in terms of logic, execution, and efficiency.",
+      "downloadedAt": "2026-12-12T07:26:16.311Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__3",
+      "name": "Divide and Conquer Strategies I: Sorting",
+      "url": "https://daa-dei.vlabs.ac.in/exp/divide-conquer-sorting/",
+      "extractedTitle": "Divide and Conquer Strategies I: Sorting",
+      "summary": "Divide and Conquer Strategies I: Sorting To implement and visualize Divide and Conquer based sorting algorithms: Merge Sort and Quick Sort, and observe their step-by-step process of problem decomposition and merging/partitioning on randomly generated input lists. To analyze and compare their efficiency in terms of time complexity, number of comparisons performed, and scalability with increasing input size.",
+      "downloadedAt": "2026-12-12T07:26:16.083Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__4",
+      "name": "Divide and Conquer Strategies II: Closest Pair of Points",
+      "url": "https://daa-dei.vlabs.ac.in/exp/divide-closestpair/",
+      "extractedTitle": "Divide and Conquer Strategies II: Closest Pair of Points",
+      "summary": "Divide and Conquer Strategies II: Closest Pair of Points To implement and visualize the Divide and Conquer algorithm for finding the closest pair of points in a two-dimensional plane, and observe the step-by-step process of spatial decomposition, recursive subdivision, and strip-based comparison on randomly generated point sets. To analyze and compare the algorithm’s efficiency under best-case and worst-case scenarios in terms of execution time, number of distance computations, and scalability, and to highlight the limitations of the brute force approach for large input sizes.",
+      "downloadedAt": "2026-12-12T07:26:16.101Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__5",
+      "name": "Greedy Algorithms I: Coin Change Problem",
+      "url": "https://daa-dei.vlabs.ac.in/exp/greedy-coinchange/",
+      "extractedTitle": "Greedy Algorithms 1: Coin Change Problem",
+      "summary": "Greedy Algorithms 1: Coin Change Problem To implement and visualize the Greedy Algorithm for the Coin Change Problem and observe its step-by-step coin selection process for a given amount. To compare the greedy solution with the optimal Dynamic Programming solution, in order to analyze cases where the greedy approach fails and the optimal method provides a better solution in terms of minimum number of coins.",
+      "downloadedAt": "2026-12-12T07:26:17.887Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__6",
+      "name": "Greedy Algorithms II: Fractional Knapsack",
+      "url": "https://daa-dei.vlabs.ac.in/exp/greedy-knapsack/",
+      "extractedTitle": "Greedy Algorithms 2: Fractional Knapsack Problem",
+      "summary": "Greedy Algorithms 2: Fractional Knapsack Problem To study the greedy algorithm for the fractional knapsack problem. To analyze its efficiency in terms of execution time and scalability with increasing problem sizes.",
+      "downloadedAt": "2026-12-12T07:26:16.090Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__7",
+      "name": "Dynamic Programming I: Longest Common Subsequence (LCS)",
+      "url": "https://daa-dei.vlabs.ac.in/exp/dp-lcs/",
+      "extractedTitle": "Longest Common Subsequence (LCS) Visualizer",
+      "summary": "Longest Common Subsequence (LCS) Visualizer To develop an interactive virtual laboratory for visualizing and comparing different algorithms for finding the Longest Common Subsequence (LCS) between two sequences.",
+      "downloadedAt": "2026-12-12T07:26:16.102Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__8",
+      "name": "Dynamic Programming II: Rod Cutting Problem",
+      "url": "https://daa-dei.vlabs.ac.in/exp/dp-rod-cutting/",
+      "extractedTitle": "Rod Cutting Problem Visualizer",
+      "summary": "To understand the use of Dynamic Programming for finding the optimal revenue in the rod cutting problem.",
+      "downloadedAt": "2026-12-12T07:26:16.369Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__9",
+      "name": "Single-Source Shortest Paths: Bellman–Ford Algorithm",
+      "url": "https://daa-dei.vlabs.ac.in/exp/bellman-ford/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Bellman-Ford Algorithm for Single Source Shortest Path To understand and visualize the Bellman-Ford algorithm for finding the shortest paths from a single source vertex to all other vertices in a weighted directed graph, including graphs with negative edge weights.",
+      "downloadedAt": "2026-12-12T07:26:16.110Z"
+    },
+    {
+      "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__10",
+      "name": "Network Flows: Maximum Flow Problem",
+      "url": "https://daa-dei.vlabs.ac.in/exp/maxflow/",
+      "extractedTitle": "Ford - Fulkerson Algorithm",
+      "summary": "To implement and visualize the Ford–Fulkerson Algorithm for computing maximum flow in a network while ensuring capacity and conservation constraints are met. The experiment focuses on analyzing algorithmic efficiency through execution time and augmenting path counts across varying network scales. Additionally, it demonstrates the Max-Flow Min-Cut Theorem by identifying the bottleneck edges that limit total network throughput.",
+      "downloadedAt": "2026-12-12T07:26:16.145Z"
+    }
+  ]
+}

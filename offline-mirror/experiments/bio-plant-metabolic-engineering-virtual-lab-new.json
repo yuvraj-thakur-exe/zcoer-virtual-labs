@@ -1,0 +1,71 @@
+{
+  "labId": "bio-plant-metabolic-engineering-virtual-lab-new",
+  "name": "Plant Metabolic Engineering Virtual Lab (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__1",
+      "name": "Virtual experiments to study characteristics of plant cells and genomes",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/plant-cells-genomes/",
+      "extractedTitle": "Virtual experiments to study characteristics of plant cells and genomes",
+      "summary": "Virtual experiments to study characteristics of plant cells and genomes Part A: To study characteristics of plant cells. Part B: To study characteristics of plant genome.",
+      "downloadedAt": "2026-12-12T07:26:37.725Z"
+    },
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__2",
+      "name": "Gene isolation and characterisation, gene expression, gene regulation in plants",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/gene-isolation/",
+      "extractedTitle": "Gene isolation and characterisation, gene expression, gene regulation in plants",
+      "summary": "Gene isolation and characterisation, gene expression, gene regulation in plants The aim of this experiment is to understand, apply, and analyse the principles of gene isolation, cloning, and characterization in plants through the use of recombinant DNA technology. This includes the identification and isolation of a gene of interest, its insertion into a suitable cloning vector, and the introduction of the recombinant DNA molecule into a host cell for replication and study. The experiment also aims to explain the structural organization of genes such as promoter regions, coding sequences, and untranslated regions and to analyse their roles in ",
+      "downloadedAt": "2026-12-12T07:26:37.452Z"
+    },
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__3",
+      "name": "Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense expression (in model as well as crop plants)",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/genetic-transformation-techniques/",
+      "extractedTitle": "Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense ",
+      "summary": "Genetic transformation techniques- Gene gun mediated, Agrobacterium mediated transformation - Overexpression, antisense expression (in model as well as crop plants) The objective of this study is to understand the fundamental principles and practical workflow of Agrobacterium-mediated and gene gunâ€“mediated genetic transformation in plants. It aims to examine how these methods enable gene overexpression and antisense gene silencing for functional genomics. The study further seeks to compare their applicability in model plants .",
+      "downloadedAt": "2026-12-12T07:26:37.471Z"
+    },
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__4",
+      "name": "Genome sequencing in crop plants",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/genome-sequencing/",
+      "extractedTitle": "Genome sequencing in crop plants",
+      "summary": "Genome sequencing in crop plants The study of genome sequencing in crop plants enables the understanding of the entire DNA sequence. This provides an opportunity to understand genetic variations. It also serves the purpose of determining how site-specific changes could be done to enhance qualitative as well as quantitative traits in plants.",
+      "downloadedAt": "2026-12-12T07:26:37.482Z"
+    },
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__5",
+      "name": "Gene stacking- Improved trait introduction into local cultivars",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/gene-stacking/",
+      "extractedTitle": "Gene Stacking – Improved Trait Introduction in Local Cultivars",
+      "summary": "Gene Stacking – Improved Trait Introduction in Local Cultivars To study and implement the concept of gene stacking in local crop cultivars for better desired phenotypes and traits.",
+      "downloadedAt": "2026-12-12T07:26:37.494Z"
+    },
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__6",
+      "name": "Metabolic flux determination, pathway engineering in plants",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/metabolic-flux/",
+      "extractedTitle": "Metabolic flux determination, pathway engineering in plants",
+      "summary": "Metabolic flux determination, pathway engineering in plants Metabolic flux analysis (MFA) integrated with pathway engineering in a crop plant is conducted not merely to observe existing pathways, but to comprehend regulatory mechanisms and then intentionally modify metabolic processes. The primary potential objectives can be categorised as follows: Determine the rate-limiting steps in central or specialised metabolic pathways. Differentiate between parallel or competing paths. Comprehend the alterations in fluxes resulting from stress, development, or nutritional scarcity. This frequently uncovers unexpected findings—elevated transcript level",
+      "downloadedAt": "2026-12-12T07:26:37.516Z"
+    },
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__7",
+      "name": "Gene editing methods in plants",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/gene-editing-plants/",
+      "extractedTitle": "Gene editing methods in plants",
+      "summary": "Gene editing in plants seeks to accurately alter specific genes to enhance agronomic and qualitative characteristics in a deliberate and foreseeable way. The primary objectives encompass augmenting crop production, nutritional quality, and resilience to biotic and abiotic challenges, optimising resource utilisation, altering metabolic pathways to elevate helpful molecules, and diminishing undesirable or anti-nutritional elements. The anticipated results of gene editing include stable and inheritable trait enhancements, accelerated crop development relative to traditional breeding methods, minimal unintended genetic alterations, and the creati",
+      "downloadedAt": "2026-12-12T07:26:37.544Z"
+    },
+    {
+      "id": "bio-plant-metabolic-engineering-virtual-lab-new__8",
+      "name": "Synthetic Biology techniques",
+      "url": "https://pme-iitkgp.vlabs.ac.in/exp/synthetic-biology-techniques/",
+      "extractedTitle": "Synthetic biology in crop plants",
+      "summary": "Synthetic biology in crop plants",
+      "downloadedAt": "2026-12-12T07:26:37.564Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "labId": "cse-distributed-systems-virtual-lab-i-new",
+  "name": "Distributed Systems Virtual Lab I (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__1",
+      "name": "Physical Clocks, NTP, and variations",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/physical-clocks-ntp/",
+      "extractedTitle": "Physical Clocks and Clock Synchronization",
+      "summary": "Physical Clocks and Clock Synchronization To investigate the challenges of physical clock synchronization in distributed systems and demonstrate their resolution using Cristian's Algorithm and the Network Time Protocol (NTP).",
+      "downloadedAt": "2026-12-12T07:24:57.894Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__2",
+      "name": "Scalar Logical Time",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/scalar-logical-time/",
+      "extractedTitle": "Scalar Logical time",
+      "summary": "In this experiment, we discuss a system for ordering events in a distributed setting. An interactive simulation serves to demonstrate the system and a test reinforces the idea and working of this system.",
+      "downloadedAt": "2026-12-12T07:26:17.088Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__3",
+      "name": "Vector Logical Time",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/vector-logical-time/",
+      "extractedTitle": "Vector Logical time",
+      "summary": "This experiment deals with developing a more sophisticated system for the ordering of events in distributed systems. The functionality of this system is illustrated via a simulation and accompanying tests",
+      "downloadedAt": "2026-12-12T07:26:16.565Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__4",
+      "name": "Computing π",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/computing-pi/",
+      "extractedTitle": "Computing Pi using the Monte Carlo Method",
+      "summary": "Computing Pi using the Monte Carlo Method The aim of this experiment is to approximate the value of Pi using the Monte Carlo method. This experiment will help in understanding the probabilistic approach to solving mathematical problems.",
+      "downloadedAt": "2026-12-12T07:24:58.167Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__5",
+      "name": "Matrix Multiplication",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/matrix-multiplication/",
+      "extractedTitle": "MPI Matrix Multiplication",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:16.371Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__6",
+      "name": "Sorting using MapReduce",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/sorting-mapreduce/",
+      "extractedTitle": "Sorting through Reducing",
+      "summary": "The aim of this experiment is to understand and implement divide-and-conquer sorting algorithms that work by reducing the problem size through partitioning. Students will learn how algorithms like QuickSort and its variants use pivot elements to partition arrays into smaller subarrays, recursively sort these partitions, and combine them to achieve a fully sorted array. Understand the Divide-and-Conquer Paradigm : Learn how complex sorting problems can be broken down into smaller, more manageable subproblems. Master Partitioning Techniques : Understand how pivot selection and partitioning strategies affect algorithm performance. Analyze Time a",
+      "downloadedAt": "2026-12-12T07:26:17.092Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__7",
+      "name": "MST via Boruvka",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/mst-boruvka/",
+      "extractedTitle": "Minimum Spanning Tree using Boruvka's Algorithm",
+      "summary": "Minimum Spanning Tree using Boruvka's Algorithm To understand the working of Boruvka's algorithm for finding the Minimum Spanning Tree (MST) of a given graph. The user will be able to visualize the algorithm and interact with it to see how it finds the MST.",
+      "downloadedAt": "2026-12-12T07:26:16.336Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-i-new__8",
+      "name": "Lamport Mutual Exclusion Algorithm",
+      "url": "https://dsys1-iiith.vlabs.ac.in/exp/lamport-mutual-exclusion/",
+      "extractedTitle": "Lamport’s algorithm",
+      "summary": "The aim of this experiment is to demonstrate and test Lamport's Mutual Exclusion algorithm in a distributed system, where users interact with processes requesting and releasing critical section access while managing communication delays.",
+      "downloadedAt": "2026-12-12T07:26:16.858Z"
+    }
+  ]
+}

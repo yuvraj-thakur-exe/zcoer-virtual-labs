@@ -1,0 +1,55 @@
+{
+  "labId": "cse-artificial-intelligence-ii-lab-new",
+  "name": "Artificial Intelligence II Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-artificial-intelligence-ii-lab-new__1",
+      "name": "Uniform Cost Search",
+      "url": "https://ai2-iiith.vlabs.ac.in/exp/uniform-cost-search/",
+      "extractedTitle": "Uniform Cost Search",
+      "summary": "The aim is to demonstrate Uniform Cost Search algorithm on a simple graph setting. The experiment provides a step-by-step understanding of the UCS algorithm, and how it can be used to find the shortest path between two nodes. Understand the Uniform Cost Search algorithm and explore the cost functions: Learn the working principles of Uniform Cost Search algorithm and the role of the cost function in guiding the search process. Visualize the search process and path history : Observe the step-by-step search process of Uniform Cost Search algorithm on a graph, highlighting the nodes expanded, the path taken, and path cost values for each node fro",
+      "downloadedAt": "2026-12-12T07:26:14.532Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-ii-lab-new__2",
+      "name": "Iterative Deepening Depth First Search",
+      "url": "https://ai2-iiith.vlabs.ac.in/exp/iterative-deepening-dfs/",
+      "extractedTitle": "Iterative Deepening Depth First Search",
+      "summary": "Iterative Deepening Depth First Search Understand the Iterative Deepening Depth-First Search algorithm and its iterative nature: Learn the working principles of the Iterative Deepening Depth-First Search algorithm, focusing on its iterative approach to exploring the search space. Explore the depth-limited search and iterative deepening: Understand how IDDFS performs a series of depth-limited searches, gradually increasing the depth limit with each iteration until the goal node is found. Visualize the search process and path history: Observe the step-by-step search process of the Iterative Deepening Depth-First Search algorithm on a graph, hig",
+      "downloadedAt": "2026-12-12T07:26:15.031Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-ii-lab-new__3",
+      "name": "A* Search",
+      "url": "https://ai2-iiith.vlabs.ac.in/exp/a-star-search/",
+      "extractedTitle": "A* Search",
+      "summary": "This experiment is structured to demonstrate the A* search algorithm applied on a simple graph search setting. It provides a step-by-step understanding of the A* algorithm, its heuristic function, and how it can be used to find the shortest path between two nodes in a graph. Master the A* Search Algorithm : Develop a thorough understanding of the A* search algorithm, including its step-by-step execution and the mathematical principles underlying its combination of cost (g(n)) and heuristic (h(n)) functions. Explore the Role of Heuristics : Analyze heuristic functions, their impact on the algorithm's performance, and how they influence the eff",
+      "downloadedAt": "2026-12-12T07:26:14.550Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-ii-lab-new__4",
+      "name": "Simplified Memory-bounded A* Search",
+      "url": "https://ai2-iiith.vlabs.ac.in/exp/memory-bounded-a-star/",
+      "extractedTitle": "SMA* Search",
+      "summary": "This experiment is structured to demonstrate the SMA* search algorithm applied on a simple graph search setting. It provides a step-by-step understanding of the SMA* algorithm, its heuristic function, memory limit, and how it can be used to find the best path between two nodes in a graph given memory constraints. Master the SMA* Search Algorithm : Gain a comprehensive understanding of the Simplified Memory-Bounded A* (SMA*) search algorithm, its working principles, and how it effectively balances heuristic evaluation and memory constraints to find the best path in a graph. Explore Heuristic Functions in Memory-Constrained Search : Analyze the",
+      "downloadedAt": "2026-12-12T07:26:14.813Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-ii-lab-new__5",
+      "name": "Hill Climbing Search",
+      "url": "https://ai2-iiith.vlabs.ac.in/exp/hill-climbing-search/",
+      "extractedTitle": "Hill Climbing",
+      "summary": "This experiment is structured to demonstrate the Hill Climbing algorithm applied on a simple N queens problem. It provides a step-by-step understanding of the Hill Climbing algorithm, the heuristic function it uses, and how it can be used to solve problems like the N queens problem. The experiment also demonstrates how the algorithm can get stuck in local optima and how it can be improved by aloowing sideways moves. Understand the Hill Climbing Search Algorithm : Develop a thorough understanding of the hill climbing algorithm, including its step-by-step execution and the mathematical principles underlying its greedy approach of selecting the ",
+      "downloadedAt": "2026-12-12T07:26:14.813Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-ii-lab-new__6",
+      "name": "Local Beam Search",
+      "url": "https://ai2-iiith.vlabs.ac.in/exp/local-beam-search/",
+      "extractedTitle": "Beam Search",
+      "summary": "This experiment is structured to demonstrate the Beam Search algorithm applied to a simple N Queens problem. It provides a step-by-step understanding of the Beam Search algorithm, the heuristic function it uses, and how it balances between breadth-first and greedy search strategies. The experiment also illustrates how Beam Search can efficiently navigate large search spaces and the trade-offs associated with limiting the beam width. Understand the Beam Search Algorithm : Develop a thorough understanding of the Beam Search algorithm, including its iterative execution, the use of heuristic evaluation functions, and its strategy of retaining a f",
+      "downloadedAt": "2026-12-12T07:26:14.551Z"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "labId": "ece-computer-network-virtual-lab-new",
+  "name": "Computer Network Virtual Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ece-computer-network-virtual-lab-new__1",
+      "name": "Implementation of Stop & Wait ARQ Flow control Protocols",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/stop-wait-arq/",
+      "extractedTitle": "Implementation of Stop & Wait ARQ Flow control Protocol.",
+      "summary": "Implementation of Stop & Wait ARQ Flow control Protocol.",
+      "downloadedAt": "2026-12-12T07:26:12.869Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__2",
+      "name": "Implementation of Go-Back-N ARQ Flow Control Protocols",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/go-back-n-arq/",
+      "extractedTitle": "Implementation of Go-Back-N ARQ Flow Control Protocol",
+      "summary": "Implementation of Go-Back-N ARQ Flow Control Protocol",
+      "downloadedAt": "2026-12-12T07:26:12.365Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__3",
+      "name": "Implementation of Selective Repeat ARQ Flow Control Protocols",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/selective-repeat-arq/",
+      "extractedTitle": "Implementation of Selective Repeat ARQ Flow Control Protocol",
+      "summary": "Implementation of Selective Repeat ARQ Flow Control Protocol",
+      "downloadedAt": "2026-12-12T07:26:12.613Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__4",
+      "name": "Implementation of Static Routing protocols",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/static-routing/",
+      "extractedTitle": "Implementation of Static Routing Protocol",
+      "summary": "Implementation of Static Routing Protocol",
+      "downloadedAt": "2026-12-12T07:26:12.384Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__5",
+      "name": "Implementation of Dynamic Routing protocols",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/dynamic-routing/",
+      "extractedTitle": "Implementation of Dynamic Routing Protocol",
+      "summary": "Implementation of Dynamic Routing Protocol",
+      "downloadedAt": "2026-12-12T07:26:12.626Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__6",
+      "name": "Implementation of Uni-Polar, Polar and Bipolar Line Encoding Schemes",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/line-encoding/",
+      "extractedTitle": "Implementation of Line Encoding Schemes",
+      "summary": "Implementation of Line Encoding Schemes To understand RZ-Unipolar Encoding Scheme. To understand NRZ-L Encoding Scheme. To understand NRZ-I Encoding Scheme. To understand Manchester Encoding Scheme. To understand Differential Manchester Encoding Scheme. To understand AMI Encoding Scheme. To understand Pseudoternary Encoding Scheme.",
+      "downloadedAt": "2026-12-12T07:26:12.384Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__7",
+      "name": "Implementation of different Network Topologies",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/network-topologies/",
+      "extractedTitle": "Implementation of Different Network Topologies",
+      "summary": "Implementation of Different Network Topologies To Construct and Verify a Network using Basic Network Topologies (Star, Bus, Ring, Mesh and Hybrid)",
+      "downloadedAt": "2026-12-12T07:26:12.384Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__8",
+      "name": "Demonstration of the functioning of Network Devices used for establishing communication among the computer/networks",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/network-devices/",
+      "extractedTitle": "Demonstration of the functioning of Network Devices",
+      "summary": "Demonstration of the functioning of Network Devices",
+      "downloadedAt": "2026-12-12T07:26:12.426Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__9",
+      "name": "Demonstration and Implementation of cryptographic algorithms",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/cryptographic-algorithms/",
+      "extractedTitle": "Demonstration and Implementation of Cryptographic Algorithms.",
+      "summary": "Demonstration and Implementation of Cryptographic Algorithms. Demonstrating cryptography techniques in ensuring network security. Understanding difference between Symmetric and Asymmetric cryptographic techniques.",
+      "downloadedAt": "2026-12-12T07:26:12.664Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__10",
+      "name": "Demonstration and Implementation of two-tier and three-tier client-server architecture",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/client-server-architecture/",
+      "extractedTitle": "Two-tier and three-tier client-server architecture",
+      "summary": "Two-tier and three-tier client-server architecture",
+      "downloadedAt": "2026-12-12T07:26:12.408Z"
+    },
+    {
+      "id": "ece-computer-network-virtual-lab-new__11",
+      "name": "Implementation of Packet Switching: Setup, Transmission, and Teardown",
+      "url": "https://cn-iitr.vlabs.ac.in/exp/packet-switching/",
+      "extractedTitle": "Implementation of Packet Switching: Setup, Transmission, and Teardown.",
+      "summary": "Implementation of Packet Switching: Setup, Transmission, and Teardown.",
+      "downloadedAt": "2026-12-12T07:26:12.407Z"
+    }
+  ]
+}

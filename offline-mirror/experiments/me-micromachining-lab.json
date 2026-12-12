@@ -1,0 +1,71 @@
+{
+  "labId": "me-micromachining-lab",
+  "name": "Micromachining Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "me-micromachining-lab__1",
+      "name": "To study pulsed-heating of materials",
+      "url": "https://mm-coep.vlabs.ac.in/exp/pulsed-heating/",
+      "extractedTitle": "To study pulsed-heating of materials",
+      "summary": "To study pulsed-heating of materials To study the Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output To acquire knowledge regarding erosion characteristics in EDM",
+      "downloadedAt": "2026-12-12T07:26:23.577Z"
+    },
+    {
+      "id": "me-micromachining-lab__2",
+      "name": "To study erosion mechanism from Lazarenko's model",
+      "url": "https://mm-coep.vlabs.ac.in/exp/lazarenko-model/",
+      "extractedTitle": "To study erosion mechanism from Lazarenko's model",
+      "summary": "To study erosion mechanism from Lazarenko's model To estimate the effect of pulse energy and pulse width on crater depth, crater volume assuming bulk boiling using Lazeranko's model To understand the phenomenon of over cut, taper and surface finish as a result of variation in pulse energy",
+      "downloadedAt": "2026-12-12T07:26:23.596Z"
+    },
+    {
+      "id": "me-micromachining-lab__3",
+      "name": "To study various thermal models for EDM",
+      "url": "https://mm-coep.vlabs.ac.in/exp/thermal-models-edm/",
+      "extractedTitle": "To study various thermal models for EDM",
+      "summary": "To study various thermal models for EDM To study various accepted thermal models in Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output in context with various thermal models To acquire knowledge regarding erosion characteristics in EDM To study the temperature distribution along the crater depth",
+      "downloadedAt": "2026-12-12T07:26:23.618Z"
+    },
+    {
+      "id": "me-micromachining-lab__4",
+      "name": "To study the influence of process parameters on the Wire EDM",
+      "url": "https://mm-coep.vlabs.ac.in/exp/wire-edm/",
+      "extractedTitle": "To study influence of process parameters on the Wire EDM",
+      "summary": "To study influence of process parameters on the Wire EDM To study the Wire Electrical Discharge Machining process To understand the effect of variation of pulse time, leading towards variation in desired output. To acquire knowledge regarding effect of voltage and current on the Material removal rate in WEDM",
+      "downloadedAt": "2026-12-12T07:26:23.867Z"
+    },
+    {
+      "id": "me-micromachining-lab__5",
+      "name": "Laser hardening using NdYAG laser system",
+      "url": "https://mm-coep.vlabs.ac.in/exp/hardening-ndyag-laser/",
+      "extractedTitle": "Laser hardening using NdYAG laser system",
+      "summary": "Laser hardening using NdYAG laser system To study the Laser Hardening process To understand the effect of variation of Beam power, Beam spot diameter leading towards variation in desired output",
+      "downloadedAt": "2026-12-12T07:26:23.596Z"
+    },
+    {
+      "id": "me-micromachining-lab__6",
+      "name": "Laser spot welding using NdYAG laser system",
+      "url": "https://mm-coep.vlabs.ac.in/exp/welding-ndyag-laser/",
+      "extractedTitle": "Laser spot welding using NdYAG laser system",
+      "summary": "Laser spot welding using NdYAG laser system To study the laser welding process To understand the effect of variation of Beam power/density, leading towards variation in case depth, weld strength To understand significance of laser welding in comparison with other welding techniques",
+      "downloadedAt": "2026-12-12T07:26:23.887Z"
+    },
+    {
+      "id": "me-micromachining-lab__7",
+      "name": "Study of Electrochemical machining process",
+      "url": "https://mm-coep.vlabs.ac.in/exp/electrochemical-machining-process/",
+      "extractedTitle": "Study of Electrochemical machining process",
+      "summary": "Study of Electrochemical machining process To understand the operating principle of electro chemical machining process To understand the process parameters affecting the machining process To understand the significance of governing equation for estimation of Material Removal Rate",
+      "downloadedAt": "2026-12-12T07:26:23.619Z"
+    },
+    {
+      "id": "me-micromachining-lab__8",
+      "name": "Study the effect of process parameters in electrochemical grinding",
+      "url": "https://mm-coep.vlabs.ac.in/exp/electrochemical-grinding/",
+      "extractedTitle": "Study the effect of process parameters in electrochemical grinding",
+      "summary": "Study the effect of process parameters in electrochemical grinding To understand the operating principle of electro chemical grinding process. To understand the process parameters affecting the process.",
+      "downloadedAt": "2026-12-12T07:26:23.620Z"
+    }
+  ]
+}

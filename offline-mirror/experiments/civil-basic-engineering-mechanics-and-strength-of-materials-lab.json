@@ -1,0 +1,87 @@
+{
+  "labId": "civil-basic-engineering-mechanics-and-strength-of-materials-lab",
+  "name": "Basic Engineering Mechanics and Strength of Materials Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__1",
+      "name": "Tensile Test Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/tensile-test-experiment/",
+      "extractedTitle": "Tensile Test Experiment",
+      "summary": "To perform a tensile test on a standard test specimen using a Universal Testing Machine (UTM) and determine its mechanical properties such as Young’s Modulus, Yield Strength, Ultimate Tensile Strength, Percentage Elongation, and Percentage Reduction in Area from the stress–strain relationship.",
+      "downloadedAt": "2026-12-12T07:26:24.282Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__2",
+      "name": "Compression Test Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-experiment/",
+      "extractedTitle": "Compression Test Experiment",
+      "summary": "To perform a compression test on a standard test specimen using a Universal Testing Machine (UTM) and determine its compressive strength, proportional limit, elastic limit, yield strength (where applicable), and deformation characteristics from the load–deformation relationship.",
+      "downloadedAt": "2026-12-12T07:26:24.531Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__3",
+      "name": "Shear Test Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/shear-test-experiment/",
+      "extractedTitle": "Shear Test Experiment",
+      "summary": "To perform a shear test on a standard test specimen using a Universal Testing Machine (UTM) with a shear test attachment and determine its shear strength from the load at shear failure.",
+      "downloadedAt": "2026-12-12T07:26:24.283Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__4",
+      "name": "Torsion Test Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/torsion-test-experiment/",
+      "extractedTitle": "Torsion Test Experiment",
+      "summary": "To perform a torsion test on a circular specimen using a torsion testing machine and determine its mechanical properties such as the Modulus of Rigidity (Shear Modulus), the relationship between applied torque and angle of twist, and the torsional behaviour of the material within its elastic limit.",
+      "downloadedAt": "2026-12-12T07:26:26.034Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__5",
+      "name": "Impact Test Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/impact-test-experiment/",
+      "extractedTitle": "Impact Test Experiment",
+      "summary": "To perform the Izod impact test on a standard notched specimen and determine the impact toughness (impact strength) of the material by measuring the energy absorbed during fracture under a sudden impact load.",
+      "downloadedAt": "2026-12-12T07:26:24.324Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__6",
+      "name": "Creep Test Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/creep-test-experiment/",
+      "extractedTitle": "Creep Test Experiment",
+      "summary": "To perform the creep test on a lead specimen under a constant load and study its time-dependent deformation by measuring the extension at regular time intervals.",
+      "downloadedAt": "2026-12-12T07:26:24.304Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__7",
+      "name": "Fatigue Test Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/fatigue-test-experiment/",
+      "extractedTitle": "Fatigue Test Experiment",
+      "summary": "To determine the endurance limit of a given specimen by subjecting it to repeated cyclic loading and studying its fatigue behaviour.",
+      "downloadedAt": "2026-12-12T07:26:24.305Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__8",
+      "name": "Compression Test on Spring Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/compression-test-spring-experiment/",
+      "extractedTitle": "Compression Test on Spring Experiment",
+      "summary": "Compression Test on Spring Experiment To study the compression behaviour of a close-coiled helical spring under gradually increasing axial load and determine its stiffness (spring constant), deflection, and strain energy stored within the elastic limit.",
+      "downloadedAt": "2026-12-12T07:26:24.326Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__9",
+      "name": "Principal Stresses Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/principal-stresses-experiment/",
+      "extractedTitle": "Principal Stresses Experiment",
+      "summary": "To determine the principal stresses and principal planes for a member subjected to plane stress, and to compare the yielding behaviour predicted by the Tresca and Von Mises failure criteria for ductile materials.",
+      "downloadedAt": "2026-12-12T07:26:24.325Z"
+    },
+    {
+      "id": "civil-basic-engineering-mechanics-and-strength-of-materials-lab__10",
+      "name": "Rockwell Hardness Experiment",
+      "url": "https://eerc01-iiith.vlabs.ac.in/exp/rockwell-hardness-experiment/",
+      "extractedTitle": "Rockwell-Hardness",
+      "summary": "Structural elements and machine components made of a ductile material arc usually designed so that the ma¬terial will not yield under the expected loading conditions. When the element or component is under uniaxial stress (Fig. 1), the value of the normal stress σx, which will cause the material to yield, may be obtained readily from a tensile test conducted on a specimen of the same material, since the test specimen and the structural element or machine component are in the same state of stress. Thus, regardless of the actual mechanism which causes the mate¬rial to yield, we may state that the element or component will be safe as long as σx<",
+      "downloadedAt": "2026-12-12T07:26:24.370Z"
+    }
+  ]
+}

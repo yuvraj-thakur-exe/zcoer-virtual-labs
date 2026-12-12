@@ -1,0 +1,87 @@
+{
+  "labId": "me-metal-forming-virtual-simulation-lab-i",
+  "name": "Metal Forming Virtual Simulation Lab I",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__1",
+      "name": "Upsetting Processes",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/upsetting-processes/",
+      "extractedTitle": "Upsetting Process: An Overview",
+      "summary": "To perform the upsetting process and observe how compressive force increases the diameter and decreases the height of the billet.",
+      "downloadedAt": "2026-12-12T07:26:23.162Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__2",
+      "name": "Extrusion Processes",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/extrusion-processes/",
+      "extractedTitle": "Extrusion",
+      "summary": "To study the extrusion process and observe how material flow, extrusion force, and die geometry affect the final shape, dimensions, and surface finish of the extruded product.",
+      "downloadedAt": "2026-12-12T07:26:23.188Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__3",
+      "name": "Equipment’s Upsetting and Extrusion Presses",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/upsetting-extrusion-presses/",
+      "extractedTitle": "Upsetting and Extrusion Presses",
+      "summary": "To study the working principle and operation of Upsetting and Extrusion Presses.",
+      "downloadedAt": "2026-12-12T07:26:23.209Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__4",
+      "name": "Multi Step Forging",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/multi-step-forging/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "To study the multi-step forging process and understand the progressive deformation of metal through successive forging operations",
+      "downloadedAt": "2026-12-12T07:26:23.236Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__5",
+      "name": "Hammer Forging",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/hammer-forging/",
+      "extractedTitle": "Hammer Forging",
+      "summary": "To study the hammer forging process and analyze the effect of impact load on the deformation behavior, dimensional changes, and material properties of the workpiece during forging.",
+      "downloadedAt": "2026-12-12T07:26:23.248Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__6",
+      "name": "Orbital Forming",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/orbital-forming/",
+      "extractedTitle": "Orbital Forming",
+      "summary": "To study orbital forming and measure the forming force",
+      "downloadedAt": "2026-12-12T07:26:23.231Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__7",
+      "name": "Hydro Forming",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/hydro-forming/",
+      "extractedTitle": "Hydroforming",
+      "summary": "The aim of a this experiment is to investigate, optimize, or validate the process parameters for producing complex, lightweight, and high-strength metal components with minimal defects",
+      "downloadedAt": "2026-12-12T07:26:23.269Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__8",
+      "name": "Stretch Forming",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/stretch-forming/",
+      "extractedTitle": "Stretch Forming",
+      "summary": "To study and demonstrate the stretch forming process, and to understand how sheet metal undergoes plastic deformation when simultaneously stretched and wrapped over a contoured die using a stretch press.",
+      "downloadedAt": "2026-12-12T07:26:23.248Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__9",
+      "name": "Sheet Metal Working",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/sheet-metal-working/",
+      "extractedTitle": "Sheet Metal Experiment",
+      "summary": "To study and perform basic sheet metal operations such as cutting, bending, shearing, punching, and forming, and to understand the tools, equipment, and techniques used in sheet metal fabrication.",
+      "downloadedAt": "2026-12-12T07:26:23.293Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-i__10",
+      "name": "Ring Compression Test",
+      "url": "https://msvs1-dei.vlabs.ac.in/exp/ring-compression-test/",
+      "extractedTitle": "Ring Compression Test",
+      "summary": "To study the material flow and friction conditions during compression using a ring-shaped specimen.",
+      "downloadedAt": "2026-12-12T07:26:23.257Z"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "labId": "ece-machine-learning-virtual-lab-new",
+  "name": "Machine Learning Virtual Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ece-machine-learning-virtual-lab-new__1",
+      "name": "Artificial Neural Network (ANN)",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/artificial-neural-network/",
+      "extractedTitle": "To study and implement the working of an Artificial Neural Network",
+      "summary": "To study and implement the working of an Artificial Neural Network",
+      "downloadedAt": "2026-12-12T07:26:13.811Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__2",
+      "name": "Single Layer Perceptron for Binary Classification",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/single-layer-perceptron/",
+      "extractedTitle": "To Study and Implement Single Layer Perceptron for Binary Classification",
+      "summary": "To Study and Implement Single Layer Perceptron for Binary Classification",
+      "downloadedAt": "2026-12-12T07:26:14.051Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__3",
+      "name": "Linear Regression",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/linear-regression/",
+      "extractedTitle": "To apply Linear Regression to predict the relationship between dependent and independent variables",
+      "summary": "To apply Linear Regression to predict the relationship between dependent and independent variables",
+      "downloadedAt": "2026-12-12T07:26:13.810Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__4",
+      "name": "K-Means Clustering",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/kmeans-clustering/",
+      "extractedTitle": "To study and implement the K-Means Clustering algorithm for similarity-based grouping",
+      "summary": "To study and implement the K-Means Clustering algorithm for similarity-based grouping",
+      "downloadedAt": "2026-12-12T07:26:14.298Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__5",
+      "name": "K-Means Optimization using Elbow and Silhouette Methods",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/kmeans-optimization/",
+      "extractedTitle": "To determine the optimal number of clusters in K-Means using Elbow and Silhouette methods",
+      "summary": "To determine the optimal number of clusters in K-Means using Elbow and Silhouette methods",
+      "downloadedAt": "2026-12-12T07:26:13.834Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__6",
+      "name": "Naive Bayes Classifier",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/naive-bayes/",
+      "extractedTitle": "To implement the Naive Bayes classifier for Continuous and Categorical data",
+      "summary": "To implement the Naive Bayes classifier for Continuous and Categorical data",
+      "downloadedAt": "2026-12-12T07:26:14.070Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__7",
+      "name": "Find-S Algorithm",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/find-s-algorithm/",
+      "extractedTitle": "To study and perform the Find-S algorithm for hypothesis learning",
+      "summary": "To study and perform the Find-S algorithm for hypothesis learning",
+      "downloadedAt": "2026-12-12T07:26:13.834Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__8",
+      "name": "K-Nearest Neighbors (K-NN) Classifier",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/knn-classifier/",
+      "extractedTitle": "To study and implement the K-NN Classifier for pattern recognition and prediction",
+      "summary": "To study and implement the K-NN Classifier for pattern recognition and prediction",
+      "downloadedAt": "2026-12-12T07:26:13.833Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__9",
+      "name": "Multi-Layer Perceptron (MLP)",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/multi-layer-perceptron/",
+      "extractedTitle": "To understand and implement a Multi-Layer Perceptron (MLP) with focus on architecture, activation functions, and trainin",
+      "summary": "To understand and implement a Multi-Layer Perceptron (MLP) with focus on architecture, activation functions, and training",
+      "downloadedAt": "2026-12-12T07:26:13.855Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__10",
+      "name": "Document Classification using Text Data",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/document-classification/",
+      "extractedTitle": "To study and perform Naive-Bayes Classifier for Document Classification",
+      "summary": "To study and perform Naive-Bayes Classifier for Document Classification",
+      "downloadedAt": "2026-12-12T07:26:13.855Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__11",
+      "name": "Hierarchical Clustering",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/hierarchical-clustering/",
+      "extractedTitle": "To study and implement Hierarchical Clustering for data grouping",
+      "summary": "To study and implement Hierarchical Clustering for data grouping",
+      "downloadedAt": "2026-12-12T07:26:13.859Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__12",
+      "name": "Decision Tree using ID3 Algorithm",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/decision-tree-id3/",
+      "extractedTitle": "To build and evaluate a Decision Tree using the ID3 algorithm",
+      "summary": "To build and evaluate a Decision Tree using the ID3 algorithm",
+      "downloadedAt": "2026-12-12T07:26:13.879Z"
+    },
+    {
+      "id": "ece-machine-learning-virtual-lab-new__13",
+      "name": "Candidate Elimination Algorithm",
+      "url": "https://ml-iitr.vlabs.ac.in/exp/candidate-elimination/",
+      "extractedTitle": "To study and perform the Candidate-Elimination algorithm for concept learning",
+      "summary": "To study and perform the Candidate-Elimination algorithm for concept learning",
+      "downloadedAt": "2026-12-12T07:26:13.879Z"
+    }
+  ]
+}

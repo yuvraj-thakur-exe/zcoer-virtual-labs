@@ -1,0 +1,71 @@
+{
+  "labId": "ece-digital-electronics-lab-ii",
+  "name": "Digital Electronics Lab-II",
+  "pic": "IIT Guwahati",
+  "experiments": [
+    {
+      "id": "ece-digital-electronics-lab-ii__1",
+      "name": "To implement Half adder & Full adder by using basic and universal gates",
+      "url": "https://de-iitg.vlabs.ac.in/exp/half-adder-full-adder/",
+      "extractedTitle": "Implement of Half adder",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:13.283Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-ii__2",
+      "name": "To study Parallel Binary Adder",
+      "url": "https://de-iitg.vlabs.ac.in/exp/parallel-binary-adder/",
+      "extractedTitle": "Implementation of Parallel Binary Adder",
+      "summary": "Implementation of Parallel Binary Adder",
+      "downloadedAt": "2026-12-12T07:26:12.788Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-ii__3",
+      "name": "To study a BCD to 7 Segment LED display decoder",
+      "url": "https://de-iitg.vlabs.ac.in/exp/bcd-to-led/",
+      "extractedTitle": "To implement BCD to 7 Segment LED display decoder",
+      "summary": "To implement BCD to 7 Segment LED display decoder",
+      "downloadedAt": "2026-12-12T07:26:13.260Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-ii__4",
+      "name": "Study of Binary to Grey code converter",
+      "url": "https://de-iitg.vlabs.ac.in/exp/binary-to-grey-code/",
+      "extractedTitle": "Study of Binary to Gray code converter",
+      "summary": "Study of Binary to Gray code converter",
+      "downloadedAt": "2026-12-12T07:26:12.785Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-ii__5",
+      "name": "Implementation of Boolean Functions using MUX",
+      "url": "https://de-iitg.vlabs.ac.in/exp/boolean-functions-using-mux/",
+      "extractedTitle": "Implementation of Boolean functions using MUX.",
+      "summary": "Implementation of Boolean functions using MUX.",
+      "downloadedAt": "2026-12-12T07:26:12.984Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-ii__6",
+      "name": "To study the J-K FF and conversion of D and T flip flop to JKFF.",
+      "url": "https://de-iitg.vlabs.ac.in/exp/truth-tables-flip-flops/",
+      "extractedTitle": "Implementation of JK Flip-Flop",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.825Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-ii__7",
+      "name": "To study a simple two-bit ripple counter",
+      "url": "https://de-iitg.vlabs.ac.in/exp/two-bit-ripple-counter/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "To implement a simple two-bit ripple counter. Implementation of simple two-bit ripple counter",
+      "downloadedAt": "2026-12-12T07:26:12.790Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-ii__8",
+      "name": "Design a synchronous up/down counter",
+      "url": "https://de-iitg.vlabs.ac.in/exp/synchronous-up-down-counter/",
+      "extractedTitle": "synchronous up down counter",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.867Z"
+    }
+  ]
+}

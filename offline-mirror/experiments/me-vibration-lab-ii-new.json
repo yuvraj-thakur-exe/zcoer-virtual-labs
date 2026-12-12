@@ -1,0 +1,87 @@
+{
+  "labId": "me-vibration-lab-ii-new",
+  "name": "Vibration Lab II (New)",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "me-vibration-lab-ii-new__1",
+      "name": "Free Vibration Analysis of Two Degree of Freedom System",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/free-vibration-analysis-two-degree-freedom/",
+      "extractedTitle": "Free Vibration Analysis of 2 DOF Undamped System",
+      "summary": "Free Vibration Analysis of 2 DOF Undamped System To understand the application of initial excitation given on the Two DOF spring mass system and observe its characteristics by varying it's parameters.",
+      "downloadedAt": "2026-12-12T07:26:24.230Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__2",
+      "name": "Impulse Response Analysis of Two Degree of Freedom System",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/impulse-response-analysis-two-degree-freedom/",
+      "extractedTitle": "Impulse Response Analysis of 2 DOF System",
+      "summary": "Impulse Response Analysis of 2 DOF System To visualize response of a 2 DOF system and find natural frequencies of system under impulse excitation.",
+      "downloadedAt": "2026-12-12T07:26:24.000Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__3",
+      "name": "Tuned Dynamic Vibration Absorber",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/tuned-dynamic-vibration-absorber/",
+      "extractedTitle": "Tuned Dynamic Vibration Absorber",
+      "summary": "Tuned Dynamic Vibration Absorber To understand the response characteristics of tuned vibration absorber under variable frequency excitation.",
+      "downloadedAt": "2026-12-12T07:26:24.029Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__4",
+      "name": "Motor on a Foundation as a Two Degree of Freedom System - Free vibration",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/motor-foundation-two-degree/",
+      "extractedTitle": "Motor on a Foundation as a 2DOF system - Free Vibration",
+      "summary": "Motor on a Foundation as a 2DOF system - Free Vibration To understand the behaviour of 2DOF system with rotating unbalance under free vibrations",
+      "downloadedAt": "2026-12-12T07:26:24.019Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__5",
+      "name": "Motor on a Foundation as a Two Degree of Freedom System-Forced vibration with rotating unbalance",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/motor-foundation-two-degree-rotating-unbalance/",
+      "extractedTitle": "Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance",
+      "summary": "Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance To understand the behaviour of 2DOF system with rotating unbalance under forced vibration",
+      "downloadedAt": "2026-12-12T07:26:24.047Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__6",
+      "name": "Forging hammer as a Two Degree of Freedom System - Free vibration",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/forging-hammer-two-degree-freedom/",
+      "extractedTitle": "Forging hammer as 2DOF system - Free Vibration",
+      "summary": "Forging hammer as 2DOF system - Free Vibration To visualize response of forging hammer as a 2 DOF system under free vibrations.",
+      "downloadedAt": "2026-12-12T07:26:24.308Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__7",
+      "name": "Forging hammer as a Two Degree of Freedom System - Impulse excitation",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/forging-hammer-system-impulse-excitation/",
+      "extractedTitle": "Forging Hammer as 2DOF system - Impulse Excitation",
+      "summary": "Forging Hammer as 2DOF system - Impulse Excitation To visualize the transient response of forging hammer as a 2 DOF system under impulse excitation.",
+      "downloadedAt": "2026-12-12T07:26:24.048Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__8",
+      "name": "Automotive vehicle as a Two Degree of Freedom System - Static and Dynamics coupling",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/automotive-vehicle-static-dynamics-coupling/",
+      "extractedTitle": "Automotive Vehicle as a Two Degree of Freedom System",
+      "summary": "Automotive Vehicle as a Two Degree of Freedom System To visualize pitch (angular motion) and bounce (up and down linear motion) motions and locate nodes of the automobile by varying torque, frequency, stiffness of the front wheel and rear wheel, and center of gravity of the automobile.",
+      "downloadedAt": "2026-12-12T07:26:24.068Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__9",
+      "name": "Torsional System of Two Degree of Freedom",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/torsional-system-two-degree-freedom/",
+      "extractedTitle": "Torsional System as Two Degree of Freedom System",
+      "summary": "Torsional System as Two Degree of Freedom System To visualize torsional oscillations of a two-degree-of-freedom system and find its natural frequencies.",
+      "downloadedAt": "2026-12-12T07:26:24.032Z"
+    },
+    {
+      "id": "me-vibration-lab-ii-new__10",
+      "name": "Compound Pendulum",
+      "url": "https://vibration2-nitk.vlabs.ac.in/exp/compound-pendulum/",
+      "extractedTitle": "Double Pendulum",
+      "summary": "To understand the response characteristics of the double pendulum, by varying the paramenters such as mass, length and angle of the pendulum.",
+      "downloadedAt": "2026-12-12T07:26:24.322Z"
+    }
+  ]
+}

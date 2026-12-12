@@ -9,6 +9,7 @@
     "setup": "node scripts/setup-offline.js",
     "sync:iitb": "node scripts/scrape-iitb-catalog.js",
     "crawl:iitb": "node scripts/browser-crawl-iitb.js --headless",
+    "download:labs": "node scripts/download-all-vlabs-pages.js",
     "build:firebase": "node scripts/build-firebase.js",
     "import:zprn": "node scripts/import-zprn.js",
     "test": "node --test tests/*.test.js",

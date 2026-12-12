@@ -1,0 +1,63 @@
+{
+  "labId": "civil-environmental-engineering-lab-i",
+  "name": "Environmental Engineering Lab I",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-environmental-engineering-lab-i__1",
+      "name": "Determination of TS,TDS and TSS in water",
+      "url": "https://ee1-nitk.vlabs.ac.in/exp/determination-of-ts/",
+      "extractedTitle": "Determination of TS, TDS and TSS in Water",
+      "summary": "Determination of TS, TDS and TSS in Water To determine Total Solids (TS), Total Dissolved Solids (TDS), Total Suspended Solids (TSS), Volatile Suspended Solids (VSS) and Fixed Suspended Solids (FSS) in the given water sample.",
+      "downloadedAt": "2026-12-12T07:26:24.993Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-i__2",
+      "name": "Determination of Alkalinity in water",
+      "url": "https://ee1-nitk.vlabs.ac.in/exp/determination-of-alkalinity/",
+      "extractedTitle": "Determination of Alkalinity in Water",
+      "summary": "Determination of Alkalinity in Water To determine acid neutralizing capacity of given water sample.",
+      "downloadedAt": "2026-12-12T07:26:24.993Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-i__3",
+      "name": "Determination of Hardness in water",
+      "url": "https://ee1-nitk.vlabs.ac.in/exp/determination-of-hardness/",
+      "extractedTitle": "Determination of Hardness in Water",
+      "summary": "Determination of Hardness in Water To determine the amount of Total Hardness present in a given water sample by EDTA Titration method.",
+      "downloadedAt": "2026-12-12T07:26:25.012Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-i__4",
+      "name": "Determination of Chloride in water",
+      "url": "https://ee1-nitk.vlabs.ac.in/exp/determination-of-chloride/",
+      "extractedTitle": "Determination of Chloride in Water",
+      "summary": "Determination of Chloride in Water To determine Chloride Ion Concentration in a water sample by Mohr's method.",
+      "downloadedAt": "2026-12-12T07:26:25.012Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-i__5",
+      "name": "Determination of Total Iron in water",
+      "url": "https://ee1-nitk.vlabs.ac.in/exp/determination-of-total-iron/",
+      "extractedTitle": "Determination of Total Iron in Water",
+      "summary": "Determination of Total Iron in Water To determine concentration of Total Iron content in water sample by Spectrophotometric method.",
+      "downloadedAt": "2026-12-12T07:26:25.013Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-i__6",
+      "name": "Determination of pH",
+      "url": "https://ee1-nitk.vlabs.ac.in/exp/determination-of-ph/",
+      "extractedTitle": "Determination of pH",
+      "summary": "To determine the pH value of given solutions using pH meter.",
+      "downloadedAt": "2026-12-12T07:26:25.050Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-i__7",
+      "name": "Determination of Biological Oxygen Demand",
+      "url": "https://ee1-nitk.vlabs.ac.in/exp/determination-of-biological-oxygen/",
+      "extractedTitle": "Determination of Biological Oxygen Demand",
+      "summary": "Determination of Biological Oxygen Demand To find the Biological Oxygen Demand exerted by the given sample of waste water.",
+      "downloadedAt": "2026-12-12T07:26:25.051Z"
+    }
+  ]
+}

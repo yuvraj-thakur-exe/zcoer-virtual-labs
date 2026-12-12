@@ -1,0 +1,79 @@
+{
+  "labId": "cse-python-programming-lab",
+  "name": "Python Programming Lab",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "cse-python-programming-lab__1",
+      "name": "Arithmetic Operations",
+      "url": "https://python-iitk.vlabs.ac.in/exp/arithmetic-operations/",
+      "extractedTitle": "Arithmetic Operations",
+      "summary": "In this experiment the Student will be able to understand the basics of Arithmetic Operations used in Python programming Language with the help of a iterative simulator.",
+      "downloadedAt": "2026-12-12T07:26:17.236Z"
+    },
+    {
+      "id": "cse-python-programming-lab__2",
+      "name": "Built-in Functions",
+      "url": "https://python-iitk.vlabs.ac.in/exp/built-in-functions/",
+      "extractedTitle": "Built-in Functions",
+      "summary": "In this experiment the Student will be able to understand the basics of functions used in Python programming language with the help of a iterative simulator.",
+      "downloadedAt": "2026-12-12T07:26:17.744Z"
+    },
+    {
+      "id": "cse-python-programming-lab__3",
+      "name": "Loops",
+      "url": "https://python-iitk.vlabs.ac.in/exp/loops/",
+      "extractedTitle": "Loops",
+      "summary": "In this experiment the Student will be able to understand the flow of controls and types of loops used in Python programming language with the help of a iterative simulator.",
+      "downloadedAt": "2026-12-12T07:26:19.022Z"
+    },
+    {
+      "id": "cse-python-programming-lab__4",
+      "name": "Data Types",
+      "url": "https://python-iitk.vlabs.ac.in/exp/data-types/",
+      "extractedTitle": "Data Types",
+      "summary": "In this experiment, user will learn about the various array types in Python programming language. To implement those data types in programs.",
+      "downloadedAt": "2026-12-12T07:26:17.252Z"
+    },
+    {
+      "id": "cse-python-programming-lab__5",
+      "name": "Strings",
+      "url": "https://python-iitk.vlabs.ac.in/exp/strings/",
+      "extractedTitle": "String",
+      "summary": "In this experiment, user will learn - The concepts of string in Python programming language. To implement the operations that can be performed in a string.",
+      "downloadedAt": "2026-12-12T07:26:17.255Z"
+    },
+    {
+      "id": "cse-python-programming-lab__6",
+      "name": "Classes and Objects",
+      "url": "https://python-iitk.vlabs.ac.in/exp/classes-and-objects/",
+      "extractedTitle": "Classes And Objects",
+      "summary": "In this experiment Student will learn the concept of class and object",
+      "downloadedAt": "2026-12-12T07:26:18.025Z"
+    },
+    {
+      "id": "cse-python-programming-lab__7",
+      "name": "Built-in Modules",
+      "url": "https://python-iitk.vlabs.ac.in/exp/built-in-modules/",
+      "extractedTitle": "Modules in Python",
+      "summary": "In this experiment you will perform specific functions.",
+      "downloadedAt": "2026-12-12T07:26:17.764Z"
+    },
+    {
+      "id": "cse-python-programming-lab__8",
+      "name": "Constructors and Inheritance",
+      "url": "https://python-iitk.vlabs.ac.in/exp/constructors-and-inheritance/",
+      "extractedTitle": "Constructor and Inheritance",
+      "summary": "In this experiment, user will learn the concepts of Constructor and Inheritance in Python programming language. To implement those concepts in solving a simple problem in the simulator.",
+      "downloadedAt": "2026-12-12T07:26:17.285Z"
+    },
+    {
+      "id": "cse-python-programming-lab__9",
+      "name": "File Operators",
+      "url": "https://python-iitk.vlabs.ac.in/exp/file-operators/",
+      "extractedTitle": "File Operation",
+      "summary": "In this experiment user will understand file operations.",
+      "downloadedAt": "2026-12-12T07:26:17.257Z"
+    }
+  ]
+}

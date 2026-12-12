@@ -1,0 +1,63 @@
+{
+  "labId": "phys-laser-optics-virtual-lab",
+  "name": "Laser Optics Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-laser-optics-virtual-lab__1",
+      "name": "Michelson's Interferometer- Refractive Index of Glass Plate",
+      "url": "https://lo-amrt.vlabs.ac.in/exp/michelsons-interferometer-refractive/",
+      "extractedTitle": "Michelson's Interferometer- Refractive index of glass plate",
+      "summary": "Michelson's Interferometer- Refractive index of glass plate To determine the refractive index of a thin glass plate.",
+      "downloadedAt": "2026-12-12T07:26:43.012Z"
+    },
+    {
+      "id": "phys-laser-optics-virtual-lab__2",
+      "name": "Newton's Rings-Refractive index of liquid",
+      "url": "https://lo-amrt.vlabs.ac.in/exp/newtons-rings-refractive-liquid/",
+      "extractedTitle": "Newton's Rings-Refractive index of liquid",
+      "summary": "Newton's Rings-Refractive index of liquid To revise the concept of interference of light waves in general and thin-film interference in particular. To set up and observe Newton’s rings. Find the refractive index of given liquid.",
+      "downloadedAt": "2026-12-12T07:26:43.013Z"
+    },
+    {
+      "id": "phys-laser-optics-virtual-lab__3",
+      "name": "Michelson's Interferometer- Wavelength of laser beam",
+      "url": "https://lo-amrt.vlabs.ac.in/exp/michelsons-interferometer-wavelength/",
+      "extractedTitle": "Michelson's Interferometer- Wavelength of laser beam",
+      "summary": "Michelson's Interferometer- Wavelength of laser beam To determine the wavelength of a laser using the Michelson interferometer.",
+      "downloadedAt": "2026-12-12T07:26:43.272Z"
+    },
+    {
+      "id": "phys-laser-optics-virtual-lab__4",
+      "name": "Laser beam divergence and spot size",
+      "url": "https://lo-amrt.vlabs.ac.in/exp/laser-beam-divergence/",
+      "extractedTitle": "Laser beam divergence and spot size",
+      "summary": "Laser beam divergence and spot size To calculate the beam divergence and spot size of the given laser beam",
+      "downloadedAt": "2026-12-12T07:26:43.024Z"
+    },
+    {
+      "id": "phys-laser-optics-virtual-lab__5",
+      "name": "Newton's Rings-Wavelength of light",
+      "url": "https://lo-amrt.vlabs.ac.in/exp/newtons-rings-wavelength-light/",
+      "extractedTitle": "Newton's Rings-Wavelength of light",
+      "summary": "Newton's Rings-Wavelength of light To revise the concept of interference of light waves in general and thin-film interference in particular. To set up and observe Newton's rings. To determine the wavelength of the given source",
+      "downloadedAt": "2026-12-12T07:26:43.034Z"
+    },
+    {
+      "id": "phys-laser-optics-virtual-lab__6",
+      "name": "Brewster's Angle determination",
+      "url": "https://lo-amrt.vlabs.ac.in/exp/brewsters-angle-determination/",
+      "extractedTitle": "Brewsters Angle determination",
+      "summary": "To verify the Brewster's law and to find the Brewster's angle.",
+      "downloadedAt": "2026-12-12T07:26:43.035Z"
+    },
+    {
+      "id": "phys-laser-optics-virtual-lab__7",
+      "name": "Numerical Aperture of Optical Fiber",
+      "url": "https://lo-amrt.vlabs.ac.in/exp/numerical-aperture-optical-fiber/",
+      "extractedTitle": "Numerical Aperture of Optical Fiber",
+      "summary": "Numerical Aperture of Optical Fiber To find the numerical aperture of a given optic fibre and hence to find its acceptance angle.",
+      "downloadedAt": "2026-12-12T07:26:43.046Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "ece-modern-coding-theory-virtual-lab-new",
+  "name": "Modern Coding Theory Virtual Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__1",
+      "name": "Review of Block Codes",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/block-codes-review/",
+      "extractedTitle": "Review of Block Codes",
+      "summary": "The aim of this experiment is to introduce the basic ideas about linear block codes. The purpose of linear block codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the fundamental objects and parameters associated with binary linear block codes, such as generator matrix of the code, parity-check matrix, the dimension and rate of the code, and its minimum distance.",
+      "downloadedAt": "2026-12-12T07:26:14.239Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__2",
+      "name": "Binary-Input Discrete Memoryless Channels",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/binary-input-channels/",
+      "extractedTitle": "Binary-input Memoryless Channels",
+      "summary": "Binary-input Memoryless Channels This experiment will enable the user to understand the above aspects of these channels. The user is expected to know basics of probability distributions (such as Bernoulli, Binomial, and Gaussian distributions) and the notion of conditional probability, to execute this experiment. The user should ideally read the theory part of this experiment first, before attempting the questions.",
+      "downloadedAt": "2026-12-12T07:26:14.009Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__3",
+      "name": "Maximum Likelihood (ML) Decoding of Codes on Binary Input Channels",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/ml-decoding-binary-channels/",
+      "extractedTitle": "Maximum Likelihood Decoding of Linear Codes on Binary-Input Memoryless Channels",
+      "summary": "Maximum Likelihood Decoding of Linear Codes on Binary-Input Memoryless Channels In this experiment, the user is expected to learn about the process of maximum likelihood (ML) decoding of codes on various channels. The theory part explains the technical details. The experiments then enable the user to understand how likelihoods of the codewords in the code are to be calculated, and how the decoder declares that codeword which has the largest likelihood as the estimate. Further, the user also can understand that the ML decoder can make erroneous decisions, when the errors in the received vector are far too severe.",
+      "downloadedAt": "2026-12-12T07:26:14.013Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__4",
+      "name": "LDPC Codes Introduction",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/ldpc-codes-introduction/",
+      "extractedTitle": "LDPC Codes: Introduction",
+      "summary": "In this experiment, the user will learn about the basics of low density parity check codes. Specifically the definition of the codes, their basic properties and construction, regular and irregular LDPC codes, and the Tanner graph representation, are the topics for this experiment.",
+      "downloadedAt": "2026-12-12T07:26:14.251Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__5",
+      "name": "Message Passing Decoding of LDPC Codes on Erasure Channel",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/ldpc-erasure-decoding/",
+      "extractedTitle": "Message Passing Decoding of LDPC Codes on Erasure Channel",
+      "summary": "Message Passing Decoding of LDPC Codes on Erasure Channel The aim of this experiment is to provide the user with an understanding of the working of the peeling decoder for decoding an LDPC code used on an erasure channel.",
+      "downloadedAt": "2026-12-12T07:26:14.033Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__6",
+      "name": "Message Passing Decoding of LDPC Codes on Other Channels",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/ldpc-other-channels-decoding/",
+      "extractedTitle": "Message Passing Decoding of LDPC Codes on Other Channels",
+      "summary": "Message Passing Decoding of LDPC Codes on Other Channels The goal of this experiment is to impart a working understanding of the message-passing (belief propagation) algorithm for decoding of linear codes on discrete memoryless channels (DMC). The user is supposed to have a good understanding of linear block, discrete memoryless channels, and the notion of Maximum aposterior probability decoding from previous experiments. The decoding of block codes on erasure channels via the peeling decoder from the previous experiment also provides an important perspective, as it is a special case of the general decoder presented here, for any DMC.",
+      "downloadedAt": "2026-12-12T07:26:14.262Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__7",
+      "name": "Reed-Muller Codes: A Polynomial View of Encoding",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/reed-muller-polynomial-encoding/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Reed-Muller Codes - Polynomial View of Encoding The aim of this experiment is to introduce the idea of polynomial-encoding of Reed-Muller Codes. The purpose of Reed-Muller codes, in the context of this present virtual lab on Modern Coding Theory, is for forward error-correction in communication systems. We present the properties of the code such as the blocklength, dimension and rate of the code. The goal of the experiment is to help the user understand how encoding of Reed-muller codes work in a simple way . The user is expected to know basic idea about modulo-2 operations which occur on the binary field F 2 \\mathbb{F}_2 F 2 ​ , and the basi",
+      "downloadedAt": "2026-12-12T07:26:14.050Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__8",
+      "name": "Reed-Muller Codes: Generator and Parity Check Matrices, Minimum Distance",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/reed-muller-parity-matrices/",
+      "extractedTitle": "Reed-Muller Codes : Generator and Parity Check Matrices and the Minimum Distance",
+      "summary": "Reed-Muller Codes : Generator and Parity Check Matrices and the Minimum Distance The aim of this experiment is to illustrate a standard construction of the generator matrix of the R M ( r , m ) RM(r,m) RM ( r , m ) code, as well as its parity check matrix. The user can read the theory part first, and then approach the experiment. The theory parts conveys the main ideas with many constructive examples.",
+      "downloadedAt": "2026-12-12T07:26:14.296Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__9",
+      "name": "Majority Logic Decoding of Reed-Muller Codes",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/majority-logic-reed-muller/",
+      "extractedTitle": "Majority Logic Decoding of Reed-Muller Codes",
+      "summary": "Majority Logic Decoding of Reed-Muller Codes The aim of the experiment is to make the user appreciate the nuances of majority logic decoding of Reed-Muller codes. Majority logic decoding of a R M ( r , m ) RM(r,m) RM ( r , m ) code ensures the correction of upto errors numbering upto half-the-minimum distance, i.e., upto d m i n − 1 2 = 2 m − r − 1 2 \\frac{d_{min}-1}{2}=\\frac{2^{m-r}-1}{2} 2 d min ​ − 1 ​ = 2 2 m − r − 1 ​ bit-flip errors.",
+      "downloadedAt": "2026-12-12T07:26:14.034Z"
+    },
+    {
+      "id": "ece-modern-coding-theory-virtual-lab-new__10",
+      "name": "ML Decoding of First-Order Reed-Muller Codes",
+      "url": "https://mct-iiith.vlabs.ac.in/exp/ml-first-order-reed-muller/",
+      "extractedTitle": "ML Decoding of First-Order Reed-Muller Codes",
+      "summary": "ML Decoding of First-Order Reed-Muller Codes This experiment aims to make the user understand fast Maximum Likelihood decoding of RM(1,m) codes using the Hadamard Transform computation.",
+      "downloadedAt": "2026-12-12T07:26:14.035Z"
+    }
+  ]
+}

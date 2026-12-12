@@ -1,0 +1,87 @@
+{
+  "labId": "bio-techniques-in-virology-virtual-lab-new",
+  "name": "Techniques in Virology Virtual Lab (New)",
+  "pic": "IIT Guwahati",
+  "experiments": [
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__1",
+      "name": "Isolation of the virus from the sample",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/isolation-virus/",
+      "extractedTitle": "Isolation of the Virus from the Sample",
+      "summary": "Isolation of the Virus from the Sample Isolation of the virus from the sample",
+      "downloadedAt": "2026-12-12T07:26:38.310Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__2",
+      "name": "Viral RNA/DNA Extraction and Quantification",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/rna-dna-extraction/",
+      "extractedTitle": "Viral RNA/DNA Extraction and Quantification",
+      "summary": "Viral RNA/DNA Extraction and Quantification",
+      "downloadedAt": "2026-12-12T07:26:38.567Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__3",
+      "name": "Quantification of virus by Real-Time PCR (qPCR)",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/qunatification-virus-pcr/",
+      "extractedTitle": "Quantification of Virus by Real-Time PCR (qPCR)",
+      "summary": "Quantification of Virus by Real-Time PCR (qPCR) To estimate the viral load in a given sample by using Real-Time Polymerase Chain Reaction (Real-Time PCR or qPCR).",
+      "downloadedAt": "2026-12-12T07:26:38.309Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__4",
+      "name": "Plaque assay for the quantification of the virus",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/plaque-assay/",
+      "extractedTitle": "Plaque assay for the quantification of the virus",
+      "summary": "Plaque assay for the quantification of the virus To quantify the number of infectious viral particles in a given sample by determining the viral titre expressed as Plaque Forming Units per milliliter (PFU/mL)",
+      "downloadedAt": "2026-12-12T07:26:38.310Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__5",
+      "name": "Quantification of virus by TCID₅₀ assay",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/tcid-assay/",
+      "extractedTitle": "Quantification of virus by TCID₅₀ assay",
+      "summary": "Quantification of virus by TCID₅₀ assay To quantify infectious viral titre by TCID₅₀ assay",
+      "downloadedAt": "2026-12-12T07:26:38.319Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__6",
+      "name": "Hemagglutination (HA) assay",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/hemagglutination-assay/",
+      "extractedTitle": "Detection and Quantification of Virus by Haemagglutination (HA) Assay",
+      "summary": "Detection and Quantification of Virus by Haemagglutination (HA) Assay To detect and quantify the presence of haemagglutinating virus (Newcastle disease virus, NDV) by the haemagglutination assay.",
+      "downloadedAt": "2026-12-12T07:26:38.331Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__7",
+      "name": "Hemagglutination Inhibition Test (HI)",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/hemagglutination-inhibition/",
+      "extractedTitle": "Hemagglutination Inhibition (HI) Assay",
+      "summary": "Hemagglutination Inhibition (HI) Assay To detect and quantify antibodies that inhibit virus using hemagglutination inhibition (HI) assay",
+      "downloadedAt": "2026-12-12T07:26:38.329Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__8",
+      "name": "Virus Growth Curve",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/virus-growth-curve/",
+      "extractedTitle": "Virus Growth Curve (One-Step Growth Curve)",
+      "summary": "Virus Growth Curve (One-Step Growth Curve) To study the replication pattern of a virus by constructing a one-step growth curve and to determine the different phases of viral growth, including the eclipse period, latent period, and burst size, using a suitable host system.",
+      "downloadedAt": "2026-12-12T07:26:38.331Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__9",
+      "name": "Western Blot analysis for the detection of viral proteins",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/western-blot/",
+      "extractedTitle": "Western Blot analysis for the detection of viral proteins",
+      "summary": "Western Blot analysis for the detection of viral proteins To detect and quantify viral proteins using Western Blot technique",
+      "downloadedAt": "2026-12-12T07:26:38.338Z"
+    },
+    {
+      "id": "bio-techniques-in-virology-virtual-lab-new__10",
+      "name": "Viral neutralization assay",
+      "url": "https://tiv-iitg.vlabs.ac.in/exp/viral-neutralization-assay/",
+      "extractedTitle": "Viral Neutralization Assay",
+      "summary": "The aim of this experiment is to evaluate the presence and effectiveness of virus-specific neutralizing antibodies in a given serum sample by assessing their ability to inhibit viral infection in susceptible cell cultures.",
+      "downloadedAt": "2026-12-12T07:26:38.350Z"
+    }
+  ]
+}

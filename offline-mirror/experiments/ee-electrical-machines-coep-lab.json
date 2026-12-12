@@ -1,0 +1,71 @@
+{
+  "labId": "ee-electrical-machines-coep-lab",
+  "name": "Electrical Machines (COEP) Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-electrical-machines-coep-lab__1",
+      "name": "Load Test On Separately Excited DC Motor",
+      "url": "https://em-coep.vlabs.ac.in/exp/load-test-dc-motor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Load Test On Seperately Excited DC Motor",
+      "downloadedAt": "2026-12-12T07:26:18.719Z"
+    },
+    {
+      "id": "ee-electrical-machines-coep-lab__2",
+      "name": "Speed Control of Separately Excited DC Motor",
+      "url": "https://em-coep.vlabs.ac.in/exp/speed-control-dc-motor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Speed Control of Seperately Excited DC Motor",
+      "downloadedAt": "2026-12-12T07:26:18.220Z"
+    },
+    {
+      "id": "ee-electrical-machines-coep-lab__3",
+      "name": "No Load Test on Three Phase Induction Motor",
+      "url": "https://em-coep.vlabs.ac.in/exp/no-load-test-induction-motor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "No load test on three phase induction motor",
+      "downloadedAt": "2026-12-12T07:26:18.464Z"
+    },
+    {
+      "id": "ee-electrical-machines-coep-lab__4",
+      "name": "Blocked Rotor Test on Three Phase Induction Motor",
+      "url": "https://em-coep.vlabs.ac.in/exp/blocked-rotor-test-induction-motor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Blocked rotor test on three phase induction motor",
+      "downloadedAt": "2026-12-12T07:26:18.705Z"
+    },
+    {
+      "id": "ee-electrical-machines-coep-lab__5",
+      "name": "Open Circuit Test on Three Phase Alternator",
+      "url": "https://em-coep.vlabs.ac.in/exp/open-circuit-phase-alternator/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Open Circuit Test on Three Phase Alternator",
+      "downloadedAt": "2026-12-12T07:26:18.724Z"
+    },
+    {
+      "id": "ee-electrical-machines-coep-lab__6",
+      "name": "Short Circuit Test on Three Phase Alternator",
+      "url": "https://em-coep.vlabs.ac.in/exp/short-circuit-phase-alternator/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Short Circuit Test on Three Phase Alternator",
+      "downloadedAt": "2026-12-12T07:26:18.463Z"
+    },
+    {
+      "id": "ee-electrical-machines-coep-lab__7",
+      "name": "Load Test on Three Phase Alternator",
+      "url": "https://em-coep.vlabs.ac.in/exp/load-test-phase-alternator/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Load Test on Three Phase Alternator",
+      "downloadedAt": "2026-12-12T07:26:18.263Z"
+    },
+    {
+      "id": "ee-electrical-machines-coep-lab__8",
+      "name": "V and Inverted V curves of Synchronous Motor",
+      "url": "https://em-coep.vlabs.ac.in/exp/synchronous-motor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "V and Inverted V curves of Synchronous Motor",
+      "downloadedAt": "2026-12-12T07:26:18.236Z"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "labId": "ece-digital-electronics-lab-i",
+  "name": "Digital Electronics Lab-I",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ece-digital-electronics-lab-i__1",
+      "name": "Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates",
+      "url": "https://de-iitr.vlabs.ac.in/exp/truth-table-gates/",
+      "extractedTitle": "Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates.",
+      "summary": "Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates.",
+      "downloadedAt": "2026-12-12T07:26:12.661Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__2",
+      "name": "Construction of half and full adder using XOR and NAND gates and verification of its operation",
+      "url": "https://de-iitr.vlabs.ac.in/exp/half-full-adder/",
+      "extractedTitle": "Construction of half/ full adder using XOR and NAND gates and verification of its operation",
+      "summary": "Construction of half/ full adder using XOR and NAND gates and verification of its operation",
+      "downloadedAt": "2026-12-12T07:26:12.661Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__3",
+      "name": "To Study and Verify Half and Full Subtractor",
+      "url": "https://de-iitr.vlabs.ac.in/exp/half-full-subtractor/",
+      "extractedTitle": "To Study & Verify Half and Full Subtractor",
+      "summary": "To Study & Verify Half and Full Subtractor",
+      "downloadedAt": "2026-12-12T07:26:13.422Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__4",
+      "name": "Realization of logic functions with the help of Universal Gates (NAND, NOR)",
+      "url": "https://de-iitr.vlabs.ac.in/exp/realization-of-logic-functions/",
+      "extractedTitle": "Realization of logic functions with the help of universal gates NAND and NOR Gate",
+      "summary": "Realization of logic functions with the help of universal gates NAND and NOR Gate",
+      "downloadedAt": "2026-12-12T07:26:12.922Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__5",
+      "name": "Construction of a NOR gate latch and verification of its operation",
+      "url": "https://de-iitr.vlabs.ac.in/exp/nor-gate-latch/",
+      "extractedTitle": "Construction of NOR gate latch and verification of its operation",
+      "summary": "Construction of NOR gate latch and verification of its operation",
+      "downloadedAt": "2026-12-12T07:26:14.454Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__6",
+      "name": "Verify the truth table of RS, JK, T and D flip-flops using NAND and NOR gates",
+      "url": "https://de-iitr.vlabs.ac.in/exp/truth-tables-flip-flops/",
+      "extractedTitle": "Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates",
+      "summary": "Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates",
+      "downloadedAt": "2026-12-12T07:26:12.673Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__7",
+      "name": "Design and Verify the 4-Bit Serial In - Parallel Out Shift Registers",
+      "url": "https://de-iitr.vlabs.ac.in/exp/4bit-sipo-shift-register/",
+      "extractedTitle": "Design and Verify the 4-Bit Serial In - Parallel Out Shift Registers.",
+      "summary": "Design and Verify the 4-Bit Serial In - Parallel Out Shift Registers.",
+      "downloadedAt": "2026-12-12T07:26:12.664Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__8",
+      "name": "Implementation and verification of decoder or de-multiplexer and encoder using logic gates",
+      "url": "https://de-iitr.vlabs.ac.in/exp/decoder-demultiplexer-encoder/",
+      "extractedTitle": "Implementation and verification of decoder/de-multiplexer and encoder using logic gates.",
+      "summary": "Implementation and verification of decoder/de-multiplexer and encoder using logic gates.",
+      "downloadedAt": "2026-12-12T07:26:12.672Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__9",
+      "name": "Implementation of 4x1 multiplexer and 1x4 demultiplexer using logic gates",
+      "url": "https://de-iitr.vlabs.ac.in/exp/multiplexer-demultiplexer/",
+      "extractedTitle": "Implementation of 4x1 multiplexer and 1x4 demultiplexer using logic gates.",
+      "summary": "Implementation of 4x1 multiplexer and 1x4 demultiplexer using logic gates.",
+      "downloadedAt": "2026-12-12T07:26:12.683Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__10",
+      "name": "Design and verify the 4- Bit Synchronous or Asynchronous Counter using JK Flip Flop",
+      "url": "https://de-iitr.vlabs.ac.in/exp/4bit-synchronous-asynchronous-counter/",
+      "extractedTitle": "Design and verify the 4- Bit Synchronous/ Asynchronous Counter using JK flip flop",
+      "summary": "Design and verify the 4- Bit Synchronous/ Asynchronous Counter using JK flip flop",
+      "downloadedAt": "2026-12-12T07:26:12.675Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__11",
+      "name": "Verify Binary to Gray and Gray to Binary conversion using NAND gates only",
+      "url": "https://de-iitr.vlabs.ac.in/exp/binary-conversion/",
+      "extractedTitle": "Verify Binary to Gray and Gray to Binary conversion using NAND gates only.",
+      "summary": "Verify Binary to Gray and Gray to Binary conversion using NAND gates only.",
+      "downloadedAt": "2026-12-12T07:26:12.684Z"
+    },
+    {
+      "id": "ece-digital-electronics-lab-i__12",
+      "name": "Verify the truth table of one bit and two bit comparator using logic gates",
+      "url": "https://de-iitr.vlabs.ac.in/exp/comparator-using-logic-gates/",
+      "extractedTitle": "Verify the truth table of one bit and two bit comparator using logic gates.",
+      "summary": "Verify the truth table of one bit and two bit comparator using logic gates.",
+      "downloadedAt": "2026-12-12T07:26:12.725Z"
+    }
+  ]
+}

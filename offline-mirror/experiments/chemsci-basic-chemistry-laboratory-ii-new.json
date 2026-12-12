@@ -1,0 +1,87 @@
+{
+  "labId": "chemsci-basic-chemistry-laboratory-ii-new",
+  "name": "Basic Chemistry Laboratory II (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__1",
+      "name": "Rutherford scattering experiment",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/rutherford-scattering-experiment/",
+      "extractedTitle": "To simulate Rutherford backscattering experiment and find the size of nuclei from scattering probability",
+      "summary": "To simulate Rutherford backscattering experiment and find the size of nuclei from scattering probability",
+      "downloadedAt": "2026-12-12T07:26:45.028Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__2",
+      "name": "Determination of Planck constant",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/planck-constant/",
+      "extractedTitle": "Determination of Planck constant",
+      "summary": "Determination of Planck constant To determine the value of Planck's constant",
+      "downloadedAt": "2026-12-12T07:26:45.026Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__3",
+      "name": "Electronic spectra of conjugated dye and test of free electron model",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/free-electron-model/",
+      "extractedTitle": "Electronic spectra of conjugated dye and test of free electron model",
+      "summary": "Electronic spectra of conjugated dye and test of free electron model To study Electronic spectra of conjugated dye and to test free electron model",
+      "downloadedAt": "2026-12-12T07:26:45.251Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__4",
+      "name": "Determination of wavelength of light by diffraction method",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/diffraction-method/",
+      "extractedTitle": "Determination of wavelength of light by diffraction method",
+      "summary": "Determination of wavelength of light by diffraction method To determine wavelength of light by diffraction method",
+      "downloadedAt": "2026-12-12T07:26:45.034Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__5",
+      "name": "Scattering experiment to understand why sky is blue",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/scattering-experiment/",
+      "extractedTitle": "Scattering experiment to understand why sky is blue",
+      "summary": "Scattering experiment to understand why sky is blue To estimate that the scattering light intensity is inversely proportional to the fourth power of the wavelength of the incident light.",
+      "downloadedAt": "2026-12-12T07:26:45.043Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__6",
+      "name": "Estimation of entropy and free energy change of a reaction",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/estimation-of-entropy/",
+      "extractedTitle": "Estimation of entropy and free energy change of a reaction",
+      "summary": "Estimation of entropy and free energy change of a reaction To estimate the entropy and free energy change of a reaction",
+      "downloadedAt": "2026-12-12T07:26:45.049Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__7",
+      "name": "Determine the pI of a glycine using potentiometric method",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/potentiometric-method/",
+      "extractedTitle": "Determine the pI of a glycine using potentiometric method",
+      "summary": "Determine the pI of a glycine using potentiometric method To Determine the pI of Glycine Using the Potentiometric Method",
+      "downloadedAt": "2026-12-12T07:26:45.296Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__8",
+      "name": "Conductometric Titration of HCI vs NaOH",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/conductometric-titration/",
+      "extractedTitle": "Conductometric titration of HCl vs NaOH",
+      "summary": "Conductometric titration of HCl vs NaOH Students will understand how to measure conductance and how to follow a reaction using conductometry.",
+      "downloadedAt": "2026-12-12T07:26:45.066Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__9",
+      "name": "Synthesis of Aspirin",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/synthesis-of-aspirin/",
+      "extractedTitle": "Synthesis of Aspirin",
+      "summary": "To study the process of synthesis of aspirin.",
+      "downloadedAt": "2026-12-12T07:26:45.046Z"
+    },
+    {
+      "id": "chemsci-basic-chemistry-laboratory-ii-new__10",
+      "name": "Synthesis of fluorescein and its spectroscopy",
+      "url": "https://bc2-iitk.vlabs.ac.in/exp/synthesis-of-fluorescein/",
+      "extractedTitle": "Synthesis of fluorescein and its spectroscopy",
+      "summary": "Synthesis of fluorescein and its spectroscopy To synthesize fluorescein and study its spectroscopy",
+      "downloadedAt": "2026-12-12T07:26:45.048Z"
+    }
+  ]
+}

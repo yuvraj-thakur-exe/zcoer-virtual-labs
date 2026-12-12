@@ -1,0 +1,87 @@
+{
+  "labId": "cse-object-oriented-programming-virtual-lab-ii-new",
+  "name": "Object Oriented Programming Virtual Lab II (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__1",
+      "name": "Analyze the problem to identify the objects, classes and its attributes",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/objects-classes-attributes/",
+      "extractedTitle": "Analyze the problem to identify the objects, classes and its attributes.",
+      "summary": "Analyze the problem to identify the objects, classes and its attributes. This experiment helps the students to perform object-oriented analysis for the given scenario using use case document and object domain model. The students have to identify the objects, its internals, and the relationship among them for a given real world scenario",
+      "downloadedAt": "2026-12-12T07:26:17.052Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__2",
+      "name": "Design the time sequence model from use case depicting the interaction of the objects",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/sequence-model/",
+      "extractedTitle": "Design the time sequence model from use case depicting the interaction of the objects.",
+      "summary": "Design the time sequence model from use case depicting the interaction of the objects. This experiment helps the students to design the time sequence model for the given scenario using Unified Modelling Language (UML) from use case document. The students must identify how the objects are exchanging sequence of messages that are required to carry out the functionalities of the given scenario.",
+      "downloadedAt": "2026-12-12T07:26:17.312Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__3",
+      "name": "Class Diagram using UML",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/uml-class-diagram/",
+      "extractedTitle": "Class Diagram using UML",
+      "summary": "This experiment helps the students to design a class diagram for the given scenario using UML from the Object domain model and the time sequence diagram.",
+      "downloadedAt": "2026-12-12T07:26:17.054Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__4",
+      "name": "Implement concrete class model using C++ / Java",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/concrete-class-model/",
+      "extractedTitle": "Implement concrete class model using C++ /Java",
+      "summary": "Implement concrete class model using C++ /Java This experiment helps the students to implement basic class structure and object creation of the given scenario for a single concrete class diagram in Java from the class diagram.",
+      "downloadedAt": "2026-12-12T07:26:17.075Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__5",
+      "name": "Implement association relationship between classes using C++ / Java",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/association-relationship/",
+      "extractedTitle": "Implement association relationship between classes using C++/Java",
+      "summary": "Implement association relationship between classes using C++/Java This experiment helps the students to implement aggregation and composition relationship of objects for the release vehicle use case in Java from the class diagram.",
+      "downloadedAt": "2026-12-12T07:26:17.343Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__6",
+      "name": "Implementing Inheritance Relationship",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/inheritance-relationship/",
+      "extractedTitle": "Implementing Inheritance Relationship",
+      "summary": "Implementing Inheritance Relationship To implement inheritance relationship between classes in Java from the class diagram",
+      "downloadedAt": "2026-12-12T07:26:17.850Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__7",
+      "name": "Understand subtype polymorphism in C++ / Java",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/subtype-polymorphism/",
+      "extractedTitle": "Understand subtype polymorphism in C++/Java",
+      "summary": "Understand subtype polymorphism in C++/Java This experiment helps the students to implement subtype polymorphism relationship for the release vehicle use case in Java.",
+      "downloadedAt": "2026-12-12T07:26:17.335Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__8",
+      "name": "To implement standard patterns of object creation",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/standard-patterns-object-creation/",
+      "extractedTitle": "To implement standard patterns of object creation",
+      "summary": "To implement standard patterns of object creation This experiment helps the students to implement standard patterns in Java.",
+      "downloadedAt": "2026-12-12T07:26:17.101Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__9",
+      "name": "Structural and Behavioural Patterns",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/structural-behavioral-patterns/",
+      "extractedTitle": "Structural and Behavioural Patterns",
+      "summary": "Structural and Behavioural Patterns This experiment helps the students to implement structural and behavioural patterns of object creation for the release vehicle use case in Java.",
+      "downloadedAt": "2026-12-12T07:26:17.077Z"
+    },
+    {
+      "id": "cse-object-oriented-programming-virtual-lab-ii-new__10",
+      "name": "Exception Handling and Parameterized Polymorphism",
+      "url": "https://oop-amrt.vlabs.ac.in/exp/parameterized-polymorphism/",
+      "extractedTitle": "Exception Handling and Parameterized Polymorphism",
+      "summary": "Exception Handling and Parameterized Polymorphism This experiment helps the students to implement exception handling and generic methods in the release vehicle use case in Java.",
+      "downloadedAt": "2026-12-12T07:26:17.355Z"
+    }
+  ]
+}

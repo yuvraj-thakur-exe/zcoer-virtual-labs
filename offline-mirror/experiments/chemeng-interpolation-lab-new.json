@@ -1,0 +1,79 @@
+{
+  "labId": "chemeng-interpolation-lab-new",
+  "name": "Interpolation Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-interpolation-lab-new__1",
+      "name": "Lagrange's Interpolation",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/lagrange-interpolation/",
+      "extractedTitle": "Interpolation: Lagrange's Interpolation",
+      "summary": "Interpolation: Lagrange's Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.941Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__2",
+      "name": "Newton Interpolation Forward",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-forward/",
+      "extractedTitle": "Interpolation - Newton's Forward Interpolation",
+      "summary": "Interpolation - Newton's Forward Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.920Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__3",
+      "name": "Newton Interpolation Backward",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-backward/",
+      "extractedTitle": "Interpolation - Newton's Backward Interpolation",
+      "summary": "Interpolation - Newton's Backward Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.931Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__4",
+      "name": "Newton Interpolation Divided Difference",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-divided-difference/",
+      "extractedTitle": "Interpolation - Newton's Divided Difference Interpolation",
+      "summary": "Interpolation - Newton's Divided Difference Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.939Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__5",
+      "name": "Hermite Spline Interpolation (Cubic)",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/hermite-spline-interpolation-cubic/",
+      "extractedTitle": "Interpolation: Hermite Cubic Spline Interpolation",
+      "summary": "Interpolation: Hermite Cubic Spline Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.943Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__6",
+      "name": "Cubic Spline Interpolation",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/cubic-spline-interpolation/",
+      "extractedTitle": "Interpolation: Cubic Spline Interpolation",
+      "summary": "Interpolation: Cubic Spline Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.946Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__7",
+      "name": "Beta-Splines (Cubic)",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/beta-splines-cubic/",
+      "extractedTitle": "Interpolation: β-Spline Interpolation",
+      "summary": "Interpolation: β-Spline Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.990Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__8",
+      "name": "Inverse Interpolation",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/inverse-interpolation/",
+      "extractedTitle": "Interpolation: Inverse Interpolation",
+      "summary": "Interpolation: Inverse Interpolation",
+      "downloadedAt": "2026-12-12T07:26:28.968Z"
+    },
+    {
+      "id": "chemeng-interpolation-lab-new__9",
+      "name": "Cubic Bezier Interpolation",
+      "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/cubic-bezier-interpolation/",
+      "extractedTitle": "Interpolation: Cubic Bezier Interpolation",
+      "summary": "Interpolation: Cubic Bezier Interpolation To study Cubic Bezier Interpolation",
+      "downloadedAt": "2026-12-12T07:26:29.455Z"
+    }
+  ]
+}

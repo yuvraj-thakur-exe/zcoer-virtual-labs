@@ -1,0 +1,71 @@
+{
+  "labId": "ee-microwave-engineering-lab-new",
+  "name": "Microwave Engineering Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ee-microwave-engineering-lab-new__1",
+      "name": "Familiarization with the Microwave Laboratory Apparatus",
+      "url": "https://me-iitr.vlabs.ac.in/exp/microwave-laboratory-apparatus/",
+      "extractedTitle": "Familiarization with the Microwave Laboratory Equipment.",
+      "summary": "Familiarization with the Microwave Laboratory Equipment.",
+      "downloadedAt": "2026-12-12T07:26:18.683Z"
+    },
+    {
+      "id": "ee-microwave-engineering-lab-new__2",
+      "name": "To Study the Characteristics of Reflex Klystron",
+      "url": "https://me-iitr.vlabs.ac.in/exp/reflex-klystron/",
+      "extractedTitle": "Characteristics of Reflex Klystron.",
+      "summary": "Characteristics of Reflex Klystron.",
+      "downloadedAt": "2026-12-12T07:26:18.770Z"
+    },
+    {
+      "id": "ee-microwave-engineering-lab-new__3",
+      "name": "To Plot the V-I Characteristics of Gunn Diode",
+      "url": "https://me-iitr.vlabs.ac.in/exp/gunn-diode/",
+      "extractedTitle": "V-I Characteristics of Gunn Diode.",
+      "summary": "V-I Characteristics of Gunn Diode.",
+      "downloadedAt": "2026-12-12T07:26:19.010Z"
+    },
+    {
+      "id": "ee-microwave-engineering-lab-new__4",
+      "name": "To Study the Basic Properties of E-plane Tee, H-plane Tee and Magic Tee",
+      "url": "https://me-iitr.vlabs.ac.in/exp/plane-tee-magic-tee/",
+      "extractedTitle": "To Study the Basic Properties of E-plane Tee, H-plane Tee and Magic Tee.",
+      "summary": "To Study the Basic Properties of E-plane Tee, H-plane Tee and Magic Tee.",
+      "downloadedAt": "2026-12-12T07:26:19.481Z"
+    },
+    {
+      "id": "ee-microwave-engineering-lab-new__5",
+      "name": "To Measure the Scattering Parameters of Circulator",
+      "url": "https://me-iitr.vlabs.ac.in/exp/parameters-circulator/",
+      "extractedTitle": "To Measure the Scattering Parameters of Circulator.",
+      "summary": "To Measure the Scattering Parameters of Circulator.",
+      "downloadedAt": "2026-12-12T07:26:18.979Z"
+    },
+    {
+      "id": "ee-microwave-engineering-lab-new__6",
+      "name": "To study the characteristics of multi-hole directional coupler by measuring the following parameters: coupling factor and directivity of coupler",
+      "url": "https://me-iitr.vlabs.ac.in/exp/directional-coupler-measuring/",
+      "extractedTitle": "Directional Coupler Characteristics.",
+      "summary": "Directional Coupler Characteristics.",
+      "downloadedAt": "2026-12-12T07:26:20.516Z"
+    },
+    {
+      "id": "ee-microwave-engineering-lab-new__7",
+      "name": "To Study the Properties of Magic Tee and Determining the Scattering Parameters of Magic Tee",
+      "url": "https://me-iitr.vlabs.ac.in/exp/scattering-magic-tee/",
+      "extractedTitle": "To Study the Properties of Magic Tee and Determining the Scattering Parameters of Magic Tee.",
+      "summary": "To Study the Properties of Magic Tee and Determining the Scattering Parameters of Magic Tee.",
+      "downloadedAt": "2026-12-12T07:26:18.731Z"
+    },
+    {
+      "id": "ee-microwave-engineering-lab-new__8",
+      "name": "To plot the Radiation pattern and Determining Gain of a Pyramidal Horn Antenna",
+      "url": "https://me-iitr.vlabs.ac.in/exp/pyramidal-horn-antenna/",
+      "extractedTitle": "To Plot the Radiation Pattern and Determining Gain of a Pyramidal Horn Antenna.",
+      "summary": "To Plot the Radiation Pattern and Determining Gain of a Pyramidal Horn Antenna.",
+      "downloadedAt": "2026-12-12T07:26:18.734Z"
+    }
+  ]
+}

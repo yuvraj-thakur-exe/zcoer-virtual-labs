@@ -1,0 +1,47 @@
+{
+  "labId": "ee-mechatronics-system-design-lab-new",
+  "name": "Mechatronics System Design Lab (New)",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-mechatronics-system-design-lab-new__1",
+      "name": "I/O Programming - Interfacing of LED and Switch",
+      "url": "https://msd-coep.vlabs.ac.in/exp/io-programming-led-switch/",
+      "extractedTitle": "I/O Programming -- Interfacing of LED and Switch",
+      "summary": "I/O Programming -- Interfacing of LED and Switch I/O Programming - Interfacing of LED and Switch Explore the functionality of GPIO (General Purpose Input Output) pins for digital input and output operations. Demonstrate the use of the Arduino Uno microcontroller to control an LED using a push button . Learn how to write a simple program to control the LED based on the state of the push button.",
+      "downloadedAt": "2026-12-12T07:26:18.630Z"
+    },
+    {
+      "id": "ee-mechatronics-system-design-lab-new__2",
+      "name": "I/O Programming - Interfacing of Proximity switches and Relays",
+      "url": "https://msd-coep.vlabs.ac.in/exp/io-programming-proximity-switches-relays/",
+      "extractedTitle": "I/O Programming -Interfacing of Proximity switches and Relays",
+      "summary": "I/O Programming -Interfacing of Proximity switches and Relays Interface a proximity sensor (Inductive or Capacitive) with an Arduino Uno to detect the presence of an object and use that signal to control a 12 V DC motor through a 5 V relay. Understand the working principles of Inductive and Capacitive proximity sensors. Learn to interface an NPN proximity sensor with an Arduino Uno using a pull-up resistor. Understand the function of an NPN transistor as a relay driver and the importance of a flyback diode. Learn to connect and control a high-power DC motor using a low-power Arduino via a relay. Program the Arduino to read sensor input and re",
+      "downloadedAt": "2026-12-12T07:26:18.628Z"
+    },
+    {
+      "id": "ee-mechatronics-system-design-lab-new__3",
+      "name": "Interfacing of IR Sensors and proximity sensors",
+      "url": "https://msd-coep.vlabs.ac.in/exp/interfacing-ir-proximity-sensors/",
+      "extractedTitle": "Interface an IR sensor with an Arduino Uno Board",
+      "summary": "Interface an IR sensor with an Arduino Uno Board To interface an IR sensor with an Arduino Uno to detect the presence of an object at a specific distance. This signal will be used to control a 12V DC motor and an LED through a 5V relay, while displaying the measured distance and status on an LCD. Understand the working principles of an Analog IR sensor. Learn to interface an analog sensor with an Arduino Uno. Understand the role of an IR Emitter and an IR Receiver. Learn to control a high-power DC motor and an LED using a low-power Arduino via a relay. Program the Arduino to read sensor input and respond by controlling the output devices acco",
+      "downloadedAt": "2026-12-12T07:26:18.865Z"
+    },
+    {
+      "id": "ee-mechatronics-system-design-lab-new__4",
+      "name": "Interfacing of Analog Sensors",
+      "url": "https://msd-coep.vlabs.ac.in/exp/interfacing-analog-sensors/",
+      "extractedTitle": "Interfacing of Analog Sensors",
+      "summary": "To interface an LM35 temperature sensor with an Arduino Uno to detect a specific temperature and use that signal to control a 12V DC motor and an LED through a 5V relay. The project also includes an LCD display to show the live temperature and device status. Understand the working principles of the LM35 temperature sensor. Learn to interface an Analog sensor with an Arduino Uno. Learn to control an LED using an NPN transistor. Learn to connect and control a high-power DC motor using a low-power Arduino via a relay. Program the Arduino to read sensor input and respond by controlling the DC motor and LED accordingly.",
+      "downloadedAt": "2026-12-12T07:26:18.670Z"
+    },
+    {
+      "id": "ee-mechatronics-system-design-lab-new__5",
+      "name": "Interfacing of Encoders",
+      "url": "https://msd-coep.vlabs.ac.in/exp/interfacing-encoders/",
+      "extractedTitle": "Interfacing of Encoders",
+      "summary": "To interface an incremental encoder with an Arduino Uno to measure the speed (RPM)of a DC motor . Understand the working of an incremental rotary encoder Interface the encoder with Arduino UNO using digital input pins Learn to use an interrupt-driven approach in Arduino to count encoder pulses accurately and efficiently. Program the Arduino to measure the encoder pulses to display the motor RPM based on counted pulses.",
+      "downloadedAt": "2026-12-12T07:26:19.412Z"
+    }
+  ]
+}

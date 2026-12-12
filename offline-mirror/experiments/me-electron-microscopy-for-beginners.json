@@ -1,0 +1,87 @@
+{
+  "labId": "me-electron-microscopy-for-beginners",
+  "name": "Electron Microscopy for Beginners",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "me-electron-microscopy-for-beginners__1",
+      "name": "Basics of Scanning Electron Microscopy: Secondary Electron and BSE imaging mode",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/sem-basics/",
+      "extractedTitle": "Basics of Scanning Electron Microscopy: Secondary Electron and BSE imaging mode",
+      "summary": "Basics of Scanning Electron Microscopy: Secondary Electron and BSE imaging mode Learning Basics of Scanning Electron Microscopy: Secondary Electron and BSE imaging mode. Student will be able to - (i) learn the basic requirements for operating of SEM and understand the importance of Vacuum, filament, and high voltage. (ii) learn how to perform secondary electron (SE) imaging (iii) learn how to perform back-scattered electron (BSE) imaging",
+      "downloadedAt": "2026-12-12T07:26:21.669Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__2",
+      "name": "Feature Size measurement: Porosity, Grain, and Reinforcement",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/feature-size-measurement/",
+      "extractedTitle": "Feature Size measurement: Porosity, Grain, and Reinforcement",
+      "summary": "Feature Size measurement: Porosity, Grain, and Reinforcement (i) Identify the features (i.e. porosity, grain and reinforcement) (ii) Calculate the feature/grain size (iii) Calculate the content of the phase",
+      "downloadedAt": "2026-12-12T07:26:21.416Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__3",
+      "name": "Effect of Beam voltage on conducting and insulating samples",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/beam-voltage/",
+      "extractedTitle": "Effect of Beam voltage on conducting and insulating samples",
+      "summary": "Effect of Beam voltage on conducting and insulating samples Effect of Beam voltage on conducting and insulating samples Student will be able to learn the effect of : (i) Operating voltage on imaging (ii) Beam voltage on conducting and non-conducting samples",
+      "downloadedAt": "2026-12-12T07:26:21.387Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__4",
+      "name": "Elemental mapping: Spot, Line and Area Analysis",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/elemental-mapping/",
+      "extractedTitle": "Elemental mapping: Spot, Line and Area Analysis",
+      "summary": "Elemental mapping: Spot, Line and Area Analysis Student will be able to learn the Elemental analysis using various modes in energy dispersive spectroscopy Students will collect: (i) the spectrum using spot mode (ii) the spectrum using line analysis across the boundary (iii) the map for selected elements",
+      "downloadedAt": "2026-12-12T07:26:21.653Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__5",
+      "name": "Basic operations of Transmission Electron Microscope (Imaging and Diffraction Pattern)",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/transmission-electron-microscope/",
+      "extractedTitle": "Basic operations of Transmission Electron Microscope (Imaging and Diffraction Pattern)",
+      "summary": "Basic operations of Transmission Electron Microscope (Imaging and Diffraction Pattern) Basic operations of Transmission Electron Microscope (Imaging and Diffraction Pattern) Student will be able to: (i) Learn the requirements of TEM - understand the importance of Vacuum, high voltage, filament etc. (ii) Learn how to perform bright field imaging (iii) Learn how to obtain selected area diffraction",
+      "downloadedAt": "2026-12-12T07:26:21.399Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__6",
+      "name": "Bright Field Imaging and Dark Field Imaging",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/field-imaging/",
+      "extractedTitle": "Bright Field Imaging and Dark Field Imaging",
+      "summary": "Bright Field Imaging and Dark Field Imaging Bright Field Imaging and Dark Field Imaging Student will be able to learn how to perform: (i) bright field imaging, and (ii) dark field imaging",
+      "downloadedAt": "2026-12-12T07:26:21.417Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__7",
+      "name": "Electron Diffraction for various materials",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/electron-diffraction/",
+      "extractedTitle": "Electron Diffraction for various materials",
+      "summary": "Electron Diffraction for various materials To understand electron diffraction for various materials Student will be able to learn the electron diffraction from : i)single crystal ii)powder or polycrystalline sample iii)amorphous material",
+      "downloadedAt": "2026-12-12T07:26:21.430Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__8",
+      "name": "Indexing of Diffraction Patterns (Ring Pattern & Spot Pattern)",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/diffraction-patterns/",
+      "extractedTitle": "Indexing of Diffraction Patterns (Ring Pattern & Spot Pattern)",
+      "summary": "Indexing of Diffraction Patterns (Ring Pattern & Spot Pattern) Indexing of Diffraction Patterns (Ring Pattern & Spot Pattern) Student will be able to: (i) index the ring pattern (ii) index spot pattern",
+      "downloadedAt": "2026-12-12T07:26:21.430Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__9",
+      "name": "Sample Preparation for TEM analysis (Bulk metal, Powder sample, Brittle material)",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/tem-analysis/",
+      "extractedTitle": "Sample Preparation for TEM analysis (Bulk metal, Powder sample, Brittle material)",
+      "summary": "Sample Preparation for TEM analysis (Bulk metal, Powder sample, Brittle material) (i) prepare powder material for TEM analysis (ii) prepare bulk metallic material for TEM analysis (iii) prepare brittle material for TEM analysis",
+      "downloadedAt": "2026-12-12T07:26:21.472Z"
+    },
+    {
+      "id": "me-electron-microscopy-for-beginners__10",
+      "name": "Cross-sectional Sample Preparation",
+      "url": "https://emb-iitk.vlabs.ac.in/exp/cross-sectional-sample/",
+      "extractedTitle": "Cross-sectional Sample Preparation",
+      "summary": "Cross-sectional Sample Preparation Cross-sectional Sample Preparation Student will be able to prepare the cross-sectional TEM sample",
+      "downloadedAt": "2026-12-12T07:26:21.439Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "bio-microbiology-virtual-lab-ii",
+  "name": "Microbiology Virtual Lab II",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-microbiology-virtual-lab-ii__1",
+      "name": "Voges-Proskauer Test",
+      "url": "https://mvii-au.vlabs.ac.in/exp/voges-proskauer-test/",
+      "extractedTitle": "Voges-Proskauer Test",
+      "summary": "To differentiate among the enteric organisms such as Escherichia coli, Enterobacter aerogenes and Klebsiella pneumoniae.",
+      "downloadedAt": "2026-12-12T07:26:37.068Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__2",
+      "name": "Triple Sugar Iron Agar",
+      "url": "https://mvii-au.vlabs.ac.in/exp/triple-sugar-iron-agar/",
+      "extractedTitle": "Triple Sugar Iron Agar",
+      "summary": "To differentiate among members of the Enterobacteriaceae. To distinguish between the gram-negative enteric bacilli from other groups of intestinal bacilli based on carbohydrate fermentation and the production of hydrogen sulfide.",
+      "downloadedAt": "2026-12-12T07:26:37.328Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__3",
+      "name": "Urease Test",
+      "url": "https://mvii-au.vlabs.ac.in/exp/urease-test/",
+      "extractedTitle": "Urease Test",
+      "summary": "To determine the ability of microorganisms to degrade urea by means of the enzyme urease.",
+      "downloadedAt": "2026-12-12T07:26:37.103Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__4",
+      "name": "Litmus Milk Test",
+      "url": "https://mvii-au.vlabs.ac.in/exp/litmus-milk-test/",
+      "extractedTitle": "Litmus Milk Test",
+      "summary": "To differentiate among microorganisms that enzymatically transforms different milk substrates into varied metabolic end products.",
+      "downloadedAt": "2026-12-12T07:26:36.878Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__5",
+      "name": "Slide Culture Technique for Fungi",
+      "url": "https://mvii-au.vlabs.ac.in/exp/slide-culture-technique/",
+      "extractedTitle": "Slide Culture Technique for Fungi",
+      "summary": "Slide Culture Technique for Fungi To become familiar with mycological culture techniques. To visualize and identify the structural components of fungi.",
+      "downloadedAt": "2026-12-12T07:26:36.901Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__6",
+      "name": "Bacteriophage Plaque Assay for Phage Titer",
+      "url": "https://mvii-au.vlabs.ac.in/exp/bacteriophage-plaque-assay/",
+      "extractedTitle": "Bacteriophage Plaque Assay for Phage Titer",
+      "summary": "Bacteriophage Plaque Assay for Phage Titer To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell. To determine the concentration of phage particles in a suspension.",
+      "downloadedAt": "2026-12-12T07:26:36.890Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__7",
+      "name": "Isolation and Identification of Auxotrophic and Drug Resistant Mutants",
+      "url": "https://mvii-au.vlabs.ac.in/exp/drug-resistant-mutants/",
+      "extractedTitle": "Isolation and Identification of Auxotrophic and Drug Resistant Mutants",
+      "summary": "Isolation and Identification of Auxotrophic and Drug Resistant Mutants To determine the ability of microorganisms to produce mutants. To become familiar with gradient plate method for isolating antibiotic resistant mutants. To perform replica plating procedure for isolating and identifying Auxotrophic mutants.",
+      "downloadedAt": "2026-12-12T07:26:36.901Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__8",
+      "name": "Isolation and Identification of Two Bacterial Unknowns",
+      "url": "https://mvii-au.vlabs.ac.in/exp/two-bacterial-unknowns/",
+      "extractedTitle": "Isolation and Identification of Two Bacterial Unknowns",
+      "summary": "Isolation and Identification of Two Bacterial Unknowns To identify the bacterial unknowns in a mixed culture by morphological and biochemical methods.",
+      "downloadedAt": "2026-12-12T07:26:36.925Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__9",
+      "name": "Routes of Viral Inoculation in Embryonated Eggs",
+      "url": "https://mvii-au.vlabs.ac.in/exp/embryonated-eggs/",
+      "extractedTitle": "Routes of Viral Inoculation in Embryonated Eggs",
+      "summary": "Routes of Viral Inoculation in Embryonated Eggs To study the different routes of viral inoculation in the embryonated eggs.",
+      "downloadedAt": "2026-12-12T07:26:36.927Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-ii__10",
+      "name": "16S Ribosomal RNA Sequencing",
+      "url": "https://mvii-au.vlabs.ac.in/exp/ribosomal-rna-sequencing/",
+      "extractedTitle": "16S Ribosomal RNA Sequencing",
+      "summary": "To study the techniques involved in the sequencing of a gene. To learn the importance of 16S ribosomal RNA in the identification of bacteria.",
+      "downloadedAt": "2026-12-12T07:26:36.938Z"
+    }
+  ]
+}

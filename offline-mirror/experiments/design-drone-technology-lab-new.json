@@ -1,0 +1,87 @@
+{
+  "labId": "design-drone-technology-lab-new",
+  "name": "Drone Technology Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "design-drone-technology-lab-new__1",
+      "name": "Assembling of Electrical Components of Drone",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/assembling-electrical-components/",
+      "extractedTitle": "Assembling of Electrical Components of Drone",
+      "summary": "Assembling of Electrical Components of Drone",
+      "downloadedAt": "2026-12-12T07:26:46.751Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__2",
+      "name": "Assembling of Software Based Components of Drone",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/assembling-software-based-components/",
+      "extractedTitle": "Assembling of Software-Based Components of a Drone",
+      "summary": "Assembling of Software-Based Components of a Drone",
+      "downloadedAt": "2026-12-12T07:26:47.001Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__3",
+      "name": "Drone’s Software Download, Installation and Calibration",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/software-download-installation-calibration/",
+      "extractedTitle": "Drone’s Software Download, Installation and Calibration",
+      "summary": "Drone’s Software Download, Installation and Calibration",
+      "downloadedAt": "2026-12-12T07:26:46.529Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__4",
+      "name": "Drone’s Take-off, Flight and Landing Basics",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/drones-take-off-flight-landing-basics/",
+      "extractedTitle": "Drone’s Take-off, Flight and Landing Basics",
+      "summary": "Drone’s Take-off, Flight and Landing Basics",
+      "downloadedAt": "2026-12-12T07:26:46.773Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__5",
+      "name": "Operation of Agricultural Drone",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/operation-agricultural-drone/",
+      "extractedTitle": "Operation of Agricultural Drone",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:46.581Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__6",
+      "name": "Drone Repairing and Maintenance - I",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/drone-repairing-and-maintenance-i/",
+      "extractedTitle": "Drone repairing and maintenance - I",
+      "summary": "Drone repairing and maintenance - I To identify and troubleshoot battery and Power Management Unit (PMU) issues in drones by inspecting physical components, checking electrical connections, and performing necessary repairs to ensure proper functionality.",
+      "downloadedAt": "2026-12-12T07:26:46.542Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__7",
+      "name": "Drone Repairing and Maintenance - II",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/drone-repairing-and-maintenance-ii/",
+      "extractedTitle": "Drone repairing and maintenance - II",
+      "summary": "Drone repairing and maintenance - II The aim of this experiment is to troubleshoot and repair motor and ESC (Electronic Speed Controller) issues in drones. This involves diagnosing issues such as non-spinning motors, checking electrical connections, detecting physical damage, and replacing faulty components.",
+      "downloadedAt": "2026-12-12T07:26:47.034Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__8",
+      "name": "Operation of Camera Drone",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/operation-of-camera-drone/",
+      "extractedTitle": "Operation of Camera Drone",
+      "summary": "To study and perform the operation of a camera drone using DJI Phantom 4 Pro , including setup, activation, flight control, and video capturing.",
+      "downloadedAt": "2026-12-12T07:26:46.542Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__9",
+      "name": "Drone Repairing and Maintenance - III",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/operation-of-delivery-drone/",
+      "extractedTitle": "Drone repairing and maintenance - III",
+      "summary": "Drone repairing and maintenance - III To understand and troubleshoot issues related to the Naza flight controller and receiver in drones, including checking connections with the ESC and PMU, identifying physical damage, and using LED indicators for diagnosis.",
+      "downloadedAt": "2026-12-12T07:26:46.550Z"
+    },
+    {
+      "id": "design-drone-technology-lab-new__10",
+      "name": "Land Survey using Drone",
+      "url": "https://drone-iitd.vlabs.ac.in/exp/operation-of-mapping-drone/",
+      "extractedTitle": "Land Survey using Drone",
+      "summary": "The aim of this experiment is to conduct a land survey using GNSS (Global Navigation Satellite System) base and rover units along with a drone. The objective is to gather accurate geospatial data for mapping, topographic surveys, and creating digital elevation models (DEMs) for analysis and planning purposes.",
+      "downloadedAt": "2026-12-12T07:26:46.563Z"
+    }
+  ]
+}

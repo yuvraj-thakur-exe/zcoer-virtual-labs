@@ -1,0 +1,87 @@
+{
+  "labId": "ece-digital-electronic-circuits-lab",
+  "name": "Digital Electronic Circuits Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ece-digital-electronic-circuits-lab__1",
+      "name": "Analysis of Functions of BCD-TO-7-segment Decoder / Driver and Operation of 7-segment LED Display",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/7-segment-led-display/",
+      "extractedTitle": "Analysis of Functions of BCD-TO-7-segment Decoder / Driver and Operation of 7-segment LED Display",
+      "summary": "Analysis of Functions of BCD-TO-7-segment Decoder / Driver and Operation of 7-segment LED Display The principal objective of this experiment is to fully understand the functions of a BCD-to-7-segment decoder (IC 7447) and use it to control the operations of a common-anode 7-segment LED display.",
+      "downloadedAt": "2026-12-12T07:26:12.569Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__2",
+      "name": "Characterization of Digital Logic Families",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/digital-logic-families/",
+      "extractedTitle": "Characterization of Digital Logic Families",
+      "summary": "Characterization of Digital Logic Families How to characterize different logic families How to analyze logic operations of different logic families",
+      "downloadedAt": "2026-12-12T07:26:13.077Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__3",
+      "name": "Analysis and Synthesis of Boolean Expressions using Basic Logic Gates",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/basic-logic-gates/",
+      "extractedTitle": "Analysis and Synthesis of Boolean Expressions using Basic Logic Gates",
+      "summary": "Analysis and Synthesis of Boolean Expressions using Basic Logic Gates The principal objective of this experiment is to fully understand the function and use of logic gates such as 7400(quad 2-input NAND gates),7402(quad 2-input NOR gates),7404(Hex inverter) 7408(quad 2-input AND gates) and 7432(quad 2-input OR gates).",
+      "downloadedAt": "2026-12-12T07:26:12.832Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__4",
+      "name": "Analysis and Synthesis of Logic Functions using Multiplexers",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/functions-using-multiplexers/",
+      "extractedTitle": "Analysis and Synthesis of Logic Functions using Multiplexers",
+      "summary": "Analysis and Synthesis of Logic Functions using Multiplexers The principal objective of this experiment(Part 1) is to fully understand the functionality of a Dual 4 line to 1 line Multiplexer(IC 74153) and to show the multiplex function of 74153 in terms of select lines. Note that each of the on-chip multiplexers act independently from the other, while sharing the same select lines The principal objective of this experiment(Part 2) is to fully understand the functionality of a Quad 2 line to 1 line Multiplexer(IC 74157) and to show the multiplex function of 74157 in terms of select line. Note that each of the on-chip multiplexers act independ",
+      "downloadedAt": "2026-12-12T07:26:12.848Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__5",
+      "name": "Analysis and Synthesis of Logic Functions using Decoders",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/functions-using-decoders/",
+      "extractedTitle": "Analysis and Synthesis of Logic Functions using Decoders",
+      "summary": "Analysis and Synthesis of Logic Functions using Decoders The objective of Part 1 of the experiment is to fully understand the functionality of active low 3 line to 8 line Decoder using 74138 IC and to show how according to select inputs and three enable inputs the active low outputs(Y0 toY7) will be enabled or disabled. The objective of Part 2 of the experiment is to understand the functionality of an active 4-to-16 active low decoder implemented by cascading two 74138 ICs.",
+      "downloadedAt": "2026-12-12T07:26:12.600Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__6",
+      "name": "Analysis and Synthesis of Boolean Relations using Digital Comparators",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/digital-comparators/",
+      "extractedTitle": "Analysis and Synthesis of Boolean Relations using Digital Comparators",
+      "summary": "Analysis and Synthesis of Boolean Relations using Digital Comparators The objective of Part 1 of the experiment is to fully understand the functionality of 4 bit magnitude comparator using 7485 IC and to show how the comparator output changes according to input combinations of two 4 bit binary numbers. The objective of Part 2 of the experiment is to understand the functionality of 8bit magnitude comparator by cascading two four bit magnitude comparator.",
+      "downloadedAt": "2026-12-12T07:26:13.351Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__7",
+      "name": "Analysis and Synthesis of Arithmetic Expressions using Adders / Subtractors",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/arithmetic-expressions/",
+      "extractedTitle": "Analysis and Synthesis of Arithmetic Expressions using Adders/Subtractors",
+      "summary": "Analysis and Synthesis of Arithmetic Expressions using Adders/Subtractors The objective of part 1 of the experiment is to fully understand the functionality of 4 bit binary full adder. The objective of part 2 of the experiment is to fully understand the functionality of 8 bit full adder by carcading to 7483 chips(two 4 bit full adder). The objective of part 3 of the experiment is to fully understand the functiponality and implementation of 4 bit adder/subtractor.",
+      "downloadedAt": "2026-12-12T07:26:12.618Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__8",
+      "name": "Analysis and Synthesis of Sequential Circuits using Basic Flip-Flops",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/sequential-circuits/",
+      "extractedTitle": "Analysis and Synthesis of Sequential Circuits using Basic Flip Flops",
+      "summary": "Analysis and Synthesis of Sequential Circuits using Basic Flip Flops The objective of part 1 of the experiment is to fully understand the functionality of S-R Flip-Flop. The objective of part 2 of the experiment is to fully understand the functionality of J-K Flip-Flop. The objective of part 3 of the experiment is to fully understand the functionality of D Flip-Flop. The objective of part 4 of the experiment is to verify the functionality of i bit full adder(Combinational Circuit) using D Flip-Flop.",
+      "downloadedAt": "2026-12-12T07:26:12.600Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__9",
+      "name": "Analysis and Synthesis of Multi-bit Sequential Circuits using Shift Registers",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/multi-bit-sequential-circuits/",
+      "extractedTitle": "Analysis and Synthesis of Multi-bit Sequential Circuits using Shift Registers",
+      "summary": "Analysis and Synthesis of Multi-bit Sequential Circuits using Shift Registers The objective of the experiment is to fully understand the functionality of 4-bit Shift Register using SN54/74LS95B which has two separate clock inputs, one for shifting operation and other is for parallel loading operation. These two operations are controlled by a mode control input.",
+      "downloadedAt": "2026-12-12T07:26:12.619Z"
+    },
+    {
+      "id": "ece-digital-electronic-circuits-lab__10",
+      "name": "Design of Arithmetic Logic Unit (ALU)",
+      "url": "https://dec-iitkgp.vlabs.ac.in/exp/arithmetic-logic-unit/",
+      "extractedTitle": "Design of Arithmetic Logic Unit",
+      "summary": "The objective of the experiment is to fully understand the functionality of 4-bit Arithmetic Logic Units using 74181 which has 4 select inputs and one mode control input.Depending on the mode control input Arithmetic Logic Units perform either logical operation or arithmetic operation.",
+      "downloadedAt": "2026-12-12T07:26:12.623Z"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "labId": "chemeng-pde-numerical-methods",
+  "name": "PDE (Numerical Methods)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-pde-numerical-methods__1",
+      "name": "Finite Difference Solving Boundary Value Problems",
+      "url": "https://labs.vlabsdev.in/exp/d1-l15-e1/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.274Z"
+    },
+    {
+      "id": "chemeng-pde-numerical-methods__2",
+      "name": "Parabolic Equation-Explicit Method",
+      "url": "https://labs.vlabsdev.in/exp/d1-l15-e2/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.370Z"
+    },
+    {
+      "id": "chemeng-pde-numerical-methods__3",
+      "name": "Hyperbolic Equation",
+      "url": "https://labs.vlabsdev.in/exp/d1-l15-e3/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.316Z"
+    },
+    {
+      "id": "chemeng-pde-numerical-methods__4",
+      "name": "Elliptical Equation-Laplace Equation",
+      "url": "https://labs.vlabsdev.in/exp/d1-l15-e4/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.328Z"
+    },
+    {
+      "id": "chemeng-pde-numerical-methods__5",
+      "name": "Elliptical Equation-Possion Equation",
+      "url": "https://labs.vlabsdev.in/exp/d1-l15-e5/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.320Z"
+    },
+    {
+      "id": "chemeng-pde-numerical-methods__6",
+      "name": "Elliptical Equation-Laplace Equation With One End Insulated",
+      "url": "https://labs.vlabsdev.in/exp/d1-l15-e6/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.329Z"
+    },
+    {
+      "id": "chemeng-pde-numerical-methods__7",
+      "name": "Parabolic Equation-Implicit Method (Crank-Nicholson Method)",
+      "url": "https://labs.vlabsdev.in/exp/d1-l15-e7/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.353Z"
+    }
+  ]
+}

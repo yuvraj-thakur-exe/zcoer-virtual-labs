@@ -1,0 +1,71 @@
+{
+  "labId": "cse-internet-of-things-iot-virtual-lab-new",
+  "name": "Internet of Things (IoT) Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__1",
+      "name": "Introduction to Raspberry PI",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/introduction-raspberry-pi/",
+      "extractedTitle": "Introduction to Raspberry Pi",
+      "summary": "The aim of this experiment is to gain an understanding of the Raspberry Pi , including its features, capabilities, and applications. Raspberry Pi is a versatile device that allows users to learn about programming, electronics, and computer systems . Media centers : Turn your Raspberry Pi into a smart media hub using software like Kodi or Plex. IoT systems : Connect sensors and devices to collect and share data over the internet. Robotics : Control motors and sensors to build intelligent robots for various tasks. Web servers : Host simple websites or web apps using lightweight server software. Network monitoring : Monitor traffic, block ads (e",
+      "downloadedAt": "2026-12-12T07:26:17.322Z"
+    },
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__2",
+      "name": "Raspberry Pi LED Blink Program",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/interface-led-pi/",
+      "extractedTitle": "Interfacing an LED with Raspberry Pi",
+      "summary": "Interfacing an LED with Raspberry Pi The objective of this experiment is to interface an LED with a Raspberry Pi and develop a Python program that controls the LED's state. Specifically, the program will turn the LED ON for a duration of 1 second, followed by turning it OFF for 2 seconds, repeating this cycle indefinitely. This task will help in understanding the basic functionality of the General Purpose Input/Output (GPIO) pins on the Raspberry Pi and how to control external hardware via programming. This experiment demonstrates the core concepts of interfacing with GPIO pins and controlling external devices. The skills learned here are app",
+      "downloadedAt": "2026-12-12T07:26:16.868Z"
+    },
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__3",
+      "name": "Raspberry Pi Push Button LED Blink Program",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/interface-push-sensor-pi/",
+      "extractedTitle": "Raspberry Pi Push Button LED Blink Program",
+      "summary": "Raspberry Pi Push Button LED Blink Program To interface a push button with a Raspberry Pi and develop a Python program to control an LED based on the button’s state. The LED turns ON when the button is pressed. Security Systems – Trigger alarms or indicators based on sensor activation. Prototyping – Build IoT or robotics prototypes with button-based controls. Education – Teach basic electronics and programming interaction.",
+      "downloadedAt": "2026-12-12T07:26:17.102Z"
+    },
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__4",
+      "name": "DHT11 sensor with Raspberry Pi Program",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/dht11-sensor-pi/",
+      "extractedTitle": "DHT11 sensor with Raspberry Pi Program",
+      "summary": "DHT11 sensor with Raspberry Pi Program The objective of this experiment is to interface a DHT11 sensor with a Raspberry Pi and develop a Python program to read and display real-time temperature and humidity data. This experiment highlights the process of sensor integration with the Raspberry Pi using its GPIO (General-Purpose Input/Output) pins , demonstrating how embedded systems can interact with the physical environment. The integration of the DHT11 sensor with a Raspberry Pi has numerous real-world applications, including: Collects temperature and humidity data to create a local weather station . Can be combined with cloud storage to log ",
+      "downloadedAt": "2026-12-12T07:26:16.581Z"
+    },
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__5",
+      "name": "Raspberry Pi Ultrasonic Sensor Interface Program",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/ultrasonic-sensor-pi/",
+      "extractedTitle": "To interface an Ultrasonic sensor with Raspberry Pi",
+      "summary": "To interface an Ultrasonic sensor with Raspberry Pi The objective of this experiment is to interface an ultrasonic sensor (HC-SR04) with a Raspberry Pi and develop a Python program to measure distances with high accuracy. The experiment demonstrates how to utilize the Raspberry Pi’s General-Purpose Input/Output (GPIO) pins for real-time distance sensing using ultrasonic waves. Ultrasonic distance measurement has diverse real-world applications due to its non-contact nature, high accuracy, and reliability. Some key applications include: 1. Robotics and Autonomous Navigation Used in obstacle detection and avoidance in robotic vehicles. Helps au",
+      "downloadedAt": "2026-12-12T07:26:16.836Z"
+    },
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__6",
+      "name": "Raspberry Pi Motor Control with Relay",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/motor-relay-pi/",
+      "extractedTitle": "Raspberry Pi Motor Control with Relay",
+      "summary": "Raspberry Pi Motor Control with Relay The aim of this experiment is to interface a DC motor with a Raspberry Pi using a relay module, enabling control of the motor’s operation through the General-Purpose Input/Output (GPIO) pins of the Raspberry Pi. This setup demonstrates the capability of the Raspberry Pi to control high-power electrical components indirectly through relays, using Python-based programming logic. The experiment also explores the safe switching of AC/DC loads using a low-power microcontroller. Industrial Automation: Activating machines or conveyor belts based on sensor inputs or time schedules. Smart Agriculture: Automating i",
+      "downloadedAt": "2026-12-12T07:26:16.587Z"
+    },
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__7",
+      "name": "Raspberry Pi Bluetooth Data Transfer to Smartphone",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/bluetooth-module-pi/",
+      "extractedTitle": "Raspberry Pi Bluetooth Data Transfer to Smartphone",
+      "summary": "Raspberry Pi Bluetooth Data Transfer to Smartphone The primary objective of this experiment is to establish wireless communication between a Raspberry Pi and a smartphone using Bluetooth technology. This involves interfacing a Bluetooth module (such as HC-05/HC-06 or using the built-in Bluetooth of Raspberry Pi) with the Raspberry Pi, configuring the necessary software and hardware settings, and implementing a program in Python to enable data transmission. The experiment demonstrates the capability of the Raspberry Pi to function as a Bluetooth server or client, thereby facilitating the exchange of data with other Bluetooth-enabled devices, p",
+      "downloadedAt": "2026-12-12T07:26:16.630Z"
+    },
+    {
+      "id": "cse-internet-of-things-iot-virtual-lab-new__8",
+      "name": "Raspberry Pi Pico-LED Blink Program Via Bluetooth and Smartphone",
+      "url": "https://iot-amrt.vlabs.ac.in/exp/bluetooth-led-control-pi/",
+      "extractedTitle": "Raspberry Pi Pico-LED Blink Program Via Bluetooth and Smartphone",
+      "summary": "Raspberry Pi Pico-LED Blink Program Via Bluetooth and Smartphone To establish Bluetooth communication between a Raspberry Pi Pico and a smartphone, enabling remote control of an LED. The system should allow the LED to turn ON upon receiving a '1' signal and turn OFF upon receiving a '0' signal from the smartphone. This experiment explores the integration of Bluetooth technology with embedded systems, demonstrating wireless communication and remote device management. It provides insights into microcontroller programming, serial communication, and real-world IoT applications. IoT-based smart lighting solutions. Such systems can optimize energy ",
+      "downloadedAt": "2026-12-12T07:26:17.126Z"
+    }
+  ]
+}

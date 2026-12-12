@@ -1,0 +1,87 @@
+{
+  "labId": "cse-digital-logic-circuit-design-virtual-lab-new",
+  "name": "Digital Logic Circuit Design Virtual Lab (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__1",
+      "name": "Logic Simplification",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/logic-simplification/",
+      "extractedTitle": "Logic Simplification",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:16.219Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__2",
+      "name": "Combinational Logic Design",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/combinational-logic-design/",
+      "extractedTitle": "Combinational Logic Design",
+      "summary": "Examining the behaviour of the working module to understand how the carry ripples through the adder stages Examining the behaviour of the working module of the carry-lookahead adder To design a ripple carry adder and carry-lookahead adder using full adders to mimic the behaviour of the working module The adders will add two 4-bit numbers Each unit of the adder will add single bits of the two numbers, along with the carry from the previous adder In a carry-look-ahead adder, input numbers will be connected to a carry generator as well as a full adder. The carry generator will feed the carry to full adder units as required. load the two input nu",
+      "downloadedAt": "2026-12-12T07:26:16.409Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__3",
+      "name": "Serial and Parallel Adders",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/serial-parallel-adders/",
+      "extractedTitle": "Serial and Parallel Adders",
+      "summary": "The objective of this experiment is to design a serial and parallel adder circuit and simulate the same in the simulator.",
+      "downloadedAt": "2026-12-12T07:26:16.929Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__4",
+      "name": "Edge Triggered Flip-Flop",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/edge-triggered-ff/",
+      "extractedTitle": "Edge triggered FF",
+      "summary": "The objective here is to implement and test a positive edge triggered flip-flop using NAND gates.",
+      "downloadedAt": "2026-12-12T07:26:16.171Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__5",
+      "name": "Ripple and Synchronous Counters",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/ripple-synchronous-counters/",
+      "extractedTitle": "Ripple and Synchronous counters",
+      "summary": "The objective of this experiment is to design a ripple counter and a synchronous counter and simulate the same in the simulator.",
+      "downloadedAt": "2026-12-12T07:26:16.190Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__6",
+      "name": "Shift Registers",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/shift-registers/",
+      "extractedTitle": "Shift registers",
+      "summary": "The aim of this experiment is to design a shift register circuit and simulate the same.",
+      "downloadedAt": "2026-12-12T07:26:16.205Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__7",
+      "name": "Finite State Machines",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/finite-state-machines/",
+      "extractedTitle": "Finite state machines",
+      "summary": "The objective here is to design a finite state machine and simulate the same with the simulator.",
+      "downloadedAt": "2026-12-12T07:26:16.446Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__8",
+      "name": "Design of Synchronous FSM",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/design-synchronous-fsm/",
+      "extractedTitle": "Design of synchronous FSM",
+      "summary": "The objective here is to show the design procedure of a synchronous finite state machine, implement and simulate the same on the simulator.",
+      "downloadedAt": "2026-12-12T07:26:16.200Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__9",
+      "name": "Digital Comparator",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/digital-comparator/",
+      "extractedTitle": "Digital Comparator",
+      "summary": "The objective here is to implement a one bit comparator and a 4 bit comparator in the simulator and analyze different aspects of the comparator circuits.",
+      "downloadedAt": "2026-12-12T07:26:16.206Z"
+    },
+    {
+      "id": "cse-digital-logic-circuit-design-virtual-lab-new__10",
+      "name": "Parity Checker / Generator",
+      "url": "https://dlcd-iitkgp.vlabs.ac.in/exp/parity-checker-generator/",
+      "extractedTitle": "Parity checker / generator",
+      "summary": "The objective of this experiment is to design and parity checker and parity generator circuit and test with simulator.",
+      "downloadedAt": "2026-12-12T07:26:16.222Z"
+    }
+  ]
+}

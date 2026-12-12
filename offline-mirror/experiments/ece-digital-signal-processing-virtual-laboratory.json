@@ -1,0 +1,87 @@
+{
+  "labId": "ece-digital-signal-processing-virtual-laboratory",
+  "name": "Digital Signal Processing Virtual Laboratory",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__1",
+      "name": "Study of sampling theorem, effect of undersampling",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/sampling-theorem/",
+      "extractedTitle": "Study of sampling theorem, effect of undersampling",
+      "summary": "Study of sampling theorem, effect of undersampling This experiment enables a student to learn How to view the real life analog signal with an oscilloscope. How to set the amplitude, frequency and phase of the signal source. How to set the sampling frequency of the source such that the signal is exactly reconstructed from its samples. The principal objective of this experiment is to understand the principle of sampling of continuous time analog signal.",
+      "downloadedAt": "2026-12-12T07:26:13.127Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__2",
+      "name": "Study of Quantization of Continuous-Amplitude, Discrete-Time Analog Signals",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/quantization-continuous-amplitude/",
+      "extractedTitle": "study of Quantization of continuous-amplitude, discrete-time analog signals.",
+      "summary": "study of Quantization of continuous-amplitude, discrete-time analog signals. This experiment enables a student to learn 1.How to set the number of levels of a quantizer Calculate the error involved after quantization of the signal. The principal objective of this experiment is to understand the principle of quantization of continuous-amplitude discrete-time analog signals",
+      "downloadedAt": "2026-12-12T07:26:13.381Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__3",
+      "name": "Study of Different Types of Companding Techniques",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/companding-techniques/",
+      "extractedTitle": "Study of different types of Companding Techniques",
+      "summary": "Study of different types of Companding Techniques This experiment enables a student to learn understand different types of non-uniform quantization techniques. Know about the compression and expansion process involved in companding technique. The principal objective of this experiment is to understand the principle of A-Law and μ-Law Companding techniques.",
+      "downloadedAt": "2026-12-12T07:26:13.171Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__4",
+      "name": "Study of properties of Linear Time-Invariant System",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/linear-time-invariant/",
+      "extractedTitle": "Study of properties of Linear time-invariant system",
+      "summary": "Study of properties of Linear time-invariant system This experiment enables a student to learn This experiment enables a student to give an idea of different properties of LTI System. The principal objective of this experiment is to understand the Linearity and Time Invariant Properties of a LTI System",
+      "downloadedAt": "2026-12-12T07:26:13.148Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__5",
+      "name": "Study of convolution Series and Parallel System",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/convolution-parallel-system/",
+      "extractedTitle": "Study of convolution: series and parallel system",
+      "summary": "Study of convolution: series and parallel system This experiment enables a student to understand 2.Series (cascaded) connection of LTI systems. 3.Parallel connection of LTI systems.",
+      "downloadedAt": "2026-12-12T07:26:13.195Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__6",
+      "name": "Study of Discrete Fourier Transform (DFT) and its inverse",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/fourier-transform/",
+      "extractedTitle": "Study of Discrete Fourier Transform (DFT) and its inverse",
+      "summary": "Study of Discrete Fourier Transform (DFT) and its inverse This experiment enables a student to learn Understand what is DFT and inverse DFT. Visualize the amplitude and phase spectrum of the signal in frequency domain.",
+      "downloadedAt": "2026-12-12T07:26:13.172Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__7",
+      "name": "Study of Transform domain properties and its use",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/transform-domain/",
+      "extractedTitle": "Study of Transform domain properties and its use",
+      "summary": "Study of Transform domain properties and its use This experiment enables a student to learn Different properties of transfer domain. Linearity and circular shift properties of DFT.",
+      "downloadedAt": "2026-12-12T07:26:13.212Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__8",
+      "name": "Study of FIR filter design using window method: Lowpass and highpass filter",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/fir-lowpass-highpass/",
+      "extractedTitle": "Study of FIR filter design using window method: Lowpass and highpass filter",
+      "summary": "Study of FIR filter design using window method: Lowpass and highpass filter This experiment enables a student to learn Basics of filter designs and different types of filter designing techniques. Different types of window functions. Designing of Lowpass and highpass FIR filters using these window functions",
+      "downloadedAt": "2026-12-12T07:26:13.195Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__9",
+      "name": "Study of FIR filter design using window method: Bandpass and Bandstop filter",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/fir-bandpass-bandstop/",
+      "extractedTitle": "Study of FIR filter design using window method: Bandpass and Bandstop filter",
+      "summary": "Study of FIR filter design using window method: Bandpass and Bandstop filter This experiment enables a student to understan Basics of filter designs and different types of filter designing technique. Different types of window functions. Designing of bandpass and bandstop FIR filters using these window functions.",
+      "downloadedAt": "2026-12-12T07:26:13.196Z"
+    },
+    {
+      "id": "ece-digital-signal-processing-virtual-laboratory__10",
+      "name": "Study of Infinite Impulse Response (IIR) filter",
+      "url": "https://dsp-iitkgp.vlabs.ac.in/exp/infinite-impulse-response/",
+      "extractedTitle": "Study of Infinite Impulse Response (IIR) filter",
+      "summary": "Study of Infinite Impulse Response (IIR) filter This experiment enables a student to learn Basics of IIR filter designing and its implimentation. Filter designing techniques like Butterworth, Chebyshev 1, Chebyshev 2, Elliptic etc.",
+      "downloadedAt": "2026-12-12T07:26:13.233Z"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "labId": "chemeng-numerical-methods-optimization-virtual-lab-new",
+  "name": "Numerical Methods - Optimization Virtual Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-numerical-methods-optimization-virtual-lab-new__1",
+      "name": "Numerical Methods in Chemical Engineering-Optimization-Jacobians and Hessians",
+      "url": "https://nm-opt-iitb.vlabs.ac.in/exp/optimization-jacobians-hessians/",
+      "extractedTitle": "Jacobian and Hessians",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.041Z"
+    },
+    {
+      "id": "chemeng-numerical-methods-optimization-virtual-lab-new__2",
+      "name": "Numerical Methods in Chemical Engineering-Optimization-Charactertizing extrema",
+      "url": "https://nm-opt-iitb.vlabs.ac.in/exp/charactertizing-extrema/",
+      "extractedTitle": "Charactertizing extrema",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.050Z"
+    },
+    {
+      "id": "chemeng-numerical-methods-optimization-virtual-lab-new__3",
+      "name": "Numerical Methods in Chemical Engineering-Optimization-Interval methods: Bisection",
+      "url": "https://nm-opt-iitb.vlabs.ac.in/exp/interval-bisection/",
+      "extractedTitle": "Finding Minima Using Bisection Method",
+      "summary": "Finding Minima Using Bisection Method",
+      "downloadedAt": "2026-12-12T07:26:29.068Z"
+    },
+    {
+      "id": "chemeng-numerical-methods-optimization-virtual-lab-new__4",
+      "name": "Numerical Methods in Chemical Engineering-Optimization-Interval Methods Golden Search - Transcendental Equation",
+      "url": "https://nm-opt-iitb.vlabs.ac.in/exp/interval-golden-search/",
+      "extractedTitle": "Optimization - To find a minimum of a given objective function within the given interval using the golden section search",
+      "summary": "Optimization - To find a minimum of a given objective function within the given interval using the golden section search method.",
+      "downloadedAt": "2026-12-12T07:26:29.048Z"
+    },
+    {
+      "id": "chemeng-numerical-methods-optimization-virtual-lab-new__5",
+      "name": "Numerical Methods in Chemical Engineering-Optimization-Newton's method",
+      "url": "https://nm-opt-iitb.vlabs.ac.in/exp/optimization-newtons-method/",
+      "extractedTitle": "Newton Raphson Method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.104Z"
+    },
+    {
+      "id": "chemeng-numerical-methods-optimization-virtual-lab-new__6",
+      "name": "Numerical Methods in Chemical Engineering-Optimization-Steepest Descent",
+      "url": "https://nm-opt-iitb.vlabs.ac.in/exp/optimization-steepest-descent/",
+      "extractedTitle": "Steepest Descent Method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.100Z"
+    },
+    {
+      "id": "chemeng-numerical-methods-optimization-virtual-lab-new__7",
+      "name": "Numerical Methods in Chemical Engineering-Optimization-Interval methods Golden Search- Polynomial Equation",
+      "url": "https://nm-opt-iitb.vlabs.ac.in/exp/optimization-polynomial-equation/",
+      "extractedTitle": "Steepest Descent Method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.096Z"
+    }
+  ]
+}

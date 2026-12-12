@@ -1,0 +1,11 @@
+{
+  "labId": "ee-mechatronics-system-design-lab-new",
+  "name": "Mechatronics System Design Lab (New)",
+  "disciplineId": "ee",
+  "disciplineName": "Electrical Engineering",
+  "pic": "COEP Pune",
+  "labUrl": "https://msd-coep.vlabs.ac.in/",
+  "introduction": "The Mechatronics System Design Virtual Lab has been developed to provide an interactive and realistic environment for understanding the integration of mechanical, electronic, and control components. This virtual platform enables learners to explore how different sensors and actuators are interfaced with the Arduino Uno microcontroller and how these elements work together to form a complete Mechatronic system. In this lab, students can perform sensor connections, observe signal responses, and understand the working principles without the need for physical hardware. The virtual setup replicates real-world circuit behaviour, allowing users to build, modify, and test Mechatronic circuits safely and efficiently. The lab incorporates a variety of commonly used sensors, including LED indicators, switches, an IR sensor, a temperature sensor, an encoder, and a proximity sensor. Each sensor demonstrates its specific method of sensing and signal g",
+  "objective": "The Mechatronics System Design Virtual Lab focuses on the application of theoretical principles and the use of embedded systems for electromechanical systems incorporating sensors, actuators, and data processing. To learn the use of Arduino-based embedded systems for interfacing, data processing and control of sensors, actuators, displays, and real-time embedded software for designing mechatronics systems like robots, autonomous vehicles, etc. To design electromechanical systems and to gain a deeper understanding of hard-to-grasp topics by letting them interact by changing parameters, sensor inputs, and actuator voltages, to analyse the electromechanical designs.",
+  "downloadedAt": "2026-12-12T07:25:55.558Z"
+}

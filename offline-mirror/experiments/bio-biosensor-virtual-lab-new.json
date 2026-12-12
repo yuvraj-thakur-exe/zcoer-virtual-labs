@@ -1,0 +1,87 @@
+{
+  "labId": "bio-biosensor-virtual-lab-new",
+  "name": "Biosensor Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-biosensor-virtual-lab-new__1",
+      "name": "Design and construction of a microbial fuel cell",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/microbial-fuel/",
+      "extractedTitle": "Design and Construction of a Microbial Fuel Cell",
+      "summary": "Design and Construction of a Microbial Fuel Cell • To study the design parameters and construction protocols for developing a microbial fuel cell in a normal laboratory condition. • To visualize how microorganisms can be used to produce electrical energy with minimum laboratory requirements.",
+      "downloadedAt": "2026-12-12T07:26:35.486Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__2",
+      "name": "Demonstration of exoelectrogenesis using Caulobacter crescentus",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/exoelectrgensis-caulobacter/",
+      "extractedTitle": "Demonstration of Exoelectrogenesis using Caulobacter Crescentus",
+      "summary": "Demonstration of Exoelectrogenesis using Caulobacter Crescentus • To learn to set up a simple microbial fuel cell (MFC) experiment and to observe exoelectrogenesis using Caulobacter crescentus. • To learn the characteristics of Caulobacter crescentus and its exoelectrogenic properties through extracellular electron transfer. • To measure and analyze electrical current produced by the bacterium.",
+      "downloadedAt": "2026-12-12T07:26:35.741Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__3",
+      "name": "Deriving the I-V curve",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/deriving-iv-curve/",
+      "extractedTitle": "Deriving the I-V Curve from a Microbial Fuel Cell",
+      "summary": "Deriving the I-V Curve from a Microbial Fuel Cell • To acquire skills in setting up and configuring Microbial Fuel Cells, including selection of appropriate electrodes, anolytes and catholytes. • To learn voltage and current measurement in MFC using cost-effective laboratory standards. • To plot current and voltage curve over time and to analyse the variations and correlations in I-V current depending on the input parameters.",
+      "downloadedAt": "2026-12-12T07:26:35.510Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__4",
+      "name": "Impedance/resistance experiment using source meter",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/impedance-resistance/",
+      "extractedTitle": "Impedance/resistance experiment using source meter",
+      "summary": "Impedance/resistance experiment using source meter • To understand the design parameters of MFC that contributes to internal resistance called impedance to the flow of electrons and the subsequent current production. • To evaluate the factors that contributes to better performance of the MFC.",
+      "downloadedAt": "2026-12-12T07:26:35.532Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__5",
+      "name": "Efficiency of sacrificial (aluminum, copper, manganese) and non-sacrificial electrodes (carbon, graphite) in MFC",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/sacrificial-electrodes-mfc/",
+      "extractedTitle": "Efficiency of sacrificial and non-sacrificial electrodes in MFC",
+      "summary": "Efficiency of sacrificial and non-sacrificial electrodes in MFC • To understand how the choice of electrodes helps in producing a sustainable generation of electricity in microbial fuel cells. • To study the best electrode combination for constructing MFC.",
+      "downloadedAt": "2026-12-12T07:26:35.545Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__6",
+      "name": "Proton exchange membranes (PEM)",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/proton-exhange-membranes/",
+      "extractedTitle": "Proton Exchange Membranes",
+      "summary": "To understand how the proton exchange membrane (PEM) helps in creating a proton gradient (H⁺ ions) between the anode and cathode, thereby facilitating the flow of protons through the membrane. To learn how PEM acts as a barrier to separate the microbial activity at the anode from the cathode reactions and maintain redox balance microbial oxidation at the anode and reduction at the cathode. To identify high-quality PEM with good proton conductivity for higher power density production in MFCs.",
+      "downloadedAt": "2026-12-12T07:26:35.784Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__7",
+      "name": "Phototrophic Microbial Fuel Cell using Chroococcus sp",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/phototrophic-microbial/",
+      "extractedTitle": "Phototrophic Microbial Fuel Cell using Chroococcus sp",
+      "summary": "Phototrophic Microbial Fuel Cell using Chroococcus sp · To learn about the design considerations for Phototropic Microbial Fuel Cell · To learn the production of green bioelectricity with the help of phototrophic microbial MFCs (PMFCs) · To explore the operating mechanisms such as electron transfer mechanisms and other bioelectrochemical reactions that contribute to electricity generation in a Phototrophic Microbial fuel cell..",
+      "downloadedAt": "2026-12-12T07:26:35.532Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__8",
+      "name": "Modular assembly of MFC to increase voltage or current",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/modular-assembly/",
+      "extractedTitle": "Modular assembly of MFC to increase voltage or current",
+      "summary": "Modular assembly of MFC to increase voltage or current To learn the modular assembly of MFC with serial and parallel connections. To demonstrate different modular configurations and their impact on voltage and current. To acquire the practical skills required for assembling modular MFC components.",
+      "downloadedAt": "2026-12-12T07:26:35.547Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__9",
+      "name": "MFC in wastewater treatment",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/wastewater-treatment/",
+      "extractedTitle": "MFC in wastewater treatment",
+      "summary": "To learn about the operational mechanisms of a double-chambered Microbial Fuel cell (MFC) in Wastewater Treatment. To understand the principles of Microbial Metabolism, Electron transfer processes and Biofilm formation. To learn about the essential parameters (electrode material, strength of microbial community and system design) that influence the efficiency of a Microbial Fuel Cell in wastewater Treatment. To understand the eco-sustainability aspects of MFC technology integration into wastewater treatment processes and its potential to reduce environmental impacts by enhancing renewable resource recovery.",
+      "downloadedAt": "2026-12-12T07:26:35.548Z"
+    },
+    {
+      "id": "bio-biosensor-virtual-lab-new__10",
+      "name": "Microfluidic MFC",
+      "url": "https://biosensor-au.vlabs.ac.in/exp/microfluidic-mfc/",
+      "extractedTitle": "Microfluidic MFC",
+      "summary": "To understand the basic principles of Microfluidic microbial fuel cells (MMFCs) and their significance in sustainable energy production. To learn the design and configuration of a microfluidic MFC simulator and understand different parameters such as fluid flow rates, electrode dimensions, and microbial species. To learn about the optimization of MMFC performance under different conditions, such as varying substrate concentrations or electrode materials by adjusting the simulation parameters.",
+      "downloadedAt": "2026-12-12T07:26:35.557Z"
+    }
+  ]
+}

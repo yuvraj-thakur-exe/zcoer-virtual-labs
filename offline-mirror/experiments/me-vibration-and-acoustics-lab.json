@@ -1,0 +1,71 @@
+{
+  "labId": "me-vibration-and-acoustics-lab",
+  "name": "Vibration and Acoustics Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "me-vibration-and-acoustics-lab__1",
+      "name": "MI of Connecting Rod",
+      "url": "https://va-coep.vlabs.ac.in/exp/connecting-rod/",
+      "extractedTitle": "MI of connecting rod",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:23.927Z"
+    },
+    {
+      "id": "me-vibration-and-acoustics-lab__2",
+      "name": "Impact test on cantilever Modal analysis",
+      "url": "https://va-coep.vlabs.ac.in/exp/cantilever-modal-analysis/",
+      "extractedTitle": "Impact test on cantilever Modal analysis",
+      "summary": "Impact test on cantilever Modal analysis",
+      "downloadedAt": "2026-12-12T07:26:23.886Z"
+    },
+    {
+      "id": "me-vibration-and-acoustics-lab__3",
+      "name": "Sine Sweep of base excitation of cantilever",
+      "url": "https://va-coep.vlabs.ac.in/exp/excitation-cantilever/",
+      "extractedTitle": "Sine Sweep of base excitation of cantilever",
+      "summary": "Sine Sweep of base excitation of cantilever",
+      "downloadedAt": "2026-12-12T07:26:23.908Z"
+    },
+    {
+      "id": "me-vibration-and-acoustics-lab__4",
+      "name": "Forced response of SDOF",
+      "url": "https://va-coep.vlabs.ac.in/exp/forced-response-sdof/",
+      "extractedTitle": "Forced response of SDOF",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:23.997Z"
+    },
+    {
+      "id": "me-vibration-and-acoustics-lab__5",
+      "name": "Free response of SDOF",
+      "url": "https://va-coep.vlabs.ac.in/exp/free-response-sdof/",
+      "extractedTitle": "Free response of SDOF",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:23.946Z"
+    },
+    {
+      "id": "me-vibration-and-acoustics-lab__6",
+      "name": "Trifiliar Suspension",
+      "url": "https://va-coep.vlabs.ac.in/exp/trifiliar-suspension/",
+      "extractedTitle": "Trifiliar Suspension",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:23.998Z"
+    },
+    {
+      "id": "me-vibration-and-acoustics-lab__7",
+      "name": "SDOF System - Arbitrary Excitation",
+      "url": "https://va-coep.vlabs.ac.in/exp/arbitrary-excitation/",
+      "extractedTitle": "SDOF System - Arbitrary Excitation",
+      "summary": "SDOF System - Arbitrary Excitation",
+      "downloadedAt": "2026-12-12T07:26:23.977Z"
+    },
+    {
+      "id": "me-vibration-and-acoustics-lab__8",
+      "name": "Tuned Vibration Absorber",
+      "url": "https://va-coep.vlabs.ac.in/exp/tuned-vibration-absorber/",
+      "extractedTitle": "Tuned Vibration Absorber",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.016Z"
+    }
+  ]
+}

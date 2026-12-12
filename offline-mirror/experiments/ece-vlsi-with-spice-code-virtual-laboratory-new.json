@@ -1,0 +1,63 @@
+{
+  "labId": "ece-vlsi-with-spice-code-virtual-laboratory-new",
+  "name": "VLSI with SPICE Code Virtual Laboratory (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-vlsi-with-spice-code-virtual-laboratory-new__1",
+      "name": "Schematic Design Of Transistor Level Inverter using SPICE Code",
+      "url": "https://vlsis-iiith.vlabs.ac.in/exp/transistor-inverter-spice/",
+      "extractedTitle": "Schematic Design of Transistor Level Inverter using SPICE Code",
+      "summary": "Schematic Design of Transistor Level Inverter using SPICE Code To design and simulate a transistor-level inverter circuit using SPICE code.",
+      "downloadedAt": "2026-12-12T07:26:14.411Z"
+    },
+    {
+      "id": "ece-vlsi-with-spice-code-virtual-laboratory-new__2",
+      "name": "Schematic Design Of Transistor Level NAND & NOR Gate using SPICE Code",
+      "url": "https://vlsis-iiith.vlabs.ac.in/exp/nand-nor-gate-spice/",
+      "extractedTitle": "Design of NAND, NOR Gates using SPICE Code",
+      "summary": "Design of NAND, NOR Gates using SPICE Code To design and simulate NAND and NOR gates using SPICE code at the transistor level.",
+      "downloadedAt": "2026-12-12T07:26:14.419Z"
+    },
+    {
+      "id": "ece-vlsi-with-spice-code-virtual-laboratory-new__3",
+      "name": "Schematic Design Of Pass Transistor Logic using SPICE Code",
+      "url": "https://vlsis-iiith.vlabs.ac.in/exp/pass-transistor-logic-spice/",
+      "extractedTitle": "Design of Pass Transistor using SPICE Code",
+      "summary": "Design of Pass Transistor using SPICE Code To design and simulate pass transistor logic circuits using SPICE code.",
+      "downloadedAt": "2026-12-12T07:26:14.420Z"
+    },
+    {
+      "id": "ece-vlsi-with-spice-code-virtual-laboratory-new__4",
+      "name": "Schematic Design Of Transistor Level XOR & XNOR Gate using SPICE Code",
+      "url": "https://vlsis-iiith.vlabs.ac.in/exp/xor-xnor-gate-spice/",
+      "extractedTitle": "Design of XOR, XNOR Gates using SPICE Code",
+      "summary": "Design of XOR, XNOR Gates using SPICE Code To design and simulate XOR and XNOR gates using SPICE code at the transistor level.",
+      "downloadedAt": "2026-12-12T07:26:14.680Z"
+    },
+    {
+      "id": "ece-vlsi-with-spice-code-virtual-laboratory-new__5",
+      "name": "Schematic Design Of Multiplexer using SPICE Code",
+      "url": "https://vlsis-iiith.vlabs.ac.in/exp/multiplexer-spice/",
+      "extractedTitle": "Design of Multiplexer using SPICE Code",
+      "summary": "Design of Multiplexer using SPICE Code To understand and implement a 2:1 multiplexer circuit using pass transistor logic through SPICE simulation and netlist coding.",
+      "downloadedAt": "2026-12-12T07:26:14.430Z"
+    },
+    {
+      "id": "ece-vlsi-with-spice-code-virtual-laboratory-new__6",
+      "name": "Schematic Design Of D-Latch using SPICE Code",
+      "url": "https://vlsis-iiith.vlabs.ac.in/exp/d-latch-spice/",
+      "extractedTitle": "Design of D-Latch using SPICE Code",
+      "summary": "Design of D-Latch using SPICE Code To understand and implement a D-latch circuit using pass transistor logic through SPICE simulation and netlist coding.",
+      "downloadedAt": "2026-12-12T07:26:14.687Z"
+    },
+    {
+      "id": "ece-vlsi-with-spice-code-virtual-laboratory-new__7",
+      "name": "Schematic Design Of D-Flip-Flop using SPICE Code",
+      "url": "https://vlsis-iiith.vlabs.ac.in/exp/d-flip-flop-spice/",
+      "extractedTitle": "Design of D-Flip-Flop using SPICE Code",
+      "summary": "Design of D-Flip-Flop using SPICE Code To understand and implement a D-flip-flop circuit using D-latches and pass transistor logic through SPICE simulation and netlist coding.",
+      "downloadedAt": "2026-12-12T07:26:15.177Z"
+    }
+  ]
+}

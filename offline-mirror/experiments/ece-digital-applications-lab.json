@@ -1,0 +1,119 @@
+{
+  "labId": "ece-digital-applications-lab",
+  "name": "Digital Applications Lab",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "ece-digital-applications-lab__1",
+      "name": "Washing machine control using basic AND and NOT gates",
+      "url": "https://da-iitb.vlabs.ac.in/exp/washin-machine-control/",
+      "extractedTitle": "Washing machine control using basic AND & NOT gates",
+      "summary": "Washing machine control using basic AND & NOT gates To construct logic circuit of washing machine control using a generalized simulator and verify its output.",
+      "downloadedAt": "2026-12-12T07:26:12.466Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__2",
+      "name": "Basics of OR gate and its application in industrial control",
+      "url": "https://da-iitb.vlabs.ac.in/exp/industrial-control/",
+      "extractedTitle": "Basics of OR gate and its application in industrial control",
+      "summary": "Basics of OR gate and its application in industrial control The aim of this experiment is to apply the basic OR gate logic in industrial control process. The user will be able to drag and drop the OR gate on the blank canvas and make input-output connections and verify the truth table.",
+      "downloadedAt": "2026-12-12T07:26:12.466Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__3",
+      "name": "Basics of NOT gate and its application in an eight bit ones complement circuit",
+      "url": "https://da-iitb.vlabs.ac.in/exp/eight-bit-ones-complement/",
+      "extractedTitle": "Basics of NOT gate and its application in an 8-bit one's complement circuit",
+      "summary": "Basics of NOT gate and its application in an 8-bit one's complement circuit The aim of this experiment is to apply a basic NOT gate logic in a 8 -bit one’s complement circuit. The user will be able to build, simulate and verify the 8-bit one’s complementing circuit using the generalized simulator (a blank canvas with click & place facility for selected gates).",
+      "downloadedAt": "2026-12-12T07:26:12.704Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__4",
+      "name": "Basic NOT gate and its application in fuel level indicator",
+      "url": "https://da-iitb.vlabs.ac.in/exp/fuel-level-indicator/",
+      "extractedTitle": "Basic NOT gate and its application in fuel level indicator",
+      "summary": "Basic NOT gate and its application in fuel level indicator To apply the NOT gate logic in an application to indicate that the fuel level in a tank has reached the minimum (reserve) level. The user can compute the output of a given circuit with the help of a generalized simulator. The user will be able to construct, simulate and verify the output of the fuel level application.",
+      "downloadedAt": "2026-12-12T07:26:12.466Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__5",
+      "name": "Seat belt warning system using basic AND and NOT gates",
+      "url": "https://da-iitb.vlabs.ac.in/exp/seat-belt-warning-system/",
+      "extractedTitle": "Seat belt warning system using basic AND & NOT gates",
+      "summary": "Seat belt warning system using basic AND & NOT gates To study the application of a combination of AND and NOT gates in a seat belt warning indicator. The user will be able to construct, simulate and verify the seat belt warning application using the generalized simulator. Display the output on red LED.",
+      "downloadedAt": "2026-12-12T07:26:12.476Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__6",
+      "name": "Basics of AND gate and its application in car wiper control",
+      "url": "https://da-iitb.vlabs.ac.in/exp/car-wiper-control/",
+      "extractedTitle": "Basics of AND gate and its application in car wiper control",
+      "summary": "Basics of AND gate and its application in car wiper control The aim of this experiment is to apply basic AND gate logic to control the on/off action of car wiper. The user will be able to drag and drop the two-input AND gate on the blank canvas and make input-output connections and verify the truth table.",
+      "downloadedAt": "2026-12-12T07:26:12.493Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__7",
+      "name": "Water level control using basic AND and NOT gates",
+      "url": "https://da-iitb.vlabs.ac.in/exp/water-level-control/",
+      "extractedTitle": "Water level control using basic AND & NOT gates",
+      "summary": "Water level control using basic AND & NOT gates The aim of the experiment is to use the combination of AND & NOT gates in water level controller application. The user will be able to find the output status of the electronic lock for given combination of inputs. The user will be able to analyze, construct and simulate to verify any combinational logic circuit for a given problem statement using the generalized simulator.",
+      "downloadedAt": "2026-12-12T07:26:12.493Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__8",
+      "name": "Electronic lock using basic logic gates",
+      "url": "https://da-iitb.vlabs.ac.in/exp/electronic-lock/",
+      "extractedTitle": "Electronic lock using basic logic gates",
+      "summary": "Electronic lock using basic logic gates To study the application of a combinational electronic lock using basic logic gates. The user will be able to design a 4 digit electronic code lock using two-input basic logic gates. Using the generalized simulator, the user can implement his design and verify its working.",
+      "downloadedAt": "2026-12-12T07:26:12.494Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__9",
+      "name": "Universal NAND gate and its application in level monitoring in chemical plant",
+      "url": "https://da-iitb.vlabs.ac.in/exp/level-monitoring-chemical-plant/",
+      "extractedTitle": "Universal NAND gate and its application in level monitoring in chemical plant",
+      "summary": "Universal NAND gate and its application in level monitoring in chemical plant The aim of the experiment is to apply NAND gate logic in a level monitoring system in a chemical plant. Using generalized simulator framework, the user will be able to place a NAND gate, make input-output connections and verify its truth table.",
+      "downloadedAt": "2026-12-12T07:26:12.494Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__10",
+      "name": "Universal NOR gate and its application in automobile alarm system",
+      "url": "https://da-iitb.vlabs.ac.in/exp/automobile-alarm-system/",
+      "extractedTitle": "Universal NOR gate and its application in automobile alarm system",
+      "summary": "Universal NOR gate and its application in automobile alarm system To build automobile alarm application using basic logic gates on a generalized simulator canvas and verify its truth table.",
+      "downloadedAt": "2026-12-12T07:26:12.517Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__11",
+      "name": "XOR gate and its application in staircase light control",
+      "url": "https://da-iitb.vlabs.ac.in/exp/staircase-light-control/",
+      "extractedTitle": "XOR gate and its application in staircase light control",
+      "summary": "XOR gate and its application in staircase light control To construct a staircase light control circuit using basic logic gates and compare its performance with the X-OR gate implementation on a generalized simulator canvas.",
+      "downloadedAt": "2026-12-12T07:26:12.517Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__12",
+      "name": "Majority circuit using basic logic gates",
+      "url": "https://da-iitb.vlabs.ac.in/exp/majority-circuit/",
+      "extractedTitle": "Majority circuit using basic logic gates",
+      "summary": "Majority circuit using basic logic gates To construct a majority circuit application using basic logic gates. The users will be able to obtain simplified expressions from given k-maps and given combinational circuits. The users will be able to state the number of integrated circuits required for constructing a given function.",
+      "downloadedAt": "2026-12-12T07:26:12.516Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__13",
+      "name": "Cockpit warning light control using basic logic gates",
+      "url": "https://da-iitb.vlabs.ac.in/exp/cockpit-warning-light-control/",
+      "extractedTitle": "Cockpit warning light control using basic logic gates",
+      "summary": "Cockpit warning light control using basic logic gates To construct a cockpit warning light control system using the generalized simulator. The users will be able to state the output condition for given set of combinations of input. The users will be able to select the correct Boolean expression for given combinational circuit. The user will be able to construct and simulate the cockpit warning light control system and verify the results with the generalized simulator.",
+      "downloadedAt": "2026-12-12T07:26:12.515Z"
+    },
+    {
+      "id": "ece-digital-applications-lab__14",
+      "name": "DIY Build your own combinational logic circuit using generalized simulator",
+      "url": "https://da-iitb.vlabs.ac.in/exp/generalized-simulator/",
+      "extractedTitle": "DIY - Build your own combinational logic circuit using generalized simulator",
+      "summary": "DIY - Build your own combinational logic circuit using generalized simulator To construct a half adder circuit and verify its truth table using the generalized simulator framework. The user will be able to construct any given open ended problem, based on combinational logic using the generalized simulator framework and verify its output.",
+      "downloadedAt": "2026-12-12T07:26:12.532Z"
+    }
+  ]
+}

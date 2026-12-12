@@ -1,0 +1,87 @@
+{
+  "labId": "me-metal-forming-virtual-simulation-lab-iii-applications",
+  "name": "Metal Forming Virtual Simulation Lab III [Applications]",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__1",
+      "name": "Applications of Crankshaft",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/crankshaft-applications/",
+      "extractedTitle": "Crankshaft-Applications",
+      "summary": "To study the construction and working of a crankshaft and understand its forming and manufacturing process.",
+      "downloadedAt": "2026-12-12T07:26:23.367Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__2",
+      "name": "Applications of Connecting Rod",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/connecting-rod-applications/",
+      "extractedTitle": "Study of Connecting Rod in an Internal Combustion Engine",
+      "summary": "Study of Connecting Rod in an Internal Combustion Engine",
+      "downloadedAt": "2026-12-12T07:26:23.639Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__3",
+      "name": "Applications of Screw Head",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/screw-head-applications/",
+      "extractedTitle": "Study of Screw Head Forming and Screw Thread Geometry",
+      "summary": "Study of Screw Head Forming and Screw Thread Geometry",
+      "downloadedAt": "2026-12-12T07:26:23.378Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__4",
+      "name": "Applications of Gear Manufacturing",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/gear-manufacturing-applications/",
+      "extractedTitle": "Gear Manufacturing by Extrusion",
+      "summary": "To study the manufacturing of gears using the extrusion process and understand how gear teeth are formed to achieve effective torque and power transmission.",
+      "downloadedAt": "2026-12-12T07:26:23.401Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__5",
+      "name": "Applications of Bar Shearing",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/bar-shearing-applications/",
+      "extractedTitle": "Bar-Shearing",
+      "summary": "To study the bar shearing process using a hydraulic bar shearing setup.",
+      "downloadedAt": "2026-12-12T07:26:23.928Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__6",
+      "name": "Applications of Medical Implants",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/medical-implants-applications/",
+      "extractedTitle": "Medical-Implants",
+      "summary": "To study the use of Equal Channel Angular Extrusion (ECAE) for producing high-strength and biocompatible materials suitable for medical implant applications.",
+      "downloadedAt": "2026-12-12T07:26:23.379Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__7",
+      "name": "Applications of Ripple Process",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/ripple-process-applications/",
+      "extractedTitle": "Ripple-Process",
+      "summary": "To Study the ripple forming process in metal bellows through bulging and axial compression of a metallic tube.",
+      "downloadedAt": "2026-12-12T07:26:23.403Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__8",
+      "name": "Applications of Stamping Processes",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/stamping-processes-applications/",
+      "extractedTitle": "Stamping Process",
+      "summary": "To understand the mechanics of the metal stamping process, specifically focusing on blanking and piercing operations. This experiment aims to demonstrate the relationship between punch force, material properties (shear strength, thickness), and die clearance. Students will analyze the force-displacement characteristics and identify the energy requirements for different materials.",
+      "downloadedAt": "2026-12-12T07:26:23.400Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__9",
+      "name": "Manufacturing Processes-I (MEM103)",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/manufacturing-processes-1/",
+      "extractedTitle": "MEM-103 Manufacturing Processes-I",
+      "summary": "MEM-103 Manufacturing Processes-I To visualize and simulate fundamental manufacturing processes—such as casting, forming, machining, and welding—enabling a comprehensive understanding of equipment operation, process parameters, and industrial safety in a risk-free environment.",
+      "downloadedAt": "2026-12-12T07:26:23.401Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-iii-applications__10",
+      "name": "Bench Work (MEM103)",
+      "url": "https://msvs3-dei.vlabs.ac.in/exp/bench-work/",
+      "extractedTitle": "Bench Work",
+      "summary": "To acquire comprehensive proficiency in precision measurement and layout techniques using a diverse range of mechanical workshop tools, from basic rules to advanced instruments like micrometers and vernier height gages. This involves mastering the principles of metrology, correct tool handling, and inspection procedures to ensure high-accuracy fabrication and quality control.",
+      "downloadedAt": "2026-12-12T07:26:23.422Z"
+    }
+  ]
+}

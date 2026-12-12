@@ -1,0 +1,95 @@
+{
+  "labId": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l",
+  "name": "Introduction to Biomedical Engineering Instrumentation Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__1",
+      "name": "Electromyography (EMG) Signal Recording",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/emg-recording/",
+      "extractedTitle": "Electromyography (EMG) Signal Recording",
+      "summary": "Electromyography (EMG) Signal Recording • To understand the design of an experimental setup for EMG measurement. • To learn the correct placement of surface electrodes for EMG recording and perform basic EMG signal acquisition using standard laboratory procedures. • To analyze EMG waveforms for differentiating normal and pathological patterns.",
+      "downloadedAt": "2026-12-12T07:26:36.622Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__2",
+      "name": "Heart Rate Variability (HRV) Analysis",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/hrv-analysis/",
+      "extractedTitle": "Heart Rate Variability (HRV) Analysis",
+      "summary": "Heart Rate Variability (HRV) Analysis To study the basics of Heart Rate Variability (HRV) and its components. To learn the physiology of HRV and its relationship with the Autonomic Nervous System (ANS). To introduce the recording of HRV signals using appropriate tools To describe time-domain and frequency-domain HRV parameters (e.g., SDNN, RMSSD, LF, HF) and to calculate these metrics. To interpret HRV patterns in different physiological and pathological conditions.",
+      "downloadedAt": "2026-12-12T07:26:37.113Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__3",
+      "name": "Human Body Temperature Regulation",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/body-temperature/",
+      "extractedTitle": "Human Body Temperature Regulation",
+      "summary": "Human Body Temperature Regulation To understand the thermoregulation in humans and homeostatic control system involving neural and physiological feedback loops. To understand the differentiation between the hypothermia, normothermia (homeostasis), and hyperthermia based on physiological responses. To interpret how different activity level and environmental conditions influence core body temperature.",
+      "downloadedAt": "2026-12-12T07:26:36.622Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__4",
+      "name": "Human Respiratory System Model",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/respiratory-model/",
+      "extractedTitle": "Human Respiratory System Model",
+      "summary": "To understand the anatomical structures of upper and lower respiratory systems. To understand the airflow mechanics To visualize the gas exchange physiology To interpret pulmonary function using spirogram recordings.",
+      "downloadedAt": "2026-12-12T07:26:36.623Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__5",
+      "name": "Measurement of Blood Pressure (Sphygmomanometer)",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/blood-pressure/",
+      "extractedTitle": "Determination of Human Blood Pressure Using a Sphygmomanometer",
+      "summary": "Determination of Human Blood Pressure Using a Sphygmomanometer • To study the working of an aneroid sphygmomanometer. • To demonstrate the procedure for measuring blood pressure using an aneroid sphygmomanometer. • To learn how to record systolic and diastolic blood pressure accurately in mmHg. • To apply blood pressure classification guidelines to determine whether the recorded values fall within normal or clinical conditions.",
+      "downloadedAt": "2026-12-12T07:26:36.649Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__6",
+      "name": "ECG (Electrocardiography) Simulation",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/ecg-simulation/",
+      "extractedTitle": "Electrocardiography",
+      "summary": "• To understand key concepts of Electrocardiography and identify components of a normal ECG waveform. • To demonstrate correct placement of ECG electrodes and to record ECG signals under standard conditions. • To analyze RR intervals and derive heart rate from recorded ECG data • To differentiate between normal and abnormal ECG patterns in clinical conditions",
+      "downloadedAt": "2026-12-12T07:26:36.650Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__7",
+      "name": "Pulse Oximeter Functionality",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/pulse-oximeter/",
+      "extractedTitle": "Pulse Oximeter Functionality",
+      "summary": "• To identify the components and parameters of a pulse oximeter. • To understand the principles of the pulse oximeter and accurately measure and interpret Oxygen saturation (SpO₂) and pulse rate. • To demonstrate correct placement and use of a pulse oximeter.",
+      "downloadedAt": "2026-12-12T07:26:36.650Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__8",
+      "name": "Basic Model of Blood Flow in Arteries",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/blood-flow-model/",
+      "extractedTitle": "Basic Model of Blood Flow in Arteries",
+      "summary": "Basic Model of Blood Flow in Arteries To understand the fundamental principles of blood flow in arteries with the role of pressure gradients, vascular resistance and laminar flow in maintaining circulation. To understand the different stages of atherosclerosis based on the structural and functional changes in the arteries. To differentiate between normal(laminar) and turbulent flow patterns under varying physiological and pathological conditions.",
+      "downloadedAt": "2026-12-12T07:26:36.693Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__9",
+      "name": "Osmosis and Diffusion in Cells",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/osmosis-diffusion/",
+      "extractedTitle": "Osmosis and Diffusion in Cells",
+      "summary": "To understand the concepts of passive transport mechanisms- Osmosis and Diffusion. To analyse the effect of concentration gradients on the rate and direction of molecular movement. To understand how the processes of diffusion and osmosis are applicable in biological systems.",
+      "downloadedAt": "2026-12-12T07:26:36.664Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__10",
+      "name": "Virtual Bioreactor Simulation",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/virtual-bioreactor/",
+      "extractedTitle": "Virtual Bioreactor Simulation",
+      "summary": "To understand the principle of enzyme production using batch fermentation. To identify the key parameters such as temperature, PH, aeration, and substrate affecting alpha amylase synthesis. To understand the role of microorganisms in industrial enzyme production.",
+      "downloadedAt": "2026-12-12T07:26:36.674Z"
+    },
+    {
+      "id": "bio-introduction-to-biomedical-engineering-instrumentation-virtual-l__11",
+      "name": "Virtual Microscopy for Histology",
+      "url": "https://ibe-amrt.vlabs.ac.in/exp/virtual-microscopy/",
+      "extractedTitle": "Virtual Microscopy for Histology",
+      "summary": "Virtual Microscopy for Histology To identify basic tissue types, including epithelial, muscle, and nervous tissue, using virtual microscopy. To learn to navigate and operate a microscope virtually and to apply it in real experiments. To demonstrate key histological structures and cellular components.",
+      "downloadedAt": "2026-12-12T07:26:36.676Z"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "labId": "ee-industrial-electric-drives-lab",
+  "name": "Industrial Electric Drives Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "ee-industrial-electric-drives-lab__1",
+      "name": "Introduction to PLC and Introduction to digital I/O interface to PLC",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-interface-to-plc-nitk/index.html",
+      "extractedTitle": "Introduction to PLC and Introduction to digital I/O interface to PLC",
+      "summary": "To understand the basic working of Programmable Logic Controller (PLC) by taking a simple program.",
+      "downloadedAt": "2026-12-12T07:26:19.001Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__2",
+      "name": "Introduction to ladder logic",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-ladder-logic-nitk/index.html",
+      "extractedTitle": "Introduction to ladder logic",
+      "summary": "To implement basic logic gate function using PLC.",
+      "downloadedAt": "2026-12-12T07:26:18.507Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__3",
+      "name": "PLC On-Delay Timer Instruction",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-on-delay-nitk/index.html",
+      "extractedTitle": "PLC On-Delay Timer Instruction",
+      "summary": "To understand the working of on-delay timer instruction in a programmable logic controller.",
+      "downloadedAt": "2026-12-12T07:26:19.270Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__4",
+      "name": "PLC Off-Delay Timer Instruction",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-off-delay-nitk/index.html",
+      "extractedTitle": "PLC Off-Delay Timer Instruction",
+      "summary": "To understand the working of Off-Delay Timer instruction in a Programmable Logic Controller.",
+      "downloadedAt": "2026-12-12T07:26:20.279Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__5",
+      "name": "PLC Retentive Timer On Instruction",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-retentive-timer-nitk/index.html",
+      "extractedTitle": "PLC Retentive Timer On Instruction",
+      "summary": "PLC Retentive Timer On Instruction To understand the working of retentive timer on instruction in a PLC.",
+      "downloadedAt": "2026-12-12T07:26:18.549Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__6",
+      "name": "PLC Count-Up instruction",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-count-up-nitk/index.html",
+      "extractedTitle": "PLC Count-Up instruction",
+      "summary": "To understand the working of a count up instruction in a Programmable Logic Controller.",
+      "downloadedAt": "2026-12-12T07:26:18.808Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__7",
+      "name": "PLC Count-Down instruction",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-plc-count-down-nitk-nitk/index.html",
+      "extractedTitle": "PLC Count-Down instruction",
+      "summary": "To understand the working of a count-down instruction in a programmable logic controller.",
+      "downloadedAt": "2026-12-12T07:26:18.809Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__8",
+      "name": "Garage Shutter Opening and Closing Using PLC",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-garage-shutter-plc-nitk/index.html",
+      "extractedTitle": "Garage Shutter Opening and Closing Using PLC",
+      "summary": "Garage Shutter Opening and Closing Using PLC To understand the working of Garage shutter opening and closing using PLC..",
+      "downloadedAt": "2026-12-12T07:26:18.528Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__9",
+      "name": "Container Filling Process Using PLC",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-container-filling-process-nitk/index.html",
+      "extractedTitle": "Container Filling Process Using PLC",
+      "summary": "Container Filling Process Using PLC To understand the working of Container filling process using a programmable logic controller.",
+      "downloadedAt": "2026-12-12T07:26:18.549Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__10",
+      "name": "Simultaneous output interlock using PLC",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-simultaneous-output-interlock-nitk/index.html",
+      "extractedTitle": "Simultaneous output interlock using PLC",
+      "summary": "Simultaneous output interlock using PLC To understand the concept of simultaneous output interlock of motors using PLC.",
+      "downloadedAt": "2026-12-12T07:26:18.593Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__11",
+      "name": "Maximum Simultaneous Operations Limiter using PLC",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-maximum-simultaneous-operations-limiter-nitk/index.html",
+      "extractedTitle": "Maximum Simultaneous Operations Limiter using PLC",
+      "summary": "Maximum Simultaneous Operations Limiter using PLC To understand the concept of Maximum simultaneous operation limiting using a PLC.",
+      "downloadedAt": "2026-12-12T07:26:18.572Z"
+    },
+    {
+      "id": "ee-industrial-electric-drives-lab__12",
+      "name": "Motor forward and reverse direction control using PLC",
+      "url": "https://ied-nitk.vlabs.ac.in/exp/exp-motor-forward-reverse-direction-control-nitk/index.html",
+      "extractedTitle": "Motor forward and reverse direction control using PLC",
+      "summary": "Motor forward and reverse direction control using PLC To achieve motor forward and reverse direction control using a PLC.",
+      "downloadedAt": "2026-12-12T07:26:18.571Z"
+    }
+  ]
+}

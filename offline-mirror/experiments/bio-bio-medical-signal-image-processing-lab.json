@@ -1,0 +1,23 @@
+{
+  "labId": "bio-bio-medical-signal-image-processing-lab",
+  "name": "Bio-Medical Signal & Image Processing Lab",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "bio-bio-medical-signal-image-processing-lab__1",
+      "name": "Digital Signal Processing Toolkit",
+      "url": "https://bmsip-iitr.vlabs.ac.in/exp/dsp-toolkit/",
+      "extractedTitle": "Digital Signal Processing Toolkit",
+      "summary": "Digital Signal Processing Toolkit",
+      "downloadedAt": "2026-12-12T07:26:29.887Z"
+    },
+    {
+      "id": "bio-bio-medical-signal-image-processing-lab__2",
+      "name": "Bio-Medical Signal Processing Toolkit",
+      "url": "https://bmsip-iitr.vlabs.ac.in/exp/bmsp-toolkit/",
+      "extractedTitle": "Bio-Medical Signal Processing Toolkit",
+      "summary": "Bio-Medical Signal Processing Toolkit",
+      "downloadedAt": "2026-12-12T07:26:29.915Z"
+    }
+  ]
+}

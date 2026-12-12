@@ -1,0 +1,95 @@
+{
+  "labId": "me-welding-lab-new",
+  "name": "Welding Lab (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "me-welding-lab-new__1",
+      "name": "Types of Weld Joints and Weld Positions",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/weld-joints/",
+      "extractedTitle": "Types of Weld Joints and Weld Positions",
+      "summary": "Types of Weld Joints and Weld Positions Study the different types of welds and weld positions. Understand weld symbols and their elements. Visualisation of various welds through simulation.",
+      "downloadedAt": "2026-12-12T07:26:24.090Z"
+    },
+    {
+      "id": "me-welding-lab-new__2",
+      "name": "Principles of Shielded Metal Arc Welding",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/shielded-metal-arc-welding/",
+      "extractedTitle": "Principles of Shielded Metal Arc Welding",
+      "summary": "Principles of Shielded Metal Arc Welding To understand the basic principles of the Shielded metal arc welding process",
+      "downloadedAt": "2026-12-12T07:26:24.089Z"
+    },
+    {
+      "id": "me-welding-lab-new__3",
+      "name": "Effect of Welding Parameters on the Weld Bead",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/effect-of-welding/",
+      "extractedTitle": "Effect of welding parameters on the weld bead",
+      "summary": "Effect of welding parameters on the weld bead To understand the effect of different welding parameters on the weld bead profile.",
+      "downloadedAt": "2026-12-12T07:26:24.105Z"
+    },
+    {
+      "id": "me-welding-lab-new__4",
+      "name": "Heat Flow Across the Weld Bead",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/heat-flow-weld-bead/",
+      "extractedTitle": "Heat flow across the weld bead",
+      "summary": "To study the heat flow through the welding and its effect across the weld bead.",
+      "downloadedAt": "2026-12-12T07:26:24.104Z"
+    },
+    {
+      "id": "me-welding-lab-new__5",
+      "name": "Principles of Gas Welding and Gas Cutting Processes",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/gas-cutting-processes/",
+      "extractedTitle": "Principles of Gas Welding and Gas Cutting Processes",
+      "summary": "Principles of Gas Welding and Gas Cutting Processes To weld and cut metals using an oxyacetylene welding setup. To understand different types of flames in gas welding for different materials.",
+      "downloadedAt": "2026-12-12T07:26:24.113Z"
+    },
+    {
+      "id": "me-welding-lab-new__6",
+      "name": "Principles of Metal Inert Gas Welding",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/metal-inert-gas-welding/",
+      "extractedTitle": "Principles of Metal Inert Gas Welding",
+      "summary": "Principles of Metal Inert Gas Welding To gain familiarity with the various GMAW welding parameters and metal transfer process.",
+      "downloadedAt": "2026-12-12T07:26:24.108Z"
+    },
+    {
+      "id": "me-welding-lab-new__7",
+      "name": "Principles of Tungsten Inert Gas Welding",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/tungsten-inert-gas-welding/",
+      "extractedTitle": "Principles of Tungsten Inert Gas Welding",
+      "summary": "Principles of Tungsten Inert Gas Welding To study the use of non- consumable electrodes in TIG welding and the effect of polarity on weld bead dimensions.",
+      "downloadedAt": "2026-12-12T07:26:24.106Z"
+    },
+    {
+      "id": "me-welding-lab-new__8",
+      "name": "Principles of Submerged Arc Welding (SAW)",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/submerged-arc-welding/",
+      "extractedTitle": "Principles of Submerged Arc Welding (SAW)",
+      "summary": "Principles of Submerged Arc Welding (SAW) To understand the working principle of submerged arc welding and its various parameters.",
+      "downloadedAt": "2026-12-12T07:26:24.128Z"
+    },
+    {
+      "id": "me-welding-lab-new__9",
+      "name": "Weldzone Evaluation",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/weldzone-evaluation/",
+      "extractedTitle": "Weldzone Evaluation",
+      "summary": "To study and understand the microstructural evolution and the formation of various zones along with the weld zone.",
+      "downloadedAt": "2026-12-12T07:26:24.127Z"
+    },
+    {
+      "id": "me-welding-lab-new__10",
+      "name": "Non-Destructive Testing (NDT) of Welded Joint",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/ndt-welded-joint/",
+      "extractedTitle": "Non-Destructive testing (NDT) of welded joint",
+      "summary": "Non-Destructive testing (NDT) of welded joint To study and understand the various non-destructive tests for welded joints.",
+      "downloadedAt": "2026-12-12T07:26:24.129Z"
+    },
+    {
+      "id": "me-welding-lab-new__11",
+      "name": "Advanced Welding Techniques",
+      "url": "https://wl-iitkgp.vlabs.ac.in/exp/advanced-welding-techniques/",
+      "extractedTitle": "Advanced Welding Techniques",
+      "summary": "To study the principle and dependent parameters of advanced welding processes like laser welding and friction stir welding.",
+      "downloadedAt": "2026-12-12T07:26:24.129Z"
+    }
+  ]
+}

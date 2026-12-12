@@ -1,0 +1,95 @@
+{
+  "labId": "cse-computer-graphics-lab-new",
+  "name": "Computer Graphics Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-computer-graphics-lab-new__1",
+      "name": "Points and Co-ordinate Systems",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/coordinate-systems/",
+      "extractedTitle": "Points & Co-ordinate Systems",
+      "summary": "The aim of this experiment is to demonstrate the application of points and coordinate systems in representing two and three-dimensional shapes.",
+      "downloadedAt": "2026-12-12T07:26:15.097Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__2",
+      "name": "Transformations: Translation",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/transformations-translation/",
+      "extractedTitle": "Transformations: Translation",
+      "summary": "This experiment aims to provide a comprehensive understanding of transformations in computer graphics, focusing specifically on the concept of translation. Translation involves moving objects from one location to another within a graphical space. Through practical demonstrations and explanations, this experiment aims to elucidate the fundamental principles of translation transformations, empowering participants to manipulate and reposition graphical elements effectively.",
+      "downloadedAt": "2026-12-12T07:26:15.602Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__3",
+      "name": "Transformations: Rotation",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/transformations-rotation/",
+      "extractedTitle": "Transformations: Rotation",
+      "summary": "The aim of this experiment is to delve into the fundamental concept of rotation as a transformation operation in geometry and linear algebra. Participants will explore how rotation functions as a transformation that describes the motion of a rigid body around a fixed point in a plane or in space. Unlike translations, which lack fixed points, rotations preserve distances between any two points in what is known as an isometric transformation. This experiment aims to provide participants with a practical understanding of rotation and its distinctive characteristics within the realm of geometric transformations.",
+      "downloadedAt": "2026-12-12T07:26:15.866Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__4",
+      "name": "Transformations: Scaling",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/transformations-scaling/",
+      "extractedTitle": "Transformations: Scaling",
+      "summary": "The aim of this experiment is to provide a comprehensive understanding of scaling transformations in computer graphics. Participants will explore the fundamental principles behind scaling, gaining hands-on experience with the application of scaling factors to transform objects. Through interactive simulations, this experiment aims to elucidate the impact of scaling on the size and dimensions of graphical elements, fostering a practical grasp of this essential transformation technique in computer graphics.",
+      "downloadedAt": "2026-12-12T07:26:15.387Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__5",
+      "name": "Hierarchical Transformations: 3D Space Demo",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/2d-demo/",
+      "extractedTitle": "Hierarchical Transformations: 3D Space Demo",
+      "summary": "Hierarchical Transformations: 3D Space Demo This experiment demonstrates the result of different sequences of 3D transformations (scaling, rotation, and translation) on four different shapes (Cube, Tetrahedron, Octahedron, and Dodecahedron) in three-dimensional space.",
+      "downloadedAt": "2026-12-12T07:26:15.147Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__6",
+      "name": "Hierarchical Transformations: 3D Articulated Arm",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/3d-articulated-arm/",
+      "extractedTitle": "Hierarchical Transformations: 3D Articulated Arm",
+      "summary": "Hierarchical Transformations: 3D Articulated Arm This experiment demonstrates the end effect of hierarchical transformations learnt in the previous experiment using a 3D Articulated Arm setup. The experiment aims to: Visualize and understand how transformations applied at different levels of a hierarchical structure affect the entire system, using a practical 3D articulated arm model. Demonstrate the concept of parent-child relationships in 3D graphics through the arm's components (Shoulder, Elbow, Forearm, Wrist, and Palm), showing how movements propagate through the hierarchy. Provide hands-on experience in manipulating a complex hierarchic",
+      "downloadedAt": "2026-12-12T07:26:15.113Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__7",
+      "name": "Projections and Cameras",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/projections-and-cameras/",
+      "extractedTitle": "Projections and Cameras",
+      "summary": "The aim of this experiment is to explain the concepts of perspective and straight-on views by exploring how cameras work in detail. Participants will gain a comprehensive understanding of how cameras play a pivotal role in shaping perspectives and capturing scenes through both perspective and orthogonal projection techniques.",
+      "downloadedAt": "2026-12-12T07:26:15.157Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__8",
+      "name": "Clipping: Line",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/clipping-line/",
+      "extractedTitle": "Clipping: Line",
+      "summary": "When a 2D image is displayed onto a display screen, often the display area occupies a fraction of the amount of space that covers the entire image area. Thus the unnecessary parts of the image that are located outside the display area can be removed to reduce the exorbitant amount of computations involved to render them. This technique to remove such inessential parts of a scene lying outside the display area is called clipping . The display area is also called the clipped window . The technique used to cut/clip the parts of the line belonging in the region, outside of the clipped window, is called line clipping . Some common algorithms to pe",
+      "downloadedAt": "2026-12-12T07:26:15.409Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__9",
+      "name": "Clipping: Polygon",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/clipping-polygon/",
+      "extractedTitle": "Clipping: Polygon",
+      "summary": "In computer graphics, the process of rendering a 2D image onto a display screen often involves displaying a portion of the overall image within a designated area known as the display or clipped window. To enhance efficiency and reduce computational overhead, it is essential to eliminate unnecessary elements lying outside this display area. This selective removal of portions outside the clipped window is referred to as clipping . The specific focus of this experiment is on polygon clipping , a technique used to remove segments of a polygon that extend beyond the boundaries of the clipped window. Two commonly employed algorithms for polygon cli",
+      "downloadedAt": "2026-12-12T07:26:15.133Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__10",
+      "name": "Rasterization: Line",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/rasterization-line/",
+      "extractedTitle": "Rasterization: Line",
+      "summary": "This experiment demonstrates the implementation of Bresenham's Line Rasterization algorithm to convert continuous mathematical lines into discrete pixels. The specific objectives are: To implement Bresenham's algorithm for lines with slope between 0 and 1 To visualize the step-by-step pixel selection process To analyze how the algorithm determines the optimal pixel arrangement without using floating-point calculations The experiment focuses on Bresenham's algorithm as it provides an efficient integer-only solution for line rasterization, making it ideal for understanding the fundamental principles of converting continuous lines to discrete pi",
+      "downloadedAt": "2026-12-12T07:26:15.427Z"
+    },
+    {
+      "id": "cse-computer-graphics-lab-new__11",
+      "name": "Rasterization: Polygon",
+      "url": "https://cse18-iiith.vlabs.ac.in/exp/rasterization-polygon/",
+      "extractedTitle": "Rasterization: Polygon",
+      "summary": "This experiment aims to demonstrate the implementation of the Scan-Line Polygon Fill algorithm for rasterizing polygons in computer graphics. The specific objectives are: To implement the Scan-Line algorithm for filling polygon interiors with pixels To understand how the algorithm processes polygon edges and determines interior pixels To analyze the efficiency of the algorithm in handling complex polygon shapes The experiment focuses on the Scan-Line algorithm as it provides an efficient solution for polygon rasterization, particularly for complex shapes with multiple edges. In digital display systems, everything that is displayed, is display",
+      "downloadedAt": "2026-12-12T07:26:15.674Z"
+    }
+  ]
+}

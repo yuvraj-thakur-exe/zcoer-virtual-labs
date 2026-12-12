@@ -1,0 +1,79 @@
+{
+  "labId": "cse-image-processing-lab",
+  "name": "Image Processing Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-image-processing-lab__1",
+      "name": "Image Arithmetic",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/image-arithmetic/",
+      "extractedTitle": "Image Arithmetic",
+      "summary": "The aim of this experiment is to study pixel-wise arithmetic operations such as addition, subtraction, difference, multiplication, and division on digital images, and to understand their effect on the resulting image and its pixel-value range.",
+      "downloadedAt": "2026-12-12T07:26:16.988Z"
+    },
+    {
+      "id": "cse-image-processing-lab__2",
+      "name": "Affine Transformation",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/affine-transformation/",
+      "extractedTitle": "Affine Transformation",
+      "summary": "The aim of this experiment is to study basic image transformations such as translation, rotation, and scaling, and to understand the role of interpolation and the order of multiple transformations in obtaining the transformed image.",
+      "downloadedAt": "2026-12-12T07:26:17.002Z"
+    },
+    {
+      "id": "cse-image-processing-lab__3",
+      "name": "Point Operations",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/point-operations/",
+      "extractedTitle": "Point Operations",
+      "summary": "The aim of this experiment is to study point transformations for modifying the intensity values of individual pixels, using linear, non-linear, clipping, and gray-level windowing transformations, and to understand their effect on the visual appearance of an image.",
+      "downloadedAt": "2026-12-12T07:26:16.506Z"
+    },
+    {
+      "id": "cse-image-processing-lab__4",
+      "name": "Neighbourhood Operations",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/neighbourhood-operations/",
+      "extractedTitle": "Neighbourhood Operations",
+      "summary": "The aim of this experiment is to study neighbourhood-based image processing using linear and non-linear filtering, and to understand how the neighbourhood size and the rule used to combine neighbouring pixel values affect the resulting image.",
+      "downloadedAt": "2026-12-12T07:24:58.086Z"
+    },
+    {
+      "id": "cse-image-processing-lab__5",
+      "name": "Image Histogram",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/image-histogram/",
+      "extractedTitle": "Image Histogram",
+      "summary": "The aim of this experiment is to study the histogram of a digital image as a representation of its pixel-intensity distribution, and to understand how the histogram can be used to analyse and improve the visual quality of an image.",
+      "downloadedAt": "2026-12-12T07:26:17.026Z"
+    },
+    {
+      "id": "cse-image-processing-lab__6",
+      "name": "Fourier Transform",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/fourier-transform/",
+      "extractedTitle": "Fourier Transform",
+      "summary": "The aim of this experiment is to study the Fourier transform as a representation of an image in the frequency domain, and to understand the relationship between the spatial-domain image and its spatial-frequency representation.",
+      "downloadedAt": "2026-12-12T07:26:16.768Z"
+    },
+    {
+      "id": "cse-image-processing-lab__7",
+      "name": "Morphological Operations",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/morphological-operations/",
+      "extractedTitle": "Morphological Operations",
+      "summary": "The aim of this experiment is to study morphological operations for analysing and modifying the shape and structure of objects in an image, and to understand how the size and shape of the structuring element affect the resulting image.",
+      "downloadedAt": "2026-12-12T07:26:17.051Z"
+    },
+    {
+      "id": "cse-image-processing-lab__8",
+      "name": "Image Segmentation",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/image-segmentation/",
+      "extractedTitle": "Image Segmentation",
+      "summary": "The aim of this experiment is to study image segmentation for separating foreground objects or regions of interest from the background using histogram-based thresholding and region growing, and to understand how threshold selection and seed selection affect the segmentation result.",
+      "downloadedAt": "2026-12-12T07:26:16.530Z"
+    },
+    {
+      "id": "cse-image-processing-lab__9",
+      "name": "Image Processing Test Bench",
+      "url": "https://cse19-iiith.vlabs.ac.in/exp/image-processing-test-bench/",
+      "extractedTitle": "Image Processing Test Bench",
+      "summary": "The aim of this experiment is to study how a sequence of image processing modules can be combined to solve an image processing problem, and to understand how a modular, step-by-step approach can be used to develop and evaluate a solution.",
+      "downloadedAt": "2026-12-12T07:26:16.570Z"
+    }
+  ]
+}

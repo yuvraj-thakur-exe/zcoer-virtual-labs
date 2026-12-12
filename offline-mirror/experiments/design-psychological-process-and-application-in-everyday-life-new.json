@@ -1,0 +1,63 @@
+{
+  "labId": "design-psychological-process-and-application-in-everyday-life-new",
+  "name": "Psychological Process and Application in Everyday Life (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "design-psychological-process-and-application-in-everyday-life-new__1",
+      "name": "Colour Blindness",
+      "url": "https://pp-iiith.vlabs.ac.in/exp/colour-blindness/",
+      "extractedTitle": "Colour Blindness: How colour-blind population perceive/see colours",
+      "summary": "Colour Blindness: How colour-blind population perceive/see colours To understand how people with color blindness see colors and how it affects their experience with everyday things like product branding, perception, and user experience of the graphical user interfaces of software and IT products/Apps.The goal is to find ways to make designs easier for everyone to use, no matter how they see colors.",
+      "downloadedAt": "2026-12-12T07:26:46.608Z"
+    },
+    {
+      "id": "design-psychological-process-and-application-in-everyday-life-new__2",
+      "name": "Simons Effect (Herbert A Simon - 1969)",
+      "url": "https://pp-iiith.vlabs.ac.in/exp/simons-effect/",
+      "extractedTitle": "Simons Effect",
+      "summary": "This experiment tests the Simon Effect , a phenomenon in cognitive psychology where a person’s response time is influenced by the location of a stimulus, even when the location is irrelevant to the task. The experiment will help students understand how our brains process information, especially when faced with tasks that involve selecting responses. By completing this experiment virtually, students will learn how cognitive processes affect response time and improve their understanding of the Simon Effect using Simon Task.",
+      "downloadedAt": "2026-12-12T07:26:46.601Z"
+    },
+    {
+      "id": "design-psychological-process-and-application-in-everyday-life-new__3",
+      "name": "Stroop Effect - Stroop Colour and Word Test",
+      "url": "https://pp-iiith.vlabs.ac.in/exp/stroop-effect/",
+      "extractedTitle": "Stroop Effect- Stroop Colour and Word Test",
+      "summary": "Stroop Effect- Stroop Colour and Word Test This experiment aims to study the Stroop effect by using the Stroop color and word test. It would enable participants to see how automatic actions, such as reading, make it difficult to identify the color of a word when the meaning of the word and the color are in conflict. This experiment would therefore help us understand better cognitive processes like attention and control over responses.",
+      "downloadedAt": "2026-12-12T07:26:46.626Z"
+    },
+    {
+      "id": "design-psychological-process-and-application-in-everyday-life-new__4",
+      "name": "Cueing/Posner Task",
+      "url": "https://pp-iiith.vlabs.ac.in/exp/cueing-posner-task/",
+      "extractedTitle": "Cueing/Posner Task",
+      "summary": "The aim of this experiment is to investigate attentional cuing using the Posner task , which explores how attention is directed to specific locations and how it influences perception. By investigating the psychological processes behind attentional shifts using cues, the task highlights how users interact with their environment and make decisions based on visual information. This understanding is crucial for designing intuitive systems, user interfaces, and environments that align with human attentional capabilities.",
+      "downloadedAt": "2026-12-12T07:26:46.627Z"
+    },
+    {
+      "id": "design-psychological-process-and-application-in-everyday-life-new__5",
+      "name": "Visual Search - Singleton & Conjunctive",
+      "url": "https://pp-iiith.vlabs.ac.in/exp/visual-search/",
+      "extractedTitle": "Visual Search - Singleton & Conjunctive",
+      "summary": "Visual Search - Singleton & Conjunctive The goal of this experiment is to understand how people search for things in a group. It focuses on two types of searches: Singleton Search : Finding something that stands out because of one unique feature, like color or shape. Conjunctive Search : Finding something that stands out because of a combination of features, like both color and shape. Participants will use a digital tool to perform these tasks. The experiment will measure how accurate they are and how fast they can find the target in different situations. This helps us learn more about how attention and visual searching work.",
+      "downloadedAt": "2026-12-12T07:26:46.638Z"
+    },
+    {
+      "id": "design-psychological-process-and-application-in-everyday-life-new__6",
+      "name": "George Miller Experiment 1956: Capacity of Short-term Memory",
+      "url": "https://pp-iiith.vlabs.ac.in/exp/george-miller-short-term-memory/",
+      "extractedTitle": "George Miller Experiment",
+      "summary": "The aim of this experiment is to explore the capacity of short-term memory by examining the principles of George Miller's Magical Number Seven experiment. This experiment seeks to demonstrate the limitations of short-term memory capacity and provide insights into how chunking and information organization can influence memory retention and recall.",
+      "downloadedAt": "2026-12-12T07:26:46.610Z"
+    },
+    {
+      "id": "design-psychological-process-and-application-in-everyday-life-new__7",
+      "name": "Visual Memory - nBack Test",
+      "url": "https://pp-iiith.vlabs.ac.in/exp/visual-memory-nback-test/",
+      "extractedTitle": "Working Memory: N-Back Task",
+      "summary": "The aim of this experiment is to explore the concept of working memory and its capacity using the N-Back task . This experiment allows participants to actively engage with their working memory by completing tasks that require real-time information retention and processing. The goal is to help participants understand how working memory functions, recognize its limitations, and analyze their own performance in relation to cognitive load and task difficulty.",
+      "downloadedAt": "2026-12-12T07:26:46.657Z"
+    }
+  ]
+}

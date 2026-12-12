@@ -1,0 +1,71 @@
+{
+  "labId": "chemeng-chemical-process-dynamics-laboratory",
+  "name": "Chemical Process Dynamics Laboratory",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__1",
+      "name": "Stirred Tank Heater",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/stirred-tank-heater/",
+      "extractedTitle": "Stirred tank heater",
+      "summary": "Mixing Vessels play an essential role in chemical processes. Its utilities are varied and range from mixing chemicals to changing temperatures of fluids. In the study of stirred tank heaters, we will use it primarily as an instrument for varying the temperature of fluid present in the tank. We generally use a heating coil or jacket filled with a hot fluid surrounding the tank. Here, we will be using the coil to heat the tank. For simplicity, we will have the same phase for both the tank fluid and the coil fluid. We also assume that no change of phase takes place in either of the fluids i.e. the ones in the tank and in the surrounding coil. Fo",
+      "downloadedAt": "2026-12-12T07:26:27.096Z"
+    },
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__2",
+      "name": "Heat Exchanger",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/heat-exchanger/",
+      "extractedTitle": "Heat Exchanger",
+      "summary": "Heat exchangers are used to transfer heat from one medium to another. These media may be a gas, liquid, or a combination of both. The media may be separated by a solid wall to prevent mixing or may be in direct contact. Heat exchangers are required to provide heating and/or cooling to meet a process requirement.",
+      "downloadedAt": "2026-12-12T07:26:27.138Z"
+    },
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__3",
+      "name": "Flash Drum",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/flash-drum/",
+      "extractedTitle": "Flush Drum",
+      "summary": "Distillation is a unit operation or a physical separation process of separate more volatile components from a mixture by partial vaporisation of the liquid mixture followed by condensation. The distribution of the components in the two phases is governed by the vapour liquid equilibrium relationship. The most elementary form of simple distillation is Flash Distillation, in which a feed mixture is partially vaporized to produce vapour which is enriched with more volatile components and a liquid that is devoid of volatile components. The vapour and liquid streams leaving the drum are in equilibrium. This operation is called equilibrium flash va",
+      "downloadedAt": "2026-12-12T07:26:27.392Z"
+    },
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__4",
+      "name": "Continuous Stirred Tank Reactor",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/continuous-stirred-tank-reactor/",
+      "extractedTitle": "Continuous Stirred Tank Reactor",
+      "summary": "A continuous stirred tank reactor (CSTR) is a type of chemical reactor that is widely used in industrial processes to produce chemicals, pharmaceuticals, and other products. In a CSTR, reactants are continuously fed into the reactor vessel shown in this experiment, where they are mixed and allowed to react, producing the desired products.",
+      "downloadedAt": "2026-12-12T07:26:27.119Z"
+    },
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__5",
+      "name": "Adsorption",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/adsorption/",
+      "extractedTitle": "Adsorption",
+      "summary": "Adsorption is the adherence of atoms or ions, or molecules from a gas, liquid, or dissolved solid to a surface. Adsorption can occur in a variety of media. This procedure results in the formation of a layer of adsorbate on the surface of the adsorbent.",
+      "downloadedAt": "2026-12-12T07:26:27.161Z"
+    },
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__6",
+      "name": "Feedbatch Fermentor",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/feedbatch-fermentor/",
+      "extractedTitle": "Feedbatch Fermentor",
+      "summary": "The fed-batch strategy is typically used in bio-industrial processes to reach a high cell density in the bioreactor. Mostly the feed solution is highly concentrated to avoid dilution of the bioreactor. Production of heterologous proteins by fed-batch cultures of recombinant microorganisms have been extensively studied. Fed-batch fermentation is operated specifically to remove material and toxic inhibitors found in normal batch fermentation systems at high substrate concentration. Upscale fed-batch fermentation was investigated to decrease toxic compounds and increase butanol formation, simultaneously. This experiment illustrated the process f",
+      "downloadedAt": "2026-12-12T07:26:27.419Z"
+    },
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__7",
+      "name": "Membrane Separation",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/membrane-separation/",
+      "extractedTitle": "Membrane separation",
+      "summary": "One of the very useful practical and important separation technique in the chemical industry is membrane separation. A membrane is a thin barrier, placed between two phases or mediums, which allows one or more constituents to selectively pass from one medium to the other in the presence of an appropriate driving force while retaining the rest. This is why it is called a semipermeable membrane. The two phases between which transfer of the species occurs are not in direct contact. If separation occurs by a sieving mechanism then it can be of three types-Ultrafiltration, Microfiltration, or Nanofiltration depending on the range of membrane pore ",
+      "downloadedAt": "2026-12-12T07:26:27.138Z"
+    },
+    {
+      "id": "chemeng-chemical-process-dynamics-laboratory__8",
+      "name": "Polymerization reactor",
+      "url": "https://cpd-iitkgp.vlabs.ac.in/exp/polymerization-reactor/",
+      "extractedTitle": "Polymerization reactor",
+      "summary": "Polymerization Reactors Process optimization and control can have a significant strategic impact on polymer plant operability and economics. The operating objectives in polymerization processes must satisfy complex property requirements for the final polymer and simultaneously achieve the greatest economic potential during the batch operation. Polymerisation is the process by which the simpler units known as monomers attach with the help of chemical bond to form a long chain or branched structure. It helps to produce new chemicals like glycogen, cellulose, fatty acids etc.",
+      "downloadedAt": "2026-12-12T07:26:27.160Z"
+    }
+  ]
+}

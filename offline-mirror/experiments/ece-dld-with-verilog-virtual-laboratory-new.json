@@ -1,0 +1,71 @@
+{
+  "labId": "ece-dld-with-verilog-virtual-laboratory-new",
+  "name": "DLD with Verilog Virtual Laboratory (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__1",
+      "name": "Design of Adder circuit using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/adder-circuit-verilog/",
+      "extractedTitle": "Design of Adder circuit using Verilog",
+      "summary": "Design of Adder circuit using Verilog To design and implement half adder and full adder circuits using Verilog, demonstrating their functionality through simulation.",
+      "downloadedAt": "2026-12-12T07:26:13.260Z"
+    },
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__2",
+      "name": "Design of Multiplexer using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/multiplexer-verilog/",
+      "extractedTitle": "Design of a Multiplexer using Verilog",
+      "summary": "Design of a Multiplexer using Verilog To design and implement a multiplexer circuit using Verilog, demonstrating its functionality through simulation.",
+      "downloadedAt": "2026-12-12T07:26:13.501Z"
+    },
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__3",
+      "name": "Design of ALU using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/alu-verilog/",
+      "extractedTitle": "Design of ALU using Verilog",
+      "summary": "To design and implement an arithmetic logic unit (ALU) using Verilog, demonstrating its functionality through simulation.",
+      "downloadedAt": "2026-12-12T07:26:13.750Z"
+    },
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__4",
+      "name": "Design of Counter using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/counter-verilog/",
+      "extractedTitle": "Design of an Up-Counter using Verilog",
+      "summary": "Design of an Up-Counter using Verilog To design and implement an up-counter using Verilog, and to demonstrate its functionality through simulation.",
+      "downloadedAt": "2026-12-12T07:26:13.279Z"
+    },
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__5",
+      "name": "Design of Comparator using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/comparator-verilog/",
+      "extractedTitle": "Design of Comparator using Verilog",
+      "summary": "Design of Comparator using Verilog To design and implement a digital comparator using Verilog, and to demonstrate its functionality through simulation.",
+      "downloadedAt": "2026-12-12T07:26:13.298Z"
+    },
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__6",
+      "name": "Design of Latch and Flip Flops using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/flip-flops-verilog/",
+      "extractedTitle": "Design Of D-Flip Flop Using Verilog",
+      "summary": "Design Of D-Flip Flop Using Verilog To design and implement a D flip-flop using Verilog, and to demonstrate its functionality through simulation.",
+      "downloadedAt": "2026-12-12T07:26:13.280Z"
+    },
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__7",
+      "name": "Design of Register using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/register-verilog/",
+      "extractedTitle": "Design of Register using Verilog",
+      "summary": "Design of Register using Verilog The aim of this experiment is to design and simulate a 4-bit Serial In Serial Out (SISO) register using Verilog HDL. Through this experiment, students will: Understand the concept of sequential circuits and registers Learn how to implement a SISO register using Verilog Study the behavior of shift registers through simulation Analyze the timing characteristics of sequential circuits Gain hands-on experience with Verilog coding for sequential logic",
+      "downloadedAt": "2026-12-12T07:26:13.331Z"
+    },
+    {
+      "id": "ece-dld-with-verilog-virtual-laboratory-new__8",
+      "name": "Design of Multiplier using Verilog",
+      "url": "https://dldv-iiith.vlabs.ac.in/exp/multiplier-verilog/",
+      "extractedTitle": "Design of a Multiplier using Verilog",
+      "summary": "Design of a Multiplier using Verilog To design and implement a multiplier circuit using Verilog, and to demonstrate its functionality through simulation.",
+      "downloadedAt": "2026-12-12T07:26:13.299Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "me-aerodynamics-virtual-lab-new",
+  "name": "Aerodynamics Virtual Lab (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "me-aerodynamics-virtual-lab-new__1",
+      "name": "Verification of Bernoulli's equation",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/verification-bernoullis-equation/",
+      "extractedTitle": "Verification of Bernoulli's equation",
+      "summary": "Verification of Bernoulli's equation To measure the distribution of the difference between the total pressure and static pressure along the duct to compare theoretical and experimental results.",
+      "downloadedAt": "2026-12-12T07:26:21.086Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__2",
+      "name": "Pressure distribution over a circular cylinder",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/pressure-distribution-circular-cylinder/",
+      "extractedTitle": "Pressure distribution over a circular cylinder",
+      "summary": "Pressure distribution over a circular cylinder To measure the Cp distribution and compare with theoretical results To find the Coefficient of drag from Cp distribution.",
+      "downloadedAt": "2026-12-12T07:26:21.585Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__3",
+      "name": "Flow characterization over airfoil NACA 0015",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/flow-characterization-airfoil-naca0015/",
+      "extractedTitle": "Surface pressure distribution over airfoil NACA 0015",
+      "summary": "Surface pressure distribution over airfoil NACA 0015 To measure the Coefficient of pressure distribution and To find the Coefficient of lift of the airfoil NACA 0015.",
+      "downloadedAt": "2026-12-12T07:26:21.119Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__4",
+      "name": "Flow over a delta wing",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/flow-over-delta-wing/",
+      "extractedTitle": "Flow over a delta wing",
+      "summary": "To obtain lift, drag and pitching moment over a delta wing, at various angles of attack.",
+      "downloadedAt": "2026-12-12T07:26:21.112Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__5",
+      "name": "Boundary layer over a flat plate",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/boundary-layer-flat-plate/",
+      "extractedTitle": "Boundary layer over a flat plate",
+      "summary": "Boundary layer over a flat plate To investigate the boundary layer thickness for a flow over a flat plate.",
+      "downloadedAt": "2026-12-12T07:26:21.132Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__6",
+      "name": "Flow visualization",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/flow-visualization/",
+      "extractedTitle": "Flow visualization",
+      "summary": "To visualize flow past cylinder and airfoil using smoke flow visualization technique.",
+      "downloadedAt": "2026-12-12T07:26:21.134Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__7",
+      "name": "Particle Image Velocimetry",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/particle-image-velocimetry/",
+      "extractedTitle": "Particle Image Velocimetry",
+      "summary": "Flow visualization and velocity field quantification using Particle Image Velocimetry (PIV) for flow over small scale bluff bodies",
+      "downloadedAt": "2026-12-12T07:26:21.111Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__8",
+      "name": "Flow visualization on Laminar Flow Table",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/flow-visualization-laminar-flow-table/",
+      "extractedTitle": "Flow visualization on Laminar Flow Table",
+      "summary": "Flow visualization on Laminar Flow Table To visualize streamlines past a circular cylinder and an airfoil.",
+      "downloadedAt": "2026-12-12T07:26:21.130Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__9",
+      "name": "Surface pressure distribution over a delta wing",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/surface-pressure-distribution-delta-wing/",
+      "extractedTitle": "Surface pressure distribution over a delta wing",
+      "summary": "Surface pressure distribution over a delta wing To obtain the surface pressure distribution along the wing span over a delta wing at different angles of attack in the range of 15 o to 40 o for freestream Reynolds number of 30000.",
+      "downloadedAt": "2026-12-12T07:26:21.132Z"
+    },
+    {
+      "id": "me-aerodynamics-virtual-lab-new__10",
+      "name": "Schlierein imaging of flow around different bodies in supersonic flow",
+      "url": "https://aero-iitkgp.vlabs.ac.in/exp/schlierein-imaging-supersonic-flow/",
+      "extractedTitle": "Schlierein imaging of flow around different bodies in supersonic flow",
+      "summary": "Schlierein imaging of flow around different bodies in supersonic flow To visualize flow around different bodies in supersonic flow using Schlieren imaging.",
+      "downloadedAt": "2026-12-12T07:26:21.134Z"
+    }
+  ]
+}

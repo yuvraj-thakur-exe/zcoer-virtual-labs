@@ -1,0 +1,39 @@
+{
+  "labId": "bio-neurophysiology-lab",
+  "name": "Neurophysiology Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-neurophysiology-lab__1",
+      "name": "Voltage Clamp Technique",
+      "url": "https://nvl-au.vlabs.ac.in/exp/voltage-clamp/",
+      "extractedTitle": "Voltage Clamp Technique",
+      "summary": "To understand the classical voltage clamp experiments and to illustrate how these measurements were used to formulate the kinetics of voltage activated ion channels responsible for excitation (Na+, K+, fast gates, slow gates, etc.)",
+      "downloadedAt": "2026-12-12T07:26:37.398Z"
+    },
+    {
+      "id": "bio-neurophysiology-lab__2",
+      "name": "Simple Neuron Model - the HH neuron",
+      "url": "https://nvl-au.vlabs.ac.in/exp/neuron-model/",
+      "extractedTitle": "Simple Neuron Model - the HH neuron",
+      "summary": "Simple Neuron Model - the HH neuron Through this experiment you will be able to: Understand basic theory on neurons, central nervous systems and related physiology. Understand computational neuroscience as an approach. Understand the Hodgkin-Huxley mathematical model in terms of analytical equations. Set-up a simple neuron mathematical model, insert an electrode and make some measurements as done in neurophysiology laboratories.",
+      "downloadedAt": "2026-12-12T07:26:37.640Z"
+    },
+    {
+      "id": "bio-neurophysiology-lab__3",
+      "name": "Patch Clamp Technique",
+      "url": "https://nvl-au.vlabs.ac.in/exp/patch-clamp/",
+      "extractedTitle": "Patch Clamp Technique",
+      "summary": "Through this experiment you will be able to: Understand how to make neuronal measurement. Understand what is membrane potential and how it is measured. Apply a suction seal so as to make gigohm seal. Study and emulate the various modes of patch-clamp technique. Understand the differences between various modes of patch clamp operation.",
+      "downloadedAt": "2026-12-12T07:26:37.418Z"
+    },
+    {
+      "id": "bio-neurophysiology-lab__4",
+      "name": "Current Clamp Technique",
+      "url": "https://nvl-au.vlabs.ac.in/exp/current-clamp/",
+      "extractedTitle": "Current Clamp Technique",
+      "summary": "To understand the classical current clamp experiment and to study the nature of spiking using current injection.",
+      "downloadedAt": "2026-12-12T07:26:37.419Z"
+    }
+  ]
+}

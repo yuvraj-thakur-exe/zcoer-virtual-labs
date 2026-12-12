@@ -1,0 +1,71 @@
+{
+  "labId": "cse-artificial-intelligence-virtual-lab-new",
+  "name": "Artificial Intelligence Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__1",
+      "name": "Perform and visualize Random Search",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/random-search/",
+      "extractedTitle": "Perform and visualize Random Search",
+      "summary": "Perform and visualize Random Search To determine a path between two nodes in a graph using the Random Search Algorithm.",
+      "downloadedAt": "2026-12-12T07:26:14.847Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__2",
+      "name": "Search With Open and Closed List",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/search-with-open-closed-list/",
+      "extractedTitle": "Search With Open and Closed List",
+      "summary": "Search With Open and Closed List This experiment aims to implement and evaluate a search algorithm using open and closed lists to efficiently explore a search space. It involves assessing the algorithm's effectiveness, comparing it with other search methods, and examining the impact of different data structures and strategies on its performance.",
+      "downloadedAt": "2026-12-12T07:26:15.384Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__3",
+      "name": "Perform and visualize Depth First Search",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/depth-first-search/",
+      "extractedTitle": "Perform and visualize Depth First Search",
+      "summary": "Perform and visualize Depth First Search The aim of this experiment is to demonstrate and understand the Depth First Search algorithm by implementing it on a graph and visually representing how it systematically explores the nodes by traversing as far as possible along each branch before backtracking.",
+      "downloadedAt": "2026-12-12T07:26:14.649Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__4",
+      "name": "Perform and Visualize Breadth First Traversal",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/breadth-first-search/",
+      "extractedTitle": "Perform and Visualize Breadth First Traversal",
+      "summary": "Perform and Visualize Breadth First Traversal The aim of this experiment is to demonstrate and understand the Breadth First Search algorithm by implementing it on a graph. BFS is a graph traversal technique where all nodes at the current level are explored before moving to the next level. This approach facilitates a systematic exploration of a graph or tree structure, ensuring that nodes are visited in a breadth-wise manner, starting from the root or a specified starting point.",
+      "downloadedAt": "2026-12-12T07:26:14.648Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__5",
+      "name": "Travelling Salesman Problem (TSP) Using Heuristic Search",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/tsp-heuristic-search/",
+      "extractedTitle": "Travelling Salesman Problem(TSP) Using Heuristic Search",
+      "summary": "Travelling Salesman Problem(TSP) Using Heuristic Search To solve the Traveling Salesman Problem using heuristic search techniques to find an optimized route visiting all cities exactly once.",
+      "downloadedAt": "2026-12-12T07:26:14.665Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__6",
+      "name": "Best First Search",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/best-first-search/",
+      "extractedTitle": "Best First Search",
+      "summary": "The aim of this experiment is to implement and evaluate the effectiveness of the Best-First Search algorithm in finding the optimal path from a start node to a goal node in a graph",
+      "downloadedAt": "2026-12-12T07:26:14.679Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__7",
+      "name": "Perform and visualize A* Search",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/a-star-search/",
+      "extractedTitle": "Perform and visualize A* Search",
+      "summary": "To find the shortest path between start node to end node using A* algorithm and visualize the path and algorithm iterations",
+      "downloadedAt": "2026-12-12T07:26:14.668Z"
+    },
+    {
+      "id": "cse-artificial-intelligence-virtual-lab-new__8",
+      "name": "Mini-Max Algorithm",
+      "url": "https://ai-amrt.vlabs.ac.in/exp/mini-max-algorithm/",
+      "extractedTitle": "Mini-Max Algorithm",
+      "summary": "To determine the best possible move for a player in a two-player turn-based game by evaluating all potential future outcomes and choosing the action that gives the player the greatest advantage while reducing the opponent’s chances of winning.",
+      "downloadedAt": "2026-12-12T07:26:14.665Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "me-fluid-mechanics-virtual-lab-new",
+  "name": "Fluid Mechanics Virtual Lab (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__1",
+      "name": "Determine loss variables for different types of flow in pipe and open channels",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/open-channels/",
+      "extractedTitle": "Determination of Reynolds Number at various Flow Conditions",
+      "summary": "Determination of Reynolds Number at various Flow Conditions To measure the friction factor for flow through a pipe over a wide range of Reynolds number and compare with corresponding theoretical value",
+      "downloadedAt": "2026-12-12T07:26:22.229Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__2",
+      "name": "Characteristic curves of Pelton wheel",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/pelton-wheel/",
+      "extractedTitle": "Characteristic curves of Pelton wheel",
+      "summary": "Characteristic curves of Pelton wheel To study the performance of a Pelton Turbine and draw operating characteristics of Pelton Turbine",
+      "downloadedAt": "2026-12-12T07:26:21.983Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__3",
+      "name": "Coefficient of discharge of given Venturi meter",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/venturi-meter/",
+      "extractedTitle": "Coefficient of discharge of given Venturi meter",
+      "summary": "Coefficient of discharge of given Venturi meter To determine Coefficient of discharge of a Venturi meter",
+      "downloadedAt": "2026-12-12T07:26:21.995Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__4",
+      "name": "Variable area duct and verifying Bernoulli’s energy equation",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/bernoullis-energy-equation/",
+      "extractedTitle": "Verifying Bernoulli's energy equation",
+      "summary": "Verifying Bernoulli's energy equation (a) To demonstrate the pressure variation along a converging-diverging pipe section (b) Validation of Bernoulli's theorem and its assumptions i.e. summation of the terms in the Bernoulli equation along a streamline will always remains a constant",
+      "downloadedAt": "2026-12-12T07:26:22.036Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__5",
+      "name": "Conducting experiments and drawing the characteristics curves of Francis turbine",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/francis-turbine/",
+      "extractedTitle": "Performance Characteristics of Francis Turbine",
+      "summary": "Performance Characteristics of Francis Turbine To study the performance of a Francis Turbine and draw operating characteristics of Francis Turbine",
+      "downloadedAt": "2026-12-12T07:26:22.011Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__6",
+      "name": "Characteristic curves of Kaplan turbine",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/kaplan-turbine/",
+      "extractedTitle": "Performance Characteristics of Kaplan Turbine",
+      "summary": "Performance Characteristics of Kaplan Turbine To study the performance of a Kaplan Turbine and draw operating characteristics of Kaplan Turbine",
+      "downloadedAt": "2026-12-12T07:26:22.055Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__7",
+      "name": "Characteristic curves of reciprocating pump",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/reciprocating-pump/",
+      "extractedTitle": "Performance Characteristics of Single Acting Reciprocating Pump",
+      "summary": "Performance Characteristics of Single Acting Reciprocating Pump To study the performance of a single-acting reciprocating pump and draw its operating characteristics",
+      "downloadedAt": "2026-12-12T07:26:22.037Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__8",
+      "name": "Drawing the characteristic curves of Gear pump",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/gear-pump/",
+      "extractedTitle": "Performance Characteristics of Gear Pump",
+      "summary": "Performance Characteristics of Gear Pump To study the performance of a Gear pump and draw its operating characteristics",
+      "downloadedAt": "2026-12-12T07:26:22.055Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__9",
+      "name": "Hydraulic coefficients for flow through an orifice",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/orifice/",
+      "extractedTitle": "Determination Discharge Coefficient for flow through an Orifice",
+      "summary": "Determination Discharge Coefficient for flow through an Orifice To calibrate a given Orifice meter and to study the variation of coefficient of discharge",
+      "downloadedAt": "2026-12-12T07:26:22.057Z"
+    },
+    {
+      "id": "me-fluid-mechanics-virtual-lab-new__10",
+      "name": "Friction coefficients for pipes of different diameters",
+      "url": "https://fm-iitk.vlabs.ac.in/exp/friction-coefficients/",
+      "extractedTitle": "Determination of Friction Coefficient of pipe of various diameters",
+      "summary": "Determination of Friction Coefficient of pipe of various diameters To measure the friction factor for flow through a pipe over a wide range of flow rates (Reynolds number) and compare with corresponding theoretical value",
+      "downloadedAt": "2026-12-12T07:26:22.639Z"
+    }
+  ]
+}

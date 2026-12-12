@@ -1,0 +1,71 @@
+{
+  "labId": "chemeng-conduction-lab-i-new",
+  "name": "Conduction Lab I (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-conduction-lab-i-new__1",
+      "name": "Fundamentals of Heat Conduction",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/fundamentals-heat-conduction/",
+      "extractedTitle": "Fundamentals of Heat Conduction",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:27.237Z"
+    },
+    {
+      "id": "chemeng-conduction-lab-i-new__2",
+      "name": "Introduction to Conduction",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/introduction-conduction/",
+      "extractedTitle": "Introduction to Conduction",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:27.487Z"
+    },
+    {
+      "id": "chemeng-conduction-lab-i-new__3",
+      "name": "Conduction through Slab (Conductivity as a Function of Temperature)",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/conduction-slab/",
+      "extractedTitle": "Conduction through slab (Conductivity as a function of temperature)",
+      "summary": "Conduction through slab (Conductivity as a function of temperature)",
+      "downloadedAt": "2026-12-12T07:26:27.724Z"
+    },
+    {
+      "id": "chemeng-conduction-lab-i-new__4",
+      "name": "Conduction through Cylinder and Sphere (Conductivity as a Function of Temperature)",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/conduction-cylinder-sphere/",
+      "extractedTitle": "Conduction through cylinder and sphere (Conductivity as a function of temperature)",
+      "summary": "Conduction through cylinder and sphere (Conductivity as a function of temperature)",
+      "downloadedAt": "2026-12-12T07:26:27.252Z"
+    },
+    {
+      "id": "chemeng-conduction-lab-i-new__5",
+      "name": "Conduction - Slab with Varying Cross Section",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/conduction-slab-cross/",
+      "extractedTitle": "Conduction- Slab with varying cross section",
+      "summary": "Conduction- Slab with varying cross section",
+      "downloadedAt": "2026-12-12T07:26:27.251Z"
+    },
+    {
+      "id": "chemeng-conduction-lab-i-new__6",
+      "name": "Conduction through Composite Slab",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/conduction-composite-slab/",
+      "extractedTitle": "Conduction through composite slab",
+      "summary": "Conduction through composite slab",
+      "downloadedAt": "2026-12-12T07:26:27.322Z"
+    },
+    {
+      "id": "chemeng-conduction-lab-i-new__7",
+      "name": "Conduction through Composite Cylinder and Sphere",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/conduction-composite/",
+      "extractedTitle": "Conduction through composite cylinder and sphere",
+      "summary": "Conduction through composite cylinder and sphere",
+      "downloadedAt": "2026-12-12T07:26:27.271Z"
+    },
+    {
+      "id": "chemeng-conduction-lab-i-new__8",
+      "name": "Critical Radius of Insulation",
+      "url": "https://htc1-iitb.vlabs.ac.in/exp/critical-radius-insulation/",
+      "extractedTitle": "Critical radius of insulation",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:27.308Z"
+    }
+  ]
+}

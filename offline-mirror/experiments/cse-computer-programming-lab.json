@@ -1,0 +1,79 @@
+{
+  "labId": "cse-computer-programming-lab",
+  "name": "Computer Programming Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-computer-programming-lab__1",
+      "name": "Expression Evaluation",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/cp-expression-evaluation/",
+      "extractedTitle": "Expression Evaluation",
+      "summary": "The aim of this experiment is to accurately evaluate mathematical and logical expressions in programming. This includes parsing the expression, understanding its structure (operators, operands, and precedence), and executing the calculations to obtain the correct final result.",
+      "downloadedAt": "2026-12-12T07:26:15.672Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__2",
+      "name": "Basic Control Flow",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/basic-control-flow/",
+      "extractedTitle": "Basic Control Flow",
+      "summary": "A computer program is a sequence of instructions that a computer follows to solve a problem. However, the order in which instructions are written and the order in which they are executed may differ. If every program executed instructions strictly in sequence, it would always run the same way. To create more complex programs that can make decisions based on user input or variable values, we need mechanisms to alter the flow of execution. This is known as control flow. For example, consider a real-life scenario: \"If the traffic light is green, keep moving; if yellow, then wait; if red, then stop.\" In programming, decision-making means choosing ",
+      "downloadedAt": "2026-12-12T07:26:15.693Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__3",
+      "name": "Advanced Control Flow",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/advanced-control-flow/",
+      "extractedTitle": "Advanced Control Flow",
+      "summary": "A computer program is a sequence of instructions that a computer follows to solve a problem. However, the order in which instructions are written and the order in which they are executed may differ. If every program executed instructions strictly in sequence, it would always run the same way. To create more complex programs that can make decisions based on user input or variable values, we need mechanisms to alter the flow of execution. This is known as control flow. For example, consider a real-life scenario: \"If the traffic light is green, keep moving; if yellow, then wait; if red, then stop.\" In programming, decision-making means choosing ",
+      "downloadedAt": "2026-12-12T07:26:16.199Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__4",
+      "name": "Numerical Approximation",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/numerical-approximation/",
+      "extractedTitle": "Numerical Approximation",
+      "summary": "To understand and implement numerical approximation techniques for estimating the area under a curve and other mathematical problems, especially when exact analytical solutions are not possible. The aim is to achieve accurate, practical results using computational methods.",
+      "downloadedAt": "2026-12-12T07:26:15.958Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__5",
+      "name": "Functions",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/functions/",
+      "extractedTitle": "Functions",
+      "summary": "Writing large programs effectively requires decomposing the code into several independent modules. This makes the program easier to maintain and edit. This is done by breaking the problem into small, manageable pieces. A function is a portion of code within a larger program that performs a specific task and is relatively independent of the remaining code. This helps in decomposing the code into smaller independent modules. The task performed by a function can be summarized as taking a set of input variables and returning a value after performing computations with these values. The values of the input variables may also be updated during the c",
+      "downloadedAt": "2026-12-12T07:26:15.709Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__6",
+      "name": "Pointers",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/pointers/",
+      "extractedTitle": "Pointers",
+      "summary": "When a variable is declared, a certain number of bytes are allocated to it depending on its datatype (e.g., an int takes 4 bytes, a char takes 1 byte). Arrays allow allocation of larger blocks of memory. Each byte in memory has a unique address. A pointer is a datatype that can store the address of a memory location, allowing it to reference data contained in other variables. Pointers are useful for many applications, such as allowing functions to modify data directly (without making a copy) and enabling the creation of linked data structures. Aim of this experiment is to understand the concept of pointers in C programming, their declaration,",
+      "downloadedAt": "2026-12-12T07:26:15.457Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__7",
+      "name": "Arrays",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/arrays/",
+      "extractedTitle": "Arrays",
+      "summary": "Aim of this experiment is to understand the concept, declaration, and usage of arrays in computer programming, and to learn how arrays can be used to efficiently store, access, and manipulate collections of data of the same type. Arrays are fundamental data structures that allow programmers to store multiple values under a single variable name, with each value accessible by its index. For example, an integer array can store a sequence of numbers such as students' marks, sensor readings, or any list of values. Suppose we declare an integer array in C: Here, myArray can store 5 integers. The first element is accessed with index 0, and the last ",
+      "downloadedAt": "2026-12-12T07:26:16.221Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__8",
+      "name": "Structures",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/structures/",
+      "extractedTitle": "Structures",
+      "summary": "In programming, variables like int or char can only store one value of a specific type. Arrays allow you to store many values, but all must be of the same type. However, real-world data often involves related items of different types. For example, a student's record may include a name (text), roll number (number), and grade (character). Structures in C let you combine different types of data into a single unit. This makes it easier to handle complex information, such as a student record, by grouping all related data together. You can also create arrays of structures to manage multiple records at once. This experiment will show you how to defi",
+      "downloadedAt": "2026-12-12T07:26:16.220Z"
+    },
+    {
+      "id": "cse-computer-programming-lab__9",
+      "name": "Recursion",
+      "url": "https://cse02-iiith.vlabs.ac.in/exp/cp-recursion/",
+      "extractedTitle": "Recursion",
+      "summary": "The aim of this experiment is to help you understand the concept of recursion in programming. Recursion is a technique where a function solves a problem by calling itself with smaller or simpler inputs, until it reaches a base case that can be solved directly. This approach allows us to break down complex problems into simpler ones and build up the solution step by step. For example, to compute the x th x^{\\text{th}} x th number in the Fibonacci sequence, we need to find the ( x − 1 ) th (x-1)^{\\text{th}} ( x − 1 ) th and ( x − 2 ) th (x-2)^{\\text{th}} ( x − 2 ) th numbers first. By repeatedly breaking the main problem into smaller instances ",
+      "downloadedAt": "2026-12-12T07:26:15.474Z"
+    }
+  ]
+}

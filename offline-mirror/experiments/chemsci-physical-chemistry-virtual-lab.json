@@ -1,0 +1,87 @@
+{
+  "labId": "chemsci-physical-chemistry-virtual-lab",
+  "name": "Physical Chemistry Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__1",
+      "name": "Spectrophotometry",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/spectrophotometry/",
+      "extractedTitle": "Spectrophotometry",
+      "summary": "To measure the absorbance of the sample at different wavelengths. To find out the unknown concentration of the sample. Verification of Beer-Lambert's Law.",
+      "downloadedAt": "2026-12-12T07:26:46.013Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__2",
+      "name": "Cryoscopy",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/cryoscopy/",
+      "extractedTitle": "Cryoscopy",
+      "summary": "To understand colligative properties of solutes. To find the freezing point depression of a solution. To determine the van 't Hoff factor of solutes. To find the molar mass of an unknown solute.",
+      "downloadedAt": "2026-12-12T07:26:46.012Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__3",
+      "name": "Ebullioscopy",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/ebullioscopy/",
+      "extractedTitle": "Ebullioscopy",
+      "summary": "To understand colligative properties of solutes. To find the boiling point elevation of a solution. To determine the van 't Hoff factor of solutes. To find the molar mass of an unknown solute.",
+      "downloadedAt": "2026-12-12T07:26:46.013Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__4",
+      "name": "EMF measurement",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/emf-measurement/",
+      "extractedTitle": "EMF measurement",
+      "summary": "To calculate the Gibbs free energy change of the cell reaction. To calculate the Equilibrium constant. To predict the spontaneity of the cell reaction.",
+      "downloadedAt": "2026-12-12T07:26:46.028Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__5",
+      "name": "Determination of Viscosity of Organic Solvents",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/determination-viscosity-organic-solvents/",
+      "extractedTitle": "Determination of Viscosity of Organic Solvents",
+      "summary": "Determination of Viscosity of Organic Solvents Determine the absolute viscosity of organic liquids.",
+      "downloadedAt": "2026-12-12T07:26:46.028Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__6",
+      "name": "Determination of Viscosity Average Molecular Weight of Polymer",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/average-molecular-weight-polymer/",
+      "extractedTitle": "Determination of Viscosity Average Molecular Weight of Polymer",
+      "summary": "Determination of Viscosity Average Molecular Weight of Polymer Determine the absolute viscosity of Polymer solutions of different concentrations Determine the viscosity average molecular weight of a polymer.",
+      "downloadedAt": "2026-12-12T07:26:46.051Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__7",
+      "name": "Calorimetry - Water equivalent Calorimetry",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/calorimetry-water-equivalent/",
+      "extractedTitle": "Calorimetry -Water equivalent Calorimetry",
+      "summary": "Calorimetry -Water equivalent Calorimetry To determine the water equivalent of calorimeter.",
+      "downloadedAt": "2026-12-12T07:26:46.037Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__8",
+      "name": "Calorimetry - Heat of Neutralization",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/calorimetry-heat-neutralization/",
+      "extractedTitle": "Calorimetry -Heat of Neutralization",
+      "summary": "Calorimetry -Heat of Neutralization To determine the heat of neutralisation of strong acid by strong base.",
+      "downloadedAt": "2026-12-12T07:26:46.029Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__9",
+      "name": "Adsorption Isotherm",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/adsorption-isotherm/",
+      "extractedTitle": "Adsorption Isotherm",
+      "summary": "To demonstrate the adsorption phenomena. To show students how to determine the adsorption parameters.",
+      "downloadedAt": "2026-12-12T07:26:46.027Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-virtual-lab__10",
+      "name": "Verification of Tafel Equation",
+      "url": "https://pcv-amrt.vlabs.ac.in/exp/verification-tafel-equation/",
+      "extractedTitle": "Verification of Tafel Equation",
+      "summary": "Study about the irreversible behaviour of an electrode. Understand the mechanism of electron transfer to an electrode.",
+      "downloadedAt": "2026-12-12T07:26:46.037Z"
+    }
+  ]
+}

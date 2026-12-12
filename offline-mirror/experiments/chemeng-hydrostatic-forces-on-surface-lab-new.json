@@ -1,0 +1,79 @@
+{
+  "labId": "chemeng-hydrostatic-forces-on-surface-lab-new",
+  "name": "Hydrostatic Forces on Surface Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__1",
+      "name": "Hydrostatic Force on Rectangular Plate",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/rectangular-plate/",
+      "extractedTitle": "Hydrostatic force on Rectangular plate",
+      "summary": "Hydrostatic force on Rectangular plate",
+      "downloadedAt": "2026-12-12T07:26:28.901Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__2",
+      "name": "Hydrostatic Force on Circular Plate",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/circular-plate/",
+      "extractedTitle": "Hydrostatic force on circular plate",
+      "summary": "Hydrostatic force on circular plate",
+      "downloadedAt": "2026-12-12T07:26:28.656Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__3",
+      "name": "Hydrostatic Force on Triangular Plate",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/triangular-plate/",
+      "extractedTitle": "Hydrostatic force on triangular plate",
+      "summary": "Hydrostatic force on triangular plate",
+      "downloadedAt": "2026-12-12T07:26:28.653Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__4",
+      "name": "Hydrostatic Force on Trapezoidal Plate",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/trapezoidal-plate/",
+      "extractedTitle": "Hydrostatic force on trapezoidal plate",
+      "summary": "Hydrostatic force on trapezoidal plate",
+      "downloadedAt": "2026-12-12T07:26:28.665Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__5",
+      "name": "Hydrostatic Force on Inclined Rectangular Plate",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-rectangular-plate/",
+      "extractedTitle": "Hydrostatic Forces on Surface: Hydrostatic Force on Inclined Rectangular Plate",
+      "summary": "Hydrostatic Forces on Surface: Hydrostatic Force on Inclined Rectangular Plate",
+      "downloadedAt": "2026-12-12T07:26:28.618Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__6",
+      "name": "Hydrostatic Force on Inclined Circular Plate",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-circular-plate/",
+      "extractedTitle": "Hydrostatic force on inclined circular plate",
+      "summary": "Hydrostatic force on inclined circular plate",
+      "downloadedAt": "2026-12-12T07:26:28.629Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__7",
+      "name": "Hydrostatic Force on Inclined Triangular Plate",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/inclined-triangular-plate/",
+      "extractedTitle": "Hydrostatic force on inclined triangular plate",
+      "summary": "Hydrostatic force on inclined triangular plate",
+      "downloadedAt": "2026-12-12T07:26:28.638Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__8",
+      "name": "Hydrostatic Force on Curved Surface (Circular)",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/curved-surface-circular/",
+      "extractedTitle": "Hydrostatic force on curved surface (circular)",
+      "summary": "Hydrostatic force on curved surface (circular)",
+      "downloadedAt": "2026-12-12T07:26:28.648Z"
+    },
+    {
+      "id": "chemeng-hydrostatic-forces-on-surface-lab-new__9",
+      "name": "Hydrostatic Force on Curved Surface (Parabola)",
+      "url": "https://fm-hfs-iitb.vlabs.ac.in/exp/curved-surface-parabola/",
+      "extractedTitle": "Hydrostatic Forces on Surface: Hydrostatic Force on Curved Surface (Parabola)",
+      "summary": "Hydrostatic Forces on Surface: Hydrostatic Force on Curved Surface (Parabola)",
+      "downloadedAt": "2026-12-12T07:26:28.671Z"
+    }
+  ]
+}

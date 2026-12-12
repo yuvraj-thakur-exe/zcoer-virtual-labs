@@ -1,0 +1,79 @@
+{
+  "labId": "ece-probability-and-random-processes-virtual-lab-new",
+  "name": "Probability and Random Processes Virtual Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__1",
+      "name": "Random Variables",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/random-variables/",
+      "extractedTitle": "Random Variables",
+      "summary": "The aim of this experiment is to introduce students with the basics of random variables. The experiment would begin with an introduction to set theory, basics of probability, which will be useful for other experiments in this lab as well. We will then introduce the definition of random variables and also introduce various associated parameters such as sample space, event, and probability measure. The experiments include construting sigma algebra, inverse image of a function and identifying valid random variables. Finding the inverse image of a Function",
+      "downloadedAt": "2026-12-12T07:26:14.094Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__2",
+      "name": "Discrete and Continuous Random Variables",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/discrete-continuous-random-variables/",
+      "extractedTitle": "Discrete and Continuous Random Variables",
+      "summary": "Discrete and Continuous Random Variables The aim of this experiment is to comprehensively study and analyze the properties and behaviors of both discrete and continuous random variables. We aim to explore their respective probability distributions, cumulative distribution functions (CDFs), and expected values. The experiments include: Visualizing Cumulative Distribution Function (CDF) Probability Distribution and Mass Functions (PDF and PMF)",
+      "downloadedAt": "2026-12-12T07:26:14.582Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__3",
+      "name": "Functions of Random Variables",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/functions-of-random-variables/",
+      "extractedTitle": "Functions of a Random Variable",
+      "summary": "The goal of this experiment is to explore and understand the characteristics and behavior of functions of random variables. Specifically, the experiment aims to: Determine the Range and PMF of Transformed Variables: Utilize the Law of the Unconscious Statistician (LOTUS): Analyze Transformations of Two Random Variables:",
+      "downloadedAt": "2026-12-12T07:26:14.379Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__4",
+      "name": "Gaussian Random Vectors",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/gaussian-random-vectors/",
+      "extractedTitle": "Gaussian Random Vectors",
+      "summary": "The aim of the experiment is to explore and understand 1D and 2D Gaussian Random Variables and learn some of their important properties. Specifically, the experiment aims to help understand: The meaning of mean and variance of Gaussian RVs visually The statistical properties of a Gaussian RV",
+      "downloadedAt": "2026-12-12T07:26:14.089Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__5",
+      "name": "Convergence of Random Variables",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/convergence-of-random-variables/",
+      "extractedTitle": "Convergence of Random Variables",
+      "summary": "This experiment introduces students to the concept of convergence of sequences of random variables . Using intuitive explanations, mathematical definitions, and visual animations, the experiment illustrates how random variables evolve with increasing index or sample size and under what conditions they converge. The Experiments include: Visualization of different forms of Convergence Demonstration of Weak Law of Large Numbers (WLLN)",
+      "downloadedAt": "2026-12-12T07:26:14.120Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__6",
+      "name": "Central Limit Theorem",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/central-limit-theorem/",
+      "extractedTitle": "Central Limit Theorem",
+      "summary": "The experiment aims to provide the user an introduction to the Central Limit Theorem, its proof and how widely this theorem is applicable in real-life scenarios. More specifically, the experiment aims to: Illustrate the Central Limit Theorem Show the Application of the Central Limit Theorem in real world scenario",
+      "downloadedAt": "2026-12-12T07:26:14.603Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__7",
+      "name": "Poisson Process",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/poisson-process/",
+      "extractedTitle": "Poisson Process",
+      "summary": "The aim of this experiment is to provide students with a comprehensive understanding of the Poisson random process , a fundamental stochastic process widely used in modeling random events occurring over time or space. Through this experiment, students will: Visualize the emergence of Poisson Process form Bernoulli Process Analysis of Posisson Process and properties from real world phenomenon. Analysis of Inter-Arrival Times.",
+      "downloadedAt": "2026-12-12T07:26:14.143Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__8",
+      "name": "Autocorrelation and Power Spectral Density",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/autocorrelation-power-spectral-density/",
+      "extractedTitle": "Autocorrelation and Power Spectral Density",
+      "summary": "Autocorrelation and Power Spectral Density To help students develop an intuitive understanding of Wide-Sense Stationary (WSS) random processes through the visualization of their Autocorrelation functions and Power Spectral Densities (PSD) . This experiment highlights the relationship between time-domain and frequency-domain representations of second-order statistics in random processes. Through the simulations we aim that students will learn to: Distinguish between stationary and wide-sense stationary random processes. Visualize the autocorrelation function as a function of time-lag (τ) in WSS processes. Demonstrate how the power spectral den",
+      "downloadedAt": "2026-12-12T07:26:14.102Z"
+    },
+    {
+      "id": "ece-probability-and-random-processes-virtual-lab-new__9",
+      "name": "Additive White Gaussian Noise",
+      "url": "https://prp-iiith.vlabs.ac.in/exp/additive-white-gaussian-noise/",
+      "extractedTitle": "Additive White Gaussian Noise",
+      "summary": "This experiment will introduce students to Additive White Gaussian Noise (AWGN). This involves the explanation using animation why the thermal noise generated as a result of the thermal agitation of the electrons inside an electrical conductor at non-zero temperatures. This experiment is divided into three parts - Thermal noise is additive white Gaussian Autocorrelation and power spectral density of AWGN",
+      "downloadedAt": "2026-12-12T07:26:14.121Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "labId": "phys-electricity-and-magnetism-virtual-lab",
+  "name": "Electricity and Magnetism Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__1",
+      "name": "Tangent Galvanometer",
+      "url": "https://em-amrt.vlabs.ac.in/exp/tangent-galvanometer/",
+      "extractedTitle": "Tangent Galvanometer",
+      "summary": "To determine the reduction factor of the given tangent galvanometer (K). To find out the horizontal component of earth’s magnetic field (Bh).",
+      "downloadedAt": "2026-12-12T07:26:40.836Z"
+    },
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__2",
+      "name": "Magnetic Field Along The Axis of A Circular Coil Carrying Current",
+      "url": "https://em-amrt.vlabs.ac.in/exp/circular-coil-carrying-current/",
+      "extractedTitle": "Magnetic Field Along The Axis of A Circular Coil Carrying Current",
+      "summary": "Magnetic Field Along The Axis of A Circular Coil Carrying Current To study the variation of magnetic field with distance along the axis of a circular coil carrying current.",
+      "downloadedAt": "2026-12-12T07:26:41.087Z"
+    },
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__3",
+      "name": "Deflection Magnetometer",
+      "url": "https://em-amrt.vlabs.ac.in/exp/deflection-magnetometer/",
+      "extractedTitle": "Deflection Magnetometer",
+      "summary": "To determine the magnetic dipole moment (m) of a bar magnet and horizontal intensity (BH) of earth’s magnetic field using a deflection magnetometer.",
+      "downloadedAt": "2026-12-12T07:26:41.611Z"
+    },
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__4",
+      "name": "Van De Graaff Generator",
+      "url": "https://em-amrt.vlabs.ac.in/exp/van-de-graaff-generator/",
+      "extractedTitle": "Van De Graaff Generator",
+      "summary": "To study electrostatic phenomena To understand the principles of charge transfer",
+      "downloadedAt": "2026-12-12T07:26:40.838Z"
+    },
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__5",
+      "name": "Barkhausen Effect",
+      "url": "https://em-amrt.vlabs.ac.in/exp/barkhausen-effect/",
+      "extractedTitle": "Barkhausen Effect",
+      "summary": "To understand the barkhausen effect on ferromagnetic material.",
+      "downloadedAt": "2026-12-12T07:26:41.381Z"
+    },
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__6",
+      "name": "Temperature Coefficient of Resistance",
+      "url": "https://em-amrt.vlabs.ac.in/exp/temperature-coefficient/",
+      "extractedTitle": "Temperature Coefficient of Resistance",
+      "summary": "Temperature Coefficient of Resistance To find the temperature coefficient of resistance of a given coil.",
+      "downloadedAt": "2026-12-12T07:26:40.837Z"
+    },
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__7",
+      "name": "Anderson's Bridge",
+      "url": "https://em-amrt.vlabs.ac.in/exp/andersons-bridge/",
+      "extractedTitle": "Anderson's Bridge",
+      "summary": "To determine the self inductance of the coil (L) using Anderson’s bridge. To calculate the value of inductive reactance (X L ) of the coil at a particular frequency.",
+      "downloadedAt": "2026-12-12T07:26:40.884Z"
+    },
+    {
+      "id": "phys-electricity-and-magnetism-virtual-lab__8",
+      "name": "Quincke's Method",
+      "url": "https://em-amrt.vlabs.ac.in/exp/quinckes-method/",
+      "extractedTitle": "Quincke's Method",
+      "summary": "To determine the volume magnetic susceptibility of Manganese sulphate solution at different concentrations.",
+      "downloadedAt": "2026-12-12T07:26:40.862Z"
+    }
+  ]
+}

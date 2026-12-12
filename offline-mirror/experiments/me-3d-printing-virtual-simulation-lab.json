@@ -1,0 +1,103 @@
+{
+  "labId": "me-3d-printing-virtual-simulation-lab",
+  "name": "3D Printing Virtual Simulation Lab",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__1",
+      "name": "FDM Anatomy of 3D Printer Machine",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-anatomy-fdm/",
+      "extractedTitle": "Simulation of Anatomy of 3D Printer",
+      "summary": "Simulation of Anatomy of 3D Printer To simulate the anatomy of 3D Printer, to get in-depth knowledge of mechatronics of 3D printer.",
+      "downloadedAt": "2026-12-12T07:26:20.947Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__2",
+      "name": "Cartesian 3D Printer Machine",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-cartesian-system/",
+      "extractedTitle": "Simulation of Cartesian 3D Printer Machine",
+      "summary": "Simulation of Cartesian 3D Printer Machine To simulate the construction of cartesian 3D printer and to get in-depth knowledge of mechatronics of polar 3D printer.",
+      "downloadedAt": "2026-12-12T07:26:21.230Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__3",
+      "name": "Polar 3D Printing machine",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-of-polar-machine/",
+      "extractedTitle": "Simulation of Polar 3D Printer Machine",
+      "summary": "Simulation of Polar 3D Printer Machine To simulate the construction of polar 3D printer and to get in-depth knowledge of mechatronics of polar 3D printer.",
+      "downloadedAt": "2026-12-12T07:26:20.979Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__4",
+      "name": "Delta 3D Printing machine",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-of-delta-machine/",
+      "extractedTitle": "Simulation of Delta 3D Printer Machine",
+      "summary": "Simulation of Delta 3D Printer Machine To simulate the construction of delta 3D printer and to get in-depth knowledge of mechatronics of delta 3D printer.",
+      "downloadedAt": "2026-12-12T07:26:20.969Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__5",
+      "name": "Simulation of Stereolithography Process",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-stereolithography-process/",
+      "extractedTitle": "Simulation of Stereolithography Process.",
+      "summary": "Simulation of Stereolithography Process.",
+      "downloadedAt": "2026-12-12T07:26:20.994Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__6",
+      "name": "Simulation of Fused Deposition Modelling (FDM) Process",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-modelling-process/",
+      "extractedTitle": "Simulation of Fused Deposition Modelling (FDM) process.",
+      "summary": "Simulation of Fused Deposition Modelling (FDM) process.",
+      "downloadedAt": "2026-12-12T07:26:20.995Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__7",
+      "name": "Simulation of Selective Laser Sintering (Non-Metal) Process",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-laser-sintering-nonmetal/",
+      "extractedTitle": "Simulation of Selective Laser Sintering (SLS) process (Non-metallic).",
+      "summary": "Simulation of Selective Laser Sintering (SLS) process (Non-metallic).",
+      "downloadedAt": "2026-12-12T07:26:21.015Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__8",
+      "name": "Simulation of Selective Laser Sintering (Metal) Process",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-laser-sintering-metal/",
+      "extractedTitle": "Simulation of Selective Laser Sintering (SLS) process (Metal).",
+      "summary": "Simulation of Selective Laser Sintering (SLS) process (Metal).",
+      "downloadedAt": "2026-12-12T07:26:21.015Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__9",
+      "name": "Simulation of Laminated object manufacturing Process",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-laminated-object/",
+      "extractedTitle": "Simulation of Laminated Object Manufacturing (LOM) process.",
+      "summary": "Simulation of Laminated Object Manufacturing (LOM) process.",
+      "downloadedAt": "2026-12-12T07:26:21.033Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__10",
+      "name": "Simulation of Powder Binding / Jetting Process",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-powder-binding/",
+      "extractedTitle": "Simulation of Powder Binding / Jetting Process.",
+      "summary": "Simulation of Powder Binding / Jetting Process.",
+      "downloadedAt": "2026-12-12T07:26:21.032Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__11",
+      "name": "Simulation of Post-processing in Additive manufacturing",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-post-processing/",
+      "extractedTitle": "Simulation of Post processing of 3D printed parts",
+      "summary": "Simulation of Post processing of 3D printed parts",
+      "downloadedAt": "2026-12-12T07:26:21.078Z"
+    },
+    {
+      "id": "me-3d-printing-virtual-simulation-lab__12",
+      "name": "Simulation of Pre-processing in Additive manufacturing",
+      "url": "https://3dp-dei.vlabs.ac.in/exp/simulation-additive-manufacturing/",
+      "extractedTitle": "Simulation of Pre processing for 3D printing",
+      "summary": "Simulation of Pre processing for 3D printing",
+      "downloadedAt": "2026-12-12T07:26:21.335Z"
+    }
+  ]
+}

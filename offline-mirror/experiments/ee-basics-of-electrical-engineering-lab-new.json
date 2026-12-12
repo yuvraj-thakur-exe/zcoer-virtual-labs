@@ -1,0 +1,87 @@
+{
+  "labId": "ee-basics-of-electrical-engineering-lab-new",
+  "name": "Basics of Electrical Engineering Lab (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__1",
+      "name": "Measurement of power and power factor in a single-phase ac series inductive circuit and study improvement of power factor using capacitor",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/power-factor-using-capacitor/",
+      "extractedTitle": "Measurement of power and power factor in a single-phase ac series inductive circuit and study improvement of power facto",
+      "summary": "Measurement of power and power factor in a single-phase ac series inductive circuit and study improvement of power factor using capacitors",
+      "downloadedAt": "2026-12-12T07:26:17.866Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__2",
+      "name": "Connection and measurement of power consumption of a fluorescent lamp (tube light)",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/fluorescent-lamp/",
+      "extractedTitle": "Connection and measurement of power consumption of a fluorescent lamp(tube light).",
+      "summary": "Connection and measurement of power consumption of a fluorescent lamp(tube light).",
+      "downloadedAt": "2026-12-12T07:26:17.863Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__3",
+      "name": "To study running and speed reversal of a three-phase induction motor and record speed in both directions",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/three-phase-induction-motor/",
+      "extractedTitle": "To study running & speed reversal of a 3-phase induction motor and record speed in both direction",
+      "summary": "To study running & speed reversal of a 3-phase induction motor and record speed in both direction To study the effect of phase change of three phase induction motor . To calculate the speed in both direction .",
+      "downloadedAt": "2026-12-12T07:26:18.131Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__4",
+      "name": "Demonstration of cut-out sections of machines: dc machine, three phase induction machine, single-phase induction machine and synchronous machine",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/cut-out-sections-machines/",
+      "extractedTitle": "Demonstration of Cut Section of DC Machine, Induction Machine, and Synchronous Machine",
+      "summary": "Demonstration of Cut Section of DC Machine, Induction Machine, and Synchronous Machine",
+      "downloadedAt": "2026-12-12T07:26:18.348Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__5",
+      "name": "Measurement of Operational Amplifier Parameters: Common Mode Gain, Differential Mode Gain, CMRR, Slew Rate",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/amplifier-parameters/",
+      "extractedTitle": "Measurement of Operational Amplifier Parameters : Common mode gain, Differential mode gain, CMRR, Slew Rate.",
+      "summary": "Measurement of Operational Amplifier Parameters : Common mode gain, Differential mode gain, CMRR, Slew Rate.",
+      "downloadedAt": "2026-12-12T07:26:17.895Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__6",
+      "name": "Study of Instrumentation Amplifier",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/instrumentation-amplifier/",
+      "extractedTitle": "Study of Instrumentation Amplifiers",
+      "summary": "Study of Instrumentation Amplifiers To study Instrumentation Amplifiers.",
+      "downloadedAt": "2026-12-12T07:26:18.671Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__7",
+      "name": "To plot V-I characteristics of SCR",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/characteristics-scr/",
+      "extractedTitle": "Plot V-I characteristics of SCR.",
+      "summary": "Plot V-I characteristics of SCR. To plot V-I characteristics of Silicon Controlled Rectifier.",
+      "downloadedAt": "2026-12-12T07:26:18.159Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__8",
+      "name": "To plot V-I characteristics of TRIAC",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/characteristics-triac/",
+      "extractedTitle": "To plot the V-I characteristic curve of a TRIAC and study its behavior during both positive and negative cycles of AC vo",
+      "summary": "To plot the V-I characteristic curve of a TRIAC and study its behavior during both positive and negative cycles of AC voltage",
+      "downloadedAt": "2026-12-12T07:26:18.160Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__9",
+      "name": "Calibration of AC voltmeter and AC ammeter",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/calibration-voltmeter-ammeter/",
+      "extractedTitle": "Calibration of AC voltmeter and AC ammeter.",
+      "summary": "Calibration of AC voltmeter and AC ammeter. To calibrate an AC voltmeter and ammeter for accurate measurement of voltage and current in an AC circuit.",
+      "downloadedAt": "2026-12-12T07:26:17.931Z"
+    },
+    {
+      "id": "ee-basics-of-electrical-engineering-lab-new__10",
+      "name": "Verification of Superposition and Thevenin Theorem",
+      "url": "https://bee-iitk.vlabs.ac.in/exp/thevenin-theorem/",
+      "extractedTitle": "Verification of Superposition and Thevenin's Theorem",
+      "summary": "Verification of Superposition and Thevenin's Theorem",
+      "downloadedAt": "2026-12-12T07:26:17.882Z"
+    }
+  ]
+}

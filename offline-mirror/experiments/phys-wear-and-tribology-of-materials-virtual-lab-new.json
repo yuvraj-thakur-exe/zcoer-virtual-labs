@@ -1,0 +1,71 @@
+{
+  "labId": "phys-wear-and-tribology-of-materials-virtual-lab-new",
+  "name": "Wear and Tribology of Materials Virtual Lab (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__1",
+      "name": "Abrasive and Adhesive Wear of Material (metal on metal) and ceramic to polymer articulating pair",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/polymer-articulating-pair/",
+      "extractedTitle": "Types of Wear and Pin on Disc",
+      "summary": "To determine abrasive and adhesive wear of material (metal on metal) and ceramic to polymer articulating pair.",
+      "downloadedAt": "2026-12-12T07:26:44.786Z"
+    },
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__2",
+      "name": "Estimating wear rate via weight loss and volume loss method",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/volume-loss-method/",
+      "extractedTitle": "Estimating Wear Rate",
+      "summary": "Estimation of wear via weight loss and volume loss method",
+      "downloadedAt": "2026-12-12T07:26:45.042Z"
+    },
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__3",
+      "name": "Effect of load on wear of materials",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/effect-of-load/",
+      "extractedTitle": "Effect of load on wear of materials",
+      "summary": "Effect of load on wear of materials To determine effect of load on wear of materials",
+      "downloadedAt": "2026-12-12T07:26:45.277Z"
+    },
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__4",
+      "name": "Effect of sliding speed on wear of materials",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/effect-of-sliding/",
+      "extractedTitle": "Effect of sliding speed",
+      "summary": "Effect of sliding speed on wear of materials",
+      "downloadedAt": "2026-12-12T07:26:44.787Z"
+    },
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__5",
+      "name": "Nanoindentation-Based Measurement of Hardness, Modulus, and Their Correlation with Wear Resistance",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/nanoindentation-measurement/",
+      "extractedTitle": "Nanoindentation-Based Measurement of Hardness, Elastic Modulus, and Their Correlation with Wear Resistance",
+      "summary": "Nanoindentation-Based Measurement of Hardness, Elastic Modulus, and Their Correlation with Wear Resistance To measure the hardness and elastic modulus of materials using instrumented nanoindentation and to understand how these properties influence wear resistance through parameters such as H/E and H 3 /E 2 .",
+      "downloadedAt": "2026-12-12T07:26:44.785Z"
+    },
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__6",
+      "name": "Estimation of Hertzian Contact Pressure",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/hertzian-contact-pressure/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Estimation of Hertzian Contact Pressure during Nanoindentation To estimate the mean and maximum Hertzian contact pressures developed during nanoindentation by determining the contact radius and contact area from load–displacement data, and to understand how localized stresses influence elastic deformation, yielding, and wear initiation.",
+      "downloadedAt": "2026-12-12T07:26:44.804Z"
+    },
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__7",
+      "name": "Estimation of Fracture Toughness Using the Micro or Nano-indentation Data of Ceramics",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/fracture-toughness/",
+      "extractedTitle": "Fracture Toughness of Ceramics Using the Vickers Indentation Crack Length Method",
+      "summary": "Fracture Toughness of Ceramics Using the Vickers Indentation Crack Length Method To determine the indentation fracture toughness (K IC )of a brittle ceramic using the Vickers indentation crack length technique, and to understand how crack size, hardness, and elastic modulus collectively influence crack propagation resistance and failure behavior.",
+      "downloadedAt": "2026-12-12T07:26:44.828Z"
+    },
+    {
+      "id": "phys-wear-and-tribology-of-materials-virtual-lab-new__8",
+      "name": "Micro-scratching of Materials and Damage assessment",
+      "url": "https://wtm-iitk.vlabs.ac.in/exp/micro-scratching/",
+      "extractedTitle": "Micro-scratching of materials and damage assessment",
+      "summary": "Micro-scratching of materials and damage assessment",
+      "downloadedAt": "2026-12-12T07:26:44.805Z"
+    }
+  ]
+}

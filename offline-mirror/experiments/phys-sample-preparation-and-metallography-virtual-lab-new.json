@@ -1,0 +1,87 @@
+{
+  "labId": "phys-sample-preparation-and-metallography-virtual-lab-new",
+  "name": "Sample Preparation and Metallography Virtual Lab (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__1",
+      "name": "Construct of Microscope and its components",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/construct-of-microscope/",
+      "extractedTitle": "Construct of Microscope and its Components",
+      "summary": "Construct of Microscope and its Components The aim of this experiment is to learn The construction of optical microscope Procedure to perform imaging using optical microscope",
+      "downloadedAt": "2026-12-12T07:26:44.065Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__2",
+      "name": "Sectioning, Mounting, and Grinding and Surface Preparation",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/surface-preparation/",
+      "extractedTitle": "Sectioning, Mounting, Grinding, Surface Preparation, Technique for Polishing and Etching of Materials (including Electro",
+      "summary": "Sectioning, Mounting, Grinding, Surface Preparation, Technique for Polishing and Etching of Materials (including Electropolishing, tint etching etc.) The aim of this experiment is to: Study various techniques used for metallographic sample preparation Understand the significance of mounting, polishing, and etching in metallographic analysis",
+      "downloadedAt": "2026-12-12T07:26:44.342Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__3",
+      "name": "Advanced Ceramography Techniques: Preparation and Analysis of Ceramic Microstructures",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/advanced-ceramography-techniques/",
+      "extractedTitle": "Advanced Ceramography Techniques: Preparation and Analysis of Ceramic Microstructures",
+      "summary": "Advanced Ceramography Techniques: Preparation and Analysis of Ceramic Microstructures To prepare and analyze ceramic microstructures using advanced ceramography techniques for accurate evaluation of grain boundaries, phases, and defects.",
+      "downloadedAt": "2026-12-12T07:26:44.078Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__4",
+      "name": "Microscopy: Modes, magnification, and imaging with special contrast techniques like DIC, polarized light etc",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/microscopy/",
+      "extractedTitle": "Microscopy: Modes, Magnification, and Imaging with Special Contrast Techniques Like DIC, Polarized Light etc",
+      "summary": "Microscopy: Modes, Magnification, and Imaging with Special Contrast Techniques Like DIC, Polarized Light etc The aim of this experiment is to study the different imaging modes, magnification levels, and special contrast techniques, including Differential Interference Contrast (DIC) microscopy and Polarized light microscopy.",
+      "downloadedAt": "2026-12-12T07:26:44.096Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__5",
+      "name": "Stereological principles and digital image processing and analysis",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/stereological-principles/",
+      "extractedTitle": "Stereological principles and digital image processing and analysis",
+      "summary": "Stereological principles and digital image processing and analysis The aim of this experiment is to study and apply stereological principles for quantitative metallography, as well as to utilize digital image processing techniques for microstructural analysis.",
+      "downloadedAt": "2026-12-12T07:26:44.116Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__6",
+      "name": "Microstructure of Various Steels (hypoeutectoid, eutectoid and hypereutectoid)",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-steels/",
+      "extractedTitle": "Microstructure of Various Steels (hypoeutectoid, eutectoid and hypereutectoid)",
+      "summary": "Microstructure of Various Steels (hypoeutectoid, eutectoid and hypereutectoid) The aim of this experiment is to study and understand: The eutectoid phase transformation The microstructures of different steel compositions, including hypoeutectoid, eutectoid, and hypereutectoid steels.",
+      "downloadedAt": "2026-12-12T07:26:44.126Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__7",
+      "name": "Microstructure of Various Cast Irons and quantification",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/microstructure-various-cast-irons/",
+      "extractedTitle": "Microstructure of Various Cast Irons and Quantification",
+      "summary": "Microstructure of Various Cast Irons and Quantification The aim of this experiment is to gain deeper insights into: The microstructural characteristics of cast iron under different phase transformations Phase quantification in the microstructure via thresholding technique",
+      "downloadedAt": "2026-12-12T07:26:44.149Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__8",
+      "name": "Microstructure of common metallic materials(Cu, Al, Ti and brass, etc)",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/common-metallic-materials/",
+      "extractedTitle": "Microstructure of Common Metallic Materials (Cu, Al, Ti, brass, etc.)",
+      "summary": "Microstructure of Common Metallic Materials (Cu, Al, Ti, brass, etc.) To study the microstructure of common metallic materials (Al, Cu, Ti, brass, and bronze).",
+      "downloadedAt": "2026-12-12T07:26:44.169Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__9",
+      "name": "Tailoring Microstructure with various heat treatments (annealing, normalizing, and quenching)",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/tailoring-microstructure/",
+      "extractedTitle": "Tailoring Microstructure With Various Heat Treatments (Annealing, Normalizing, and Quenching)",
+      "summary": "Tailoring Microstructure With Various Heat Treatments (Annealing, Normalizing, and Quenching) To study the tailoring of the microstructure of steel using different heat treatments (annealing, normalizing, and quenching).",
+      "downloadedAt": "2026-12-12T07:26:44.181Z"
+    },
+    {
+      "id": "phys-sample-preparation-and-metallography-virtual-lab-new__10",
+      "name": "Quantitative techniques for Grain size measurement (ASTM standard, linear intercept, Jeffries method etc)",
+      "url": "https://spm-iitk.vlabs.ac.in/exp/quantitative-techniques-grain-size/",
+      "extractedTitle": "QUANTITATIVE TECHNIQUES FOR GRAIN SIZE MEASUREMENTS",
+      "summary": "QUANTITATIVE TECHNIQUES FOR GRAIN SIZE MEASUREMENTS The aim of this experiment is twofold: (a) To understand the quantitative techniques for grain size measurement, including the ASTM standard, Heyn’s linear intercept method, and Jeffries planimetric method. (b) To analyse the advantages and limitations of these quantitative techniques in estimating grain size.",
+      "downloadedAt": "2026-12-12T07:26:44.197Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "labId": "cse-computer-networks-lab-new",
+  "name": "Computer Networks Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-computer-networks-lab-new__1",
+      "name": "Carrier Sense Multiple Access with Collision Detection (CSMA/CD)",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/csma-cd/",
+      "extractedTitle": "CSMA/CD",
+      "summary": "To simulate the Carrier Sense Multiple Access with Collision Detection (CSMA/CD) networking technique in order to demonstrate the mechanisms of carrier sensing, data transmission, collision detection via voltage monitoring, and the propagation of jamming signals in a shared network medium.",
+      "downloadedAt": "2026-12-12T07:26:15.171Z"
+    },
+    {
+      "id": "cse-computer-networks-lab-new__2",
+      "name": "Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA)",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/csma-ca/",
+      "extractedTitle": "CSMA-CA",
+      "summary": "To demonstrate the Carrier Sense Multiple Access with Collision Avoidance (CSMA/CA) networking technique by simulating its key mechanisms: carrier sensing, the random backoff algorithm for collision avoidance, and the RTS/CTS handshake to resolve the Hidden Node Problem.",
+      "downloadedAt": "2026-12-12T07:26:15.449Z"
+    },
+    {
+      "id": "cse-computer-networks-lab-new__3",
+      "name": "Subnetting",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/subnetting/",
+      "extractedTitle": "Subnetting",
+      "summary": "This module explains the working of Subnetting in Computer Networks. The aim of the experiment is to perform the following tasks: Convert decimal values to their 3-bit binary equivalents. Determine the required bit size for a Network ID. Calculate and apply a subnet mask based on a given subnet size.",
+      "downloadedAt": "2026-12-12T07:26:15.191Z"
+    },
+    {
+      "id": "cse-computer-networks-lab-new__4",
+      "name": "Distance Vector Routing Algorithm",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/distance-vector-routing/",
+      "extractedTitle": "Distance-Vector Routing Algorithm",
+      "summary": "Distance-Vector Routing Algorithm This module explains the working of Distance-Vector (DV) Routing Algorithm in Computer Networks. It is a major routing algorithm which is iterative, asynchronous, and distributed in nature.",
+      "downloadedAt": "2026-12-12T07:26:15.949Z"
+    },
+    {
+      "id": "cse-computer-networks-lab-new__5",
+      "name": "Link State Routing Algorithm",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/link-state-routing/",
+      "extractedTitle": "Link State Routing Algorithm",
+      "summary": "This module explains the working of Link State Routing Algorithm in Computer Networks. It is a major routing algorithm which uses global information for determining least-cost routes.",
+      "downloadedAt": "2026-12-12T07:26:15.472Z"
+    },
+    {
+      "id": "cse-computer-networks-lab-new__6",
+      "name": "Chat Application using UDP",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/udp-chat/",
+      "extractedTitle": "User Datagram Protocol",
+      "summary": "This module explains the working of User Datagram Protocol in Computer Networks. It is a commonly used light-weight, connectionless transport protocol.",
+      "downloadedAt": "2026-12-12T07:26:15.193Z"
+    },
+    {
+      "id": "cse-computer-networks-lab-new__7",
+      "name": "File Transfer using TCP",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/tcp-file-transfer/",
+      "extractedTitle": "Transmission Control Protocol",
+      "summary": "This module explains the working of Transmission Control Protocol in Computer Networks. It is Internet’s transport-layer, connection-oriented, reliable transport protocol.",
+      "downloadedAt": "2026-12-12T07:26:15.494Z"
+    },
+    {
+      "id": "cse-computer-networks-lab-new__8",
+      "name": "Domain Name System (DNS)",
+      "url": "https://cn-iiith.vlabs.ac.in/exp/dns/",
+      "extractedTitle": "Domain Name System",
+      "summary": "This module explains the working of Domain Name System in Computer Networks. It is an application layer protocol which provides directory service to translate hostnames to IP Addresses.",
+      "downloadedAt": "2026-12-12T07:26:15.217Z"
+    }
+  ]
+}

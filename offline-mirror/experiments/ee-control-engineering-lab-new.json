@@ -1,0 +1,87 @@
+{
+  "labId": "ee-control-engineering-lab-new",
+  "name": "Control Engineering Lab (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "ee-control-engineering-lab-new__1",
+      "name": "Pole-zero plot",
+      "url": "https://ce-dei.vlabs.ac.in/exp/pole-zero-plot/",
+      "extractedTitle": "Analyze the transfer function and pole-zero plot of a control system.",
+      "summary": "Analyze the transfer function and pole-zero plot of a control system. To obtain gain value and locations of poles, zeros to plot in s-plane from a given transfer function of a second order system. To obtain transfer function from the given locations of poles, zeroes and gain value and plot in s-plane",
+      "downloadedAt": "2026-12-12T07:26:18.315Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__2",
+      "name": "First order unity feedback",
+      "url": "https://ce-dei.vlabs.ac.in/exp/first-order-unity-feedback/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "First order unity feedback system Step Response of 1 st order transfer function Impulse Response of 1 st order transfer function",
+      "downloadedAt": "2026-12-12T07:26:18.095Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__3",
+      "name": "Second order unity feedback system",
+      "url": "https://ce-dei.vlabs.ac.in/exp/second-order-unity-feedback-system/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Determination of step and impulse response for a second order unity feedback system To determine: i. Step response of 2nd order system ii. Impulse response of 2nd order system",
+      "downloadedAt": "2026-12-12T07:26:19.826Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__4",
+      "name": "Type zero-one-Two System",
+      "url": "https://ce-dei.vlabs.ac.in/exp/type-zero-one-two-system/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Determine the impulse and step response for type ‘0’, type ‘1’ and type ‘2’ systems Impulse response of Type ‘0’ system Step response of Type ‘0’ system Impulse response of Type ‘1’ system Step response of Type ‘1’ system Impulse response of Type ‘2’ system Step response of Type ‘2’ system",
+      "downloadedAt": "2026-12-12T07:26:18.592Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__5",
+      "name": "Study the effect of addition of zeros to the forward path transfer function of a closed loop system",
+      "url": "https://ce-dei.vlabs.ac.in/exp/study-the-effect-of-addition-of-zeros-to-the-forward-path-transfer-function-of-a-closed-loop-system/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Study the effect of addition of zeros to the forward path transfer function of a closed loop system Effect of addition of zeros to forward path of an open loop system. Effect of addition of zeros to forward path of a closed loop system.",
+      "downloadedAt": "2026-12-12T07:26:18.097Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__6",
+      "name": "Study the effect of addition of poles to the forward path transfer function of a control system",
+      "url": "https://ce-dei.vlabs.ac.in/exp/study-the-effect-of-addition-of-poles-to-the-forward-path-transfer-function-of-a-control-system/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Study the effect of addition of poles to the forward path transfer function of a control system. To study: ​ 1. Effect of addition of poles to forward path of an open loop system. ​ 2. Effect of addition of poles to forward path of a closed loop system.",
+      "downloadedAt": "2026-12-12T07:26:18.106Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__7",
+      "name": "To obtain root locus for a given transfer function of the system",
+      "url": "https://ce-dei.vlabs.ac.in/exp/to-obtain-root-locus-for-a-given-transfer-function-of-the-system/",
+      "extractedTitle": "ROOT LOCUS",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:18.377Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__8",
+      "name": "To obtain bode plot for a given transfer function of the system",
+      "url": "https://ce-dei.vlabs.ac.in/exp/to-obtain-bode-plot-for-a-given-transfer-function-of-the-system/",
+      "extractedTitle": "BODE PLOT",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:18.150Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__9",
+      "name": "Nyquist plot of a second order system",
+      "url": "https://ce-dei.vlabs.ac.in/exp/nyquist-plot-of-a-second-order-system/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Determine the nyquist plot of the given transfer function To determine : Nyquist plot of a second order system",
+      "downloadedAt": "2026-12-12T07:26:18.338Z"
+    },
+    {
+      "id": "ee-control-engineering-lab-new__10",
+      "name": "To study the effect of PI, PD and PID controller on a control system",
+      "url": "https://ce-dei.vlabs.ac.in/exp/to-study-the-effect-of-pi-pd-and-pid-controller-on-a-control-system/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Study the effect of PI, PD and PID controller on system performance. To study the effect of PI, PD and PID controller on a control system",
+      "downloadedAt": "2026-12-12T07:26:18.670Z"
+    }
+  ]
+}

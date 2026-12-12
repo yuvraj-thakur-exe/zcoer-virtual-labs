@@ -1,0 +1,111 @@
+{
+  "labId": "ee-project-system-engineering-and-management-ii-new",
+  "name": "Project / System Engineering and Management II (New)",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__1",
+      "name": "Design and develop a P & ID for Flow sensors calibration set-up",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/pid-flow/",
+      "extractedTitle": "Design and develop a P & ID for Flow sensors calibration set-up",
+      "summary": "Design and develop a P & ID for Flow sensors calibration set-up Design, built, and commission the developed P & I Diagram for the flow sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
+      "downloadedAt": "2026-12-12T07:26:19.692Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__2",
+      "name": "Design and develop a P & ID for Level sensors calibration set-up",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/pid-level/",
+      "extractedTitle": "Design and develop a P & ID for Level sensors calibration set-up",
+      "summary": "Design and develop a P & ID for Level sensors calibration set-up Design, built, and commission the developed P & I Diagram for the level sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
+      "downloadedAt": "2026-12-12T07:26:20.213Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__3",
+      "name": "Design and develop a P & ID for Pressure and Vacuum sensors calibration set-up",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/pid-pressure-vacuum/",
+      "extractedTitle": "Design and develop a P & ID for Pressure and Vacuum sensors calibration set-up",
+      "summary": "Design and develop a P & ID for Pressure and Vacuum sensors calibration set-up Design, built, and commission the developed P & I Diagram for the pressure and vacuum sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
+      "downloadedAt": "2026-12-12T07:26:19.973Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__4",
+      "name": "Design and develop a P & ID for Temperature sensors calibration set-up",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/pid-temperature/",
+      "extractedTitle": "Design and develop a P & ID for Temperature sensors calibration set-up",
+      "summary": "Design and develop a P & ID for Temperature sensors calibration set-up Design, built, and commission the developed P & I Diagram for the temperature sensor calibration setup as per the requirements of the customer To understand the requirements of customer To design the suitable pilot plant to meet the customer requirements To select required control strategy to suit the requirements To test, validate, and confirm suitability of the designed pilot plant",
+      "downloadedAt": "2026-12-12T07:26:19.472Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__5",
+      "name": "Develop an Instrument Index sheet",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/instrument-index/",
+      "extractedTitle": "Develop an Instrument Index sheet",
+      "summary": "Develop an Instrument Index sheet To prepare the detailed instrument Index sheet for the sensor calibration facility to be created and as per P & I Diagram supplied by the consultant To validate it satisfies the customer requirements To prepare the Instrument Index sheet as per standard To seek approval from the Manager Instrumentation",
+      "downloadedAt": "2026-12-12T07:26:19.506Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__6",
+      "name": "Develop Specification sheets for given instruments for a calibration lab",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/specification-sheets/",
+      "extractedTitle": "Develop Specification sheets for given instruments for a calibration lab",
+      "summary": "Develop Specification sheets for given instruments for a calibration lab Prepare the specification sheets for the instruments identified in the P & I Diagram Understand the standard specification sheet as per ISA standard Prepare the specification sheet for the instruments identified in the P & I Diagram Compare the identified instrument's specification sheet with a make and model of a standard equivalent instrument Identify make and model of the readily available instrument in the market",
+      "downloadedAt": "2026-12-12T07:26:20.013Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__7",
+      "name": "Develop Hook up drawings (Control valve, Thermowell, orifice plate, DPT, etc)",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/hook-up-drawing/",
+      "extractedTitle": "Develop Hook up drawings (Control valve, Thermowell, orifice plate, DPT etc.)",
+      "summary": "Develop Hook up drawings (Control valve, Thermowell, orifice plate, DPT etc.) Prepare a hook up diagram for the selected field instruments Understand the requirements of hook up diagram for field instruments Prepare the Bill of Material (BoM) for the selected instruments Draw the hook up diagram for the field instrument Identify the faults in the hook up diagram",
+      "downloadedAt": "2026-12-12T07:26:19.513Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__8",
+      "name": "Interpret GA drawings for a process plant",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/ga-drawings-interpretation/",
+      "extractedTitle": "Interpret GA drawings for a process plant",
+      "summary": "Interpret GA drawings for a process plant Interpret GA (General Arrangement) drawing of the process plant under consideration To study various aspects related to General Arrangement drawing of a pilot plant To identify locations of field instruments mounted on various vessels and pipes To comment on the suitability of the location mapped on GA drawing with reference to maintenance To modify the location based on customer’s suggestions and create as built drawing",
+      "downloadedAt": "2026-12-12T07:26:19.505Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__9",
+      "name": "Create Loop Wiring Diagram for a specific project",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/loop-wiring-diagram/",
+      "extractedTitle": "Create Loop Wiring Diagram for a specific project",
+      "summary": "Create Loop Wiring Diagram for a specific project To create loop wiring diagram for the plant/set-up under consideration To understand various field instruments To validate the control system satisfies the customer requirements To prepare the loop wiring diagram as per standard To seek approval from the Manager Instrumentation",
+      "downloadedAt": "2026-12-12T07:26:19.526Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__10",
+      "name": "Develop GA and mimic diagram of a control panel",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/ga-mimic-diagram/",
+      "extractedTitle": "Develop GA and mimic diagram of a control panel",
+      "summary": "Develop GA and mimic diagram of a control panel Interpret GA (General Arrangement) drawing mimic diagram of a control panel of the process plant under consideration To study various aspects related to General Arrangement drawing of a control panel To identify locations of panel mounted instruments and control system To comment on the suitability and standard practices followed while developing mimic diagram of a plant To develop a method to suggest modifications if any after commissioning",
+      "downloadedAt": "2026-12-12T07:26:19.776Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__11",
+      "name": "To learn procedure to perform pre-commissioning activities",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/precommissioning-procedure/",
+      "extractedTitle": "To learn procedure to perform pre-commissioning activities",
+      "summary": "To learn procedure to perform pre-commissioning activities To learn and implement procedure for pre-commissioning activities for a plant To list all the documents required for the pre-commissioning of a plant To decide the chronological sequence for these activities To identify the impact of wrong sequence To implement the sample activities and check its efficacy",
+      "downloadedAt": "2026-12-12T07:26:19.531Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__12",
+      "name": "Develop a fault-finding and maintenance schedule for a process plant",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/fault-maintenance-schedule/",
+      "extractedTitle": "Develop a fault finding and maintenance schedule for a process plant",
+      "summary": "Develop a fault finding and maintenance schedule for a process plant Develop a fault finding and maintenance schedule for the process plant under consideration To study various methods used for finding faults in the plant To identify faults in a process plant and suggest remedial actions To create a maintenance schedule for a control system deployed in a process plant To create a mechanism to track the efficiency of the maintenance work based on the service Level Agreement (SLA) if any",
+      "downloadedAt": "2026-12-12T07:26:19.776Z"
+    },
+    {
+      "id": "ee-project-system-engineering-and-management-ii-new__13",
+      "name": "Interpret the event and alarm diagram for the smooth running of a plant",
+      "url": "https://psem2-coep.vlabs.ac.in/exp/event-alarm-diagram/",
+      "extractedTitle": "Interpret the event and alarm diagram for smooth running of a plant",
+      "summary": "Interpret the event and alarm diagram for smooth running of a plant Interpret the event and alarm diagrams for the smooth running of the process plant under consideration To study various events which can lead to tripping of the plant To List sequence of alarms which will need attention of the operator To create an escalation matrix for event sequence for a process plant To devise a mechanism for the actions to be taken by every role in the process plant",
+      "downloadedAt": "2026-12-12T07:26:19.552Z"
+    }
+  ]
+}

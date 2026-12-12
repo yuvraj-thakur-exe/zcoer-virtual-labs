@@ -1,0 +1,71 @@
+{
+  "labId": "civil-design-of-reinforced-cement-concrete-structure-lab-new",
+  "name": "Design of Reinforced Cement Concrete Structure Lab (New)",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__1",
+      "name": "Design of Rectangular Reinforced Concrete Beam",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/rectangular-concrete-beam/",
+      "extractedTitle": "Design of Rectangular Reinforced Concrete Beam",
+      "summary": "Design of Rectangular Reinforced Concrete Beam To design singly reinforced beam",
+      "downloadedAt": "2026-12-12T07:26:24.736Z"
+    },
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__2",
+      "name": "Design of Flanged Reinforced Concrete Beam",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/flanged-concrete-beam/",
+      "extractedTitle": "Design of flanged Reinforced concrete beam",
+      "summary": "Design of flanged Reinforced concrete beam To design a flanged Reinforced concrete beam To analyse and design a flanged beam",
+      "downloadedAt": "2026-12-12T07:26:24.993Z"
+    },
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__3",
+      "name": "Design of Reinforced Concrete Slab",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/concrete-slab/",
+      "extractedTitle": "Design of Reinforced Concrete Slab",
+      "summary": "Design of Reinforced Concrete Slab To design a one-way reinforced concrete slab for a given set of loading and design parameters To design a two-way reinforced concrete slab to support a given load under specified conditions To understand the principles of structural design related to one-way slabs To determine the design loads including dead load, live load, and other applicable loads To calculate the bending moments, shear forces, and deflections in the one-way slab To select appropriate reinforcement for the slab based on design criteria To sketch the reinforcement layout and detail the reinforcement specifications To understand the princi",
+      "downloadedAt": "2026-12-12T07:26:25.030Z"
+    },
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__4",
+      "name": "Design of Staircase",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/design-staircase/",
+      "extractedTitle": "Design of Staircases",
+      "summary": "To design a safe, functional, and durable reinforced concrete (RC) staircase for a building, considering user comfort, structural integrity, and code requirements Understand the principles and guidelines governing the design of staircases, including building codes, safety regulations, and architectural considerations Calculate the dimensions of the staircase components, including risers, treads, and landing areas, to ensure comfortable and safe usage for occupants load calculations to verify the stability and load-bearing capacity of the staircase under anticipated usage conditions Prepare detailed construction drawings and specifications tha",
+      "downloadedAt": "2026-12-12T07:26:24.765Z"
+    },
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__5",
+      "name": "Design of RC Short Column with Axial Load",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/rc-short-column/",
+      "extractedTitle": "Design a reinforced concrete (RC) short column with axial load",
+      "summary": "Design a reinforced concrete (RC) short column with axial load To design a safe and efficient reinforced concrete (RC) short column subjected to both axial compression (direct force) and uniaxial bending (bending about one axis). Determine the combined effect of axial load and bending moment on the column's capacity Design the column section and reinforcement to resist the applied loads while ensuring strength and serviceability Satisfy all relevant code requirements for short column design under combined axial and flexural loads",
+      "downloadedAt": "2026-12-12T07:26:24.765Z"
+    },
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__6",
+      "name": "Design of RC Short Column with Axial Load and Bending Moment",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/rc-short-column-bending/",
+      "extractedTitle": "Design of RC Short Column with Axial Load and Bending Moment",
+      "summary": "Design of RC Short Column with Axial Load and Bending Moment To design a reinforced concrete (RC) short column subjected to an axial load, ensuring that it can safely resist the applied load while meeting the required strength and serviceability criteria. Understand the principles and theories governing the design of RC short columns, including material properties, load combinations, and design codes Determine the required dimensions of the column cross-section Calculate the amount and arrangement of steel reinforcement needed Ensure the column meets strength and serviceability requirements for the applied axial load",
+      "downloadedAt": "2026-12-12T07:26:25.073Z"
+    },
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__7",
+      "name": "Design of RC Isolated Footing with Axial Load",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/rc-isolated-footing/",
+      "extractedTitle": "Design of RC Isolated Footing with Axial Load",
+      "summary": "Design of RC Isolated Footing with Axial Load To design a safe and stable reinforced concrete (RC) isolated footing that can adequately support the axial load from a column in a structure. Determine the required size and depth of the footing based on the applied axial load and allowable soil bearing capacity Design the reinforcement for the footing slab to resist bending moments and shear forces induced by the load Ensure the footing meets all relevant code requirements for strength, serviceability, and durability",
+      "downloadedAt": "2026-12-12T07:26:24.788Z"
+    },
+    {
+      "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__8",
+      "name": "Design of RC Isolated Footing with Axial Load and Bending Moment",
+      "url": "https://drccs-coep.vlabs.ac.in/exp/rc-footing-bending-moment/",
+      "extractedTitle": "Design of RC Isolated Footing with Axial Load and Bending Moment",
+      "summary": "Design of RC Isolated Footing with Axial Load and Bending Moment To design a safe and stable reinforced concrete (RC) isolated footing that can adequately support the axial load from a column in a structure Determine the required size and depth of the footing based on the applied axial load and allowable soil bearing capacity Design the reinforcement for the footing slab to resist bending moments and shear forces induced by the load Ensure the footing meets all relevant code requirements for strength, serviceability, and durability",
+      "downloadedAt": "2026-12-12T07:26:24.787Z"
+    }
+  ]
+}

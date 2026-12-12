@@ -1,0 +1,63 @@
+{
+  "labId": "cse-distributed-systems-virtual-lab-ii-new",
+  "name": "Distributed Systems Virtual Lab II (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-distributed-systems-virtual-lab-ii-new__1",
+      "name": "Consistent Hashing",
+      "url": "https://dsys2-iiith.vlabs.ac.in/exp/consistent-hashing/",
+      "extractedTitle": "Consistent hashing",
+      "summary": "In this experiment, we study consistent hashing. To this end, we allow the student user to control parameters such as the number of machines to be used to store objects, the number of objects to store, and also control the churn in the system by allowing the user to add or remove machines. In this setting, the intent is to study the load and balance achieved by the distributed hash table and compare these with the ideal scenario of uniform load.",
+      "downloadedAt": "2026-12-12T07:26:16.631Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-ii-new__2",
+      "name": "Maekawa Quorum Based Mutual Exclusion",
+      "url": "https://dsys2-iiith.vlabs.ac.in/exp/maekawa-quorum-mutual-exclusion/",
+      "extractedTitle": "Maekawa's Quorum-Based Mutual Exclusion Algorithm",
+      "summary": "Maekawa's Quorum-Based Mutual Exclusion Algorithm To understand and implement Maekawa's algorithm for mutual exclusion in a distributed system. The experiment aims to demonstrate how a quorum-based approach can ensure that only one process accesses a critical section at a time, while minimizing the number of messages exchanged.",
+      "downloadedAt": "2026-12-12T07:26:16.876Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-ii-new__3",
+      "name": "Consensus with Crash Failures",
+      "url": "https://dsys2-iiith.vlabs.ac.in/exp/consensus-crash-failures/",
+      "extractedTitle": "Distributed Consensus - Crash Failures Scenario",
+      "summary": "Distributed Consensus - Crash Failures Scenario To study the behavior of distributed consensus algorithm in the presence of crash failures by simulating various scenarios, including different numbers of processes and process crashes (under the fail-stop model).",
+      "downloadedAt": "2026-12-12T07:26:16.345Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-ii-new__4",
+      "name": "Byzantine Failures Scenario",
+      "url": "https://dsys2-iiith.vlabs.ac.in/exp/byzantine-failures-scenario/",
+      "extractedTitle": "Understanding Byzantine Failures in Distributed Systems",
+      "summary": "Understanding Byzantine Failures in Distributed Systems To understand the concept of Byzantine failures in distributed systems and how they can be tolerated using algorithms like Practical Byzantine Fault Tolerance (PBFT). This experiment will demonstrate how a consensus can be reached among nodes even when some of them are faulty or malicious.",
+      "downloadedAt": "2026-12-12T07:26:16.388Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-ii-new__5",
+      "name": "2-Phase Commit without Failures",
+      "url": "https://dsys2-iiith.vlabs.ac.in/exp/two-phase-commit-no-failures/",
+      "extractedTitle": "2 Phase Commit with and without failures",
+      "summary": "2 Phase Commit with and without failures To simulate the Two-Phase Commit (2PC) protocol over one coordinator and four participants - allowing controlled crashes and link failures - and to verify that, despite these faults, the system always reaches a consistent global outcome (either all commit or all abort).",
+      "downloadedAt": "2026-12-12T07:26:16.368Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-ii-new__6",
+      "name": "Chord System",
+      "url": "https://dsys2-iiith.vlabs.ac.in/exp/chord-system/",
+      "extractedTitle": "Chord System",
+      "summary": "The aim of this experiment is to understand the Chord distributed hash table's design principles by interactively building and manipulating a Chord ring, resolving key lookups, and managing dynamic node joins/leaves through guided challenges.",
+      "downloadedAt": "2026-12-12T07:26:16.669Z"
+    },
+    {
+      "id": "cse-distributed-systems-virtual-lab-ii-new__7",
+      "name": "2-Phase Commit Protocol Simulation",
+      "url": "https://dsys2-iiith.vlabs.ac.in/exp/two-phase-commit-protocol/",
+      "extractedTitle": "2-Phase Commit Protocol Simulation",
+      "summary": "2-Phase Commit Protocol Simulation To understand the functionality of the Two-Phase Commit (2PC) protocol in distributed systems. This experiment simulates various scenarios, including normal operation and different failure modes, to demonstrate how 2PC ensures atomicity and consistency across multiple participants in a distributed transaction.",
+      "downloadedAt": "2026-12-12T07:26:16.408Z"
+    }
+  ]
+}

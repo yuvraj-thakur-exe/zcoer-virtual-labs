@@ -1,0 +1,87 @@
+{
+  "labId": "ee-power-electronics-ii-virtual-lab-new",
+  "name": "Power Electronics II Virtual Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__1",
+      "name": "Characteristics of high frequency MOSFET switching power device",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/mosfet-switching-power/",
+      "extractedTitle": "Characteristics of high frequency MOSFET switching power device.",
+      "summary": "Characteristics of high frequency MOSFET switching power device.",
+      "downloadedAt": "2026-12-12T07:26:18.963Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__2",
+      "name": "Characteristics of high frequency IGBT switching power device",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/igbt-switching-power/",
+      "extractedTitle": "Characteristics of high frequency IGBT switching power device",
+      "summary": "Characteristics of high frequency IGBT switching power device",
+      "downloadedAt": "2026-12-12T07:26:19.472Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__3",
+      "name": "Performance measurement and analysis of single phase AC-DC uncontrolled bridge rectifier with Capacitive filter",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/uncontrolled-bridge-rectifier/",
+      "extractedTitle": "Performance Measurement and Analysis of Single-phase AC-DC Uncontrolled Bridge Rectifier with Capacitive Filter",
+      "summary": "Performance Measurement and Analysis of Single-phase AC-DC Uncontrolled Bridge Rectifier with Capacitive Filter",
+      "downloadedAt": "2026-12-12T07:25:00.574Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__4",
+      "name": "Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with R and RL Load",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/controlled-bridge-rectifier-rl/",
+      "extractedTitle": "Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with R and RL Load",
+      "summary": "Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with R and RL Load",
+      "downloadedAt": "2026-12-12T07:26:20.707Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__5",
+      "name": "Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with different filters",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/controlled-bridge-rectifier-different-filters/",
+      "extractedTitle": "Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with different filters",
+      "summary": "Performance measurement and analysis of single phase AC-DC controlled bridge rectifier with different filters",
+      "downloadedAt": "2026-12-12T07:26:18.977Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__6",
+      "name": "Performance measurement and analysis of DC-DC buck regulator",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/buck-regulator/",
+      "extractedTitle": "Performance measurement and analysis of DC-DC buck regulator",
+      "summary": "Performance measurement and analysis of DC-DC buck regulator",
+      "downloadedAt": "2026-12-12T07:26:19.221Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__7",
+      "name": "Performance measurement and analysis of DC-DC boost regulator",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/boost-regulator/",
+      "extractedTitle": "Performance measurement and analysis of DC-DC boost regulator",
+      "summary": "Performance measurement and analysis of DC-DC boost regulator",
+      "downloadedAt": "2026-12-12T07:26:19.480Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__8",
+      "name": "Performance measurement and analysis of single phase AC voltage controller",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/single-phase-ac-voltage/",
+      "extractedTitle": "Performance measurement and analysis of single phase AC voltage controller",
+      "summary": "Performance measurement and analysis of single phase AC voltage controller",
+      "downloadedAt": "2026-12-12T07:26:18.979Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__9",
+      "name": "Performance measurement and analysis of isolated DC-DC push-pull regulator",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/push-pull-regulator/",
+      "extractedTitle": "Performance measurement and analysis of isolated DC-DC push-pull regulator",
+      "summary": "Performance measurement and analysis of isolated DC-DC push-pull regulator",
+      "downloadedAt": "2026-12-12T07:26:18.985Z"
+    },
+    {
+      "id": "ee-power-electronics-ii-virtual-lab-new__10",
+      "name": "Performance measurement and analysis of 1-phase IGBT inverter with sinusoidal PWM control",
+      "url": "https://pe2-iitd.vlabs.ac.in/exp/sinusoidal-pwm-control/",
+      "extractedTitle": "Performance measurement and analysis of 1-phase IGBT inverter with sinusoidal PWM control",
+      "summary": "Performance measurement and analysis of 1-phase IGBT inverter with sinusoidal PWM control",
+      "downloadedAt": "2026-12-12T07:26:19.000Z"
+    }
+  ]
+}

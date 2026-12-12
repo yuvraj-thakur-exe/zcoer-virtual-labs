@@ -1,0 +1,95 @@
+{
+  "labId": "civil-ground-water-engineering-virtual-lab-new",
+  "name": "Ground Water Engineering Virtual Lab (New)",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__1",
+      "name": "Percolation test of soil",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/percolation-test/",
+      "extractedTitle": "Percolation Rate Test",
+      "summary": "To find the percolation rate of the soil samples.",
+      "downloadedAt": "2026-12-12T07:26:25.457Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__2",
+      "name": "Infiltration test using simple (tube type) infiltrometer",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/simple-infiltrometer/",
+      "extractedTitle": "Infiltration test using simple (tube type) infiltrometer",
+      "summary": "Infiltration test using simple (tube type) infiltrometer To measure the rate of infiltration or the rate at which water enters in soil.",
+      "downloadedAt": "2026-12-12T07:26:25.477Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__3",
+      "name": "Infiltration test using double-ring infiltrometer",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/double-ring-infiltrometer/",
+      "extractedTitle": "Infiltration test using double-ring infiltrometer",
+      "summary": "Infiltration test using double-ring infiltrometer To determine the rate of infiltration, i.e., the rate at which water enters the soil.",
+      "downloadedAt": "2026-12-12T07:26:25.722Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__4",
+      "name": "Determination of transmissivity of the aquifer",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/transmissivity-aquifer/",
+      "extractedTitle": "Determination of transmissivity of a highly permeable soil in an aquifer",
+      "summary": "Determination of transmissivity of a highly permeable soil in an aquifer To determine the transmissivity of a highly permeable soil in an aquifer and thereby evaluate the pumping characteristics of the aquifer.",
+      "downloadedAt": "2026-12-12T07:26:25.477Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__5",
+      "name": "Determination of hydraulic conductivity of the aquifer using Constant head test",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/hydraulic-conductivity-aquifer/",
+      "extractedTitle": "Determination of coeficient of Permeability by constant head permeability test",
+      "summary": "Determination of coeficient of Permeability by constant head permeability test To determine coefficient of permeability of given soil sample by constant head permeability test.",
+      "downloadedAt": "2026-12-12T07:26:25.739Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__6",
+      "name": "Determination of hydraulic conductivity of the aquifer using Falling head test",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/hydraulic-conductivity-aquifer-falling-head-test/",
+      "extractedTitle": "Determination of Hydraulic Conductivity of the Aquifer using Falling head test",
+      "summary": "Determination of Hydraulic Conductivity of the Aquifer using Falling head test To determine coefficient of permeability of given soil sample by constant head permeability test.",
+      "downloadedAt": "2026-12-12T07:26:25.495Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__7",
+      "name": "Geo-resistivity test for Groundwater level identification",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/groundwater-level-identification/",
+      "extractedTitle": "Geo-resistivity test for Groundwater level identification",
+      "summary": "Geo-resistivity test for Groundwater level identification Determination of Ground water Level through Georesistivity method",
+      "downloadedAt": "2026-12-12T07:26:25.979Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__8",
+      "name": "Geo-resistivity test for bedrock identification",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/bedrock-identification/",
+      "extractedTitle": "Geo-resistivity test for bedrock identification",
+      "summary": "Geo-resistivity test for bedrock identification To obtain the resistivity of the ground with the help of Georesistivity meter.",
+      "downloadedAt": "2026-12-12T07:26:25.497Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__9",
+      "name": "Subsurface investigation using ground penetrating radar",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/subsurface-investigation/",
+      "extractedTitle": "Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping",
+      "summary": "Subsurface imaging using Ground Penetrating Radar (GPR) for utility mapping",
+      "downloadedAt": "2026-12-12T07:26:25.478Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__10",
+      "name": "Groundwater level identification using ground penetrating radar",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/ground-penetrating-radar/",
+      "extractedTitle": "Groundwater level identification using Ground Penetrating Radar",
+      "summary": "Groundwater level identification using Ground Penetrating Radar To identify the position and depth of the underground utility with help of Ground penetrating Radar.",
+      "downloadedAt": "2026-12-12T07:26:25.496Z"
+    },
+    {
+      "id": "civil-ground-water-engineering-virtual-lab-new__11",
+      "name": "Determination of specific yield of open well",
+      "url": "https://gwe-nitk.vlabs.ac.in/exp/specific-yield-open-well/",
+      "extractedTitle": "Determination of Specific Yield of Open well",
+      "summary": "Determination of Specific Yield of Open well To determination of Specific Yield of Open well",
+      "downloadedAt": "2026-12-12T07:26:25.496Z"
+    }
+  ]
+}

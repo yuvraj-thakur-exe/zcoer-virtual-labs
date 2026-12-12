@@ -1,0 +1,39 @@
+{
+  "labId": "chemeng-fluid-properties-virtual-lab-new",
+  "name": "Fluid Properties Virtual Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-fluid-properties-virtual-lab-new__1",
+      "name": "Density, Specific Gravity, and Specific Weight",
+      "url": "https://fm-fp-iitb.vlabs.ac.in/exp/density-gravity-weight/",
+      "extractedTitle": "Density, Specific Gravity and Specific Weight",
+      "summary": "Density, Specific Gravity and Specific Weight",
+      "downloadedAt": "2026-12-12T07:26:28.334Z"
+    },
+    {
+      "id": "chemeng-fluid-properties-virtual-lab-new__2",
+      "name": "Dynamic and Kinematic Viscosity",
+      "url": "https://fm-fp-iitb.vlabs.ac.in/exp/dynamic-kinematic-viscosity/",
+      "extractedTitle": "Dynamic and Kinematic Viscosity",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.370Z"
+    },
+    {
+      "id": "chemeng-fluid-properties-virtual-lab-new__3",
+      "name": "Bulk Modulus and Compressibility",
+      "url": "https://fm-fp-iitb.vlabs.ac.in/exp/compressibility/",
+      "extractedTitle": "Fuid Properties: Bulk Modulus and Compressibility",
+      "summary": "Fuid Properties: Bulk Modulus and Compressibility",
+      "downloadedAt": "2026-12-12T07:26:28.358Z"
+    },
+    {
+      "id": "chemeng-fluid-properties-virtual-lab-new__4",
+      "name": "Hydraulic Press",
+      "url": "https://fm-fp-iitb.vlabs.ac.in/exp/hydraulic-press/",
+      "extractedTitle": "Hydraulic Press",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.653Z"
+    }
+  ]
+}

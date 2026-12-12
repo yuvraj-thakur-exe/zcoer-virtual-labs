@@ -1,0 +1,79 @@
+{
+  "labId": "me-dynamics-of-machine-lab",
+  "name": "Dynamics of Machine Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "me-dynamics-of-machine-lab__1",
+      "name": "Dynamics analysis of Four bar mechanism",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/four-bar-mechanism/",
+      "extractedTitle": "Dynamic Analysis of Four Bar Mechanism",
+      "summary": "Dynamic Analysis of Four Bar Mechanism The purpose of this experiment is to analyze offset, acceleration of center of gravity of links, forces on each link of four bar mechanism, with the help of position, velocity and acceleration diagram.",
+      "downloadedAt": "2026-12-12T07:26:21.517Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__2",
+      "name": "Dynamics analysis of slider crank mechanism",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/slider-crank-mechanism/",
+      "extractedTitle": "Dynamic Analysis of Slider Crank Mechanism",
+      "summary": "Dynamic Analysis of Slider Crank Mechanism The purpose of this experiment is to analyze offset, acceleration of center of gravity of links, forces on each link of slider crank mechanism, with the help of position, velocity and acceleration diagram.",
+      "downloadedAt": "2026-12-12T07:26:21.285Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__3",
+      "name": "Proell Governer",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/proell-governet/",
+      "extractedTitle": "Proell Governor",
+      "summary": "To visualize the working and effect of speed change of proell governor through simulation.",
+      "downloadedAt": "2026-12-12T07:26:21.285Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__4",
+      "name": "Porter Governer",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/porter-governer/",
+      "extractedTitle": "Porter Governor",
+      "summary": "To visualize the working and effect of speed change of porter governor through simulation.",
+      "downloadedAt": "2026-12-12T07:26:21.303Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__5",
+      "name": "Hartnell Governer",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/hartnell-governer/",
+      "extractedTitle": "Hartnell Governor",
+      "summary": "To visualize the working and effect of speed change of hartnell governor through simulation.",
+      "downloadedAt": "2026-12-12T07:26:21.304Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__6",
+      "name": "Balancing of multiple mass in single plane",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/multiple-mass-in-single-plane/",
+      "extractedTitle": "Balancing of Multiple Mass in Single Plane",
+      "summary": "Balancing of Multiple Mass in Single Plane The purpose of the experiment is to determine the phase angle, position and mass to balance the effect of the centrifugal forces caused by rotating masses in a single plane.",
+      "downloadedAt": "2026-12-12T07:26:21.323Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__7",
+      "name": "Balancing of Multiple Mass in Multiple Plane",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/muliple-mass-in-multiple-plane/",
+      "extractedTitle": "Balancing of Multiple Mass in Multiple Plane",
+      "summary": "Balancing of Multiple Mass in Multiple Plane The purpose of this experiment is to take an unbalanced system with rotating masses and adjust the radii of the two outer masses, calculate their mass and angular positions to balance the system.",
+      "downloadedAt": "2026-12-12T07:26:21.324Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__8",
+      "name": "Disc Type Flywheel",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/disc-type-flywheel/",
+      "extractedTitle": "Disc Type Flywheel",
+      "summary": "The aim of the simulation is to calculate and compare the experimental and theoretical moment of inertia by varying the radius of disc type flywheel and mass of the metal ball.",
+      "downloadedAt": "2026-12-12T07:26:21.347Z"
+    },
+    {
+      "id": "me-dynamics-of-machine-lab__9",
+      "name": "Rim Type Flywheel",
+      "url": "https://dom-nitk.vlabs.ac.in/exp/rim-type-flywheel/",
+      "extractedTitle": "Rim Type Flywheel",
+      "summary": "The aim of the simulation is to calculate and compare the experimental and theoretical moment of inertia by varying the radius of rim type flywheel and the mass of the metal ball.",
+      "downloadedAt": "2026-12-12T07:26:21.610Z"
+    }
+  ]
+}

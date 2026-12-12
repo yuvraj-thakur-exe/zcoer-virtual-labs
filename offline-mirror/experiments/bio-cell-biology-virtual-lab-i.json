@@ -1,0 +1,71 @@
+{
+  "labId": "bio-cell-biology-virtual-lab-i",
+  "name": "Cell Biology Virtual Lab I",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-cell-biology-virtual-lab-i__1",
+      "name": "Isolation of Chloroplast",
+      "url": "https://cbi-au.vlabs.ac.in/exp/isolation-of-chloroplast/",
+      "extractedTitle": "Isolation of Chloroplast",
+      "summary": "To isolate chloroplast and estimate the chlorophyll concentration from spinach leaves.",
+      "downloadedAt": "2026-12-12T07:26:35.721Z"
+    },
+    {
+      "id": "bio-cell-biology-virtual-lab-i__2",
+      "name": "Light Microscope",
+      "url": "https://cbi-au.vlabs.ac.in/exp/light-microscope/",
+      "extractedTitle": "Light Microscope",
+      "summary": "To study the various parts and working of a microscope.",
+      "downloadedAt": "2026-12-12T07:26:35.979Z"
+    },
+    {
+      "id": "bio-cell-biology-virtual-lab-i__3",
+      "name": "Cell Organization and Sub Cellular Structure Studies",
+      "url": "https://cbi-au.vlabs.ac.in/exp/cell-organization/",
+      "extractedTitle": "Cell Organization and Sub Cellular Structure Studies (Prokaryotic and Eukaryotic)",
+      "summary": "Cell Organization and Sub Cellular Structure Studies (Prokaryotic and Eukaryotic) To study the specimen preparation step for a prokaryotic cell. To study the procedure of simple staining.",
+      "downloadedAt": "2026-12-12T07:26:35.745Z"
+    },
+    {
+      "id": "bio-cell-biology-virtual-lab-i__4",
+      "name": "Isolation of Mitochondria",
+      "url": "https://cbi-au.vlabs.ac.in/exp/isolation-of-mitochondria/",
+      "extractedTitle": "Isolation of Mitochondria",
+      "summary": "To isolate mitochondria from the cell through differential and density gradient centrifugation.",
+      "downloadedAt": "2026-12-12T07:26:35.766Z"
+    },
+    {
+      "id": "bio-cell-biology-virtual-lab-i__5",
+      "name": "Transfection",
+      "url": "https://cbi-au.vlabs.ac.in/exp/transfection/",
+      "extractedTitle": "Transfection",
+      "summary": "• To understand the Functionality and structure of cells through the process of Transfection. • To study gene expression and Protein expression.",
+      "downloadedAt": "2026-12-12T07:26:36.261Z"
+    },
+    {
+      "id": "bio-cell-biology-virtual-lab-i__6",
+      "name": "Basics of Plant Tissue Culture",
+      "url": "https://cbi-au.vlabs.ac.in/exp/plant-tissue-culture/",
+      "extractedTitle": "Basics of Plant Tissue Culture",
+      "summary": "To know the basics of plant tissue culturing. To know the production of callus from carrot. Measure the efficacy of root and shoot.",
+      "downloadedAt": "2026-12-12T07:26:35.746Z"
+    },
+    {
+      "id": "bio-cell-biology-virtual-lab-i__7",
+      "name": "Glucose Uptake Assay",
+      "url": "https://cbi-au.vlabs.ac.in/exp/glucose-uptake-assay/",
+      "extractedTitle": "Glucose Uptake Assay",
+      "summary": "To find out the glucose uptake activity of the cells. To find out the effect of plant extract and other products on glucose uptake activity.",
+      "downloadedAt": "2026-12-12T07:26:36.035Z"
+    },
+    {
+      "id": "bio-cell-biology-virtual-lab-i__8",
+      "name": "Isolation of Endoplasmic Reticulum",
+      "url": "https://cbi-au.vlabs.ac.in/exp/isolation-of-endoplasmic-reticulum/",
+      "extractedTitle": "Isolation of Endoplasmic Reticulum",
+      "summary": "Isolation of Endoplasmic Reticulum To isolate the endoplasmic reticulum from mammalian cells.",
+      "downloadedAt": "2026-12-12T07:26:36.294Z"
+    }
+  ]
+}

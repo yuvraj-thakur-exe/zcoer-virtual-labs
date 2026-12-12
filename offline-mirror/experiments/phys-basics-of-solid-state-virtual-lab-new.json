@@ -1,0 +1,55 @@
+{
+  "labId": "phys-basics-of-solid-state-virtual-lab-new",
+  "name": "Basics of Solid State Virtual Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "phys-basics-of-solid-state-virtual-lab-new__1",
+      "name": "Primitive Vectors",
+      "url": "https://bss-iiith.vlabs.ac.in/exp/primitive-vectors/",
+      "extractedTitle": "Bravais Lattices",
+      "summary": "To understand the concept of Bravais lattice",
+      "downloadedAt": "2026-12-12T07:26:39.713Z"
+    },
+    {
+      "id": "phys-basics-of-solid-state-virtual-lab-new__2",
+      "name": "Unit Cells",
+      "url": "https://bss-iiith.vlabs.ac.in/exp/unit-cells/",
+      "extractedTitle": "Unit Cells",
+      "summary": "The aim of this experiment is to help the user form primitive and non-primitive unit cells from a lattice. The focus is on understanding the unit cell as a geometric entity, before introducing atoms when discussing crystal structures.",
+      "downloadedAt": "2026-12-12T07:26:39.726Z"
+    },
+    {
+      "id": "phys-basics-of-solid-state-virtual-lab-new__3",
+      "name": "Construct Lattice",
+      "url": "https://bss-iiith.vlabs.ac.in/exp/construct-lattice/",
+      "extractedTitle": "Lattice Construction",
+      "summary": "The aim of this experiment is to construct basic Bravais lattices. This experiment aims at giving the user a better insight at how these lattices exist in real crystals through their construction using different layers and repeating them.",
+      "downloadedAt": "2026-12-12T07:26:39.735Z"
+    },
+    {
+      "id": "phys-basics-of-solid-state-virtual-lab-new__4",
+      "name": "Reciprocal Lattices",
+      "url": "https://bss-iiith.vlabs.ac.in/exp/reciprocal-lattices/",
+      "extractedTitle": "Reciprocal Lattices",
+      "summary": "The aim of this experiment is to understand the theory behind reciprocal lattices, primarily about construction of these reciprocal lattices using the reciprocal vectors. By the end of the experiment, the user is expected to be able to find the reciprocal vectors for a given lattice and hence build the reciprocal lattice for a given lattice.",
+      "downloadedAt": "2026-12-12T07:26:39.755Z"
+    },
+    {
+      "id": "phys-basics-of-solid-state-virtual-lab-new__5",
+      "name": "Miller Indices",
+      "url": "https://bss-iiith.vlabs.ac.in/exp/miller-indices/",
+      "extractedTitle": "Miller Indices",
+      "summary": "The aim of this experiment is to understand the concept of Miller planes and Miller indices. By the end of this experiment, it is expected that the user has a good understanding of Miller planes, Miller indices and also the ability to construct a Miller plane given specific Miller indices.",
+      "downloadedAt": "2026-12-12T07:26:39.765Z"
+    },
+    {
+      "id": "phys-basics-of-solid-state-virtual-lab-new__6",
+      "name": "Symmetries",
+      "url": "https://bss-iiith.vlabs.ac.in/exp/symmetries/",
+      "extractedTitle": "Symmetries in crystal structures",
+      "summary": "Symmetries in crystal structures The aim of this experiment is to understand the different types of symmetries that exist in crystal structures. There are many types of symmetries in crystals but it is expected that the user has a good understanding of a select few symmetries in crystal structures.",
+      "downloadedAt": "2026-12-12T07:26:39.781Z"
+    }
+  ]
+}

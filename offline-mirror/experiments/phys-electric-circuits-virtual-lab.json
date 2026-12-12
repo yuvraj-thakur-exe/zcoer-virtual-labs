@@ -1,0 +1,95 @@
+{
+  "labId": "phys-electric-circuits-virtual-lab",
+  "name": "Electric Circuits Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-electric-circuits-virtual-lab__1",
+      "name": "Parallel RC Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/parallel-rc-circuits/",
+      "extractedTitle": "Parallel RC Circuits",
+      "summary": "To design parallel RC circuit and find out the current flowing thorugh each component.",
+      "downloadedAt": "2026-12-12T07:26:40.730Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__2",
+      "name": "Parallel LC Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/parallel-lc-circuits/",
+      "extractedTitle": "Parallel LC Circuits",
+      "summary": "To design parallel LC circuit and find out the current flowing thorugh each component.",
+      "downloadedAt": "2026-12-12T07:26:40.986Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__3",
+      "name": "Parallel RL Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/parallel-rl-circuits/",
+      "extractedTitle": "Parallel RL Circuits",
+      "summary": "To design parallel RL circuit and find out the current flowing thorugh each component.",
+      "downloadedAt": "2026-12-12T07:26:40.749Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__4",
+      "name": "Parallel LCR Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/parallel-lcr-circuits/",
+      "extractedTitle": "Parallel LCR Circuits",
+      "summary": "To study the variation in current and voltage in a parallel LCR circuit. To find the resonant frequency of the designed parallel LCR circuit.",
+      "downloadedAt": "2026-12-12T07:26:40.774Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__5",
+      "name": "Thevenin's Theorem",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/thevenins-theorem/",
+      "extractedTitle": "Thevenin's Theorem",
+      "summary": "To verify Thevenin’s Theorem by determining the Thevenin equivalent voltage (V Th ) and Thevenin equivalent resistance (R Th ) of a given linear electrical network",
+      "downloadedAt": "2026-12-12T07:26:40.748Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__6",
+      "name": "Norton's theorem",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/nortons-theorem/",
+      "extractedTitle": "Norton's theorem",
+      "summary": "Construct an electric circuit with passive components and verify Norton's theorem.",
+      "downloadedAt": "2026-12-12T07:26:40.774Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__7",
+      "name": "Kirchhoff's Laws",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/kirchhoffs-laws/",
+      "extractedTitle": "Kirchhoff's Laws",
+      "summary": "To verify Kirchhoff’s Current Law (KCL) and Kirchhoff’s Voltage Law (KVL) using a simulated electric circuit, by measuring the current at junctions and the voltage drops across elements in a closed loop.",
+      "downloadedAt": "2026-12-12T07:26:40.817Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__8",
+      "name": "Series RL Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/series-rl-circuits/",
+      "extractedTitle": "Series RL Circuits",
+      "summary": "To design Series RL circuit and find out the current flowing thorugh each component.",
+      "downloadedAt": "2026-12-12T07:26:40.760Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__9",
+      "name": "Series RC Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/series-rc-circuits/",
+      "extractedTitle": "Series RC Circuits",
+      "summary": "To design Series RC circuit and find out the current flowing thorugh each component.",
+      "downloadedAt": "2026-12-12T07:26:40.773Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__10",
+      "name": "Series LC Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/series-lc-circuits/",
+      "extractedTitle": "Series LC Circuits",
+      "summary": "To design Series LC circuit and find out the current flowing thorugh each component.",
+      "downloadedAt": "2026-12-12T07:26:40.793Z"
+    },
+    {
+      "id": "phys-electric-circuits-virtual-lab__11",
+      "name": "Series LCR Circuits",
+      "url": "https://ec-amrt.vlabs.ac.in/exp/series-lcr-circuits/",
+      "extractedTitle": "Series LCR Circuits",
+      "summary": "To study the variation in current and voltage in a series LCR circuit To find the resonant frequency of the circuit.",
+      "downloadedAt": "2026-12-12T07:26:40.782Z"
+    }
+  ]
+}

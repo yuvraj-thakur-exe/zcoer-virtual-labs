@@ -1,0 +1,103 @@
+{
+  "labId": "bio-biosignal-processing-and-analysis-lab",
+  "name": "Biosignal Processing and Analysis Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__1",
+      "name": "Bio signal import and channel analysis",
+      "url": "https://bpa-au.vlabs.ac.in/exp/channel-analysis/",
+      "extractedTitle": "Bio signal import and channel analysis",
+      "summary": "Bio signal import and channel analysis • To understand basis of neural biosignal activities and their pre-processing methodologies. • To understand various brain rhythms in EEG signals. • To understand about the channel positions of EEG electrode. • To explore open-source and browser-based EEG data analysis platform to validate EEG data that provides fast EEG data analysis and visualization of raw EEG data.",
+      "downloadedAt": "2026-12-12T07:26:35.601Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__2",
+      "name": "Time Frequency Analysis of Bio signals",
+      "url": "https://bpa-au.vlabs.ac.in/exp/analysis-biosignals/",
+      "extractedTitle": "Time Frequency Analysis of Bio signals",
+      "summary": "Time Frequency Analysis of Bio signals • To understand the time domain and frequency domain features of EEG signals. • To understand various methods of Signal extraction by Time frequency Analysis. • To visualize the distribution of power into frequency components spectrum of the provided data.",
+      "downloadedAt": "2026-12-12T07:26:35.868Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__3",
+      "name": "Point processes and models",
+      "url": "https://bpa-au.vlabs.ac.in/exp/point-processes/",
+      "extractedTitle": "Point processes and models",
+      "summary": "To learn about how point process models like AdEx precisely reproduce different spiking behaviors, similar to the biological neurons. To learn multiple firing patterns of large spiking neuron networks depending on the choice of parameter values",
+      "downloadedAt": "2026-12-12T07:26:35.629Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__4",
+      "name": "Analysis of biosignal activity and artifacts",
+      "url": "https://bpa-au.vlabs.ac.in/exp/biosignal-activity-artifacts/",
+      "extractedTitle": "Analysis of Biosignals activity and artifacts",
+      "summary": "Analysis of Biosignals activity and artifacts • To understand basic concepts of bio signal analysis and to explore characteristics of biosignals in time and frequency domain. • To understand different forms of artifacts; internal artifacts (eye blinks, muscle movements) and external artifacts (environmental noises) in biological signals and learn steps in signal processing techniques for noise removal in EEG signals • To detect the specific events such as motor execution, motor planning etc. in biosignals using signal processing techniques.",
+      "downloadedAt": "2026-12-12T07:26:35.649Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__5",
+      "name": "Filtering and removal of artifacts in Biosignals",
+      "url": "https://bpa-au.vlabs.ac.in/exp/artifacts-biosignals/",
+      "extractedTitle": "Filtering and removal of artifacts in Biosignals",
+      "summary": "Filtering and removal of artifacts in Biosignals To understand and analyze common artifacts present in an EEG dataset. To understand various filtering methods for artifact removal from biosignals.",
+      "downloadedAt": "2026-12-12T07:26:35.628Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__6",
+      "name": "Power spectrum calculations using different windows",
+      "url": "https://bpa-au.vlabs.ac.in/exp/power-spectrum-calculations/",
+      "extractedTitle": "Power spectrum calculations using different windows",
+      "summary": "Power spectrum calculations using different windows • To understand and analyze the distribution of frequency in the EEG data at different time bins. • To understand the signal processing algorithm-Fast Fourier Transform (FFT). • To understand and analyze the average band power (alpha, beta, theta, gamma) of a given frequency band to the overall power of the signal.",
+      "downloadedAt": "2026-12-12T07:26:35.634Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__7",
+      "name": "Study the changes in the PSDs by varying window width",
+      "url": "https://bpa-au.vlabs.ac.in/exp/study-psds/",
+      "extractedTitle": "Study the changes in the PSDs by varying window width",
+      "summary": "Study the changes in the PSDs by varying window width • To understand varying power spectrum distribution of brain rhythms (delta, theta, alpha, beta and gamma) in different brain lobes in a shorter time segment window. • To understand event-related EEG epochs in specific cognitive tasks and to characterize magnitude and phase information of EEG signals on a millisecond time scale. • To compute and visualize event-related changes in sensory, cognitive or motor actions depending on time-frequency representations of spectral density.",
+      "downloadedAt": "2026-12-12T07:26:35.697Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__8",
+      "name": "Temporal structure in EEG",
+      "url": "https://bpa-au.vlabs.ac.in/exp/eeg/",
+      "extractedTitle": "Temporal structure in EEG",
+      "summary": "• To understand the spatio-temporal changes of an event related EEG data. • Visualize event-related potential (ERP) evoked by cognitive performance such as sensory, cognitive or motor tasks. • Understand temporal characteristics of single-trial EEG data in a short time window. • Characterize temporal amplitudes in EEG wave components such as N200, P300 in response to cognitive performances.",
+      "downloadedAt": "2026-12-12T07:26:35.650Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__9",
+      "name": "Motor unit firing pattern",
+      "url": "https://bpa-au.vlabs.ac.in/exp/firing-pattern/",
+      "extractedTitle": "Motor unit firing pattern",
+      "summary": "• To understand about Motor Neurons (MNs) and Motor units. • To learn about Motor control and its neurophysiology. • To generate motor unit firing patterns using AdeX model.",
+      "downloadedAt": "2026-12-12T07:26:35.932Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__10",
+      "name": "Modeling network activity as in biological circuits",
+      "url": "https://bpa-au.vlabs.ac.in/exp/biological-circuits/",
+      "extractedTitle": "Modeling network activity as in biological circuits",
+      "summary": "Modeling network activity as in biological circuits • To understand about biological neural networks and Artificial neural network algorithms. • To learn computational modeling of organized activity of neuron and reconstruction of network activity. • To understand how brain circuits works during signal propagation and information processing in a central neuronal network • Modeling Biological neural circuits using Adaptive exponential integrate-and-fire neuron model (AdEx).",
+      "downloadedAt": "2026-12-12T07:26:35.649Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__11",
+      "name": "Modeling synaptic network connectivity",
+      "url": "https://bpa-au.vlabs.ac.in/exp/network-connectivity/",
+      "extractedTitle": "Modeling synaptic network connectivity",
+      "summary": "Modeling synaptic network connectivity • To understand and learn about Synaptic communications and dynamics. • To understand how a single neuron can be scaled to replicate a network activity using different synaptic connections. • To understand about the single-compartmental model AdEx model to replicate synaptic network connections using different parameters.",
+      "downloadedAt": "2026-12-12T07:26:35.677Z"
+    },
+    {
+      "id": "bio-biosignal-processing-and-analysis-lab__12",
+      "name": "Reconstructing averaged population response",
+      "url": "https://bpa-au.vlabs.ac.in/exp/population-response/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Reconstructing Averaged Population Response • To understand neural population and its activity structure. • Remapping average neural population response to an external stimulus. • Mathematical modeling of neural population response by AdeX MODEL. • Reconstructing the local field potential (LFP) by computational modeling",
+      "downloadedAt": "2026-12-12T07:26:35.675Z"
+    }
+  ]
+}

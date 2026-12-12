@@ -1,0 +1,87 @@
+{
+  "labId": "ece-analog-and-digital-communications-virtual-lab-new",
+  "name": "Analog and Digital Communications Virtual Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__1",
+      "name": "Understand various matrix operations, matrix decompositions, factorization, and related operations",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/matrix-decompositions/",
+      "extractedTitle": "Understand various matrix operations, matrix decompositions, factorization and related operations",
+      "summary": "Understand various matrix operations, matrix decompositions, factorization and related operations To explore and understand various matrix operations, decompositions, and factorizations, and to apply these techniques in solving linear systems and simplifying matrix computations.",
+      "downloadedAt": "2026-12-12T07:26:11.804Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__2",
+      "name": "Understand various signal processing tools like Fourier series, Fourier transform, Power spectral density, etc. for analyzing the signal",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/analyzing-signal/",
+      "extractedTitle": "Understand various signal processing tools like Fourier series, Fourier transform, Power spectral density etc. for analy",
+      "summary": "Understand various signal processing tools like Fourier series, Fourier transform, Power spectral density etc. for analyzing the signal To provide an intuitive understanding of signal analysis by exploring PSD, periodograms, and phase plots, and demonstrating the effects of operations like addition, convolution, and differentiation on signal properties",
+      "downloadedAt": "2026-12-12T07:24:54.416Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__3",
+      "name": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/statistical-properties/",
+      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide sense stationary",
+      "summary": "Study the statistical properties of the output response of a system when the input is wide sense stationary To analyze the statistical properties of the output response of a system when the input is wide-sense stationary, under different conditions: linear time-invariant (LTI) systems, and systems modeled as ARMA",
+      "downloadedAt": "2026-12-12T07:24:54.161Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__5",
+      "name": "DSB-SC, SSB-SC Modulator & Detector",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/dsb-sc-ssb-sc/",
+      "extractedTitle": "DSB-SC, SSB-SC Modulator & Detector",
+      "summary": "DSB-SC, SSB-SC Modulator & Detector To implement and analyze DSB-SC and SSB-SC modulation and demodulation techniques",
+      "downloadedAt": "2026-12-12T07:26:12.107Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__6",
+      "name": "Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation (PPM), Delta Modulation, Pulse Coded Modulation & their Demodulation",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/pulse-amplitude-modulation/",
+      "extractedTitle": "Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation(PPM) & their Demodulation",
+      "summary": "Pulse Amplitude Modulation (PAM), Pulse Width Modulation (PWM), Pulse Position Modulation(PPM) & their Demodulation The aim of this experiment is to demonstrate and understand the principles of various pulse modulation techniquesâ€”PAM, PWM, and PPM with their demodulation, analyzing how each method encodes and recovers information from signals",
+      "downloadedAt": "2026-12-12T07:23:13.970Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__7",
+      "name": "Amplitude Shift Keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/amplitude-shift-keying/",
+      "extractedTitle": "Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
+      "summary": "Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
+      "downloadedAt": "2026-12-12T07:26:12.058Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__8",
+      "name": "Pass-band implementation of Amplitude Shift Keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/pass-band-implementation/",
+      "extractedTitle": "Pass band implementation of Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and De",
+      "summary": "Pass band implementation of Amplitude shift keying, Frequency Shift Keying, Binary Phase Shift Keying: Generation and Detection To design, implement, and evaluate the generation and detection techniques for Passband Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Binary Phase Shift Keying (BPSK) modulation schemes",
+      "downloadedAt": "2026-12-12T07:26:12.313Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__9",
+      "name": "Study of the effect of the channel on the system with various modulations",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/effect-of-channel/",
+      "extractedTitle": "Study of effect of channel on system with various modulation",
+      "summary": "Study of effect of channel on system with various modulation To analyze the impact of Rayleigh Fading (due to multi-path) and AWGN on the performance of different modulation schemes, focusing on how multipath interference influences signal and bit error rates (BER).",
+      "downloadedAt": "2026-12-12T07:26:12.553Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__10",
+      "name": "Study of Modulation schemes with Memory, like MSK, GMSK, etc.",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/modulation-schemes/",
+      "extractedTitle": "Study of Modulation schemes with Memory, like MSK, GMSK etc.",
+      "summary": "Study of Modulation schemes with Memory, like MSK, GMSK etc. The aim of this experiment is to study and analyze modulation schemes with memory, specifically Minimum Shift Keying (MSK) and Gaussian Minimum Shift Keying (GMSK).",
+      "downloadedAt": "2026-12-12T07:26:13.611Z"
+    },
+    {
+      "id": "ece-analog-and-digital-communications-virtual-lab-new__11",
+      "name": "Study of Frequency/Time division multiplexed schemes",
+      "url": "https://adc-iitd.vlabs.ac.in/exp/time-division-multiplexed/",
+      "extractedTitle": "Study of Frequency division multiplexed schemes",
+      "summary": "Study of Frequency division multiplexed schemes The aim of this experiment is to study Orthogonal Frequency Division Multiplexing (OFDM) techniques and understand how they function in communication systems by efficiently utilizing available frequency bands.",
+      "downloadedAt": "2026-12-12T07:24:55.684Z"
+    }
+  ]
+}

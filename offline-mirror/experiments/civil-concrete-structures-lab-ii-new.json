@@ -1,0 +1,39 @@
+{
+  "labId": "civil-concrete-structures-lab-ii-new",
+  "name": "Concrete Structures Lab II (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "civil-concrete-structures-lab-ii-new__1",
+      "name": "Tensile Test on Reinforcement",
+      "url": "https://cs2-iitd.vlabs.ac.in/exp/tensile-reinforcement/",
+      "extractedTitle": "Behavior of steel rebar (reinforcement bars) under uniaxial tension",
+      "summary": "Behavior of steel rebar (reinforcement bars) under uniaxial tension To determine the mechanical properties of reinforcement bars under tensile testing as per IS: 1608 Part1 (2022).",
+      "downloadedAt": "2026-12-12T07:26:24.531Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-ii-new__2",
+      "name": "Bend and Re-bend Test",
+      "url": "https://cs2-iitd.vlabs.ac.in/exp/bend-rebend/",
+      "extractedTitle": "Bend Rebend Test",
+      "summary": "To test the quality of steel reinforcement using bend and re-bend tests, as per IS-1599: 2019 and IS-1786: 2008 (reaffirmed 2018).",
+      "downloadedAt": "2026-12-12T07:26:24.550Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-ii-new__3",
+      "name": "Behavior of Beam in Flexure",
+      "url": "https://cs2-iitd.vlabs.ac.in/exp/behavior-beam-flexure/",
+      "extractedTitle": "Behaviour of an RC Beam in Flexure",
+      "summary": "Behaviour of an RC Beam in Flexure To study the behavior of an under reinforced (UR) concrete beam under flexure.",
+      "downloadedAt": "2026-12-12T07:26:24.808Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-ii-new__4",
+      "name": "Behavior of Beam in Shear",
+      "url": "https://cs2-iitd.vlabs.ac.in/exp/behavior-beam-shear/",
+      "extractedTitle": "Shear Strength of Reinforced Concrete Beam",
+      "summary": "Shear Strength of Reinforced Concrete Beam To compare the predicted and experimental value of shear strength of reinforced concrete beam without shear reinforcement.",
+      "downloadedAt": "2026-12-12T07:26:24.551Z"
+    }
+  ]
+}

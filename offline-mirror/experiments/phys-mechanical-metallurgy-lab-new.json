@@ -1,0 +1,87 @@
+{
+  "labId": "phys-mechanical-metallurgy-lab-new",
+  "name": "Mechanical Metallurgy Lab (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__1",
+      "name": "Tensile Test and Stress Strain Curve of Steel",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/tensile-test-strain/",
+      "extractedTitle": "Tensile Test and Stress Strain Curve of Steel",
+      "summary": "Tensile Test and Stress Strain Curve of Steel To understand the working and components of a standard tensile testing system. Also to utilize this system to conduct tensile test of steel",
+      "downloadedAt": "2026-12-12T07:26:43.297Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__2",
+      "name": "Stress-Strain Curve of Various Materials",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/stress-strain-materials/",
+      "extractedTitle": "Stress-Strain Curve of Various Materials",
+      "summary": "Stress-Strain Curve of Various Materials To study the stress-strain curves of different behaviour",
+      "downloadedAt": "2026-12-12T07:26:43.093Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__3",
+      "name": "Strain Ageing and Yield Point Phenomenon in Steel",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/strain-ageing/",
+      "extractedTitle": "Strain Ageing and Yield Point Phenomenon in Mild Steel",
+      "summary": "Strain Ageing and Yield Point Phenomenon in Mild Steel To study the strain aging behavior of mild steel (associated with the yield-point phenomena) using load-extension (and therefore stress-strain) curve obtained from tensile test",
+      "downloadedAt": "2026-12-12T07:26:43.118Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__4",
+      "name": "Strain and Work Hardening in Materials",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/strain-work-hardening/",
+      "extractedTitle": "Strain and Work Hardening in Materials",
+      "summary": "Strain and Work Hardening in Materials To understand the work hardening behavior of aluminum using tensile tests",
+      "downloadedAt": "2026-12-12T07:26:43.128Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__5",
+      "name": "Charpy and Izod Impact Testing of Materials",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/charpy-izod/",
+      "extractedTitle": "Charpy and Izod Impact Testing of Materials",
+      "summary": "Charpy and Izod Impact Testing of Materials To understand the working and components of a standard Impact testing machine. Also, to utilize this system to conduct impact testing of materials.",
+      "downloadedAt": "2026-12-12T07:26:43.149Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__6",
+      "name": "Creep High Temperature Test of Materials",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/creep-temperature/",
+      "extractedTitle": "Creep High Temperature Test of Materials",
+      "summary": "Creep High Temperature Test of Materials To understand the working and components of a standard creep testing system. Also, to utilize this system to conduct creep testing of materials",
+      "downloadedAt": "2026-12-12T07:26:43.170Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__7",
+      "name": "Fatigue Cyclic Load Test of Materials",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/fatigue-cyclic/",
+      "extractedTitle": "Fatigue Cyclic Load Test of Materials",
+      "summary": "Fatigue Cyclic Load Test of Materials To understand the working and components of a standard fatigue testing system. Also, to utilize this system to conduct fatigue testing of materials To understand the working and components of a standard fatigue testing system. Also, to utilize this system to conduct fatigue testing of materials",
+      "downloadedAt": "2026-12-12T07:26:43.184Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__8",
+      "name": "Bulk and Micro Hardness Test of Materials",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/bulk-micro-hardness/",
+      "extractedTitle": "Bulk and Micro Hardness Test of Materials",
+      "summary": "Bulk and Micro Hardness Test of Materials To understand the working and components of a standard hardness system. Also, to utilize this system to conduct hardness testing of materials.",
+      "downloadedAt": "2026-12-12T07:26:43.206Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__9",
+      "name": "Age Hardening in Aluminium Alloys",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/age-hardening-aluminium/",
+      "extractedTitle": "Age Hardening in Aluminum Alloys",
+      "summary": "Age Hardening in Aluminum Alloys To understand the age hardening behavior of aluminum alloys and obtaining aging curve",
+      "downloadedAt": "2026-12-12T07:26:43.249Z"
+    },
+    {
+      "id": "phys-mechanical-metallurgy-lab-new__10",
+      "name": "Instrumented Indentation of Materials",
+      "url": "https://mec-met-iitk.vlabs.ac.in/exp/indentation-of-materials/",
+      "extractedTitle": "Instrumented Indentation of Materials",
+      "summary": "Instrumented Indentation of Materials To perform instrumented nanoindentation and micro-indentation of material",
+      "downloadedAt": "2026-12-12T07:26:43.235Z"
+    }
+  ]
+}

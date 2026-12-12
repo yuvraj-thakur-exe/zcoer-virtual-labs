@@ -1,0 +1,63 @@
+{
+  "labId": "cse-automata-and-formal-languages-virtual-lab-ii-new",
+  "name": "Automata and Formal Languages Virtual Lab II (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-ii-new__1",
+      "name": "Equivalence of PDA and CFG",
+      "url": "https://afl2-iiith.vlabs.ac.in/exp/pda-cfg-equivalence/",
+      "extractedTitle": "Equivalence of PDA and CFG",
+      "summary": "To understand and demonstrate the fundamental equivalence between Pushdown Automata and Context-Free Grammars by exploring how these two distinct computational models recognize identical languages through different mechanisms. Students will learn to trace step-by-step PDA transitions using stack operations while simultaneously following CFG derivation processes, observing how both approaches accept the same strings through parallel execution. Through interactive experimentation with bidirectional language recognition, students will gain practical experience in understanding how state-based stack machines and grammar-based production rules rep",
+      "downloadedAt": "2026-12-12T07:26:14.816Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-ii-new__2",
+      "name": "Demonstration of Ambiguity with Context-Free Grammars",
+      "url": "https://afl2-iiith.vlabs.ac.in/exp/cfg-ambiguity/",
+      "extractedTitle": "Demonstration of Ambiguity in Context-Free Grammars",
+      "summary": "Demonstration of Ambiguity in Context-Free Grammars To demonstrate and understand ambiguity in Context-Free Grammars (CFGs) by: Visualizing multiple derivations for the same input string using different ambiguous grammars Comparing different parse trees that can be generated from ambiguous grammars Understanding the concept of leftmost derivations and how they can differ for the same string Exploring practical examples of ambiguity including arithmetic expressions, string concatenation, and the classic if-then-else problem Analyzing the implications of ambiguity in compiler design and programming language parsing",
+      "downloadedAt": "2026-12-12T07:26:15.114Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-ii-new__3",
+      "name": "CYK Algorithm",
+      "url": "https://afl2-iiith.vlabs.ac.in/exp/cyk-algorithm/",
+      "extractedTitle": "CYK Algorithm",
+      "summary": "This experiment introduces students to the Cocke-Younger-Kasami (CYK) algorithm, a dynamic programming approach for parsing context-free grammars in Chomsky Normal Form. Students will explore how the algorithm systematically builds a parsing table to determine whether a given string belongs to the language defined by a grammar. The interactive simulation allows students to trace through each step of the table construction process, observing how substrings are analyzed and combined according to grammar rules. By working with different grammars and input strings, students develop an understanding of bottom-up parsing strategies and gain practic",
+      "downloadedAt": "2026-12-12T07:26:14.836Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-ii-new__4",
+      "name": "Acceptance by Deterministic Turing Machine",
+      "url": "https://afl2-iiith.vlabs.ac.in/exp/dtm-acceptance/",
+      "extractedTitle": "Acceptance by Deterministic Turing Machine",
+      "summary": "Acceptance by Deterministic Turing Machine The concept of a Turing Machine is central to the idea of generalised sequential computation. In the hierarchy of computational machines, we shall soon see that there are computational tasks that Pushdown Automata cannot perform but Turing machines can. Similar to DFA vs NFA, we shall first understand the notion of a Deterministic Turing Machine and then we shall see the non-deterministic version of the same. The concept of a turing machine is usually perceived to be difficult to understand by students, possibly due to the involved mathematical definition. A virtual experiment has the benefit of clea",
+      "downloadedAt": "2026-12-12T07:26:15.112Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-ii-new__5",
+      "name": "Acceptance by Non-deterministic Turing Machine",
+      "url": "https://afl2-iiith.vlabs.ac.in/exp/ndtm-acceptance/",
+      "extractedTitle": "Acceptance by Non-Deterministic Turing Machines",
+      "summary": "Acceptance by Non-Deterministic Turing Machines Non-deterministic turing machines are generalisations of deterministic turing machines in which the transition dynamics is a relation rather than a (partial) function. Like the deterministic case, acceptance by a non-deterministic turing machine involves constructing a correct run that results in a final state of the head and an instance of the answer pattern on the tape. The difference however, is that because of non-determinism, there are multiple possible choices for the next configuration of the head-tape system. Carrying out all these choices and the concomitant book-keeping is laborious an",
+      "downloadedAt": "2026-12-12T07:26:15.619Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-ii-new__6",
+      "name": "Equivalence of 2-Stack PDA and DTM",
+      "url": "https://afl2-iiith.vlabs.ac.in/exp/2stack-pda-dtm-equivalence/",
+      "extractedTitle": "Equivalence of 2-Stack PDA and DTM",
+      "summary": "Equivalence of 2-Stack PDA and DTM To examine the computational equivalence between 2-Stack Pushdown Automata and Deterministic Turing Machines. The experiment demonstrates that different memory organization paradigms—hierarchical stack-based storage versus linear tape-based access—can achieve identical computational power. The focus is on understanding how stack operations can systematically simulate tape movements and how both models recognize the same class of languages. Through parallel execution on pattern recognition tasks, the experiment illustrates the fundamental principle that multiple computational frameworks can express equivalent",
+      "downloadedAt": "2026-12-12T07:26:14.835Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-ii-new__7",
+      "name": "Pumping Lemma for CFGs and RL",
+      "url": "https://afl2-iiith.vlabs.ac.in/exp/pumping-lemma-cfg-rl/",
+      "extractedTitle": "Pumping Lemma for CF and RL",
+      "summary": "To explore the structural limitations of formal language classes through the application of pumping lemmas. The experiment demonstrates how pumping properties serve as necessary conditions for language membership in regular and context-free classes, providing insight into the hierarchical organization of formal languages. The focus is on understanding string decomposition constraints and the systematic application of pumping conditions to determine language classification. Through examination of specific examples, the experiment illustrates how certain languages violate pumping requirements, establishing boundaries between different classes i",
+      "downloadedAt": "2026-12-12T07:26:14.867Z"
+    }
+  ]
+}

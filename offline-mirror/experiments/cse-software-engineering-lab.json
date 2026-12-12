@@ -1,0 +1,87 @@
+{
+  "labId": "cse-software-engineering-lab",
+  "name": "Software Engineering Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "cse-software-engineering-lab__1",
+      "name": "Identifying the Requirements from Problem Statements",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/problem-statements/",
+      "extractedTitle": "Identifying the Requirements from Problem Statements",
+      "summary": "Identifying the Requirements from Problem Statements In this experiment we will learn how to identify functional and non-functional requirements from a given problem statement. Functional and non-functional requirements are the primary components of a Software Requirements Specification.",
+      "downloadedAt": "2026-12-12T07:26:17.439Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__2",
+      "name": "Estimation of Project Metrics",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/project-metrics/",
+      "extractedTitle": "Estimation of Project Metrics",
+      "summary": "In this experiment, we will learn how to estimate cost, effort and duration for a software project, and then select one solution approach which will be found suitable to fulfill the organizational goal.",
+      "downloadedAt": "2026-12-12T07:26:17.696Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__3",
+      "name": "Modeling UML Use Case Diagrams and Capturing Use Case Scenarios",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/modeling-uml/",
+      "extractedTitle": "Modeling UML Use Case Diagrams and Capturing Use Case Scenarios",
+      "summary": "Modeling UML Use Case Diagrams and Capturing Use Case Scenarios In this experiment, we will learn how use cases and actors can be captured and how different use cases are related in a system.",
+      "downloadedAt": "2026-12-12T07:26:17.447Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__4",
+      "name": "E-R Modeling from the Problem Statements",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/e-r-modeling/",
+      "extractedTitle": "E-R Modeling from the Problem Statements",
+      "summary": "E-R Modeling from the Problem Statements In this experiment we will learn how to find the entities, its attributes and how the relationships between the entities can be established for a system.",
+      "downloadedAt": "2026-12-12T07:26:17.458Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__5",
+      "name": "Identifying Domain Classes from the Problem Statements",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/identifying-domain-classes/",
+      "extractedTitle": "Identifying Domain Classes from the Problem Statements",
+      "summary": "Identifying Domain Classes from the Problem Statements In this experiment we will learn how to identify the classes from a given problem statement.",
+      "downloadedAt": "2026-12-12T07:26:17.466Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__6",
+      "name": "Statechart and Activity Modeling",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/statechart-activity-modeling/",
+      "extractedTitle": "Statechart and Activity Modeling",
+      "summary": "Statechart and Activity Modeling In this experiment, we will learn about the different components of activity diagram and state chart diagram and how these can be used to represent the dynamic nature of an information system.",
+      "downloadedAt": "2026-12-12T07:26:17.475Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__7",
+      "name": "Modeling UML Class Diagrams and Sequence diagrams",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/uml-class-sequence/",
+      "extractedTitle": "Modeling UML Class Diagrams and Sequence diagrams",
+      "summary": "Modeling UML Class Diagrams and Sequence diagrams In this Experiment, we will learn about the representation of class diagram and sequence diagram. We also learn about different relationships that exist among the classes, in a system. From the experiment of sequence diagram, we will learn about different types of messages passing in between the objects and time ordering of those messages, in a system.",
+      "downloadedAt": "2026-12-12T07:26:18.277Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__8",
+      "name": "Modeling Data Flow Diagrams",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/modeling-data-flow/",
+      "extractedTitle": "Modeling Data Flow Diagrams",
+      "summary": "In this experiment we will learn how external entities and functionalities of any system can be captured; and flow of data across the system.",
+      "downloadedAt": "2026-12-12T07:26:17.459Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__9",
+      "name": "Estimation of Test Coverage Metrics and Structural Complexity",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/metrics-structural-complexity/",
+      "extractedTitle": "Estimation of Test Coverage Metrics and Structural Complexity",
+      "summary": "Estimation of Test Coverage Metrics and Structural Complexity In this experiment, we will learn about basic blocks and how to draw a CFG using them. We would look into paths and linearly independent paths in context of a CFG. Finally, we would learn about McCabe's cyclomatic complexity, and classify a given program based on that.",
+      "downloadedAt": "2026-12-12T07:26:17.466Z"
+    },
+    {
+      "id": "cse-software-engineering-lab__10",
+      "name": "Designing Test Suites",
+      "url": "https://se-iitkgp.vlabs.ac.in/exp/designing-test-suites/",
+      "extractedTitle": "Designing Test Suites",
+      "summary": "In this experiment we discuss in brief about different types of testing, and provide mechanisms to have hands-on experience on unit testing.",
+      "downloadedAt": "2026-12-12T07:26:17.483Z"
+    }
+  ]
+}

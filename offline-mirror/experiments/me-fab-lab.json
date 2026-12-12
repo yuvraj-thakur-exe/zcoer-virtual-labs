@@ -1,0 +1,47 @@
+{
+  "labId": "me-fab-lab",
+  "name": "FAB Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "me-fab-lab__1",
+      "name": "Computer Controlled Cutting of wooden object",
+      "url": "https://fab-coep.vlabs.ac.in/exp/computer-controlled-cutting/",
+      "extractedTitle": "Computer Controlled Cutting of wooden object",
+      "summary": "Computer Controlled Cutting of wooden object To generate CAM toolpath for 2D profile to cut on CNC Router To simulate toolpath and cutting parameters",
+      "downloadedAt": "2026-12-12T07:26:22.330Z"
+    },
+    {
+      "id": "me-fab-lab__2",
+      "name": "3D Machining",
+      "url": "https://fab-coep.vlabs.ac.in/exp/3d-machining/",
+      "extractedTitle": "3D Machining",
+      "summary": "Generate machining toolpath for complex 3D Shapes suitable for machining on the CNC minimal machine. Simulate the generated toolpath on CNC simulator and estimate machining time.",
+      "downloadedAt": "2026-12-12T07:26:21.873Z"
+    },
+    {
+      "id": "me-fab-lab__3",
+      "name": "PCB design & fabrication",
+      "url": "https://fab-coep.vlabs.ac.in/exp/pcb-design-fabrication/",
+      "extractedTitle": "PCB Design and Fabrication",
+      "summary": "To acquire knowledge of PCB milling on desktop milling machine To Learn PCB layout design for SMD ( Surface mount devices ) components",
+      "downloadedAt": "2026-12-12T07:26:22.122Z"
+    },
+    {
+      "id": "me-fab-lab__4",
+      "name": "Digital Fabrication of Flexible Circuit board",
+      "url": "https://fab-coep.vlabs.ac.in/exp/digital-fabrication/",
+      "extractedTitle": "Digital Fabrication of flexible circuit board",
+      "summary": "Digital Fabrication of flexible circuit board To acquire knowledge of flexible circuits To learn how to fabricate flexible circuits",
+      "downloadedAt": "2026-12-12T07:26:22.398Z"
+    },
+    {
+      "id": "me-fab-lab__5",
+      "name": "3D scanning",
+      "url": "https://fab-coep.vlabs.ac.in/exp/3d-scanning/",
+      "extractedTitle": "3D Scanning",
+      "summary": "To understand the process parameters of 3D scanning to generate digitized data from physical model",
+      "downloadedAt": "2026-12-12T07:26:22.144Z"
+    }
+  ]
+}

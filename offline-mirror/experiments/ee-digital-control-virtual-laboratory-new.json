@@ -1,0 +1,87 @@
+{
+  "labId": "ee-digital-control-virtual-laboratory-new",
+  "name": "Digital Control Virtual Laboratory (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__1",
+      "name": "Determine Frequency Response of Zero Order Hold and First Order Hold using Actual Transfer Functions and Pade Approximations",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/zoh-foh/",
+      "extractedTitle": "Determine Frequency Response of Zero Order Hold and First Order Hold using Actual Transfer Functions and Pade Approximat",
+      "summary": "Determine Frequency Response of Zero Order Hold and First Order Hold using Actual Transfer Functions and Pade Approximations Study the transfer functions for ZOH, FOH and plot the frequency response. Find approximate transfer functions of ZOH and FOH using Pade Approximations and sketch the Bode Plot.",
+      "downloadedAt": "2026-12-12T07:26:18.911Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__2",
+      "name": "Mapping of S-Plane to Z-Plane Analytically and Verification using Simulation",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/mapping-s-z-plane/",
+      "extractedTitle": "Mapping of S-Plane to Z-Plane Analytically and Verification using Simulation",
+      "summary": "Mapping of S-Plane to Z-Plane Analytically and Verification using Simulation Mapping the pole-zero locations of s plane into z plane. Try for various pole-zero locations in s plane corresponding to Check corresponding z domain mapping.",
+      "downloadedAt": "2026-12-12T07:26:19.917Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__3",
+      "name": "Discretization of Continuous System",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/discretization/",
+      "extractedTitle": "Discretization of Continuous System",
+      "summary": "Discretization of Continuous System Discretization of continuous system (Notch Filter Transfer Function) uses Impulse Invariance method and Bilinear Transformation for different sampling times.",
+      "downloadedAt": "2026-12-12T07:25:00.081Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__4",
+      "name": "Compare the Frequency Responses using Different Methods and Sampling Times",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/frequency-responses/",
+      "extractedTitle": "Compare the Frequency Responses using Different Methods and Sampling Times",
+      "summary": "Compare the Frequency Responses using Different Methods and Sampling Times Compare the frequency responses of the Impulse Invariant and Bilinear Transformation methods at different sampling times, and compare the frequency responses of the two methods with each other.",
+      "downloadedAt": "2026-12-12T07:26:18.153Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__5",
+      "name": "Determine the Pulse Transfer Function and State Space Model of the DC Motor",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/pulse-dc-motor/",
+      "extractedTitle": "Determine the Pulse Transfer Function and State Space Model of the DC Motor",
+      "summary": "Determine the Pulse Transfer Function and State Space Model of the DC Motor Determine the Pulse Transfer Function and State Space Model of the DC Motor. I) Simulate the state space model for DC motor dynamically and observe the effect of i) Change in armature voltage and observe effect of motor speed and current ii) Change in torque (positive and negative) and observe effect on speed and current.",
+      "downloadedAt": "2026-12-12T07:26:18.151Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__6",
+      "name": "Controllability and Observability of Inverted Pendulum on Cart",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/controllability-observability/",
+      "extractedTitle": "Controllability and Observability of Inverted Pendulum on Cart",
+      "summary": "Controllability and Observability of Inverted Pendulum on Cart Study Controllability, Observability of a given system (Inverted Pendulum on Cart) analytically and verify using simulation.",
+      "downloadedAt": "2026-12-12T07:26:18.669Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__7",
+      "name": "Control Design via Pole Placement for an Inverted Pendulum on a Cart with Pre-Compensator Design",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/pole-placement-precompensator/",
+      "extractedTitle": "Control Design via Pole Placement for an Inverted Pendulum on a Cart with Pre-Compensator Design",
+      "summary": "Control Design via Pole Placement for an Inverted Pendulum on a Cart with Pre-Compensator Design Design a controller via pole placement for an inverted pendulum on a cart with Pre-compensator design.",
+      "downloadedAt": "2026-12-12T07:26:18.396Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__8",
+      "name": "State Observer and Controller Design for an Inverted Pendulum on a Cart",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/state-observer/",
+      "extractedTitle": "State Observer and Controller Design for an Inverted Pendulum on a Cart",
+      "summary": "State Observer and Controller Design for an Inverted Pendulum on a Cart State Observer Design and Pole Placement based Controller Design for an Inverted Pendulum on a Cart.",
+      "downloadedAt": "2026-12-12T07:26:18.912Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__9",
+      "name": "Design of Digital Control Systems with Deadbeat Response and Other Controllers",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/digital-control/",
+      "extractedTitle": "Design of Digital Control Systems with Deadbeat Response and Other Controllers",
+      "summary": "Design of Digital Control Systems with Deadbeat Response and Other Controllers Design of digital control systems with deadbeat response and other controllers.",
+      "downloadedAt": "2026-12-12T07:26:18.161Z"
+    },
+    {
+      "id": "ee-digital-control-virtual-laboratory-new__10",
+      "name": "Design of a Discrete PID Controller for a DC Motor",
+      "url": "https://dcl-iitkgp.vlabs.ac.in/exp/discrete-pid/",
+      "extractedTitle": "Design of a Discrete PID Controller for a DC Motor",
+      "summary": "Design of a Discrete PID Controller for a DC Motor Design of a discrete PID controller using State Space model for a DC motor.",
+      "downloadedAt": "2026-12-12T07:26:18.194Z"
+    }
+  ]
+}

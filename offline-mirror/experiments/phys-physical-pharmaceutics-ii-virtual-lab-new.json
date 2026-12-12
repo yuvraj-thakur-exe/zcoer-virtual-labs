@@ -1,0 +1,87 @@
+{
+  "labId": "phys-physical-pharmaceutics-ii-virtual-lab-new",
+  "name": "Physical Pharmaceutics II Virtual Lab (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__1",
+      "name": "To determine the viscosity of liquid by using Ostwald’s Viscometer",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/ostwalds-viscometer/",
+      "extractedTitle": "To determine the viscosity of liquid by using Ostwald’s Viscometer",
+      "summary": "To determine the viscosity of liquid by using Ostwald’s Viscometer Determination of Viscosity of a Given Liquid Using an Ostwald Viscometer",
+      "downloadedAt": "2026-12-12T07:26:43.728Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__2",
+      "name": "To determine the viscosity of semisolids by using Brookfield’s Viscometer",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/brookfield-viscometer/",
+      "extractedTitle": "To determine the viscosity of semisolids by using Brookfield’s Viscometer",
+      "summary": "To determine the viscosity of semisolids by using Brookfield’s Viscometer To determine the viscosity of a semi-solid sample using a Brookfield viscometer",
+      "downloadedAt": "2026-12-12T07:26:43.737Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__3",
+      "name": "To determine the Particle size and Particle size distribution by using sieving method",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/sieving-method/",
+      "extractedTitle": "Determination of Particle Size and Particle Size Distribution Using Sieving Method",
+      "summary": "Determination of Particle Size and Particle Size Distribution Using Sieving Method",
+      "downloadedAt": "2026-12-12T07:26:43.758Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__4",
+      "name": "To determine the Particle size and Particle size distribution by using Microscopic method",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/microscopic-method/",
+      "extractedTitle": "To determine the Particle size and Particle size distribution by using Microscopic method",
+      "summary": "To determine the Particle size and Particle size distribution by using Microscopic method Determination of Particle Size and Particle Size Distribution by Microscopy Method",
+      "downloadedAt": "2026-12-12T07:26:43.771Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__5",
+      "name": "To determine the Particle size and Particle size distribution by using Sedimentation method (Andresen Pipette)",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/sedimentation-method/",
+      "extractedTitle": "Determination of Particle Size Distribution by Sedimentation Method (Using Andreasen Pipette)",
+      "summary": "Determination of Particle Size Distribution by Sedimentation Method (Using Andreasen Pipette) To determine the particle size distribution of a fine powder sample using the sedimentation method with an Andreasen pipette.",
+      "downloadedAt": "2026-12-12T07:26:43.783Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__6",
+      "name": "To determine the Sedimentation volume with effect of different concentrations of single Suspending agent",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/single-suspending-agent/",
+      "extractedTitle": "Determination of Sedimentation Volume with Effect of Different Concentrations of a Single Suspending Agent",
+      "summary": "Determination of Sedimentation Volume with Effect of Different Concentrations of a Single Suspending Agent",
+      "downloadedAt": "2026-12-12T07:26:43.807Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__7",
+      "name": "To perform the accelerated stability studies",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/accelerated-stability-studies/",
+      "extractedTitle": "To perform the accelerated stability studies",
+      "summary": "To perform the accelerated stability studies",
+      "downloadedAt": "2026-12-12T07:26:43.831Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__8",
+      "name": "Bulk Density and Tapped Density determination of Pharmaceutical Powders",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/tapped-density-determination/",
+      "extractedTitle": "Determination of Bulk Density and Tapped Density of Pharmaceutical Powders Using Digital Bulk Density Apparatus",
+      "summary": "Determination of Bulk Density and Tapped Density of Pharmaceutical Powders Using Digital Bulk Density Apparatus To determine the bulk density and tapped density of pharmaceutical powder samples using a digital bulk density apparatus, and to calculate the Hausner ratio and Carr’s index for flow characterization.",
+      "downloadedAt": "2026-12-12T07:26:43.851Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__9",
+      "name": "Angle of repose and effect of Glidants/ lubricants on flow property of Powders",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/angle-of-repose/",
+      "extractedTitle": "Determination of Angle of Repose of a Granular Material",
+      "summary": "Determination of Angle of Repose of a Granular Material",
+      "downloadedAt": "2026-12-12T07:26:43.877Z"
+    },
+    {
+      "id": "phys-physical-pharmaceutics-ii-virtual-lab-new__10",
+      "name": "True Density determination of Pharmaceutical Powders",
+      "url": "https://pp2-iitk.vlabs.ac.in/exp/true-density-determination/",
+      "extractedTitle": "Determination of True Density of a Pharmaceutical Powder Sample using Solvent Displacement Method",
+      "summary": "Determination of True Density of a Pharmaceutical Powder Sample using Solvent Displacement Method",
+      "downloadedAt": "2026-12-12T07:26:43.904Z"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "labId": "civil-strength-of-materials-lab",
+  "name": "Strength of Materials Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-strength-of-materials-lab__1",
+      "name": "Izod Impact Test",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/izod-impact-test/",
+      "extractedTitle": "Izod Impact Test",
+      "summary": "To find the impact resistance of mild steel and cast iron.",
+      "downloadedAt": "2026-12-12T07:26:26.318Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__2",
+      "name": "Charpy Impact Test",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/charpy-impact-test/",
+      "extractedTitle": "Charpy Impact Test",
+      "summary": "To find the impact resistance of mild steel.",
+      "downloadedAt": "2026-12-12T07:26:26.067Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__3",
+      "name": "Direct Shear Test on Mild Steel Rod",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-rod/",
+      "extractedTitle": "Direct Shear Test on Mild Steel Rod",
+      "summary": "Direct Shear Test on Mild Steel Rod To determine experimentally, the ultimate shear strength in double shear of mild steel rod.",
+      "downloadedAt": "2026-12-12T07:26:26.069Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__4",
+      "name": "Direct Shear Test on Timber Specimen",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-timber/",
+      "extractedTitle": "Direct Shear Test on Timber Specimen",
+      "summary": "Direct Shear Test on Timber Specimen To determine experimentally, the ultimate shear strength of timber.",
+      "downloadedAt": "2026-12-12T07:26:26.342Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__5",
+      "name": "Direct Shear Test on Mild Steel Plate",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-plate/",
+      "extractedTitle": "Direct Shear Test on Mild Steel Plate",
+      "summary": "Direct Shear Test on Mild Steel Plate To determine experimentally, the ultimate shear strength in double shear of mild steel plate.",
+      "downloadedAt": "2026-12-12T07:26:26.118Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__6",
+      "name": "Brinell Hardness Test",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/brinell-hardness-test/",
+      "extractedTitle": "Brinell Hardness Test",
+      "summary": "To determine the indentation hardness of,",
+      "downloadedAt": "2026-12-12T07:26:26.082Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__7",
+      "name": "Bending Test on Mild Steel",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/bending-test-mild-steel/",
+      "extractedTitle": "Bending Test on Mild Steel",
+      "summary": "To study the behaviour of mild steel rod subjected to gradual increasing equal loads at 1/3rd span and to determine its mechanical properties.",
+      "downloadedAt": "2026-12-12T07:26:26.083Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__8",
+      "name": "Rockwell Hardness Test",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/rockwell-hardness-test/",
+      "extractedTitle": "Rockwell Hardness Test",
+      "summary": "To find the Rockwell hardness number of mild steel, cast iron, brass, aluminium and spring steel etc.",
+      "downloadedAt": "2026-12-12T07:26:26.104Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__9",
+      "name": "Vickers Hardness Test",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/vickers-hardness-test/",
+      "extractedTitle": "Vickers Hardness Test",
+      "summary": "To determine the indentation hardness of mild steel, brass, aluminium etc. using Vickers hardness testing machine.",
+      "downloadedAt": "2026-12-12T07:26:26.104Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__10",
+      "name": "Tensile Test on Mild Steel",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-mild-steel/",
+      "extractedTitle": "Tensile Test on Mild Steel",
+      "summary": "To study the mechanical properties of Mild Steel specimen under tension load.",
+      "downloadedAt": "2026-12-12T07:26:26.116Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__11",
+      "name": "Tensile Test on Cast Iron",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-cast-iron/",
+      "extractedTitle": "Tensile Test on Cast Iron",
+      "summary": "To study the mechanical properties of cast iron specimen under tension load.",
+      "downloadedAt": "2026-12-12T07:26:26.390Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__12",
+      "name": "Compression Test on Mild Steel",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/compression-test-mild-steel/",
+      "extractedTitle": "Compression Test on Mild Steel",
+      "summary": "To study the mechanical properties of Mild Steel specimen under compression.",
+      "downloadedAt": "2026-12-12T07:26:26.119Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__13",
+      "name": "Compression Test on Cast Iron",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/compression-test-cast-iron/",
+      "extractedTitle": "Compression Test on Cast Iron",
+      "summary": "To study the mechanical properties of cast iron specimen under compression.",
+      "downloadedAt": "2026-12-12T07:26:26.119Z"
+    },
+    {
+      "id": "civil-strength-of-materials-lab__14",
+      "name": "Torsion Test on Mild Steel",
+      "url": "https://sm-nitk.vlabs.ac.in/exp/torsion-test-mild-steel/",
+      "extractedTitle": "Torsion Test on Mild Steel",
+      "summary": "To study the mechanical properties of mild steel under torsion.",
+      "downloadedAt": "2026-12-12T07:26:26.127Z"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "labId": "bio-biological-image-processing-lab",
+  "name": "Biological Image Processing Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-biological-image-processing-lab__1",
+      "name": "Introduction to Biological Image Analysis",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1482&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Introduction to Biological Image Analysis In this lab, various techniques for the analysis and quantification of images from wet lab experiments are discussed using Image Analysis software. Objective: To study the various techniques applied for analyzing and quantifying biological images. Theory: Image analysis plays an important role in the scientific field due to its wide range of applications in quantitative measurements. Visualization and image analysis methods are critical for understanding various features of cell biology, molecul",
+      "downloadedAt": "2026-12-12T07:25:12.391Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__2",
+      "name": "Quantification of Lignin in Tissue Sections",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1463&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Quantification of Lignin in Tissue Sections Quantification of Lignin in Tissue Sections In this experiment, image processing techniques are applied to learn about lignin quantification in stained plant tissues. Objective: To quantify the lignin present in the tissue sections using online software. Theory: Image analysis has become a powerful tool for the quantification of histological detections mainly in the medical sciences. Biologists are increasingly interested in using the image analysis protocols to convert the microscopic images ",
+      "downloadedAt": "2026-12-12T07:25:12.329Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__3",
+      "name": "Analysis of Cell Morphology",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1465&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Analysis of Cell Morphology In this experiment, image processing techniques are applied to analyze the morphology of the stained cells by using the Shape Factor Determination Formula. Objective: To analyze the morphology of cells using an online image processing program. Theory: Morphological analysis is important to study the cellular organization and the physiological state of the cells, and thus it can be commonly used as a qualitative and quantitative measure of various biological assays. Analysis of cell morphology remains increasi",
+      "downloadedAt": "2026-12-12T07:25:12.273Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__4",
+      "name": "Counting of Fluorescent Particles",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1467&cnt=1",
+      "extractedTitle": "Counting of Fluorescent Particles",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Counting of Fluorescent Particles Counting of Fluorescent Particles In this experiment, Image processing techniques are applied for the counting of the fluorescently stained objects from a sample. Objective: To learn how to count the fluorescently stained objects such as cells from an image using online software. Theory: Fluorescence-based techniques are important tools for the analysis of cellular structure, function and molecular interactions in biological systems. Many chemical substances absorb light of particular wavelength and the",
+      "downloadedAt": "2026-12-12T07:25:12.388Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__5",
+      "name": "Counting of Total Fluorescence in a Cell",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1474&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Counting of Total Fluorescence in a Cell Counting of Total Fluorescence in a Cell In this experiment, image processing techniques are to applied to count total fluorescence in a cell. Objective: To count the total fluorescence per cell using image analysis software. Theory: Image analysis has become a powerful tool for the quantification of histological detections mainly in the medical sciences. Biologists are increasingly interested in using the image analysis protocols to convert the microscopic images into more relatively quantitativ",
+      "downloadedAt": "2026-12-12T07:25:12.260Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__6",
+      "name": "Analysis on Molecular Gels: A Case Study in Polyacrylamide Gel Electrophoresis",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1469&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Analysis on Molecular Gels: A Case Study in Polyacrylamide Gel Electrophoresis Analysis on Molecular Gels: A Case Study in Polyacrylamide Gel Electrophoresis In this experiment, Image processing techniques are applied to compare the density of bands on an polyacrylamide gel Objective: To compare the density of bands on an polyacrylamide gel using online software. Theory: Electrophoresis is a technique used to separate and purify macromolecules such as proteins and nucleic acids on the basis of the differences in their size, charge or co",
+      "downloadedAt": "2026-12-12T07:25:12.261Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__7",
+      "name": "Quantification of Stained Liver Cells",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1466&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Quantification of Stained Liver Cells Quantification of Stained Liver Cells In this experiment, Image processing techniques are applied for the quantification of the stained cells from an image of a liver tissue section. Objective: To automatically quantify the stained cells from an image of a liver tissue section using online software. Theory: The liver is the second largest organ in the human body after skin and is the largest internal organ. Liver is often called as both bodyÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s manufacturing center and its filtering ",
+      "downloadedAt": "2026-12-12T07:25:12.396Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__8",
+      "name": "Quantification of Bacterial Colonies on an Agar Plate",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1484&cnt=1",
+      "extractedTitle": "In this experiment, image processing techniques are applied for the quantification of bacterial colonies in an agar plat",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Quantification of Bacterial Colonies on an Agar Plate Quantification of Bacterial Colonies on an Agar Plate In this experiment, image processing techniques are applied for the quantification of bacterial colonies in an agar plate. Objective: To understand the growth of a bacterial samples on an agar plate using image analysis software. Theory: Bacteria are a group of microscopic prokaryotic organisms belonging to the kingdom Monera. They grow in large numbers everywhere and live in almost every environment on the surface of earth. Most ",
+      "downloadedAt": "2026-12-12T07:25:12.294Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__9",
+      "name": "Quantification of Amino Acids Present in a Mixture",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1468&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Quantification of Amino Acids Present in a Mixture Quantification of Amino Acids Present in a Mixture In this experiment, image analysis techniques are applied to quantify the amino acids present in a given mixture . Objective: To quantify amino acids present in a given mixture by analyzing the intensity of the spots detected in the Thin Layer Chromatography plate. Theory: Image quantification studies are one of the most important aspects of image analysis. The accuracy of the information obtained through the analysis software depends n",
+      "downloadedAt": "2026-12-12T07:25:13.431Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__10",
+      "name": "Quantification of Protein Present in a Sample",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=278&sim=1464&cnt=1",
+      "extractedTitle": "Quantification of Protein Present in a Sample",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Biological Image Analysis Virtual Lab -> Quantification of Protein Present in a Sample Quantification of Protein Present in a Sample In this experiment, image processing techniques are applied to study the western blot analysis. Objective: To compare the amount of protein in the given sample by analyzing the intensity of the band produced in the gel. Theory: Visualization and image analysis methods are critical for understanding various features of cell biology, molecular biology and neuroscience applications. The recent advances in the biological and medical field have made t",
+      "downloadedAt": "2026-12-12T07:25:12.328Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__11",
+      "name": "Constructing computational model of a molecule",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=277&sim=1460&cnt=1",
+      "extractedTitle": "Objective",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Computer-Aided Drug Design Virtual Lab -> Constructing computational model of a molecule Constructing computational model of a molecule Cite this Simulator: vlab.amrita.edu,. (2012). Constructing computational model of a molecule. Retrieved 12 December 2026, from vlab.amrita.edu/index.php?sub=3&brch=277&sim=1460&cnt=1 Powered by Amrita Virtual Lab Collaborative Platform [ Ver 00.13. ]",
+      "downloadedAt": "2026-12-12T07:25:12.320Z"
+    },
+    {
+      "id": "bio-biological-image-processing-lab__12",
+      "name": "To Import and simulate a model from the repository",
+      "url": "https://vlab.amrita.edu/index.php?sub=3&brch=276&sim=1490&cnt=1",
+      "extractedTitle": "Objective:",
+      "summary": "you are here-> home -> Biotechnology and Biomedical Engineering -> Systems Biology Virtual Lab -> To Import and simulate a model from the repository To Import and simulate a model from the repository Cite this Simulator: vlab.amrita.edu,. (2013). To Import and simulate a model from the repository. Retrieved 12 December 2026, from vlab.amrita.edu/index.php?sub=3&brch=276&sim=1490&cnt=1 Powered by Amrita Virtual Lab Collaborative Platform [ Ver 00.13. ]",
+      "downloadedAt": "2026-12-12T07:25:12.303Z"
+    }
+  ]
+}

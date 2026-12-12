@@ -1,0 +1,87 @@
+{
+  "labId": "me-metal-forming-virtual-simulation-lab-ii-processes",
+  "name": "Metal Forming Virtual Simulation Lab II [Processes]",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__1",
+      "name": "Rolling Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/rolling-processes/",
+      "extractedTitle": "Rolling processes",
+      "summary": "To study the rolling process used for plastic deformation of metals and understand its principles, types, rolling mills, and force–power relationships",
+      "downloadedAt": "2026-12-12T07:26:23.294Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__2",
+      "name": "Ring Rolling Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/ring-rolling/",
+      "extractedTitle": "Ring Rolling process",
+      "summary": "To study the rolling process for plastic deformation of metals and understand its principles, types, rolling mills, and process parameters.",
+      "downloadedAt": "2026-12-12T07:26:23.561Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__3",
+      "name": "Thread Rolling Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/thread-rolling/",
+      "extractedTitle": "Thread Rolling",
+      "summary": "To study the thread rolling process and understand the formation of threads by cold plastic deformation using different die configurations.",
+      "downloadedAt": "2026-12-12T07:26:23.825Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__4",
+      "name": "Wedge Rolling Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/wedge-rolling/",
+      "extractedTitle": "Wedge Rolling",
+      "summary": "To study the Transverse Wedge Rolling process and understand the deformation of a round billet using wedge-shaped tools and rolls.",
+      "downloadedAt": "2026-12-12T07:26:23.307Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__5",
+      "name": "Cogging Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/cogging-processes/",
+      "extractedTitle": "Cogging Processes",
+      "summary": "To study and simulate the cogging and becking processes in metal forming, and to analyze how repeated deformation refines grain structure and enhances mechanical properties.",
+      "downloadedAt": "2026-12-12T07:26:23.577Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__6",
+      "name": "Swaging Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/swaging-processes/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "To study the swaging process used for reducing or increasing the diameter of tubes by applying radial compressive forces.",
+      "downloadedAt": "2026-12-12T07:26:23.326Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__7",
+      "name": "Riveting Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/riveting-processes/",
+      "extractedTitle": "Reverting Processes",
+      "summary": "To study the riveting process used for joining components and to understand its applications, advantages, and possible failure modes in riveted joints.",
+      "downloadedAt": "2026-12-12T07:26:23.313Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__8",
+      "name": "Quenching Processes",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/quenching-processes/",
+      "extractedTitle": "Quenching Processes",
+      "summary": "To study the quenching heat treatment process and understand its effect on the microstructure and mechanical properties of metals using different cooling media.",
+      "downloadedAt": "2026-12-12T07:26:23.348Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__9",
+      "name": "Forging Defects",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/forging-defects/",
+      "extractedTitle": "Forging Defects",
+      "summary": "To study the various types of forging defects, their causes, and methods to minimize their occurrence during the forging process.",
+      "downloadedAt": "2026-12-12T07:26:23.327Z"
+    },
+    {
+      "id": "me-metal-forming-virtual-simulation-lab-ii-processes__10",
+      "name": "Preformed Defects",
+      "url": "https://msvs2-dei.vlabs.ac.in/exp/preformed-defects/",
+      "extractedTitle": "Preformed Defects",
+      "summary": "To study the upsetting process and analyze pre-formed defects arising due to improper design, process parameters, and billet conditions.",
+      "downloadedAt": "2026-12-12T07:26:23.367Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "cse-database-security-virtual-lab-new",
+  "name": "Database Security Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-database-security-virtual-lab-new__1",
+      "name": "Implementation and Analysis of User Authentication Mechanisms in Database Systems",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/user-authentication-mechanisms/",
+      "extractedTitle": "Implementation and Analysis of User Authentication Mechanisms in Database Systems",
+      "summary": "Implementation and Analysis of User Authentication Mechanisms in Database Systems The objective of this experiment is to understand how database systems authenticate users. The outcome of this experiment lies in the ability to configure and manage database user authentication mechanisms.",
+      "downloadedAt": "2026-12-12T07:26:15.936Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__2",
+      "name": "Access Control in Databases",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/db-access-control/",
+      "extractedTitle": "Access Control in Databases",
+      "summary": "The objective of this experiment is to understand how database systems control and restrict access to data using different access control mechanisms. Specifically, the experiment aims to: Role-Based Access Control (RBAC): To learn how to assign privileges based on user roles in order to simplify privilege management and enforce the principle of least privilege. Discretionary Access Control (DAC): To explore fine-grained access control using GRANT and REVOKE commands and understand how access rights can be flexibly granted and revoked in relational databases. Mandatory Access Control (MAC): To enforce data access restrictions based on classifi",
+      "downloadedAt": "2026-12-12T07:26:15.924Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__3",
+      "name": "Design and Implementation of Virtual Private Databases for Row-Level Access Control",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/virtual-private-db/",
+      "extractedTitle": "Design and Implementation of Virtual Private Databases for Row-Level Access Control",
+      "summary": "Design and Implementation of Virtual Private Databases for Row-Level Access Control To implement row-level access control based on user identity in order to restrict unauthorized access and protect confidential data.",
+      "downloadedAt": "2026-12-12T07:26:16.445Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__4",
+      "name": "Auditing and Monitoring User Activities in Database Systems",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/auditing-monitoring-user-activities/",
+      "extractedTitle": "Auditing and Monitoring User Activities in Database Systems",
+      "summary": "Auditing and Monitoring User Activities in Database Systems To implement user activity and access log tracking in order to monitor system usage and detect policy violations or unauthorized system access.",
+      "downloadedAt": "2026-12-12T07:26:15.949Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__5",
+      "name": "Securing Sensitive Information through Database Encryption Techniques",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/database-encryption-techniques/",
+      "extractedTitle": "Securing Sensitive Information through Database Encryption Techniques",
+      "summary": "Securing Sensitive Information through Database Encryption Techniques To protect sensitive data by implementing encryption techniques for securing data-at-rest using database encryption tools.",
+      "downloadedAt": "2026-12-12T07:26:15.937Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__6",
+      "name": "Statistical Inference Control",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/statistical-inference-control/",
+      "extractedTitle": "Statistical Inference Control",
+      "summary": "The objective of this experiment is to understand and prevent data leakage in statistical databases by analyzing how aggregate query patterns can expose sensitive individual information and by implementing defense mechanisms such as noise addition, k-anonymity (query-set-size control), rate limiting, and differencing protection.",
+      "downloadedAt": "2026-12-12T07:26:16.714Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__7",
+      "name": "SQL Injection Attack Simulation and Mitigation Techniques",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/sql-injection-mitigation/",
+      "extractedTitle": "SQL Injection Attack Simulation and Mitigation Techniques",
+      "summary": "SQL Injection Attack Simulation and Mitigation Techniques To understand SQL injection attacks and implement appropriate countermeasures to identify and prevent SQL injection vulnerabilities in applications.",
+      "downloadedAt": "2026-12-12T07:26:15.979Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__8",
+      "name": "Covert Channels and Information Leakage",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/covert-channels-information-leakage/",
+      "extractedTitle": "Covert Channels and Information Leakage",
+      "summary": "Covert Channels and Information Leakage To demonstrate covert channels as unintended communication paths for information leakage in computer systems through simulation. The experiment examines both storage and timing covert channels, allowing observation of hidden data transmission and identification of leakage through system behavior and audit logs.",
+      "downloadedAt": "2026-12-12T07:26:15.947Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__9",
+      "name": "Configuring Secure Connectivity for Encrypted Client–Server Database Communication",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/secure-encrypted-db-connectivity/",
+      "extractedTitle": "Configuring Secure Connectivity for Encrypted Client–Server Database Communication",
+      "summary": "Configuring Secure Connectivity for Encrypted Client–Server Database Communication To implement secure communication between client and server by encrypting data transmission, and to establish secure channels for database communication in order to prevent eavesdropping and unauthorized access.",
+      "downloadedAt": "2026-12-12T07:26:15.959Z"
+    },
+    {
+      "id": "cse-database-security-virtual-lab-new__10",
+      "name": "Honeypots for Database Attack Detection",
+      "url": "https://ds-amrt.vlabs.ac.in/exp/db-honeypot-intrusion-detection/",
+      "extractedTitle": "Honeypots for Database Attack Detection",
+      "summary": "Honeypots for Database Attack Detection To design and implement a database honeypot system that detects unauthorized access attempts by creating decoy sensitive tables and monitoring suspicious database interactions, thereby demonstrating the effectiveness of deception-based security mechanisms in database systems.",
+      "downloadedAt": "2026-12-12T07:26:15.959Z"
+    }
+  ]
+}

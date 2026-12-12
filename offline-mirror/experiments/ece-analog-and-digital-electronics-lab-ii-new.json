@@ -1,0 +1,71 @@
+{
+  "labId": "ece-analog-and-digital-electronics-lab-ii-new",
+  "name": "Analog and Digital Electronics Lab II (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__1",
+      "name": "Characteristic parameters of Op-Amp",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/characteristic-parameters/",
+      "extractedTitle": "Characteristics and parameters of Op-Amp",
+      "summary": "Characteristics and parameters of Op-Amp (a) Input bias current at inverting terminal (b) Input bias current at non-inverting terminal (c) Input offset current (d) Input offset voltage (e) Slew rate",
+      "downloadedAt": "2026-12-12T07:26:12.059Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__2",
+      "name": "Mathematical operations using Op-Amp",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/mathematical-operations/",
+      "extractedTitle": "Mathematical operations using Op-Amp.",
+      "summary": "Mathematical operations using Op-Amp. (a) Addition (b) Subtraction (c) Multiplication/division by a constant",
+      "downloadedAt": "2026-12-12T07:24:55.720Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__3",
+      "name": "Generation of Sawtooth wave using Op-Amp",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/sawtooth-wave/",
+      "extractedTitle": "Generation of Sawtooth wave using Op-Amp.",
+      "summary": "Generation of Sawtooth wave using Op-Amp. To generate the Sawtooth wave using Op-Amp IC-741 To measure frequency of the generated sawtooth wave",
+      "downloadedAt": "2026-12-12T07:24:54.373Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__4",
+      "name": "To design a Touch sensor circuit using Bipolar Junction Transistor (BJT)",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/bjt-transistor/",
+      "extractedTitle": "To design a touch sensor circuit using BJT transistor.",
+      "summary": "To design a touch sensor circuit using BJT transistor.",
+      "downloadedAt": "2026-12-12T07:24:54.179Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__5",
+      "name": "To study the astable multivibrator using 555 Timer IC",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/astable-multivibrator/",
+      "extractedTitle": "To design astable multivibrator using 555 timer IC.",
+      "summary": "To design astable multivibrator using 555 timer IC.",
+      "downloadedAt": "2026-12-12T07:26:11.834Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__6",
+      "name": "To design a delay timer circuit using 555 timer IC",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/delay-timer-circuit/",
+      "extractedTitle": "To design a delay timer circuit using 555 timer IC.",
+      "summary": "To design a delay timer circuit using 555 timer IC.",
+      "downloadedAt": "2026-12-12T07:26:11.844Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__7",
+      "name": "To study the bistable multivibrator using 555 Timer IC",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/bistable-multivibrator/",
+      "extractedTitle": "Bistable Multivibrator using 555-Timer IC.",
+      "summary": "Bistable Multivibrator using 555-Timer IC.",
+      "downloadedAt": "2026-12-12T07:26:11.856Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-ii-new__8",
+      "name": "To design a regulated power supply",
+      "url": "https://ade2-iitr.vlabs.ac.in/exp/regulated-power-supply/",
+      "extractedTitle": "To design a regulated power supply.",
+      "summary": "To design a regulated power supply.",
+      "downloadedAt": "2026-12-12T07:26:11.895Z"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "labId": "ee-control-and-instrumentation-virtual-laboratory-new",
+  "name": "Control and Instrumentation Virtual Laboratory (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__1",
+      "name": "Transient and Frequency Response of D’ Arsonval Galvanometer",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/arsonval-galvanometer-response/",
+      "extractedTitle": "Transient and Frequency Response of D’ Arsonval Galvanometer",
+      "summary": "Transient and Frequency Response of D’ Arsonval Galvanometer To find galvanometer constants (galvanometer displacement constant ( G ), restoring constant ( K ), moment of inertia ( J )). To find transient response of galvanometer. To find frequency response of galvanometer.",
+      "downloadedAt": "2026-12-12T07:26:17.996Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__2",
+      "name": "Study of Rectilinear Motion",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/rectilinear-motion/",
+      "extractedTitle": "Study of Rectilinear Motion",
+      "summary": "To study about Rectilinear motion of a Mass Spring Damper system. To observe Open Loop Step response for different masses in the Mass Spring Damper system. To identify the plant parameters (Mass of the carriage ( M c ), Spring Constant ( k ), Damping Coefficient ( c )). To calculate approximate hardware gain of the system.",
+      "downloadedAt": "2026-12-12T07:26:18.022Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__3",
+      "name": "Study of DC Motor",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/study-dc-motor/",
+      "extractedTitle": "Study of DC Motor",
+      "summary": "To study the torque-speed characteristics of a dc motor. Determine the transfer function of a dc motor.",
+      "downloadedAt": "2026-12-12T07:26:18.746Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__4",
+      "name": "Determination of the Incremental Transfer Function of an AC Servomotor",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/ac-servomotor-transfer-function/",
+      "extractedTitle": "Determination of the Incremental Transfer Function of an AC Servomotor",
+      "summary": "Determination of the Incremental Transfer Function of an AC Servomotor To find the incremental transfer function of an AC Servomotor.",
+      "downloadedAt": "2026-12-12T07:26:18.024Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__5",
+      "name": "Study and Operation of the Process Trainer Setup",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/process-trainer-setup/",
+      "extractedTitle": "Study and Operation of the Process Trainer Setup",
+      "summary": "Study and Operation of the Process Trainer Setup To characterize a typical process in terms of its time lags and control it using proportional and on-off control algorithms.",
+      "downloadedAt": "2026-12-12T07:26:18.495Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__6",
+      "name": "Study and Operation of the Process Simulator Setup",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/process-simulator-setup/",
+      "extractedTitle": "Study and Operation of the Process Simulator Setup",
+      "summary": "Study and Operation of the Process Simulator Setup To study the dynamic responses of linear processes and applications of proportional, integral, derivative control of the processes.",
+      "downloadedAt": "2026-12-12T07:26:18.022Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__7",
+      "name": "Study and Operation of Magnetic Levitation",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/magnetic-levitation/",
+      "extractedTitle": "Study and Operation of Magnetic Levitation",
+      "summary": "Study and Operation of Magnetic Levitation Controlling the magnetic levitation control system using PID controller.",
+      "downloadedAt": "2026-12-12T07:26:18.032Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__8",
+      "name": "Study and Operation of the DC Speed and Position Control Setup",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/dc-speed-position-control/",
+      "extractedTitle": "Study and Operation of the DC Speed and Position Control Setup",
+      "summary": "Study and Operation of the DC Speed and Position Control Setup To find the tachogenerator constant. Open loop and closed loop speed control of dc motor. To study the pre amplifier characteristics of dc motor.",
+      "downloadedAt": "2026-12-12T07:26:18.036Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__9",
+      "name": "Temperature Control System",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/temperature-control-system/",
+      "extractedTitle": "Temperature Control System",
+      "summary": "To study the performance of various types of controllers (Proportional, Proportional-Integral, Proportional-Integral-Derivative and ON-OFF or relay) used to control the temperature of an oven.",
+      "downloadedAt": "2026-12-12T07:26:18.031Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__10",
+      "name": "Two Tank Water Level Control",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/two-tank-water-level-control/",
+      "extractedTitle": "Two Tank Water Level Control",
+      "summary": "Study and operation of coupled tanks in two different configurations. The control task involves accurately following a specified trajectory for the water level in the top tank (i.e. tank-1) based on the applied voltage to the pump. The control task is to accurately trace a specified trajectory for the water level in the bottom tank (i.e. tank-2) using the water flow discharged from the top tank (i.e. tank-1).",
+      "downloadedAt": "2026-12-12T07:26:18.278Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__11",
+      "name": "Study and Operation of Inverted Pendulum System",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/inverted-pendulum-system/",
+      "extractedTitle": "Study and Operation of Inverted Pendulum System",
+      "summary": "Study and Operation of Inverted Pendulum System To stabilize the inverted pendulum in the vertically upright position.",
+      "downloadedAt": "2026-12-12T07:26:18.024Z"
+    },
+    {
+      "id": "ee-control-and-instrumentation-virtual-laboratory-new__12",
+      "name": "Simulation of Control Systems",
+      "url": "https://ci-iitkgp.vlabs.ac.in/exp/simulation-control-systems/",
+      "extractedTitle": "Simulation of Control Systems",
+      "summary": "To plot the response of a unity negative feedback system for different values of damping ratio (ζ = 0, 0.2, 0.4, 0.6, 0.8, 1.0) upto 10 sec when the inputs applied to the system are the unit step and unit impulse. To plot its rise time ( t r ), settling time ( t s ), % maximum overshoot for different values of ζ for step input. To plot three dimensional diagram of unit step and unit impulse response curves of the given system (taking x-axis as time (t), y-axis as ζ and z-axis as an output response). To plot the root locus diagram of a unity negative feedback system for different values of amplifier gain ( K ). Assume K is varied from 0 to 50.",
+      "downloadedAt": "2026-12-12T07:26:18.076Z"
+    }
+  ]
+}

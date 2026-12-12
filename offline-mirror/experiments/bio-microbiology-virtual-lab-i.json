@@ -1,0 +1,63 @@
+{
+  "labId": "bio-microbiology-virtual-lab-i",
+  "name": "Microbiology Virtual Lab I",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-microbiology-virtual-lab-i__1",
+      "name": "Bacterial Growth Curve",
+      "url": "https://mvi-au.vlabs.ac.in/exp/bacterial-growth-curve/",
+      "extractedTitle": "Bacterial Growth Curve",
+      "summary": "To study the different phases of bacterial growth. To plot standard growth curve of Staphylococcus aureus. To determine the generation time of given bacteria.",
+      "downloadedAt": "2026-12-12T07:26:36.979Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-i__2",
+      "name": "Catalase and Coagulase Test",
+      "url": "https://mvi-au.vlabs.ac.in/exp/catalase-coagulase-test/",
+      "extractedTitle": "Catalase and Coagulase Test",
+      "summary": "To understand the biochemical process of hydrogen peroxide detoxification by aerobic bacteria through the production of the enzyme catalase. To describe how catalase production can be determined. To understand the biochemistry of the enzyme coagulase. To explain how coagulase confer a survival advantage to bacteria that produce this enzyme. To describe how pathogenic species of Staphylococci can be differentiated from nonpathogenic species.",
+      "downloadedAt": "2026-12-12T07:26:36.736Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-i__3",
+      "name": "Differential and Cytological Staining Techniques",
+      "url": "https://mvi-au.vlabs.ac.in/exp/differential-cytological-staining/",
+      "extractedTitle": "Differential and Cytological Staining Techniques",
+      "summary": "Differential and Cytological Staining Techniques To study and gain expertise on differential and cytological staining techniques.",
+      "downloadedAt": "2026-12-12T07:26:36.979Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-i__4",
+      "name": "Streak Plate Method",
+      "url": "https://mvi-au.vlabs.ac.in/exp/streak-plate-method/",
+      "extractedTitle": "Streak Plate Method",
+      "summary": "To obtain isolated microbial colonies from an inoculum by creating areas of increasing dilution on an agar petriplate.",
+      "downloadedAt": "2026-12-12T07:26:36.756Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-i__5",
+      "name": "Lecithinase Test",
+      "url": "https://mvi-au.vlabs.ac.in/exp/lecithinase-test/",
+      "extractedTitle": "Lecithinase Test",
+      "summary": "To determine the ability of microorganisms to produce the enzyme lecithinase. To identify the bacteria which are capable of producing lecithinase enzyme.",
+      "downloadedAt": "2026-12-12T07:26:36.760Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-i__6",
+      "name": "Motility Test",
+      "url": "https://mvi-au.vlabs.ac.in/exp/motility-test/",
+      "extractedTitle": "Motility Test",
+      "summary": "To gain expertise in determining the motility of living bacteria. To learn about the different methods of motilty determination. To understand the biochemical process of hydrogen sulfide production by bacteria along with motility.",
+      "downloadedAt": "2026-12-12T07:26:36.774Z"
+    },
+    {
+      "id": "bio-microbiology-virtual-lab-i__7",
+      "name": "Antibiotic Susceptibility Testing",
+      "url": "https://mvi-au.vlabs.ac.in/exp/antibiotic-susceptibility-testing/",
+      "extractedTitle": "Antibiotic Susceptibility Testing",
+      "summary": "Antibiotic Susceptibility Testing The test determines the susceptibility of a microbial species against different antibiotic agents.",
+      "downloadedAt": "2026-12-12T07:26:36.776Z"
+    }
+  ]
+}

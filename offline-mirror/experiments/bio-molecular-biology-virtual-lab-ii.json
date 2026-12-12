@@ -1,0 +1,71 @@
+{
+  "labId": "bio-molecular-biology-virtual-lab-ii",
+  "name": "Molecular Biology Virtual Lab II",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__1",
+      "name": "Polyacrylamide Gel Electrophoresis",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/polyacrylamide-gel-electrophoresis/",
+      "extractedTitle": "Polyacrylamide Gel Electrophoresis",
+      "summary": "Polyacrylamide Gel Electrophoresis PAGE (Polyacrylamide Gel Electrophoresis) , is the most widely used analytical method to resolve separate components of a protein mixture based on their size.",
+      "downloadedAt": "2026-12-12T07:26:37.168Z"
+    },
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__2",
+      "name": "Polymerase Chain Reaction (PCR)",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/polymerase-chain-reaction/",
+      "extractedTitle": "Polymerase Chain Reaction (PCR)",
+      "summary": "Polymerase chain reaction is one of the technologies that not only made a tremendous impact on the scientific community, but also affected many aspects of our everyday lives.This experiment helps to understand amplification a given region of DNA(region of interest).",
+      "downloadedAt": "2026-12-12T07:26:37.188Z"
+    },
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__3",
+      "name": "Electroblotting",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/electroblotting/",
+      "extractedTitle": "Electroblotting",
+      "summary": "To familiarize the user with the technique of Electroblotting",
+      "downloadedAt": "2026-12-12T07:26:37.223Z"
+    },
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__4",
+      "name": "Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/bacteriophage-dna-extraction/",
+      "extractedTitle": "Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS",
+      "summary": "Extraction of Bacteriophage DNA from Large Scale Cultures Using Proteinase K and SDS To extract genomic DNA from The bacteriophage In a lysate.",
+      "downloadedAt": "2026-12-12T07:26:37.494Z"
+    },
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__5",
+      "name": "Ligation (Using T4 DNA Ligase)",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/ligation/",
+      "extractedTitle": "Ligation ( Using T4 DNA Ligase)",
+      "summary": "To perform ligation reaction using T4 DNA ligase.",
+      "downloadedAt": "2026-12-12T07:26:37.209Z"
+    },
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__6",
+      "name": "Plasmid Curing",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/plasmid-curing/",
+      "extractedTitle": "Plasmid Curing",
+      "summary": "Plasmids are extrachromasomally replicating molecules of DNA present in bacteria.Plasmid curing is a process of completely removing plasmids of bacteria by means of chemical agents such as Acriflavin ,acridine orange,SDS, etc. The objectives of the experiment include To obtain plasmid cured bacteria. To determine the effect of Acridine orange as plasmid curing agent.",
+      "downloadedAt": "2026-12-12T07:26:37.222Z"
+    },
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__7",
+      "name": "Plating of the Bacteriophage",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/bacteriophage-plating/",
+      "extractedTitle": "Plating of the Bacteriophage",
+      "summary": "To demonstrate the ability of bacteriophage to replicate inside a susceptible host cell and to determine the concentration of phage particles in a suspension.",
+      "downloadedAt": "2026-12-12T07:26:37.235Z"
+    },
+    {
+      "id": "bio-molecular-biology-virtual-lab-ii__8",
+      "name": "Preparation of Stocks of Bacteriophage Lambda by Plate Lysis and Elution",
+      "url": "https://mbvii-au.vlabs.ac.in/exp/bacteriophage-lambda/",
+      "extractedTitle": "Preparation of stocks of bacteriophage lambda by plate lysis and elution",
+      "summary": "Preparation of stocks of bacteriophage lambda by plate lysis and elution To prepare the stocks of bacteriophage by plate lysis and elution method.",
+      "downloadedAt": "2026-12-12T07:26:37.244Z"
+    }
+  ]
+}

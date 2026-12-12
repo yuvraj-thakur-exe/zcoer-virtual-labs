@@ -1,0 +1,39 @@
+{
+  "labId": "chemeng-thermodynamics-ii-virtual-lab-new",
+  "name": "Thermodynamics II Virtual Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-thermodynamics-ii-virtual-lab-new__1",
+      "name": "To determine the boiling points of pure species under different pressures using Ebulliometer",
+      "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/boiling-points-ebulliometer/",
+      "extractedTitle": "To determine the boiling points of pure species under different pressures",
+      "summary": "To determine the boiling points of pure species under different pressures",
+      "downloadedAt": "2026-12-12T07:26:29.719Z"
+    },
+    {
+      "id": "chemeng-thermodynamics-ii-virtual-lab-new__2",
+      "name": "To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
+      "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/idac-binary-mixture-ebulliometer/",
+      "extractedTitle": "To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
+      "summary": "To determine the infinite dilution activity coefficients (IDACs) of a binary mixture using Ebulliometer",
+      "downloadedAt": "2026-12-12T07:26:29.981Z"
+    },
+    {
+      "id": "chemeng-thermodynamics-ii-virtual-lab-new__3",
+      "name": "To generate binary T-x-y data using Ebulliometer",
+      "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/binary-txy-data-ebulliometer/",
+      "extractedTitle": "To generate binary T-x-y data using Ebulliometer (vle)",
+      "summary": "To generate binary T-x-y data using Ebulliometer (vle) To determine the boiling point of a given mixture at atmospheric pressure with the help of modified Raal’s setup.",
+      "downloadedAt": "2026-12-12T07:26:29.724Z"
+    },
+    {
+      "id": "chemeng-thermodynamics-ii-virtual-lab-new__4",
+      "name": "To determine the solubility of a solid in the given solvent",
+      "url": "https://thermodynamics-iitb.vlabs.ac.in/exp/solubility-solid-solvent/",
+      "extractedTitle": "To determine the solubility of a solid in the given solvent (sle)",
+      "summary": "To determine the solubility of a solid in the given solvent (sle) To determine the Solubility of a given pure compound in given solvents at different temperature.",
+      "downloadedAt": "2026-12-12T07:26:29.726Z"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "labId": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new",
+  "name": "Kinematics of Flow and Ideal Flow Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__1",
+      "name": "Introduction to Continuity Equation",
+      "url": "https://fm-kif-iitb.vlabs.ac.in/exp/continuity-equation/",
+      "extractedTitle": "Introduction to continuity equation",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.000Z"
+    },
+    {
+      "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__2",
+      "name": "Velocity and Acceleration",
+      "url": "https://fm-kif-iitb.vlabs.ac.in/exp/velocity-acceleration/",
+      "extractedTitle": "Kinematics of Flow and Ideal flow: Velocity and Acceleration",
+      "summary": "Kinematics of Flow and Ideal flow: Velocity and Acceleration",
+      "downloadedAt": "2026-12-12T07:26:28.970Z"
+    },
+    {
+      "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__3",
+      "name": "Velocity Potential Function and Stream Function",
+      "url": "https://fm-kif-iitb.vlabs.ac.in/exp/velocity-stream/",
+      "extractedTitle": "Velocity Potential Function and Stream Function",
+      "summary": "Velocity Potential Function and Stream Function",
+      "downloadedAt": "2026-12-12T07:26:29.225Z"
+    },
+    {
+      "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__4",
+      "name": "Rotational, Irrotational Flow and Shear Strain",
+      "url": "https://fm-kif-iitb.vlabs.ac.in/exp/shear-strain/",
+      "extractedTitle": "Rotational, Irrotational flow and Shear strain",
+      "summary": "Rotational, Irrotational flow and Shear strain",
+      "downloadedAt": "2026-12-12T07:26:29.483Z"
+    },
+    {
+      "id": "chemeng-kinematics-of-flow-and-ideal-flow-lab-new__5",
+      "name": "Vortex Flow",
+      "url": "https://fm-kif-iitb.vlabs.ac.in/exp/vortex-flow/",
+      "extractedTitle": "Kinematics of Flow and Ideal flow: Vortex Flow",
+      "summary": "Kinematics of Flow and Ideal flow: Vortex Flow",
+      "downloadedAt": "2026-12-12T07:26:28.971Z"
+    }
+  ]
+}

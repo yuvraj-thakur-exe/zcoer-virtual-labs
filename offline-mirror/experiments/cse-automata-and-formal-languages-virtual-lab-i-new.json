@@ -1,0 +1,71 @@
+{
+  "labId": "cse-automata-and-formal-languages-virtual-lab-i-new",
+  "name": "Automata and Formal Languages Virtual Lab I (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__1",
+      "name": "Language acceptance for Deterministic Finite Automaton (DFA)",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/dfa-acceptance/",
+      "extractedTitle": "Language acceptance by Deterministic Finite Automata (DFAs)",
+      "summary": "Language acceptance by Deterministic Finite Automata (DFAs) A deterministic finite automaton (DFA) is an abstraction of a constant memory machine. A DFA either accepts or rejects a string by running through a sequence of states that are determined by the sequence of symbols in the given string. A language of a DFA is the set of all strings that are accepted by it. This experiment is designed to help students understand this (deterministic yet) abstract model of computation through examples.",
+      "downloadedAt": "2026-12-12T07:26:14.794Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__2",
+      "name": "Language acceptance for NFAs",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/nfa-acceptance/",
+      "extractedTitle": "Language acceptance for Non-deterministic Finite State Automata (NFAs)",
+      "summary": "Language acceptance for Non-deterministic Finite State Automata (NFAs) Having studied deterministic finite automata in the previous experiment, we propose to study a generalization of DFAs – nondeterministic finite automaton (NFA). In a DFA, the next state in its run is completely determined by its current state and the transition function. Further, in a DFA there is exactly one transition from a given state for each input symbol. In an NFA, this need not be the case. At a given state, there could be zero, one, or more than one transitions possible for a given input symbol. Through this experiment, we wish to gently introduce the notion of no",
+      "downloadedAt": "2026-12-12T07:26:15.017Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__3",
+      "name": "Converting NFA to DFA",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/nfa-to-dfa/",
+      "extractedTitle": "NFA to DFA Conversion using Subset Construction",
+      "summary": "NFA to DFA Conversion using Subset Construction A non-deterministic finite automaton (NFA) is a theoretical model of computation that can be in multiple states simultaneously and may have epsilon (ε) transitions. While NFAs are more expressive and easier to construct for certain languages, they are not directly implementable in hardware or software. This experiment is designed to help students understand the process of converting an NFA to an equivalent deterministic finite automaton (DFA) using the subset construction algorithm, demonstrating that both models have identical computational power for regular languages.",
+      "downloadedAt": "2026-12-12T07:26:15.038Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__4",
+      "name": "Converting Regular Expression to NFA",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/re-to-nfa/",
+      "extractedTitle": "Converting Regular Expression to NFA",
+      "summary": "Converting Regular Expression to NFA To understand and implement Thompson's construction algorithm for converting regular expressions to Non-deterministic Finite Automata (NFA), and to demonstrate the equivalence between regular expressions and NFAs through interactive visualization.",
+      "downloadedAt": "2026-12-12T07:26:14.795Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__5",
+      "name": "Conversion from NFA to RE",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/nfa-to-re/",
+      "extractedTitle": "Conversion from NFA to RE",
+      "summary": "To understand and demonstrate the systematic transformation of Nondeterministic Finite Automata into equivalent Regular Expressions through the state elimination algorithm. Students will learn to visualize and execute the step-by-step process of removing intermediate states while preserving language recognition capabilities, observing how state-based visual representations convert into concise textual regex patterns. Through the exploration of state elimination sequences, students will gain practical experience in understanding how automata-based recognition mechanisms and pattern-based expressions represent dual paradigms for regular languag",
+      "downloadedAt": "2026-12-12T07:26:14.803Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__6",
+      "name": "DFA Minimization and Equivalence",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/dfa-minimization-equivalence/",
+      "extractedTitle": "DFA Minimization and Equivalence",
+      "summary": "DFA Minimization and Equivalence To understand and demonstrate DFA minimization and equivalence testing by exploring the systematic process of reducing DFAs to their minimal equivalent forms. Students will learn to identify and remove unreachable states, partition states based on their accepting properties and transition behaviors, and apply the state partitioning algorithm to create minimal DFAs. Through interactive experimentation with parallel DFA minimization, students will gain practical experience in determining when two DFAs are equivalent by comparing their minimized forms, understanding the fundamental relationship between DFA optimi",
+      "downloadedAt": "2026-12-12T07:26:14.803Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__7",
+      "name": "Acceptance of string by Pushdown Automaton",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/pda-acceptance/",
+      "extractedTitle": "Acceptance of a string by Pushdown Automaton",
+      "summary": "Acceptance of a string by Pushdown Automaton Towards the end of our study of Finite Automata (both deterministic and non-deterministic), we observed that they are not \"equipped\" to deal with languages like { 0 n 1 n ∣ n > 0 } \\{0^n1^n|n>0\\} { 0 n 1 n ∣ n > 0 } . A fundamental question that one could ask is - what can we do to augment the power of finite automata, to recognise strings of the afore mentioned form. Pushdown automaton accepts a string if there is a run of the PDA that consumes the entire string and ends in a final state and/or with an empty stack.",
+      "downloadedAt": "2026-12-12T07:26:15.069Z"
+    },
+    {
+      "id": "cse-automata-and-formal-languages-virtual-lab-i-new__8",
+      "name": "Derivation from a Context-Free Grammar",
+      "url": "https://afl1-iiith.vlabs.ac.in/exp/cfg-derivation/",
+      "extractedTitle": "Derivation of a string from a Context-Free Grammar",
+      "summary": "Derivation of a string from a Context-Free Grammar To understand and demonstrate Context-Free Grammar derivations and parse tree construction by exploring how strings are generated from grammars through interactive derivation processes. Students will learn to locate non-terminals in parse trees, identify matching production rules in CFGs for specific non-terminals, and carry out the substitution process by replacing non-terminals with appropriate subtrees. Through hands-on experimentation with different grammar examples including balanced parentheses, string generation patterns, and arithmetic expressions, students will gain practical experie",
+      "downloadedAt": "2026-12-12T07:26:15.332Z"
+    }
+  ]
+}

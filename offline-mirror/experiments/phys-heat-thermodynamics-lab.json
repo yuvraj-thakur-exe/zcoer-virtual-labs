@@ -1,0 +1,79 @@
+{
+  "labId": "phys-heat-thermodynamics-lab",
+  "name": "Heat & Thermodynamics Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-heat-thermodynamics-lab__1",
+      "name": "Heat Transfer by Radiation",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=802&cnt=1",
+      "extractedTitle": "Heat Transfer by Radiation",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> Heat Transfer by Radiation Aim: Heat Transfer by Radiation To compare heat transfer between different material surface and the black body surface by radiation. To find the emissivity of different material surface. Apparatus: Emissivity measurement apparatus: The experimental set up consists of two circular aluminum plates identical in size provide with heater coils at the bottom Fig.1 It is kept in an enclosure so as to provide undisturbed natural convection surroundings. The heat input to the heaters is varied by two regulators and is measured by an ammeter and ",
+      "downloadedAt": "2026-12-12T07:25:15.874Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__2",
+      "name": "Heat transfer by Conduction",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=801&cnt=1",
+      "extractedTitle": "Heat transfer by Conduction",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> Heat transfer by Conduction Aim: 1. To find the thermal conductivity of a material by the two slabs guarded hot plate method. 2. To find the thermal resistance of the sample. Apparatus: A circular main heater plate (MH) is surrounded by an annular guard heater plate (GH) with a narrow air gap in between. Each heater is made up of electrical resistance wire sandwiched between two copper plates. Thermocouples are fixed to the plates to measure their surface temperatures. Two identical circular slabs of the material to be tested are placed on either side of and in g",
+      "downloadedAt": "2026-12-12T07:25:15.791Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__3",
+      "name": "Heat Transfer by Natural Convection",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=791&cnt=1",
+      "extractedTitle": "Heat Transfer by Natural Convection",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> Heat Transfer by Natural Convection Heat Transfer by Natural Convection Aim: Heat Transfer by Natural Convection 1. To determine the overall heat transfer coefficient at the surface of a given vertical metal cylinder by the natural convection method. 2. To determine the value of Nusselt number. Apparatus: Natural Convection Apparatus - a metal cylinder fitted vertically in a wooden rectangular duct which is open at the top and the bottom (Fig 1). An electric heater is provided in the vertical cylinder, which heats the surface of the cylinder. Heat is lost from th",
+      "downloadedAt": "2026-12-12T07:25:15.885Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__4",
+      "name": "The Study of Phase Change",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=709&cnt=1",
+      "extractedTitle": "Aim:",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> The Study of Phase Change Aim: To study the phase change of a substance from liquid to solid by plotting the cooling curve. To determine the melting point of the given substance and to find out the transition time. Theory: The term change of phase means the same thing as the term change of state. The change of phase always occurs with a change of heat. However the temperature does not change. When we heat a solid, the energy supplied is used to increase the kinetic energy of its molecules, and thereby its temperature increases. Energy is required to melt a solid,",
+      "downloadedAt": "2026-12-12T07:25:15.886Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__5",
+      "name": "Black Body Radiation: Determination of Stefan's Constant",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=548&cnt=1",
+      "extractedTitle": "Black Body Radiation: Determination of Stefan's Constant",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> Black Body Radiation: Determination of Stefan's Constant Black Body Radiation: Determination of Stefan's Constant Aim: Determination of Stefan- Boltzmann constant ÃƒÂÃ†â€™ . Apparatus: Heater, temperature-indicators, box containing metallic hemisphere with provision for water-flow through its annulus, a suitable black body which can be connected at the bottom of this metallic hemisphere. Principle: A black body is an ideal body which absorbs or emits all types of electromagnetic radiation. The term ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“black bodyÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ was first coined by ",
+      "downloadedAt": "2026-12-12T07:25:15.994Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__6",
+      "name": "Newton's Law of Cooling",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=354&cnt=1",
+      "extractedTitle": "Aim",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> Newton's Law of Cooling Aim The aim of the experiment is to verify Newton's Law of Cooling of different materials and different liquids. To draw the cooling curve. Theory Temperature difference in any situation results from energy flow into a system or energy flow from a system to surroundings. The former leads to heating, whereas latter leads to cooling of an object. NewtonÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Law of Cooling states that the rate of temperature of the body is proportional to the difference between the temperature of the body and that of the surrounding medium. Thi",
+      "downloadedAt": "2026-12-12T07:25:15.872Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__7",
+      "name": "Lee's Disc Apparatus",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=353&cnt=1",
+      "extractedTitle": "Aim:",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> Lee's Disc Apparatus Aim: To determine the coefficient of thermal conductivity of a bad conductor using Lee's disc apparatus. Apparatus: Lee's disc apparatus consist of a metallic disc resting on a 5 cm deep hollow cylinder (steam chamber ) of same diameter. It has inlet and outlet tubes for steam. In addition, it has radial holes to insert thermometers. Thermal conductivity is the property of a material . It indicates the ability of a material to conduct heat. When steam is passed through the cylindrical vessel a steady state is reached soon. At the steady state",
+      "downloadedAt": "2026-12-12T07:25:15.993Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__8",
+      "name": "Thermo Couple-Seebeck Effect",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=194&sim=351&cnt=1",
+      "extractedTitle": "Thermo Couple-Seebeck Effect",
+      "summary": "you are here-> home -> Physical Sciences -> Heat & Thermodynamics Virtual Lab -> Thermo Couple-Seebeck Effect Aim: To verify the relation between thermo emf of a thermocouple and temperature difference between two hot junctions. Theory: The conversion of temperature difference to electric current and vice-versa is termed as thermoelectric effect. In 1981, Thomas Johann Seebeck found that a circuit with two dissimilar metals with different temperature junctions would deflect a compass magnet. He realised that there was an induced electric current, which by Ampere's law deflect the magnet. Also electric potential or voltage due to the temperatu",
+      "downloadedAt": "2026-12-12T07:25:15.887Z"
+    },
+    {
+      "id": "phys-heat-thermodynamics-lab__9",
+      "name": "Brewsters Angle determination",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=189&sim=333&cnt=1",
+      "extractedTitle": "Aim:",
+      "summary": "you are here-> home -> Physical Sciences -> Laser Optics Virtual Lab -> Brewsters Angle determination Aim: To verify the Brewster's law and to find the Brewster's angle. Introduction: An ordinary light source consists of a very large number of randomly oriented atomic emitters. They radiate polarized wavetrains for roughly 10 -8 s. These wavetrains combine to form a single resultant polarized wave which persists for a short time, not more than 10 -8 s. Since natural light composes of a large number of rapidly varying succession of the different polarization states it is said to be an unpolarised or randomly polarized light. The natural light ",
+      "downloadedAt": "2026-12-12T07:25:15.912Z"
+    }
+  ]
+}

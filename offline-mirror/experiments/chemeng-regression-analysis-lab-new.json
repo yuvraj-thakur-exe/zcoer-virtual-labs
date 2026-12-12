@@ -1,0 +1,63 @@
+{
+  "labId": "chemeng-regression-analysis-lab-new",
+  "name": "Regression Analysis Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-regression-analysis-lab-new__1",
+      "name": "Regression is the Slope of a Line Zero (NM Lab)",
+      "url": "https://nm-regression-iitb.vlabs.ac.in/exp/regression-slope-zero/",
+      "extractedTitle": "3A regression Is the slope of a line zero",
+      "summary": "3A regression Is the slope of a line zero",
+      "downloadedAt": "2026-12-12T07:26:29.367Z"
+    },
+    {
+      "id": "chemeng-regression-analysis-lab-new__2",
+      "name": "Regression Interval Estimate Mean Response",
+      "url": "https://nm-regression-iitb.vlabs.ac.in/exp/regression-interval-estimate/",
+      "extractedTitle": "3C Regression: Interval estimate mean response",
+      "summary": "3C Regression: Interval estimate mean response",
+      "downloadedAt": "2026-12-12T07:26:29.619Z"
+    },
+    {
+      "id": "chemeng-regression-analysis-lab-new__3",
+      "name": "Regression Prediction Interval for a Future Response",
+      "url": "https://nm-regression-iitb.vlabs.ac.in/exp/regression-prediction-interval/",
+      "extractedTitle": "3D regression Prediction interval for a future response",
+      "summary": "3D regression Prediction interval for a future response",
+      "downloadedAt": "2026-12-12T07:26:29.863Z"
+    },
+    {
+      "id": "chemeng-regression-analysis-lab-new__4",
+      "name": "Regression Calibration Problem",
+      "url": "https://nm-regression-iitb.vlabs.ac.in/exp/regression-calibration-problem/",
+      "extractedTitle": "Regression: Calibration Problem",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.424Z"
+    },
+    {
+      "id": "chemeng-regression-analysis-lab-new__5",
+      "name": "Regression Fitting a Polynomial",
+      "url": "https://nm-regression-iitb.vlabs.ac.in/exp/regression-fitting-polynomial/",
+      "extractedTitle": "3H Regression: fitting a polynomial",
+      "summary": "3H Regression: fitting a polynomial",
+      "downloadedAt": "2026-12-12T07:26:29.421Z"
+    },
+    {
+      "id": "chemeng-regression-analysis-lab-new__6",
+      "name": "Regression Ordinary and Total Least Squares",
+      "url": "https://nm-regression-iitb.vlabs.ac.in/exp/regression-ordinary-least-squares/",
+      "extractedTitle": "Ordinary and Total Least Squares",
+      "summary": "Ordinary and Total Least Squares",
+      "downloadedAt": "2026-12-12T07:26:29.416Z"
+    },
+    {
+      "id": "chemeng-regression-analysis-lab-new__7",
+      "name": "Transforming Rectangular Hyperbola Using Linear Model",
+      "url": "https://nm-regression-iitb.vlabs.ac.in/exp/hyperbola-linear-model/",
+      "extractedTitle": "Transforming Rectangular Hyperbola Using Linear Model",
+      "summary": "Transforming Rectangular Hyperbola Using Linear Model",
+      "downloadedAt": "2026-12-12T07:26:29.400Z"
+    }
+  ]
+}

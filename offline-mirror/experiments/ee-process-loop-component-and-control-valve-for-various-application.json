@@ -1,0 +1,55 @@
+{
+  "labId": "ee-process-loop-component-and-control-valve-for-various-application",
+  "name": "Process Loop Component and Control Valve for Various Applications Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-process-loop-component-and-control-valve-for-various-application__1",
+      "name": "Size and select a pneumatically operated control valve for a particular application",
+      "url": "https://plccom-coep.vlabs.ac.in/exp/pneumatically-operated-control/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Size and select a pneumatically operated control valve for a particular application.",
+      "downloadedAt": "2026-12-12T07:26:19.433Z"
+    },
+    {
+      "id": "ee-process-loop-component-and-control-valve-for-various-application__2",
+      "name": "Configure a Transmitter for a particular process application",
+      "url": "https://plccom-coep.vlabs.ac.in/exp/transmitter-particular-process/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Configure a Transmitter for a particular process application Understand effect of various configurable parameters on performance of transmitter",
+      "downloadedAt": "2026-12-12T07:26:19.193Z"
+    },
+    {
+      "id": "ee-process-loop-component-and-control-valve-for-various-application__3",
+      "name": "Calibration and fault finding of current to pneumatic converter",
+      "url": "https://plccom-coep.vlabs.ac.in/exp/current-pneumatic-converter/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Calibration and fault finding of current to pneumatic converter Configure, and calibrate the I/P converter",
+      "downloadedAt": "2026-12-12T07:26:19.192Z"
+    },
+    {
+      "id": "ee-process-loop-component-and-control-valve-for-various-application__4",
+      "name": "Calibration and fault finding of pneumatic to current converter",
+      "url": "https://plccom-coep.vlabs.ac.in/exp/pneumatic-current-converter/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Calibration and fault finding of pneumatic to current converter Configure, and calibrate the P/I converter",
+      "downloadedAt": "2026-12-12T07:26:19.200Z"
+    },
+    {
+      "id": "ee-process-loop-component-and-control-valve-for-various-application__5",
+      "name": "Design High/Low selector for interlocking in the process industry",
+      "url": "https://plccom-coep.vlabs.ac.in/exp/high-low-selector/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Design High/Low selector for interlocking in process industry",
+      "downloadedAt": "2026-12-12T07:26:19.709Z"
+    },
+    {
+      "id": "ee-process-loop-component-and-control-valve-for-various-application__6",
+      "name": "Design an alarm annunciator",
+      "url": "https://plccom-coep.vlabs.ac.in/exp/alarm-annunciator/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:20.020Z"
+    }
+  ]
+}

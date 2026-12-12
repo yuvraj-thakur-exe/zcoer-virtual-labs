@@ -1,0 +1,87 @@
+{
+  "labId": "cse-blockchain-virtual-lab-new",
+  "name": "Blockchain Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-blockchain-virtual-lab-new__1",
+      "name": "Differentiating Blockchain Databases from Conventional Databases",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/blockchain-vs-conventional-databases/",
+      "extractedTitle": "Differentiating Blockchain Databases from Conventional Databases",
+      "summary": "Differentiating Blockchain Databases from Conventional Databases The main objective of this experiment is to examine the properties of blockchain and understand how it differs from conventional database.",
+      "downloadedAt": "2026-12-12T07:26:15.122Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__2",
+      "name": "Comparative Analysis of Consensus Algorithms",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/consensus-algorithms-analysis/",
+      "extractedTitle": "Comparative Analysis of Consensus Algorithms",
+      "summary": "Comparative Analysis of Consensus Algorithms To simulate and compare the functioning of two blockchain consensus algorithms Proof of Work (PoW) and Proof of Stake (PoS) by observing their workflows, validator selection mechanisms, and block creation processes.",
+      "downloadedAt": "2026-12-12T07:26:14.888Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__3",
+      "name": "Double Spending and Its Prevention in Blockchain",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/double-spending-problem-blockchain/",
+      "extractedTitle": "Double Spending and Its Prevention in Blockchain",
+      "summary": "Double Spending and Its Prevention in Blockchain To demonstrate how blockchain prevents double spending through transparency, immutability, and consensus by comparing an honest chain with more miners (faster growth) and a secret chain with fewer miners (slower growth) against centralized systems.",
+      "downloadedAt": "2026-12-12T07:26:15.143Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__4",
+      "name": "Transaction on an Ethereum wallet using MetaMask",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/ethereum-ecosystem-metamask/",
+      "extractedTitle": "Transaction on an Ethereum wallet using MetaMask",
+      "summary": "Transaction on an Ethereum wallet using MetaMask The aim of this experiment is to gain hands-on experience with the Ethereum ecosystem by testing digital wallets such as MetaMask and performing a test transaction on the Ethereum test network.",
+      "downloadedAt": "2026-12-12T07:26:15.403Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__5",
+      "name": "Smart Contract",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/smart-contract/",
+      "extractedTitle": "Smart Contract",
+      "summary": "Create and Deploy a smart contract (implementation of data addition and data retrieval in smart contract)",
+      "downloadedAt": "2026-12-12T07:26:14.898Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__6",
+      "name": "Smart Contract Automation",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/smart-contract-automation/",
+      "extractedTitle": "Smart Contract Automation",
+      "summary": "Use smart contracts to automatically trace the journey of a particular medication from manufacturer to patient, ensuring authenticity and preventing counterfeiting.",
+      "downloadedAt": "2026-12-12T07:26:14.910Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__7",
+      "name": "Understand the Syntax and Coding Process of Smart Contracts",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/smart-contract-syntax-coding/",
+      "extractedTitle": "Understand the Syntax and Coding Process of Smart Contracts",
+      "summary": "Understand the Syntax and Coding Process of Smart Contracts The aim of this experiment is to familiarize students with the syntax and coding process of Solidity smart contracts by introducing fundamental programming constructs and execution concepts of blockchain-based applications.",
+      "downloadedAt": "2026-12-12T07:26:14.911Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__8",
+      "name": "Advanced Smart Contract Writing",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/advanced-smart-contract-writing/",
+      "extractedTitle": "Advanced Smart Contract Writing",
+      "summary": "The aim of this experiment is to understand the fundamental programming constructs of Solidity smart contracts. This includes learning the syntax of Solidity, exploring Mapping, Array, and Struct , gaining initial exposure to transactions and gas fees, and applying these concepts by coding simple applications such as Car Rental, Land Buy/Sell, and KYC Verification for hands-on experience.",
+      "downloadedAt": "2026-12-12T07:26:14.924Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__9",
+      "name": "Proxy Contract Approach",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/proxy-contract-approach/",
+      "extractedTitle": "Proxy Contract Approach",
+      "summary": "To study and implement the Proxy Contract approach by separating the storage layer and the logic layer in smart contracts.",
+      "downloadedAt": "2026-12-12T07:26:14.927Z"
+    },
+    {
+      "id": "cse-blockchain-virtual-lab-new__10",
+      "name": "Smart contract vulnerabilities (Re-entrance, Arithmetic overflow and underflow, Accessing private data)",
+      "url": "https://bc-amrt.vlabs.ac.in/exp/smart-contract-vulnerabilities/",
+      "extractedTitle": "Smart contract vulnerabilities (Re-entrance, Arithmetic overflow and underflow, Accessing private data)",
+      "summary": "Smart contract vulnerabilities (Re-entrance, Arithmetic overflow and underflow, Accessing private data) The aim of this experiment is to explore common vulnerabilities in smart contracts—self-executing programs that run on blockchain platforms by examining re-entrancy attacks, integer overflow and underflow, and unauthorized access to private data. The experiment demonstrates how these vulnerabilities can be exploited and highlights their potential impact on the security and reliability of smart contracts.",
+      "downloadedAt": "2026-12-12T07:26:14.926Z"
+    }
+  ]
+}

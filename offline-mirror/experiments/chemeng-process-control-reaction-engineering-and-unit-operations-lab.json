@@ -1,0 +1,79 @@
+{
+  "labId": "chemeng-process-control-reaction-engineering-and-unit-operations-lab",
+  "name": "Process Control, Reaction Engineering and Unit Operations Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__1",
+      "name": "Flow through pipes",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-pipes/",
+      "extractedTitle": "Flow Through Pipes",
+      "summary": "To determine the frictional losses encountered in a hydraulically smooth pipe under laminar and turbulent flow situations. To determine the effect of Reynolds number on Fanning friction factor for laminar and turbulent flow situations in a hydraulically smooth pipe. Verify the correlations for laminar flow and turbulent flow (Blasius correlation and Nicurdse's correlation)",
+      "downloadedAt": "2026-12-12T07:26:29.303Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__2",
+      "name": "Flow through fittings",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-fittings/",
+      "extractedTitle": "Flow Through Fittings",
+      "summary": "To determine the equivalent length of the following fittings : (a) Globe valve (b) Gate valve (c) Regular 45° Bend (d) Regular 90° Bend (f) Return bend 180°",
+      "downloadedAt": "2026-12-12T07:26:29.313Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__3",
+      "name": "Flow through orifice meter",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-orifice-meter/",
+      "extractedTitle": "Flow through orifice meter",
+      "summary": "To calibrate orifice meter with different * ratios. Determine the flow head relationship for this flow meter and determine the effect of Reynolds number on the coefficient of discharge (C d ) with different ratios. * is the ratio of orifice diameter to pipe diameter",
+      "downloadedAt": "2026-12-12T07:26:29.567Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__4",
+      "name": "Flow through venturi meter",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-venturi-meter/",
+      "extractedTitle": "Flow through Venturi meter",
+      "summary": "To calibrate venturimeter with different * ratios. Determine the flow head relationship for this flow meter. Determine the effect of Reynolds number on the coefficient of discharge (C D ). * is the ratio of throat diameter to pipe diameter",
+      "downloadedAt": "2026-12-12T07:26:29.568Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__5",
+      "name": "Flow through packed bed",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-packed-bed/",
+      "extractedTitle": "Flow through Packed Bed",
+      "summary": "To determine the effect of superficial mass velocity on pressure drop across the packed bed with liquid flow. Verify Erguns equation. Determine the effect of modified Reynolds number on modified friction factor.",
+      "downloadedAt": "2026-12-12T07:26:29.315Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__6",
+      "name": "Flow through fluidized bed",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-fluidized-bed/",
+      "extractedTitle": "Flow through Fluidized Bed",
+      "summary": "To conduct an experiment on the flow of water through fluidized bed and to obtain the effect of superficial velocity on bed porosity and pressure drop. Determine the minimum fluidization velocity from the experimental data.",
+      "downloadedAt": "2026-12-12T07:26:29.314Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__7",
+      "name": "Reaction kinetic studies in a batch reactor",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/batch-reactor/",
+      "extractedTitle": "Reaction kinetic studies in a batch reactor",
+      "summary": "Reaction kinetic studies in a batch reactor Conduct a simulation experiment and determine the rate constant for the saponification of ethyl acetate (A) with NaOH (B) in a batch reactor at a specified temperature. To study the effect of temperature on the rate constant. To determine the frequency factor and activation energy.",
+      "downloadedAt": "2026-12-12T07:26:29.345Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__8",
+      "name": "Reaction kinetic studies in a mixed flow reactor",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/mixed-flow-reactor/",
+      "extractedTitle": "Reaction kinetic studies in a mixed flow reactor",
+      "summary": "Reaction kinetic studies in a mixed flow reactor Conduct simulation based experiments to determine the rate constant for the saponification of ethyl acetate with NaOH at different temperatures using a mixed flow reactor(continuous stirred tank reactor). Also calculate the frequency factor and activation energy for the reaction. Discuss on temperature dependency of rate constant.",
+      "downloadedAt": "2026-12-12T07:26:29.586Z"
+    },
+    {
+      "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__9",
+      "name": "Reaction kinetic studies in a plug flow reactor",
+      "url": "https://uorepc-nitk.vlabs.ac.in/exp/plug-flow-reactor/",
+      "extractedTitle": "Reaction kinetic studies in a plug flow reactor",
+      "summary": "Reaction kinetic studies in a plug flow reactor To determine the rate constant for the saponification of ethyl acetate with NaOH at ambient temperature of 28°C using a Plug flow reactor.",
+      "downloadedAt": "2026-12-12T07:26:29.838Z"
+    }
+  ]
+}

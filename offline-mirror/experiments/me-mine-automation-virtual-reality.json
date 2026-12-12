@@ -1,0 +1,87 @@
+{
+  "labId": "me-mine-automation-virtual-reality",
+  "name": "Mine Automation & Virtual Reality",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "me-mine-automation-virtual-reality__1",
+      "name": "Use of Assmann Psychrometer and estimation of Psychrometer properties",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/assmann-psychrometer/",
+      "extractedTitle": "Use of Assmann Psychrometer and Estimation of Psychrometer Properties",
+      "summary": "Use of Assmann Psychrometer and Estimation of Psychrometer Properties Estimation of psychrometric properties of air relevant to climatic conditions of an environment and acquire skill for handling Assmann psychrometer.",
+      "downloadedAt": "2026-12-12T07:26:23.661Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__2",
+      "name": "Determination of method factor of a duct",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/method-factor-duct/",
+      "extractedTitle": "Determination of method factor of a duct",
+      "summary": "Determination of method factor of a duct",
+      "downloadedAt": "2026-12-12T07:26:23.677Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__3",
+      "name": "Performance Evaluation of Mine Evasee Present in a Ventilation System",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/ventilation-system/",
+      "extractedTitle": "Performance Evaluation of Mine Evasee Present in a Ventilation System",
+      "summary": "Performance Evaluation of Mine Evasee Present in a Ventilation System The objective of this experiment is to find out efficiency of an Evasee in terms of pressure recovery in a mine ventilation system.",
+      "downloadedAt": "2026-12-12T07:26:23.676Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__4",
+      "name": "Calibration of orifice plates",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/orifice-plates/",
+      "extractedTitle": "Calibration of Orifice Plates",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:23.997Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__5",
+      "name": "Calibration of Inclined Tube Manometer using Askania Minimeter",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/askania-minimeter/",
+      "extractedTitle": "Calibration of Inclined Tube Manometer using Askania Minimeter",
+      "summary": "Calibration of Inclined Tube Manometer using Askania Minimeter To Calibrate Inclined Tube Manometer using Askania Minimeter",
+      "downloadedAt": "2026-12-12T07:26:23.706Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__6",
+      "name": "Determination of Frictional Co-efficient of Mine Airways",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/mine-airways/",
+      "extractedTitle": "Determination of Frictional Co-efficient of Mine Airway",
+      "summary": "Determination of Frictional Co-efficient of Mine Airway To determine the frictional coefficient of duct for mine airways.",
+      "downloadedAt": "2026-12-12T07:26:23.686Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__7",
+      "name": "Precise Traversing in a Duct using Pitot Tube",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/pitot-tube/",
+      "extractedTitle": "Precise Traversing in a Duct using Pitot Tube",
+      "summary": "Precise Traversing in a Duct using Pitot Tube The purpose of this experiment is to finding the velocity profile of air flow in a ventilation duct and estimation of average velocity of air from the different point measurements in a cross-section.",
+      "downloadedAt": "2026-12-12T07:26:23.696Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__8",
+      "name": "Establishment of the Relationship between Kata Cooling Power and Air Velocity",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/air-velocity/",
+      "extractedTitle": "Establishment of the Relationship between Kata Cooling Power and Air Velocity",
+      "summary": "Establishment of the Relationship between Kata Cooling Power and Air Velocity The purpose of this experiment is to get familiarized with Kata thermometer and its operation, and then estimation of cooling power of any working environment. In addition this experiment also addresses how the wet bulb temperature (T W ) and velocity of air (v) influence the cooling power of the air.",
+      "downloadedAt": "2026-12-12T07:26:23.696Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__9",
+      "name": "Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/drag-coefficient/",
+      "extractedTitle": "Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient",
+      "summary": "Determination of Shock Pressure Loss in Presence of Tub and Estimation of Drag coefficient The purpose of this experiment is to find out the amount of shock pressure loss occurs when a tub is present in the path of air flow. This experiment will also allow to determine the drag co-efficient (C D ) of shock pressure losses in presence of a single tub.",
+      "downloadedAt": "2026-12-12T07:26:23.707Z"
+    },
+    {
+      "id": "me-mine-automation-virtual-reality__10",
+      "name": "Fan Rating Test",
+      "url": "https://mv-iitkgp.vlabs.ac.in/exp/fan-rating-test/",
+      "extractedTitle": "Theory of Fan Rating Test",
+      "summary": "The objective of the experiment is the determination of fan characteristics such as finding out the fan static and total pressures, power input to the fan and total efficiency of the fan for various flow rates at the rated speed.",
+      "downloadedAt": "2026-12-12T07:26:23.711Z"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "labId": "chemeng-systems-of-linear-equations-lab-new",
+  "name": "Systems of Linear Equations Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__1",
+      "name": "Sensitivity Analysis",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/sensitivity-analysis/",
+      "extractedTitle": "System of Linear Equations: Sensitivity Analysis",
+      "summary": "System of Linear Equations: Sensitivity Analysis",
+      "downloadedAt": "2026-12-12T07:26:29.660Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__2",
+      "name": "Gaussian Elimination",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/gaussian-elimination/",
+      "extractedTitle": "System of Linear Equations - Gaussian Elimination",
+      "summary": "System of Linear Equations - Gaussian Elimination",
+      "downloadedAt": "2026-12-12T07:26:29.673Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__3",
+      "name": "LU Decomposition",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/lu-decomposition/",
+      "extractedTitle": "System of Linear Equations - LU Decomposition",
+      "summary": "System of Linear Equations - LU Decomposition",
+      "downloadedAt": "2026-12-12T07:26:29.684Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__4",
+      "name": "Cholesky's Method",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/choleskys-method/",
+      "extractedTitle": "System of Linear Equations - Cholesky's Method",
+      "summary": "System of Linear Equations - Cholesky's Method",
+      "downloadedAt": "2026-12-12T07:26:29.669Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__5",
+      "name": "Gauss-Jordan Elimination",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/gauss-jordan-elimination/",
+      "extractedTitle": "System of Linear Equations - Gaussian Jordan",
+      "summary": "System of Linear Equations - Gaussian Jordan",
+      "downloadedAt": "2026-12-12T07:26:29.687Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__6",
+      "name": "Sherman Morrison Formula",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/sherman-morrison-formula/",
+      "extractedTitle": "System of Linear Equations - Sherman Morrison Method",
+      "summary": "System of Linear Equations - Sherman Morrison Method",
+      "downloadedAt": "2026-12-12T07:26:29.689Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__7",
+      "name": "Storage and Complexity",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/storage-and-complexity/",
+      "extractedTitle": "System of Linear Equations: Storage and Complexity",
+      "summary": "System of Linear Equations: Storage and Complexity",
+      "downloadedAt": "2026-12-12T07:26:29.699Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__8",
+      "name": "Jacobi Method",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/jacobi-method/",
+      "extractedTitle": "System of Linear Equations: Jacobi Method",
+      "summary": "System of Linear Equations: Jacobi Method",
+      "downloadedAt": "2026-12-12T07:26:29.948Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__9",
+      "name": "Gauss-Seidel",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/gauss-seidel/",
+      "extractedTitle": "System of Linear Equations - Gaussian Seidel",
+      "summary": "System of Linear Equations - Gaussian Seidel",
+      "downloadedAt": "2026-12-12T07:26:29.679Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__10",
+      "name": "Matrix Inversion",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/matrix-inversion/",
+      "extractedTitle": "System of Linear Equations - Matrix Inversion",
+      "summary": "System of Linear Equations - Matrix Inversion",
+      "downloadedAt": "2026-12-12T07:26:29.682Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__11",
+      "name": "Thomas Algorithm",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/thomas-algorithm/",
+      "extractedTitle": "System of Linear Equations - Thomas Alogrithm",
+      "summary": "System of Linear Equations - Thomas Alogrithm",
+      "downloadedAt": "2026-12-12T07:26:29.712Z"
+    },
+    {
+      "id": "chemeng-systems-of-linear-equations-lab-new__12",
+      "name": "Gauss-Seidel with Relaxation",
+      "url": "https://nm-sle-iitb.vlabs.ac.in/exp/gauss-seidel-relaxation/",
+      "extractedTitle": "System of Linear Equations: Gaussian Seidel with relaxation Method",
+      "summary": "System of Linear Equations: Gaussian Seidel with relaxation Method",
+      "downloadedAt": "2026-12-12T07:26:29.688Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "civil-advanced-remote-sensing-and-gis-lab-new",
+  "name": "Advanced Remote Sensing and GIS Lab (New)",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__1",
+      "name": "Georeferencing of Toposheet",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/georeferencing-toposheet/",
+      "extractedTitle": "Georeferencing of Toposheet",
+      "summary": "To understand the concept of georeferencing, by georeferencing the given toposheet of Mangalore.",
+      "downloadedAt": "2026-12-12T07:26:24.160Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__2",
+      "name": "Cartography of GIS data",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/gis-data/",
+      "extractedTitle": "Cartography of GIS data",
+      "summary": "To perform the cartography of the given Digital Elevation Model (DEM) map and to ensure the desired amount of knowledge in its spatial relationship.",
+      "downloadedAt": "2026-12-12T07:26:24.184Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__3",
+      "name": "LAI using leaf area index meter",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/leaf-area-index/",
+      "extractedTitle": "LAI using leaf area index meter",
+      "summary": "To calculate the LAI of the vegetation using leaf area index meter",
+      "downloadedAt": "2026-12-12T07:26:24.435Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__4",
+      "name": "Extraction of Topographical features using DEM data",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/digital-elevation-model/",
+      "extractedTitle": "Extraction of Topographical features using DEM data",
+      "summary": "Extraction of Topographical features using DEM data To extract the topographical features and delineate watershed from the Shuttle Radar Topographic Mission (SRTM) Digital Elevation Method.",
+      "downloadedAt": "2026-12-12T07:26:24.685Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__5",
+      "name": "Digitization of feature classes in GIS through Vector Layers",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/gis-vector-layers/",
+      "extractedTitle": "Digitization of feature classes in GIS through Vector Layers",
+      "summary": "Digitization of feature classes in GIS through Vector Layers To digitize the given map using the appropriate vector layer",
+      "downloadedAt": "2026-12-12T07:26:24.687Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__6",
+      "name": "Photogrammetry: RGB data capturing using UAV",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/photogrammetry/",
+      "extractedTitle": "Photogrammetry: RGB data capturing using UAV",
+      "summary": "Photogrammetry: RGB data capturing using UAV To obtain an orthomosaic map using photogrammetric drones.",
+      "downloadedAt": "2026-12-12T07:26:24.183Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__7",
+      "name": "Georeferencing aerial maps using DGPS (Differential GPS)",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/differential-gps/",
+      "extractedTitle": "Georeferencing aerial maps using DGPS (Differential GPS)",
+      "summary": "Georeferencing aerial maps using DGPS (Differential GPS) To learn the procedure of how to set up the base station in a DGPS survey.",
+      "downloadedAt": "2026-12-12T07:26:24.206Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__8",
+      "name": "Solar Panel monitoring using datas from UAV with thermal camera",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/solar-panel-monitoring/",
+      "extractedTitle": "Solar Panel monitoring using datas from UAV with thermal camera",
+      "summary": "Solar Panel monitoring using datas from UAV with thermal camera To obtain a thermal map using a UAV with a thermal camera.",
+      "downloadedAt": "2026-12-12T07:26:24.210Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__9",
+      "name": "Volume estimation using aerial LIDAR",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/volume-estimation/",
+      "extractedTitle": "Volume estimation using aerial LIDAR",
+      "summary": "Volume estimation using aerial LIDAR To estimate the volume using Drone LiDAR",
+      "downloadedAt": "2026-12-12T07:26:24.232Z"
+    },
+    {
+      "id": "civil-advanced-remote-sensing-and-gis-lab-new__10",
+      "name": "Precision agriculture using Multispectral UAV",
+      "url": "https://ars-nitk.vlabs.ac.in/exp/multispectral-uav/",
+      "extractedTitle": "Precision agriculture using Multispectral UAV",
+      "summary": "Precision agriculture using Multispectral UAV To monitor plant health using a Multispectral camera in a photogrammetry survey.",
+      "downloadedAt": "2026-12-12T07:26:24.233Z"
+    }
+  ]
+}

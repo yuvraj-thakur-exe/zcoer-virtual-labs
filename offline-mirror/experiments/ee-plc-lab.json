@@ -1,0 +1,71 @@
+{
+  "labId": "ee-plc-lab",
+  "name": "PLC Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-plc-lab__1",
+      "name": "Study hardware and software used in PLC",
+      "url": "https://plc-coep.vlabs.ac.in/exp/hardware-software-plc/",
+      "extractedTitle": "Study Hardware and Software used in PLC",
+      "summary": "Study Hardware and Software used in PLC Learn the basics and hardware components of PLC Understand configuration of PLC system Study various building blocks of PLC",
+      "downloadedAt": "2026-12-12T07:26:19.080Z"
+    },
+    {
+      "id": "ee-plc-lab__2",
+      "name": "Implementation Logic Gates",
+      "url": "https://plc-coep.vlabs.ac.in/exp/implementation-logic-gates/",
+      "extractedTitle": "Implementation of Logic Gates",
+      "summary": "Develop a ladder using standard procedure. Solve the problem using ladder programming.",
+      "downloadedAt": "2026-12-12T07:26:19.087Z"
+    },
+    {
+      "id": "ee-plc-lab__3",
+      "name": "Implementation Of DOL Starter",
+      "url": "https://plc-coep.vlabs.ac.in/exp/dol-starter/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "To understand working of DOL starter Develop a ladder program for starting an electrical motor using DOL starter",
+      "downloadedAt": "2026-12-12T07:26:18.827Z"
+    },
+    {
+      "id": "ee-plc-lab__4",
+      "name": "Implementation Of On-Delay Timer",
+      "url": "https://plc-coep.vlabs.ac.in/exp/on-delay-timer/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Implementation Of On-Delay Timer Study the timing diagram of On Delay Timer Solve the assignment of Ton timer",
+      "downloadedAt": "2026-12-12T07:26:18.828Z"
+    },
+    {
+      "id": "ee-plc-lab__5",
+      "name": "Implementation Of Off-Delay Timer",
+      "url": "https://plc-coep.vlabs.ac.in/exp/off-delay-timer/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Implementation Of Off-Delay Timer Study the timing diagram of OFF Delay Timer Solve the assignment of Toff timer",
+      "downloadedAt": "2026-12-12T07:26:18.853Z"
+    },
+    {
+      "id": "ee-plc-lab__6",
+      "name": "Implementation Of Up-Down Counter",
+      "url": "https://plc-coep.vlabs.ac.in/exp/up-down-counter/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Implementation Of Up-Down Counter Develop an application specific ladder program using counters",
+      "downloadedAt": "2026-12-12T07:26:18.854Z"
+    },
+    {
+      "id": "ee-plc-lab__7",
+      "name": "Implementation Of PLC Arithmatic Instructions",
+      "url": "https://plc-coep.vlabs.ac.in/exp/plc-arithmatic-instructions/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Implementation Of PLC Arithmatic Instructions Study Comutational Instructions available in PLC Understand the use of arithmatic instructions",
+      "downloadedAt": "2026-12-12T07:26:18.874Z"
+    },
+    {
+      "id": "ee-plc-lab__8",
+      "name": "Implementation Of PID Controller",
+      "url": "https://plc-coep.vlabs.ac.in/exp/pid-controller/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Implementation Of PID Controller To understand proportional, integral and derivative control actions. To study working of PID instruction using PLC simulator. Observe the effect of change in Proporotional Band, Integral gain and Derivative gain values on PID performance",
+      "downloadedAt": "2026-12-12T07:26:19.621Z"
+    }
+  ]
+}

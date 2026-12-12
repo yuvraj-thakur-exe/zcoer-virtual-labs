@@ -1,0 +1,111 @@
+{
+  "labId": "ece-digital-logic-design-lab-logic-gates-mux-demux",
+  "name": "Digital Logic Design Lab (Logic Gates & Mux-Demux)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__1",
+      "name": "Design of multiplexer circuit using gates",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/multiplexer-using-basic-logic-gates/",
+      "extractedTitle": "Multiplexers using Basic Logic Gates",
+      "summary": "Multiplexers using Basic Logic Gates The students will be able to understand the concept of multiplexers and its implementation using logic gates. The students will be able to understand the concept of encoder. To select appropriate gates to build a multiplexer circuit. To identify the role of a multiplexer circuit. To design, construct and verify the operation of a 2:1 multiplexer using basic logic gates.",
+      "downloadedAt": "2026-12-12T07:26:13.362Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__2",
+      "name": "Multiplexer using Universal logic gates",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/multiplexer-using-universal-logic-gates/",
+      "extractedTitle": "Multiplexer using Universal Gates",
+      "summary": "Multiplexer using Universal Gates The students will be able to understand the concept of multiplexers and its implementation using logic gates. The students will be able to understand the concept of encoder. To design, construct and verify the operation of a 2:1 multiplexer using universal gates.",
+      "downloadedAt": "2026-12-12T07:26:13.612Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__3",
+      "name": "Demultiplexer using basic logic gates",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/demultiplexer-using-basic-logic-gates/",
+      "extractedTitle": "Demultiplexer using basic logic gates.",
+      "summary": "Demultiplexer using basic logic gates. The students will be able to understand the concept of demultiplexers/decoders and its implementation using logic gates. Students will be able: To identify the role of a demultiplexer circuit. To design, construct and verify the operation of a 1:2 demultiplexer using basic logic gates.",
+      "downloadedAt": "2026-12-12T07:24:54.569Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__4",
+      "name": "Demultiplexer using Universal logic gates",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/demultiplexer-using-universal-logic-gates/",
+      "extractedTitle": "Demultiplexer using universal logic gates.",
+      "summary": "Demultiplexer using universal logic gates. The students will be able to understand the concept of demultiplexers/decoders and its implementation using universal logic gates. Students will be able: To identify the role of a decoder. To design, construct and verify the operation of a 1:2 demultiplexer using universal logic gates.",
+      "downloadedAt": "2026-12-12T07:26:13.127Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__5",
+      "name": "Application of Multiplexer",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/multiplexer-application/",
+      "extractedTitle": "Applications of Multiplexers",
+      "summary": "The students will be able to understand the concept of applications of multiplexers and its use as universal circuits. To construct higher order multiplexers (4:1) using 2:1 Mux.",
+      "downloadedAt": "2026-12-12T07:26:12.892Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__6",
+      "name": "Implementation of 8:1 multiplexer using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/implementation-multiplexer-using-msi/",
+      "extractedTitle": "Implementation of 8:1 MUX using MSI ICs",
+      "summary": "Implementation of 8:1 MUX using MSI ICs To design and implement 8:1 MUX using IC-74LS153 and Verify its Truth Table.",
+      "downloadedAt": "2026-12-12T07:26:12.916Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__7",
+      "name": "Design of four variable function using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/four-variable-function/",
+      "extractedTitle": "Design of four variable function using MSI ICs",
+      "summary": "Design of four variable function using MSI ICs To design and implement the given 4 variable function using IC74LS153. Verify its Truth-Table.",
+      "downloadedAt": "2026-12-12T07:26:13.168Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__8",
+      "name": "Design of Gray to Binary code converter using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/gray-to-binary-code-converter/",
+      "extractedTitle": "Design of Gray to Binary code converter using MSI ICs",
+      "summary": "Design of Gray to Binary code converter using MSI ICs To design and implement 3-bit Gray to Binary code converter using IC-74LS138.",
+      "downloadedAt": "2026-12-12T07:26:13.687Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__9",
+      "name": "Design of Binary to Gray code converter using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/binary-to-gray-code-converter/",
+      "extractedTitle": "Design of Binary to Gray code converter using MSI ICs",
+      "summary": "Design of Binary to Gray code converter using MSI ICs To design and implement 3-bit Binary to Gray code converter using IC-74LS138",
+      "downloadedAt": "2026-12-12T07:26:13.172Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__10",
+      "name": "Implementation of binary adder using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/binary-adder-implementation/",
+      "extractedTitle": "Experiment name",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.964Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__11",
+      "name": "Design of binary subtractor using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/binary-subtractor/",
+      "extractedTitle": "Design of binary subtractor using MSI ICs",
+      "summary": "Design of binary subtractor using MSI ICs To design and implement 4-bit Binary subtractor using IC-74LS83 and using 2’s complement technique",
+      "downloadedAt": "2026-12-12T07:26:12.938Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__12",
+      "name": "Implementation of 4-bit digital comparator using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/four-bit-digital-comparator/",
+      "extractedTitle": "Implementation of 4-bit digital comparator using MSI ICs",
+      "summary": "Implementation of 4-bit digital comparator using MSI ICs To design and implement 4-bit Comparator using IC 74LS85",
+      "downloadedAt": "2026-12-12T07:26:12.983Z"
+    },
+    {
+      "id": "ece-digital-logic-design-lab-logic-gates-mux-demux__13",
+      "name": "Design of 8 -bit digital comparator using MSI ICs",
+      "url": "https://dld-iitb.vlabs.ac.in/exp/eight-bit-digital-comparator/",
+      "extractedTitle": "Design of 8-bit digital Comparator using MSI ICs",
+      "summary": "Design of 8-bit digital Comparator using MSI ICs To design and implement 8-bit Comparator using IC 74LS85",
+      "downloadedAt": "2026-12-12T07:26:12.966Z"
+    }
+  ]
+}

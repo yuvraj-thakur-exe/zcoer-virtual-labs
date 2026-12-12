@@ -72,6 +72,25 @@
     }
   };
 
+  function findLabDetails(refMeta) {
+    const detailsMap = ZCOER.vlabLabDetails || {};
+    if (refMeta.labId && detailsMap[refMeta.labId]) return detailsMap[refMeta.labId];
+    if (refMeta.lab && Array.isArray(ZCOER.vlabCatalog)) {
+      const target = refMeta.lab.toLowerCase();
+      for (const d of ZCOER.vlabCatalog) {
+        const found = (d.labs || []).find((l) => l.name.toLowerCase() === target);
+        if (found && detailsMap[found.id]) return detailsMap[found.id];
+      }
+    }
+    return null;
+  }
+
+  function findExpDetails(refMeta) {
+    if (!refMeta.url) return null;
+    const norm = String(refMeta.url).trim().replace(/\/+$/, '').toLowerCase();
+    return (ZCOER.vlabExpDetails && ZCOER.vlabExpDetails[norm]) || null;
+  }
+
   function resolveTailoredExp(baseExp, refMeta, escFn) {
     const title = refMeta.title || '';
     const lab = refMeta.lab || '';
@@ -84,6 +103,17 @@
 
     const safe = escFn || ((s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
     const displayTitle = title || `${lab} — Interactive Practical`;
+    const labDetails = findLabDetails(refMeta);
+    const expDetails = findExpDetails(refMeta);
+    const officialExpHtml = expDetails && expDetails.summary
+      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Experiment Overview (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(expDetails.summary)}</p></div>`
+      : '';
+    const officialIntroHtml = labDetails && labDetails.intro
+      ? `<div style="margin:12px 0; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--bg-subtle);"><strong style="color:var(--ink);">Downloaded Lab Introduction (${safe(pic)}):</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labDetails.intro)}</p></div>`
+      : '';
+    const officialObjHtml = labDetails && labDetails.objective
+      ? `<div style="margin:10px 0 12px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--surface);"><strong style="color:var(--ink);">Downloaded Learning Objective:</strong><p style="margin-top:6px; margin-bottom:0;">${safe(labDetails.objective)}</p></div>`
+      : '';
     const refLinkHtml = refMeta.url
       ? `<p style="margin-top:8px;"><a href="${safe(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Official ${safe(pic)} Experiment Portal</a></p>`
       : '';
@@ -96,13 +126,20 @@
         department: discName || baseExp.department,
         labName: lab ? `${lab} (${pic})` : baseExp.labName,
         matchedEngineTitle: baseExp.title,
-        aim: `To study and model "${displayTitle}" under ${lab || baseExp.labName} (${pic})${discName ? ` — ${discName}` : ''} using the matched ${baseExp.title} analytical workbench.`,
+        aim: (expDetails && expDetails.summary)
+          ? `${expDetails.summary} (${lab || baseExp.labName}, ${pic}).`
+          : ((labDetails && labDetails.objective)
+            ? `${labDetails.objective} (Practical: "${displayTitle}" — ${lab || baseExp.labName}, ${pic}).`
+            : `To study and model "${displayTitle}" under ${lab || baseExp.labName} (${pic})${discName ? ` — ${discName}` : ''} using the matched ${baseExp.title} analytical workbench.`),
         theory: `
           <div class="formula-box" style="margin-top:0;">
             <strong>Subject Module:</strong> ${safe(displayTitle)}<br/>
             <strong>Laboratory:</strong> ${safe(lab || baseExp.labName)} (${safe(pic)})${discName ? ` &middot; ${safe(discName)}` : ''}<br/>
             <strong>Local Analytical Engine:</strong> ${safe(baseExp.title)}
           </div>
+          ${officialExpHtml}
+          ${officialIntroHtml}
+          ${officialObjHtml}
           ${refLinkHtml}
           <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
           <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">Analytical Engine Reference (${safe(baseExp.title)})</div>
@@ -175,6 +212,7 @@
     const refMeta = {
       title: params.get('refTitle') || '',
       lab: params.get('refLab') || '',
+      labId: params.get('refLabId') || '',
       pic: params.get('refPic') || '',
       disc: params.get('refDisc') || '',
       url: params.get('refUrl') || ''
@@ -493,8 +531,8 @@
     expSwitcher.addEventListener('change', (e) => {
       const val = e.target.value;
       const u = new URL(global.location.href);
-      ['exp', 'repo', 'refTitle', 'refLab', 'refPic', 'refDisc', 'refUrl'].forEach((k) => u.searchParams.delete(k));
-      refMeta.title = ''; refMeta.lab = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
+      ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl'].forEach((k) => u.searchParams.delete(k));
+      refMeta.title = ''; refMeta.lab = ''; refMeta.labId = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
       if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
       else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
       global.history.replaceState({}, '', u.toString());

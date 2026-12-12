@@ -1,0 +1,11 @@
+{
+  "labId": "ece-adaptive-signal-processing-virtual-lab-i-new",
+  "name": "Adaptive Signal Processing Virtual Lab I (New)",
+  "disciplineId": "ece",
+  "disciplineName": "Electronics & Communications",
+  "pic": "IIT Delhi",
+  "labUrl": "https://asp1-iitd.vlabs.ac.in/",
+  "introduction": "Adaptive and statistical signal processing form the backbone of modern signal analysis and communication systems, powering applications such as noise cancellation, channel equalization, prediction, and signal modeling. However, these concepts — rooted in linear algebra, random processes, and optimal estimation theory — are often difficult for students to internalize through lectures alone, since their behavior depends heavily on statistical properties that are hard to visualize analytically. The Adaptive Signal Processing Virtual Lab addresses this gap by offering a structured, simulation-based environment where students can experiment directly with the mathematical and statistical foundations of the field. The lab takes learners through a carefully sequenced set of experiments: it begins by building fluency with the matrix operations and decompositions that underlie signal processing algorithms, then examines how a system's statistical",
+  "objective": "By the end of this virtual lab, learners will be able to: Perform and interpret matrix operations, decompositions, and factorizations that underpin signal processing algorithms. Characterize the statistical behavior of a system's output when driven by a wide sense stationary (WSS) input — under LTI systems, linear systems with Gaussian input, and AR/MA/ARMA system models. Compute and compare spectral estimates — Correlogram, Blackman–Tukey, Windowed Periodogram, Bartlett, Welch, and Daniell and evaluate their statistical properties across different signal parameters. Apply parametric spectral estimation methods (Yule-Walker, Min-Norm, Least Squares, MUSIC) to broadband, narrowband, and sum-of-sinusoid signals, and study how model order affects estimate quality. Design and evaluate a Wiener filter to estimate a signal from noisy observations, analyzing estimation error across filter lengths, noise distributions, signal types, and a real-",
+  "downloadedAt": "2026-12-12T07:25:50.571Z"
+}

@@ -1,0 +1,47 @@
+{
+  "labId": "cse-python-programming-lab-advanced-topics-new",
+  "name": "Python Programming Lab: Advanced Topics (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-python-programming-lab-advanced-topics-new__1",
+      "name": "Complex Datatypes",
+      "url": "https://python-iiith.vlabs.ac.in/exp/complex-datatypes/",
+      "extractedTitle": "Complex Datatypes",
+      "summary": "To learn complex Data Types in Python comprising of List, Dictionary and Set",
+      "downloadedAt": "2026-12-12T07:26:17.294Z"
+    },
+    {
+      "id": "cse-python-programming-lab-advanced-topics-new__2",
+      "name": "Higher Order Functions",
+      "url": "https://python-iiith.vlabs.ac.in/exp/higher-order-functions/",
+      "extractedTitle": "Higher Order Functions",
+      "summary": "To learn more about higher order functions and how they can help make code more modular and organized.",
+      "downloadedAt": "2026-12-12T07:26:17.592Z"
+    },
+    {
+      "id": "cse-python-programming-lab-advanced-topics-new__3",
+      "name": "Lambda Functions",
+      "url": "https://python-iiith.vlabs.ac.in/exp/lambda-functions/",
+      "extractedTitle": "Lambda Functions",
+      "summary": "This experiment aims at learning the concept of lambda functions, a very useful concept taken from functional programming.",
+      "downloadedAt": "2026-12-12T07:26:17.313Z"
+    },
+    {
+      "id": "cse-python-programming-lab-advanced-topics-new__4",
+      "name": "Extended Formal Argument Syntax",
+      "url": "https://python-iiith.vlabs.ac.in/exp/argument-syntax/",
+      "extractedTitle": "Extended Argument Syntax",
+      "summary": "To learn about extended argument syntax and how we can use it to make python code much simpler",
+      "downloadedAt": "2026-12-12T07:26:17.593Z"
+    },
+    {
+      "id": "cse-python-programming-lab-advanced-topics-new__5",
+      "name": "Exception Handling",
+      "url": "https://python-iiith.vlabs.ac.in/exp/sacrificial-electrodes-mfc/",
+      "extractedTitle": "Exception Handling",
+      "summary": "In this experiment, the user will learn the concepts of exception handling",
+      "downloadedAt": "2026-12-12T07:26:17.847Z"
+    }
+  ]
+}

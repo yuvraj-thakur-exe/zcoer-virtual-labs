@@ -1,0 +1,71 @@
+{
+  "labId": "cse-formal-language-automata-virtual-lab-new",
+  "name": "Formal Language Automata Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__1",
+      "name": "Experiment to convert RE to NFA",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/convert-re-to-nfa/",
+      "extractedTitle": "Conversion of RE to NFA",
+      "summary": "The objective of this experiment is to convert a given Regular Expression (RE) into an equivalent Non-Deterministic Finite Automaton (NFA) using Thompson’s Construction method . This experiment demonstrates the step-by-step transformation process, enabling learners to understand how regular expressions can be systematically represented as finite automata. This is a key concept in pattern recognition, lexical analysis, and compiler design . Thompson’s Construction is an algorithmic method that constructs an NFA from a regular expression by recursively handling its basic operators: Concatenation ( AB ) → Connect the NFA of A to the NFA of B usi",
+      "downloadedAt": "2026-12-12T07:26:16.428Z"
+    },
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__2",
+      "name": "Experiment to convert NFA to RE",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/convert-nfa-to-re/",
+      "extractedTitle": "Conversion of NFA to RE",
+      "summary": "To demonstrate the conversion of a Nondeterministic Finite Automaton (NFA) into an equivalent Regular Expression (RE) using state elimination, thereby illustrating their equivalence in formal language theory. This process is fundamental in applications such as lexical analyzer design, pattern matching, and compiler construction, where regular expressions are used to specify and recognize patterns efficiently.",
+      "downloadedAt": "2026-12-12T07:26:16.668Z"
+    },
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__3",
+      "name": "Experiment to minimize DFA",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/minimize-dfa/",
+      "extractedTitle": "Minimization of DFA",
+      "summary": "The objective of this experiment is to demonstrate the process of minimizing a Deterministic Finite Automaton (DFA) by eliminating redundant states, resulting in an equivalent DFA with the minimal number of states. This minimization ensures that the DFA operates efficiently while preserving its language recognition capabilities. Minimizing DFAs has several practical applications: Compiler Design: Minimized DFAs are utilized in lexical analysis to efficiently recognize tokens, enhancing the performance of the compilation process. Hardware Design: In digital circuit design, minimized state machines lead to simpler and more cost-effective hardwa",
+      "downloadedAt": "2026-12-12T07:26:16.670Z"
+    },
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__4",
+      "name": "Experiment to identify Context free languages using Pumping lemma",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/context-free-languages-pumping-lemma/",
+      "extractedTitle": "Identify Non Context-free Language using Pumping Lemma",
+      "summary": "Identify Non Context-free Language using Pumping Lemma The aim of this experiment is to determine whether a given language is context-free using the Pumping Lemma. The Pumping Lemma provides a necessary condition that all context-free languages must satisfy. By applying this theorem, we can prove that certain languages are not context-free.",
+      "downloadedAt": "2026-12-12T07:26:16.928Z"
+    },
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__5",
+      "name": "Experiment to identify Regular Language using Pumping lemma",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/regular-language-pumping-lemma/",
+      "extractedTitle": "Identify Non Regular Language using Pumping Lemma",
+      "summary": "Identify Non Regular Language using Pumping Lemma The aim of this experiment is to apply the Pumping Lemma for Regular Languages to analyze formal languages and determine whether they are regular or not. Using the lemma, we will examine strings of sufficient length in a language, decompose them into parts according to the lemma’s conditions, and attempt to \"pump\" specific substrings. If the pumped strings do not remain within the language, it serves as proof that the language is not regular . This experiment highlights the theoretical limitations of regular languages and the practical application of the Pumping Lemma in proving non-regularity",
+      "downloadedAt": "2026-12-12T07:26:16.455Z"
+    },
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__6",
+      "name": "Experiment to convert CFG in GNF to NPDA",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/convert-cfg-gnf-to-npda/",
+      "extractedTitle": "Conversion of CFG in GNF to NPDA",
+      "summary": "Conversion of CFG in GNF to NPDA The aim of this experiment is to demonstrate how a Context-Free Grammar (CFG) in Greibach Normal Form (GNF) can be converted into an equivalent Non-Deterministic Pushdown Automaton (NPDA) . To understand the structure and significance of CFGs when expressed in GNF. To explore the working of NPDAs as computational models for recognizing context-free languages. To gain practical knowledge of the step-by-step method for transforming grammar rules into automaton transitions. This experiment connects the theoretical foundations of formal language theory with practical applications by illustrating the correspondence",
+      "downloadedAt": "2026-12-12T07:26:16.463Z"
+    },
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__7",
+      "name": "Experiment to convert CFG to CNF and GNF",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/convert-cfg-cnf-gnf/",
+      "extractedTitle": "CFG Converter",
+      "summary": "This experiment is designed to explain the conversion of context-free grammars into Chomsky Normal Form (CNF) and Greibach Normal Form (GNF) for a clearer understanding of formal language theory",
+      "downloadedAt": "2026-12-12T07:26:16.463Z"
+    },
+    {
+      "id": "cse-formal-language-automata-virtual-lab-new__8",
+      "name": "Experiment to Construct Pushdown Automata",
+      "url": "https://fla-amrt.vlabs.ac.in/exp/construct-pushdown-automata/",
+      "extractedTitle": "Construct Pushdown Automata",
+      "summary": "To design, construct, and analyze a Pushdown Automaton (PDA) that recognizes strings of a specified Context-Free Language (CFL) . The experiment aims to provide hands-on understanding of how a PDA operates, including the role of states, stack operations, input processing, and transition rules . Additionally, it demonstrates the connection between context-free grammars and automata , helping students visualize how abstract grammatical rules are implemented computationally.",
+      "downloadedAt": "2026-12-12T07:26:16.456Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "labId": "phys-mechanics-virtual-lab",
+  "name": "Mechanics Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-mechanics-virtual-lab__1",
+      "name": "Torque and angular acceleration of a fly wheel",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/torque-angular-acceleration/",
+      "extractedTitle": "Torque and angular acceleration of a fly wheel",
+      "summary": "Torque and angular acceleration of a fly wheel To determine the angular acceleration α \\alpha α and torque τ \\tau τ of flywheel.",
+      "downloadedAt": "2026-12-12T07:26:43.271Z"
+    },
+    {
+      "id": "phys-mechanics-virtual-lab__2",
+      "name": "Moment of Inertia of Flywheel",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/moment-inertia-flywheel/",
+      "extractedTitle": "Moment of Inertia of Flywheel",
+      "summary": "To determine the moment of inertia of a flywheel.",
+      "downloadedAt": "2026-12-12T07:26:43.289Z"
+    },
+    {
+      "id": "phys-mechanics-virtual-lab__3",
+      "name": "Newton's Second Law of Motion",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/newtons-second-law/",
+      "extractedTitle": "Newton's Second Law of Motion",
+      "summary": "To find the acceleration of the cart in the simulator. To find the distance covered by the cart in the simulator in the given time interval.",
+      "downloadedAt": "2026-12-12T07:26:43.543Z"
+    },
+    {
+      "id": "phys-mechanics-virtual-lab__4",
+      "name": "Ballistic Pendulum",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/ballistic-pendulum/",
+      "extractedTitle": "Ballistic Pendulum",
+      "summary": "To verify that energy conservation and momentum conservation can be used with a ballistic pendulum to determine the initial velocity of a projectile, its momentum and kinetic energy.",
+      "downloadedAt": "2026-12-12T07:26:43.291Z"
+    },
+    {
+      "id": "phys-mechanics-virtual-lab__5",
+      "name": "Collision balls",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/collision-balls/",
+      "extractedTitle": "Collision balls",
+      "summary": "To verify the momentum and kinetic energy conservation using collision balls.",
+      "downloadedAt": "2026-12-12T07:26:43.542Z"
+    },
+    {
+      "id": "phys-mechanics-virtual-lab__6",
+      "name": "Projectile Motion",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/projectile-motion/",
+      "extractedTitle": "Projectile Motion",
+      "summary": "To find the Time of flight, Horizontal range and maximum height of a projectile for different velocity, angle of projection, cannon height and environment.",
+      "downloadedAt": "2026-12-12T07:26:43.290Z"
+    },
+    {
+      "id": "phys-mechanics-virtual-lab__7",
+      "name": "Elastic and Inelastic Collision",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/elastic-inelastic-collision/",
+      "extractedTitle": "Elastic and Inelastic Collision",
+      "summary": "The Elastic and Inelastic collision simulation will help to analyse the collision variations for different situations. Demonstration of collision behaviour for elastic and inelastic type. Variation of collision behavior in elastic and inelastic type. Study of variation of Momentum, Kinetic energy, Velocity of collision of the objects and the Center of Mass with different velocity and mass. Calculation of the Momentum, Kinetic energy, and Velocity after collision.",
+      "downloadedAt": "2026-12-12T07:26:43.292Z"
+    },
+    {
+      "id": "phys-mechanics-virtual-lab__8",
+      "name": "Torsional Oscillations in Different Liquids",
+      "url": "https://mech-amrt.vlabs.ac.in/exp/torsional-oscillations-liquids/",
+      "extractedTitle": "Torsional oscillations in different liquids",
+      "summary": "Torsional oscillations in different liquids To understand the torsional oscillation of pendulum in different liquid. and determine the rigidity modulus of the suspension wire using torsion pendulum.",
+      "downloadedAt": "2026-12-12T07:26:43.332Z"
+    }
+  ]
+}

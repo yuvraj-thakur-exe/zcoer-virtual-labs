@@ -1,0 +1,55 @@
+{
+  "labId": "ee-basics-of-pneumatic-components-lab",
+  "name": "Basics of Pneumatic Components Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-basics-of-pneumatic-components-lab__1",
+      "name": "Select pneumatic cylinder for given load and speed requirement",
+      "url": "https://pc-coep.vlabs.ac.in/exp/pneumatic-cylinder-load-speed/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Select pneumatic cylinder for given load and speed requirement Design and develop pneumatic circuit to operate single acting cylinder for specific load and speed",
+      "downloadedAt": "2026-12-12T07:26:17.945Z"
+    },
+    {
+      "id": "ee-basics-of-pneumatic-components-lab__2",
+      "name": "Develop pneumatic circuit to operate direct single acting cylinder",
+      "url": "https://pc-coep.vlabs.ac.in/exp/direct-single-acting-cylinder/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Develop pneumatic circuit to operate direct single acting cylinder",
+      "downloadedAt": "2026-12-12T07:26:17.964Z"
+    },
+    {
+      "id": "ee-basics-of-pneumatic-components-lab__3",
+      "name": "Develop pneumatic circuit to operate direct double acting cylinder",
+      "url": "https://pc-coep.vlabs.ac.in/exp/direct-double-acting-cylinder/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Develop pneumatic circuit to operate direct double acting cylinder",
+      "downloadedAt": "2026-12-12T07:26:17.966Z"
+    },
+    {
+      "id": "ee-basics-of-pneumatic-components-lab__4",
+      "name": "Develop pneumatic circuit to operate indirect single acting cylinder",
+      "url": "https://pc-coep.vlabs.ac.in/exp/indirect-single-acting-cylinder/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Develop pneumatic circuit to operate indirect single acting cylinder",
+      "downloadedAt": "2026-12-12T07:26:18.195Z"
+    },
+    {
+      "id": "ee-basics-of-pneumatic-components-lab__5",
+      "name": "Develop pneumatic circuit to operate indirect double acting cylinder",
+      "url": "https://pc-coep.vlabs.ac.in/exp/indirect-double-acting-cylinder/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Develop pneumatic circuit to operate indirect double acting cylinder",
+      "downloadedAt": "2026-12-12T07:26:17.969Z"
+    },
+    {
+      "id": "ee-basics-of-pneumatic-components-lab__6",
+      "name": "Develop pneumatic circuit to transfer block from a magazine",
+      "url": "https://pc-coep.vlabs.ac.in/exp/pneumatic-circuit/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Develop pneumatic circuit to transfer block from a magazine",
+      "downloadedAt": "2026-12-12T07:26:17.974Z"
+    }
+  ]
+}

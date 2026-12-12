@@ -1,0 +1,87 @@
+{
+  "labId": "ece-internet-of-things-virtual-laboratory-new",
+  "name": "Internet of Things Virtual Laboratory (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__1",
+      "name": "To simulate interfacing of basics input components (pushbutton, potentiometer, slider switch and photoresistor) with Arduino",
+      "url": "https://iot-dei.vlabs.ac.in/exp/basics-input-components/",
+      "extractedTitle": "To simulate interfacing of basics input components (pushbutton, potentiometer, slider switch and photoresistor) with Ard",
+      "summary": "To simulate interfacing of basics input components (pushbutton, potentiometer, slider switch and photoresistor) with Arduino To simulate the interfacing of fundamental input components with Arduino and observe how each device generates digital or analog signals. The experiment aims to understand how user actions and environmental changes are captured as inputs in an IoT system.",
+      "downloadedAt": "2026-12-12T07:26:13.945Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__2",
+      "name": "To simulate interfacing of basics output components (RGB LED, 7 segment, OLED, LCD 16×2 and buzzer) with Arduino",
+      "url": "https://iot-dei.vlabs.ac.in/exp/basics-output-components/",
+      "extractedTitle": "To simulate interfacing of basics output components (RGB Led, 7 segment, OLED, LCD 16*2 and buzzer) with Arduino.",
+      "summary": "To simulate interfacing of basics output components (RGB Led, 7 segment, OLED, LCD 16*2 and buzzer) with Arduino. To simulate the working of commonly used output devices with Arduino and analyze how microcontrollers generate visual or audio responses. The experiment also demonstrates control over color, display characters, numeric output, and sound.",
+      "downloadedAt": "2026-12-12T07:26:13.706Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__3",
+      "name": "To simulate interfacing of multiple motors (DC Motor, Servo Motor and Stepper Motor) with Arduino",
+      "url": "https://iot-dei.vlabs.ac.in/exp/multiple-motors/",
+      "extractedTitle": "To simulate interfacing of multiple motors (DC Motor, Servo Motor and Stepper Motor) with Arduino",
+      "summary": "To simulate interfacing of multiple motors (DC Motor, Servo Motor and Stepper Motor) with Arduino To simulate the interfacing and control of different motors using Arduino. The objective is to understand their operating principles, including speed control, angle positioning, and step-based movement, widely used in robotics and automation.",
+      "downloadedAt": "2026-12-12T07:26:13.729Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__4",
+      "name": "To simulate interfacing of multiple sensors (Ultrasonic sensor, PIR Sensor, DHT sensor, Soil Moisture, MQ135 Sensors) with Arduino",
+      "url": "https://iot-dei.vlabs.ac.in/exp/multiple-sensors/",
+      "extractedTitle": "To simulate interfacing of multiple sensors (Ultrasonic sensor, PIR Sensor, DHT sensor, Soil Moisture, MQ135 Sensors) wi",
+      "summary": "To simulate interfacing of multiple sensors (Ultrasonic sensor, PIR Sensor, DHT sensor, Soil Moisture, MQ135 Sensors) with Arduino. To simulate the integration of various environmental and motion sensors with Arduino and study their real-time response. The experiment focuses on measuring distance, motion, temperature/humidity, soil moisture, and air quality for IoT applications.",
+      "downloadedAt": "2026-12-12T07:26:13.965Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__5",
+      "name": "Simulation of sending live sensors data on IoT Platform using HTTP Protocols and ESP8266/ESP32",
+      "url": "https://iot-dei.vlabs.ac.in/exp/http-protocols/",
+      "extractedTitle": "Simulation of sending live sensors data on IoT Platform using HTTP Protocols and ESP8266/ESP32",
+      "summary": "Simulation of sending live sensors data on IoT Platform using HTTP Protocols and ESP8266/ESP32 To simulate sending live sensor readings to cloud platforms using ESP8266/ESP32 via HTTP protocol. The objective is to understand REST API communication, web requests, and data logging for remote monitoring.",
+      "downloadedAt": "2026-12-12T07:26:13.749Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__6",
+      "name": "Simulation of sending live sensors data on IoT Platform using MQTT Protocols and ESP8266/ESP32",
+      "url": "https://iot-dei.vlabs.ac.in/exp/mqtt-protocols/",
+      "extractedTitle": "Simulation of sending live sensors data on IoT Platform using MQTT Protocols and ESP8266/ESP32",
+      "summary": "Simulation of sending live sensors data on IoT Platform using MQTT Protocols and ESP8266/ESP32 To simulate lightweight IoT communication using MQTT where ESP8266/ESP32 publishes and subscribes to data topics. The experiment aims to understand broker-based messaging and its advantages in real-time IoT systems.",
+      "downloadedAt": "2026-12-12T07:26:13.989Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__7",
+      "name": "Simulation of establishing master slave model using Arduino and I2C Protocols",
+      "url": "https://iot-dei.vlabs.ac.in/exp/master-slave-model/",
+      "extractedTitle": "Simulation of establishing master slave model using Arduino and I2C Protocols",
+      "summary": "Simulation of establishing master slave model using Arduino and I2C Protocols To simulate communication between multiple Arduino boards using the I2C protocol in a master–slave architecture. This experiment helps understand synchronized data transfer and multi-device control in embedded systems.",
+      "downloadedAt": "2026-12-12T07:26:13.729Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__8",
+      "name": "Simulation of establishing interrelation between cloud (AWS, Microsoft Azure, ThingSpeak and IBM Bluemix) and ESP8266/ESP32",
+      "url": "https://iot-dei.vlabs.ac.in/exp/cloud-interrelation/",
+      "extractedTitle": "Simulation of establishing interrelation between cloud (AWS, Microsoft Azure, ThingSpeak and IBM Bluemix) and ESP2866/ES",
+      "summary": "Simulation of establishing interrelation between cloud (AWS, Microsoft Azure, ThingSpeak and IBM Bluemix) and ESP2866/ESP32 To simulate data connectivity and platform interrelation between ESP8266/ESP32 and different cloud services. The objective is to analyze interoperability, data exchange methods, and multi-cloud integration in IoT solutions.",
+      "downloadedAt": "2026-12-12T07:26:13.769Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__9",
+      "name": "To create IoT Dashboard for remote monitoring",
+      "url": "https://iot-dei.vlabs.ac.in/exp/remote-monitoring-dashboard/",
+      "extractedTitle": "To create IoT Dashboard for remote monitoring",
+      "summary": "To create IoT Dashboard for remote monitoring To design and simulate an IoT dashboard that visualizes live sensor data in real time. The experiment aims to understand UI elements, data graphs, alerts, and remote monitoring using cloud or web interfaces.",
+      "downloadedAt": "2026-12-12T07:26:13.749Z"
+    },
+    {
+      "id": "ece-internet-of-things-virtual-laboratory-new__10",
+      "name": "To create IoT Application using LoRaWAN and ESP8266/ESP32",
+      "url": "https://iot-dei.vlabs.ac.in/exp/lorawan-application/",
+      "extractedTitle": "To create IoT Application using LORAWAN and ESP8266/ESP32",
+      "summary": "To create IoT Application using LORAWAN and ESP8266/ESP32 To simulate long-range, low-power communication using LoRaWAN integrated with ESP8266/ESP32 for IoT applications. The objective is to understand gateway communication, device registration, and LPWAN-based data transmission.",
+      "downloadedAt": "2026-12-12T07:26:13.751Z"
+    }
+  ]
+}

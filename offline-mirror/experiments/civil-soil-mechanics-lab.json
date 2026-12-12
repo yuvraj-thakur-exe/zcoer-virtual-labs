@@ -1,0 +1,87 @@
+{
+  "labId": "civil-soil-mechanics-lab",
+  "name": "Soil Mechanics Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "civil-soil-mechanics-lab__1",
+      "name": "Water Content",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/water-content/",
+      "extractedTitle": "Water Content",
+      "summary": "To determine the water content of a soil sample using the standard oven drying method.",
+      "downloadedAt": "2026-12-12T07:26:25.921Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__2",
+      "name": "Unit Weight",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/unit-weight/",
+      "extractedTitle": "Unit Weight",
+      "summary": "To determine the field density or unit weight of a soil sample using the core cutter method.",
+      "downloadedAt": "2026-12-12T07:26:26.180Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__3",
+      "name": "Specific Gravity",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/specific-gravity/",
+      "extractedTitle": "Specific Gravity",
+      "summary": "To determine the specific gravity of a soil sample using the pycnometer method.",
+      "downloadedAt": "2026-12-12T07:26:25.967Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__4",
+      "name": "Grain Size Distribution",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/grain-size-distribution/",
+      "extractedTitle": "Grain Size Distribution",
+      "summary": "To determine the grain size distribution of a soil sample and classify the soil based on particle size.",
+      "downloadedAt": "2026-12-12T07:26:25.933Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__5",
+      "name": "Atterberg Limits",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/atterberg-limits/",
+      "extractedTitle": "Atterberg Limits",
+      "summary": "To determine the liquid limit and plastic limit of a given soil sample.",
+      "downloadedAt": "2026-12-12T07:26:25.954Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__6",
+      "name": "Permeability",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/permeability/",
+      "extractedTitle": "Permeability",
+      "summary": "To determine the coefficient of permeability of a soil sample using the constant head and variable head permeability tests.",
+      "downloadedAt": "2026-12-12T07:26:25.977Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__7",
+      "name": "Compaction Test",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/compaction-test/",
+      "extractedTitle": "Compaction Test",
+      "summary": "To determine the optimum moisture content and maximum dry density of a soil sample using the Standard Proctor compaction test.",
+      "downloadedAt": "2026-12-12T07:26:25.980Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__8",
+      "name": "Consolidation Test",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/consolidation-test/",
+      "extractedTitle": "Consolidation Test",
+      "summary": "To determine the consolidation characteristics of a soil sample by conducting a one-dimensional consolidation test.",
+      "downloadedAt": "2026-12-12T07:26:26.001Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__9",
+      "name": "Direct Shear Test",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/direct-shear-test/",
+      "extractedTitle": "Direct Shear Test",
+      "summary": "To determine the shear strength parameters of a soil sample using the Direct Shear Test.",
+      "downloadedAt": "2026-12-12T07:26:26.022Z"
+    },
+    {
+      "id": "civil-soil-mechanics-lab__10",
+      "name": "Triaxial Test",
+      "url": "https://smfe-iiith.vlabs.ac.in/exp/triaxial-test/",
+      "extractedTitle": "Triaxial Test",
+      "summary": "To determine the shear strength characteristics of a soil sample using the undrained triaxial test.",
+      "downloadedAt": "2026-12-12T07:26:26.001Z"
+    }
+  ]
+}

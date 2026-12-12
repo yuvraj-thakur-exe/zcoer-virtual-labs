@@ -125,18 +125,23 @@
     }
 
     function buildLabBodyHtml(disc, lab, matchingExps) {
+      const details = (ZCOER.vlabLabDetails || {})[lab.id];
+      const introBox = details && details.intro
+        ? `<div style="padding:10px 12px; margin-bottom:10px; border-radius:var(--r-sm); background:var(--surface); border:1px solid var(--border); font-size:12.5px; color:var(--ink-2); line-height:1.55;"><strong style="color:var(--ink);">Official Introduction:</strong> ${esc(details.intro)}</div>`
+        : '';
       return `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
           <span style="font-size:12.5px; color:var(--muted);">PIC: <strong style="color:var(--ink);">${esc(lab.pic)}</strong> &middot; Launch inside ZCOER interactive workbench (offline-ready) or open official portal.</span>
           <div style="display:flex; gap:8px;">
-            <a href="lab.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
+            <a href="lab.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
             <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Nodal Site ${ZCOER.icon('externalLink', 13)}</a>
           </div>
         </div>
+        ${introBox}
         <div style="display:flex; flex-direction:column; gap:4px;">
           ${matchingExps.map((ex, idx) => {
             const simObj = ZCOER.experiments[ex.simId];
-            const wbHref = `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+            const wbHref = `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
             const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
             return `
               <div class="exp-row">
@@ -259,7 +264,7 @@
                   ${slice.map(({ disc, lab, ex }) => {
                     const wbHref = ex.localRepo
                       ? `lab.html?repo=${encodeURIComponent(ex.localRepo)}`
-                      : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
+                      : `lab.html?exp=${encodeURIComponent(ex.simId)}&refTitle=${encodeURIComponent(ex.name)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(ex.url)}`;
                     const pinned = ZCOER.storage && ZCOER.storage.isBookmarked(ex.id);
                     return `
                       <tr>

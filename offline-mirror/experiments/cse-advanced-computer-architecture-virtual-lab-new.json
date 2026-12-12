@@ -1,0 +1,95 @@
+{
+  "labId": "cse-advanced-computer-architecture-virtual-lab-new",
+  "name": "Advanced Computer Architecture Virtual Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__1",
+      "name": "Data Hazards and Instruction Scheduling",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/data-hazards-instruction-scheduling/",
+      "extractedTitle": "Data Hazards and Instruction Scheduling",
+      "summary": "Data Hazards and Instruction Scheduling To identify and analyze different types of data hazards in a pipelined processor and apply instruction scheduling strategies to reduce or eliminate pipeline stalls.",
+      "downloadedAt": "2026-12-12T07:24:55.970Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__2",
+      "name": "Dynamic Scheduling with a Scoreboard",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/dynamic-scheduling-scoreboard/",
+      "extractedTitle": "Dynamic Scheduling with a Scoreboard",
+      "summary": "Dynamic Scheduling with a Scoreboard The aim of this experiment is to understand and analyze the mechanism of dynamic instruction scheduling using scoreboarding in pipelined processors. Students will observe how the scoreboard tracks the status of functional units, manages instruction dependencies, and enables out-of-order execution while preventing data and structural hazards. The experiment also aims to illustrate the performance benefits and limitations of scoreboarding as a scheduling technique.",
+      "downloadedAt": "2026-12-12T07:26:15.218Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__3",
+      "name": "Dynamic Scheduling using Tomasulo’s Approach",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/dynamic-scheduling-tomasulo/",
+      "extractedTitle": "Dynamic Scheduling with Tomasulo Algorithm",
+      "summary": "Dynamic Scheduling with Tomasulo Algorithm To understand and simulate the Tomasulo algorithm for dynamic scheduling in out-of-order execution processors. This experiment aims to: Demonstrate Dynamic Scheduling : Understand how the Tomasulo algorithm enables out-of-order execution while maintaining program correctness through register renaming and reservation stations. Visualize Instruction Pipeline : Observe how instructions flow through different stages - Issue, Execute, and Write-back - and how hazards are resolved dynamically. Analyze Register Renaming : Study how the algorithm eliminates false dependencies (WAR and WAW hazards) through re",
+      "downloadedAt": "2026-12-12T07:26:14.441Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__4",
+      "name": "Scoreboarding with Register Renaming",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/scoreboarding-register-renaming/",
+      "extractedTitle": "Scoreboarding with Register Renaming",
+      "summary": "Scoreboarding with Register Renaming The aim of this experiment is to study how scoreboarding combined with register renaming can eliminate false dependencies such as WAR and WAW, thereby enabling more aggressive out-of-order execution. Students will explore how the scoreboard tracks the availability of functional units and real registers, how logical registers are dynamically mapped to physical registers, and how this mapping helps avoid pipeline stalls. The experiment aims to demonstrate the performance benefits of this hybrid approach in enhancing instruction-level parallelism.",
+      "downloadedAt": "2026-12-12T07:26:14.460Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__5",
+      "name": "Out-of-Order Execution and Inorder Commit using Reorder Buffers",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/reorder-buffers/",
+      "extractedTitle": "Reorder Buffer and Out-of-Order Execution",
+      "summary": "Reorder Buffer and Out-of-Order Execution The primary objective of this experiment is to provide students with comprehensive understanding of Reorder Buffer (ROB) mechanisms and Out-of-Order Execution in modern superscalar processors. By the end of this experiment, students will be able to: Understand Reorder Buffer Architecture Explain the structure and organization of reorder buffers Identify the key components: head pointer, tail pointer, and ROB entries Understand how ROB enables speculative execution with precise interrupts Analyze Out-of-Order Execution Comprehend the differences between program order and execution order Understand how ",
+      "downloadedAt": "2026-12-12T07:26:14.711Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__6",
+      "name": "Branch Prediction Strategies – One and Two Bit",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/branch-prediction-one-two-bit/",
+      "extractedTitle": "One-Two Bit Branch Prediction",
+      "summary": "To study and compare the effectiveness of one-bit and two-bit branch prediction schemes and understand their impact on branch prediction accuracy and pipeline performance.",
+      "downloadedAt": "2026-12-12T07:26:16.245Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__7",
+      "name": "Branch Prediction Strategies – Correlating Predictors",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/branch-prediction-correlating/",
+      "extractedTitle": "Correlating Branch Prediction with Two-Level Predictors",
+      "summary": "Correlating Branch Prediction with Two-Level Predictors To understand and simulate correlating branch prediction techniques used in modern processors. This experiment aims to: Demonstrate Branch Prediction : Understand how correlating branch predictors improve instruction pipeline efficiency by predicting branch outcomes using global history patterns. Visualize Two-Level Prediction : Observe how global history registers and pattern history tables work together to capture complex branch behavior patterns across multiple branches. Analyze Prediction Accuracy : Study how different history lengths and pattern history table sizes affect prediction",
+      "downloadedAt": "2026-12-12T07:24:55.994Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__8",
+      "name": "Cache Coherence Protocols – MSI and MESI",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/cache-coherence-msi-mesi/",
+      "extractedTitle": "MSI Cache Coherence Protocol",
+      "summary": "To understand and simulate the MSI (Modified-Shared-Invalid) cache coherence protocol used in multiprocessor systems. This experiment aims to: Demonstrate Cache Coherence : Understand how the MSI protocol maintains data consistency across multiple processor caches in a shared memory multiprocessor system. Visualize State Transitions : Observe how cache lines transition between Modified (M), Shared (S), and Invalid (I) states based on processor operations and bus activities. Analyze Protocol Behavior : Study the interaction between processor requests (PrRd/PrWr), bus transactions (BusRd/BusRdX/BusUpgr), and cache state changes.",
+      "downloadedAt": "2026-12-12T07:26:14.484Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__9",
+      "name": "Cache Coherence Protocols – MOESI",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/cache-coherence-moesi/",
+      "extractedTitle": "MOESI Cache Coherence Protocol",
+      "summary": "To understand and demonstrate the MOESI (Modified-Owned-Exclusive-Shared-Invalid) cache coherence protocol, analyze state transitions between cache lines, and observe how the protocol maintains cache coherence in multiprocessor systems while optimizing memory traffic through cache-to-cache transfers. The aim of this experiment is to: Understand the MOESI Cache Coherence Protocol : Learn the five states (Modified, Owned, Exclusive, Shared, Invalid) and their significance in maintaining cache coherence in multiprocessor systems. Analyze State Transitions : Explore how cache lines transition between different MOESI states based on processor oper",
+      "downloadedAt": "2026-12-12T07:26:14.721Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__10",
+      "name": "Cache Coherence Protocols – Directory Based",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/cache-coherence-directory/",
+      "extractedTitle": "Directory-Based Cache Coherence Protocol Simulator",
+      "summary": "Directory-Based Cache Coherence Protocol Simulator To understand and analyze the directory-based cache coherence protocol through interactive simulation, exploring how distributed coherence mechanisms maintain data consistency in large-scale multiprocessor systems while achieving better scalability than traditional bus-based approaches. By the end of this experiment, students will be able to: Understand Directory-Based Coherence Concepts Explain the fundamental principles of directory-based cache coherence Identify the key components: directory states, sharer vectors, and ownership tracking Compare directory-based protocols with bus-based alt",
+      "downloadedAt": "2026-12-12T07:26:14.968Z"
+    },
+    {
+      "id": "cse-advanced-computer-architecture-virtual-lab-new__11",
+      "name": "Roofline Analysis",
+      "url": "https://aca-iiith.vlabs.ac.in/exp/roofline-analysis/",
+      "extractedTitle": "Roofline Performance Model Analysis",
+      "summary": "Roofline Performance Model Analysis To understand and analyze the Roofline Performance Model for computational performance optimization. This experiment aims to: Understand Performance Bounds : Learn how the Roofline model visualizes theoretical performance upper bounds based on the interplay between memory bandwidth and computational throughput across different computer architectures. Analyze Operational Intensity : Explore how the ratio of floating-point operations to memory traffic (operational intensity) determines whether applications are memory-bound or compute-bound, and understand its implications for optimization strategies. Compare ",
+      "downloadedAt": "2026-12-12T07:26:14.483Z"
+    }
+  ]
+}

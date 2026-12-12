@@ -1,0 +1,71 @@
+{
+  "labId": "me-metrology-and-measurement-virtual-laboratory-new",
+  "name": "Metrology and Measurement Virtual Laboratory (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__1",
+      "name": "Calibration of Pressure Gauge using Dead Weight Gauge Calibrator",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-pressure-guage-dead/",
+      "extractedTitle": "Calibration of Pressure Gauge using Dead Weight Gauge Calibrator -->",
+      "summary": "Calibration of Pressure Gauge using Dead Weight Gauge Calibrator --> To calibrate a pressure gauge using a Dead Weight Pressure Gauge.",
+      "downloadedAt": "2026-12-12T07:26:23.448Z"
+    },
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__2",
+      "name": "Measurement of Displacement using LVDT",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-displacement-lvdt/",
+      "extractedTitle": "Measurement of Displacement using LVDT",
+      "summary": "Measurement of Displacement using LVDT To measure the displacement using a linear variable differential transformer (LVDT).",
+      "downloadedAt": "2026-12-12T07:26:23.695Z"
+    },
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__3",
+      "name": "Measurement of Taper using Sine Bar",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-taper-using-sine/",
+      "extractedTitle": "Measurement of Taper using Sine Bar -->",
+      "summary": "Measurement of Taper using Sine Bar --> To measure the taper of a one-side taper and V-block using a sine bar.",
+      "downloadedAt": "2026-12-12T07:26:23.705Z"
+    },
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__4",
+      "name": "Calibration of Strain Gauge",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-of-strain-gauge/",
+      "extractedTitle": "Calibration of Strain Gauge -->",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:23.514Z"
+    },
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__5",
+      "name": "Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-gear-tooth-vernier/",
+      "extractedTitle": "Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer",
+      "summary": "Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer.",
+      "downloadedAt": "2026-12-12T07:26:23.470Z"
+    },
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__6",
+      "name": "Study and Use of Optical Flats",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/study-use-of-optical/",
+      "extractedTitle": "Study and Use of Optical Flats -->",
+      "summary": "Study and Use of Optical Flats -->",
+      "downloadedAt": "2026-12-12T07:26:23.523Z"
+    },
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__7",
+      "name": "Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-screw-threads/",
+      "extractedTitle": "Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods -->",
+      "summary": "Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods --> Measurement of screw-thread parameters, such as the effective diameter and height over wires, using the two-wire and three-wire methods.",
+      "downloadedAt": "2026-12-12T07:26:23.536Z"
+    },
+    {
+      "id": "me-metrology-and-measurement-virtual-laboratory-new__8",
+      "name": "Measurement of Flatness of a Surface using Autocollimator",
+      "url": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-of-alignment-using/",
+      "extractedTitle": "Measurement of Flatness of a Surface using Autocollimator",
+      "summary": "Measurement of Flatness of a Surface using Autocollimator Measurement of flatness of a surface using Autocollimator.",
+      "downloadedAt": "2026-12-12T07:26:23.560Z"
+    }
+  ]
+}

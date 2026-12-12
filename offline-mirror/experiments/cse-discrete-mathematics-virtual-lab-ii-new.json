@@ -1,0 +1,71 @@
+{
+  "labId": "cse-discrete-mathematics-virtual-lab-ii-new",
+  "name": "Discrete Mathematics Virtual Lab II (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__1",
+      "name": "Cycles in a graph",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/cycles-graph/",
+      "extractedTitle": "Cycles in a graph",
+      "summary": "To understand definitions of Hamiltonian, Euler and Traveling Salesperson cycles To helps student differentiate between Hamiltonian, Euler and Traveling Salesperson cycles To be familiar with common usecases of Cycles in Graph",
+      "downloadedAt": "2026-12-12T07:26:16.287Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__2",
+      "name": "Graph Coloring",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/graph-coloring/",
+      "extractedTitle": "Graph Colouring",
+      "summary": "To understand definitions of Graph colouring and chromatic number. To understand how to colour a Graph. To be familiar with common usecases of Graph colouring.",
+      "downloadedAt": "2026-12-12T07:26:16.277Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__3",
+      "name": "Minimum Spanning Trees",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/minimum-spanning/",
+      "extractedTitle": "Minimum Spanning Trees",
+      "summary": "To understand the concept of spanning trees and the criteria that define a minimum spanning tree (MST) in a weighted graph. To explore and apply Kruskal’s and Prim’s algorithms for computing MSTs through step-by-step visualization. To interactively construct spanning trees and analyze them for validity, optimality, and connectivity. To observe real-world relevance of MSTs in network optimization, such as communication, transportation, and clustering systems.",
+      "downloadedAt": "2026-12-12T07:26:16.531Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__4",
+      "name": "Planarity of Graphs",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/planarity-graphs/",
+      "extractedTitle": "Planarity of Graphs",
+      "summary": "Develop an intuitive understanding of planarity in graphs by visually experimenting with graph drawings. Learn to identify edge crossings and understand how they affect planarity. Explore famous examples of planar and non-planar graphs like K4, K5, and K3,3. Gain the ability to distinguish between planar and non-planar graphs through interactive graph manipulation.",
+      "downloadedAt": "2026-12-12T07:26:16.534Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__5",
+      "name": "Karatsuba's Integer Multiplication",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/karatsuba-multiplication/",
+      "extractedTitle": "Karatsuba's Integer Multiplication",
+      "summary": "Karatsuba's Integer Multiplication Understand the limitations of traditional multiplication - Explore why the conventional \"grade school\" method becomes inefficient for large numbers and recognize the O(n²) complexity bottleneck. Master Karatsuba's recursive divide-and-conquer approach - Learn how clever mathematical insights can reduce multiplication complexity from O(n²) to O(n^1.585) through strategic problem decomposition. Experience hands-on algorithm implementation - Practice implementing the Karatsuba algorithm step-by-step, understanding base cases, recursive calls, and result combination techniques. Analyze real-world performance imp",
+      "downloadedAt": "2026-12-12T07:26:16.302Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__6",
+      "name": "Permutations and Permutation groups",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/permutation-groups/",
+      "extractedTitle": "Permutations and Permutation Groups",
+      "summary": "Permutations and Permutation Groups Understand Cyclic Permutations : Learn the fundamental concepts of cyclic permutations and how they represent rearrangements of elements in a set. Explore Parity Concepts : Familiarize yourself with the parity (evenness or oddness) of permutation groups and its mathematical significance. Apply Theory to Practice : Use the acquired knowledge about permutations and parity when interacting with the 15-puzzle simulation to determine its solvability. Analyze Solution Strategies : Understand the mathematical principles behind puzzle solutions and how permutation theory guides optimal solving approaches. Reinforce",
+      "downloadedAt": "2026-12-12T07:26:16.312Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__7",
+      "name": "Modular Arithmetic and Applications",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/modular-arithmetic/",
+      "extractedTitle": "Modular Arithmetic and Applications",
+      "summary": "Modular Arithmetic and Applications Implement a simplified RSA-like system to explore encryption and decryption using modular arithmetic. Understand the role of prime numbers, Euler’s totient function, and modular inverses in cryptographic key generation. Practice modular exponentiation and inverse computation using interactive visualization tools. Demonstrate the real-world application of number theory concepts in securing digital communication.",
+      "downloadedAt": "2026-12-12T07:26:16.564Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-ii-new__8",
+      "name": "Conditional Probability and Bayes",
+      "url": "https://dm2-iiith.vlabs.ac.in/exp/conditional-probability-bayes/",
+      "extractedTitle": "Conditional Probability and Bayes",
+      "summary": "Conditional Probability and Bayes Understand conditional probability and how it differs from joint and marginal probability through visual, interactive setups. Learn and apply Bayes’ Theorem to real-world scenarios such as medical testing, email spam filtering, and quality control. Interpret and compute probabilities using visual tools such as Venn diagrams, population grids, and tree diagrams. Build intuition around P(A|B) vs P(B|A) by receiving immediate feedback on common mistakes and misconceptions.",
+      "downloadedAt": "2026-12-12T07:26:18.086Z"
+    }
+  ]
+}

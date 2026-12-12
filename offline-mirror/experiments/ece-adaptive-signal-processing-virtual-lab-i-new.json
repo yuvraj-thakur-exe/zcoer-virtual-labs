@@ -1,0 +1,31 @@
+{
+  "labId": "ece-adaptive-signal-processing-virtual-lab-i-new",
+  "name": "Adaptive Signal Processing Virtual Lab I (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "ece-adaptive-signal-processing-virtual-lab-i-new__1",
+      "name": "Understand various matrix operations, matrix decompositions, and related operations",
+      "url": "https://asp1-iitd.vlabs.ac.in/exp/various-matrix-operations/",
+      "extractedTitle": "Understand various matrix operations, matrix decompositions, factorization and related operations",
+      "summary": "Understand various matrix operations, matrix decompositions, factorization and related operations To explore and understand various matrix operations, decompositions, and factorizations, and to apply these techniques in solving linear systems and simplifying matrix computations.",
+      "downloadedAt": "2026-12-12T07:26:12.036Z"
+    },
+    {
+      "id": "ece-adaptive-signal-processing-virtual-lab-i-new__2",
+      "name": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
+      "url": "https://asp1-iitd.vlabs.ac.in/exp/wide-sense-stationary/",
+      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide sense stationary",
+      "summary": "Study the statistical properties of the output response of a system when the input is wide sense stationary To analyze the statistical properties of the output response of a system when the input is wide-sense stationary, under different conditions: linear time-invariant (LTI) systems, and systems modeled as ARMA",
+      "downloadedAt": "2026-12-12T07:26:12.303Z"
+    },
+    {
+      "id": "ece-adaptive-signal-processing-virtual-lab-i-new__3",
+      "name": "Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiener Filter)",
+      "url": "https://asp1-iitd.vlabs.ac.in/exp/noisy-observation/",
+      "extractedTitle": "Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiene",
+      "summary": "Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiener Filter) The aim of this experiment is to estimate the signal from its noisy observation using a Wiener filter designed by minimizing the mean square error, and to study the statistical properties of the error in these estimates for various filter orders",
+      "downloadedAt": "2026-12-12T07:23:14.514Z"
+    }
+  ]
+}

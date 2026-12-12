@@ -1,0 +1,55 @@
+{
+  "labId": "chemsci-physical-chemistry-iiith-lab",
+  "name": "Physical Chemistry (IIITH) Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "chemsci-physical-chemistry-iiith-lab__1",
+      "name": "Instrumentation and working principles of infra red (IR) spectroscopy using salt plates",
+      "url": "https://ccnsb06-iiith.vlabs.ac.in/exp/infra-red-spectroscopy/",
+      "extractedTitle": "Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates",
+      "summary": "Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates The infrared region lies between the visible and microwave regions of the electromagnetic spectrum and works mostly based on absorption spectroscopy. The infrared portion of the electromagnetic spectrum is usually divided into three regions; near or higher energy IR, mid-IR, and far or low energy infrared. The mid-infrared which is (4000 - 400 cm-1 ) gives the fundamental vibrations and associated rotational-vibrational structure of the substance under study. Infrared spectroscopy is the absorption of infrared radiation by the molecules and is used to eluc",
+      "downloadedAt": "2026-12-12T07:26:46.188Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-iiith-lab__2",
+      "name": "Instrumentation and working principles of solutions infra red (IR) spectroscopy",
+      "url": "https://ccnsb06-iiith.vlabs.ac.in/exp/solutions-infra-red-spectroscopy/",
+      "extractedTitle": "Instrumentation and Working Principles of Solutions Infra Red (IR) Spectroscopy",
+      "summary": "Instrumentation and Working Principles of Solutions Infra Red (IR) Spectroscopy Infrared spectroscopy or IR spectroscopy is the technique that involves the infrared region of the electromagnetic spectrum. IR region lies between the visible and microwave regions and works mostly based on absorption spectroscopy. The infrared portion of the electromagnetic spectrum is usually divided into three regions; near or higher energy IR (14000 - 4000 cm -1 ), mid-IR (4000 - 400 cm -1 ), and far or low energy infrared (400 - 10 cm -1 ). The mid-infrared gives the fundamental vibrations and associated rotational-vibrational structure of the substance unde",
+      "downloadedAt": "2026-12-12T07:26:45.949Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-iiith-lab__3",
+      "name": "Instrumentation and working principles of mass spectroscopy",
+      "url": "https://ccnsb06-iiith.vlabs.ac.in/exp/mass-spectroscopy/",
+      "extractedTitle": "Instrumentation and Working Principles Principles of Mass Spectroscopy",
+      "summary": "Instrumentation and Working Principles Principles of Mass Spectroscopy Mass spectroscopy is the most accurate analytical tool to weigh the molar masses of a given molecule. The principle consists of ionizing the sample in the gas phase to form positively charged ion or radical ions and then measure the mass to charge ratio of all ions. It is largely used in Industry and Academia and finds application in Chemistry, Biotechnology, Pharmaceutical, Environmental, Clinical, Geological fields. Different methods use different techniques for ionization which in turn determines what types of samples can be analyzed by mass spectrometry. Of all availab",
+      "downloadedAt": "2026-12-12T07:26:46.210Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-iiith-lab__4",
+      "name": "Determination of molar mass of simple compounds using mass spectroscopy",
+      "url": "https://ccnsb06-iiith.vlabs.ac.in/exp/determination-molar-mass/",
+      "extractedTitle": "Determination of Molar Mass of Simple Compounds Using Mass Spectroscopy",
+      "summary": "Determination of Molar Mass of Simple Compounds Using Mass Spectroscopy Mass spectroscopy is the most powerful technique to weigh the molar masses of a given molecule. It is useful in identifying unknown compounds and studying their molecular structure. The principle consists of ionizing the sample in the gas phase to form positively charged ion or radical ions and then measure the mass to charge ratio of all ions. It is largely used in industry and academia and finds application in chemistry, Biotechnology, pharmaceutical, environmental, Clinical, Geological fields. Different methods use different techniques for ionization, which in turn det",
+      "downloadedAt": "2026-12-12T07:26:45.996Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-iiith-lab__5",
+      "name": "Nuclear magnetic resonance spectroscopy and evaluation of simple 1H NMR spectra of select organic compounds",
+      "url": "https://ccnsb06-iiith.vlabs.ac.in/exp/nuclear-magnetic-resonance-spectroscopy/",
+      "extractedTitle": "Nuclear Magnetic Resosnance Spectrocopy and Evaulation of Simple 1H NMR Spectra of Select Organic Compounds",
+      "summary": "Nuclear Magnetic Resosnance Spectrocopy and Evaulation of Simple 1H NMR Spectra of Select Organic Compounds To understand the basic principles of proton NMR. To systemically evaluate three sets of compounds with n equivalent number of protons.",
+      "downloadedAt": "2026-12-12T07:26:46.494Z"
+    },
+    {
+      "id": "chemsci-physical-chemistry-iiith-lab__6",
+      "name": "Identification of unknown components using spectroscopic techniques",
+      "url": "https://ccnsb06-iiith.vlabs.ac.in/exp/spectroscopic-techniques/",
+      "extractedTitle": "Identification of Unknown Components Using Spectroscopic Techniques",
+      "summary": "Identification of Unknown Components Using Spectroscopic Techniques The aim of this experiment is the identification of unknown compounds through a combination of spectroscopic methods. Used here are Infrared spectroscopy, Nuclear Magnetic Resonance, and Mass spectroscopy.",
+      "downloadedAt": "2026-12-12T07:26:45.974Z"
+    }
+  ]
+}

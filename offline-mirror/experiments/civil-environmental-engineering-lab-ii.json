@@ -1,0 +1,63 @@
+{
+  "labId": "civil-environmental-engineering-lab-ii",
+  "name": "Environmental Engineering Lab II",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-environmental-engineering-lab-ii__1",
+      "name": "Determination of Chemical Oxygen Demand",
+      "url": "https://ee2-nitk.vlabs.ac.in/exp/chemical-oxygen/",
+      "extractedTitle": "Determination of Chemical Oxygen Demand",
+      "summary": "Determination of Chemical Oxygen Demand To determine the Chemical Oxygen Demand of the given water sample.",
+      "downloadedAt": "2026-12-12T07:26:25.059Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-ii__2",
+      "name": "Alum Coagulation",
+      "url": "https://ee2-nitk.vlabs.ac.in/exp/alum-coagulation/",
+      "extractedTitle": "Alum Coagulation",
+      "summary": "To determine the optimum Alum dosage for water or waste water treatment by Jar test.",
+      "downloadedAt": "2026-12-12T07:26:25.313Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-ii__3",
+      "name": "Determination of Break-Point Chloride demand in water",
+      "url": "https://ee2-nitk.vlabs.ac.in/exp/chloride-demand-in-water/",
+      "extractedTitle": "Determination of Break-Point Chloride Demand",
+      "summary": "Determination of Break-Point Chloride Demand To determine Break-Point Chlorine Demand in water sample.",
+      "downloadedAt": "2026-12-12T07:26:25.572Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-ii__4",
+      "name": "Determination of Sulphate in water",
+      "url": "https://ee2-nitk.vlabs.ac.in/exp/sulphate-in-water/",
+      "extractedTitle": "Determination of Sulphate in Water",
+      "summary": "Determination of Sulphate in Water To determine Sulphate ion concentration in the given sample by Turbidimetric method.",
+      "downloadedAt": "2026-12-12T07:26:25.088Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-ii__5",
+      "name": "Determination of Flouride in water",
+      "url": "https://ee2-nitk.vlabs.ac.in/exp/flouride-in-water/",
+      "extractedTitle": "Determination of Fluoride in Water",
+      "summary": "Determination of Fluoride in Water To determine Fluoride concentration in the given water sample by Ion Selective Method.",
+      "downloadedAt": "2026-12-12T07:26:25.091Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-ii__6",
+      "name": "Determination of Dissolved Oxygen in water",
+      "url": "https://ee2-nitk.vlabs.ac.in/exp/oxygen-in-water/",
+      "extractedTitle": "Determination of Dissolved Oxygen in Water",
+      "summary": "Determination of Dissolved Oxygen in Water To estimate Dissolved Oxygen (DO) level in the given water sample by Winkler's Method.",
+      "downloadedAt": "2026-12-12T07:26:25.334Z"
+    },
+    {
+      "id": "civil-environmental-engineering-lab-ii__7",
+      "name": "Determination of Turbidity in water",
+      "url": "https://ee2-nitk.vlabs.ac.in/exp/turbidity-in-water/",
+      "extractedTitle": "Determination of Turbidity in Water",
+      "summary": "Determination of Turbidity in Water To determine the Turbidity of the given water sample using Nephelometer.",
+      "downloadedAt": "2026-12-12T07:26:25.074Z"
+    }
+  ]
+}

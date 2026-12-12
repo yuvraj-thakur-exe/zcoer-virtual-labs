@@ -1,0 +1,71 @@
+{
+  "labId": "bio-population-ecology-virtual-lab-i",
+  "name": "Population Ecology Virtual Lab I",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-population-ecology-virtual-lab-i__1",
+      "name": "Conserving an Endangered Species",
+      "url": "https://pev-au.vlabs.ac.in/exp/conserving-endangered-species/",
+      "extractedTitle": "Conserving an Endangered Species",
+      "summary": "Conserving an Endangered Species To develop some essential steps to prevent the extinction of an endangered species by means of mathematical simulations. To understand the dynamics of an endangered species and to figure out the most productive way of reversing the decline in their numbers.",
+      "downloadedAt": "2026-12-12T07:26:37.584Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-i__2",
+      "name": "Interspecific Competition and Coexistence",
+      "url": "https://pev-au.vlabs.ac.in/exp/interspecific-competition-coexistence/",
+      "extractedTitle": "Interspecific Competition and Coexistence",
+      "summary": "Interspecific Competition and Coexistence This exercise addresses questions like: How two different species compete for a food resource, if their food resources are overlapped? And how can be these dynamics incorporated into a simulator using mathematically defined equations? And how they coexist in the same habitat even if competition seems to exist all the time?",
+      "downloadedAt": "2026-12-12T07:26:37.609Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-i__3",
+      "name": "Effect of Interspecific Competition on Species Border (Interspecific Competition and Geographic Distributions)",
+      "url": "https://pev-au.vlabs.ac.in/exp/interspecific-competition-species-border/",
+      "extractedTitle": "Effect of Interspecific Competition on Species Border",
+      "summary": "Effect of Interspecific Competition on Species Border To understand how the interspecific competition can limit the distributions and population abundances of competing species. To understand the importance of competition in ecological communities.",
+      "downloadedAt": "2026-12-12T07:26:37.605Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-i__4",
+      "name": "Logistic Population Growth: Continuous and Discrete",
+      "url": "https://pev-au.vlabs.ac.in/exp/logistic-population-growth/",
+      "extractedTitle": "Logistic Population Growth: Continuous and Discrete",
+      "summary": "Logistic Population Growth: Continuous and Discrete To study the rate of population growth in a constrained environment. To explore various aspects of logistic population growth models, such as growth rate and carrying capacity. To understand discrete and continuous growth models using mathematically defined equations.",
+      "downloadedAt": "2026-12-12T07:26:37.629Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-i__5",
+      "name": "Metapopulation Dynamics -Levins Model",
+      "url": "https://pev-au.vlabs.ac.in/exp/metapopulation-dynamics/",
+      "extractedTitle": "Metapopulation Dynamics - Levins Model",
+      "summary": "Metapopulation Dynamics - Levins Model To understand the basic concepts and dynamics of metapopulation and population stability with the help of mathematical models. To study how parameters c and e affect the population dynamics. To understand how the initial number of patches occupied in a system affect the local extinction after n years.",
+      "downloadedAt": "2026-12-12T07:26:37.629Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-i__6",
+      "name": "Parasitoid-Host Dynamics",
+      "url": "https://pev-au.vlabs.ac.in/exp/parasitoid-host-dynamics/",
+      "extractedTitle": "Parasitoid-Host Dynamics",
+      "summary": "Explore the two different models of parasitoid-host dynamics for studying the interaction between a host and a parasitoid. Use mathematical models to explore the effect of various kinds of parasitoids on a host population and thus to achieve biological control.",
+      "downloadedAt": "2026-12-12T07:26:37.648Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-i__7",
+      "name": "Population with Continuous and Discrete Growth",
+      "url": "https://pev-au.vlabs.ac.in/exp/population-continuous-discrete-growth/",
+      "extractedTitle": "Population with Continuous and Discrete Growth",
+      "summary": "Population with Continuous and Discrete Growth To study the growth pattern of a population if there are no factors to limit its growth. To understand the various parameters of a population such as per capita rate of increase(r), per capita rate of birth (b) and per capita rate of death(d). To understand how these parameters affect the rate of growth of a population.",
+      "downloadedAt": "2026-12-12T07:26:37.649Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-i__8",
+      "name": "Spread of a Pest Population - Population Invasion",
+      "url": "https://pev-au.vlabs.ac.in/exp/spread-pest-population/",
+      "extractedTitle": "Spread of a Pest Population - Population Invasion",
+      "summary": "Spread of a Pest Population - Population Invasion To understand the basic concept of pest population invasion in its biological perspective (using case study of Asian long horned beetle). To understand the concept, \"spread of pest population\" using mathematical simulator.",
+      "downloadedAt": "2026-12-12T07:26:37.696Z"
+    }
+  ]
+}

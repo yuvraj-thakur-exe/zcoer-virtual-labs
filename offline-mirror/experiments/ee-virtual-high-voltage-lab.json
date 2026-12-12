@@ -1,0 +1,71 @@
+{
+  "labId": "ee-virtual-high-voltage-lab",
+  "name": "Virtual High Voltage Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ee-virtual-high-voltage-lab__1",
+      "name": "Study Of Impulse Voltage Generator",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/impulse-voltage-generator/",
+      "extractedTitle": "Study Of Impulse Voltage Generator",
+      "summary": "Study Of Impulse Voltage Generator For measurement of spark-over and withstand voltages of various test objects. HV testing engineers are also the group of people who benefits, apart from academic and industry personnel. To study the behavior of output impulse voltage pulse by variation of different circuit parameters like the front and tail resistors and inductors and complying with IEC 60060-1. Enables safe setting up of the experiment in minimal time. Ensures thorough learning of the concepts involved in IVG before stepping into the physical laboratory.",
+      "downloadedAt": "2026-12-12T07:26:20.225Z"
+    },
+    {
+      "id": "ee-virtual-high-voltage-lab__2",
+      "name": "Parametric Analysis Of Impulse Voltage Waveform",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/parametric-voltage-waveform/",
+      "extractedTitle": "Parametric Analysis Of Impulse Voltage Waveform",
+      "summary": "Parametric Analysis Of Impulse Voltage Waveform For measurement of spark-over and withstand voltages of various test objects. HV testing engineers are also the group of people who benefits, apart from academic and industry personnel. To study the behavior of output impulse voltage pulse by variation of different circuit parameters like the front and tail resistors and inductors and complying with IEC 60060-1. Enables safe setting up of the experiment in minimal time. Ensures thorough learning of the concepts involved in IVG before stepping into the physical laboratory.",
+      "downloadedAt": "2026-12-12T07:26:20.733Z"
+    },
+    {
+      "id": "ee-virtual-high-voltage-lab__3",
+      "name": "Study Of Impulse Current Generator",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/impulse-current-generator/",
+      "extractedTitle": "Study Of Impulse Current Generator",
+      "summary": "Study Of Impulse Current Generator Exponential impulse current test for verification of current rating. Exponential impulse current test for determination of residual voltage like, as surge arresters.",
+      "downloadedAt": "2026-12-12T07:26:20.505Z"
+    },
+    {
+      "id": "ee-virtual-high-voltage-lab__4",
+      "name": "Parametric Analysis Of Impulse Current Waveform",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/parametric-impulse-waveform/",
+      "extractedTitle": "Parametric Analysis Of Impulse Current Waveform",
+      "summary": "Parametric Analysis Of Impulse Current Waveform Exponential impulse current test for verification of current rating. Exponential impulse current test for determination of residual voltage like, as surge arresters.",
+      "downloadedAt": "2026-12-12T07:26:20.750Z"
+    },
+    {
+      "id": "ee-virtual-high-voltage-lab__5",
+      "name": "Critical Flashover of a Sphere Gap using IVG",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/critical-flashover-ivg/",
+      "extractedTitle": "Critical Flashover of a Sphere Gap using IVG",
+      "summary": "Critical Flashover of a Sphere Gap using IVG To determine the Critical Flash Over Voltage of a Sphere Gap Assembly under varying atmospheric conditions.",
+      "downloadedAt": "2026-12-12T07:26:20.751Z"
+    },
+    {
+      "id": "ee-virtual-high-voltage-lab__6",
+      "name": "Study of Rectangular Pulse Current Generator",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/rectangular-pulse-generator/",
+      "extractedTitle": "Study of Rectangular Pulse Current Generator",
+      "summary": "Study of Rectangular Pulse Current Generator To generate a long duration pulse current(for testing surge protector devices) by varying the circuit parameters like inductance and capacitance.",
+      "downloadedAt": "2026-12-12T07:26:20.516Z"
+    },
+    {
+      "id": "ee-virtual-high-voltage-lab__7",
+      "name": "Functioning of Voltage Doubler",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/functioning-voltage-doubler/",
+      "extractedTitle": "Functioning of Voltage Doubler",
+      "summary": "To Study the functioning of Voltage Doubler. To Study the variation of ripple with respect to the parameters Current, Frequency and Capacitance Values.",
+      "downloadedAt": "2026-12-12T07:26:20.267Z"
+    },
+    {
+      "id": "ee-virtual-high-voltage-lab__8",
+      "name": "3-Stage Cockroft Walton Voltage Multiplier",
+      "url": "https://vhv-iitkgp.vlabs.ac.in/exp/cockroft-walton-voltage/",
+      "extractedTitle": "3-Stage Cockroft Walton Voltage Multiplier",
+      "summary": "3-Stage Cockroft Walton Voltage Multiplier Understand the functioning of High Voltage DC Multiplier. Study the variation of ripple and voltage drop by varying each one of the following parameters: Load Current",
+      "downloadedAt": "2026-12-12T07:26:20.246Z"
+    }
+  ]
+}

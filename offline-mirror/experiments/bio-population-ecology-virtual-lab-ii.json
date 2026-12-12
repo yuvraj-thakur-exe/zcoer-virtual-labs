@@ -1,0 +1,71 @@
+{
+  "labId": "bio-population-ecology-virtual-lab-ii",
+  "name": "Population Ecology Virtual Lab II",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__1",
+      "name": "Effects of Carrying Capacity and Satiation in Predator-Prey Dynamics",
+      "url": "https://pevii-au.vlabs.ac.in/exp/predator-prey-dynamics/",
+      "extractedTitle": "Effects of Carrying Capacity and Satiation in Predator-Prey Dynamics",
+      "summary": "Effects of Carrying Capacity and Satiation in Predator-Prey Dynamics To understand the basic definitions of carrying capacity, satiation and how they relate to each other on an actual field. Understanding how these dynamics could be implemented with the help of mathematical equations.",
+      "downloadedAt": "2026-12-12T07:26:37.893Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__2",
+      "name": "Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability",
+      "url": "https://pevii-au.vlabs.ac.in/exp/equilibrium-densities-pop-stability/",
+      "extractedTitle": "Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability",
+      "summary": "Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability To understand the effect of predator efficiency on equilibrium densities using logistic growth equation (continuous). To analyze the effect on equilibrium densities of predator and prey populations by varying the predator efficiency (\"Encounters result in kill of the prey\" parameter in the simulator). To understand the effect of predator efficiency on population stability using established Mathematical model of Lotka-Volterra Equations. To analyze the effect of the predator efficiency on stability of the interaction, by changing critical parameters like \"Encounters result",
+      "downloadedAt": "2026-12-12T07:26:37.912Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__3",
+      "name": "Harvesting a Prey Population",
+      "url": "https://pevii-au.vlabs.ac.in/exp/harvesting-prey-population/",
+      "extractedTitle": "Harvesting a Prey Population",
+      "summary": "To understand the concept of harvesting. To study this concept with the help of mathematically defined equations.",
+      "downloadedAt": "2026-12-12T07:26:37.911Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__4",
+      "name": "Predator - Prey Dynamics - Rats and Snakes (Lotka Volterra Simulation)",
+      "url": "https://pevii-au.vlabs.ac.in/exp/lotka-volterra-simulation/",
+      "extractedTitle": "Predator - Prey Dynamics: Rats and Snakes (Lotka Volterra Simulation)",
+      "summary": "Predator - Prey Dynamics: Rats and Snakes (Lotka Volterra Simulation) To understand the basic concept of Prey-Predator dynamics using the established Mathematical model of Lotka-Volterra Equations, i.e., how predators affect prey populations, and vice-versa. To analyze the population pattern variation, by changing Critical parameters like initial population of either Prey and/or Predator.",
+      "downloadedAt": "2026-12-12T07:26:37.912Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__5",
+      "name": "Optimal Pollinators",
+      "url": "https://pevii-au.vlabs.ac.in/exp/optimal-pollinators/",
+      "extractedTitle": "Optimal Pollinators",
+      "summary": "To study the optimal foraging model of bumblebee and its foraging behavior. To analyze whether the bumblebees forage optimally or not.",
+      "downloadedAt": "2026-12-12T07:26:37.955Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__6",
+      "name": "Optimal Foraging : Searching Predators that Maximize Energy",
+      "url": "https://pevii-au.vlabs.ac.in/exp/searching-predators/",
+      "extractedTitle": "Optimal Foraging: Searching Predators that Maximize Energy",
+      "summary": "Optimal Foraging: Searching Predators that Maximize Energy To study the basic concept of optimal foraging theory. To study the behaviour of a searching predator whose optimal foraging policy is to maximize the energy that it gains.",
+      "downloadedAt": "2026-12-12T07:26:37.936Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__7",
+      "name": "Optimal Foraging: Sit-and-wait Predators that Maximize Energy",
+      "url": "https://pevii-au.vlabs.ac.in/exp/sit-wait-predators/",
+      "extractedTitle": "Optimal Foraging: Sit-and-wait Predators that Maximize Energy",
+      "summary": "Optimal Foraging: Sit-and-wait Predators that Maximize Energy To understand the basic concept of optimal foraging theory and its relevance with regards to different foraging modes. To analyze the behavior of a sit-and-wait (ambush) predator whose optimal foraging strategy is to maximize the energy that it gains. To estimate the average time and total energy gain for each hunting.",
+      "downloadedAt": "2026-12-12T07:26:37.936Z"
+    },
+    {
+      "id": "bio-population-ecology-virtual-lab-ii__8",
+      "name": "Optimal Foraging with Minimal Time: A Case of Searching Predators",
+      "url": "https://pevii-au.vlabs.ac.in/exp/case-of-searching-predators/",
+      "extractedTitle": "Optimal Foraging with Minimal Time: A Case of Searching Predators",
+      "summary": "Optimal Foraging with Minimal Time: A Case of Searching Predators To study the basic concept of optimal foraging theory. To understand the significant variation in abundance of a prey when two or more prey available for a predator. To estimate total time to find and handle a prey.",
+      "downloadedAt": "2026-12-12T07:26:37.936Z"
+    }
+  ]
+}

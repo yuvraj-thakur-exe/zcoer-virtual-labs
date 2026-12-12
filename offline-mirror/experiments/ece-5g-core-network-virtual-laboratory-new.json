@@ -1,0 +1,95 @@
+{
+  "labId": "ece-5g-core-network-virtual-laboratory-new",
+  "name": "5G Core Network Virtual Laboratory (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__1",
+      "name": "Implement Service Based Architecture (SBA)",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/sba/",
+      "extractedTitle": "Implement Service-Based Architecture (SBA)",
+      "summary": "Implement Service-Based Architecture (SBA) Implement and understand Service Based Architecture (SBA) in 5G core, including connectivity and components.",
+      "downloadedAt": "2026-12-12T07:26:11.796Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__2",
+      "name": "Implementation of Core Network (CN) Functions (NFV)",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/core-network-functions/",
+      "extractedTitle": "Implementation of Core Network (CN) Function (NFV)",
+      "summary": "Implementation of Core Network (CN) Function (NFV) Analyze roles and interactions of core network functions (NFV) AMF, SMF, UPF, AUSF, and PCF using Like OAI and Open5GS.",
+      "downloadedAt": "2026-12-12T07:26:12.303Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__3",
+      "name": "Deployments Basic Core Network (SDN)",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/deployments-basic-core/",
+      "extractedTitle": "Deployments Basic Core Network (SDN)",
+      "summary": "Deployments Basic Core Network (SDN) Deploy a basic 5G Core Network (5GC) using Custom JavaScript setup to illustrate like Docker/Kubernetes, on Linux, incorporating SDN principles.",
+      "downloadedAt": "2026-12-12T07:26:12.037Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__4",
+      "name": "Demonstrate Interface Management Procedures",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/interface-management/",
+      "extractedTitle": "Demonstrate Interface Management Procedures",
+      "summary": "Demonstrate Interface Management Procedures Understand NG Setup and RAN Configuration Update procedure on the N2 interface.",
+      "downloadedAt": "2026-12-12T07:26:12.532Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__5",
+      "name": "Demonstrate Registration Management Procedures",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/registration-management/",
+      "extractedTitle": "Demonstrate Registration Management Procedures",
+      "summary": "Demonstrate Registration Management Procedures To implement the registration procedure of User Equipments (UEs) with the Core Network through interaction with the AMF. To study and analyze the NAS signaling involved in the UE registration process.",
+      "downloadedAt": "2026-12-12T07:26:12.302Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__6",
+      "name": "Demonstrate Connection Management Procedures",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/connection-management/",
+      "extractedTitle": "Demonstrate Connection Management Procedures",
+      "summary": "Demonstrate Connection Management Procedures Study Service Request and UE Context Release procedures for CM-IDLE/CM-CONNECTED transitions.",
+      "downloadedAt": "2026-12-12T07:26:12.607Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__7",
+      "name": "Demonstrate Session Management Procedures",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/session-management/",
+      "extractedTitle": "Demonstrate Session Management Procedures",
+      "summary": "Demonstrate Session Management Procedures Demonstrate PDU Session Establishment/Release for UP connectivity.",
+      "downloadedAt": "2026-12-12T07:24:54.398Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__8",
+      "name": "Demonstrate NRF Management Procedures",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/nrf-management/",
+      "extractedTitle": "Demonstrate NRF Management Procedures",
+      "summary": "Demonstrate NRF Management Procedures To Understand NF Registration, Discovery, and Deregistration in 5GC SBA.",
+      "downloadedAt": "2026-12-12T07:26:13.544Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__9",
+      "name": "Configure User Profile Management Procedure",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/user-profile-management/",
+      "extractedTitle": "Configure User Profile Management Procedures",
+      "summary": "Configure User Profile Management Procedures To Explore UE Subscriber Profile management via UDM/UDR.",
+      "downloadedAt": "2026-12-12T07:24:54.104Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__10",
+      "name": "Implement Connection of gNB to Core Network",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/connection-gnb-core/",
+      "extractedTitle": "Implement Connection of gNB to Core Network",
+      "summary": "Implement Connection of gNB to Core Network Demonstrate NG Setup and N3 activation.",
+      "downloadedAt": "2026-12-12T07:24:54.630Z"
+    },
+    {
+      "id": "ece-5g-core-network-virtual-laboratory-new__11",
+      "name": "Implement Registration of UE's with the Core Network",
+      "url": "https://5g-core-dei.vlabs.ac.in/exp/registration-ue/",
+      "extractedTitle": "Implement Registration of UE’s with the Core Network",
+      "summary": "Implement Registration of UE’s with the Core Network To implement and study the complete UE registration process in a 5G core network, NAS authentication, security mode establishment, and NAS registration acceptance.",
+      "downloadedAt": "2026-12-12T07:24:54.410Z"
+    }
+  ]
+}

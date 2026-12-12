@@ -1,0 +1,63 @@
+{
+  "labId": "phys-solid-state-physics-virtual-lab",
+  "name": "Solid State Physics Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-solid-state-physics-virtual-lab__1",
+      "name": "Characteristics of Zener diode",
+      "url": "https://ssp-amrt.vlabs.ac.in/exp/characteristics-zener-diode/",
+      "extractedTitle": "Characteristics of Zener diode",
+      "summary": "To draw the static current-voltage (I-V) characteristics of a junction diode.",
+      "downloadedAt": "2026-12-12T07:26:44.424Z"
+    },
+    {
+      "id": "phys-solid-state-physics-virtual-lab__2",
+      "name": "Characteristics of Thermistor",
+      "url": "https://ssp-amrt.vlabs.ac.in/exp/characteristics-thermistor/",
+      "extractedTitle": "Characteristics of Thermistor",
+      "summary": "To plot the characteristics of thermistor and hence find the temperature coefficient of resistance.",
+      "downloadedAt": "2026-12-12T07:26:44.435Z"
+    },
+    {
+      "id": "phys-solid-state-physics-virtual-lab__3",
+      "name": "Resistivity by Four Probe Method",
+      "url": "https://ssp-amrt.vlabs.ac.in/exp/resistivity-four-probe/",
+      "extractedTitle": "Resistivity by Four Probe Method",
+      "summary": "Resistivity by Four Probe Method To determine the resistivity of semiconductors by Four probe Method.",
+      "downloadedAt": "2026-12-12T07:26:44.448Z"
+    },
+    {
+      "id": "phys-solid-state-physics-virtual-lab__4",
+      "name": "Hall effect experiment - Determination of charge carrier density",
+      "url": "https://ssp-amrt.vlabs.ac.in/exp/hall-effect-charge-carrier/",
+      "extractedTitle": "Hall effect experiment:- Determination of charge carrier density",
+      "summary": "Hall effect experiment:- Determination of charge carrier density To determine the Hall voltage developed across the sample material. To calculate the Hall coefficient and the carrier concentration of the sample material.",
+      "downloadedAt": "2026-12-12T07:26:44.457Z"
+    },
+    {
+      "id": "phys-solid-state-physics-virtual-lab__5",
+      "name": "Cornu's Method",
+      "url": "https://ssp-amrt.vlabs.ac.in/exp/cornus-method/",
+      "extractedTitle": "Cornu's Method",
+      "summary": "To find the elastic constants of the Perspex beam using Cornu's interference method.",
+      "downloadedAt": "2026-12-12T07:26:44.470Z"
+    },
+    {
+      "id": "phys-solid-state-physics-virtual-lab__6",
+      "name": "Zener Diode as Voltage Regulator",
+      "url": "https://ssp-amrt.vlabs.ac.in/exp/zener-diode-voltage-regulator/",
+      "extractedTitle": "Zener Diode as Voltage Regulator",
+      "summary": "Zener Diode as Voltage Regulator To construct a zener diode voltage regulator and measure its line and load regulation.",
+      "downloadedAt": "2026-12-12T07:26:44.480Z"
+    },
+    {
+      "id": "phys-solid-state-physics-virtual-lab__7",
+      "name": "Crystal Structure",
+      "url": "https://ssp-amrt.vlabs.ac.in/exp/crystal-structure/",
+      "extractedTitle": "Crystal Structure",
+      "summary": "To study various crystals structures.",
+      "downloadedAt": "2026-12-12T07:26:44.530Z"
+    }
+  ]
+}

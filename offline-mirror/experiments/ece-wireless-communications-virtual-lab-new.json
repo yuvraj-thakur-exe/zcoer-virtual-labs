@@ -1,0 +1,79 @@
+{
+  "labId": "ece-wireless-communications-virtual-lab-new",
+  "name": "Wireless Communications Virtual Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__1",
+      "name": "Pathloss and Shadowing",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/pathloss-shadowing/",
+      "extractedTitle": "Pathloss and Shadowing",
+      "summary": "The objectives of this experiment are to understand the following: Pathloss and its dependence on factors such as distance between the transmitter T x Tx T x and reciever R x Rx R x , carrier frequency f c f_c f c ​ , antenna gains, etc.",
+      "downloadedAt": "2026-12-12T07:26:14.944Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__2",
+      "name": "Outage probability and cell coverage",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/outage-probability-cell-coverage/",
+      "extractedTitle": "Outage Probability and Cell Coverage",
+      "summary": "Outage Probability and Cell Coverage The objective of this experiment is to understand the concept of the outage probability and the cell coverage area and how they are affected by the obstacles in the propogation environment and configuration of system parameters such as carrier frequency, transmit power.",
+      "downloadedAt": "2026-12-12T07:26:14.686Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__3",
+      "name": "Two ray model based wireless channels",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/two-ray-model-wireless/",
+      "extractedTitle": "Illustrative Scenarios of Wireless Channels",
+      "summary": "Illustrative Scenarios of Wireless Channels This experiment provides basic understanding of multi-paths of wireless channel and how they effect the received signal using two ray model. The objective is to characterize the various properties of wireless channel including Doppler spread, coherence time, delay spread, coherence bandwidth for a two-ray model via the examples of the following scenarios: Free space with moving receive antenna Reflecting wall with fixed receive antenna Reflecting wall with moving receive antenna",
+      "downloadedAt": "2026-12-12T07:26:16.196Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__4",
+      "name": "Wireless Fading Channel: Clarke’s Model",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/clarke-fading-model/",
+      "extractedTitle": "Wireless Fading Channel : Clarke's Model",
+      "summary": "Wireless Fading Channel : Clarke's Model The objective of this experiment is to understand the following through Clarke's model: How to model the multipath channel by a random time-varying impulse response. To study and analyse the statistical characteristics of the channel, including coherence time, autocorrelation function, and power spectral density.",
+      "downloadedAt": "2026-12-12T07:26:15.192Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__5",
+      "name": "Spatial diversity (SIMO, MISO)",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/spatial-diversity/",
+      "extractedTitle": "Spatial Diversity",
+      "summary": "The aim of this experiment is to provide the basic understanding of the spatial diversity of wireless channel. The objectives are as follows : To study the working principle of spatial diversity Single input multiple output (SIMO) system, and Multiple input single output (MISO) system Analyze the different combining techniques and their performance gains.",
+      "downloadedAt": "2026-12-12T07:26:14.679Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__6",
+      "name": "Spatial multiplexing (MIMO)",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/spatial-multiplexing/",
+      "extractedTitle": "Spatial Multiplexing",
+      "summary": "The objective of this experiment is to understand: SVD-based spatial multiplexing scheme for MIMO System Analyze the capacity performance of the MIMO system",
+      "downloadedAt": "2026-12-12T07:26:16.208Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__7",
+      "name": "Multiplexing vs. Diversity",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/multiplexing-vs-diversity/",
+      "extractedTitle": "Multiplexing vs. Diversity",
+      "summary": "This experiment aims to understand the trade-offs between the spatial diversity and spatial multiplexing in MIMO communication systems.",
+      "downloadedAt": "2026-12-12T07:26:14.440Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__8",
+      "name": "Receiver architecture: ZF and MMSE",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/receiver-architecture-zf-mmse/",
+      "extractedTitle": "Receiver Architecture : ZF, MMSE",
+      "summary": "Receiver Architecture : ZF, MMSE The objective is to demonstrate the working operation and analyze the performance of the following equalizers Minimum mean square error (MMSE)",
+      "downloadedAt": "2026-12-12T07:26:14.698Z"
+    },
+    {
+      "id": "ece-wireless-communications-virtual-lab-new__9",
+      "name": "Orthogonal frequency division multiplexing",
+      "url": "https://wc-iiith.vlabs.ac.in/exp/ofdm/",
+      "extractedTitle": "Orthogonal Frequency Division Multiplexing",
+      "summary": "Orthogonal Frequency Division Multiplexing In this experiment, we will look at a multi-carrier modulation scheme for frequency selective fading channel. The objective of this experiment is to understand: Modulation and demodulation in this scheme How it overcomes the effect of intersymbol interference caused by the frequency-selective channel",
+      "downloadedAt": "2026-12-12T07:26:14.945Z"
+    }
+  ]
+}

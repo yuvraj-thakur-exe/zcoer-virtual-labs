@@ -1,0 +1,79 @@
+{
+  "labId": "civil-hydraulics-and-fluid-mechanics-lab",
+  "name": "Hydraulics and Fluid Mechanics Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__1",
+      "name": "Bernoulli's Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/bernoullis/",
+      "extractedTitle": "Bernoulli's Experiment",
+      "summary": "The primary aim of this experiment is to verify Bernoulli's theorem by experimentally demonstrating the principle of conservation of energy in fluid flow. This involves observing the relationship between pressure, velocity, and elevation in a steady, incompressible fluid as it flows through a converging-diverging pipe section. Understanding this principle is fundamental to the study of hydraulics and fluid mechanics, providing a practical foundation for civil engineering applications.",
+      "downloadedAt": "2026-12-12T07:26:25.533Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__2",
+      "name": "Venturi Meter Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/venturi-meter/",
+      "extractedTitle": "Venturi-Meter Experiment",
+      "summary": "The primary aim of this experiment is to study the working principle of a Venturi meter and to determine the rate of flow of fluid through a pipe using pressure differences. The experiment demonstrates the application of Bernoulli's theorem and the continuity equation by observing the relationship between pressure head and discharge in a converging-diverging passage. This provides a practical understanding of flow measurement techniques widely used in hydraulic engineering.",
+      "downloadedAt": "2026-12-12T07:26:25.802Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__3",
+      "name": "Orifices Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/orifices/",
+      "extractedTitle": "Orifices Experiment",
+      "summary": "The primary aim of this experiment is to study the flow of water through an orifice and to determine its coefficient of discharge. The experiment demonstrates the conversion of pressure energy into kinetic energy as fluid emerges from an opening under a constant head. Understanding the hydraulic behaviour of orifices is essential for the design and analysis of flow-measuring and discharge-control structures.",
+      "downloadedAt": "2026-12-12T07:26:25.536Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__4",
+      "name": "Mouthpieces Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/mouthpieces/",
+      "extractedTitle": "Mouthpieces Experiment",
+      "summary": "The primary aim of this experiment is to study the flow of water through a mouthpiece and to determine its coefficient of discharge. A mouthpiece is an attachment to an orifice that increases the rate of discharge by modifying the flow pattern. This experiment helps in understanding the hydraulic characteristics of mouthpieces and their practical applications in fluid transport systems.",
+      "downloadedAt": "2026-12-12T07:26:26.061Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__5",
+      "name": "Weirs Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/weirs/",
+      "extractedTitle": "Weirs Experiment",
+      "summary": "The primary aim of this experiment is to study the flow of water over a broad-crested weir and to determine its coefficient of discharge. Weirs are commonly used for measuring and controlling the flow of water in open channels. This experiment provides practical knowledge of discharge measurement and the hydraulic behaviour of flow over weirs.",
+      "downloadedAt": "2026-12-12T07:26:26.299Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__6",
+      "name": "Channels Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/channels/",
+      "extractedTitle": "Channels Experiment",
+      "summary": "The primary aim of this experiment is to study the measurement of discharge in an open channel using sharp-crested weirs. The experiment demonstrates the relationship between the head of water over the weir crest and the corresponding discharge, providing practical understanding of open-channel flow measurement techniques used in hydraulic engineering.",
+      "downloadedAt": "2026-12-12T07:26:25.554Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__7",
+      "name": "Reynold's Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/reynolds/",
+      "extractedTitle": "Reynold's Experiment",
+      "summary": "The primary aim of this experiment is to verify Reynolds' experiment and to determine the different regimes of fluid flow in a pipe. By observing the behaviour of a dye filament under varying flow conditions, the experiment demonstrates the transition between laminar, transitional, and turbulent flow based on the Reynolds number. This concept is fundamental to the study of fluid mechanics and pipe flow analysis.",
+      "downloadedAt": "2026-12-12T07:26:25.553Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__8",
+      "name": "Jets Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/jets/",
+      "extractedTitle": "Jets Experiment",
+      "summary": "The primary aim of this experiment is to verify the momentum equation by studying the impact of a jet of water on different types of vanes. The experiment demonstrates the relationship between the force exerted by the jet and the change in momentum of the flowing fluid. This provides practical insight into the principles governing hydraulic machines and fluid propulsion systems.",
+      "downloadedAt": "2026-12-12T07:26:25.573Z"
+    },
+    {
+      "id": "civil-hydraulics-and-fluid-mechanics-lab__9",
+      "name": "Turbines Experiment",
+      "url": "https://eerc03-iiith.vlabs.ac.in/exp/turbines/",
+      "extractedTitle": "Turbines Experiment",
+      "summary": "The primary aim of this experiment is to study the performance characteristics of a hydraulic turbine by analysing the variation of output power and efficiency with speed under different operating conditions. The experiment provides practical understanding of energy conversion from hydraulic energy to mechanical energy and the factors affecting turbine performance.",
+      "downloadedAt": "2026-12-12T07:26:25.573Z"
+    }
+  ]
+}

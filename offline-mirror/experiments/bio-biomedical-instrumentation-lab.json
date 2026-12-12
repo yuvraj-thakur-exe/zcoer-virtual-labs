@@ -1,0 +1,63 @@
+{
+  "labId": "bio-biomedical-instrumentation-lab",
+  "name": "Biomedical Instrumentation Lab",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "bio-biomedical-instrumentation-lab__1",
+      "name": "Study of Various Leads for Monitoring of Electrocardiogram (ECG)",
+      "url": "https://bmi-iitr.vlabs.ac.in/exp/various-leads-ecg/",
+      "extractedTitle": "Study of various leads for monitoring of electrocardiogram (ECG).",
+      "summary": "Study of various leads for monitoring of electrocardiogram (ECG).",
+      "downloadedAt": "2026-12-12T07:26:34.978Z"
+    },
+    {
+      "id": "bio-biomedical-instrumentation-lab__2",
+      "name": "Monitoring of Electrocardiogram (ECG) for bipolar limb leads L1, L2 and L3",
+      "url": "https://bmi-iitr.vlabs.ac.in/exp/bipolar-limb-leads/",
+      "extractedTitle": "Monitoring of electrocardiogram (ECG) for bipolar limb leads l1,l2 and l3.",
+      "summary": "Monitoring of electrocardiogram (ECG) for bipolar limb leads l1,l2 and l3.",
+      "downloadedAt": "2026-12-12T07:26:34.996Z"
+    },
+    {
+      "id": "bio-biomedical-instrumentation-lab__3",
+      "name": "Monitoring of Electrocardiogram (ECG) for augmented leads aVL, aVF and aVR",
+      "url": "https://bmi-iitr.vlabs.ac.in/exp/augmented-leads/",
+      "extractedTitle": "Monitoring of electrocardiogram (ECG) for augmented leads aVF,aVL and aVR.",
+      "summary": "Monitoring of electrocardiogram (ECG) for augmented leads aVF,aVL and aVR.",
+      "downloadedAt": "2026-12-12T07:26:34.996Z"
+    },
+    {
+      "id": "bio-biomedical-instrumentation-lab__4",
+      "name": "Monitoring of Electrocardiogram (ECG) for chest leads V1-V6",
+      "url": "https://bmi-iitr.vlabs.ac.in/exp/chest-leads/",
+      "extractedTitle": "Monitoring of electrocardiogram (ECG) for chest leads V1,V2,V3,V4,V5 and V6.",
+      "summary": "Monitoring of electrocardiogram (ECG) for chest leads V1,V2,V3,V4,V5 and V6.",
+      "downloadedAt": "2026-12-12T07:26:35.220Z"
+    },
+    {
+      "id": "bio-biomedical-instrumentation-lab__5",
+      "name": "Study of various leads and electrode position for Electroencephalogram (EEG)",
+      "url": "https://bmi-iitr.vlabs.ac.in/exp/electrode-position-electroencephalogram/",
+      "extractedTitle": "Study of various leads and electrode position for monitoring of electroencephalogram (EEG).",
+      "summary": "Study of various leads and electrode position for monitoring of electroencephalogram (EEG).",
+      "downloadedAt": "2026-12-12T07:26:35.493Z"
+    },
+    {
+      "id": "bio-biomedical-instrumentation-lab__6",
+      "name": "Study of various leads present in different lobes",
+      "url": "https://bmi-iitr.vlabs.ac.in/exp/various-leads-different-lobes/",
+      "extractedTitle": "Study of various leads present in different lobes.",
+      "summary": "Study of various leads present in different lobes.",
+      "downloadedAt": "2026-12-12T07:26:35.492Z"
+    },
+    {
+      "id": "bio-biomedical-instrumentation-lab__7",
+      "name": "Monitoring of Electroencephalogram (EEG) signal for different lobes",
+      "url": "https://bmi-iitr.vlabs.ac.in/exp/eeg-signal-different-lobes/",
+      "extractedTitle": "Monitoring of Electroencephalogram (EEG) signal for different lobes.",
+      "summary": "Monitoring of Electroencephalogram (EEG) signal for different lobes.",
+      "downloadedAt": "2026-12-12T07:26:34.995Z"
+    }
+  ]
+}

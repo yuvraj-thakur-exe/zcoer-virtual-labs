@@ -1,0 +1,87 @@
+{
+  "labId": "me-heat-transfer-lab-new",
+  "name": "Heat Transfer Lab (New)",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "me-heat-transfer-lab-new__1",
+      "name": "Thermal Conductivity of Metal Rod",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/thermal-conductivity-metal-rod/",
+      "extractedTitle": "Thermal Conductivity Of Metal Rod",
+      "summary": "Thermal Conductivity Of Metal Rod To determine the coefficient of thermal conductivity of the metal rod and to measure the temperature gradient along the length of the metal rod.",
+      "downloadedAt": "2026-12-12T07:26:22.097Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__2",
+      "name": "Thermal Conductivity of Liquid",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/thermal-conductivity-liquid/",
+      "extractedTitle": "Heat Transfer through a Long Fin",
+      "summary": "Heat Transfer through a Long Fin To experimentally study the heat transfer through a long fin experiment and compare it with analytical solutions",
+      "downloadedAt": "2026-12-12T07:26:22.121Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__3",
+      "name": "Thermal Conductivity of Insulating Material",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/thermal-conductivity-insulating-material/",
+      "extractedTitle": "Thermal Conductivity of Insulating Material",
+      "summary": "Thermal Conductivity of Insulating Material The aim is to determine the thermal conductivity of the insulating material and plot the radial temperature distribution in the cylinder.",
+      "downloadedAt": "2026-12-12T07:26:22.365Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__4",
+      "name": "Heat Transfer Coefficient of a Composite wall",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/composite-wall/",
+      "extractedTitle": "Heat Transfer Coefficient of a Composite Wall",
+      "summary": "Heat Transfer Coefficient of a Composite Wall To find out total thermal resistance and total thermal conductivity of composite slab.",
+      "downloadedAt": "2026-12-12T07:26:22.648Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__5",
+      "name": "Heat Transfer Coefficient in Natural Convection",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/natural-convection/",
+      "extractedTitle": "Heat Transfer Co-efficient in Natural Convection",
+      "summary": "Heat Transfer Co-efficient in Natural Convection To calculate heat transfer coefficient and heat transfer rate from vertical cylinder in natural convection",
+      "downloadedAt": "2026-12-12T07:26:22.646Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__6",
+      "name": "Critical Heat Flux",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/critical-heat-flux/",
+      "extractedTitle": "Critical Heat Flux",
+      "summary": "To determine the critical heat flux of a nichrome wire and its heat transfer coefficient.",
+      "downloadedAt": "2026-12-12T07:26:22.122Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__7",
+      "name": "Emissivity of Surface",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/emissivity-of-surface/",
+      "extractedTitle": "Emissivity of Surface",
+      "summary": "To determine the emissivity of a gray surface using emmisivity measurement apparatus",
+      "downloadedAt": "2026-12-12T07:26:22.145Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__8",
+      "name": "Stefan Boltzmann Constant",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/stefan-boltzmann-constant/",
+      "extractedTitle": "Stefan Boltzmann Constant",
+      "summary": "To determine the Stefan Boltzman constant for radiation heat transfer.",
+      "downloadedAt": "2026-12-12T07:26:22.144Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__9",
+      "name": "Heat Transfer Coefficient in Forced Convection",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/forced-convection/",
+      "extractedTitle": "Heat Transfer Coefficient in Forced Convection",
+      "summary": "Heat Transfer Coefficient in Forced Convection To determine the convective heat transfer coefficient and the rate of heat transfer by forced convection for flow of air inside a horizontal pipe.",
+      "downloadedAt": "2026-12-12T07:26:22.205Z"
+    },
+    {
+      "id": "me-heat-transfer-lab-new__10",
+      "name": "Heat Exchangers",
+      "url": "https://ht-nitk.vlabs.ac.in/exp/heat-exchangers/",
+      "extractedTitle": "Heat Exchangers",
+      "summary": "To determine the overall heat transfer coefficient and effectiveness of a double pipe heat exchanger under conditions of parallel flow and counter flow.",
+      "downloadedAt": "2026-12-12T07:26:22.165Z"
+    }
+  ]
+}

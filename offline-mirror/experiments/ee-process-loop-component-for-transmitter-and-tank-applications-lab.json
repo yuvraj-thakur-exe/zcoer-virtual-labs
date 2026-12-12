@@ -1,0 +1,55 @@
+{
+  "labId": "ee-process-loop-component-for-transmitter-and-tank-applications-lab",
+  "name": "Process Loop Component for Transmitter and Tank Applications Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__1",
+      "name": "Configure a Transmitter for the level control system",
+      "url": "https://plctt-coep.vlabs.ac.in/exp/transmitter-level-control/",
+      "extractedTitle": "Configure a Transmitter for level control system",
+      "summary": "Configure a Transmitter for level control system Understand effect of various configurable parameters on performance of transmitter for level control system",
+      "downloadedAt": "2026-12-12T07:26:19.632Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__2",
+      "name": "Configure a Transmitter for the pressure control system",
+      "url": "https://plctt-coep.vlabs.ac.in/exp/transmitter-pressure-control/",
+      "extractedTitle": "Configure a Transmitter for pressure control system",
+      "summary": "Configure a Transmitter for pressure control system Understand effect of various configurable parameters on performance of transmitter for pressure control system",
+      "downloadedAt": "2026-12-12T07:26:19.631Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__3",
+      "name": "Configure a Transmitter for the flow control system",
+      "url": "https://plctt-coep.vlabs.ac.in/exp/transmitter-flow-control/",
+      "extractedTitle": "Configure a Transmitter for flow control system",
+      "summary": "Configure a Transmitter for flow control system Understand effect of various configurable parameters on performance of transmitter for flow control system",
+      "downloadedAt": "2026-12-12T07:26:19.894Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__4",
+      "name": "Configure a Transmitter for the temperature control system",
+      "url": "https://plctt-coep.vlabs.ac.in/exp/transmitter-temperature-control/",
+      "extractedTitle": "Configure a Transmitter for temperature control system",
+      "summary": "Configure a Transmitter for temperature control system Understand effect of various configurable parameters on performance of transmitter for temperature control system",
+      "downloadedAt": "2026-12-12T07:26:19.411Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__5",
+      "name": "Estimate the time to fill the tank for the level control system",
+      "url": "https://plctt-coep.vlabs.ac.in/exp/time-to-fill-tank/",
+      "extractedTitle": "Estimate the time to fill the tank for the level control system",
+      "summary": "Estimate the time to fill the tank for the level control system",
+      "downloadedAt": "2026-12-12T07:26:19.432Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-transmitter-and-tank-applications-lab__6",
+      "name": "Estimate the time to empty the tank for the level control system(Gravity flow)",
+      "url": "https://plctt-coep.vlabs.ac.in/exp/time-to-empty-tank/",
+      "extractedTitle": "Estimate the time to empty the tank for the level control system(Gravity flow)",
+      "summary": "Estimate the time to empty the tank for the level control system(Gravity flow) Estimate the time to empty the tank for the level control system",
+      "downloadedAt": "2026-12-12T07:26:19.450Z"
+    }
+  ]
+}

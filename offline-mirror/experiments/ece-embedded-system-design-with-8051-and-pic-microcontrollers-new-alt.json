@@ -1,0 +1,87 @@
+{
+  "labId": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt",
+  "name": "Embedded System Design with 8051 and PIC Microcontrollers (New)",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__1",
+      "name": "Programming for Delay Generation and Effect of CPU Clock",
+      "url": "https://esd-coep.vlabs.ac.in/exp/delay-generation-effect/",
+      "extractedTitle": "Programming for delay generation and effect of CPU clock",
+      "summary": "Programming for delay generation and effect of CPU clock To study the effect of CPU clock on Microcontrollers Operations To investigate the impact of varying the clock speed of a PIC18 series microcontroller on the speed of executing instructions, and to understand how this parameter affects the overall performance of the microcontroller",
+      "downloadedAt": "2026-12-12T07:26:13.350Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__2",
+      "name": "Programming for I/O Interfacing (LED and Switch Interfacing)",
+      "url": "https://esd-coep.vlabs.ac.in/exp/io-interfacing-led-switch/",
+      "extractedTitle": "Programming for I/O interfacing (LED and Switch interfacing)",
+      "summary": "Programming for I/O interfacing (LED and Switch interfacing) Write a program of LED blinking through push button using PIC18 series microcontroller The objective of this experiment is to demonstrate the use of a PIC18 series microcontroller to control the blinking of an LED through a push button switch. The experiment aims to investigate the functionality of the microcontroller's GPIO (General Purpose Input Output) pins and how they can be programmed to control the state of an LED based on the state of a push button switch. By the end of the experiment, the participant should have a clear understanding of how to interface a push button switch",
+      "downloadedAt": "2026-12-12T07:26:13.579Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__3",
+      "name": "Programming with On-Chip Timers/Counters",
+      "url": "https://esd-coep.vlabs.ac.in/exp/on-chip-timers-counters/",
+      "extractedTitle": "Programming with on-chip Timers/Counters",
+      "summary": "Programming with on-chip Timers/Counters To understand the basic concepts of Timer and Counter To study in detail Timer0 of PIC Microcontroller To Study interrupt structure of PIC Microcontroller To use timer interrupt and its related SFR",
+      "downloadedAt": "2026-12-12T07:26:13.350Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__4",
+      "name": "Programming with On-Chip ADC",
+      "url": "https://esd-coep.vlabs.ac.in/exp/on-chip-adc/",
+      "extractedTitle": "Programming with on-chip ADC",
+      "summary": "To understand the working of A/D converter. To study the on-chip ADC section of PIC Microcontroller. To interface analog input to PIC Microcontroller",
+      "downloadedAt": "2026-12-12T07:26:13.610Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__5",
+      "name": "Programming for PWM Generation",
+      "url": "https://esd-coep.vlabs.ac.in/exp/pwm-generation/",
+      "extractedTitle": "Write a program to control an LED brightness by generating a PWM signal on PIC18 series microcontroller",
+      "summary": "Write a program to control an LED brightness by generating a PWM signal on PIC18 series microcontroller To understand the working of PWM To study the on-chip CCP Module (PWM section) of PIC Microcontroller To interface DC motor, via Driver IC L293D, to PIC Microcontroller Apply the PWM signal to control the speed of DC Motor",
+      "downloadedAt": "2026-12-12T07:26:14.122Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__6",
+      "name": "Programming a binary counter using 8051 microcontroller",
+      "url": "https://esd-iitr.vlabs.ac.in/exp/binary-counter-8051/",
+      "extractedTitle": "Programming a Binary Counter Using 8051 Microcontroller",
+      "summary": "Programming a Binary Counter Using 8051 Microcontroller",
+      "downloadedAt": "2026-12-12T07:26:13.648Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__7",
+      "name": "Implementation of UP/DOWN counter using 8051 microcontroller",
+      "url": "https://esd-iitr.vlabs.ac.in/exp/up-down-counter-8051/",
+      "extractedTitle": "Implementation of Up/Down Counter",
+      "summary": "Implementation of Up/Down Counter (a). To Implement an Up/Down Counter Using Two General Purpose I/O Pins as Control Inputs. (b). To Implement an Up/Down Counter Using One Interrupt Pin as a Control Pin.",
+      "downloadedAt": "2026-12-12T07:26:13.878Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__8",
+      "name": "Interface a DAC with 8051 microcontroller and generate a ramp output",
+      "url": "https://esd-iitr.vlabs.ac.in/exp/dac-interface-8051/",
+      "extractedTitle": "Digital-to-Analog Converter",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:13.440Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__9",
+      "name": "Interface an ADC with 8051 microcontroller and show the corresponding output in two seven segment displays",
+      "url": "https://esd-iitr.vlabs.ac.in/exp/adc-interface-8051/",
+      "extractedTitle": "Analog-to-Digital Converter",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:13.463Z"
+    },
+    {
+      "id": "ece-embedded-system-design-with-8051-and-pic-microcontrollers-new-alt__10",
+      "name": "Design an 8-bit PN sequence generator circuit based on 8051 microcontroller",
+      "url": "https://esd-iitr.vlabs.ac.in/exp/pn-sequence-generator-8051/",
+      "extractedTitle": "8-bit PN Sequence Generator",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:13.710Z"
+    }
+  ]
+}

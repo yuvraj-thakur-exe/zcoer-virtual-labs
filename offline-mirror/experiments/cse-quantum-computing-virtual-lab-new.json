@@ -1,0 +1,71 @@
+{
+  "labId": "cse-quantum-computing-virtual-lab-new",
+  "name": "Quantum Computing Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__1",
+      "name": "Expectation Value Calculation in Quantum Systems",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/expectation-value-calculation/",
+      "extractedTitle": "Expectation value calculation",
+      "summary": "To calculate the expectation value of a quantum observable for a given qubit state.",
+      "downloadedAt": "2026-12-12T07:26:17.331Z"
+    },
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__2",
+      "name": "Factorization Using Shor’s Algorithm",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/factorization-shors-algorithm/",
+      "extractedTitle": "Factorization Using Shor’s Algorithm",
+      "summary": "Factorization Using Shor’s Algorithm To demonstrate integer factorization using a quantum algorithm.",
+      "downloadedAt": "2026-12-12T07:26:17.331Z"
+    },
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__3",
+      "name": "Variational Quantum Eigensolver (VQE) Optimization",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/variational-quantum-eigensolver-vqe/",
+      "extractedTitle": "Variational Quantum Eigen solver",
+      "summary": "Variational Quantum Eigen solver To demonstrate quantum job scheduling optimization by encoding task constraints into a Hamiltonian and using the Variational Quantum Eigensolver (VQE) to find the optimal schedule with minimum energy.",
+      "downloadedAt": "2026-12-12T07:26:17.615Z"
+    },
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__4",
+      "name": "Quantum Measurement and Result Interpretation",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/quantum-measurement-result/",
+      "extractedTitle": "Quantum Measurement and Result Interpretation",
+      "summary": "Quantum Measurement and Result Interpretation To understand quantum measurement postulates and simulate output analysis",
+      "downloadedAt": "2026-12-12T07:26:17.366Z"
+    },
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__5",
+      "name": "Quantum Linear Algebra – Matrix and Vector Operations",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/quantum-linear-algebra-matrix/",
+      "extractedTitle": "Quantum Linear Algebra – Matrix and Vector Operations",
+      "summary": "Quantum Linear Algebra – Matrix and Vector Operations To simulate basic linear algebra operations (addition, multiplication, tensor product) in quantum computing",
+      "downloadedAt": "2026-12-12T07:26:18.133Z"
+    },
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__6",
+      "name": "Applied Linear Algebra – Quantum Gates in Action",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/applied-linear-algebra-quantum/",
+      "extractedTitle": "Applied Linear Algebra – Quantum Gates in Action",
+      "summary": "Applied Linear Algebra – Quantum Gates in Action To apply linear algebra concepts to real quantum gates and circuits",
+      "downloadedAt": "2026-12-12T07:26:17.367Z"
+    },
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__7",
+      "name": "Quantum Kernel Alignment in Machine Learning",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/quantum-kernel-alignment-ml/",
+      "extractedTitle": "Quantum Kernel Alignment in Machine Learning",
+      "summary": "Quantum Kernel Alignment in Machine Learning To visualize how quantum kernels can transform data into higher-dimensional spaces.",
+      "downloadedAt": "2026-12-12T07:26:17.354Z"
+    },
+    {
+      "id": "cse-quantum-computing-virtual-lab-new__8",
+      "name": "Quantum Support Vector Machines (QSVM)",
+      "url": "https://qc-amrt.vlabs.ac.in/exp/quantum-support-vector-machines/",
+      "extractedTitle": "Quantum Support Vector Machines (QSVM)",
+      "summary": "Quantum Support Vector Machines (QSVM) To perform binary classification using QSVM.",
+      "downloadedAt": "2026-12-12T07:26:17.344Z"
+    }
+  ]
+}

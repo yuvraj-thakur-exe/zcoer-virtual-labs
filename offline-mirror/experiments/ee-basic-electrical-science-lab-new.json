@@ -1,0 +1,87 @@
+{
+  "labId": "ee-basic-electrical-science-lab-new",
+  "name": "Basic Electrical Science Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ee-basic-electrical-science-lab-new__1",
+      "name": "Familiarization with the Electrical Equipments",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/electrical-equipments/",
+      "extractedTitle": "Familiarization with the Electrical Equipments.",
+      "summary": "Familiarization with the Electrical Equipments. To get familiarized with the electrical instruments. Objectives:- At the end of this experiment, students should be able to learn. 1.Identify measuring instruments, electrical equipments and their electrical symbols. 2.To get to know about the equipments used in this lab. 3.Understand the fundamental functions of each electrical instruments.",
+      "downloadedAt": "2026-12-12T07:26:18.076Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__2",
+      "name": "To Study and Verify the Kirchhoff Law",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/kirchhoff-law/",
+      "extractedTitle": "To study and verify the Kirchhoff's law.",
+      "summary": "To study and verify the Kirchhoff's law. To verify kirchhoff's voltage law. The aim of this experiment is to apply Kirchhoff’s rules for electrical circuits to determine the voltage in their respective branches. Analyze closed loops in a circuit to apply KVL, ensuring the sum of voltages is zero. To measure voltage in a circuit for each element. To verify Kirchoff's Voltage Law by comparing theoretically calculated values with the practical one. To understand the application of Kirchhoff’s law. To verify kirchhoff's current law. The aim of this experiment is to apply Kirchhoff’s rules for electrical circuits to determine the current in their ",
+      "downloadedAt": "2026-12-12T07:26:17.793Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__3",
+      "name": "To Study and Measure the Power Factor of an Electrical Load",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/power-factor/",
+      "extractedTitle": "To study and measurement of power factor of an electrical load.",
+      "summary": "To study and measurement of power factor of an electrical load. To understand how efficiently electrical power is converted into useful work output. In an electric power system, a load with a low power factor draws more current than a load with a high power factor for the same amount of useful power transferred.",
+      "downloadedAt": "2026-12-12T07:26:18.085Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__4",
+      "name": "To Study and Verify the Network Theorem",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/network-theorem/",
+      "extractedTitle": "To Study and verify the network theorem",
+      "summary": "To Study and verify the network theorem 1. SUPERPOSITION THEOREM The Aim of this experiment is to verify Superposition Theorem. Learning Objectives:- The Superposition Theorem is very useful for finding the voltages and currents in a circuit with two or more sources of supply. At the end of this experiment, students should be able to learn: To measure current by considering one source present at a time in a circuit. Compare the theoretical and practical values of current for verifying the superposition theorem. 2. NORTON'S THEOREM The Aim of this experiment is to verify Norton Theorem. Learning Objectives:- Norton’s Theorem is a useful tool t",
+      "downloadedAt": "2026-12-12T07:26:18.083Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__5",
+      "name": "To Study and Measure the Power Consumed by Three Phase Resistive Load by Two Wattmeter Method",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/two-wattmeter-method/",
+      "extractedTitle": "Power consumed by three phase resistive load by two wattmeter method.",
+      "summary": "Power consumed by three phase resistive load by two wattmeter method. To study and measure the power consume by three phase resistive load by two wattmeter method.",
+      "downloadedAt": "2026-12-12T07:26:17.810Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__6",
+      "name": "To Study and Measure the Voltage, Current, Power, and Power Factor in Series RLC Circuit",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/series-rlc-circuit/",
+      "extractedTitle": "To study and measure the voltage, current, power and power factor in series RLC circuit.",
+      "summary": "To study and measure the voltage, current, power and power factor in series RLC circuit.",
+      "downloadedAt": "2026-12-12T07:26:18.568Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__7",
+      "name": "To Study and Measure the Voltage, Current, Power, and Power Factor in Parallel RLC Circuit",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/parallel-rlc-circuit/",
+      "extractedTitle": "To Study and measure the Voltage, Current, Power and Power factor in Parallel RLC circuit.",
+      "summary": "To Study and measure the Voltage, Current, Power and Power factor in Parallel RLC circuit. To study and measure the voltage, current, power and power factor in parallel RLC circuit.",
+      "downloadedAt": "2026-12-12T07:26:18.323Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__8",
+      "name": "To Study the Efficiency of Single Phase Transformer by Load Test",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/single-phase-transformer/",
+      "extractedTitle": "To Study the efficiency of single phase transformer by load test.",
+      "summary": "To Study the efficiency of single phase transformer by load test.",
+      "downloadedAt": "2026-12-12T07:26:17.794Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__9",
+      "name": "To Study the Torque-Speed Characteristics of Three Phase Induction Motor",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/three-phase-induction-motor/",
+      "extractedTitle": "To study the torque speed characterstics of three phase induction motor.",
+      "summary": "To study the torque speed characterstics of three phase induction motor. To study the torque speed characteristics of a three phase induction motor.",
+      "downloadedAt": "2026-12-12T07:26:17.845Z"
+    },
+    {
+      "id": "ee-basic-electrical-science-lab-new__10",
+      "name": "To Determine the Resonance Frequency in a Series RLC Circuit",
+      "url": "https://bes-iitr.vlabs.ac.in/exp/resonance-series-rlc/",
+      "extractedTitle": "To Determine the Resonance Frequency in a series RLC circuit.",
+      "summary": "To Determine the Resonance Frequency in a series RLC circuit.",
+      "downloadedAt": "2026-12-12T07:26:17.844Z"
+    }
+  ]
+}

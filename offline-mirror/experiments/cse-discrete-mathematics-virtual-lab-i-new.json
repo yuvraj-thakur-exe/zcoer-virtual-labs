@@ -1,0 +1,63 @@
+{
+  "labId": "cse-discrete-mathematics-virtual-lab-i-new",
+  "name": "Discrete Mathematics Virtual Lab I (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-i-new__1",
+      "name": "Partial Order and Hasse Diagram",
+      "url": "https://dm1-iiith.vlabs.ac.in/exp/hasse-diagram/",
+      "extractedTitle": "Partial Order and Hasse Diagram",
+      "summary": "To understand definitions of partially ordered relation. To be familiar with commonly occuring partial orders. To understand the Hasse Diagram for a parial order.",
+      "downloadedAt": "2026-12-12T07:26:16.507Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-i-new__2",
+      "name": "Equivalence Relation",
+      "url": "https://dm1-iiith.vlabs.ac.in/exp/equivalence-relation/",
+      "extractedTitle": "Equivalence Relation",
+      "summary": "To understand definitions & properties of equivalence relations and equivalence classes. To make student recognize equivalence relation To understand the equivalence relation involved by viewing a string representation of a necklace with black and white beads. x",
+      "downloadedAt": "2026-12-12T07:26:16.494Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-i-new__3",
+      "name": "Diagonalization",
+      "url": "https://dm1-iiith.vlabs.ac.in/exp/diagonalization/",
+      "extractedTitle": "Diagonalization",
+      "summary": "Learn what it means for a set to be countable or uncountable. See how to use diagonalization to show that some sets (like real numbers or infinite binary strings) cannot be listed or matched one-to-one with natural numbers. Practice constructing a diagonal string that is guaranteed to be different from every string in a given list.",
+      "downloadedAt": "2026-12-12T07:26:18.037Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-i-new__4",
+      "name": "Binomial Coefficients, Pascal’s Triangle",
+      "url": "https://dm1-iiith.vlabs.ac.in/exp/pascals-triangle/",
+      "extractedTitle": "Binomial coefficients and Pascal's triangle",
+      "summary": "Binomial coefficients and Pascal's triangle Understand Pascal's Triangle : Learn how this mathematical marvel is constructed and discover the patterns within it Master Binomial Coefficients : Grasp the concept of C(n,k) - the number of ways to choose k items from n items Apply the Binomial Formula : Use the mathematical formula C(n,k) = n! / (k! × (n-k)!) to calculate coefficients Recognize Pascal's Property : Understand how each number in Pascal's Triangle is the sum of the two numbers above it: C(n,k) = C(n-1,k-1) + C(n-1,k) Connect Theory to Practice : Bridge the gap between mathematical concepts and real-world applications through interac",
+      "downloadedAt": "2026-12-12T07:26:16.267Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-i-new__5",
+      "name": "Propositional Logic: Syntax and Inference",
+      "url": "https://dm1-iiith.vlabs.ac.in/exp/syntax-inference/",
+      "extractedTitle": "Propositional Logic: Syntax and Inference",
+      "summary": "Propositional Logic: Syntax and Inference Formally introduce compound propositions : Learn how atomic propositions combine using logical connectives (∧, ∨, →, ↔, ¬) to form complex logical statements Study logical inferences : Understand how conclusions can be systematically derived from given premises using formal reasoning methods Master axioms and derivations : Familiarize students with the foundational concepts of formal logic systems and step-by-step proof construction Apply inference rules : Learn and practice essential inference rules such as Modus Ponens , Modus Tollens , and Hypothetical Syllogism in practical problem-solving scenari",
+      "downloadedAt": "2026-12-12T07:26:16.505Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-i-new__6",
+      "name": "Propositional Logic: Semantics and Satisfiability",
+      "url": "https://dm1-iiith.vlabs.ac.in/exp/semantics-satisfiability/",
+      "extractedTitle": "Propositional Logic: Semantics & Satisfiablity",
+      "summary": "Propositional Logic: Semantics & Satisfiablity Understanding Truth Table Construction and Evaluation : To enable students to systematically construct and evaluate truth tables for propositional logic formulas using fundamental operators (∧, ∨, ¬, →). Mastering Satisfiability Analysis : To teach students how to classify formulas as satisfiable, unsatisfiable, valid, or contingent through truth table analysis. Developing Logical Reasoning Skills : To strengthen analytical thinking through progressive challenges from simple two-variable to complex four-variable formulas. Applying Semantic Analysis in Discrete Mathematics : To demonstrate practic",
+      "downloadedAt": "2026-12-12T07:26:16.255Z"
+    },
+    {
+      "id": "cse-discrete-mathematics-virtual-lab-i-new__7",
+      "name": "Recursion",
+      "url": "https://dm1-iiith.vlabs.ac.in/exp/recursion/",
+      "extractedTitle": "Recursion",
+      "summary": "Understand the fundamental concept of recursion and how functions can elegantly solve problems by calling themselves. Dive into commonly occurring recursion challenges that appear in programming and mathematics. Experience hands-on problem-solving with the ancient puzzle, Tower of Hanoi, that showcases recursive strategy in action.",
+      "downloadedAt": "2026-12-12T07:26:16.268Z"
+    }
+  ]
+}

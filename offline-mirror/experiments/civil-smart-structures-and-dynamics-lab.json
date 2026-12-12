@@ -1,0 +1,95 @@
+{
+  "labId": "civil-smart-structures-and-dynamics-lab",
+  "name": "Smart Structures and Dynamics Lab",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__1",
+      "name": "Vibration Characteristics of Aluminum Cantilever Beam Using Piezoelectric Sensors",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/piezoelectric-sensors/",
+      "extractedTitle": "Vibration Characteristics of Aluminium Cantilever Beam Using Piezoelectric Sensor",
+      "summary": "Vibration Characteristics of Aluminium Cantilever Beam Using Piezoelectric Sensor",
+      "downloadedAt": "2026-12-12T07:26:25.823Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__2",
+      "name": "Identification of High Frequency Axial Modes of Beam in 'Free-Free' Condition Using Electro-Mechanical Impedance (EMI) Technique",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/electro-mechanical-impedance/",
+      "extractedTitle": "Identification of High Frequency Axial Modes of Beam in “Free-Free” Condition Using Electro-Mechanical Impedance (EMI) T",
+      "summary": "Identification of High Frequency Axial Modes of Beam in “Free-Free” Condition Using Electro-Mechanical Impedance (EMI) Technique",
+      "downloadedAt": "2026-12-12T07:26:26.559Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__3",
+      "name": "Forced Excitation of Steel Beam Using Portable Shaker",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/portable-shaker/",
+      "extractedTitle": "Forced Excitation of Steel Beam Using Portable Shaker",
+      "summary": "Forced Excitation of Steel Beam Using Portable Shaker",
+      "downloadedAt": "2026-12-12T07:26:26.082Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__4",
+      "name": "Photogrammetry for Displacement Measurement",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/photogrammetry/",
+      "extractedTitle": "Photogrammetry for Displacement Measurement",
+      "summary": "Photogrammetry for Displacement Measurement",
+      "downloadedAt": "2026-12-12T07:26:26.082Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__5",
+      "name": "Modes of Vibrations of Simply Supported Beam Under Flexure",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-beam/",
+      "extractedTitle": "Modes of Vibration of Simply Supported Beam Under Flexure",
+      "summary": "Modes of Vibration of Simply Supported Beam Under Flexure",
+      "downloadedAt": "2026-12-12T07:26:25.843Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__6",
+      "name": "Modes of Vibration of Simply Supported Plate",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-plate/",
+      "extractedTitle": "Modes of Vibration of Simply Supported Square Plate",
+      "summary": "Modes of Vibration of Simply Supported Square Plate",
+      "downloadedAt": "2026-12-12T07:26:25.844Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__7",
+      "name": "Damage Detection and Qualitative Quantification Using Electro-Mechanical Impedence (EMI) Technique",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/damage-detection/",
+      "extractedTitle": "Damage Detection and Qualitative Severity Estimation Using EMI Technique",
+      "summary": "Damage Detection and Qualitative Severity Estimation Using EMI Technique",
+      "downloadedAt": "2026-12-12T07:26:25.864Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__8",
+      "name": "Dynamics of Bandra Worli Sea Link Bridge",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/sea-link-brigde/",
+      "extractedTitle": "Dynamics of Bandra Worli Sea Link Bridge",
+      "summary": "Dynamics of Bandra Worli Sea Link Bridge",
+      "downloadedAt": "2026-12-12T07:26:25.865Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__9",
+      "name": "Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/thin-surface-bonded/",
+      "extractedTitle": "Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches",
+      "summary": "Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches",
+      "downloadedAt": "2026-12-12T07:26:25.887Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__10",
+      "name": "Shear Lag Effect in Electro-Mechanical Impedance (EMI) Technique",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/electro-mechanical-admittance/",
+      "extractedTitle": "Shear Lag Effect in Electro-Mechanical Impedance (EMI) Technique",
+      "summary": "Shear Lag Effect in Electro-Mechanical Impedance (EMI) Technique",
+      "downloadedAt": "2026-12-12T07:26:25.886Z"
+    },
+    {
+      "id": "civil-smart-structures-and-dynamics-lab__11",
+      "name": "Rebar Corrosion Detection and Assessment Using Electro-Mechanical Impedance (EMI) Technique",
+      "url": "https://vssd-iitd.vlabs.ac.in/exp/corrosion-rate/",
+      "extractedTitle": "Corrosion Assessment in Rebars of RC Structures Using PZT Patches",
+      "summary": "Corrosion Assessment in Rebars of RC Structures Using PZT Patches",
+      "downloadedAt": "2026-12-12T07:26:25.914Z"
+    }
+  ]
+}

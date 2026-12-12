@@ -1,0 +1,71 @@
+{
+  "labId": "me-machine-dynamics-mechanical-vibration-lab",
+  "name": "Machine Dynamics & Mechanical Vibration Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__1",
+      "name": "Free vibration of cantilever beam",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-cantilever-beam-nitk/",
+      "extractedTitle": "Free vibration of cantilever beam",
+      "summary": "Free vibration of cantilever beam The purpose of the experiment is to determine the logarithmic decrement, damping ratio, damping frequency and natural frequency of a cantilever beam under free vibration",
+      "downloadedAt": "2026-12-12T07:26:22.420Z"
+    },
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__2",
+      "name": "Free vibration of simply supported beam",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-simply-supported-beam-nitk/",
+      "extractedTitle": "Free vibration of simply supported beam",
+      "summary": "Free vibration of simply supported beam The purpose of the experiment is to determine the logarithmic decrement, damping ratio, damping frequency and natural frequency of a simply supported beam under free vibration",
+      "downloadedAt": "2026-12-12T07:26:22.712Z"
+    },
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__3",
+      "name": "Free vibration of fixed beam",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-fixed-beam-nitk/",
+      "extractedTitle": "Free vibration of fixed beam",
+      "summary": "The purpose of the experiment is to determine the logarithmic decrement, damping ratio, damping frequency and natural frequency of a fixed beam under free vibration",
+      "downloadedAt": "2026-12-12T07:26:22.725Z"
+    },
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__4",
+      "name": "Forced vibration of SDOF system",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-sdof-system-nitk/",
+      "extractedTitle": "Forced vibration of SDOF system",
+      "summary": "To observe the effect of damping in Forced Vibration of Single Degree Of Freedom system using a Harmonic Force",
+      "downloadedAt": "2026-12-12T07:26:22.441Z"
+    },
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__5",
+      "name": "Base Excitation",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-base-excitation-nitk/",
+      "extractedTitle": "Base Excitation",
+      "summary": "To observe the effect of damping in Forced Vibration of Single Degree Of Freedom due to Base Excitation",
+      "downloadedAt": "2026-12-12T07:26:22.471Z"
+    },
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__6",
+      "name": "Rotating Unbalance",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-rotating-unbalance-nitk/",
+      "extractedTitle": "Rotating Unbalance",
+      "summary": "To observe the effect of damping in forced vibration of single degree of freedom due to rotating of unbalanced force",
+      "downloadedAt": "2026-12-12T07:26:22.750Z"
+    },
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__7",
+      "name": "2DOF Forced vibration",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-forced-vibration-nitk/",
+      "extractedTitle": "2DOF Forced vibration",
+      "summary": "To understand the application of force excitation on the Two DOF spring mass system and observe its characteristics by varying its different parameters",
+      "downloadedAt": "2026-12-12T07:26:22.453Z"
+    },
+    {
+      "id": "me-machine-dynamics-mechanical-vibration-lab__8",
+      "name": "Dynamic Vibration Absorber",
+      "url": "https://mdmv-nitk.vlabs.ac.in/exp/exp-dynamic-vibration-absorber-nitk/",
+      "extractedTitle": "Dynamic Vibration Absorber",
+      "summary": "To understand the dynamic vibration absorber system as simplified single degree of freedom system and study its characteristics for different excitation frequency and amplitude and masses",
+      "downloadedAt": "2026-12-12T07:26:22.492Z"
+    }
+  ]
+}

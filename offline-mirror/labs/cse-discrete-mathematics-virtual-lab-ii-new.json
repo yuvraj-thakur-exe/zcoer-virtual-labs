@@ -1,0 +1,11 @@
+{
+  "labId": "cse-discrete-mathematics-virtual-lab-ii-new",
+  "name": "Discrete Mathematics Virtual Lab II (New)",
+  "disciplineId": "cse",
+  "disciplineName": "Computer Science & Engineering",
+  "pic": "IIIT Hyderabad",
+  "labUrl": "https://dm2-iiith.vlabs.ac.in/",
+  "introduction": "Discrete Mathematics - II transitions from foundational concepts to applied discrete mathematics, emphasizing graph theory, algebraic structures, algorithmic techniques, and probabilistic reasoning. Students engage with problems that directly mirror real-world computational challenges: network design, resource allocation, efficient multiplication, cryptographic systems, and decision-making under uncertainty. Through hands-on experiments, this part demonstrates how abstract mathematical structures translate into practical algorithms and applications. The topics bridge pure mathematics and computer science, showcasing how graph algorithms optimize networks, how algebraic structures enable cryptography, and how probabilistic reasoning informs artificial intelligence and data analysis.",
+  "objective": "Analyze Graph Structures: Explore cycles, colorings, planarity, and minimum spanning trees to solve network optimization problems, understand computational complexity, and apply graph algorithms to real-world scenarios. Design Efficient Algorithms: Study Karatsuba’s multiplication algorithm to understand divide-and-conquer strategies and analyze how clever algorithmic design reduces computational complexity. Apply Algebraic Structures: Investigate permutation groups and modular arithmetic to build foundations for cryptography, error correction, and understanding symmetry in computational problems. Reason with Uncertainty: Master conditional probability and Bayes’ theorem to make informed decisions in probabilistic settings, essential for machine learning, artificial intelligence, and data-driven applications. Connect Theory to Practice: Synthesize mathematical concepts across topics to recognize patterns, develop algorithmic intuition,",
+  "downloadedAt": "2026-12-12T07:25:56.124Z"
+}

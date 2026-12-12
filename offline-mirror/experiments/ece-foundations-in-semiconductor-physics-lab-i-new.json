@@ -1,0 +1,71 @@
+{
+  "labId": "ece-foundations-in-semiconductor-physics-lab-i-new",
+  "name": "Foundations in Semiconductor Physics Lab I (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__1",
+      "name": "Schrodinger Wave Equation",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/schrodinger-wave-equation/",
+      "extractedTitle": "Schrodinger Wave Equation and Solution",
+      "summary": "Schrodinger Wave Equation and Solution This lab introduces the Schordinger wave equation (SWE) and solution of SWE for special cases of free space, infinite potential well and finite potential well",
+      "downloadedAt": "2026-12-12T07:26:13.522Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__2",
+      "name": "Carrier Mobility",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/carrier-mobility/",
+      "extractedTitle": "Carrier Transport",
+      "summary": "Carrier motion under non-equilibrium conditions in the semiconductor is determined by carrier concentration gradient as well as applied electric field. Current flow in semiconductor is a function of material property (carrier concentration, mobility, diffusivity) as well as externally applied voltage/electric field and carrier concentration gradient. This set of virtual labs will help the student learn- how current is affected if any of the input or external parameters is changed. Students will learn about the carrier drift and diffusion current in semiconductor including small minority carrier injection.",
+      "downloadedAt": "2026-12-12T07:26:13.770Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__3",
+      "name": "PN Junction Diode",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/pn-junction-diode/",
+      "extractedTitle": "PN Junction Diode",
+      "summary": "This experiment aims to understand and visualize the fundamental mechanisms of carrier transport in a PN junction semiconductor device under different biasing conditions. Specifically, the objectives are: To demonstrate the two primary carrier transport mechanisms in a PN junction: Diffusion current due to concentration gradient Drift current due to electric field To understand how these mechanisms interact under: Zero bias (equilibrium) condition To visualize and comprehend: The movement of majority and minority carriers The formation and modulation of the depletion region The effect of applied voltage on carrier flow The relationship betwee",
+      "downloadedAt": "2026-12-12T07:26:14.031Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__4",
+      "name": "Non-Uniform Doping in Semiconductor",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/non-uniform-doping-semiconductor/",
+      "extractedTitle": "Non Uniform Doping Of Semiconductor",
+      "summary": "Non Uniform Doping Of Semiconductor In this section we will understand that in semiconductors when the doping varies with position (i.e. non-uniformly doped semiconductor), internal electric fields and internal electrostatic potentials arise after initial drift and diffusion currents.",
+      "downloadedAt": "2026-12-12T07:26:13.535Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__5",
+      "name": "Density of States & Fermi Level",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/density-of-states-fermi-level/",
+      "extractedTitle": "Density of States",
+      "summary": "The objective is to simulate the output for DOS and Fermi Level vs Energy for a given system (known semiconductor Si or Ge). The concept of DOS and Fermi Energy Level are usually explained theoretically to the students, leaving them with somewhat unappreciative of the concept and its importance. Using the virtual lab experiment on this topic, we hope to make this concept more comprehensible as well easy to understand how various parameters affect the DOS and Fermi level.",
+      "downloadedAt": "2026-12-12T07:26:13.535Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__6",
+      "name": "Carrier Density in Semiconductors",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/carrier-density-semiconductors/",
+      "extractedTitle": "Carrier Density",
+      "summary": "To understand and visualize equilibrium carrier concentration in semiconductors, and explore how it is affected by various factors such as doping, temperature, and material properties. This experiment will also introduce related concepts like Fermi level, effective density of states, extrinsic semiconductors, degenerate semiconductors, and ionization.",
+      "downloadedAt": "2026-12-12T07:26:13.559Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__7",
+      "name": "Group Velocity, Momentum, Effective Mass & Bandgap Energy",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/group-velocity-momentum-effective-mass-bandgap/",
+      "extractedTitle": "Carrier Dynamics in Energy Wavevector Space",
+      "summary": "Carrier Dynamics in Energy Wavevector Space To visualize and analyze the energy–wavevector (E–k) relationship in semiconductors by calculating group velocity, momentum, and effective mass, and to explore variations in bandgap energy across different materials to understand charge carrier dynamics.",
+      "downloadedAt": "2026-12-12T07:26:13.545Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-i-new__8",
+      "name": "Temperature Dependence of Carrier Concentration & Fermi Level Position",
+      "url": "https://fsp1-iiith.vlabs.ac.in/exp/temperature-dependence-carrier-fermi-level/",
+      "extractedTitle": "Carrier Concentration and Energy Level Concepts in Semiconductors",
+      "summary": "Carrier Concentration and Energy Level Concepts in Semiconductors To understand how carrier concentration, Fermi energy levels, and equilibrium relationships in semiconductors vary with temperature, doping concentration, and intrinsic material properties, and to analyze their impact on semiconductor device behavior using theoretical models and energy band concepts.",
+      "downloadedAt": "2026-12-12T07:26:13.558Z"
+    }
+  ]
+}

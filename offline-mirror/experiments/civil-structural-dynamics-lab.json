@@ -1,0 +1,87 @@
+{
+  "labId": "civil-structural-dynamics-lab",
+  "name": "Structural Dynamics Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "civil-structural-dynamics-lab__1",
+      "name": "Simple Harmonic Oscillator",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/simple-harmonic-oscillator/",
+      "extractedTitle": "Simple Harmonic Oscillator",
+      "summary": "In this module, basic concepts of simple oscillator are explained. Initially, an example of simple pendulum is taken and the basic terminology i.e., what is initial displacement, initial velocity,natural frequency and time period are explained. Each of these terms is illustrated by giving an example, where user can enter his value and observe the behavior of structure for his input. Simple harmonic oscillator consists of a mass (m) hanging from a string of length (l), fixed at a pivot point P. When the mass is displaced from its mean position by giving some initial displacement (angle), oscillator starts swinging back and forth with periodic ",
+      "downloadedAt": "2026-12-12T07:26:26.191Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__2",
+      "name": "Free Vibration of S.D.O.F System",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/free-vibration/",
+      "extractedTitle": "Free Vibration of S.D.O.F System",
+      "summary": "Free Vibration of S.D.O.F System Free vibration is a vibration in which energy is neither added to nor removed from the vibrating system. It will just keep vibrating forever at the same amplitude or a structure is said to be undergoing free vibration when it is disturbed from its static equilibrium position without any external dynamic excitation. To understand the behavior of single degree of freedom system vibrating with initial excitation (i.e, initial displacement and/or initial velocity and with or without damping).",
+      "downloadedAt": "2026-12-12T07:26:26.216Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__3",
+      "name": "Forced Vibration of S.D.O.F System",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/forced-vibration/",
+      "extractedTitle": "Forced Vibration of S.D.O.F System",
+      "summary": "Forced Vibration of S.D.O.F System Forced vibration is the one in which external energy is added to the vibrating system. The amplitude of a forced-undamped vibration would increase over time until the mechanism was destroyed. The amplitude of a forced-damped vibration will settle to some value where the energy loss per cycle is exactly balanced by the energy gained. Examples of this type of vibration include a structure subjected to vibrating machines, vibration of a building during an earthquake or under the action of wind, etc. To understand the behavior of the single degree of freedom system when time varying force i.e ground motion is ap",
+      "downloadedAt": "2026-12-12T07:26:26.227Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__4",
+      "name": "Impulse Response of S.D.O.F System",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/impulse-response/",
+      "extractedTitle": "Impulse Response of S.D.O.F system",
+      "summary": "Impulse Response of S.D.O.F system In many practical situations the dynamic excitation is neither harmonic nor periodic. The dynamic response of single degree of freedom systems to excitations varying arbitrary with time like Step force, Ramp or Linearly increasing force, Step force with finite rise time, Rectangular force and Half Sine pulse force. When a force is applied to a rigid body it changes the momentum of that body. To determine the response of single degree of freedom system to arbitrary, step and pulse excitations.",
+      "downloadedAt": "2026-12-12T07:26:26.215Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__5",
+      "name": "Concept of Response Spectrum",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/response-spectrum/",
+      "extractedTitle": "Concept of Response Spectrum",
+      "summary": "Response spectrum is one of the useful tools of earthquake engineering for analyzing the performance of structures especially in earthquakes, since many systems behave as single degree of freedom systems. Thus, if you can find out the natural frequency of the structure, then the peak response of the building can be estimated by reading the value from the ground response spectrum for the appropriate frequency. In most building codes in seismic regions, this value forms the basis for calculating the forces that a structure must be designed to resist (seismic analysis). A response spectrum is a plot of the maximum response amplitude (displacemen",
+      "downloadedAt": "2026-12-12T07:26:26.237Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__6",
+      "name": "Vibration of M.D.O.F System",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/vibration-of-mdof/",
+      "extractedTitle": "Vibration of M.D.O.F system",
+      "summary": "All the real structures are actually infinite degree of freedom systems. However, for the purpose of studying their dynamic behaviour we can idealize them into single or multi degree of freedom systems. If mass of the structure can be lumped at different locations in the structure then the dynamic behaviour consists of same number of modes of vibration. Such structure is called a multi degree of freedom system. Typically in a multi-storey building, masses of different elements can be lumped at centre of mass at each slab level. To find out natural frequencies and natural mode shapes of multidegree of freedom system. To find out response of ea",
+      "downloadedAt": "2026-12-12T07:26:26.237Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__7",
+      "name": "Behaviour of Rigid Blocks",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/behaviour-rigid-blocks/",
+      "extractedTitle": "Behaviour of Rigid Blocks",
+      "summary": "Shake table is an experimental set-up where buildings can be vibrated using real ground motion to test the resistance of structures and to demonstrate the sensitivity of structures of different heights to the frequency of the ground motion. To understand the behavior of rigid blocks (or furniture) to given amplitude and frequency of ground motion. Shake table is an experimental set-up where buildings can be vibrated using real ground motion to test the resistance of structures and to demonstrate the sensitivity of structures of different heights to the frequency of the ground motion.",
+      "downloadedAt": "2026-12-12T07:26:26.249Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__8",
+      "name": "Torsional Response of Building",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/torsional-respons/",
+      "extractedTitle": "Torsional Response of Building",
+      "summary": "Torsional responses of building structures could be induced by structural eccentricities and by varying multiple ground excitations. Generally torsion occurs in structures which are unsymmetrical . To find out the responses of 3 DOF's (2 translations and 1 rotation) of a single storey structure especially torsional response along with translations.",
+      "downloadedAt": "2026-12-12T07:26:26.263Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__9",
+      "name": "Continuous Systems",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/continuous-systems/",
+      "extractedTitle": "Continuous Systems",
+      "summary": "Some special type of structures like cooling towers, bunkers and silos are considered as continuous systems. These type of structures have importance in their functionality. Some of the continuous systems may have different type of profiles like rectangular, trapezoidal, hyperboloid etc. Their response due to dynamic loading varies for different profiles. To know the response of structure for different profiles and for different behavior (shear(fixed), bending, shear(hinge)) of the structure.",
+      "downloadedAt": "2026-12-12T07:26:26.261Z"
+    },
+    {
+      "id": "civil-structural-dynamics-lab__10",
+      "name": "Vibration Control",
+      "url": "https://sd-iiith.vlabs.ac.in/exp/vibration-control/",
+      "extractedTitle": "Vibration Control",
+      "summary": "Vibration control is a set of technical means aimed to mitigate seismic impacts in building and non-building structures. All seismic vibration control devices may be classified as passive and active where: Passive control device (TMD, Base Isolator) imparts forces that are developed directly as a result of motion of structure (i.e., no actuator involved). Active control devices incorporate real-time recoding instrumentation on the ground integrated with earthquake input processing equipment and actuators within the structure.",
+      "downloadedAt": "2026-12-12T07:26:26.260Z"
+    }
+  ]
+}

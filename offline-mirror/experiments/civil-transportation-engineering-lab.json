@@ -1,0 +1,71 @@
+{
+  "labId": "civil-transportation-engineering-lab",
+  "name": "Transportation Engineering Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-transportation-engineering-lab__1",
+      "name": "Crushing Value of Aggregate",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/crushing-value/",
+      "extractedTitle": "Crushing Value of Aggregate",
+      "summary": "To assess the strength of coarse aggregates used in the pavement components under gradually applied load and to determine the aggregates crushing value of the given sample of aggregates.",
+      "downloadedAt": "2026-12-12T07:26:26.702Z"
+    },
+    {
+      "id": "civil-transportation-engineering-lab__2",
+      "name": "Impact Test on Aggregate",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/impact-test/",
+      "extractedTitle": "Impact Test on Aggregate",
+      "summary": "To evaluate the toughness of aggregates to break down under application of impact and to determine aggregate impact value of the given sample of aggregate.",
+      "downloadedAt": "2026-12-12T07:26:26.454Z"
+    },
+    {
+      "id": "civil-transportation-engineering-lab__3",
+      "name": "Los Angeles Abrasion Test on Aggregate",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/los-angeles-abrasion/",
+      "extractedTitle": "Los Angeles Abrasion Test on Aggregate",
+      "summary": "Los Angeles Abrasion Test on Aggregate To determine the abrasion value of coarse aggregate by using Los - Angeles testing machine with an abrasive charge.",
+      "downloadedAt": "2026-12-12T07:26:26.472Z"
+    },
+    {
+      "id": "civil-transportation-engineering-lab__4",
+      "name": "Ductility Test on Bitumen",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/ductility-test/",
+      "extractedTitle": "Ductility Test on Bitumen",
+      "summary": "To determine the ductility value of asphaltic bitumen.",
+      "downloadedAt": "2026-12-12T07:26:26.714Z"
+    },
+    {
+      "id": "civil-transportation-engineering-lab__5",
+      "name": "Softening Point Test on Bitumen",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/softening-point-test/",
+      "extractedTitle": "Softening Point of Bitumen",
+      "summary": "To determine the softening point of the given sample of bitumen.",
+      "downloadedAt": "2026-12-12T07:26:26.470Z"
+    },
+    {
+      "id": "civil-transportation-engineering-lab__6",
+      "name": "Penetration Test on Bitumen",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/penetration-test/",
+      "extractedTitle": "Penetration Test on Bitumen",
+      "summary": "To determine consistency of bitumen or the grade of the bitumen by penetration test.",
+      "downloadedAt": "2026-12-12T07:26:26.515Z"
+    },
+    {
+      "id": "civil-transportation-engineering-lab__7",
+      "name": "Specific Gravity Test on Bitumen",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/specific-gravity-test/",
+      "extractedTitle": "Specific Gravity Test on Bitumen",
+      "summary": "Specific Gravity Test on Bitumen To determine the specific gravity of the given sample of bitumen.",
+      "downloadedAt": "2026-12-12T07:26:26.493Z"
+    },
+    {
+      "id": "civil-transportation-engineering-lab__8",
+      "name": "California Bearing Ratio Test on Soil",
+      "url": "https://ts-nitk.vlabs.ac.in/exp/california-bearing-ratio-test/",
+      "extractedTitle": "California Bearing Ratio Test on Soil",
+      "summary": "California Bearing Ratio Test on Soil To determine California Bearing Ratio value of soil by conducting load penetration test.",
+      "downloadedAt": "2026-12-12T07:26:26.494Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "me-mechanics-of-machines-lab-2",
+  "name": "Mechanics of Machines Lab 2",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "me-mechanics-of-machines-lab-2__1",
+      "name": "Hart Straight Line Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/hart-straight-line/",
+      "extractedTitle": "Hart Straight Line Mechanism",
+      "summary": "Perform the simulation on the Hart straight line mechanism and understand its motion, in the simulation change the parameters under the variable section and find out the changes in location and length of the straight line motion.",
+      "downloadedAt": "2026-12-12T07:26:22.886Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__2",
+      "name": "Peaucellier Straight Line Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/peaucellier-straight-line/",
+      "extractedTitle": "Peaucellier Straight Line Mechanism",
+      "summary": "Peaucellier Straight Line Mechanism Perform the simulation experiment on Peaucellier Straight Line Mechanism, understand the motion of this mechanism. Change the parameter in simulation and find out the change in location and length of the straight line motion and also find the limit of the mechanism.",
+      "downloadedAt": "2026-12-12T07:26:22.887Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__3",
+      "name": "Elliptical Cam Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/elliptical-cam-mechanism/",
+      "extractedTitle": "Elliptical Cam Mechanism",
+      "summary": "Perform the simulation experiment on elliptical cam mechanism, thereby find out the position, velocity, acceleration and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position and speed on the position, velocity, acceleration and jerk of the follower.",
+      "downloadedAt": "2026-12-12T07:26:22.915Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__4",
+      "name": "Eccentric Cam Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/eccentric-cam-mechanism/",
+      "extractedTitle": "Eccentric Cam Mechanism",
+      "summary": "Perform the simulation experiment on eccentric cam mechanism, thereby finding out the position, velocity, acceleration, and jerk of a cam with respect to time and note down the effect change in the radius, eccentricity, angular position, and speed on the position, velocity, acceleration and jerk of the follower.",
+      "downloadedAt": "2026-12-12T07:26:22.920Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__5",
+      "name": "Klann Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/klann-mechanism/",
+      "extractedTitle": "Klann Mechanism",
+      "summary": "Perform the experiment on the klann mechanism and understand the simple one degree freedom walking mechanism and find out the applications of coupled four bar mechanisms.",
+      "downloadedAt": "2026-12-12T07:26:22.904Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__6",
+      "name": "Jansen Linkage Model",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/jansen-linkage-model/",
+      "extractedTitle": "Jansen Linkage Model",
+      "summary": "Visualize a given jansen walking mechanism and identify the four bar mechanism present in it.",
+      "downloadedAt": "2026-12-12T07:26:22.905Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__7",
+      "name": "Chebyshev's Straight Line Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/tchebichev-straight-line/",
+      "extractedTitle": "Chebyshev's Straight line Mechanism",
+      "summary": "Chebyshev's Straight line Mechanism Complete the experiment on Techbichev straight line mechanism and find out the position of the links using angles, thereby understanding the application of four bar mechanisms in the walking mechanism.",
+      "downloadedAt": "2026-12-12T07:26:22.964Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__8",
+      "name": "Whitworth Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/whitworth-mechanism/",
+      "extractedTitle": "Whitworth Mechanism",
+      "summary": "Complete the simulation experiments on whitworth mechanism, thereby perform the kinematic analysis of the same and find out the position, velocity and acceleration analysis.",
+      "downloadedAt": "2026-12-12T07:26:22.920Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__9",
+      "name": "Crank and Slotted Mechanism",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/crank-slotted-mechanism/",
+      "extractedTitle": "Crank and Slotted Mechanism",
+      "summary": "To complete the experiment on kinematics of crank and slotted mechanism thereby to find out the position, velocity and acceleration analysis.",
+      "downloadedAt": "2026-12-12T07:26:22.921Z"
+    },
+    {
+      "id": "me-mechanics-of-machines-lab-2__10",
+      "name": "Universal Joint",
+      "url": "https://mm2-nitk.vlabs.ac.in/exp/universal-joint/",
+      "extractedTitle": "Universal Joint",
+      "summary": "To complete the simulation experiment on balancing multiple masses in a single plane by giving the input in driving yoke and to find the relative motion between the input and output shaft and find the variation angle output and input shaft of the universal joint.",
+      "downloadedAt": "2026-12-12T07:26:22.963Z"
+    }
+  ]
+}

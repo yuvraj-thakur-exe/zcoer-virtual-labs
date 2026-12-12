@@ -1,0 +1,31 @@
+{
+  "labId": "civil-concrete-i-early-age-properties-virtual-lab-new",
+  "name": "Concrete I: Early Age Properties Virtual Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "civil-concrete-i-early-age-properties-virtual-lab-new__1",
+      "name": "Determine the workability of concrete using Slump Cone",
+      "url": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-slump-cone/",
+      "extractedTitle": "SLUMP CONE TEST",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.445Z"
+    },
+    {
+      "id": "civil-concrete-i-early-age-properties-virtual-lab-new__2",
+      "name": "Determine the workability of concrete using Factor Test",
+      "url": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-factor-test/",
+      "extractedTitle": "COMPACTION FACTOR TEST",
+      "summary": "To determine the consistency of concrete by performing compaction factor test as per IS:1199.",
+      "downloadedAt": "2026-12-12T07:26:24.631Z"
+    },
+    {
+      "id": "civil-concrete-i-early-age-properties-virtual-lab-new__3",
+      "name": "Determine the workability of concrete using Vee Bee Test Method",
+      "url": "https://concrete-1-iitd.vlabs.ac.in/exp/concrete-vee-bee/",
+      "extractedTitle": "VEE BEE CONSISTOMETER TEST",
+      "summary": "To determine the consistency of concrete by performing Vee Bee Consistometer test as per IS:1199 2018.",
+      "downloadedAt": "2026-12-12T07:26:24.886Z"
+    }
+  ]
+}

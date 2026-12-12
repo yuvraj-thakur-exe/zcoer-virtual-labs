@@ -1,0 +1,55 @@
+{
+  "labId": "phys-modern-physics-virtual-lab",
+  "name": "Modern Physics Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-modern-physics-virtual-lab__1",
+      "name": "Franck-Hertz Experiment",
+      "url": "https://mp-amrt.vlabs.ac.in/exp/franck-hertz-experiment/",
+      "extractedTitle": "Franck-Hertz Experiment",
+      "summary": "To experimentally demonstrate the concept of quantization of energy levels according to Bohr's model of atom.",
+      "downloadedAt": "2026-12-12T07:26:43.496Z"
+    },
+    {
+      "id": "phys-modern-physics-virtual-lab__2",
+      "name": "Photoelectric Effect",
+      "url": "https://mp-amrt.vlabs.ac.in/exp/photoelectric-effect/",
+      "extractedTitle": "Photoelectric effect",
+      "summary": "To understand the phenomenon Photoelectric effect as a whole. To draw kinetic energy of photoelectrons as a function of frequency of incident radiation. To determine the Planck's constant from kinetic energy versus frequency graph. To plot a graph connecting photocurrent and applied potential. To determine the stopping potential from the photocurrent versus applied potential graph.",
+      "downloadedAt": "2026-12-12T07:26:43.519Z"
+    },
+    {
+      "id": "phys-modern-physics-virtual-lab__3",
+      "name": "Determination of Planck's Constant",
+      "url": "https://mp-amrt.vlabs.ac.in/exp/determination-plancks-constant/",
+      "extractedTitle": "Determination of Planck's Constant",
+      "summary": "Determination of Planck's Constant Determination of Planck's constant.",
+      "downloadedAt": "2026-12-12T07:26:43.542Z"
+    },
+    {
+      "id": "phys-modern-physics-virtual-lab__4",
+      "name": "Abbe's Refractometer",
+      "url": "https://mp-amrt.vlabs.ac.in/exp/abbes-refractometer/",
+      "extractedTitle": "Abbe's Refractometer",
+      "summary": "To find refractive index of the given liquid samples. To study the variation of refractive index with To determine the polarisability of the given liquid samples at a given temperature.",
+      "downloadedAt": "2026-12-12T07:26:43.552Z"
+    },
+    {
+      "id": "phys-modern-physics-virtual-lab__5",
+      "name": "Emission Spectra",
+      "url": "https://mp-amrt.vlabs.ac.in/exp/emission-spectra/",
+      "extractedTitle": "Emission spectra",
+      "summary": "To study the emission spectra of Hydrogen, Neon and mercury vapours.",
+      "downloadedAt": "2026-12-12T07:26:43.584Z"
+    },
+    {
+      "id": "phys-modern-physics-virtual-lab__6",
+      "name": "Millikan's Oil Drop Experiment",
+      "url": "https://mp-amrt.vlabs.ac.in/exp/millikans-oil-drop-experiment/",
+      "extractedTitle": "Millikan's oil drop experiment",
+      "summary": "To experimentally demonstrate the concept of Millikan’s oil drop experiment. To find the terminal velocity of the drop.",
+      "downloadedAt": "2026-12-12T07:26:43.852Z"
+    }
+  ]
+}

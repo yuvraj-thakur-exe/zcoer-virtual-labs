@@ -1,0 +1,95 @@
+{
+  "labId": "ee-substation-automation-lab",
+  "name": "Substation Automation Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "ee-substation-automation-lab__1",
+      "name": "Circuit Breaker Status Indication from field input",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/circuit-breaker-status/",
+      "extractedTitle": "Circuit Breaker Status Indication from field input",
+      "summary": "Circuit Breaker Status Indication from field input Indicating the status of the circuit breakers which is located in the field on a human machine interface of workstation with the help of DCS.",
+      "downloadedAt": "2026-12-12T07:26:20.142Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__2",
+      "name": "Control of Group Operated Switches (GOS) from workstation",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/group-operated-switches/",
+      "extractedTitle": "Control of Group Operated Switches (GOS) from workstation",
+      "summary": "Control of Group Operated Switches (GOS) from workstation Control of GOS from workstation using Status table.",
+      "downloadedAt": "2026-12-12T07:26:20.153Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__3",
+      "name": "Monitoring Feeder parameter from workstation",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/monitoring-feeder-parameter/",
+      "extractedTitle": "Monitoring Feeder parameter from workstation",
+      "summary": "Monitoring Feeder parameter from workstation To study indication of Full load as well as circuit breaker tripping during over load conditions.",
+      "downloadedAt": "2026-12-12T07:26:20.181Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__4",
+      "name": "Fault scenario simulation in a feeder",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/simulation-feeder/",
+      "extractedTitle": "Fault scenario simulation in a feeder",
+      "summary": "Fault scenario simulation in a feeder To understand the fault scenario in feeder",
+      "downloadedAt": "2026-12-12T07:26:20.422Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__5",
+      "name": "Fault scenario simulation in a Transformer /Bus",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/simulation-transformer/",
+      "extractedTitle": "Fault scenario simulation in a Transformer /Bus",
+      "summary": "Fault scenario simulation in a Transformer /Bus Understand the fault scenario simulation in a Transformer / Bus",
+      "downloadedAt": "2026-12-12T07:26:20.687Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__6",
+      "name": "Load Transfer from one Feeder to other during Transformer Maintenance",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/load-transfer/",
+      "extractedTitle": "Load Transfer from one Feeder to other during Transformer Maintenance",
+      "summary": "Load Transfer from one Feeder to other during Transformer Maintenance To understand the load transfer from one Feeder to other during Transformer Maintenance.",
+      "downloadedAt": "2026-12-12T07:26:20.166Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__7",
+      "name": "Control Of Bus Voltages Through Onload Tap Changes",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/onload-tap-changes/",
+      "extractedTitle": "Control of Bus Voltages Through Onload Tap Changes",
+      "summary": "Control of Bus Voltages Through Onload Tap Changes To understand the control of bus voltages through On-load Tap Changer.",
+      "downloadedAt": "2026-12-12T07:26:20.180Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__8",
+      "name": "Development of 11KV/433 volts substation automation scheme using PLC for normal load operation",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/plc-normal-load-operation/",
+      "extractedTitle": "Development of 11KV/433 volts substation automation using PLC for normal load operation",
+      "summary": "Development of 11KV/433 volts substation automation using PLC for normal load operation Development of 11KV/433 Volts substation automation scheme using programmable logic controller for normal load operation and observe the working (Human machine interface) of substation.",
+      "downloadedAt": "2026-12-12T07:26:20.166Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__9",
+      "name": "Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/timer-load-control/",
+      "extractedTitle": "Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control",
+      "summary": "Development of 11KV/433 volts substation automation scheme using PLC for timer ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for timer ON/OFF load operation and observe the working (Human machine interface) of substation.",
+      "downloadedAt": "2026-12-12T07:26:20.193Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__10",
+      "name": "Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/cyclic-load-control/",
+      "extractedTitle": "Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control",
+      "summary": "Development of 11KV/433 volts substation automation scheme using PLC for cyclic ON/OFF load control Development of 11KV/433 Volts substation automation scheme using programmable logic controller for cyclic ON/OFF load operation and observe the working (Human machine interface) of substation.",
+      "downloadedAt": "2026-12-12T07:26:20.182Z"
+    },
+    {
+      "id": "ee-substation-automation-lab__11",
+      "name": "Autoreclosure And Sectionalizer Operation",
+      "url": "https://sa-nitk.vlabs.ac.in/exp/autoreclosure-sectionalizer-operation/",
+      "extractedTitle": "Autoreclosure And Sectionalizer Operation",
+      "summary": "Autoreclosure And Sectionalizer Operation The main objectives of this demonstration is to Simulate the successive operations of autorecloser and sectionaliser operations during different recloser shots. To simulate the isolation of faulty section and restoring supply to the healthy sections remotely from the substation control station using sectionalisers.",
+      "downloadedAt": "2026-12-12T07:26:20.201Z"
+    }
+  ]
+}

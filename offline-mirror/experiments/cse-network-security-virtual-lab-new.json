@@ -1,0 +1,71 @@
+{
+  "labId": "cse-network-security-virtual-lab-new",
+  "name": "Network Security Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-network-security-virtual-lab-new__1",
+      "name": "Simulation of the Transmission Control Protocol (TCP) communication between two entities",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/tcp-simulation/",
+      "extractedTitle": "Simulation of the Transmission Control Protocol (TCP) communication between two entities",
+      "summary": "Simulation of the Transmission Control Protocol (TCP) communication between two entities To understand the foundations of network communication between two computing devices through the simulation of the TCP protocol.",
+      "downloadedAt": "2026-12-12T07:26:16.993Z"
+    },
+    {
+      "id": "cse-network-security-virtual-lab-new__2",
+      "name": "Active attacks - TCP SYN Flood attack",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/tcp-syn-flood/",
+      "extractedTitle": "Active attacks - TCP SYN Flood attack",
+      "summary": "Active attacks - TCP SYN Flood attack The aim of this experiment is to understand and analyze TCP SYN Flood attacks. We will examine their impact on network resources and explore potential mitigation techniques. The experiment will also demonstrate how attackers exploit the TCP three-way handshake to overwhelm a server's resources, leading to a denial of service.",
+      "downloadedAt": "2026-12-12T07:26:17.519Z"
+    },
+    {
+      "id": "cse-network-security-virtual-lab-new__3",
+      "name": "Passive attacks - Eavesdropping",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/eavesdropping/",
+      "extractedTitle": "Passive attacks - Eavesdropping",
+      "summary": "To understand how passive attacks like eavesdropping occur in a network.",
+      "downloadedAt": "2026-12-12T07:26:17.259Z"
+    },
+    {
+      "id": "cse-network-security-virtual-lab-new__4",
+      "name": "Combining passive and active attacks - Replay Attacks",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/replay-attacks/",
+      "extractedTitle": "Combining passive and active attacks - Replay Attacks",
+      "summary": "Combining passive and active attacks - Replay Attacks This experiment aims to demonstrate how passive and active attacks can be combined to intercept and manipulate data. By simulating a replay attack, you will learn how an attacker can capture, record, and re-transmit sensitive information to gain unauthorized access to a system. This exercise highlights a real-world scenario where multiple attack techniques are used to compromise confidential data.",
+      "downloadedAt": "2026-12-12T07:26:16.994Z"
+    },
+    {
+      "id": "cse-network-security-virtual-lab-new__5",
+      "name": "Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/kerberos-protocol/",
+      "extractedTitle": "Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication",
+      "summary": "Defending against attacks: Simulation and working of Kerberos protocol for mutual authentication To demonstrate the process of secure mutual authentication in the Kerberos protocol using an interactive simulation.",
+      "downloadedAt": "2026-12-12T07:26:17.013Z"
+    },
+    {
+      "id": "cse-network-security-virtual-lab-new__6",
+      "name": "Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/ssl-simulation/",
+      "extractedTitle": "Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server",
+      "summary": "Defending against attacks: To simulate the Secure Socket Layer (SSL) transmission between a user and a server To understand the SSL process by using commands to communicate with a server. This experiment reinforces students' understanding of the working of the SSL protocol through a simplified set of commands.",
+      "downloadedAt": "2026-12-12T07:26:17.027Z"
+    },
+    {
+      "id": "cse-network-security-virtual-lab-new__7",
+      "name": "To understand intrusion prevention systems - Firewall",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/firewall/",
+      "extractedTitle": "Understanding Intrusion prevention system using firewalls",
+      "summary": "Understanding Intrusion prevention system using firewalls To configure a simulated firewall to allow only specific types of packets/messages to reach a protected server. To understand the role of a firewall in preventing network intrusions.",
+      "downloadedAt": "2026-12-12T07:26:17.050Z"
+    },
+    {
+      "id": "cse-network-security-virtual-lab-new__8",
+      "name": "Understanding Intrusion Detection System using firewalls",
+      "url": "https://ns-amrt.vlabs.ac.in/exp/intrusion-detection/",
+      "extractedTitle": "To understand intrusion detection systems- Firewall",
+      "summary": "To understand intrusion detection systems- Firewall To configure a simulated firewall to alert an admin of specific types of packets/messages are detected. To understand the role of a firewall in detecting network intrusions.",
+      "downloadedAt": "2026-12-12T07:26:17.053Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "labId": "ee-process-loop-component-for-current-and-pneumatic-converters-lab",
+  "name": "Process Loop Component for Current and Pneumatic Converters Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__1",
+      "name": "Calibration and fault finding of I/P converter for level control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/ip-level-control/",
+      "extractedTitle": "Calibration and fault finding of current to pneumatic converter for level control system",
+      "summary": "Calibration and fault finding of current to pneumatic converter for level control system Configure, and calibrate the I/P converter for level control system",
+      "downloadedAt": "2026-12-12T07:26:19.212Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__2",
+      "name": "Calibration and fault finding of I/P converter for pressure control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/ip-pressure-control/",
+      "extractedTitle": "Calibration and fault finding of current to pneumatic converter for pressure control system",
+      "summary": "Calibration and fault finding of current to pneumatic converter for pressure control system Configure, and calibrate the I/P converter for pressure control system",
+      "downloadedAt": "2026-12-12T07:26:19.489Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__3",
+      "name": "Calibration and fault finding of I/P converter for flow control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/ip-flow-control/",
+      "extractedTitle": "Calibration and fault finding of current to pneumatic converter for flow control system",
+      "summary": "Calibration and fault finding of current to pneumatic converter for flow control system Configure, and calibrate the I/P converter for flow control system",
+      "downloadedAt": "2026-12-12T07:26:19.237Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__4",
+      "name": "Calibration and fault finding of I/P converter for temperature control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/ip-temperature-control/",
+      "extractedTitle": "Calibration and fault finding of current to pneumatic converter for temperature control system",
+      "summary": "Calibration and fault finding of current to pneumatic converter for temperature control system Configure, and calibrate the I/P converter for temperature control system",
+      "downloadedAt": "2026-12-12T07:26:19.507Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__5",
+      "name": "Calibration and fault finding of P/E converter for level control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/pe-level-control/",
+      "extractedTitle": "Calibration and fault finding of pneumatic to current converter for level control system",
+      "summary": "Calibration and fault finding of pneumatic to current converter for level control system Configure, and calibrate the P/I converter for level control system",
+      "downloadedAt": "2026-12-12T07:26:19.518Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__6",
+      "name": "Calibration and fault finding of P/E converter for pressure control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/pe-pressure-control/",
+      "extractedTitle": "Calibration and fault finding of pneumatic to current converter for pressure control system",
+      "summary": "Calibration and fault finding of pneumatic to current converter for pressure control system Configure, and calibrate the P/I converter for pressure control system",
+      "downloadedAt": "2026-12-12T07:26:19.236Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__7",
+      "name": "Calibration and fault finding of P/E converter for flow control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/pe-flow-control/",
+      "extractedTitle": "Calibration and fault finding of pneumatic to current converter for flow control system",
+      "summary": "Calibration and fault finding of pneumatic to current converter for flow control system Configure, and calibrate the P/I converter for flow control system",
+      "downloadedAt": "2026-12-12T07:26:19.525Z"
+    },
+    {
+      "id": "ee-process-loop-component-for-current-and-pneumatic-converters-lab__8",
+      "name": "Calibration and fault finding of P/E converter for temperature control system",
+      "url": "https://plcip-coep.vlabs.ac.in/exp/pe-temperature-control/",
+      "extractedTitle": "Calibration and fault finding of pneumatic to current converter for temperature control system",
+      "summary": "Calibration and fault finding of pneumatic to current converter for temperature control system Configure, and calibrate the P/I converter for temperature control system",
+      "downloadedAt": "2026-12-12T07:26:19.261Z"
+    }
+  ]
+}

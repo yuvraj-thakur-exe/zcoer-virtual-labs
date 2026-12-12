@@ -1,0 +1,87 @@
+{
+  "labId": "math-probability-and-statistics-lab-new",
+  "name": "Probability and Statistics Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "math-probability-and-statistics-lab-new__1",
+      "name": "Discrete and Continuous Type Random Variables",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/discrete-continuous-random/",
+      "extractedTitle": "Discrete and Continuous Type Random Variables",
+      "summary": "Discrete and Continuous Type Random Variables This experiment aims to investigate the probability distributions of discrete and continuous random variables. Specifically, the focus is on understanding the graphical representation of Probability Mass Functions and Probability Density Functions.",
+      "downloadedAt": "2026-12-12T07:26:46.277Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__2",
+      "name": "Cumulative Distribution Function",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/cumulative-distribution-function/",
+      "extractedTitle": "Cumulative Distribution Function",
+      "summary": "Cumulative Distribution Function This experiment aims to provide a graphical representation of the cumulative distribution function for the corresponding random variable and to calculate the probability of a certain event using the cumulative distribution function.",
+      "downloadedAt": "2026-12-12T07:26:46.320Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__3",
+      "name": "Moments of the Random Variable",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/moments-random-variable/",
+      "extractedTitle": "Moments of the Random Variable",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:46.605Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__4",
+      "name": "Standard Distributions",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/standard-distributions/",
+      "extractedTitle": "Standard distributions",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:46.363Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__5",
+      "name": "Central Limit Theorem",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/central-limit-theorem/",
+      "extractedTitle": "Central limit theorem",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:46.337Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__6",
+      "name": "Descriptive Statistics",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/descriptive-statistics/",
+      "extractedTitle": "Descriptive statistics",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:46.377Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__7",
+      "name": "Estimation",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/estimation/",
+      "extractedTitle": "Estimation",
+      "summary": "This experiment aims to teach students the principles of point and interval estimation, enabling them to calculate precise point estimates and construct reliable confidence intervals for population parameters based on sample data.",
+      "downloadedAt": "2026-12-12T07:26:46.365Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__8",
+      "name": "Hypothesis Testing",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/hypothesis-testing/",
+      "extractedTitle": "Hypothesis Testing",
+      "summary": "The experiment aims to assess the statistical significance of a hypothesis by analyzing sample data and drawing conclusions about the population from which the sample was taken.",
+      "downloadedAt": "2026-12-12T07:26:46.380Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__9",
+      "name": "Correlation",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/correlation/",
+      "extractedTitle": "Correlation",
+      "summary": "The aim of the experiment is to quantify the strength and direction of a relationship between two variables through the use of correlation coefficients.",
+      "downloadedAt": "2026-12-12T07:26:46.391Z"
+    },
+    {
+      "id": "math-probability-and-statistics-lab-new__10",
+      "name": "Regression",
+      "url": "https://ps-iitd.vlabs.ac.in/exp/regression/",
+      "extractedTitle": "Regression",
+      "summary": "The aim of the experiment is to model and analyze the relationship between a dependent variable and one or more independent variables, facilitating prediction and understanding of their associations.",
+      "downloadedAt": "2026-12-12T07:26:46.392Z"
+    }
+  ]
+}

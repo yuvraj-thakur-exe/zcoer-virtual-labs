@@ -1,0 +1,87 @@
+{
+  "labId": "chemsci-circular-dichroism-spectroscopy-lab",
+  "name": "Circular Dichroism Spectroscopy Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__1",
+      "name": "To determine the specific rotation of a sugar using a polarimeter",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/rotation-of-sugar/",
+      "extractedTitle": "To determine the specific rotation of a sugar using a polarimeter",
+      "summary": "To determine the specific rotation of a sugar using a polarimeter The study of optical activity of liquids began in the early 19th century with Biot and other scientists. They found that solutions of sugar and certain other naturally occurring chemicals would rotate a beam of polarized light passing through the solution. They called such substances optically active, a term which is still used. The instrument used to demonstrate or to measure this rotation was given the name polarimeter. Clockwise rotation is given a positive (+) sign; counterclockwise rotation is given a negative (-) sign. Certain substances rotate light to a much greater ext",
+      "downloadedAt": "2026-12-12T07:26:45.085Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__2",
+      "name": "To understand the effect of chiral substances on plane polarized light as a function of wavelength",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/effect-chiral-substances/",
+      "extractedTitle": "To understand the effect of chiral substances on plane polarized light as a function of wavelength",
+      "summary": "To understand the effect of chiral substances on plane polarized light as a function of wavelength We have already learned from Experiment 1, how chiral molecules are optically active and how chiral substances can be characterized on the basis of their specific rotation [α]. You will have noticed that in that experiment we have used a sodium lamp with a wavelength of 589 nm as the light source, and may be wondering why the wave length of light source needed to be specified. Well, as has been explained in the following video using sucrose solution as an example, the specific rotation [α] for a given substance, and hence the molar rotation [φ],",
+      "downloadedAt": "2026-12-12T07:26:45.086Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__3",
+      "name": "To study the Optical Rotatory Dispersion (ORD) of some chiral substances",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/optical-rotatory-dispersion/",
+      "extractedTitle": "To study the Optical Rotatory Dispersion (ORD) of some chiral substances",
+      "summary": "To study the Optical Rotatory Dispersion (ORD) of some chiral substances In Experiment 2 we have seen how an electro magnetic wave interacts with an anisotropic medium. We have observed the phenomena called Optical Rotatory Dispersion where the optical rotation of a plane polarised light is studied as a function of wave length of the incident light. Now we will try to understand how the ORD spectra can be used to study the structure of an optically active substance. We will study different types of normal and abnormal ORD spectra and try to correlate them with structural properties of the chiral molecule.",
+      "downloadedAt": "2026-12-12T07:26:45.341Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__4",
+      "name": "To study the Circular Dichroism of some substances with chiral chromophores",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/substances-with-chiral-chromophores/",
+      "extractedTitle": "To study the Circular Dichroism of some substances with chiral chromophores",
+      "summary": "To study the Circular Dichroism of some substances with chiral chromophores In Experiment 3 we have seen variation in ORD spectra for different chiral molecules. In this experiment we will observe variation of CD spectra for chiral molecules with chromophores. We will aslo try to understand the relation between anomalous ORD spectra and CD spectra. A CD spectra can be used as an identifying signature of chiral molecules where chromophore is present. For large chiral molecules like protein CD spectroscopy is used as a primary tool for structural characterization.",
+      "downloadedAt": "2026-12-12T07:26:45.096Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__5",
+      "name": "To Study the operational details of a CD spectrometer",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/cd-spectrometer/",
+      "extractedTitle": "To Study the operational details of a CD spectrometer",
+      "summary": "To Study the operational details of a CD spectrometer As we are already familiar with the concepts of circular dichroism, ellipticity etc. from the previous experiments, here we are going to provide only a brief review of the CD. CD instruments (known as spectropolarimeters) measure the difference in absorbance between the L and R circularly polarized components (ΔA = A L - A R), and generally report this in terms of the ellipticity (θ) in degrees. It should be noted that θ = tan-1 (b/a) where b and a are the minor and major axes of the resulting ellipse . There is a simple numerical relationship between ΔA and ellipticity (in degrees), namel",
+      "downloadedAt": "2026-12-12T07:26:45.364Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__6",
+      "name": "To Study the effect of Secondary Structure elements on CD spectrum of proteins",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/cd-spectrum-of-proteins/",
+      "extractedTitle": "To Study the effect of Secondary Structure elements on CD spectrum of proteins",
+      "summary": "To Study the effect of Secondary Structure elements on CD spectrum of proteins In the previous experiments, we have seen the effect of anisotropic medium on electromagnetic waves. The rationale behind the emergence of the phenomenon of Circular birefringence and Circular Dichroism (CD) from such chiral molecules has clearly been described in the earlier experiments. CD, being an intrinsic property of optically active molecules, can therefore, be used as a method to identify and study the important optically active molecules of nature. One of the most important optically active molecules is a protein molecule which is an essential biomolecule ",
+      "downloadedAt": "2026-12-12T07:26:45.108Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__7",
+      "name": "To deconvolute the CD spectrum of a given protein solution and to classify it in terms of its secondary structure elements",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/secondary-structure-elements/",
+      "extractedTitle": "To deconvolute the CD spectrum of a given protein solution and to classify it in terms of its secondary structure elemen",
+      "summary": "To deconvolute the CD spectrum of a given protein solution and to classify it in terms of its secondary structure elements In experiment 6 we have seen CD spectrum of pure secondary structures of a protein eg alpha helix,beta sheet, coil etc. We have seen how these spectra have different characteristics. Following diagram shows the nature of such spectra. But in practice, proteins are a combination of different types of secondary structures. So CD spectrum of a protein sample will show a combined effect of different types of secondary structures present in it. Now it is important to extract information about presence of different secondary st",
+      "downloadedAt": "2026-12-12T07:26:45.118Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__8",
+      "name": "To study the thermal stability of proteins",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/thermal-stability-of-proteins/",
+      "extractedTitle": "To Study the Thermal Stability of Proteins",
+      "summary": "To Study the Thermal Stability of Proteins We all are familiar with the phenomena of boiling an egg. At higher temperature the egg white gets solidified. This phenomenon may be explained by the concept of thermal denaturation. The white portion of an egg is nothing but a protein called albumin. At higher temperatures the protein albumin unfolds and as a result the state of the protein changes from liquid to solid. Another interesting observation is that this process of unfolding is irreversible. So if we decrease the temperature of a boiled egg, the albumin will not refold and form a liquid state again. To understand the extent of unfolding i",
+      "downloadedAt": "2026-12-12T07:26:45.108Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__9",
+      "name": "To study the effect of chemical denaturants on protein stability",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/chemical-denaturants/",
+      "extractedTitle": "To Study The Effect of Chemical Denaturants on Protein Stability.",
+      "summary": "To Study The Effect of Chemical Denaturants on Protein Stability. In Experiment 8 we have seen how a protein denatures at high temperature. But temperature is not the sole factor that causes denaturation of proteins. The chemical environment is another factor that is responsible for denaturation of protein. Change of pH of the environment or presence of denaturing chemical in high concentration in the medium causes denaturation of protein. In our daily life we have seen many such examples. Formation of paneer from milk is one of them. The following video shows how egg protein albumin denatures in a highly acidic medium. In chemical denaturati",
+      "downloadedAt": "2026-12-12T07:26:45.109Z"
+    },
+    {
+      "id": "chemsci-circular-dichroism-spectroscopy-lab__10",
+      "name": "To study the comparison between protein unfolding and protein aggregation in the presence of chemical denaturing agents",
+      "url": "https://cds-iiith.vlabs.ac.in/exp/chemical-denaturing-agents/",
+      "extractedTitle": "To study the comparison between protein unfolding and protein aggregation in the presence of chemical denaturing agents",
+      "summary": "To study the comparison between protein unfolding and protein aggregation in the presence of chemical denaturing agents In experiment 8 and 9 we have seen that how a protein can go from a folded to an unfolded state at extreme environmental conditions (high temperature or presence of other chemical ). At extreme conditions intramolecular bonds are broken and the protein molecule gains a deformed shape. But in a protein solution, in the unfolded state, proteins may form intermolecular bonds and can aggregate among themselves. Whether a protein will aggregate or not that depends on the environment. So to study the characteristics of the protein",
+      "downloadedAt": "2026-12-12T07:26:45.142Z"
+    }
+  ]
+}

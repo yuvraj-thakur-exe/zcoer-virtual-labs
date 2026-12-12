@@ -1,0 +1,63 @@
+{
+  "labId": "cse-pattern-recognition-virtual-lab",
+  "name": "Pattern Recognition Virtual Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-pattern-recognition-virtual-lab__1",
+      "name": "Feature Representation",
+      "url": "https://cse20-iiith.vlabs.ac.in/exp/feature-representation/",
+      "extractedTitle": "Feature Representation",
+      "summary": "To understand how the representation of an object within a computer influences its classification as a member of a particular class. This experiment involves exploring the concept of feature space, designing custom features, and evaluating classification performance using a Nearest Neighbor approach.",
+      "downloadedAt": "2026-12-12T07:26:17.128Z"
+    },
+    {
+      "id": "cse-pattern-recognition-virtual-lab__2",
+      "name": "Mean and Covariance",
+      "url": "https://cse20-iiith.vlabs.ac.in/exp/mean-and-covariance/",
+      "extractedTitle": "Mean and Covariance",
+      "summary": "The locations at which the samples of a class can appear in the feature space can be statistically modeled using a distribution or density function. There are different properties of the density function that allows us to gain an understanding of the class under consideration. The most popular metrics are the mean and variance (or covariance matrix). In the case of normal densities, these two parameters completely characterize the density itself, and hence are denoted as the parameters of the density: N(mean,cov). In this experiment, we will try to gain an understanding of these metrics. Specifically, we need to understand the effect of these",
+      "downloadedAt": "2026-12-12T07:26:17.365Z"
+    },
+    {
+      "id": "cse-pattern-recognition-virtual-lab__3",
+      "name": "Linear Perceptron Learning",
+      "url": "https://cse20-iiith.vlabs.ac.in/exp/linear-perceptron-learning/",
+      "extractedTitle": "Linear Perceptron Learning",
+      "summary": "The linear perceptron is one of the simplest learning algorithms for a two-class classifier. Given a set of data points in d-dimensions, belonging to two classes, C₁ and C₂, the algorithm tries to find a linear separating hyper-plane between the samples of the two classes. If the samples are in one dimension, the separating hyperplane would be a point If the samples are in two dimensions, the separating hyperplane would be a line If the samples are in three dimensions, the separating hyperplane would be a plane The specific algorithm that we look into is a special case of a class of algorithms that uses gradient descent on a carefully defined",
+      "downloadedAt": "2026-12-12T07:26:17.627Z"
+    },
+    {
+      "id": "cse-pattern-recognition-virtual-lab__4",
+      "name": "Generation of Random Variables",
+      "url": "https://cse20-iiith.vlabs.ac.in/exp/generation-of-random-variables/",
+      "extractedTitle": "Generation of Random Variables",
+      "summary": "Random numbers are fundamental in modeling noise and uncertainty in real-world processes. The nature of randomness varies according to the underlying phenomena. This experiment aims to help you understand: Different types of probability distributions How to generate random numbers with specific distributions The relationship between probability distributions and real-world phenomena Consider the following examples: Rolling a single die: Results vary between 1 to 6, with equal probability Rolling two dice: The sum varies between 2 to 12, with different probabilities Getting a 7 is more likely than getting a 2 or 12 This is due to the combinati",
+      "downloadedAt": "2026-12-12T07:26:17.159Z"
+    },
+    {
+      "id": "cse-pattern-recognition-virtual-lab__5",
+      "name": "Bayesian Classification",
+      "url": "https://cse20-iiith.vlabs.ac.in/exp/bayesian-classification/",
+      "extractedTitle": "Bayesian Classification",
+      "summary": "Discriminative Classifiers (e.g., Linear Perceptrons) Learn decision boundaries directly Effective for well-separated classes Generative Classifiers (Bayesian Approach) Model each class as a random vector Use probability distributions/density functions More flexible in handling complex data The experiment focuses on understanding how Bayesian classification: Computes class probabilities using Bayes' rule Combines prior knowledge with observed evidence Makes decisions based on posterior probabilities Handles uncertainty in classification",
+      "downloadedAt": "2026-12-12T07:26:17.137Z"
+    },
+    {
+      "id": "cse-pattern-recognition-virtual-lab__6",
+      "name": "MLE: Learning the classifier from data",
+      "url": "https://cse20-iiith.vlabs.ac.in/exp/mle/",
+      "extractedTitle": "MLE: Learning the Classifier from Data",
+      "summary": "MLE: Learning the Classifier from Data In the previous experiment, we learned how to generate a classifier, given models for each of the classes, using Bayes' Rule. The next goal is to learn such a classifier automatically, given a set of labelled samples from each of the possible classes. Before doing this experiment, you should ensure that you have understood the previous experiment on Bayesian Classification as well as the experiment on Mean and Covariance Estimation from Data. The idea behind maximum likelihood parameter estimation is to determine the parameters that maximize the probability (likelihood) of the sample data. From a statist",
+      "downloadedAt": "2026-12-12T07:26:17.386Z"
+    },
+    {
+      "id": "cse-pattern-recognition-virtual-lab__7",
+      "name": "Data Clustering: K-Means, MST-based",
+      "url": "https://cse20-iiith.vlabs.ac.in/exp/mst-based/",
+      "extractedTitle": "Data Clustering: K-means, MST based",
+      "summary": "Data Clustering: K-means, MST based Data clustering is the process of organizing objects into groups or clusters based on similarity, where objects within the same cluster are more similar to each other than to those in other clusters. Define proximity between pairs of objects Calculate relationships between data points Help determine cluster membership Hierarchical : Builds nested clusters Partition-based : Divides data into non-overlapping clusters Data clustering finds use in various fields:",
+      "downloadedAt": "2026-12-12T07:26:17.395Z"
+    }
+  ]
+}

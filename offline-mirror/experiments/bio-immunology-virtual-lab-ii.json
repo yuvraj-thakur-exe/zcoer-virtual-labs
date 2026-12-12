@@ -1,0 +1,87 @@
+{
+  "labId": "bio-immunology-virtual-lab-ii",
+  "name": "Immunology Virtual Lab II",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-immunology-virtual-lab-ii__1",
+      "name": "Ouchterlony Double Diffusion -Titration",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/ouchterlony-double-diffusion-titration/",
+      "extractedTitle": "Ouchterlony Double Diffusion -Titration",
+      "summary": "Ouchterlony Double Diffusion -Titration To learn the technique of Ouchterlony double diffusion.",
+      "downloadedAt": "2026-12-12T07:26:36.405Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__2",
+      "name": "Ouchterlony Double Diffusion - Patterns",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/ouchterlony-double-diffusion-patterns/",
+      "extractedTitle": "Ouchterlony Double Diffusion - Patterns",
+      "summary": "Ouchterlony Double Diffusion - Patterns To learn the technique of Ouchterlony double diffusion.",
+      "downloadedAt": "2026-12-12T07:26:36.430Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__3",
+      "name": "Purification of IgG Antibodies with Ammonium Sulphate",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/ammonium-sulphate/",
+      "extractedTitle": "Purification of IgG Antibodies with Ammonium Sulphate",
+      "summary": "Purification of IgG Antibodies with Ammonium Sulphate To demonstrate the purification protocols of antibodies for use in research and diagnostics.",
+      "downloadedAt": "2026-12-12T07:26:36.431Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__4",
+      "name": "Removal of Thymus and Spleen from Mice",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/spleen-from-mice/",
+      "extractedTitle": "Removal of Thymus and Spleen from Mice",
+      "summary": "Removal of Thymus and Spleen from Mice To understand the concepts of mouse euthanasia. To learn the basic procedures involved in rodent dissection. To learn how to identify and remove lymphoid organs. To learn about the preparation of cell suspensions from lymphoid organs. To learn how to remove unwanted cells (basic enrichment steps), from the cell suspensions obtained.",
+      "downloadedAt": "2026-12-12T07:26:36.429Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__5",
+      "name": "Mouse Anesthesia and Blood Collection",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/mouse-anesthesia/",
+      "extractedTitle": "Mouse Anesthesia and Blood Collection",
+      "summary": "Mouse Anesthesia and Blood Collection To familiarise the user to the common anaesthesia techniques applied in laboratories on rodents. To introduce basic restraining techniques and blood collection techniques while handling mice.",
+      "downloadedAt": "2026-12-12T07:26:36.438Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__6",
+      "name": "Parenteral Injections",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/parenteral-injections/",
+      "extractedTitle": "Parenteral Injections",
+      "summary": "To understand the basics of handling and manually restraining experimental animals (rodents). To understand how to perform Parenteral injections in experimental animals.",
+      "downloadedAt": "2026-12-12T07:26:36.453Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__7",
+      "name": "Purification of IgG Antibodies using Affinity Chromatography",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/affinity-chromatography/",
+      "extractedTitle": "Purification of IgG Antibodies using Affinity Chromatography",
+      "summary": "Purification of IgG Antibodies using Affinity Chromatography To learn the principles and procedure for the purification of immunoglobulins by affinity chromatography. To understand the immobilization of antibodies on Affinity Columns.",
+      "downloadedAt": "2026-12-12T07:26:36.454Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__8",
+      "name": "Fluorescent Labeling of Antibodies",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/fluorescent-labeling-of-antibodies/",
+      "extractedTitle": "Fluorescent Labeling of Antibodies",
+      "summary": "Fluorescent Labeling of Antibodies Label a protein with a fluorescent green marker. Calculate the amount of fluorescent dye bound to protein with a spectrophotometer.",
+      "downloadedAt": "2026-12-12T07:26:36.458Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__9",
+      "name": "Fragmentation of IgG Using Papain",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/igg-using-papain/",
+      "extractedTitle": "Fragmentation of IgG Using Papain",
+      "summary": "Fragmentation of IgG Using Papain To understand the basic principles in Fragmentation of IgG using papain digestion. To obtain the Fab fragments of IgG for immunohistochemical studies.",
+      "downloadedAt": "2026-12-12T07:26:36.466Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-ii__10",
+      "name": "Fragmentation of IgG using pepsin",
+      "url": "https://ivl2-au.vlabs.ac.in/exp/igg-using-pepsin/",
+      "extractedTitle": "Fragmentation of IgG using Pepsin",
+      "summary": "Fragmentation of IgG using Pepsin To prepare the fragments of IgG using pepsin digestion.",
+      "downloadedAt": "2026-12-12T07:26:36.478Z"
+    }
+  ]
+}

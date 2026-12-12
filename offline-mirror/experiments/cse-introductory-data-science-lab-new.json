@@ -1,0 +1,103 @@
+{
+  "labId": "cse-introductory-data-science-lab-new",
+  "name": "Introductory Data Science Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-introductory-data-science-lab-new__1",
+      "name": "Introduction to NumPy, Arrays and Array Operations",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/numpy-arrays-array-operations/",
+      "extractedTitle": "Introduction to NumPy, Arrays and Array Operations",
+      "summary": "Introduce students to NumPy, NumPy Arrays and Matrices and other operations in NumPy that are used for Data Science.",
+      "downloadedAt": "2026-12-12T07:26:16.960Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__2",
+      "name": "Introduction to Pandas",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/pandas-introduction/",
+      "extractedTitle": "Introduction to Pandas",
+      "summary": "The aim of this tutorial is to provide an introduction to the Pandas library in Python and the equip learners with the fundamental knowledge to work with structured data effectively using Pandas.",
+      "downloadedAt": "2026-12-12T07:26:17.237Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__3",
+      "name": "Data Visualisation using Matplotlib",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/data-visualisation-matplotlib/",
+      "extractedTitle": "Data Visualisation using Matplotlib",
+      "summary": "Data Visualisation using Matplotlib Learn different methods for visualising data using matplotlib package in Python.",
+      "downloadedAt": "2026-12-12T07:26:16.735Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__4",
+      "name": "Exploratory Data Analysis (EDA)",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/exploratory-data-analysis/",
+      "extractedTitle": "Exploratory Data Analysis (EDA)",
+      "summary": "To introduce students to the process of Exploratory Data Analysis (EDA) and its importance in understanding datasets before applying machine learning algorithms.",
+      "downloadedAt": "2026-12-12T07:26:16.750Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__5",
+      "name": "Data Preprocessing",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/data-preprocessing/",
+      "extractedTitle": "Data Preprocessing",
+      "summary": "To introduce students to essential data preprocessing techniques that prepare raw data for machine learning algorithms.",
+      "downloadedAt": "2026-12-12T07:26:16.769Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__6",
+      "name": "Evaluation Metrics, Overfitting/Underfitting",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/evaluation-metrics-overfitting-underfitting/",
+      "extractedTitle": "Evaluation Metrics, Overfitting/Underfitting",
+      "summary": "Evaluation Metrics, Overfitting/Underfitting To investigate the impact of overfitting in machine learning models and understand the importance of proper data splitting for effective model evaluation. This study will analyze how overfitting affects model performance, the consequences of poor generalization, and the role of train-test-validation splits in preventing overfitting and ensuring reliable model assessment",
+      "downloadedAt": "2026-12-12T07:26:17.270Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__7",
+      "name": "Movie Review Sentiment Analysis using Naïve Bayes",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/movie-review-sentiment-naive-bayes/",
+      "extractedTitle": "Movie Review Sentiment Analysis using Naïve Bayes",
+      "summary": "Movie Review Sentiment Analysis using Naïve Bayes To understand how the Naïve Bayes algorithm can be applied for sentiment analysis by classifying movie reviews as positive or negative. Learners will explore the key steps involved, including data preprocessing, model training, and model evaluation. The aim also includes understanding performance metrics such as accuracy, precision, recall, and F1-score to assess the effectiveness of the classifier.",
+      "downloadedAt": "2026-12-12T07:26:16.756Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__8",
+      "name": "Student Performance Prediction Using Linear Regression",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/student-performance-linear-regression/",
+      "extractedTitle": "Student Performance Prediction Using Linear Regression",
+      "summary": "Student Performance Prediction Using Linear Regression The aim of this simulation is to provide students with practical experience in using linear regression to predict how study hours affect academic performance.",
+      "downloadedAt": "2026-12-12T07:26:16.769Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__9",
+      "name": "Comparison of Linear, Lasso, and Ridge Regression",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/linear-lasso-ridge-comparison/",
+      "extractedTitle": "Comparison of Linear, Lasso, and Ridge Regression",
+      "summary": "Comparison of Linear, Lasso, and Ridge Regression The aim of this experiment is to compare the performance of Linear Regression , Lasso Regression , and Ridge Regression to determine the most effective approach for predictive accuracy. The experiment evaluates each model using key error metrics and examines how L1 (Lasso) and L2 (Ridge) regularization influence accuracy, model stability, and coefficient behavior to identify the most reliable predictive approach.",
+      "downloadedAt": "2026-12-12T07:26:16.794Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__10",
+      "name": "Predicting Credit Card Fraud using Support Vector Machine",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/credit-card-fraud-svm/",
+      "extractedTitle": "Predicting Credit Card Fraud using Support Vector Machine",
+      "summary": "Predicting Credit Card Fraud using Support Vector Machine The aim of this experiment is to develop and evaluate a Support Vector Machine (SVM) model for the detection of credit card fraud. The objective is to investigate the effectiveness of SVM in accurately distinguishing between legitimate and fraudulent credit card transactions.",
+      "downloadedAt": "2026-12-12T07:26:16.778Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__11",
+      "name": "Telecom Customer Churn Prediction using Decision Tree & Random Forest",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/telecom-customer-churn/",
+      "extractedTitle": "Telecom Customer Churn Prediction using Decision Tree & Random Forest",
+      "summary": "Telecom Customer Churn Prediction using Decision Tree & Random Forest The aim of this experiment is to develop and evaluate Decision Tree & Random Forest models for predicting customer churn in a telecommunications company. The objective is to investigate the effectiveness of these models in predicting the customer churn in a Telecom Company.",
+      "downloadedAt": "2026-12-12T07:26:17.065Z"
+    },
+    {
+      "id": "cse-introductory-data-science-lab-new__12",
+      "name": "Clustering wines using K-Means",
+      "url": "https://ids-amrt.vlabs.ac.in/exp/clustering-wines-k-means/",
+      "extractedTitle": "Clustering wines using K-Means",
+      "summary": "The aim of this experiment is to understand and apply K-means clustering, an unsupervised machine learning algorithm, to a wine dataset in order to group similar wines based on their characteristics",
+      "downloadedAt": "2026-12-12T07:26:16.793Z"
+    }
+  ]
+}

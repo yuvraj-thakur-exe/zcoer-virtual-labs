@@ -1,0 +1,63 @@
+{
+  "labId": "cse-computer-organization-lab",
+  "name": "Computer Organization Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-computer-organization-lab__1",
+      "name": "Representation of Integers and their Arithmetic",
+      "url": "https://cse11-iiith.vlabs.ac.in/exp/integers-arithmetic/",
+      "extractedTitle": "Representation of Integers and their Arithmetic",
+      "summary": "Representation of Integers and their Arithmetic Integers are primitive data structures provided by default by almost all processors and programming languages. In this lab, we study the representation of integers and the arithmetic operations on them. Please read the Lecture Notes at this link for the necessary background to work on this experiment.",
+      "downloadedAt": "2026-12-12T07:26:15.385Z"
+    },
+    {
+      "id": "cse-computer-organization-lab__2",
+      "name": "Representation of Floating Point Numbers and their Arithmetic",
+      "url": "https://cse11-iiith.vlabs.ac.in/exp/floating-point-numbers/",
+      "extractedTitle": "Floating Point Numbers Representation",
+      "summary": "Floating Point Numbers Representation Many scientific applications involve computations involving just not integers but also real numbers. In computers we cannot precisely represent all of the real numbers. However we can still have a useful and effective representation of them with certain loss in precision. In this lab we shall understand the basic concepts of Floating Point Numbers and their conversion to and from decimal form.",
+      "downloadedAt": "2026-12-12T07:26:15.399Z"
+    },
+    {
+      "id": "cse-computer-organization-lab__3",
+      "name": "Virtual Memory",
+      "url": "https://cse11-iiith.vlabs.ac.in/exp/virtual-memory/",
+      "extractedTitle": "Virtual Memory",
+      "summary": "Virtual Memory provides a clean address space to the processes. Also by swapping in and swapping out pages gives the illusion of the availability of a large physical memory module to the users.",
+      "downloadedAt": "2026-12-12T07:26:16.150Z"
+    },
+    {
+      "id": "cse-computer-organization-lab__4",
+      "name": "MIPS Assembly Language Programming - 1",
+      "url": "https://cse11-iiith.vlabs.ac.in/exp/mips1/",
+      "extractedTitle": "MIPS Assembly Language Programming",
+      "summary": "MIPS Assembly Language Programming A High Level Programming Language like C provides abstractions to program an underlying computing system. The following is a broad classification of various abstractions. Data Abstractions: Data Abstractions provide certain primitive data types like int, float, char etc. and a mechanism (like structures, arrays etc.) to hierarchilaly compose the primitive data types to create new abstract data types. Data Processing Abstractions: Data Processing Abstractions provide operations (like addition, multiplication, comparison etc.) which act on the primitive data types which can again be composed to act on user-def",
+      "downloadedAt": "2026-12-12T07:26:15.889Z"
+    },
+    {
+      "id": "cse-computer-organization-lab__5",
+      "name": "ARM Assembly Language Programming - 1",
+      "url": "https://cse11-iiith.vlabs.ac.in/exp/arm1/",
+      "extractedTitle": "ARM Assembly Language Programming",
+      "summary": "ARM Assembly Language Programming A High Level Programming Language like C provides abstractions to program an underlying computing system. The following is a broad classification of various abstractions. Data Abstractions: Data Abstractions provide certain primitive data types like int, float, char etc. and a mechanism (like structures, arrays etc.) to hierarchilaly compose the primitive data types to create new abstract data types. Data Processing Abstractions: Data Processing Abstractions provide operations (like addition, multiplication, comparison etc.) which act on the primitive data types which can again be composed to act on user-defi",
+      "downloadedAt": "2026-12-12T07:26:15.652Z"
+    },
+    {
+      "id": "cse-computer-organization-lab__6",
+      "name": "ARM Assembly Language Programming - 2",
+      "url": "https://cse11-iiith.vlabs.ac.in/exp/arm2/",
+      "extractedTitle": "Implementing Procedures using ARM ISA",
+      "summary": "Implementing Procedures using ARM ISA Procedures allows a user to define his/her own operation to act upon primitive or user defined data types. Further it allows modular development of programs enabling software readability, maintainability and efficiency also.",
+      "downloadedAt": "2026-12-12T07:26:15.404Z"
+    },
+    {
+      "id": "cse-computer-organization-lab__7",
+      "name": "Single Cycle MIPS CPU",
+      "url": "https://cse11-iiith.vlabs.ac.in/exp/single-cycle-mips/",
+      "extractedTitle": "Single Cycle",
+      "summary": "There are multiple approaches for CPU design. In this lab we shall understand the Single Cycle CPU design for a subset of instructions from the MIPS ISA.",
+      "downloadedAt": "2026-12-12T07:26:15.643Z"
+    }
+  ]
+}

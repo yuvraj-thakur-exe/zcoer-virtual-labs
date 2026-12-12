@@ -1,0 +1,71 @@
+{
+  "labId": "ece-analog-and-digital-electronics-lab-i-new",
+  "name": "Analog and Digital Electronics Lab I (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__1",
+      "name": "Familiarisation with General Bread Board",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/general-bread-board/",
+      "extractedTitle": "Familiarization with general bread board.",
+      "summary": "Familiarization with general bread board.",
+      "downloadedAt": "2026-12-12T07:24:54.630Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__2",
+      "name": "Familiarization of ICs",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/familiarization-of-ics/",
+      "extractedTitle": "Familiarisation of ICs.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:24:55.709Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__3",
+      "name": "To verify De-Morgan's theorems",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/de-morgans-theorems/",
+      "extractedTitle": "To verify De-Morgan's theorems.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.615Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__5",
+      "name": "Full Subtractor using 4:1 MUX",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/full-subtractor/",
+      "extractedTitle": "Full Subtractor using 4:1 MUX.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:11.853Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__6",
+      "name": "To design a BCD to Decimal decoder",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/decimal-decoder/",
+      "extractedTitle": "To design a BCD to Decimal decoder.",
+      "summary": "To design a BCD to Decimal decoder.",
+      "downloadedAt": "2026-12-12T07:24:55.766Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__7",
+      "name": "Even/Odd Parity Generator",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/parity-generator/",
+      "extractedTitle": "Even/Odd Parity Generator.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.622Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__8",
+      "name": "Generation of clock using NAND and NOR gate",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/generation-of-clock/",
+      "extractedTitle": "Generation of Clock Pulse using NAND gate.",
+      "summary": "Generation of Clock Pulse using NAND gate.",
+      "downloadedAt": "2026-12-12T07:24:54.626Z"
+    },
+    {
+      "id": "ece-analog-and-digital-electronics-lab-i-new__9",
+      "name": "Application of basic logic gates in fire and burglar alarms",
+      "url": "https://ade-iitr.vlabs.ac.in/exp/logic-gates/",
+      "extractedTitle": "Application of basic logic gates in fire and burglar alarms.",
+      "summary": "Application of basic logic gates in fire and burglar alarms. (i) Fire alarm system (ii) Burglar alarm system",
+      "downloadedAt": "2026-12-12T07:26:12.322Z"
+    }
+  ]
+}

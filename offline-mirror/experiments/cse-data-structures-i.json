@@ -1,0 +1,127 @@
+{
+  "labId": "cse-data-structures-i",
+  "name": "Data Structures - I",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-data-structures-i__1",
+      "name": "Bubble Sort",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/bubble-sort/index.html",
+      "extractedTitle": "Bubble Sort",
+      "summary": "In this experiment, we will be able to do the following: Given an unsorted array of numbers, generate a sorted array of numbers by applying Bubble Sort. Optimise the Bubble Sort algorithm to achieve better performance. Demonstrate knowledge of time complexity of Bubble Sort by counting the number of operations involved in each iteration. Compare Bubble Sort with other sorting algorithms and realise Bubble Sort as a stable comparison sorting algorithm.",
+      "downloadedAt": "2026-12-12T07:26:15.983Z"
+    },
+    {
+      "id": "cse-data-structures-i__2",
+      "name": "Merge Sort",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/merge-sort/index.html",
+      "extractedTitle": "Merge Sort",
+      "summary": "In this experiment, you will be able to do the following: Learn about the divide and conquer strategy and how it can be used to solve the sorting problem. Given an unsorted array of numbers, generate a sorted array of numbers by applying Merge Sort Understand Merge Sort operations: splitting and merging, also the associated time complexity through interactive animations. Demonstrate knowledge of time complexity of Merge Sort by counting the number of operations involved in splitting the array at each level and then merging in sorted order. Compare Merge Sort with other sorting algorithms and realise Merge Sort as a stable comparison sorting a",
+      "downloadedAt": "2026-12-12T07:26:15.730Z"
+    },
+    {
+      "id": "cse-data-structures-i__3",
+      "name": "Heap Sort",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/heap-sort/index.html",
+      "extractedTitle": "Heap Sort",
+      "summary": "In this experiment, we will be able to do the following: Demonstrate understanding of the concepts of inserting elements into the heap, extract max operation and the rebuild operation in Heap Sort as key operations in Heap Sort Given an unsorted array of numbers, generate a sorted array of numbers by applying Heap Sort Understand Heap Sort operations and associated time complexity through interactive animations Demonstrate knowledge of time complexity of Heap Sort by counting the number of operations involved in inserting heap and removing the root till the array becomes sorted (heapify operation)",
+      "downloadedAt": "2026-12-12T07:26:16.231Z"
+    },
+    {
+      "id": "cse-data-structures-i__4",
+      "name": "Quick Sort",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/quick-sort/index.html",
+      "extractedTitle": "Quick Sort Experiment",
+      "summary": "In this experiment, we will be able to do the following: Given an unsorted array of numbers, generate a sorted array of numbers by applying Quick Sort. Given an unsorted array of numbers, we will understand how to partition an array. This is an important concept in Quick Sort which is used recursively on the partitioned arrays to sort the numbers.",
+      "downloadedAt": "2026-12-12T07:26:15.999Z"
+    },
+    {
+      "id": "cse-data-structures-i__5",
+      "name": "Depth First Search",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/depth-first-search/index.html",
+      "extractedTitle": "Depth First Search",
+      "summary": "In this experiment, we will be learn about: Understand the basics of graphs and their representations. Understand the working of Depth First Traversal Algorithm for searching nodes. Given a graph, understand the progression of the Depth First Traversal Algorithm and search for particular nodes. Demonstrate the knowledge of time complexity of the Depth First Search Traversal algorithm.",
+      "downloadedAt": "2026-12-12T07:26:15.999Z"
+    },
+    {
+      "id": "cse-data-structures-i__6",
+      "name": "Breadth First Search",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/breadth-first-search/index.html",
+      "extractedTitle": "Breadth First Search",
+      "summary": "In this experiment, we will be able to do the following: Study the basic concepts of Graphs and Queues and their representation. Study the various Graph traversal algorithms and difference between them. Understand the BFS Graph traversal using queues. Demonstrate knowledge of time complexity and space complexity of performing a BFS on a given graph.",
+      "downloadedAt": "2026-12-12T07:26:16.267Z"
+    },
+    {
+      "id": "cse-data-structures-i__7",
+      "name": "Tree Traversal",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/tree-traversal/index.html",
+      "extractedTitle": "Tree Traversal",
+      "summary": "In this experiment, you will be able to do the following: Iterative and recursive traversals on Binary Tree, their algorithms, time and space complexity analysis. Difference between search and traversal in a binary tree. Understand the two broad categories of traversals, Breadth First and Depth First Traversal. Given an inorder and preorder/postorder traversal , re-construct a binary tree. Applications of different traversals in computer programming and compilers.",
+      "downloadedAt": "2026-12-12T07:26:17.497Z"
+    },
+    {
+      "id": "cse-data-structures-i__8",
+      "name": "Binary Search Trees",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/binary-search-trees/index.html",
+      "extractedTitle": "Binary Search Tree",
+      "summary": "In this experiment on Binary search tree, we will learn the following: Structure, representation and Implementation of BST. Getting acquainted with Terminologies related to trees, Binary trees and BST. Binary Search Tree property and differences between a binary tree and a binary search tree. Operations on BST, their algorithms and time and space complexity analysis. Uses and relationship with other data structures such as Dictionaries and priority Queues. Applications of a BST in searching, sorting etc.",
+      "downloadedAt": "2026-12-12T07:26:15.764Z"
+    },
+    {
+      "id": "cse-data-structures-i__9",
+      "name": "Stacks Queues",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/stacks-queues/index.html",
+      "extractedTitle": "Stacks and Queues",
+      "summary": "In this experiment, you will be learn about : Gain a basic understanding of Stacks and Queues as an abstract data type Understand stack and queue operations and associated time complexity through interactive animations Understand applications of Stacks and Queues",
+      "downloadedAt": "2026-12-12T07:26:15.754Z"
+    },
+    {
+      "id": "cse-data-structures-i__10",
+      "name": "Infix to Postfix",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/infix-postfix/index.html",
+      "extractedTitle": "Infix and Postfix",
+      "summary": "In this experiment we will be able to learn the following topics : Formal Definitions of Infix and Postfix expressions. Basic concepts behind Infix to Postfix conversion. Conversion methods from Infix to Postfix. Evaluation method of Postfix Expressions.",
+      "downloadedAt": "2026-12-12T07:26:15.765Z"
+    },
+    {
+      "id": "cse-data-structures-i__11",
+      "name": "Unsorted Arrays",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/unsorted-arrays/index.html",
+      "extractedTitle": "Unsorted Arrays vs Binary Search",
+      "summary": "Unsorted Arrays vs Binary Search In this experiment, you will be able to do the following: Given an unsorted array of numbers, search for a given element using Linear Search. Explain why Linear Search can be applied directly to an unsorted array. Understand the prerequisite of Binary Search and explain why the array must be sorted before Binary Search can be applied. Use sorting as a preprocessing step and then apply Binary Search to search for elements efficiently. Compare Linear Search with the combination of sorting and Binary Search in terms of time and auxiliary space complexity. Understand the difference between the cost of a single sea",
+      "downloadedAt": "2026-12-12T07:26:16.277Z"
+    },
+    {
+      "id": "cse-data-structures-i__12",
+      "name": "Hashtables",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/hashtables/index.html",
+      "extractedTitle": "Hash Tables",
+      "summary": "In this experiment, we will be able to do the following : Have an understanding of the basic method of hashing strings. Know the various methods of handling collisions in hashing. Demonstrate knowledge of time and space complexity of hashing techniques.",
+      "downloadedAt": "2026-12-12T07:26:15.779Z"
+    },
+    {
+      "id": "cse-data-structures-i__13",
+      "name": "Linked lists",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/linked-list/index.html",
+      "extractedTitle": "Linked List",
+      "summary": "In this experiment on Linked Lists, you will learn following topics: How is linked list stored in memory? Types of Linked Lists(Operations and time complexity analysis of each type) Singly linked List",
+      "downloadedAt": "2026-12-12T07:26:15.786Z"
+    },
+    {
+      "id": "cse-data-structures-i__14",
+      "name": "Polynomial Arithmetic using linked lists",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/poly-arithmetic/index.html",
+      "extractedTitle": "Polynomial Arithmetic",
+      "summary": "In this experiment, you will be able to do the following: Demonstrate understanding of the concepts of Polynomial using Linked list Given a polynomial, one can learn practically on how to add, subtract and multiply using Linked list",
+      "downloadedAt": "2026-12-12T07:26:15.787Z"
+    },
+    {
+      "id": "cse-data-structures-i__15",
+      "name": "Stacks and Queues",
+      "url": "https://ds1-iiith.vlabs.ac.in/exp/stacks-queues/index.html",
+      "extractedTitle": "Stacks and Queues",
+      "summary": "In this experiment, you will be learn about : Gain a basic understanding of Stacks and Queues as an abstract data type Understand stack and queue operations and associated time complexity through interactive animations Understand applications of Stacks and Queues",
+      "downloadedAt": "2026-12-12T07:26:15.754Z"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "labId": "civil-marine-structure-lab",
+  "name": "Marine Structure Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-marine-structure-lab__1",
+      "name": "Wave Attenuation in Pile Based Breakwater",
+      "url": "https://ms-nitk.vlabs.ac.in/exp/pile-based-breakwater/",
+      "extractedTitle": "Wave Attenuation in Pile Based Breakwater",
+      "summary": "Wave Attenuation in Pile Based Breakwater To understand the wave attenuation pattern in single row and double row pile based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
+      "downloadedAt": "2026-12-12T07:26:25.619Z"
+    },
+    {
+      "id": "civil-marine-structure-lab__2",
+      "name": "Wave Attenuation in Vegetation Based Breakwater",
+      "url": "https://ms-nitk.vlabs.ac.in/exp/vegetation-based-breakwater/",
+      "extractedTitle": "Wave Attenuation in Vegetation Based Breakwater",
+      "summary": "Wave Attenuation in Vegetation Based Breakwater To understand the wave attenuation pattern in, with vegetation and without vegetation based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
+      "downloadedAt": "2026-12-12T07:26:25.865Z"
+    },
+    {
+      "id": "civil-marine-structure-lab__3",
+      "name": "Specific Gravity of Cement and Aggregates",
+      "url": "https://ms-nitk.vlabs.ac.in/exp/cement-and-aggregates/",
+      "extractedTitle": "Specific Gravity of Cement and Aggregates",
+      "summary": "Specific Gravity of Cement and Aggregates To determine the specific gravity of cement and aggregates using Le-Chatelier flask and Pycnometer respectively.",
+      "downloadedAt": "2026-12-12T07:26:26.118Z"
+    },
+    {
+      "id": "civil-marine-structure-lab__4",
+      "name": "Fineness Modulus of Cement and Aggregates",
+      "url": "https://ms-nitk.vlabs.ac.in/exp/fineness-modulus-of-aggregates/",
+      "extractedTitle": "Fineness Modulus of Cement and Aggregates",
+      "summary": "Fineness Modulus of Cement and Aggregates To determine the fineness modulus of cement, fine aggregate and course aggregate.",
+      "downloadedAt": "2026-12-12T07:26:25.630Z"
+    },
+    {
+      "id": "civil-marine-structure-lab__5",
+      "name": "Standard Consistency and Initial Setting Time of Cement",
+      "url": "https://ms-nitk.vlabs.ac.in/exp/time-of-cement/",
+      "extractedTitle": "Standard Consistency and Initial Setting Time of Cement",
+      "summary": "Standard Consistency and Initial Setting Time of Cement To determine standard consistency and initial setting time of a given cement sample by Vicat apparatus, and to analyse the effect on consistency of cement with increasing water content.",
+      "downloadedAt": "2026-12-12T07:26:25.643Z"
+    },
+    {
+      "id": "civil-marine-structure-lab__6",
+      "name": "Concrete Mix Design",
+      "url": "https://ms-nitk.vlabs.ac.in/exp/concrete-mix-design/",
+      "extractedTitle": "Concrete Mix Design",
+      "summary": "To determine the mix proportion for selected grades of concrete, and to understand the effect of water-cement ratio on strength of concrete and effect under or over-designed concrete.",
+      "downloadedAt": "2026-12-12T07:26:25.677Z"
+    },
+    {
+      "id": "civil-marine-structure-lab__7",
+      "name": "Slump Test",
+      "url": "https://ms-nitk.vlabs.ac.in/exp/slump-test/",
+      "extractedTitle": "Slump Test",
+      "summary": "To determine the workability of concrete mix.",
+      "downloadedAt": "2026-12-12T07:26:25.666Z"
+    }
+  ]
+}

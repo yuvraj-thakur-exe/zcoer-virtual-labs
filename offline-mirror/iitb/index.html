@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Virtual Labs</title>
+
+   <!-- Primary Meta Tags -->
+   <meta name="title" content="Virtual Labs IIT Bombay">
+
+   <!--====== Favicon Icon ======-->
+   <link rel="shortcut icon" href="assets/images/header_img/vlabs-favicon.jpg" type="image/svg" />
+
+   <!-- font awesome cdn link -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+   <script src="./assets/js/template_js/axios.min.js"></script>
+
+   <!-- mapbox links -->
+   <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
+   <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+
+   <!-- ===== All CSS files ===== -->
+   <link rel="stylesheet" href="./assets/css/template_css/bootstrap.min.css">
+   <link rel="stylesheet" href="./assets/css/custom_css/header.css">
+   <link rel="stylesheet" href="./assets/css/custom_css/footer.css">
+   <link rel="stylesheet" href="./assets/css/template_css/styles.css">
+   <link rel="stylesheet" href="./assets/css/custom_css/custom.css">
+
+   <!-- ====== Jquery link ====== -->
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+</head>
+
+<body>
+   <!-- ===== Header Start ===== -->
+   <div class="header">
+   </div>
+   <!-- ===== Header End ===== -->
+
+   <!-- ====== Hero Start ====== -->
+   <!-- <section class="ud-hero" id="home">
+      <div class="container">
+         <div class="row">
+            <div class="col-lg-12">
+               <div class="ud-hero-content wow fadeInUp" data-wow-delay=".2s">
+                  <h1 class="ud-hero-title">
+                     Welcome to Virtual Labs
+                  </h1>
+                  <div id="home-img" style="border-radius: 5px; border: transparent;">
+                     <img src="./assets/images/home-img.jpeg" alt="img" style="width: 100%; border-radius: 10px;">
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section> -->
+   <!-- ====== Hero End ====== -->
+
+   <!--====== SLIDER PART START ======-->
+
+   <section id="home" class="slider_area">
+      <div id="carouselThree" class="carousel slide" data-ride="carousel">
+         <!-- <ol class="carousel-indicators">
+      <li data-target="#carouselThree" data-slide-to="0" class="active"></li>
+      <li data-target="#carouselThree" data-slide-to="1"></li>
+      <li data-target="#carouselThree" data-slide-to="2"></li>
+   </ol> -->
+
+         <div class="carousel-inner">
+            <div class="carousel-item active">
+               <div class="container">
+                  <div class="row">
+                     <div class="col-lg-6">
+                        <div class="slider-content">
+                           <h1 class="title">Welcome to Virtual Labs</h1>
+                        </div>
+                     </div>
+                  </div> <!-- row -->
+               </div> <!-- container -->
+               <div class="slider-image-box d-lg-flex align-items-center" style="width: 50%; ">
+                  <div class="slider-image">
+                     <img style="border-radius: 5px;" src="./assets/images/main_img/home-img.jpeg" alt="Hero">
+                  </div> <!-- slider-imgae -->
+               </div> <!-- slider-imgae box -->
+            </div> <!-- carousel-item -->
+
+            <div class="carousel-item ">
+               <div class="container">
+                  <div class="col-lg-2" style="right: 1%;"> <!--remove style from this line when map is added -->
+                     <div class="slider-content">
+                        <h1 class="title">Nodal Centers </h1>
+                     </div> <!-- slider-content -->
+                  </div>
+               </div> <!-- container -->
+
+               <!--remove section start(this section is to be removed when map is added)-->
+               <div class="slider-image-box d-lg-flex align-items-center" style="width: 50%; right: 5vw;">
+                  <div class="slider-image">
+                     <img style="border-radius: 5px;" src="./assets/images/main_img/map-screenshot.png" alt="Map">
+                  </div> <!-- slider-imgae -->
+               </div> <!-- slider-imgae box -->
+               <!--remove section end(this section is to be removed when map is added)-->
+               <!-- <div id="map-container">
+                  <div id="map">
+
+                  </div>
+               </div> -->
+            </div> <!-- carousel-item -->
+         </div>
+
+         <a class="carousel-control-prev" href="#carouselThree" role="button" data-slide="prev">
+            <i class="fa-solid fa-angle-left"></i>
+         </a>
+         <a class="carousel-control-next" href="#carouselThree" role="button" data-slide="next">
+            <i class="fa-solid fa-angle-right"></i>
+         </a>
+      </div>
+   </section>
+
+   <!--====== SLIDER PART ENDS ======-->
+
+   <!-- ====== Features Start ====== -->
+   <section id="features" class="ud-features">
+      <div class="container">
+         <div class="row">
+            <div class="col-lg-12">
+               <div class="ud-section-title">
+                  <h2>Features of MoE VLabs</h2>
+               </div>
+            </div>
+         </div>
+         <div class="row">
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".1s">
+                  <div class="ud-feature-icon">
+                     <i class="fa-solid fa-laptop-file"></i>
+                  </div>
+                  <div class="ud-feature-content">
+                     <p class="ud-feature-desc">
+                        Remote-access to simulation-based Labs in various disciplines of Science and Engineering.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".15s">
+                  <div class="ud-feature-icon">
+                     <i class="fa-solid fa-chalkboard-user"></i>
+                  </div>
+                  <div class="ud-feature-content">
+                     <p class="ud-feature-desc">
+                        Enthuse students to conduct experiments by arousing their curiosity. This would help them in
+                        learning basic and advanced concepts through remote experimentation.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".25s">
+                  <div class="ud-feature-icon">
+                     <i class="fa-solid fa-microscope"></i>
+                  </div>
+                  <div class="ud-feature-content">
+                     <p class="ud-feature-desc">
+                        ~1000 Experiments hosted covering 9 Disciplines of Engineering and Science. Mapped onto AICTE
+                        and UGC curriculum.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-sm-6">
+               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".2s">
+                  <div class="ud-feature-icon">
+                     <i class="fa-solid fa-list-check"></i>
+                  </div>
+                  <div class="ud-feature-content">
+                     <p class="ud-feature-desc">
+                        A complete Learning Management System around the Virtual Labs where the students/ teachers can
+                        avail the various tools for learning, including additional web-resources, video-lectures,
+                        animated demonstrations and self-evaluation.
+                     </p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+   <!-- ====== Features End ====== -->
+
+   <!--====== DISCIPLINES START ======-->
+   <section id="disciplines" class="disciplines-area ">
+      <div class="container">
+         <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-10">
+               <div class="section-title text-center pb-25">
+                  <h2 class="title">Disciplines and Domains</h2>
+               </div> <!-- section title -->
+            </div>
+         </div> <!-- row -->
+         <div class="row justify-content-center">
+            <div class="discipline-card more-content col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-tower-cell fa-4x"></i>
+                  </div>
+                  <a href="./discipline.html?discipline=Electronics_%26_Communications">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Electronics & Communications</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card more-content col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-computer fa-4x"></i>
+                  </div><a href="./discipline.html?discipline=Computer_Science_%26_Engineering">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Computer Science & Engineering</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-regular fa-lightbulb fa-4x"></i>
+                  </div>
+
+                  <a href="./discipline.html?discipline=Electrical_Engineering">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Electrical Engineering</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-gears fa-4x"></i>
+                  </div>
+
+                  <a href="./discipline.html?discipline=Mechanical_Engineering">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Mechanical Engineering</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-flask-vial fa-4x"></i>
+                  </div>
+
+                  <a href="./discipline.html?discipline=Chemical_Engineering">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Chemical Engineering</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card more-content col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-dna fa-4x"></i>
+                  </div>
+
+                  <a href="./discipline.html?discipline=Biotechnology_and_Biomedical_Engineering">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Biotechnology & Biomedical Engineering</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-city fa-4x"></i>
+                  </div>
+
+                  <a href="./discipline.html?discipline=Civil_Engineering">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Civil Engineering</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-atom fa-4x"></i>
+                  </div>
+
+                  <a href="./discipline.html?discipline=Physical_Sciences">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Physical Sciences</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
+               <div class="disciplines-style mt-30">
+                  <div class="disciplines-icon text-center">
+                     <i class="fa-solid fa-flask fa-4x"></i>
+                  </div>
+
+                  <a href="./discipline.html?discipline=Chemical_Sciences">
+                     <div class="disciplines-header text-center">
+                        <h5 class="sub-title">Chemical Sciences</h5>
+                     </div>
+                  </a>
+               </div> <!-- disciplines style one -->
+            </div>
+         </div> <!-- row -->
+      </div> <!-- container -->
+   </section>
+   <!--====== DISCIPLINES ENDS ======-->
+
+   <!-- ====== About Start ====== -->
+   <div id="about" class="ud-about">
+      <h2 id="about-title">About Us</h2>
+      <div class="container">
+         <div class="ud-about-wrapper wow fadeInUp" data-wow-delay=".2s">
+            <div class="ud-about-content-wrapper">
+               <div class="ud-about-content">
+                  <h2 class="tag">Virtual Labs</h2>
+                  <p>
+                     Virtual Labs will provide to the students the result of an experiment by one of the following
+                     methods (or possibly a combination). Modeling the physical phenomenon by a set of equations and
+                     carrying out simulations to yield the result of the particular experiment.
+                  </p>
+                  <div class="collapse" id="about-virtualLabs">
+                     <p>
+                        This can, at-the-best,
+                        provide an approximate version of the ‘real-world’ experiment. Providing measured data for
+                        virtual
+                        lab experiments corresponding to the data previously obtained by measurements on an actual
+                        system.
+                        Remotely triggering an experiment in an actual lab and providing the student the result of the
+                        experiment through the computer interface. This would entail carrying out the actual lab
+                        experiment
+                        remotely.
+                     </p>
+                  </div>
+                  <a href="javascript:void(0)" id="about-read-more" data-bs-toggle="collapse"
+                     data-bs-target="#about-virtualLabs" aria-expanded="false" aria-controls="about-virtualLabs"
+                     onclick="toggleReadMore(this)">Read
+                     more</a>
+               </div>
+            </div>
+            <div class="ud-about-content-wrapper">
+               <div class="ud-about-content">
+                  <h2 class="tag">Salient Features</h2>
+                  <p>
+                     Virtual Labs will be made more effective and realistic by providing additional inputs to the
+                     students like accompanying audio and video streaming of an actual lab experiment and equipment. For
+                     the ‘touch and feel’ part, the students can possibly visit an actual laboratory for a short
+                     duration.
+                  </p>
+               </div>
+            </div>
+
+
+         </div>
+         <div class="ud-about-wrapper wow fadeInUp" data-wow-delay=".2s">
+            <div class="ud-about-content-wrapper">
+               <div class="ud-about-content">
+                  <h2 class="tag">Objectives</h2>
+                  <p>
+                     To provide remote-access to Labs in various disciplines of Science and Engineering. These Virtual
+                     Labs would cater to students at the undergraduate level, post graduate level as well as to research
+                     scholars.
+                  </p>
+                  <div class="collapse" id="about-objectives">
+                     <p>
+                        To enthuse students to conduct experiments by the arousing their curiosity. This would help them
+                        in
+                        learning basic and advanced concepts through remote experimentation.
+                     </p>
+                     <p>
+                        To provide a complete Learning Management System around the Virtual Labs where the students can
+                        avail the various tools for learning, including additional web-resources, video-lectures,
+                        animated
+                        demonstrations and self evaluation.
+                     </p>
+                     <p>
+                        To share costly equipment and resources, which are otherwise available to limited number of
+                        users
+                        due to constraints on time and geographical distances.
+                     </p>
+                  </div>
+                  <a href="javascript:void(0)" id="about-read-more" data-bs-toggle="collapse"
+                     data-bs-target="#about-objectives" aria-expanded="false" aria-controls="about-objectives"
+                     onclick="toggleReadMore(this)">Read more</a>
+
+
+               </div>
+            </div>
+            <div class="ud-about-content-wrapper">
+               <div class="ud-about-content">
+                  <h2 class="tag">The Philosophy</h2>
+                  <p>
+                     Physical distances and the lack of resources make us unable to perform experiments, especially when
+                     they involve sophisticated instruments. Also, good teachers are always a scarce resource. Web-based
+                     and video-based courses address the issue of teaching to some extent.
+                  </p>
+
+                  <div class="collapse" id="about-philosophy">
+                     <p>
+                        Conducting joint experiments
+                        by two participating institutions and also sharing costly resources has always been a challenge.
+                        With the present day internet and computer technologies the above limitations can no more hamper
+                        students and researchers in enhancing their skills and knowledge. Also, in a country such as
+                        ours,
+                        costly instruments and equipment need to be shared with fellow researchers to the extent
+                        possible.
+                     </p>
+
+                     <p>
+                        Web enabled experiments can be designed for remote operation and viewing so as to enthuse the
+                        curiosity and innovation into students. This would help in learning basic and advanced concepts
+                        through remote experimentation.Today most equipment has a computer interface for control and
+                        data
+                        storage. It is possible to design good experiments around some of this equipment which would
+                        enhance the learning of a student.
+
+                     </p>
+                     <p>
+                        Internet-based experimentation further permits use of resources – knowledge, software, and data
+                        available on the web, apart from encouraging skillful experiments being simultaneously performed
+                        at
+                        points separated in space (and possibly, time).
+                     </p>
+                  </div>
+                  <a href="javascript:void(0)" id="about-read-more" style="margin-top:0px;" data-bs-toggle="collapse"
+                     data-bs-target="#about-philosophy" aria-expanded="false" aria-controls="about-philosophy"
+                     onclick="toggleReadMore(this)">Read
+                     more</a>
+               </div>
+            </div>
+
+         </div>
+      </div>
+   </div>
+   <!-- ====== About End ====== -->
+
+   <!-- ====== FAQ Start ====== -->
+   <!-- <section id="faq" class="ud-faq">
+      <div class="shape">
+      </div>
+      <div class="container">
+         <div class="row">
+            <div class="col-lg-12">
+               <div class="ud-section-title text-center mx-auto">
+                  <span>FAQ</span>
+                  <h2>Any Questions? Answered</h2>
+                  <p>
+                     There are many variations of passages of Lorem Ipsum available
+                     but the majority have suffered alteration in some form.
+                  </p>
+               </div>
+            </div>
+         </div>
+
+         <div class="row">
+            <div class="col-lg-6">
+               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".1s">
+                  <div class="accordion">
+                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        <span class="icon flex-shrink-0">
+                           <i class="lni lni-chevron-down"></i>
+                        </span>
+                        <span>How to use UIdeck?</span>
+                     </button>
+                     <div id="collapseOne" class="accordion-collapse collapse">
+                        <div class="ud-faq-body">
+                           Lorem Ipsum is simply dummy text of the printing and
+                           typesetting industry. Lorem Ipsum has been the industry's
+                           standard dummy text ever since the 1500s, when an unknown
+                           printer took a galley of type and scrambled it to make a
+                           type specimen book.
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".15s">
+                  <div class="accordion">
+                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        <span class="icon flex-shrink-0">
+                           <i class="lni lni-chevron-down"></i>
+                        </span>
+                        <span>How to download icons from Lineicons?</span>
+                     </button>
+                     <div id="collapseTwo" class="accordion-collapse collapse">
+                        <div class="ud-faq-body">
+                           Lorem Ipsum is simply dummy text of the printing and
+                           typesetting industry. Lorem Ipsum has been the industry's
+                           standard dummy text ever since the 1500s, when an unknown
+                           printer took a galley of type and scrambled it to make a
+                           type specimen book.
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".2s">
+                  <div class="accordion">
+                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        <span class="icon flex-shrink-0">
+                           <i class="lni lni-chevron-down"></i>
+                        </span>
+                        <span>Is GrayGrids part of UIdeck?</span>
+                     </button>
+                     <div id="collapseThree" class="accordion-collapse collapse">
+                        <div class="ud-faq-body">
+                           Lorem Ipsum is simply dummy text of the printing and
+                           typesetting industry. Lorem Ipsum has been the industry's
+                           standard dummy text ever since the 1500s, when an unknown
+                           printer took a galley of type and scrambled it to make a
+                           type specimen book.
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="col-lg-6">
+               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".1s">
+                  <div class="accordion">
+                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                        <span class="icon flex-shrink-0">
+                           <i class="lni lni-chevron-down"></i>
+                        </span>
+                        <span>Can I use this template for commercial project?</span>
+                     </button>
+                     <div id="collapseFour" class="accordion-collapse collapse">
+                        <div class="ud-faq-body">
+                           Lorem Ipsum is simply dummy text of the printing and
+                           typesetting industry. Lorem Ipsum has been the industry's
+                           standard dummy text ever since the 1500s, when an unknown
+                           printer took a galley of type and scrambled it to make a
+                           type specimen book.
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".15s">
+                  <div class="accordion">
+                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                        <span class="icon flex-shrink-0">
+                           <i class="lni lni-chevron-down"></i>
+                        </span>
+                        <span>Do you have plan releasing Play Pro?</span>
+                     </button>
+                     <div id="collapseFive" class="accordion-collapse collapse">
+                        <div class="ud-faq-body">
+                           Lorem Ipsum is simply dummy text of the printing and
+                           typesetting industry. Lorem Ipsum has been the industry's
+                           standard dummy text ever since the 1500s, when an unknown
+                           printer took a galley of type and scrambled it to make a
+                           type specimen book.
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".2s">
+                  <div class="accordion">
+                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseSix">
+                        <span class="icon flex-shrink-0">
+                           <i class="lni lni-chevron-down"></i>
+                        </span>
+                        <span>Where and how to host this template?</span>
+                     </button>
+                     <div id="collapseSix" class="accordion-collapse collapse">
+                        <div class="ud-faq-body">
+                           Lorem Ipsum is simply dummy text of the printing and
+                           typesetting industry. Lorem Ipsum has been the industry's
+                           standard dummy text ever since the 1500s, when an unknown
+                           printer took a galley of type and scrambled it to make a
+                           type specimen book.
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section> -->
+   <!-- ====== FAQ End ====== -->
+
+
+   <!-- ====== Contact Start ====== -->
+   <section id="contact" class="ud-contact">
+      <div class="container">
+         <div class="row align-items-center">
+            <div class="col-xl-7 col-lg-7">
+               <div class="ud-contact-content-wrapper">
+                  <div class="ud-contact-title">
+                     <span>CONTACT US</span>
+                     <h2>
+                        To establish a Nodal Centre at your <br />
+                        Institute
+                     </h2>
+                  </div>
+                  <div class="ud-contact-info-wrapper">
+                     <div class="ud-single-info">
+                        <div class="ud-info-icon">
+                           <i class="lni lni-map-marker"></i>
+                        </div>
+                        <div class="ud-info-meta">
+                           <h5>Our Location</h5>
+                           <p>Virtual Labs <br>Indian Institute of Technology Bombay Mumbai 76. India</p>
+                        </div>
+                     </div>
+                     <div class="ud-single-info">
+                        <div class="ud-info-icon">
+                           <i class="lni lni-envelope"></i>
+                        </div>
+                        <!-- <div class="ud-info-meta">
+                           <h5>How Can We Help?</h5>
+                           <p>info@yourdomain.com</p>
+                           <p>contact@yourdomain.com</p>
+                        </div> -->
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="col-xl-5 col-lg-5">
+               <div class="ud-contact-form-wrapper wow fadeInUp" data-wow-delay=".2s">
+                  <h3 class="ud-contact-form-title">Send us a message to establish a Nodal Centre</h3>
+                  <form class="ud-contact-form">
+                     <iframe aria-label='VLabs-IITB-MoE-Landingpage-Form' frameborder="0"
+                        style="height:770px;width:100%;border:none;"
+                        src='https://forms.zohopublic.in/vlabsbootcamp/form/VLabsIITBMoELandingpageForm/formperma/_4Z1ooqTMo8dgp8_PR2UqBDtYcz1Cof38gFskMu2UFw'></iframe>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+   <!-- ====== Contact End ====== -->
+
+   <!-- ====== Footer Start ====== -->
+   <div class="ud-footer">
+
+   </div>
+   <!-- ====== Footer End ====== -->
+
+   <!-- ====== Back To Top Start ====== -->
+   <a href="javascript:void(0)" class="back-to-top">
+      <i class="fa-solid fa-angle-up"></i>
+   </a>
+   <!-- ====== Back To Top End ====== -->
+
+   <!-- ====== All Javascript Files ====== -->
+   <!-- <script src="./assets/js/vendor/jquery-1.12.4.min.js"></script> -->
+   <script src="./assets/js/template_js/bootstrap.min.js"></script>
+   <script src="./assets/js/template_js/bootstrap.bundle.min.js"></script>
+
+   <script src="./assets/js/header_ts/header.js"></script>
+   <script src="./assets/js/footer_ts/footer.js"></script>
+   <!-- <script src="./assets/js/main_ts/map.js"></script> --> <!-- uncomment when map is added-->
+   <script src="./assets/js/template_js/main.js"></script>
+   <script src="./assets/js/main_ts/script.js"></script>
+
+
+</body>
+
+</html>

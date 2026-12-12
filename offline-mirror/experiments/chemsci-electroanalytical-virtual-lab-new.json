@@ -1,0 +1,87 @@
+{
+  "labId": "chemsci-electroanalytical-virtual-lab-new",
+  "name": "Electroanalytical Virtual Lab (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__1",
+      "name": "Concentration Cells",
+      "url": "https://ea-dei.vlabs.ac.in/exp/concentration-cells/",
+      "extractedTitle": "Electrolytic Concentration Cell.",
+      "summary": "Electrolytic Concentration Cell. To study the effect of concentration of solution on the voltage of the cell.",
+      "downloadedAt": "2026-12-12T07:26:45.237Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__2",
+      "name": "Electrolysis: Faraday Constant and Avogadro Number",
+      "url": "https://ea-dei.vlabs.ac.in/exp/faraday-constant/",
+      "extractedTitle": "Electrolysis: Faraday Constant & Avogadro Number.",
+      "summary": "Electrolysis: Faraday Constant & Avogadro Number. Determination Faraday Constant and Avogadro No. through electrolysis.",
+      "downloadedAt": "2026-12-12T07:26:45.474Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__3",
+      "name": "Cyclic Voltammetry of Ferricyanide System",
+      "url": "https://ea-dei.vlabs.ac.in/exp/modified-carbon-paste/",
+      "extractedTitle": "Cyclic Voltammetry of ferricyanide system",
+      "summary": "Cyclic Voltammetry of ferricyanide system Cyclic voltammetry of ferrocyanide/ferricyanide redox system.",
+      "downloadedAt": "2026-12-12T07:26:45.237Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__4",
+      "name": "Anodic Stripping Voltammetry",
+      "url": "https://ea-dei.vlabs.ac.in/exp/anodic-stripping-voltammetry/",
+      "extractedTitle": "Anodic Stripping Voltammetry",
+      "summary": "Electrochemical measurement of heavy metal ions in a water sample with the help of differential pulse anodic stripping voltammetry. Heavy metal ions are one of the primary sources of water pollution, as they are non- biodegradable and contaminate most of the natural resources occurring in the environment. Accumulating toxic metals or an inadequate balance of the required metals in a diet can cause diseases in the human body, such as modifications to blood pressure, triglycerides, the central nervous system, bones, liver, and kidneys. With the increasing demand for heavy metal detection, electrochemical detection is favorable because of its hi",
+      "downloadedAt": "2026-12-12T07:26:45.254Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__5",
+      "name": "Potentiometric Titration of a Strong Acid and Strong Base",
+      "url": "https://ea-dei.vlabs.ac.in/exp/potentiometric-titration/",
+      "extractedTitle": "Potentiometric titration of a strong acid and strong base.",
+      "summary": "Potentiometric titration of a strong acid and strong base.",
+      "downloadedAt": "2026-12-12T07:26:45.525Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__6",
+      "name": "Heavy Metal Analysis using Differential Pulse Voltammetry (DPV) and Square Wave Voltammetry (SWV) Techniques",
+      "url": "https://ea-dei.vlabs.ac.in/exp/differential-pulse-voltammetry/",
+      "extractedTitle": "Heavy metal analysis using Square Wave Voltammetry (SWV) Technique.",
+      "summary": "Heavy metal analysis using Square Wave Voltammetry (SWV) Technique.",
+      "downloadedAt": "2026-12-12T07:26:45.254Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__7",
+      "name": "Cyclic Voltammetry of Ferrocene-Ferrocenium System",
+      "url": "https://ea-dei.vlabs.ac.in/exp/ferrocene-ferrocenium-system/",
+      "extractedTitle": "Cyclic Voltammetry of ferrocene-ferrocenium system.",
+      "summary": "Cyclic Voltammetry of ferrocene-ferrocenium system.",
+      "downloadedAt": "2026-12-12T07:26:45.253Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__8",
+      "name": "Electrodeposition Study using Amperometry Technique",
+      "url": "https://ea-dei.vlabs.ac.in/exp/amperometry-technique/",
+      "extractedTitle": "Electrodeposition study using Amperometry technique.",
+      "summary": "Electrodeposition study using Amperometry technique. Electrodeposition study using amperometry technique.",
+      "downloadedAt": "2026-12-12T07:26:45.297Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__9",
+      "name": "Redox Analyte Study on Different Electrodes",
+      "url": "https://ea-dei.vlabs.ac.in/exp/redox-analyte-study/",
+      "extractedTitle": "Redox study of Vitamin C using glassy carbon and Bi 2 O 3 modified glassy carbon electrode.",
+      "summary": "Redox study of Vitamin C using glassy carbon and Bi 2 O 3 modified glassy carbon electrode. Electrochemical study of Vitamin C using glassy carbon & Bi 2 O 3 modified glassy carbon electrode.",
+      "downloadedAt": "2026-12-12T07:26:45.277Z"
+    },
+    {
+      "id": "chemsci-electroanalytical-virtual-lab-new__10",
+      "name": "Electrochemical Impedance Spectroscopy Study of Ferricyanide System using Different Working Electrodes",
+      "url": "https://ea-dei.vlabs.ac.in/exp/ferricyanide-system/",
+      "extractedTitle": "Electrochemical Impedance spectroscopy study of ferricyanide system using different working electrodes",
+      "summary": "Electrochemical Impedance spectroscopy study of ferricyanide system using different working electrodes Electrochemical Impedance spectroscopy study of ferricyanide systems using different working electrodes.",
+      "downloadedAt": "2026-12-12T07:26:45.276Z"
+    }
+  ]
+}

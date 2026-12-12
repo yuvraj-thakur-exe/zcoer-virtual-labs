@@ -1,0 +1,55 @@
+{
+  "labId": "chemsci-quantum-chemistry-lab",
+  "name": "Quantum Chemistry Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "chemsci-quantum-chemistry-lab__1",
+      "name": "Conformational analysis of 1,2-dichloroethane",
+      "url": "https://ccnsb04-iiith.vlabs.ac.in/exp/conformational-analysis/",
+      "extractedTitle": "Conformational analysis of 1,2-dichloroethane",
+      "summary": "Conformational analysis of 1,2-dichloroethane The carbon-carbon bonds in alkanes result from the sigma overlap of two tetrahedral carbon sp3 orbitals. Due to this sigma bond symmetry, there is free rotation around the carbon-carbon single bond. The different spatial arrangements that a molecule can adopt due to rotation about sigma bonds are called conformations, and a specific structure is called a conformer (conformational isomer). Unlike other kinds of isomers, different conformers cannot usually be isolated since they interconvert too rapidly. The study of the energy changes that occur during these rotations is called conformational analy",
+      "downloadedAt": "2026-12-12T07:26:46.092Z"
+    },
+    {
+      "id": "chemsci-quantum-chemistry-lab__2",
+      "name": "Geometry Optimization of Molecules",
+      "url": "https://ccnsb04-iiith.vlabs.ac.in/exp/geometry-optimization-molecules/",
+      "extractedTitle": "Geometry Optimization of Molecules",
+      "summary": "Geometry Optimization of Molecules Different kinds of calculations require different types of input. But some items are to be specified in all the cases. The two most popular computer programs for carrying out ab initio quantum chemical calculations are the \"Gaussian\" and \"Gamess\" series. To study a molecule using the software, we need to specify the molecule's Cartesian coordinates or the molecule's z-matrix, or the molecule's redundant internal coordinates. We have also to specify the method and the basis set. For single-point energy calculations, the geometry specified by the z-matrix alone is the input. The objective of this experiment is",
+      "downloadedAt": "2026-12-12T07:26:46.583Z"
+    },
+    {
+      "id": "chemsci-quantum-chemistry-lab__3",
+      "name": "Vib-rotational Spectroscopy of Carbon dioxide",
+      "url": "https://ccnsb04-iiith.vlabs.ac.in/exp/carbon-di-oxide/",
+      "extractedTitle": "Vib-rotational Spectroscopy of Carbon dioxide",
+      "summary": "Vib-rotational Spectroscopy of Carbon dioxide A diatomic molecule has additional degrees of freedom compared to an atom because it has the ability to rotate and vibrate about its center of mass; see below figure for the illustration of forces and hence torque on a molecule placed in an external electromagnetic field. The above figure shows that for every electronic state, several vibrational states are associated with it. Additionally, for every vibrational state, several rotational states are associated with it. The electromagnetic waves excite the rotational levels of molecules (provided the molecule has a dipole moment), thereby exerting a",
+      "downloadedAt": "2026-12-12T07:26:46.332Z"
+    },
+    {
+      "id": "chemsci-quantum-chemistry-lab__4",
+      "name": "Transition State Calculation for SN2 reaction",
+      "url": "https://ccnsb04-iiith.vlabs.ac.in/exp/sn2-reaction/",
+      "extractedTitle": "Transition State Calculation for SN2 reaction",
+      "summary": "Transition State Calculation for SN2 reaction When two (especially organic) molecules approach each other, there is a possibility of several different chemical reactions, each giving different products. If the reactants collide with sufficient energy and specific orientation to form a product, then reactions occur in a single step. However, several reactions do not happen in a single step but go through multiple intermediate levels and finally lead to the products. These intermediate levels are known as transition states. Stabilisation of these transition states is very difficult because these are highly energetic and unstable species. A chem",
+      "downloadedAt": "2026-12-12T07:26:46.089Z"
+    },
+    {
+      "id": "chemsci-quantum-chemistry-lab__5",
+      "name": "Frequency Analysis for a SN2 reaction",
+      "url": "https://ccnsb04-iiith.vlabs.ac.in/exp/frequency-analysis/",
+      "extractedTitle": "Frequency Analysis for a SN2 reaction",
+      "summary": "Frequency Analysis for a SN2 reaction A transition state is a first-order saddle point on a potential energy surface (PES). The vibrational spectrum of a transition state is characterized by one imaginary frequency (implying a negative force constant), which means that in one direction in nuclear configuration space, the energy is maximum, whereas in all other (orthogonal) directions, the energy is minimum. In contrast, this characteristic is missing in reactants and products, which are minimum along all coordinates. The objective of this experiment is to perform a frequency calculation of all the stationary points in the SN2 reaction.",
+      "downloadedAt": "2026-12-12T07:26:46.093Z"
+    },
+    {
+      "id": "chemsci-quantum-chemistry-lab__6",
+      "name": "Intrinsic Reaction Co-ordinate for a SN2 reaction",
+      "url": "https://ccnsb04-iiith.vlabs.ac.in/exp/intrinsic-reaction/",
+      "extractedTitle": "Intrinsic Reaction Co-ordinate for a SN2 reaction",
+      "summary": "Intrinsic Reaction Co-ordinate for a SN2 reaction The path of a chemical reaction can be traced from the transition state (TS) to the products and/or reactants using the Intrinsic Reaction Coordinate (IRC) method. The method assumes that the starting geometry is a fair approximation of the TS. The objective of this experiment is to perform IRC calculation using Gaussian and verify the reactants and products.",
+      "downloadedAt": "2026-12-12T07:26:46.111Z"
+    }
+  ]
+}

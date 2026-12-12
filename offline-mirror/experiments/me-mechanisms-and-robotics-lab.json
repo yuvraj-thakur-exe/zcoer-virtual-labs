@@ -1,0 +1,71 @@
+{
+  "labId": "me-mechanisms-and-robotics-lab",
+  "name": "Mechanisms and Robotics Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "me-mechanisms-and-robotics-lab__1",
+      "name": "Movemaster",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/movemaster/",
+      "extractedTitle": "Forward Kinematics of Movemaster RM-501",
+      "summary": "Forward Kinematics of Movemaster RM-501 To identify the geometric relationship between input and output motion parameters of Movemaster RM-501 robotic arm. Formation of the transformation matrix though which a relationship is established between different links of the manipulator. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs. Simulate the robot motion for various inputs of the joint angular value. Robot Trajectory Visualization while moving from one position to another .",
+      "downloadedAt": "2026-12-12T07:26:22.974Z"
+    },
+    {
+      "id": "me-mechanisms-and-robotics-lab__2",
+      "name": "Forward Kinematics of PUMA 560",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/forward-kinematics/",
+      "extractedTitle": "Forward Kinematics of PUMA 560",
+      "summary": "To identify the geometric relationship between input and output motion parameters of PUMA 560 robot manipulator. Formation of the transformation matrix though which a relationship is established between different links of the manipulator. Simulate the robot motion for various inputs of the joint angular value. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs.",
+      "downloadedAt": "2026-12-12T07:26:22.986Z"
+    },
+    {
+      "id": "me-mechanisms-and-robotics-lab__3",
+      "name": "Inverse Kinematics of PUMA 560",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/inverse-kinematics/",
+      "extractedTitle": "Inverse Kinematics of PUMA 560",
+      "summary": "To identify the geometric relationship between input and output motion parameters of PUMA 560 robot manipulator. To verify the robot configuration for a particular set of joint solution. Simulate the robot motion for various inputs of the manipulator position.",
+      "downloadedAt": "2026-12-12T07:26:23.231Z"
+    },
+    {
+      "id": "me-mechanisms-and-robotics-lab__4",
+      "name": "KGP 50",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/kgp/",
+      "extractedTitle": "KGP 50",
+      "summary": "To identify the geometric relationship between input and output motion parameters of KGP 50 robot. Formation of the transformation matrix though which a relationship is established between different links of the manipulator. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs. Simulate the robot motion for various inputs of the joint angular value.",
+      "downloadedAt": "2026-12-12T07:26:23.491Z"
+    },
+    {
+      "id": "me-mechanisms-and-robotics-lab__5",
+      "name": "Oldham Coupling Mechanism",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/oldham-coupling-mechanism/",
+      "extractedTitle": "Oldham Coupling Mechanism",
+      "summary": "To study about the Oldham Coupling Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.987Z"
+    },
+    {
+      "id": "me-mechanisms-and-robotics-lab__6",
+      "name": "A quick return mechanism",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/quick-return-mechanism/",
+      "extractedTitle": "Quick Return Mechanism",
+      "summary": "To study about the Quick Return Mechanism",
+      "downloadedAt": "2026-12-12T07:26:23.247Z"
+    },
+    {
+      "id": "me-mechanisms-and-robotics-lab__7",
+      "name": "CAM follower mechanism",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/cam-follower-mechanism/",
+      "extractedTitle": "CAM Follower Mechanism",
+      "summary": "To study about the CAM Follower Mechanism",
+      "downloadedAt": "2026-12-12T07:26:23.013Z"
+    },
+    {
+      "id": "me-mechanisms-and-robotics-lab__8",
+      "name": "Robot Teaching Using VAL Programming",
+      "url": "https://mr-iitkgp.vlabs.ac.in/exp/val-programming/",
+      "extractedTitle": "Robot Teaching Using VAL (Versatile Assembly Language) Programming",
+      "summary": "Robot Teaching Using VAL (Versatile Assembly Language) Programming Familiarize with VAL Programming Formation of the transformation matrix though which a relationship is established between different links of the manipulator. Simulate the robot motion for various inputs of the joint angular value. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs.",
+      "downloadedAt": "2026-12-12T07:26:23.269Z"
+    }
+  ]
+}

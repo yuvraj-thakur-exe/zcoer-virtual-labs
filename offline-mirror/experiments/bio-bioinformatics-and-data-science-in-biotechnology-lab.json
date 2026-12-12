@@ -1,0 +1,103 @@
+{
+  "labId": "bio-bioinformatics-and-data-science-in-biotechnology-lab",
+  "name": "Bioinformatics and Data Science in Biotechnology Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__1",
+      "name": "Writing and reading sequence data in R",
+      "url": "https://bds-au.vlabs.ac.in/exp/sequence-data-r/",
+      "extractedTitle": "Writing and Reading Sequence Data in R",
+      "summary": "Writing and Reading Sequence Data in R To teach R as a general programming language, rather than to focus on issues specific to computational biology. To teach users how to read and write data sequence using R programming. Users will be able to read and write any kind of sequence files in CSV format. To briefly introduce the use of R in data manipulation, statistics and graphical representations. To explore application of R software environment by statisticians and data miners for developing statistical software and data analysis.",
+      "downloadedAt": "2026-12-12T07:26:30.020Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__2",
+      "name": "Guanine-Cytosine content analysis and basics of DNA sequence statistics",
+      "url": "https://bds-au.vlabs.ac.in/exp/dna-sequence-statistics/",
+      "extractedTitle": "Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics",
+      "summary": "Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics • To find guanine-cytosine content in a DNA sequence using R programming.",
+      "downloadedAt": "2026-12-12T07:26:30.018Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__3",
+      "name": "Pairwise sequence alignment of Protein or DNA sequences",
+      "url": "https://bds-au.vlabs.ac.in/exp/pairwise-sequence-alignment/",
+      "extractedTitle": "Pairwise sequence alignment of Protein or DNA sequences",
+      "summary": "Pairwise sequence alignment of Protein or DNA sequences To understand how to perform pairwise sequence alignment using R programming. To study the pairwise sequence similarity search of biological sequences using R. To study functional and evolutionary relationships between different DNA or protein sequences.",
+      "downloadedAt": "2026-12-12T07:26:30.043Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__4",
+      "name": "DNA sequence analysis and determining DNA open reading frames",
+      "url": "https://bds-au.vlabs.ac.in/exp/open-reading-frames/",
+      "extractedTitle": "DNA sequence analysis and determining DNA open reading frames",
+      "summary": "DNA sequence analysis and determining DNA open reading frames • To understand how to determine Open Reading Frame (ORF) of a nucleotide sequence using R programming. • To analyze ORF for predicting the amino acids that might be producing during translation process. • To apply ORF mapping methods to find gene location in a DNA sequence.",
+      "downloadedAt": "2026-12-12T07:26:30.543Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__5",
+      "name": "Reading Fasta using SequinR",
+      "url": "https://bds-au.vlabs.ac.in/exp/sequinr/",
+      "extractedTitle": "Reading FASTA using SequinR",
+      "summary": "Basic understanding of sequence alignment in bioinformatics. To understand how to read FASTA sequence file using R programming with \"seqinr\" library.",
+      "downloadedAt": "2026-12-12T07:26:30.545Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__6",
+      "name": "Querying NCBI database in R",
+      "url": "https://bds-au.vlabs.ac.in/exp/querying-ncbi/",
+      "extractedTitle": "Querying NCBI database in R",
+      "summary": "Basic understanding of the importance of NCBI in biological sciences. To understand how to retrieve sequence data from NCBI using R programming.",
+      "downloadedAt": "2026-12-12T07:26:30.038Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__7",
+      "name": "UniProt Protein Sequence Retrieval in R",
+      "url": "https://bds-au.vlabs.ac.in/exp/sequence-retrieval/",
+      "extractedTitle": "UniProt Protein Sequence Retrieval in R",
+      "summary": "UniProt Protein Sequence Retrieval in R To understand basics of protein sequence databases. To understand how to retrieve sequence data from UniProt database using R programming",
+      "downloadedAt": "2026-12-12T07:26:30.054Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__8",
+      "name": "Gene finding: Finding Start and Stop codons using R",
+      "url": "https://bds-au.vlabs.ac.in/exp/gene-finding/",
+      "extractedTitle": "Gene finding: Finding Start and Stop codons using R",
+      "summary": "Gene finding: Finding Start and Stop codons using R • To understand basics of translation process • To understand basics of genetic codes in translation • To understand how to find start codon and stop codon from a nucleotide sequence using R programming.",
+      "downloadedAt": "2026-12-12T07:26:30.030Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__9",
+      "name": "Retrieving a list of sequences from UniProt",
+      "url": "https://bds-au.vlabs.ac.in/exp/uniprot/",
+      "extractedTitle": "Retrieving a list of sequences from UniProt",
+      "summary": "Retrieving a list of sequences from UniProt • To understand how to retrieve protein sequence data from Uniprot database using R programming. • Identifying the functional and evolutionary relationships between the sequences of interest with Uniprot database",
+      "downloadedAt": "2026-12-12T07:26:30.031Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__10",
+      "name": "Computing scoring matrices for amino acids and long pairwise alignment in R",
+      "url": "https://bds-au.vlabs.ac.in/exp/long-pairwise-alignment/",
+      "extractedTitle": "Computing scoring matrices for amino acids and long pairwise alignment in R",
+      "summary": "Computing scoring matrices for amino acids and long pairwise alignment in R To understand basics of pairwise sequence alignment using R programming. To create scoring matrices for amino acids for determining relative score made by matching pairs in a sequence alignment. To study functional, structural and evolutionary relationships between different aminoacids sequences with the aid of scoring matrices.",
+      "downloadedAt": "2026-12-12T07:26:30.039Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__11",
+      "name": "Calculating genetic distances between protein sequences",
+      "url": "https://bds-au.vlabs.ac.in/exp/protein-sequences/",
+      "extractedTitle": "Calculating Genetic Distances between Protein Sequences",
+      "summary": "Calculating Genetic Distances between Protein Sequences • To learn multiple sequence alignment of protein sequences having similar length. • Identify functional and structural similarities, conserved sequence homologies and evolutionary relationships among different protein sequences. • To learn domain analysis, motif findings and phylogenetic reconstruction for identifying ancestral linkages.",
+      "downloadedAt": "2026-12-12T07:26:30.044Z"
+    },
+    {
+      "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__12",
+      "name": "Differential expression analyses of RNA-seq",
+      "url": "https://bds-au.vlabs.ac.in/exp/rna-seq/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Differential expression analyses of RNA-seq • Understand basics of RNA sequencing. • Determining gene expression at different levels between conditions. • To detect and quantify non-protein-coding transcripts, slice isoforms, novel transcripts and sites of protein-RNA interactions.",
+      "downloadedAt": "2026-12-12T07:26:30.063Z"
+    }
+  ]
+}

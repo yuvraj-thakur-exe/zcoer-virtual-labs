@@ -1,0 +1,79 @@
+{
+  "labId": "phys-optics-virtual-lab",
+  "name": "Optics Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-optics-virtual-lab__1",
+      "name": "Resolving power of a prism",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/resolving-power-prism/",
+      "extractedTitle": "Resolving power of a prism",
+      "summary": "To find the resolving power of the prism.",
+      "downloadedAt": "2026-12-12T07:26:43.599Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__2",
+      "name": "Angle of the prism using Spectrometer",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/angle-prism-using-spectrometer/",
+      "extractedTitle": "Angle of the prism using Spectrometer",
+      "summary": "Angle of the prism using Spectrometer To determine the angle of the given prism.",
+      "downloadedAt": "2026-12-12T07:26:43.627Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__3",
+      "name": "Spectrometer i-i' curve",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/spectrometer-i-i-curve/",
+      "extractedTitle": "Spectrometer i-i' curve",
+      "summary": "To determine the angle of emergence i' for various angle of incidence i and to draw the i-i' curve.",
+      "downloadedAt": "2026-12-12T07:26:43.626Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__4",
+      "name": "Spectrometer: i-d curve",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/spectrometer-i-d-curve/",
+      "extractedTitle": "Spectrometer: i-d curve",
+      "summary": "To determine the angle of prism (A). Find the angles of deviation (d) corresponding to various angles of incidence and draw the i-d curve. To determine the refractive index of the material of the prism.",
+      "downloadedAt": "2026-12-12T07:26:43.646Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__5",
+      "name": "Spectrometer- Determination of Cauchy's constants",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/spectrometer-determination-cauchys-constants/",
+      "extractedTitle": "Spectrometer- Determination of Cauchy's constants",
+      "summary": "Spectrometer- Determination of Cauchy's constants To determine the Cauchy's constant of the given prism.",
+      "downloadedAt": "2026-12-12T07:26:43.646Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__6",
+      "name": "Spectrometer, Refractive Index of the material of a prism",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/spectrometer-refractive-index-material-prism/",
+      "extractedTitle": "Spectrometer, Refractive Index of the material of a prism",
+      "summary": "Spectrometer, Refractive Index of the material of a prism To determine the refractive index of the material of a prism.",
+      "downloadedAt": "2026-12-12T07:26:43.670Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__7",
+      "name": "Spectrometer Dispersive power of a prism",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/spectrometer-dispersive-power-prism/",
+      "extractedTitle": "Spectrometer,Dispersive power of a prism",
+      "summary": "Spectrometer,Dispersive power of a prism To determine the dispersive power of prism.",
+      "downloadedAt": "2026-12-12T07:26:43.668Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__8",
+      "name": "Diffraction Grating",
+      "url": "https://ov-amrt.vlabs.ac.in/exp/diffraction-grating/",
+      "extractedTitle": "Diffraction Grating",
+      "summary": "To determine the number of lines per millimeter of the grating using the green line of the mercury spectrum. To calculate the wavelength of the other prominent lines of mercury by normal incidence method.",
+      "downloadedAt": "2026-12-12T07:26:43.688Z"
+    },
+    {
+      "id": "phys-optics-virtual-lab__9",
+      "name": "Spectrometer,Dispersive power of a prism",
+      "url": "https://vlab.amrita.edu/index.php?sub=1&brch=281&sim=851&cnt=1",
+      "extractedTitle": "Aim",
+      "summary": "you are here-> home -> Physical Sciences -> Optics Virtual Lab -> Spectrometer,Dispersive power of a prism Spectrometer,Dispersive power of a prism Aim To determine the dispersive power of prism. Appratus Spectrometer, prism, prism clamp, mercury vapour lamp, lens. Principle When a beam of light strikes on the surface of transparent material(Glass, water, quartz crystal, etc.), the portion of the light is transmitted and other portion is reflected. The transmitted light ray has small deviation of the path from the incident angle. This is called refraction. Refraction is due to the change in speed of light while passing through the medium. It ",
+      "downloadedAt": "2026-12-12T07:25:16.417Z"
+    }
+  ]
+}

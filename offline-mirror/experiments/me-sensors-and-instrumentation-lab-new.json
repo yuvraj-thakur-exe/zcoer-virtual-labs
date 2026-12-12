@@ -1,0 +1,87 @@
+{
+  "labId": "me-sensors-and-instrumentation-lab-new",
+  "name": "Sensors and Instrumentation Lab (New)",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__1",
+      "name": "Design of Pressure Sensor and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/pressure-sensor-applications/",
+      "extractedTitle": "Design of pressure sensor and its applications",
+      "summary": "Design of pressure sensor and its applications Design of diaphragm type pressure sensor and evaluate sensor performance Undersatand working of diaphragm pressure sensor Configure diaphragm design parameters Observe diaphragm displacement for change in pressure Calculate stress and strain for applied pressure Design signal conditioning and observe output voltage Evaluate sensor performance for applied pressure",
+      "downloadedAt": "2026-12-12T07:26:23.748Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__2",
+      "name": "Design of Load Cell and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/load-cell-applications/",
+      "extractedTitle": "Design of load cell and its characterization",
+      "summary": "Design of load cell and its characterization Design of Load cell and its characterization Understand operation of load cell Validate stress and strain for change in pressure Design signal conditioning for load cell Observe performance of designed load cell",
+      "downloadedAt": "2026-12-12T07:26:23.769Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__3",
+      "name": "Design of Speed Sensor and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/speed-sensor-applications/",
+      "extractedTitle": "Design of speed sensor and its application",
+      "summary": "Design of speed sensor and its application Understand operation of speed sensor Understand working of photoelectric tachometer Configure tachometer for speed measurement Application of photoelectric tachometer Observe standard and actual output",
+      "downloadedAt": "2026-12-12T07:26:24.019Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__4",
+      "name": "Configuration of Proximity Sensors and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/proximity-sensors-applications/",
+      "extractedTitle": "Configuration of proximity sensors and its application",
+      "summary": "Configuration of proximity sensors and its application Understand operation of proximity sensor Integrate complete wiring diagram for NPN and PNP type proximity sensor Observe proximity sensors output for different object",
+      "downloadedAt": "2026-12-12T07:26:24.263Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__5",
+      "name": "Design of Piezoelectric Sensor and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/piezoelectric-sensor-applications/",
+      "extractedTitle": "Design of Piezoelectric sensor and its application",
+      "summary": "Design of Piezoelectric sensor and its application Understand operation of piezoelectric sensor and its application Understand operation of piezoelectric sensor Configure sensor parameters based on material type Characterize piezoelectric sensor",
+      "downloadedAt": "2026-12-12T07:26:23.769Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__6",
+      "name": "Design of Ultrasonic Sensors and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/ultrasonic-sensors-applications/",
+      "extractedTitle": "Design of ultrasonic sensors and its application",
+      "summary": "Design of ultrasonic sensors and its application Understand working of ultrasonic sensor and its application for level measurement Understand working of ultrasonic sensor Configure ultrasonic sensor design parameters Calculate ultrasonic sensor time of flight Use ultrasonic sensor for level measurement application",
+      "downloadedAt": "2026-12-12T07:26:23.799Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__7",
+      "name": "Design of Hall Sensors and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/hall-sensors-applications/",
+      "extractedTitle": "Design of hall sensors and its applications",
+      "summary": "Design of hall sensors and its applications Understand working of Hall sensor Configure Hall sensor parameters like current,thickness and material Observe hall sensor output voltage for change in thickness Observe hall sensor output voltage for change in current Compare sensor output voltage for different material",
+      "downloadedAt": "2026-12-12T07:26:23.803Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__8",
+      "name": "Design of Capacitive Sensors and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/capacitive-sensors-applications/",
+      "extractedTitle": "Design of capacitive sensors and its applications",
+      "summary": "Design of capacitive sensors and its applications Design of capacitive sensor and its application for thickness measurement Understand working of capacitive sensor Configure capacitive sensor parameters like length, width and thickness Observe capacitive sensor output for change in thickness Use capacitive sensor for thickness measurment of sample material sheet",
+      "downloadedAt": "2026-12-12T07:26:23.822Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__9",
+      "name": "Smoke Detectors and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/smoke-detectors-applications/",
+      "extractedTitle": "Smoke detectors and its applications",
+      "summary": "Smoke detectors and its applications Understand operation of smoke detectors Configure different requirements Select smoke detectors as per requirements Review configuration and analyses output",
+      "downloadedAt": "2026-12-12T07:26:23.827Z"
+    },
+    {
+      "id": "me-sensors-and-instrumentation-lab-new__10",
+      "name": "Sound Level Meter and its Applications",
+      "url": "https://sil-coep.vlabs.ac.in/exp/sound-meter-applications/",
+      "extractedTitle": "Sound level meter and its applications",
+      "summary": "Sound level meter and its applications Understand operation of sound level meter Understand working of sound level meter Calculate sound pressure level for different sound sources Observe sound pressure level for different sound sources",
+      "downloadedAt": "2026-12-12T07:26:23.844Z"
+    }
+  ]
+}

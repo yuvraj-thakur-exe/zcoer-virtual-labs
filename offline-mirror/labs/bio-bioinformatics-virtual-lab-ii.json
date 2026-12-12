@@ -1,0 +1,11 @@
+{
+  "labId": "bio-bioinformatics-virtual-lab-ii",
+  "name": "Bioinformatics Virtual Lab II",
+  "disciplineId": "bio",
+  "disciplineName": "Biotechnology & Biomedical Engineering",
+  "pic": "Amrita Vishwa",
+  "labUrl": "https://vlab.amrita.edu/index.php?sub=3&brch=274",
+  "introduction": "you are here-> home -> Biotechnology and Biomedical Engineering -> Bioinformatics Virtual Lab II This virtual laboratory is for undergraduate and postgraduate students to get a deeper understanding on the analysis of sequence data, its alignment and the evolutionary relationship. The exercises mainly deal with the different algorithms in sequence alignment and provides a computational exploration to the use of various tools used for sequence alignment. Global alignment of two sequences - Needleman-Wunsch Algorithm A commonly used algorithm to perform global alignment among the two sequences Smith-Waterman Algorithm - Local Alignment of Sequences A popular algorithmic approach to perform local alignment among the two sequences. Pairwise Sequence Alignment using BLAST To find out the sequences which are similar to the query sequences. Pairwise sequence alignment using FASTA To find the sequences which are similar to the given query sequen",
+  "objective": "Explore practical simulations and theoretical modeling for Bioinformatics Virtual Lab II (9 experiments).",
+  "downloadedAt": "2026-12-12T07:26:06.910Z"
+}

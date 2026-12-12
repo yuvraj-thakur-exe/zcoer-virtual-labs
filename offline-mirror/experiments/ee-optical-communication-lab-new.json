@@ -1,0 +1,71 @@
+{
+  "labId": "ee-optical-communication-lab-new",
+  "name": "Optical Communication Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ee-optical-communication-lab-new__1",
+      "name": "Characterization of LED",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/characterization-led/",
+      "extractedTitle": "Characterisation of LED.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:19.054Z"
+    },
+    {
+      "id": "ee-optical-communication-lab-new__2",
+      "name": "Characterization of Laser diode",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/characterization-laser-diode/",
+      "extractedTitle": "Characterisation of LASER Diode.",
+      "summary": "Characterisation of LASER Diode.",
+      "downloadedAt": "2026-12-12T07:26:19.289Z"
+    },
+    {
+      "id": "ee-optical-communication-lab-new__3",
+      "name": "Intensity modulation of laser output through an optical fiber",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/intensity-modulation/",
+      "extractedTitle": "Intensity Modulation of Laser Output through an Optical Fiber.",
+      "summary": "Intensity Modulation of Laser Output through an Optical Fiber.",
+      "downloadedAt": "2026-12-12T07:26:18.767Z"
+    },
+    {
+      "id": "ee-optical-communication-lab-new__4",
+      "name": "Measurement of data rate for digital optical link",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/measurement-digital-optical/",
+      "extractedTitle": "Measurement of Data Rate for Digital Optical Link.",
+      "summary": "Measurement of Data Rate for Digital Optical Link.",
+      "downloadedAt": "2026-12-12T07:26:18.775Z"
+    },
+    {
+      "id": "ee-optical-communication-lab-new__5",
+      "name": "Measurement of numerical aperture",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/measurement-numerical-aperture/",
+      "extractedTitle": "Measurement of Numerical Aperture.",
+      "summary": "Measurement of Numerical Aperture.",
+      "downloadedAt": "2026-12-12T07:26:18.837Z"
+    },
+    {
+      "id": "ee-optical-communication-lab-new__6",
+      "name": "Measurement of losses in plastic fiber",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/measurement-losses-plastic-fiber/",
+      "extractedTitle": "Measurement of Losses in Plastic Fiber.",
+      "summary": "Measurement of Losses in Plastic Fiber.",
+      "downloadedAt": "2026-12-12T07:26:19.324Z"
+    },
+    {
+      "id": "ee-optical-communication-lab-new__7",
+      "name": "Characteristics of APD",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/characteristics-apd/",
+      "extractedTitle": "Characteristics of Avalanche Photo Diode (APD).",
+      "summary": "Characteristics of Avalanche Photo Diode (APD).",
+      "downloadedAt": "2026-12-12T07:26:18.788Z"
+    },
+    {
+      "id": "ee-optical-communication-lab-new__8",
+      "name": "Optical Power Measurements",
+      "url": "https://oc-iitr.vlabs.ac.in/exp/optical-power-measurements/",
+      "extractedTitle": "Optical Power Measurements.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:19.111Z"
+    }
+  ]
+}

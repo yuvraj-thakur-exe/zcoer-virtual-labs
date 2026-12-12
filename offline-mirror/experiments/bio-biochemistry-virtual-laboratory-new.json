@@ -1,0 +1,63 @@
+{
+  "labId": "bio-biochemistry-virtual-laboratory-new",
+  "name": "Biochemistry Virtual Laboratory (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "bio-biochemistry-virtual-laboratory-new__1",
+      "name": "Analyze Quality and Quantity of Fats",
+      "url": "https://biochem-dei.vlabs.ac.in/exp/quantity-of-fats/",
+      "extractedTitle": "Analyze quality and quantity of fats",
+      "summary": "Analyze quality and quantity of fats The aim of this experiment is the qualitative analysis of lipids (oils and fats) by simple laboratory methods that help in the determination of the presence of lipids, their confirmatory test of the type of lipids. The detailed analysis includes the determination of Saponification value that can check the adulteration, acid value can determine the rancidity and iodine value will determine the extent of unsaturation.",
+      "downloadedAt": "2026-12-12T07:26:30.170Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-laboratory-new__2",
+      "name": "Analyze Quality and Quantity of DNA and RNA",
+      "url": "https://biochem-dei.vlabs.ac.in/exp/dna-rna-analysis/",
+      "extractedTitle": "Analyse quality and quantity of DNA, RNA",
+      "summary": "Analyse quality and quantity of DNA, RNA The determination of the quality of nucleic acid (free from protein contamination or RNA/DNA contamination) and accurate concentration of nucleic acid is important for downstream applications. Techniques like transfection, cloning, polymerase chain reaction (PCR), and next-generation sequencing (NGS), all require high-quality nucleic acid. These applications often have a specific target; a nanogram range of nucleic acid concentration for optimal performance. Inaccurate quantification can increase variability in downstream assays and affect the quality of results. After completing this experiment, the s",
+      "downloadedAt": "2026-12-12T07:26:30.424Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-laboratory-new__3",
+      "name": "Quantitative Estimation of Proteins",
+      "url": "https://biochem-dei.vlabs.ac.in/exp/protein-estimation/",
+      "extractedTitle": "Quantitative estimation of proteins",
+      "summary": "Quantitative estimation of proteins The main aim of this lab is to help the students understand the importance of accurate protein estimation and the concepts of the protocols/methods of quantitative protein estimation. Accurate protein estimation is a mandatory step before advanced techniques of analysis. Before starting the protein estimation, the selection of the assay method is of prime importance. This lab aims to train students to: Select an appropriate protein assay method based on the physicochemical properties of the protein sample, required sensitivity, and compatibility with reagents. Perform and compare different standard protein ",
+      "downloadedAt": "2026-12-12T07:26:30.679Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-laboratory-new__4",
+      "name": "Estimate Lysozyme Enzymatic Activity and Determination of Km and Vmax",
+      "url": "https://biochem-dei.vlabs.ac.in/exp/km-vmax/",
+      "extractedTitle": "Estimate Lysozyme Enzymatic Activity, Determination of Km and Vmax",
+      "summary": "Estimate Lysozyme Enzymatic Activity, Determination of Km and Vmax The aim of this experiment is to estimate the enzymatic activity of lysozyme and determine its kinetic parameters, Km (Michaelis constant), and Vmax (maximum reaction velocity). Lysozyme is an enzyme that hydrolyzes bacterial cell walls and follows Michaelis-Menten kinetics. To characterize its activity, we will measure the initial reaction velocity (V o ) at varying substrate concentrations while keeping the enzyme concentration constant. The collected data will be analyzed using enzyme kinetics models, such as the Lineweaver-Burk plot or nonlinear regression, to determine Km",
+      "downloadedAt": "2026-12-12T07:26:29.935Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-laboratory-new__5",
+      "name": "Quantitative Estimation of Sugar from a Given Sample",
+      "url": "https://biochem-dei.vlabs.ac.in/exp/sugar-estimation/",
+      "extractedTitle": "Quantitative estimation of sugars",
+      "summary": "Quantitative estimation of sugars The main aim of this experiment is to help the students understand the importance of accurate sugar estimation. Estimating sugars, both reducing and non-reducing is fundamental in biochemistry and involves understanding the distinct chemical properties of these sugars. After performing this experiment, students will be able to: Identify the presence of carbohydrates in a sample using the Molisch test. Differentiate between reducing and non-reducing sugars based on their chemical reactivity (using Benedict's and DNS methods). Perform quantitative estimation of reducing sugars using the DNS assay and interpret ",
+      "downloadedAt": "2026-12-12T07:26:30.187Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-laboratory-new__6",
+      "name": "Preparation of Phosphate Buffer and Carbonate-Bicarbonate Buffer",
+      "url": "https://biochem-dei.vlabs.ac.in/exp/buffer-preparation/",
+      "extractedTitle": "Preparation of phosphate buffer and Carbonate-Bicarbonate buffer.",
+      "summary": "Preparation of phosphate buffer and Carbonate-Bicarbonate buffer. The main aim of this lab is to help the students to understand the concept of pH and buffers and to optimally use pH meter to make the buffer solutions with accuracy which is the foundation for successful advanced experiments. To provide the method for the preparation of buffers with precision to deal with molecules and macromolecules that mostly are weak electrolytes of biochemical importance. The lab also will enable the application of the method for the determination of the pH of the soil, various juices, and other products where pH is an important criterion for their purity",
+      "downloadedAt": "2026-12-12T07:26:29.943Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-laboratory-new__7",
+      "name": "Determination of pKa Values",
+      "url": "https://biochem-dei.vlabs.ac.in/exp/pka-values/",
+      "extractedTitle": "Determination of pKa Values via Titration",
+      "summary": "Determination of pKa Values via Titration The main aim of this experiment is to determine the pKa value of a weak acid through titration with a strong base and to analyze the buffering region using a titration curve.< The learning outcomes are mapped with the objectives To understand the acid dissociation constant (pKa) concept and its significance. Students will be able to explain the concept of acid dissociation equilibrium, define Ka and pKa, and interpret their significance in determining acid strength and behavior in buffer systems To perform a titration experiment and monitor pH changes. Students will demonstrate the ability to carry ou",
+      "downloadedAt": "2026-12-12T07:26:30.198Z"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "labId": "ece-analog-electronics-lab",
+  "name": "Analog Electronics Lab",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ece-analog-electronics-lab__1",
+      "name": "Log and antilog amplifiers",
+      "url": "https://ae-iitr.vlabs.ac.in/exp/log-antilog-amplifier/",
+      "extractedTitle": "Log and Antilog amplifiers.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.057Z"
+    },
+    {
+      "id": "ece-analog-electronics-lab__2",
+      "name": "Voltage comparator",
+      "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-comparator/",
+      "extractedTitle": "Voltage Comparator.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.067Z"
+    },
+    {
+      "id": "ece-analog-electronics-lab__3",
+      "name": "Wien bridge oscillator using operational amplifier",
+      "url": "https://ae-iitr.vlabs.ac.in/exp/wein-bridge-oscillator/",
+      "extractedTitle": "Wien bridge oscillator using operational amplifier.",
+      "summary": "Wien bridge oscillator using operational amplifier.",
+      "downloadedAt": "2026-12-12T07:26:12.068Z"
+    },
+    {
+      "id": "ece-analog-electronics-lab__4",
+      "name": "Voltage regulator using operational amplifier to produce output of 12V with maximum load current of 50mA",
+      "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-regulator/",
+      "extractedTitle": "Voltage regulator using operational amplifier.",
+      "summary": "Voltage regulator using operational amplifier.",
+      "downloadedAt": "2026-12-12T07:26:12.081Z"
+    },
+    {
+      "id": "ece-analog-electronics-lab__5",
+      "name": "Voltage to current converters",
+      "url": "https://ae-iitr.vlabs.ac.in/exp/voltage-current-converter/",
+      "extractedTitle": "Voltage to Current Converter.",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:12.161Z"
+    },
+    {
+      "id": "ece-analog-electronics-lab__6",
+      "name": "Function generator using operational amplifier (sine, triangular & square wave)",
+      "url": "https://ae-iitr.vlabs.ac.in/exp/function-generator/",
+      "extractedTitle": "Function generator using operational amplifier (sine, triangular & square wave).",
+      "summary": "Function generator using operational amplifier (sine, triangular & square wave).",
+      "downloadedAt": "2026-12-12T07:26:12.365Z"
+    },
+    {
+      "id": "ece-analog-electronics-lab__7",
+      "name": "Astable and monostable multivibrator using IC 555",
+      "url": "https://ae-iitr.vlabs.ac.in/exp/astable-monostable-multivibrator/",
+      "extractedTitle": "Astable and monostable multivibrator using IC 555.",
+      "summary": "Astable and monostable multivibrator using IC 555.",
+      "downloadedAt": "2026-12-12T07:26:12.870Z"
+    }
+  ]
+}

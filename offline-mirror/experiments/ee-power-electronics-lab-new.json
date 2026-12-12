@@ -1,0 +1,111 @@
+{
+  "labId": "ee-power-electronics-lab-new",
+  "name": "Power Electronics Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ee-power-electronics-lab-new__1",
+      "name": "Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT)",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/bipolar-transistor/",
+      "extractedTitle": "Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT)",
+      "summary": "Voltage Current Characteristics of Insulated Gate Bipolar Transistor (IGBT)",
+      "downloadedAt": "2026-12-12T07:26:19.031Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__2",
+      "name": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/single-half-silicon/",
+      "extractedTitle": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "summary": "Single Phase Half Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "downloadedAt": "2026-12-12T07:26:19.271Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__3",
+      "name": "Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/single-full-silicon/",
+      "extractedTitle": "Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "summary": "Single Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "downloadedAt": "2026-12-12T07:26:19.545Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__4",
+      "name": "Three Phase Half Wave Silicon Controlled Rectifier with R Load & RL Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/three-half-silicon/",
+      "extractedTitle": "Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load",
+      "summary": "Three Phase Half Wave Silicon Controlled Rectifier with R Load and RL Load",
+      "downloadedAt": "2026-12-12T07:26:19.055Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__5",
+      "name": "Three Phase Full Wave Silicon Controlled Rectifier with R Load & RL Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/three-full-silicon/",
+      "extractedTitle": "Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "summary": "Three Phase Full Wave Silicon Controlled Rectifier with R Load, RL Load & RLE Load",
+      "downloadedAt": "2026-12-12T07:26:19.062Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__6",
+      "name": "Single Phase Full Wave Mid-Point Converter with R Load & RL Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/single-wave-mid/",
+      "extractedTitle": "Single Phase Full Wave Mid-point Converter with R Load and RL Load",
+      "summary": "Single Phase Full Wave Mid-point Converter with R Load and RL Load",
+      "downloadedAt": "2026-12-12T07:26:19.291Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__7",
+      "name": "Step-up Chopper with R Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/step-up-chopper/",
+      "extractedTitle": "Step-up Chopper with R Load",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:19.120Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__8",
+      "name": "Step-down Chopper with R Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/step-down-chopper/",
+      "extractedTitle": "Step-down Chopper with R Load",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:19.140Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__9",
+      "name": "Bipolar PWM Single Phase Inverter with RL Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/bipolar-pwm/",
+      "extractedTitle": "Bipolar PWM Single Phase Inverter with RL Load",
+      "summary": "Bipolar PWM Single Phase Inverter with RL Load",
+      "downloadedAt": "2026-12-12T07:26:19.055Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__10",
+      "name": "Unipolar PWM Single Phase Inverter with RL Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/unipolar-pwm/",
+      "extractedTitle": "Unipolar PWM Single Phase Inverter with RL Load",
+      "summary": "Unipolar PWM Single Phase Inverter with RL Load",
+      "downloadedAt": "2026-12-12T07:26:19.081Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__11",
+      "name": "Three-Phase Voltage Source Inverter With 120° & 180° Conduction Mode",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/three-phase-conduction/",
+      "extractedTitle": "Three Phase VSI with 120° and 180° Conduction Mode",
+      "summary": "Three Phase VSI with 120° and 180° Conduction Mode",
+      "downloadedAt": "2026-12-12T07:26:19.076Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__12",
+      "name": "Three-Phase Voltage Source Inverter with SPWM",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/three-phase-spwm/",
+      "extractedTitle": "Three Phase Voltage Source Inverter with SPWM",
+      "summary": "Three Phase Voltage Source Inverter with SPWM",
+      "downloadedAt": "2026-12-12T07:26:19.102Z"
+    },
+    {
+      "id": "ee-power-electronics-lab-new__13",
+      "name": "Single Phase semi-converter with R Load, RL Load & RLE Load",
+      "url": "https://pe-iitr.vlabs.ac.in/exp/single-semi-converter/",
+      "extractedTitle": "Single Phase Semi-Converter with R Load, RL Load and RLE Load",
+      "summary": "Single Phase Semi-Converter with R Load, RL Load and RLE Load",
+      "downloadedAt": "2026-12-12T07:26:19.079Z"
+    }
+  ]
+}

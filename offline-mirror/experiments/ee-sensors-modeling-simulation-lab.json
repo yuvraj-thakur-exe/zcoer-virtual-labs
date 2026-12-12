@@ -1,0 +1,71 @@
+{
+  "labId": "ee-sensors-modeling-simulation-lab",
+  "name": "Sensors Modeling & Simulation Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-sensors-modeling-simulation-lab__1",
+      "name": "Characterize the temperature sensor (RTD)",
+      "url": "https://sl-coep.vlabs.ac.in/exp/characterize-temperature-sensor/",
+      "extractedTitle": "Characterize the temperature sensor(RTD)",
+      "summary": "Characterize the temperature sensor(RTD) Study static and dynamic characteristics of RTD Study effect of various parameters on RTD performance",
+      "downloadedAt": "2026-12-12T07:26:20.085Z"
+    },
+    {
+      "id": "ee-sensors-modeling-simulation-lab__2",
+      "name": "Simulate the performance of a bio-sensor",
+      "url": "https://sl-coep.vlabs.ac.in/exp/performance-bio-sensor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Simulate the performance of a bio-sensor Understand the importance of Pulse measurement Study the technique used for Pulse measurement Understand the design considerations for biosensor (Pulse measurement sensor)",
+      "downloadedAt": "2026-12-12T07:26:19.870Z"
+    },
+    {
+      "id": "ee-sensors-modeling-simulation-lab__3",
+      "name": "Measurement of level in a tank using capacitive type level probe",
+      "url": "https://sl-coep.vlabs.ac.in/exp/tank-using-capacitive/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Measurement of level in a tank using capacitive type level probe Review various methods of level measurement Understand working of capacitance level transmitter",
+      "downloadedAt": "2026-12-12T07:26:20.378Z"
+    },
+    {
+      "id": "ee-sensors-modeling-simulation-lab__4",
+      "name": "Characterize the LVDT",
+      "url": "https://sl-coep.vlabs.ac.in/exp/lvdt/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Study the relation between core displacement and output of LVDT Understand the effect of change in supply frequency on LVDT performance Understand the effect of change in excitation (supply) voltage on LVDT performance",
+      "downloadedAt": "2026-12-12T07:26:20.143Z"
+    },
+    {
+      "id": "ee-sensors-modeling-simulation-lab__5",
+      "name": "Design an orifice plate for a typical application",
+      "url": "https://sl-coep.vlabs.ac.in/exp/design-orifice-plate/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Design an Orifice plate for a typical application Calculate the differential pressure developed across an orifice plate to withstand specific beta value. Study the effect of change in process fluid (service) on the developed differential pressure. Study the effect of change in pressure tapping position. Study the temperature and pressure variations effect on the orifice plate performance.",
+      "downloadedAt": "2026-12-12T07:26:19.918Z"
+    },
+    {
+      "id": "ee-sensors-modeling-simulation-lab__6",
+      "name": "Simulate the performance of a chemical sensor",
+      "url": "https://sl-coep.vlabs.ac.in/exp/performance-chemical-sensor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Simulate the performance of a chemical sensor Study the working principle of pH and conductivity sensors. Study the effect of temperature on pH measurement. Study effect of temperature and effect of contamination on conductivity measurement.",
+      "downloadedAt": "2026-12-12T07:26:19.894Z"
+    },
+    {
+      "id": "ee-sensors-modeling-simulation-lab__7",
+      "name": "Characterize the strain gauge sensor",
+      "url": "https://sl-coep.vlabs.ac.in/exp/strain-gauge-sensor/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Characterize the Strain gauge sensor Plot the characteristics of Strain gauge. Understand the effect of various parameters on the strain gauge performance.",
+      "downloadedAt": "2026-12-12T07:26:19.919Z"
+    },
+    {
+      "id": "ee-sensors-modeling-simulation-lab__8",
+      "name": "Characterize the temperature sensor (Thermocouple)",
+      "url": "https://sl-coep.vlabs.ac.in/exp/temperature-sensor/",
+      "extractedTitle": "Aim",
+      "summary": "Characterise the Temperature Sensor(Thermocouple) Understand thermoelectric effects. Study static and dynamic characteristics of Thermocouple. Study effect of thermowell on thermocouple performance.",
+      "downloadedAt": "2026-12-12T07:26:19.948Z"
+    }
+  ]
+}

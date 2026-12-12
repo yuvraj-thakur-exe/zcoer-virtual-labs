@@ -1,0 +1,87 @@
+{
+  "labId": "ece-biomedical-signal-processing-lab-new",
+  "name": "Biomedical Signal Processing Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__1",
+      "name": "Awareness about bio medical signals, their types and significance",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/biosignals-awareness/",
+      "extractedTitle": "Awareness About Biomedical Signals, Their Types and Significance.",
+      "summary": "Awareness About Biomedical Signals, Their Types and Significance.",
+      "downloadedAt": "2026-12-12T07:26:12.264Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__2",
+      "name": "Awareness of a bio medical system used for monitoring bio medical signals",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/biomed-system-awareness/",
+      "extractedTitle": "Awareness of a Biomedical System Used for Monitoring Biomedical Signals.",
+      "summary": "Awareness of a Biomedical System Used for Monitoring Biomedical Signals.",
+      "downloadedAt": "2026-12-12T07:26:12.285Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__3",
+      "name": "Acquisition of ECG signals using bio medical systems",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/ecg-acquisition/",
+      "extractedTitle": "Acquisition of ECG signals using biomedical systems",
+      "summary": "Acquisition of ECG signals using biomedical systems",
+      "downloadedAt": "2026-12-12T07:26:12.791Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__4",
+      "name": "Acquisition of EEG signals using bio medical systems",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/eeg-acquisition/",
+      "extractedTitle": "Acquisition of EEG signals using biomedical systems",
+      "summary": "Acquisition of EEG signals using biomedical systems",
+      "downloadedAt": "2026-12-12T07:26:12.531Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__5",
+      "name": "Acquisition of EMG signals using bio medical systems",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/emg-acquisition/",
+      "extractedTitle": "Acquisition of EMG signals using biomedical systems",
+      "summary": "Acquisition of EMG signals using biomedical systems",
+      "downloadedAt": "2026-12-12T07:26:12.285Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__6",
+      "name": "Application and Usage of Different Types of Filters on ECG Signals",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/ecg-filters/",
+      "extractedTitle": "Application and usage of different types of filters on ECG signals.",
+      "summary": "Application and usage of different types of filters on ECG signals.",
+      "downloadedAt": "2026-12-12T07:26:12.330Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__7",
+      "name": "Determination of Heart Rate using ECG Signal",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/heart-rate-ecg/",
+      "extractedTitle": "Determination of Heart rate using ECG signal.",
+      "summary": "Determination of Heart rate using ECG signal.",
+      "downloadedAt": "2026-12-12T07:26:12.324Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__8",
+      "name": "Identification and Determination of ECG Wave Components",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/ecg-wave-components/",
+      "extractedTitle": "Identification and Determination of Different Wave Components in ECG Signals",
+      "summary": "Identification and Determination of Different Wave Components in ECG Signals",
+      "downloadedAt": "2026-12-12T07:26:12.312Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__9",
+      "name": "Application and Usage of Different Types of Filters on EEG Signals",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/eeg-filters/",
+      "extractedTitle": "Application and usage of different types of filters on EEG signals.",
+      "summary": "Application and usage of different types of filters on EEG signals.",
+      "downloadedAt": "2026-12-12T07:26:13.109Z"
+    },
+    {
+      "id": "ece-biomedical-signal-processing-lab-new__10",
+      "name": "Application and Usage of Different Types of Filters on EMG Signals",
+      "url": "https://bsp-iitr.vlabs.ac.in/exp/emg-filters/",
+      "extractedTitle": "Application and usage of different types of filters on EMG signals.",
+      "summary": "Application and usage of different types of filters on EMG signals.",
+      "downloadedAt": "2026-12-12T07:26:12.366Z"
+    }
+  ]
+}

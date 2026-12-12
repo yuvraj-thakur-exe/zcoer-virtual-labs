@@ -1,0 +1,87 @@
+{
+  "labId": "me-kinematics-and-dynamics-of-mechanisms-lab",
+  "name": "Kinematics and Dynamics of Mechanisms Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__1",
+      "name": "Simple Drawing Board",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/simple-drawing-board/",
+      "extractedTitle": "Simple Drawing Board",
+      "summary": "To Study the Simple Drawing Board",
+      "downloadedAt": "2026-12-12T07:26:22.425Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__2",
+      "name": "Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rrpr-inverted-slider-crank/",
+      "extractedTitle": "Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank",
+      "summary": "Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank To Study the Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank",
+      "downloadedAt": "2026-12-12T07:26:22.600Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__3",
+      "name": "Position Analysis of a 4 Bar RRRR Grashofian Double Crank Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rrrr-double-crank/",
+      "extractedTitle": "Position Analysis of a 4 Bar RRRR Grashofian Double Crank Mechanism",
+      "summary": "Position Analysis of a 4 Bar RRRR Grashofian Double Crank Mechanism To Study the Position Analysis of a 4 Bar RRRR Grashofian Double Crank Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.636Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__4",
+      "name": "Position Analysis of a 4 Bar RRRR Grashofian Crank Rocker Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rrrr-crank-rocker/",
+      "extractedTitle": "Position Analysis of a 4 Bar RRRR Grashofian Crank Rocker Mechanism",
+      "summary": "Position Analysis of a 4 Bar RRRR Grashofian Crank Rocker Mechanism To Study the Position Analysis of a 4 Bar RRRR Grashofian Crank Rocker Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.347Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__5",
+      "name": "Position Analysis of a 4 Bar RRRR Grashofian Double Rocker Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rrrr-double-rocker/",
+      "extractedTitle": "Position Analysis of a 4 Bar RRRR Grashofian Double Rocker Mechanism",
+      "summary": "Position Analysis of a 4 Bar RRRR Grashofian Double Rocker Mechanism To Study the Position Analysis of a 4 Bar RRRR Grashofian Double Rocker Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.348Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__6",
+      "name": "Position Analysis of a 4 Bar RRRR Non Grashofian Double Rocker Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rrrr-non-grashofian-double-rocker/",
+      "extractedTitle": "Position Analysis of a 4 Bar RRRR Non Grashofian Double Rocker Mechanism",
+      "summary": "Position Analysis of a 4 Bar RRRR Non Grashofian Double Rocker Mechanism To Study the Position Analysis of a 4 Bar RRRR Non Grashofian Double Rocker Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.375Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__7",
+      "name": "Position Analysis of a 4 Bar RRRP Grashofian Slider Crank Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rrrp-slider-crank/",
+      "extractedTitle": "Position Analysis of a 4 Bar RRRP Grashofian Slider Crank Mechanism",
+      "summary": "Position Analysis of a 4 Bar RRRP Grashofian Slider Crank Mechanism To Study the Position Analysis of a 4 Bar RRRP Grashofian Slider Crank Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.376Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__8",
+      "name": "Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank Rocker Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rrpr-inverted-slider-crank-rocker/",
+      "extractedTitle": "Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank Rocker Mechanism",
+      "summary": "Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank Rocker Mechanism To Study the Position Analysis of a 4 Bar RRPR Grashofian Inverted Slider Crank Rocker Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.674Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__9",
+      "name": "Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rprr-slider-crank/",
+      "extractedTitle": "Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Mechanism",
+      "summary": "Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Mechanism To Study the Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.420Z"
+    },
+    {
+      "id": "me-kinematics-and-dynamics-of-mechanisms-lab__10",
+      "name": "Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Rocker Mechanism",
+      "url": "https://kdm-iitkgp.vlabs.ac.in/exp/rprr-slider-crank-rocker/",
+      "extractedTitle": "Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Rocker Mechanism",
+      "summary": "Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Rocker Mechanism To Study the Position Analysis of a 4 Bar RPRR Grashofian Inverted Slider Crank Rocker Mechanism",
+      "downloadedAt": "2026-12-12T07:26:22.398Z"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "labId": "ee-analog-signals-network-and-measurement-lab",
+  "name": "Analog Signals, Network and Measurement Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__1",
+      "name": "Verification of Norton Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-norton-theorem/index.html",
+      "extractedTitle": "Verification of Norton Theorem",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:17.662Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__2",
+      "name": "Verification of Thevenin Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-thevenin-theorem/index.html",
+      "extractedTitle": "Verification of Thevenin Theorem",
+      "summary": "Verification of Thevenin Theorem",
+      "downloadedAt": "2026-12-12T07:24:59.363Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__3",
+      "name": "Verification of Tellegen's Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-tellegen-theorem/index.html",
+      "extractedTitle": "Verification of Tellegen's Theorem",
+      "summary": "Verification of Tellegen's Theorem",
+      "downloadedAt": "2026-12-12T07:26:18.180Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__4",
+      "name": "Verification of Superposition Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-superposition-theorem/index.html",
+      "extractedTitle": "Verification of Superposition Theorem",
+      "summary": "Verification of Superposition Theorem To Verify Superposition Theorem.",
+      "downloadedAt": "2026-12-12T07:26:17.896Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__5",
+      "name": "Verification of Millman's Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-millman-theorem/index.html",
+      "extractedTitle": "Verification of Millman's Theorem",
+      "summary": "Verification of Millman's Theorem",
+      "downloadedAt": "2026-12-12T07:26:17.705Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__6",
+      "name": "Three Phase Power Measurement",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/three-phase-power-measurement/index.html",
+      "extractedTitle": "Three Phase Power Measurement",
+      "summary": "Three phase power measurement by two wattmeter method.",
+      "downloadedAt": "2026-12-12T07:26:17.664Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__7",
+      "name": "R-L-C Circuit Analysis",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/rlc-circuit-analysis/index.html",
+      "extractedTitle": "R-L-C Circuit Analysis",
+      "summary": "To study the behaviour of a series R-L-C circuit.",
+      "downloadedAt": "2026-12-12T07:26:17.912Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__8",
+      "name": "Tests on Single Phase Transformer",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/single-phase-transformer/index.html",
+      "extractedTitle": "Tests on Single Phase Transformer",
+      "summary": "Tests on Single Phase Transformer To Determine the Efficiency and Regulation of a Single Phase Transformer of the rating: 1.5KVA,110/220V,50Hz by conducting (a) Open Circuit Test and (b) Short Circuit Test.",
+      "downloadedAt": "2026-12-12T07:26:18.396Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__9",
+      "name": "Verification of Compensation Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-compensation-theorem/index.html",
+      "extractedTitle": "Verification of Compensation Theorem",
+      "summary": "Verification of Compensation Theorem To Verify the Compensation Theorem.",
+      "downloadedAt": "2026-12-12T07:26:17.930Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__10",
+      "name": "Verification of Reciprocity Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-reciprocity-theorem/index.html",
+      "extractedTitle": "Verification of Reciprocity Theorem",
+      "summary": "Verification of Reciprocity Theorem",
+      "downloadedAt": "2026-12-12T07:26:17.727Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__11",
+      "name": "Verification of Maximum Power Transfer Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/maximum-power-transfer-theorem/index.html",
+      "extractedTitle": "Verification of Maximum Power Transfer Theorem",
+      "summary": "Verification of Maximum Power Transfer Theorem Verification of Maximum Power Transfer Theorem.",
+      "downloadedAt": "2026-12-12T07:26:17.697Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__12",
+      "name": "Determination of different parameters of Two-port network and verification of their interrelations",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/two-port-network/index.html",
+      "extractedTitle": "Determination of different parameters of Two-port network and verification of their interrelations",
+      "summary": "Determination of different parameters of Two-port network and verification of their interrelations To determine Y, Z ,h and ABCD parameters of single and cascaded two-Port networks experimentally and verify their interrelationships.",
+      "downloadedAt": "2026-12-12T07:26:17.718Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__13",
+      "name": "Frequency Response of second order Active Filters",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/second-order-active-filters/index.html",
+      "extractedTitle": "Frequency Response of second order Active Filters",
+      "summary": "Frequency Response of second order Active Filters To familiarize with second order Sallen Key active Low pass filters and to measure their frequency responses.",
+      "downloadedAt": "2026-12-12T07:26:17.683Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__14",
+      "name": "Estimation of Fourier Coefficients of a Periodic Signal through passive Network",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/fourier-coefficients-periodic-signal/index.html",
+      "extractedTitle": "Estimation of Fourier Coefficients of a Periodic Signal",
+      "summary": "Estimation of Fourier Coefficients of a Periodic Signal Experimental verification of Fourier Coefficients of a square wave Signal using passive network.",
+      "downloadedAt": "2026-12-12T07:26:17.683Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__15",
+      "name": "Frequency response of R-L-C series Circuit",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/rlc-series-circuit/index.html",
+      "extractedTitle": "Frequency response of R-L-C series Circuit",
+      "summary": "Frequency response of R-L-C series Circuit Experimental verification of frequency response of R-L-C series Circuit",
+      "downloadedAt": "2026-12-12T07:26:17.730Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__16",
+      "name": "Measurement of Capacitance by Carey Foster Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/carey-foster-bridge/index.html",
+      "extractedTitle": "Measurement of Capacitance by Carey Foster Bridge",
+      "summary": "Measurement of Capacitance by Carey Foster Bridge To determine the capacitance of an unknown capacitor in-terms of standard mutual inductance.",
+      "downloadedAt": "2026-12-12T07:26:17.733Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__17",
+      "name": "Measurement of Self Inductance of High Quality Factor Coil by Hay's Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/high-quality-factor-coil/index.html",
+      "extractedTitle": "Measurement of Self Inductance of High Quality Factor Coil by Hay's Bridge",
+      "summary": "Measurement of Self Inductance of High Quality Factor Coil by Hay's Bridge To determine the self inductance of a high quality factor unknown coil.",
+      "downloadedAt": "2026-12-12T07:26:17.710Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__18",
+      "name": "To study the Kelvin Double Bridge for Low resistance measurement",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/low-resistance-measurement/index.html",
+      "extractedTitle": "To study the Kelvin Double Bridge for Low resistance measurement",
+      "summary": "To study the Kelvin Double Bridge for Low resistance measurement To measure Low resistance using Kelvin's double bridge",
+      "downloadedAt": "2026-12-12T07:26:17.710Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__19",
+      "name": "Measurement of Self Inductance by Maxwell's Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/measurement-self-inductance/index.html",
+      "extractedTitle": "Measurement of Self-Inductance by Maxwell's Bridge",
+      "summary": "Measurement of Self-Inductance by Maxwell's Bridge Measurement of Self-Inductance by Maxwell's Bridge.",
+      "downloadedAt": "2026-12-12T07:26:18.237Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__20",
+      "name": "Q meter Experiment",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/q-meter-experiment/index.html",
+      "extractedTitle": "Q meter Experiment",
+      "summary": "To determine accurate Quality Factor of an unknown coil.",
+      "downloadedAt": "2026-12-12T07:26:17.719Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__21",
+      "name": "Measurement of Capacitance by Wien Series Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/wien-series-bridge/index.html",
+      "extractedTitle": "Measurement of Capacitance by Wien Series Bridge",
+      "summary": "Measurement of Capacitance by Wien Series Bridge To determine the capacitance of an unknown capacitor.",
+      "downloadedAt": "2026-12-12T07:26:18.257Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__22",
+      "name": "Measurement of Capacitance by De Sauty's (Modified) bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/de-sauty-bridge/index.html",
+      "extractedTitle": "Measurement of Capacitance by De Sauty's Modified Bridge",
+      "summary": "Measurement of Capacitance by De Sauty's Modified Bridge In this bridge, a capacitance is measured with a standard variable capacitance.",
+      "downloadedAt": "2026-12-12T07:26:17.752Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__23",
+      "name": "Mesurement of Self Inductance by Owen Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/owen-bridge/index.html",
+      "extractedTitle": "Measurement of Self Inductance by Owen Bridge",
+      "summary": "Measurement of Self Inductance by Owen Bridge To determine the self-inductance of an unknown coil.",
+      "downloadedAt": "2026-12-12T07:26:18.029Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__24",
+      "name": "Measurement of Self-Inductance by Maxwell Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/maxwell-bridge/index.html",
+      "extractedTitle": "Measurement of Self Inductance by Maxwell Bridge",
+      "summary": "Measurement of Self Inductance by Maxwell Bridge To determine the self-inductance of an unknown coil.",
+      "downloadedAt": "2026-12-12T07:26:17.735Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__25",
+      "name": "Measurement of Capacitance by Schering Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/schering-bridge/index.html",
+      "extractedTitle": "Measurement of Capacitance by Schering Bridge",
+      "summary": "Measurement of Capacitance by Schering Bridge To Determine the Capacitance of an unknown Capacitor.",
+      "downloadedAt": "2026-12-12T07:26:17.734Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__26",
+      "name": "Measurement of Self Inductance accurately by Anderson's Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/anderson-bridge/index.html",
+      "extractedTitle": "Measurement of Self Inductance accurately by Anderson's Bridge",
+      "summary": "Measurement of Self Inductance accurately by Anderson's Bridge To accurate self inductance measurement of an unknown coil.",
+      "downloadedAt": "2026-12-12T07:26:17.742Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__27",
+      "name": "To determine the High Resistance by Megohm Bridge method",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/megohm-bridge-method/index.html",
+      "extractedTitle": "Measurement Of High Resistance by Megohm Bridge method",
+      "summary": "Measurement Of High Resistance by Megohm Bridge method To determine the High Resistance by Megohm Bridge method.",
+      "downloadedAt": "2026-12-12T07:26:17.743Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__28",
+      "name": "To study the Wien Robinson's Frequency Bridge",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/robinson-frequency-bridge/index.html",
+      "extractedTitle": "To Study the Wien Robinson's frequency Bridge",
+      "summary": "To Study the Wien Robinson's frequency Bridge To Study Wien Robinson's frequency Bridge.",
+      "downloadedAt": "2026-12-12T07:26:17.749Z"
+    },
+    {
+      "id": "ee-analog-signals-network-and-measurement-lab__29",
+      "name": "Verification of Millman’s Theorem",
+      "url": "https://asnm-iitkgp.vlabs.ac.in/exp/verification-millman-theorem/",
+      "extractedTitle": "Verification of Millman's Theorem",
+      "summary": "Verification of Millman's Theorem",
+      "downloadedAt": "2026-12-12T07:26:17.792Z"
+    }
+  ]
+}

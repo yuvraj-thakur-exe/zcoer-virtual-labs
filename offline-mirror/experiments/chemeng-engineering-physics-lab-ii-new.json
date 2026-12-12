@@ -1,0 +1,87 @@
+{
+  "labId": "chemeng-engineering-physics-lab-ii-new",
+  "name": "Engineering Physics Lab II (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__1",
+      "name": "Quincke’s Method: Mass Susceptibility of Paramagnetic Solution",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/quincke-method/",
+      "extractedTitle": "Susceptibility of paramagnetic solution by Quinckes method.",
+      "summary": "Susceptibility of paramagnetic solution by Quinckes method.",
+      "downloadedAt": "2026-12-12T07:26:28.055Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__2",
+      "name": "Measurement of Magnetic Susceptibility by Gouy’s Method",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/gouys-method/",
+      "extractedTitle": "Measurement of magnetic susceptibility by Gouy’s method",
+      "summary": "Measurement of magnetic susceptibility by Gouy’s method",
+      "downloadedAt": "2026-12-12T07:26:28.058Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__3",
+      "name": "Dielectric Constant and Curie Temperature Measurement",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/dielectric-curie/",
+      "extractedTitle": "Dielectric constant and Curie Temperature Measurement",
+      "summary": "Dielectric constant and Curie Temperature Measurement",
+      "downloadedAt": "2026-12-12T07:26:28.309Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__4",
+      "name": "Divergence of Given Laser Beam",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/divergence-laser-beam/",
+      "extractedTitle": "To determine the divergence of Given Laser Beam",
+      "summary": "To determine the divergence of Given Laser Beam To determine the divergence of a laser beam.",
+      "downloadedAt": "2026-12-12T07:26:28.059Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__5",
+      "name": "Charge to Mass Ratio of Electrons",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/mass-ratio-electrons/",
+      "extractedTitle": "To determine the charge to mass ratio of electrons",
+      "summary": "To determine the charge to mass ratio of electrons",
+      "downloadedAt": "2026-12-12T07:26:28.073Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__6",
+      "name": "Planck’s Constant to Electron Charge Value and Work Function",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/planck-constant/",
+      "extractedTitle": "To determine Planck’s Constant and the work function using the photoelectric effect.",
+      "summary": "To determine Planck’s Constant and the work function using the photoelectric effect.",
+      "downloadedAt": "2026-12-12T07:26:28.081Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__7",
+      "name": "Michelson Interferometer: Wavelength and Refractive Index Measurement",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/michelson-interferometer/",
+      "extractedTitle": "Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refracti",
+      "summary": "Michelson interferometer: To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air To use the interferometer to measure wavelength of the He-Ne laser and to measure the refractive index of air.",
+      "downloadedAt": "2026-12-12T07:26:28.072Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__8",
+      "name": "Young’s Double Slit Experiment for Measuring Wavelength of Light",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/young-double-slit/",
+      "extractedTitle": "Measurement of wavelength of light using Young’s double slit experiment",
+      "summary": "Measurement of wavelength of light using Young’s double slit experiment To measure the wavelength of light using Young’s double slit experiment",
+      "downloadedAt": "2026-12-12T07:26:28.072Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__9",
+      "name": "Characteristic Curve of a Forward Biased P-N Junction Diode",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/resistance-diode/",
+      "extractedTitle": "To study P-N junction diode Characteristics",
+      "summary": "To study P-N junction diode Characteristics",
+      "downloadedAt": "2026-12-12T07:26:28.072Z"
+    },
+    {
+      "id": "chemeng-engineering-physics-lab-ii-new__10",
+      "name": "Characteristics of an NPN/PNP Transistor in Common Emitter Mode",
+      "url": "https://ep2-iitb.vlabs.ac.in/exp/transistor-emitter-mode/",
+      "extractedTitle": "To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i",
+      "summary": "To draw the characteristics of an n-p-n or p-n-p transistor in common emitter mode. From the characteristics find out (i) the current gain (β) and (ii) the voltage gain of the transistor.",
+      "downloadedAt": "2026-12-12T07:26:28.082Z"
+    }
+  ]
+}

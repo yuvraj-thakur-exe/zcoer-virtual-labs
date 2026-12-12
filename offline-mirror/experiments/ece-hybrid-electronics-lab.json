@@ -1,0 +1,63 @@
+{
+  "labId": "ece-hybrid-electronics-lab",
+  "name": "Hybrid Electronics Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ece-hybrid-electronics-lab__1",
+      "name": "Design and Implementation of Various Arithmetic Circuits",
+      "url": "https://he-coep.vlabs.ac.in/exp/various-arithmetic-circuits/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Design and Implementation of Different Arithmetic Circuits To understand the arithmetic and logical operations. To understand architecture of ALU.",
+      "downloadedAt": "2026-12-12T07:26:13.649Z"
+    },
+    {
+      "id": "ece-hybrid-electronics-lab__2",
+      "name": "Design and Simulate Various Code Converters",
+      "url": "https://he-coep.vlabs.ac.in/exp/various-code-converters/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Design and Simulate Various Code Converters To simulate various code converters. To understand the importance of code converters in real life applications.",
+      "downloadedAt": "2026-12-12T07:26:13.669Z"
+    },
+    {
+      "id": "ece-hybrid-electronics-lab__3",
+      "name": "Design and Simulation of Various Counters and Shift Registers",
+      "url": "https://he-coep.vlabs.ac.in/exp/shift-registers/",
+      "extractedTitle": "Design and Simulation of Various Counters and Shift Registers",
+      "summary": "Design and Simulation of Various Counters and Shift Registers To design various counters using gates and flip-flop To simulate various counters and shift registers To understand various applications of counter and shift register",
+      "downloadedAt": "2026-12-12T07:26:13.926Z"
+    },
+    {
+      "id": "ece-hybrid-electronics-lab__4",
+      "name": "Design and Simulation of Arithmetic Logic Unit",
+      "url": "https://he-coep.vlabs.ac.in/exp/arithmetic-logic-unit/",
+      "extractedTitle": "Design and Simulation of Arithmetic Logic Unit",
+      "summary": "Design and Simulation of Arithmetic Logic Unit",
+      "downloadedAt": "2026-12-12T07:26:13.669Z"
+    },
+    {
+      "id": "ece-hybrid-electronics-lab__5",
+      "name": "Design and Simulation of Decoders, Encoders, Multiplexer, and Demultiplexer",
+      "url": "https://he-coep.vlabs.ac.in/exp/decoders-encodersmultiplexer-demultiplexer/",
+      "extractedTitle": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer",
+      "summary": "Design and Simulation of Decoders, Encoders, Multiplexer and Demultiplexer Implement and simulate decoder and encoder Implement and Simulate multiplexer and demultiplexer",
+      "downloadedAt": "2026-12-12T07:26:14.412Z"
+    },
+    {
+      "id": "ece-hybrid-electronics-lab__6",
+      "name": "Design and Simulate Analog to Digital Converter and Digital to Analog Converter",
+      "url": "https://he-coep.vlabs.ac.in/exp/digital-analog-converter/",
+      "extractedTitle": "Design and simulate analog to digital converter and digital to analog converter",
+      "summary": "Design and simulate analog to digital converter and digital to analog converter Understand A/D and D/A converter",
+      "downloadedAt": "2026-12-12T07:26:15.428Z"
+    },
+    {
+      "id": "ece-hybrid-electronics-lab__7",
+      "name": "Implementation of a monostable and astable oscillator using IC 555",
+      "url": "https://he-coep.vlabs.ac.in/exp/monostable-astable-oscillator/",
+      "extractedTitle": "Implementation of monostable and astable oscillator using IC 555",
+      "summary": "Implementation of monostable and astable oscillator using IC 555 Implementation of astable multivibrator using IC 555 Implementation of monostable multivibrator using IC 555",
+      "downloadedAt": "2026-12-12T07:26:13.687Z"
+    }
+  ]
+}

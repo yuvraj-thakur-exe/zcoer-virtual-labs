@@ -1,0 +1,87 @@
+{
+  "labId": "civil-geotechnical-engineering-lab-new",
+  "name": "Geotechnical Engineering Lab (New)",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-geotechnical-engineering-lab-new__1",
+      "name": "Determination of particle size distribution(finer than 75 micron) using density Hydrometer",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/particle-size-distribution/",
+      "extractedTitle": "Determination of particle size distribution using Hydrometer",
+      "summary": "Determination of particle size distribution using Hydrometer To determine the particle size distribution, finer than 75-micron sieve, by sedimentation analysis using a density hydrometer and then plot the grain size distribution curve.",
+      "downloadedAt": "2026-12-12T07:26:25.396Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__2",
+      "name": "Determination of dry density by Sand Replacement method",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/sand-replacement-method/",
+      "extractedTitle": "Determination of dry density by sand replacement method",
+      "summary": "Determination of dry density by sand replacement method To determine the field or in-situ density of soil by the sand replacement method.",
+      "downloadedAt": "2026-12-12T07:26:25.393Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__3",
+      "name": "Determination of Insitu density by Core cutter method",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/core-cutter-method/",
+      "extractedTitle": "Determination of in-situ density by core cutter method",
+      "summary": "Determination of in-situ density by core cutter method To determine the field or in-situ density of soil by the core cutter method.",
+      "downloadedAt": "2026-12-12T07:26:25.410Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__4",
+      "name": "Determination of Liquid limit and Plastic limit for cohesive soils",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/liquid-plastic-limit/",
+      "extractedTitle": "Determination liquid limit and plastic limit for cohesive soils",
+      "summary": "Determination liquid limit and plastic limit for cohesive soils To determine the liquid limit and plastic limit of the given soil sample.",
+      "downloadedAt": "2026-12-12T07:26:25.424Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__5",
+      "name": "Determination of Shrinkage limit for cohesive soils",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/shrinkage-limit/",
+      "extractedTitle": "Determination of shrinkage limit for cohesive soils",
+      "summary": "Determination of shrinkage limit for cohesive soils To determine the shrinkage limit of the given soil sample.",
+      "downloadedAt": "2026-12-12T07:26:25.432Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__6",
+      "name": "Determination of MDD & OMC by Standard Proctor test",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/standard-proctor-test/",
+      "extractedTitle": "Determination of MDD and OMC by standard proctor test",
+      "summary": "Determination of MDD and OMC by standard proctor test To determine Optimum Moisture Content (OMC) and Maximum Dry Density (MDD) for soil by conducting a standard proctor compaction test.",
+      "downloadedAt": "2026-12-12T07:26:25.407Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__7",
+      "name": "Determination of Coefficient of Consolidation by Oedometer test",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/oedometer-test/",
+      "extractedTitle": "Determination of coefficient of consolidation by oedometer test",
+      "summary": "Determination of coefficient of consolidation by oedometer test To determine the coefficient of consolidation of a soil sample by conducting one dimensional consolidation test using a fixed ring type consolidometer.",
+      "downloadedAt": "2026-12-12T07:26:25.434Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__8",
+      "name": "Determination of Uniaxial Compression Strength of soil by unconfined compression test",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/unconfined-compression-test/",
+      "extractedTitle": "Determination of Uniaxial Compression Strength of soil by unconfined compression test",
+      "summary": "Determination of Uniaxial Compression Strength of soil by unconfined compression test To determine Unconfined Compressive Strength and Shear Strength of the given soil sample.",
+      "downloadedAt": "2026-12-12T07:26:25.411Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__9",
+      "name": "Determination of undrained shear strength of soil by Vane Shear test",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/vane-shear-test/",
+      "extractedTitle": "Determination of undrained shear strength of soil by Vane Shear test",
+      "summary": "Determination of undrained shear strength of soil by Vane Shear test To determine the shear strength of soft sensitive clay by using the Vane Shear test.",
+      "downloadedAt": "2026-12-12T07:26:25.421Z"
+    },
+    {
+      "id": "civil-geotechnical-engineering-lab-new__10",
+      "name": "Determination of Coefficient of Permeability of Soil by Constant Head Permeability test",
+      "url": "https://gte-nitk.vlabs.ac.in/exp/constant-head-permeability/",
+      "extractedTitle": "Determination of coefficient of permeability of soil by constant head permeability test",
+      "summary": "Determination of coefficient of permeability of soil by constant head permeability test To determine coefficient of permeability of given soil sample by constant head permeability test.",
+      "downloadedAt": "2026-12-12T07:26:25.432Z"
+    }
+  ]
+}

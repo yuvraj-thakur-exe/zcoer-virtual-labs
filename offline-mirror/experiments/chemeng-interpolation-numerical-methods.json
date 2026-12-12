@@ -1,0 +1,79 @@
+{
+  "labId": "chemeng-interpolation-numerical-methods",
+  "name": "Interpolation (Numerical Methods)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-interpolation-numerical-methods__1",
+      "name": "Lagrange's Interpolation",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e1/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.893Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__2",
+      "name": "Newton's Interpolation Forward",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e2/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.908Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__3",
+      "name": "Newton's Interpolation Backward",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e3/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.915Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__4",
+      "name": "Newton's Interpolation Divided Diffrence",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e4/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.971Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__5",
+      "name": "Hermite Spline Interpolation (Cubic)",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e7/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.984Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__6",
+      "name": "Cubic Spline Interpolation",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e8/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.921Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__7",
+      "name": "Beta Splines (Cubic)",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e9/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.964Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__8",
+      "name": "Inverse Interpolation",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e11/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.916Z"
+    },
+    {
+      "id": "chemeng-interpolation-numerical-methods__9",
+      "name": "Cubic Beizer Interpolation",
+      "url": "https://labs.vlabsdev.in/exp/d1-l16-e13/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:28.917Z"
+    }
+  ]
+}

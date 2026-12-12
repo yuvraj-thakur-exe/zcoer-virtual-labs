@@ -1,0 +1,87 @@
+{
+  "labId": "me-engineering-graphics-lab-new",
+  "name": "Engineering Graphics Lab (New)",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "me-engineering-graphics-lab-new__1",
+      "name": "Introduction to Engineering Drawing",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/engineering-drawing/",
+      "extractedTitle": "Introduction to Engineering Drawing",
+      "summary": "To bisect a line, bisect an angle and construct a polygon.",
+      "downloadedAt": "2026-12-12T07:26:21.730Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__2",
+      "name": "Projection of Points",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/projections-of-points/",
+      "extractedTitle": "Projections of Points",
+      "summary": "To describe the location of a point w.r.t. the reference planes when its projections are given",
+      "downloadedAt": "2026-12-12T07:26:21.983Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__3",
+      "name": "Projection of Lines - Simple Positions",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/simple-positions/",
+      "extractedTitle": "Projections of Lines",
+      "summary": "To draw projections of Line inclined with both VP and HP",
+      "downloadedAt": "2026-12-12T07:26:22.035Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__4",
+      "name": "Projection of Line iclined to both planes",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/projections-lines-inclined/",
+      "extractedTitle": "Projection of Lines inclined to both planes",
+      "summary": "Projection of Lines inclined to both planes To draw projections of Line inclined with both VP and HP and trace it.",
+      "downloadedAt": "2026-12-12T07:26:21.743Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__5",
+      "name": "Projection of Planes",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/projections-of-planes/",
+      "extractedTitle": "Projections of Planes",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:21.815Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__6",
+      "name": "Projection of Solids",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/projections-of-solids/",
+      "extractedTitle": "Projection of Solids",
+      "summary": "To draw projections of different Solids",
+      "downloadedAt": "2026-12-12T07:26:21.833Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__7",
+      "name": "Projection of Planes - Auxiliary Plane Method",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/planes-auxiliary-plane/",
+      "extractedTitle": "Projection of Planes - Auxiliary Plane Method",
+      "summary": "Projection of Planes - Auxiliary Plane Method To draw projections of Planes using Auxiliary Plane method",
+      "downloadedAt": "2026-12-12T07:26:21.761Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__8",
+      "name": "Projection of Solids - Auxiliary Plane Method",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/solids-auxiliary-plane/",
+      "extractedTitle": "Projection of Solids - Auxiliary Plane Method",
+      "summary": "Projection of Solids - Auxiliary Plane Method To use Auxiliary Plane Method for obtaining different views of a Pentagonal frustrum",
+      "downloadedAt": "2026-12-12T07:26:21.817Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__9",
+      "name": "Conversion of Isometric to Orthographic view",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/isometric-to-orthographic-view/",
+      "extractedTitle": "Conversion of Isometric to Orthographic View",
+      "summary": "Conversion of Isometric to Orthographic View To draw Orthographic Projections from Isometric views.",
+      "downloadedAt": "2026-12-12T07:26:21.773Z"
+    },
+    {
+      "id": "me-engineering-graphics-lab-new__10",
+      "name": "Conversion of Orthographic to Isometric view",
+      "url": "https://eg-nitk.vlabs.ac.in/exp/orthographic-to-isometric/",
+      "extractedTitle": "Conversion of Orthographic to Isometric View",
+      "summary": "Conversion of Orthographic to Isometric View To draw Isometric Projections from Orthographic Projections",
+      "downloadedAt": "2026-12-12T07:26:22.078Z"
+    }
+  ]
+}

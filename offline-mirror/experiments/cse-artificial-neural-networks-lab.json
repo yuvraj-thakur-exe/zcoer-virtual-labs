@@ -1,0 +1,87 @@
+{
+  "labId": "cse-artificial-neural-networks-lab",
+  "name": "Artificial Neural Networks Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-artificial-neural-networks-lab__1",
+      "name": "Parallel and distributed processing - I: Interactive activation and competition models",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/parallel-distributed-processing-i/",
+      "extractedTitle": "Parallel and distributed processing - I: Interactive activation and competition models",
+      "summary": "Parallel and distributed processing - I: Interactive activation and competition models The objective of IAC model is to illustrate the process of retrieving general and specific information from stored knowledge of specifics. Some of the features of the human memory that are illustrated with this model are: Retrieval by key (name) and by context. Assignment of default values and spontaneous generalization.",
+      "downloadedAt": "2026-12-12T07:26:14.722Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__2",
+      "name": "Parallel and distributed processing - II: Constraint satisfaction neural network models",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/parallel-distributed-processing-ii/",
+      "extractedTitle": "Parallel and distributed processing - II: Constraint satisfaction neural network models",
+      "summary": "Parallel and distributed processing - II: Constraint satisfaction neural network models The objective of Parallel and Distributed Processing (PDP) Models is to demonstrate some of the features of the biological neural networks. Constraint Satisfaction (CS) Model illustrates how we attempt to build concepts or arrive at conclusions based on some limited, partial, and sometimes partially erroneous knowledge. Following are the goals of the experiment: To illustrate how a large number of weak constraints together will evolve into a definitive conclusion. To illustrate how our concepts of various types of rooms can be captured by the CS PDP model ",
+      "downloadedAt": "2026-12-12T07:26:15.235Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__3",
+      "name": "Perceptron learning",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/perceptron-learning/",
+      "extractedTitle": "Perceptron learning",
+      "summary": "The objective of this experiment is to illustrate the concept of perceptron learning in the context of pattern classification task. Following are the goals of the experiment: To demonstrate the perceptron learning law. To illustrate the convergence of the weights for linearly separable classes. To observe the behaviour of the neural network for two classes which are not linearly separable.",
+      "downloadedAt": "2026-12-12T07:26:14.724Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__4",
+      "name": "Multi layer feed forward neural networks",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/forward-neural-networks/",
+      "extractedTitle": "Multilayer Feedforward Neural Networks",
+      "summary": "Multilayer Feedforward Neural Networks The objective of this experiment is to demonstrate the ability of a multilayer feedforward neural network (MLFFNN) in solving linearly inseparable pattern classification problems.",
+      "downloadedAt": "2026-12-12T07:26:14.983Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__5",
+      "name": "Hopfield model for pattern storage task",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/pattern-storage-task/",
+      "extractedTitle": "Hopfield Model for Pattern Storage Task",
+      "summary": "Hopfield Model for Pattern Storage Task The objective in a pattern storage task is to store a given set of patterns, so that any of them can be recalled exactly, even when an approximate version of the corresponding pattern is presented to the network. Following are the goals of the experiment: To illustrate the state transition diagram of a Hopfield model. To understand and analyze pattern storage task using a 3-unit discrete Hopfield network model.",
+      "downloadedAt": "2026-12-12T07:26:14.734Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__6",
+      "name": "Hopfield model with stochastic update",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/stochastic-update/",
+      "extractedTitle": "Hopfield model with stochastic update",
+      "summary": "Hopfield model with stochastic update The objective of this experiment is to illustrate the problem of false minima in the energy landscape and the concept of probabilistic update in Hopfield model to overcome the effect of false minima. Following are the goals of the experiment: To understand the problem of error in recall of a desired pattern in a Hopfield Model. To illustrate the concept of probabilistic update in Hopfield model and the effect of temperature parameter on the probabilistic update of states.",
+      "downloadedAt": "2026-12-12T07:26:15.234Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__7",
+      "name": "Competitive learning neural networks for pattern clustering",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/pattern-clustering/",
+      "extractedTitle": "Competitive Learning Neural Networks",
+      "summary": "Competitive Learning Neural Networks The objective of this experiment is to understand the capture of the features in the space of input patterns with the help of Competitive learning neural networks (CLNN).",
+      "downloadedAt": "2026-12-12T07:26:14.746Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__8",
+      "name": "Solution to travelling salesman problem using self organizing maps",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/self-organizing-maps/",
+      "extractedTitle": "Solution to Travelling Salesman Problem Using Self Organizing Maps",
+      "summary": "Solution to Travelling Salesman Problem Using Self Organizing Maps The objective of this experiment is to provide a suboptimal solution to the Travelling Salesman Problem (TSP), using the properties of self-organization feature maps (SOM). The focus is: To illustrate the principle of self-organization for addressing the travelling salesman problem To observe the suboptimal nature of the solution provided by SOM To study the effect of structure of SOM on the solution",
+      "downloadedAt": "2026-12-12T07:26:14.984Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__9",
+      "name": "Solution to optimization problems using Hopfield models",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/hopfield-models/",
+      "extractedTitle": "Hopfield Models for Solution to Optimization Problems",
+      "summary": "Hopfield Models for Solution to Optimization Problems The objective of this experiment is to demonstrate the use of Hopfield models for solving optimization problems. The main issue in solving optimization problems using neural networks is mapping of the problem to a neural network architecture. This experiment demonstrates how an optimization problem such as the graph bipartition problem, can be mapped on to an Hopfield model (feedback neural network).",
+      "downloadedAt": "2026-12-12T07:26:14.753Z"
+    },
+    {
+      "id": "cse-artificial-neural-networks-lab__10",
+      "name": "Weighted matching problem: Deterministic, stochastic and mean-field annealing of an Hopfield model",
+      "url": "https://cse22-iiith.vlabs.ac.in/exp/mean-field-annealing/",
+      "extractedTitle": "Deterministic, Stochastic and Mean-field Annealing of Hopfield Models",
+      "summary": "Deterministic, Stochastic and Mean-field Annealing of Hopfield Models The objective of this experiment is to demonstrate different annealing strategies in the solutions to optimization problems using a Hopfield model. This is illustrated using the weighted matching problem as a case study. The optimization is guided by the activation dynamics of a Hopfield network. The activation dynamics is guided by the energy surface defined by the activation states of the units in the Hopfield network. The three relaxation strategies studied are: (a) Deterministic relaxation (b) Stochastic relaxation (c) Mean-field approximation",
+      "downloadedAt": "2026-12-12T07:26:15.018Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "chemsci-molecular-fluorescence-spectroscopy-lab",
+  "name": "Molecular Fluorescence Spectroscopy Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__1",
+      "name": "Introduction to the fluorescence spectroscopy principle",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/fluorescence-spectroscopy-principle/",
+      "extractedTitle": "Introduction to the fluorescence spectroscopy principle",
+      "summary": "A molecule upon interacting with incident light may scatter a part of the light ( elastically, e.g., Rayleigh scattering or inelastically, e.g., Raman scattering) and may absorb rest of the light. An absorption of light may occur when the photon energy is equal to the energy difference between two energy states of the molecule. The interaction of the oscillating electromagnetic field of the radiation with the charged particles (electrons) in the molecule causes absorption of light. The absorption of light energy places the molecule in one of its many possible higher energy (excited) rotational, vibrational or electronic states, depending on t",
+      "downloadedAt": "2026-12-12T07:26:45.603Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__2",
+      "name": "Familiarization with the fluorescence Instrumentation",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/fluorescence-instrumentation/",
+      "extractedTitle": "Familiarization with the fluorescence Instrumentation",
+      "summary": "Familiarization with the fluorescence Instrumentation In optical spectroscopy, photoluminescence involves first the excitation of a molecule by the absorption of ultraviolet or visible radiation and then the detection and analysis of the emitted photons (emission) from the electronically excited molecule. Depending on the spin multiplicities of the excited and ground states, fluorescence or phosphorescence phenomenon is observed. Fluorescence corresponds to the relaxation of the molecule from the singlet excited state to the singlet ground state with emission of photon. There are many kinds of fluorescence spectrometers (spectrofluorimeters) ",
+      "downloadedAt": "2026-12-12T07:26:45.880Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__3",
+      "name": "Familiarization with Excitation and Emission Spectra, Mirror Image Relation and Stokes Shift",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/stokes-shift/",
+      "extractedTitle": "Familiarization with Excitation and Emission Spectra, Mirror Image Relation and Stokes Shift",
+      "summary": "Familiarization with Excitation and Emission Spectra, Mirror Image Relation and Stokes Shift In fluorescence, first the light (photon) absorption takes place leading to the electronic excitation and then part of the acquired (absorbed) electronic energy is lost via the emission of a new photon. Therefore, light absorption, excitation and emission are three important processes in fluorescence spectroscopy. These events are experimentally captured as absorption/excitation spectra and emission spectra and provide important information about the electronic distribution in ground and excited states of the molecules, any modification of the electro",
+      "downloadedAt": "2026-12-12T07:26:45.629Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__4",
+      "name": "Demonstration of Solvent Effects on Fluorescence Spectra of a Fluorophore",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/fluorophore/",
+      "extractedTitle": "Demonstration of Solvent Effects on Fluorescence Spectra of a Fluorophore",
+      "summary": "Demonstration of Solvent Effects on Fluorescence Spectra of a Fluorophore Fluorescence measurements can be carried out on gaseous, liquid or solid samples. The fluorescence spectral characteristics of a fluorophore vary depending on its surrounding environment. Surrounding environment affects the processes of electronic transitions in various ways. The interactions with the solvent and other dissolved compounds, viscosity, pH, temperature, and the concentration of the fluorophore species, etc. are a few environmental factors that affect the fluorescence phenomena. These factors influence both the absorption and emission spectra as well as the",
+      "downloadedAt": "2026-12-12T07:26:45.881Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__5",
+      "name": "Demonstration of pH Effect on Fluorescence Excitation and Emission Spectra of a Fluorophore",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/emission-spectra-fluorophore/",
+      "extractedTitle": "Demonstration of pH Effect on Fluorescence Excitation and Emission Spectra of a Fluorophore",
+      "summary": "Demonstration of pH Effect on Fluorescence Excitation and Emission Spectra of a Fluorophore Fluorescence is a type of optical spectroscopy in which a molecule is first promoted to an electronically excited state by absorption of ultraviolet, visible, or near infrared radiation and then the excited molecule decays back to the ground state (or to a lower-lying excited electronic state) by emission of light. Molecules that fluoresce are called fluorophores. Many fluorophores exist in different molecular and ionic forms depending on the pH of the solution and environment of the fluorophore. The acidic or basic properties of the fluorophore molecu",
+      "downloadedAt": "2026-12-12T07:26:45.646Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__6",
+      "name": "Effects of Fluorophore Concentration on Fluorescence Spectra: Inner Filter Effects",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/inner-filter-effects/",
+      "extractedTitle": "Effects of Fluorophore Concentration on Fluorescence Spectra: Inner Filter Effects",
+      "summary": "Effects of Fluorophore Concentration on Fluorescence Spectra: Inner Filter Effects The fluorescence spectral intensity as well as spectral distribution of a fluorophore depend on its concentration. Various kinds of effects and interactions come into play with the increasing fluorophore concentration which affect the fluorescence spectra in many ways, such as via self-absorption, concentration quenching, etc. In general, the fluorescence intensity first increases with the concentration of the fluorophore and then decreases after reaching a maximum. The fluorophore concentration effects vary depending on the precise geometry of the sample illum",
+      "downloadedAt": "2026-12-12T07:26:45.630Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__7",
+      "name": "Relationship between the Concentration of a Fluorophore and its Fluorescence Intensity: Determination of Unknown Concentration of an Analyte",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/concentration-analyte/",
+      "extractedTitle": "Relationship between the Concentration of a Fluorophore and its Fluorescence Intensity: Determination of Unknown Concent",
+      "summary": "Relationship between the Concentration of a Fluorophore and its Fluorescence Intensity: Determination of Unknown Concentration of an Analyte Detection and quantification are two common uses of fluorimetry. Fluorimetry is extremely useful for the determination of concentrations that are too small to be easily determined by spectrophotometry. Because of the low detection limits, fluorescence spectroscopy is routinely used for the quantification of aromatic, or highly unsaturated organic molecules present at trace concentrations, especially in biological and environmental samples. The technique can be extended to a wide variety of non-fluorescen",
+      "downloadedAt": "2026-12-12T07:26:45.669Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__8",
+      "name": "Determination of Fluorescence Quantum Yield of a Fluorophore",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/fluorescence-quantum-yield/",
+      "extractedTitle": "Determination of Fluorescence Quantum Yield of a Fluorophore",
+      "summary": "Determination of Fluorescence Quantum Yield of a Fluorophore Fluorescence spectra, fluorescence quantum yield, and fluorescence lifetime are very important characteristic parameters in fluorescence analysis. After excitation, all molecules do not emit photons. Many pathways other than fluorescence emission contribute to fluorophore de-excitation. The fraction of the excited molecules that return to the ground state (S1→S0 transition) with emission of photon is known as the \"fluorescence quantum yield\". The fluorescence quantum yield is an intrinsic property of a fluorophore. In the following, we discuss about the quantum yield and the relatio",
+      "downloadedAt": "2026-12-12T07:26:45.657Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__9",
+      "name": "Fluorescence Quenching and Stern-Volmer Plot: Estimation of the Quenching Constant from Stern-Volmer Plot",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/stern-volmer-plot/",
+      "extractedTitle": "Fluorescence Quenching and Stern-Volmer Plot: Estimation of the Quenching Constant from Stern-Volmer Plot",
+      "summary": "Fluorescence Quenching and Stern-Volmer Plot: Estimation of the Quenching Constant from Stern-Volmer Plot We know that there are many \"intrinsic\" pathways of de-excitation of an excited flurophore molecule. In addition, processes involving interaction of the excited molecule with another molecule (called quencher) competing with the intrinsic de-excitation can be observed. The intermolecular photophysical processes in the presence of quenchers change the fluorescence characteristics (intensity, fluorescence quantum yield, lifetime) as a result of the competition between the intrinsic de-excitation and these intermolecular processes. This proc",
+      "downloadedAt": "2026-12-12T07:26:45.647Z"
+    },
+    {
+      "id": "chemsci-molecular-fluorescence-spectroscopy-lab__10",
+      "name": "Effects of Excimer and Exciplex Formations on Fluorescence Emission",
+      "url": "https://mfs-iiith.vlabs.ac.in/exp/fluorescence-emission/",
+      "extractedTitle": "Effects of Excimer and Exciplex Formations on Fluorescence Emission",
+      "summary": "Effects of Excimer and Exciplex Formations on Fluorescence Emission In addition to internal conversion, intersystem crossing, etc, a number of molecular interaction processes such as excited state reactions, complex formation, molecular rearrangements, energy transfer, etc. affect the fluorescence emission of a fluorophore. Several such intermolecular processes compete with the intrinsic de-excitation of the excited fluorophore. Upon excitation, the fluorophore molecules have been observed to participate in reactions that do not occur in the ground state. Excited fluorophores have been observed to make homo- or hetero-dimeric complexes with t",
+      "downloadedAt": "2026-12-12T07:26:45.670Z"
+    }
+  ]
+}

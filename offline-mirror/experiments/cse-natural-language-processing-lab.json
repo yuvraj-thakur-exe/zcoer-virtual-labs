@@ -1,0 +1,87 @@
+{
+  "labId": "cse-natural-language-processing-lab",
+  "name": "Natural Language Processing Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-natural-language-processing-lab__1",
+      "name": "Word Analysis",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/word-analysis/",
+      "extractedTitle": "Word Analysis",
+      "summary": "To understand and practice morphological analysis of words through interactive exploration of linguistic features across different languages. This experiment aims to help students develop proficiency in identifying and analyzing the morphological components of words, including roots, affixes, and grammatical features such as gender, number, person, case, and tense. Through hands-on interaction with words from English and Hindi, students will learn to decompose complex word forms into their constituent parts and understand how morphological features vary across languages.",
+      "downloadedAt": "2026-12-12T07:26:16.916Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__2",
+      "name": "Word Generation",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/word-generation/",
+      "extractedTitle": "Word Generation",
+      "summary": "To understand and practice morphological generation of words through interactive exploration of linguistic features across different languages. This experiment aims to help students develop proficiency in identifying and combining morphological components to generate words, including roots, affixes, and grammatical features such as gender, number, person, case, and tense. Through hands-on interaction with words from English and Hindi, students will learn to construct complex word forms from their constituent parts and understand how morphological features combine to create meaningful words across languages.",
+      "downloadedAt": "2026-12-12T07:26:17.181Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__3",
+      "name": "Morphology",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/morphology/",
+      "extractedTitle": "Morphology",
+      "summary": "To understand and practice morphological analysis of Hindi words through interactive exploration of linguistic paradigms and the Add-Delete table methodology. This experiment aims to help students develop proficiency in identifying and analyzing the morphological components of Hindi words, including roots, affixes, and grammatical features such as gender, number, person, case, and tense. Through hands-on interaction with Hindi word paradigms and the Add-Delete table methodology, students will learn to decompose complex word forms into their constituent parts and understand how morphological features are encoded through systematic transformati",
+      "downloadedAt": "2026-12-12T07:26:17.182Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__4",
+      "name": "N-Grams",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/n-grams/",
+      "extractedTitle": "N-Grams",
+      "summary": "To understand and practice the computation and application of N-Gram models for natural language, focusing on bigram and trigram probability calculations. This experiment aims to help students develop proficiency in building and analyzing N-Gram models (such as bigrams and trigrams) for language data. Through hands-on interaction, students will learn how to compute N-Gram probabilities, apply the Markov assumption, and use these models to estimate the likelihood of word sequences in sentences. The experiment emphasizes both the theoretical foundation and practical computation of N-Gram probabilities in natural language processing. Here, W n r",
+      "downloadedAt": "2026-12-12T07:26:16.936Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__5",
+      "name": "N-Grams Smoothing",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/n-grams-smoothing/",
+      "extractedTitle": "N-Grams Smoothing",
+      "summary": "To understand and practice smoothing techniques for N-gram language models through interactive exploration of bigram probability estimation and handling of sparse data. This experiment aims to help students develop proficiency in applying smoothing methods (such as Add-One Smoothing) to N-gram models, analyze the impact of smoothing on probability distributions, and understand how smoothing addresses the problem of zero-probability N-grams in natural language processing.",
+      "downloadedAt": "2026-12-12T07:26:16.949Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__6",
+      "name": "POS Tagging: Hidden Markov Model",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/markov-model/",
+      "extractedTitle": "POS Tagging - Hidden Markov Model",
+      "summary": "POS Tagging - Hidden Markov Model To understand and practice Hidden Markov Models for Part-of-Speech tagging through interactive exploration of probabilistic sequence modeling. This experiment aims to help students develop proficiency in building and applying HMM-based POS taggers that automatically assign grammatical categories (noun, verb, adjective, etc.) to words in sentences. Through hands-on interaction with transition and emission probability matrices, students will learn to train HMM models, understand the Viterbi algorithm for sequence prediction, and analyze how contextual probabilities resolve ambiguous word classifications in natu",
+      "downloadedAt": "2026-12-12T07:26:16.950Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__7",
+      "name": "POS Tagging: Viterbi Decoding",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/viterbi-decoding/",
+      "extractedTitle": "POS Tagging - Viterbi Decoding",
+      "summary": "To understand and practice sequence decoding for Part-of-Speech (POS) tagging using the Viterbi algorithm in Natural Language Processing. This experiment aims to help students develop proficiency in applying the Viterbi algorithm to find the most probable sequence of POS tags for a given sentence, using emission and transition probabilities. Through interactive exercises, learners will gain hands-on experience with dynamic programming and sequence labeling in NLP.",
+      "downloadedAt": "2026-12-12T07:26:16.936Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__8",
+      "name": "Building POS Tagger",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/pos-tagger/",
+      "extractedTitle": "Building POS Tagger",
+      "summary": "To understand and practice Part-of-Speech tagging through interactive exploration of machine learning algorithms and linguistic features across different languages. This experiment aims to help students develop proficiency in building and evaluating POS tagging systems that automatically assign grammatical categories (noun, verb, adjective, adverb, etc.) to words in natural language text. Through hands-on interaction with different algorithms, feature sets, and training corpora for English and Hindi, students will learn to configure tagging systems, analyze their performance, and understand how contextual information and training data size af",
+      "downloadedAt": "2026-12-12T07:26:16.984Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__9",
+      "name": "Chunking",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/chunking/",
+      "extractedTitle": "Chunking",
+      "summary": "To understand and practice syntactic chunking of sentences through interactive exploration of phrase structure across different languages. This experiment aims to help students develop proficiency in identifying and grouping words into syntactic chunks—such as noun phrases, verb phrases, and prepositional phrases—using the IOB tagging scheme. Through hands-on interaction with sentences from English and Hindi, students will learn to annotate chunk boundaries, compare chunking patterns across languages, and understand how chunking supports higher-level NLP tasks.",
+      "downloadedAt": "2026-12-12T07:26:17.486Z"
+    },
+    {
+      "id": "cse-natural-language-processing-lab__10",
+      "name": "Building Chunker",
+      "url": "https://nlp-iiith.vlabs.ac.in/exp/building-chunker/",
+      "extractedTitle": "Building Chunker",
+      "summary": "To understand and practice building a chunker for Natural Language Processing through interactive exploration of feature selection and training corpus size. This experiment aims to help students develop proficiency in constructing chunkers using machine learning models (HMM, CRF), analyzing how different features and corpus sizes affect chunking accuracy, and visualizing the impact of these choices through hands-on simulation. Learners will work with sentences from English and Hindi, experiment with model configurations, and interpret results to optimize chunker performance for real-world NLP tasks.",
+      "downloadedAt": "2026-12-12T07:26:16.977Z"
+    }
+  ]
+}

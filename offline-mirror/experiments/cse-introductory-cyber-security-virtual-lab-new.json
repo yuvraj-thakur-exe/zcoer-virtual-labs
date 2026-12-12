@@ -1,0 +1,87 @@
+{
+  "labId": "cse-introductory-cyber-security-virtual-lab-new",
+  "name": "Introductory Cyber Security Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__1",
+      "name": "Data Transformation in the MD5 Hashing Algorithm",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/md5-data-transformation/",
+      "extractedTitle": "Data transformation within the MD5 hashing algorithm",
+      "summary": "Data transformation within the MD5 hashing algorithm The primary aim of this exercise is to provide a hands-on understanding of how the MD5 hashing algorithm processes input data to generate a unique hash value. This experiment will help in grasping the concept of cryptographic hashing, including how small changes in input data lead to significantly different hash outputs.",
+      "downloadedAt": "2026-12-12T07:26:16.836Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__2",
+      "name": "Cryptographic Hash Function Properties",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/cryptographic-hash-properties/",
+      "extractedTitle": "Cryptographic Hash Function Properties",
+      "summary": "Cryptographic Hash Function Properties The primary aim of this exercise is to provide students with a hands-on experience of message hashing and to showcase the important qualities of hash functions in ensuring data security and integrity.",
+      "downloadedAt": "2026-12-12T07:26:16.646Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__3",
+      "name": "Exploring Buffer Overflow Vulnerabilities and Exploits",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/buffer-overflow-vulnerabilities/",
+      "extractedTitle": "Buffer Overflow Vulnerabilities and Exploits",
+      "summary": "Buffer Overflow Vulnerabilities and Exploits The primary aim of this exercise is to provide students with hands-on experience in understanding buffer overflow vulnerabilities, their impact, and the importance of secure coding practices. Additionally, this experiment will help students learn how to implement preventive measures to mitigate buffer overflow risks effectively.",
+      "downloadedAt": "2026-12-12T07:26:16.892Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__4",
+      "name": "Format String Vulnerabilities",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/format-string-vulnerabilities/",
+      "extractedTitle": "Format String Vulnerabilities",
+      "summary": "Experiment to understand how format string vulnerabilities are caused and how they can be exploited",
+      "downloadedAt": "2026-12-12T07:26:16.652Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__5",
+      "name": "SQL injection vulnerabilities",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/sql-injection-vulnerabilities/",
+      "extractedTitle": "SQL injection vulnerabilities",
+      "summary": "The primary aim of this exercise is to familiarize students with SQL injection attacks, their consequences. Students will learn to recognize vulnerable SQL queries and understand how attackers exploit these weaknesses.",
+      "downloadedAt": "2026-12-12T07:26:16.934Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__6",
+      "name": "Cross-Site Scripting Vulnerabilities",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/cross-site-scripting-vulnerabilities/",
+      "extractedTitle": "Cross-Site Scripting Vulnerabilities",
+      "summary": "Cross-Site Scripting Vulnerabilities To understand how Stored Cross-Site Scripting (XSS) vulnerabilities occur by simulating an attack where a malicious script is injected into a blog. This experiment demonstrates how the script affects other users and highlights essential prevention techniques to secure web applications.",
+      "downloadedAt": "2026-12-12T07:26:17.183Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__7",
+      "name": "OS Command Injection",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/os-command-injection/",
+      "extractedTitle": "OS command injection",
+      "summary": "To understand how OS Command Injection vulnerabilities occur and how to mitigate them. This involves exploring how malicious users can inject arbitrary commands into a system and execute them with unintended privileges.",
+      "downloadedAt": "2026-12-12T07:26:16.668Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__8",
+      "name": "Broken Authentication Via Cookie Manipulation",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/broken-authentication-cookie-manipulation/",
+      "extractedTitle": "Broken Authentication Via Cookie Manipulation",
+      "summary": "Broken Authentication Via Cookie Manipulation To understand how Broken Authentication via Cookie Manipulation works and how it can lead to unauthorized access. This experiment demonstrates how modifying session cookies can allow a user to escalate privileges. Users will learn how to identify and exploit such vulnerabilities.",
+      "downloadedAt": "2026-12-12T07:26:16.673Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__9",
+      "name": "Identifying Libraries and Network Connections in Malicious Binaries",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/identify-libraries-network-malicious-binaries/",
+      "extractedTitle": "Identifying Libraries and Network Connections in Malicious Binaries",
+      "summary": "Identifying Libraries and Network Connections in Malicious Binaries To understand how to analyze a binary by identifying libraries and network connections, particularly through examining the Import Table, and to identify potentially malicious behavior. This involves examining the imported functions and libraries to detect suspicious patterns or APIs commonly associated with malware, enhancing our ability to assess the binary's intent and potential security risks.",
+      "downloadedAt": "2026-12-12T07:26:16.693Z"
+    },
+    {
+      "id": "cse-introductory-cyber-security-virtual-lab-new__10",
+      "name": "Malicious Traffic Detection via Log Analysis",
+      "url": "https://ics-amrt.vlabs.ac.in/exp/malicious-traffic-detection-log-analysis/",
+      "extractedTitle": "Malicious Traffic Detection via Log Analysis",
+      "summary": "Malicious Traffic Detection via Log Analysis The aim of this experiment is to analyze and detect malicious network traffic by examining network logs for potential security threats. Users will gain hands-on experience in identifying and differentiating between normal and malicious activity, with a specific focus on detecting SSH brute force attacks hidden within regular traffic and take appropriate measures to investigate and respond to security threats effectively.",
+      "downloadedAt": "2026-12-12T07:26:16.713Z"
+    }
+  ]
+}

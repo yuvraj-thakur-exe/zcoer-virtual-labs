@@ -1,0 +1,63 @@
+{
+  "labId": "ece-analog-electronics-circuits-virtual-lab",
+  "name": "Analog Electronics Circuits Virtual Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ece-analog-electronics-circuits-virtual-lab__1",
+      "name": "Familiarisation with Oscilloscope and Function Generator",
+      "url": "https://aec-iitkgp.vlabs.ac.in/exp/oscilloscope/",
+      "extractedTitle": "Familiarisation with Oscilloscope and Function Generator",
+      "summary": "Familiarisation with Oscilloscope and Function Generator Familiarisation of Function Generator To undertand Oscilloscope using the Sine, Square, and Triangle waveforms. Checking the frequencies of the Sine, Square, and Triangle waves on the waveform generator This experiment will help the students to learn measuring voltages, time, frequency. This experiment will help the students to learn about lissajous figures",
+      "downloadedAt": "2026-12-12T07:26:11.896Z"
+    },
+    {
+      "id": "ece-analog-electronics-circuits-virtual-lab__2",
+      "name": "Active Filter",
+      "url": "https://aec-iitkgp.vlabs.ac.in/exp/active-filter/",
+      "extractedTitle": "Active Filter",
+      "summary": "To perform 1st order active low pass filter. To observe and plot the frequency graph or the phase graph of 1st order active low pass filter. To perform 1st order active high pass filter. To observe and plot the frequency graph or the phase graph of 1st order active high pass filter. To perform active 1st order band pass filter. To observe and plot the frequency graph or the phase graph of 1st order active band pass filter.",
+      "downloadedAt": "2026-12-12T07:26:12.405Z"
+    },
+    {
+      "id": "ece-analog-electronics-circuits-virtual-lab__3",
+      "name": "Monostable Multivibrator using IC 555",
+      "url": "https://aec-iitkgp.vlabs.ac.in/exp/monostable-multivibrator/",
+      "extractedTitle": "Monostable Multivibrator using IC 555",
+      "summary": "Monostable Multivibrator using IC 555 To perform a Monostable Multivibrator using 555 Timer To observe and plot the Trigger Input Voltage. To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the practical time period by the waveform. Calculate the theoretical time period by 1.1R A C. Calculate the frequency of the waveform.",
+      "downloadedAt": "2026-12-12T07:26:11.941Z"
+    },
+    {
+      "id": "ece-analog-electronics-circuits-virtual-lab__4",
+      "name": "Astable Multivibrator using IC 555",
+      "url": "https://aec-iitkgp.vlabs.ac.in/exp/astable-multivibrator/",
+      "extractedTitle": "Astable Multivibrator using IC 555",
+      "summary": "Astable Multivibrator using IC 555 To perform an Astable Multivibrator using 555 Timer To observe and plot the Output Voltage. To observe and plot the Capacitance Voltage. Calculate the time the output is high, the time the output is low, Total time period, frequency and % duty cycle.",
+      "downloadedAt": "2026-12-12T07:26:11.904Z"
+    },
+    {
+      "id": "ece-analog-electronics-circuits-virtual-lab__5",
+      "name": "Schmitt Trigger",
+      "url": "https://aec-iitkgp.vlabs.ac.in/exp/schmitt-trigger/",
+      "extractedTitle": "Schmitt Trigger",
+      "summary": "To perform Inverting Schmitt Trigger. Calculate theoretical and practical (V UTP ) and (V LTP ). To observe and plot the output voltage waveform of Inverting Schmitt Trigger.",
+      "downloadedAt": "2026-12-12T07:26:11.921Z"
+    },
+    {
+      "id": "ece-analog-electronics-circuits-virtual-lab__6",
+      "name": "Frequency Response of CS Amplifier",
+      "url": "https://aec-iitkgp.vlabs.ac.in/exp/cs-amplifier/",
+      "extractedTitle": "Frequency Response of CS Amplifier",
+      "summary": "Frequency Response of CS Amplifier To obtain the frequency response of the common source FET Amplifier",
+      "downloadedAt": "2026-12-12T07:26:11.942Z"
+    },
+    {
+      "id": "ece-analog-electronics-circuits-virtual-lab__7",
+      "name": "Digital to Analog Converter",
+      "url": "https://aec-iitkgp.vlabs.ac.in/exp/digital-analog-converter/",
+      "extractedTitle": "Digital to analog converter",
+      "summary": "To perform Digital to Analog Conveter To observe and plot the Output Voltage.",
+      "downloadedAt": "2026-12-12T07:26:11.951Z"
+    }
+  ]
+}

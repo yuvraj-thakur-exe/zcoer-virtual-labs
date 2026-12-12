@@ -1,0 +1,71 @@
+{
+  "labId": "phys-dairy-technology-virtual-lab-new",
+  "name": "Dairy Technology Virtual Lab (New)",
+  "pic": "IIT Kanpur",
+  "experiments": [
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__1",
+      "name": "Platform Tests of milk (COB, MBR Test, Alcohol Test, Sediment Test)",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/platform-tests-milk/",
+      "extractedTitle": "Platform Tests of milk",
+      "summary": "Platform Tests of milk [COB and MBRT Tests]",
+      "downloadedAt": "2026-12-12T07:26:40.061Z"
+    },
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__2",
+      "name": "Determination of Fat content in Milk and Milk Products",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/fat-content-milk/",
+      "extractedTitle": "Determination of fat content in milk and milk products",
+      "summary": "Determination of fat content in milk and milk products",
+      "downloadedAt": "2026-12-12T07:26:40.080Z"
+    },
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__3",
+      "name": "Determination of SNF Content in Milk",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/snf-content-milk/",
+      "extractedTitle": "Determination of SNF Content in Milk",
+      "summary": "Determination of SNF Content in Milk",
+      "downloadedAt": "2026-12-12T07:26:40.150Z"
+    },
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__4",
+      "name": "Determination of Titratable Acidity in Milk",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/titratable-acidity-milk/",
+      "extractedTitle": "Determination of Titratable Acidity in Milk",
+      "summary": "Determination of Titratable Acidity in Milk Determination of Titratable Acidity in milk",
+      "downloadedAt": "2026-12-12T07:26:40.205Z"
+    },
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__5",
+      "name": "Determination of Overrun in Icecream",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/overrun-icecream/",
+      "extractedTitle": "Determination of Overrun in Icecream",
+      "summary": "Determination of Overrun in Icecream",
+      "downloadedAt": "2026-12-12T07:26:40.264Z"
+    },
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__6",
+      "name": "Quality Testing of Butter",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/testing-of-butter/",
+      "extractedTitle": "Quality Testing of Butter",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:40.320Z"
+    },
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__7",
+      "name": "Quality Testing of Butter oil / Ghee",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/testing-of-butter-oil/",
+      "extractedTitle": "Quality Testing of Butter oil / Ghee",
+      "summary": "Quality Testing of Butter oil / Ghee",
+      "downloadedAt": "2026-12-12T07:26:40.371Z"
+    },
+    {
+      "id": "phys-dairy-technology-virtual-lab-new__8",
+      "name": "Analysis of Adulteration in Milk and Milk products",
+      "url": "https://dt-iitk.vlabs.ac.in/exp/adulteration-milk/",
+      "extractedTitle": "Analysis of Adulteration in Milk and Milk products",
+      "summary": "Analysis of Adulteration in Milk and Milk products",
+      "downloadedAt": "2026-12-12T07:26:40.390Z"
+    }
+  ]
+}

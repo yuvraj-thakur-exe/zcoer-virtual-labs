@@ -1,0 +1,11 @@
+{
+  "labId": "cse-distributed-systems-virtual-lab-i-new",
+  "name": "Distributed Systems Virtual Lab I (New)",
+  "disciplineId": "cse",
+  "disciplineName": "Computer Science & Engineering",
+  "pic": "IIIT Hyderabad",
+  "labUrl": "https://dsys1-iiith.vlabs.ac.in/",
+  "introduction": "Distributed Systems Lab 1 establishes the foundational mechanisms of distributed computing. This lab focuses on the critical challenges of global time synchronization, event ordering via logical clocks, and parallel processing paradigms. Through interactive experiments, students implement MapReduce for heavy computations and explore essential coordination algorithms like Mutual Exclusion and Minimum Spanning Trees, bridging the gap between theoretical models and practical system design.",
+  "objective": "Understand Time & Ordering: Master physical clock synchronization and logical clocks (Scalar, Vector) to accurately order events across distributed nodes. Implement Parallel Processing: Apply distributed computation techniques like MapReduce for tasks such as sorting, matrix multiplication, and computing Pi. Analyze Coordination Algorithms: Simulate Lamport’s Mutual Exclusion and Boruvka’s MST to understand process coordination and resource sharing in a network.",
+  "downloadedAt": "2026-12-12T07:25:53.800Z"
+}

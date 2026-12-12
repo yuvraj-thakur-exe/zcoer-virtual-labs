@@ -1,0 +1,87 @@
+{
+  "labId": "cse-soft-computing-tools-in-engineering-lab",
+  "name": "Soft Computing Tools in Engineering Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__1",
+      "name": "Introduction to Fundamental of Fuzzy Logic and Basic Operations",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/fundamental-fuzzy-logic/",
+      "extractedTitle": "Introduction to Fundamental of Fuzzy Logic and Basic Operations",
+      "summary": "To learn the fundamentals of the fuzzy logic To experiemnt the basic operations of fuzzy logic",
+      "downloadedAt": "2026-12-12T07:26:17.401Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__2",
+      "name": "Fuzzy Inference System(FIS)",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/fuzzy-inference-system/",
+      "extractedTitle": "Fuzzy Inference System(FIS)",
+      "summary": "To learn about the Fuzzy inference system (FIS) with an example",
+      "downloadedAt": "2026-12-12T07:26:17.909Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__3",
+      "name": "Fuzzy Weighted Average and Application",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/fuzzy-weighted-average/",
+      "extractedTitle": "Fuzzy Weighted Average and Application",
+      "summary": "Fuzzy Weighted Average and Application To study about the fuzzy weighted average (FWA) with an example",
+      "downloadedAt": "2026-12-12T07:26:17.938Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__4",
+      "name": "Fuzzy Control and Application",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/fuzzy-control-application/",
+      "extractedTitle": "Fuzzy Control and Application",
+      "summary": "To study about the fuzzy control and its applications.",
+      "downloadedAt": "2026-12-12T07:26:17.664Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__5",
+      "name": "Introduction to Neural Networks and Perceptron Example",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/neural-networks-perceptron/",
+      "extractedTitle": "Introduction to Neural Networks and Perceptron Example",
+      "summary": "To learn about the Neural Networks and Perceptron with an example",
+      "downloadedAt": "2026-12-12T07:26:17.408Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__6",
+      "name": "Multilayer Perceptron and Application",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/multilayer-perceptron/",
+      "extractedTitle": "Multilayer Perceptron and Application",
+      "summary": "Multilayer Perceptron and Application To study about the Multilayer Perceptron and Application",
+      "downloadedAt": "2026-12-12T07:26:17.939Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__7",
+      "name": "Probabilistic Neural Networks and Application",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/probabilistic-neural-networks/",
+      "extractedTitle": "Probabilistic Neural Networks and Application",
+      "summary": "Probabilistic Neural Networks and Application To study about Probabilistic Neural Networks and its application",
+      "downloadedAt": "2026-12-12T07:26:18.174Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__8",
+      "name": "Radial Basis Function and Applications",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/radial-basis-function/",
+      "extractedTitle": "Radial Basis Function and Application",
+      "summary": "Radial Basis Function and Application To study about the Radial Basis Function and its Application",
+      "downloadedAt": "2026-12-12T07:26:17.425Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__9",
+      "name": "Binary and Real Coded Genetic Algorithms and Applications",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/coded-genetic-algorithms/",
+      "extractedTitle": "Binary and Real Coded genetic Algorithms and Application",
+      "summary": "Binary and Real Coded genetic Algorithms and Application To study the Binary and Real Coded genetic Algorithms and Application",
+      "downloadedAt": "2026-12-12T07:26:17.426Z"
+    },
+    {
+      "id": "cse-soft-computing-tools-in-engineering-lab__10",
+      "name": "Genetic Expression Programming and Applications",
+      "url": "https://scte-iitkgp.vlabs.ac.in/exp/genetic-expression-programming/",
+      "extractedTitle": "Genetic Expression Programming and Application",
+      "summary": "Genetic Expression Programming and Application To study Genetic Expression Programming and Application",
+      "downloadedAt": "2026-12-12T07:26:17.683Z"
+    }
+  ]
+}

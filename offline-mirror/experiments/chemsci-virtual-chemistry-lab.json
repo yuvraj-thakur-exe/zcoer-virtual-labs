@@ -1,0 +1,79 @@
+{
+  "labId": "chemsci-virtual-chemistry-lab",
+  "name": "Virtual Chemistry Lab",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "chemsci-virtual-chemistry-lab__1",
+      "name": "Caffeine content in tea and coffee",
+      "url": "https://vc-dei.vlabs.ac.in/exp/caffeine-content/",
+      "extractedTitle": "Caffeine content in tea and coffee",
+      "summary": "Caffeine content in tea and coffee The aim of this experiment is to check caffeine content in tea and coffee",
+      "downloadedAt": "2026-12-12T07:26:46.110Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__2",
+      "name": "Estimation of amino acids in coconut water",
+      "url": "https://vc-dei.vlabs.ac.in/exp/aminoacids-estimation/",
+      "extractedTitle": "Estimation of amino acids in coconut water",
+      "summary": "Estimation of amino acids in coconut water To estimate amino acids present in coconut water",
+      "downloadedAt": "2026-12-12T07:26:46.392Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__3",
+      "name": "Estimation of Cholesterol in edible oils",
+      "url": "https://vc-dei.vlabs.ac.in/exp/cholesterol-estimation/",
+      "extractedTitle": "Estimation of Cholesterol in edible oils",
+      "summary": "Estimation of Cholesterol in edible oils To Estimation of Cholesterol in edible oils",
+      "downloadedAt": "2026-12-12T07:26:46.160Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__4",
+      "name": "Analysis of Lactose & Cane sugar",
+      "url": "https://vc-dei.vlabs.ac.in/exp/sugar-analysis/",
+      "extractedTitle": "HPTLC-Densitometric Assay of Lactose and Sucrose in Milk",
+      "summary": "HPTLC-Densitometric Assay of Lactose and Sucrose in Milk To development of the HPTLC method for qualitative and quantitative analysis of cane sugar and lactose in milk",
+      "downloadedAt": "2026-12-12T07:26:46.398Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__5",
+      "name": "Analysis of Urea",
+      "url": "https://vc-dei.vlabs.ac.in/exp/urea-analysis/",
+      "extractedTitle": "HPTLC-Densitometric Determination of Urea in Milk",
+      "summary": "HPTLC-Densitometric Determination of Urea in Milk To development of the HPTLC method for qualitative and quantitative analysis of urea in milk",
+      "downloadedAt": "2026-12-12T07:26:46.133Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__6",
+      "name": "Analysis of Machine Oil",
+      "url": "https://vc-dei.vlabs.ac.in/exp/machineoil-analysis/",
+      "extractedTitle": "HPTLC-Densitometric Screening of Mineral Oil in Milk",
+      "summary": "HPTLC-Densitometric Screening of Mineral Oil in Milk To development of the HPTLC method for qualitative and quantitative analysis of machine oil in milk",
+      "downloadedAt": "2026-12-12T07:26:46.160Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__7",
+      "name": "Estimation of Oxytocin in Various Edibles",
+      "url": "https://vc-dei.vlabs.ac.in/exp/oxytocin-estimation/",
+      "extractedTitle": "Estimation of Oxytocin in Various Edibles",
+      "summary": "Estimation of Oxytocin in Various Edibles To perform the extraction and HPTLC analysis of oxytocin from vegetables, fruits, and milk samples and determine its presence and concentration as a food adulterant.",
+      "downloadedAt": "2026-12-12T07:26:46.160Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__8",
+      "name": "Estimation of Capsaicin in Capsicum",
+      "url": "https://vc-dei.vlabs.ac.in/exp/capsaicin-estimation/",
+      "extractedTitle": "Estimation of Capsaicin in Capsicum",
+      "summary": "Estimation of Capsaicin in Capsicum To carry out the extraction of capsaicin from Red Chilli, Green Chilli, and Capsicum and determine its concentration using HPTLC techniques.",
+      "downloadedAt": "2026-12-12T07:26:46.187Z"
+    },
+    {
+      "id": "chemsci-virtual-chemistry-lab__9",
+      "name": "Estimation of Embelin content in Embelia ribes (kali mirch) and Tamarind",
+      "url": "https://vc-dei.vlabs.ac.in/exp/embelin-estimation/",
+      "extractedTitle": "Estimation of Embelin content in Embelia ribes (kali mirch) and Tamarind",
+      "summary": "Estimation of Embelin content in Embelia ribes (kali mirch) and Tamarind To estimate and compare the embelin content present in Embelia ribes and tamarind samples using HPTLC analysis.",
+      "downloadedAt": "2026-12-12T07:26:46.188Z"
+    }
+  ]
+}

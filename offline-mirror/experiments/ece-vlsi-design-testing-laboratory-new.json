@@ -1,0 +1,103 @@
+{
+  "labId": "ece-vlsi-design-testing-laboratory-new",
+  "name": "VLSI Design Testing Laboratory (New)",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__1",
+      "name": "Detection of both SAO and SA1 faults on a VLSI circuit that represents 3-input ODD function",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-odd-function/",
+      "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function",
+      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input ODD function To understand stuck-at-0 and stuck-at-1 fault using 3-input ODD function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator.",
+      "downloadedAt": "2026-12-12T07:26:14.502Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__2",
+      "name": "Detection of both SAO and SA1 faults on a VLSI circuit that represents 3-input EVEN function",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/3-input-even-function/",
+      "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function",
+      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit that represents 3–input EVEN function To understand stuck-at-0 and stuck-at-1 fault using 3-input EVEN function. Implementation and visualization of stuck-at-0 and stuck-at-1 fault with the help of XOR gate simulator. Detection of both SA0 and SA1 faults on a 3–input EVEN function logic circuit.",
+      "downloadedAt": "2026-12-12T07:26:14.240Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__3",
+      "name": "Detection of both SAO and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/3-bit-even-parity-generator-circuit/",
+      "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit",
+      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit for 3-bit EVEN parity generator circuit To analyze and detect stuck-at faults and to determine the output of the 3-bit even parity generator by using 2-input Ex-OR gates",
+      "downloadedAt": "2026-12-12T07:26:14.242Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__4",
+      "name": "Detection of both SAO and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/4-bit-even-parity-checker-circuit/",
+      "extractedTitle": "Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit",
+      "summary": "Detection of both SA0 and SA1 faults on a VLSI circuit for 4-bit EVEN parity checker circuit To detect both SA0 (stuck-at-0) and SA1 (stuck-at-1) faults on a 4-bit EVEN parity checker circuit. To verify the truth table of a 4-bit EVEN parity checker circuit and observe the output of the circuit with faults set at required lines.",
+      "downloadedAt": "2026-12-12T07:26:14.752Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__5",
+      "name": "Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sao-bcd-to-excess-3-code-converter/",
+      "extractedTitle": "Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
+      "summary": "Detection of SAO faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To analyse the truth table of BCD to Excess-3 converter. To analyse the working of BCD to Excess-3 converter. To construct BCD to Excess-3 converter using logic gates. Analysing all possible combinations of stuck-at-faults in BCD to Excess-3 converter at different input and output wires.",
+      "downloadedAt": "2026-12-12T07:26:14.271Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__6",
+      "name": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-bcd-to-excess-3-code-converter/",
+      "extractedTitle": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter",
+      "summary": "Detection of SA1 faults on selected I/O wires of a VLSI circuit for BCD-to-excess-3 code converter To detect SA1 faults on selected I/O wires of a BCD to excess-3 code converter. To detect the fault for each output function.",
+      "downloadedAt": "2026-12-12T07:26:14.262Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__7",
+      "name": "Detection of SAO faults on a VLSI circuit for 2x1 multiplexer (mux)",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-2x1-multiplexer/",
+      "extractedTitle": "Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux)",
+      "summary": "Detection of SA0 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of 2x1 Multiplexer and the concept of stuck at faults. To detect stuck at 0 fault at input lines. To analyze the truth table of 2x1 mux and compare the outputs with and without SA0 applied.",
+      "downloadedAt": "2026-12-12T07:26:14.262Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__8",
+      "name": "Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux)",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-2x1-multiplexer/",
+      "extractedTitle": "Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux)",
+      "summary": "Detection of SA1 faults on a VLSI circuit for 2x1 multiplexer (mux) To understand the working of a 2x1 Multiplexer. To comprehend and analyze the Stuck-At-Fault(s). To detect and verify SA1 faults on a 2x1 multiplexer.",
+      "downloadedAt": "2026-12-12T07:26:14.297Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__9",
+      "name": "Detection of SAO faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-3x8-decoders/",
+      "extractedTitle": "Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
+      "summary": "Detection of SA0 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders To learn and understand the basic concepts of stuck-at-fault model. To detect and analyze SA0 on 4x16 decoder constructed as shown. To understand and analyze SA0 faults using the simulator.",
+      "downloadedAt": "2026-12-12T07:26:14.308Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__10",
+      "name": "Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-3x8-decoders/",
+      "extractedTitle": "Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders",
+      "summary": "Detection of SA1 faults on a VLSI circuit for 4x16 decoder constructed with two 3x8 decoders Learn and understand concept of stuck-at-fault in digital circuit. Learn and analysis of SA1 fault in 4x16 decoder. Construction and analysis of 4x16 decoder using two 3x8 decoder.",
+      "downloadedAt": "2026-12-12T07:26:14.285Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__11",
+      "name": "Detection of SAO faults on a VLSI circuit for 4-input Priority Encoder circuit",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa0-4-input-priority-encoder-circuit/",
+      "extractedTitle": "Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit",
+      "summary": "Detection of SA0 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand how a 4-input priority encoder circuit is designed. Detecting SA0 faults on a 4-input priority encoder circuit. To analyze the truth table of a priority encoder circuit having SA0 faults at various points.",
+      "downloadedAt": "2026-12-12T07:26:14.284Z"
+    },
+    {
+      "id": "ece-vlsi-design-testing-laboratory-new__12",
+      "name": "Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit",
+      "url": "https://vlsi-nitk.vlabs.ac.in/exp/sa1-4-input-priority-encoder-circuit/",
+      "extractedTitle": "Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit",
+      "summary": "Detection of SA1 faults on a VLSI circuit for 4-input Priority Encoder circuit To understand the stuck at fault model in digital circuits like AND, OR, NOT gates. To analyze the SA-1 faults in 4x2 Priority Encoder. To detect all the possible SA-1 faults in 4x2 Priority Encoder.",
+      "downloadedAt": "2026-12-12T07:26:14.309Z"
+    }
+  ]
+}

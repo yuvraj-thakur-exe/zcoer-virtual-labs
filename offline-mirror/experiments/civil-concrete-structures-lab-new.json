@@ -1,0 +1,55 @@
+{
+  "labId": "civil-concrete-structures-lab-new",
+  "name": "Concrete Structures Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "civil-concrete-structures-lab-new__1",
+      "name": "Compressive Strength Test of Concrete (Cube)",
+      "url": "https://cs-iitd.vlabs.ac.in/exp/cube-test/",
+      "extractedTitle": "Compressive Strength Test of Concrete (Cube)",
+      "summary": "Compressive Strength Test of Concrete (Cube)",
+      "downloadedAt": "2026-12-12T07:26:26.142Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-new__2",
+      "name": "Flexural Strength Test of Concrete (Beam)",
+      "url": "https://cs-iitd.vlabs.ac.in/exp/flexural-strength-test/",
+      "extractedTitle": "Flexural Strength Test of Concrete (Beam)",
+      "summary": "Flexural Strength Test of Concrete (Beam)",
+      "downloadedAt": "2026-12-12T07:26:24.414Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-new__3",
+      "name": "Split Tensile Strength Test of Concrete (Cylinder)",
+      "url": "https://cs-iitd.vlabs.ac.in/exp/tensile-strength-test/",
+      "extractedTitle": "Split Tensile Strength Test of Concrete (Cylinder)",
+      "summary": "Split Tensile Strength Test of Concrete (Cylinder)",
+      "downloadedAt": "2026-12-12T07:26:24.435Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-new__4",
+      "name": "Rebound Hammer Test of Concrete",
+      "url": "https://cs-iitd.vlabs.ac.in/exp/rebound-hammer-test/",
+      "extractedTitle": "Rebound Hammer Test of Concrete",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.509Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-new__5",
+      "name": "Ultrasonic Pulse Testing of Concrete",
+      "url": "https://cs-iitd.vlabs.ac.in/exp/pulse-velocity-test/",
+      "extractedTitle": "Ultrasonic Pulse Testing of Concrete",
+      "summary": "Ultrasonic Pulse Testing of Concrete",
+      "downloadedAt": "2026-12-12T07:26:24.555Z"
+    },
+    {
+      "id": "civil-concrete-structures-lab-new__6",
+      "name": "Static Modulus of Elasticity of Concrete in Compression",
+      "url": "https://cs-iitd.vlabs.ac.in/exp/elasticity-in-compression/",
+      "extractedTitle": "Static modulus of elasticity of Concrete in compression",
+      "summary": "Static modulus of elasticity of Concrete in compression",
+      "downloadedAt": "2026-12-12T07:26:24.496Z"
+    }
+  ]
+}

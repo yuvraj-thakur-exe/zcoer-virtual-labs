@@ -1,0 +1,87 @@
+{
+  "labId": "ee-power-electronics-i-virtual-lab-new",
+  "name": "Power Electronics I Virtual Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__1",
+      "name": "Characteristics of controlled switching power devices. (a) SCR (b) MOSFET (c) IGBT",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/controlled-switching/",
+      "extractedTitle": "Characteristics of controlled switching power devices",
+      "summary": "Characteristics of controlled switching power devices",
+      "downloadedAt": "2026-12-12T07:26:18.883Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__2",
+      "name": "Performance measurement and analysis of single phase AC-DC uncontrolled bridge rectifier",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-uncontrolled/",
+      "extractedTitle": "Performance measurement and analysis of single phase AC-DC uncontrolled bridge rectifier.",
+      "summary": "Performance measurement and analysis of single phase AC-DC uncontrolled bridge rectifier.",
+      "downloadedAt": "2026-12-12T07:26:19.392Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__3",
+      "name": "Performance measurement and analysis of single phase AC-DC controlled bridge rectifier",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-controlled/",
+      "extractedTitle": "Performance Measurement and Analysis of Single-phase AC-DC Controlled Bridge Rectifier",
+      "summary": "Performance Measurement and Analysis of Single-phase AC-DC Controlled Bridge Rectifier",
+      "downloadedAt": "2026-12-12T07:26:18.897Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__4",
+      "name": "Performance measurement and analysis of three phase AC-DC uncontrolled bridge rectifiers",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/three-phase-uncontrolled/",
+      "extractedTitle": "Performance measurement and analysis of three phase AC-DC uncontrolled bridge rectifiers.",
+      "summary": "Performance measurement and analysis of three phase AC-DC uncontrolled bridge rectifiers.",
+      "downloadedAt": "2026-12-12T07:26:19.163Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__5",
+      "name": "Performance measurement and analysis of non-isolated DC-DC boost converter",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/non-isolated-boost-converter/",
+      "extractedTitle": "Performance Measurement and Analysis of Non-isolated DC-DC Boost Converter",
+      "summary": "Performance Measurement and Analysis of Non-isolated DC-DC Boost Converter",
+      "downloadedAt": "2026-12-12T07:26:19.417Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__6",
+      "name": "Performance measurement and analysis of single phase AC voltage controller",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-voltage-controller/",
+      "extractedTitle": "Performance measurement and analysis of single phase AC voltage controller",
+      "summary": "Performance measurement and analysis of single phase AC voltage controller",
+      "downloadedAt": "2026-12-12T07:26:18.918Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__7",
+      "name": "Performance measurement and analysis of three phase AC-DC Controlled bridge rectifiers",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/three-phase-controlled-bridge/",
+      "extractedTitle": "Performance Measurement and Analysis of three phase AC-DC Controlled Bridge Rectifier",
+      "summary": "Performance Measurement and Analysis of three phase AC-DC Controlled Bridge Rectifier",
+      "downloadedAt": "2026-12-12T07:26:18.930Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__8",
+      "name": "Single phase IGBT inverter under sinusoidal PWM control",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/single-phase-sinusoidal-pwm/",
+      "extractedTitle": "Single phase IGBT inverter under sinusoidal PWM control",
+      "summary": "Single phase IGBT inverter under sinusoidal PWM control",
+      "downloadedAt": "2026-12-12T07:26:18.912Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__9",
+      "name": "Three phase IGBT inverter under sinusoidal PWM control",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/three-phase-sinusoidal-pwm/",
+      "extractedTitle": "Three phase IGBT inverter under sinusoidal PWM control",
+      "summary": "Three phase IGBT inverter under sinusoidal PWM control",
+      "downloadedAt": "2026-12-12T07:26:18.919Z"
+    },
+    {
+      "id": "ee-power-electronics-i-virtual-lab-new__10",
+      "name": "Performance measurement and analysis of isolated DC-DC flyback converter",
+      "url": "https://pe1-iitd.vlabs.ac.in/exp/isolated-flyback-converter/",
+      "extractedTitle": "Performance measurement and analysis of isolated DC-DC flyback converter",
+      "summary": "Performance measurement and analysis of isolated DC-DC flyback converter",
+      "downloadedAt": "2026-12-12T07:26:19.212Z"
+    }
+  ]
+}

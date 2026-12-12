@@ -1,0 +1,87 @@
+{
+  "labId": "ee-electrical-measurements-lab-new",
+  "name": "Electrical Measurements Lab (New)",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ee-electrical-measurements-lab-new__1",
+      "name": "Familiarization with measuring instruments",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/measuring-instruments/",
+      "extractedTitle": "Familiarization with Measuring Instruments.",
+      "summary": "Familiarization with Measuring Instruments.",
+      "downloadedAt": "2026-12-12T07:25:00.032Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__2",
+      "name": "Measurement of unknown resistance by Wheatstone's bridge",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/wheatstone-bridge/",
+      "extractedTitle": "Measurement of unknown resistance by Wheatstone’s Bridge.",
+      "summary": "Measurement of unknown resistance by Wheatstone’s Bridge.",
+      "downloadedAt": "2026-12-12T07:26:18.324Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__3",
+      "name": "Measurement of low resistance by Kelvin's double bridge",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/kelvin-sdouble-bridge/",
+      "extractedTitle": "Measurement of low resistance by Kelvin’s Double Bridge.",
+      "summary": "Measurement of low resistance by Kelvin’s Double Bridge.",
+      "downloadedAt": "2026-12-12T07:26:19.088Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__4",
+      "name": "Measurement of capacitance by Schering Bridge",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/schering-bridge/",
+      "extractedTitle": "Measurement of Capacitance by Schering Bridge.",
+      "summary": "Measurement of Capacitance by Schering Bridge.",
+      "downloadedAt": "2026-12-12T07:25:00.042Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__5",
+      "name": "To measure the value of unknown inductance with the help of Anderson's Bridge",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/andersons-bridge/",
+      "extractedTitle": "Measurement of unknown inductance using Anderson’s Bridge.",
+      "summary": "Measurement of unknown inductance using Anderson’s Bridge.",
+      "downloadedAt": "2026-12-12T07:26:18.360Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__6",
+      "name": "To find the value of unknown inductance using a Maxwell's Bridge",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/maxwells-bridge/",
+      "extractedTitle": "Measurement of unknown inductance using a Maxwell’s Bridge.",
+      "summary": "Measurement of unknown inductance using a Maxwell’s Bridge.",
+      "downloadedAt": "2026-12-12T07:26:18.612Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__7",
+      "name": "Three Phase Power Measurement Using Two Wattmeter Method",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/three-phase-power/",
+      "extractedTitle": "Three Phase Power Measurement Using Two Wattmeter Method.",
+      "summary": "Three Phase Power Measurement Using Two Wattmeter Method.",
+      "downloadedAt": "2026-12-12T07:26:18.347Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__8",
+      "name": "Calibration and Testing of single phase energy Meter",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/energy-meter/",
+      "extractedTitle": "Calibration and Testing of Single Phase Energy Meter.",
+      "summary": "Calibration and Testing of Single Phase Energy Meter.",
+      "downloadedAt": "2026-12-12T07:26:18.372Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__9",
+      "name": "To measure unknown capacitance and Resistance using Wein's bridge",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/weins-bridge/",
+      "extractedTitle": "Measurement of Unknown Capacitance and Resistance Using Wein's Bridge.",
+      "summary": "Measurement of Unknown Capacitance and Resistance Using Wein's Bridge.",
+      "downloadedAt": "2026-12-12T07:26:19.157Z"
+    },
+    {
+      "id": "ee-electrical-measurements-lab-new__10",
+      "name": "To measure High Resistance using the Loss of Charge Method",
+      "url": "https://elms-iitr.vlabs.ac.in/exp/loss-of-charge-method/",
+      "extractedTitle": "Measurement of High Resistance using the Loss of Charge Method.",
+      "summary": "Measurement of High Resistance using the Loss of Charge Method.",
+      "downloadedAt": "2026-12-12T07:26:18.361Z"
+    }
+  ]
+}

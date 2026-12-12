@@ -1,0 +1,87 @@
+{
+  "labId": "me-instrumentation-and-control-lab-new",
+  "name": "Instrumentation and Control Lab (New)",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "me-instrumentation-and-control-lab-new__1",
+      "name": "Measurement of Shaft Torque and Identifying Suitable Technique for Sensing",
+      "url": "https://ic-coep.vlabs.ac.in/exp/shaft-torque/",
+      "extractedTitle": "Measurement of shaft Torque and identifying suitable technique for sensing",
+      "summary": "Measurement of shaft Torque and identifying suitable technique for sensing Understand the principle of operation of torque sensor Configure the system for torque measurement Charactarise the torque sensor under study Determine performance of torque sensor and comment on its suitability for the said application",
+      "downloadedAt": "2026-12-12T07:26:22.215Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__2",
+      "name": "Measurement of Flow Using a Turbine Type Flow Meter for Exhaust Gas Flow Measurement",
+      "url": "https://ic-coep.vlabs.ac.in/exp/turbine-type-flow-meter/",
+      "extractedTitle": "Measurement of flow using a turbine type flow meter for various fluid type",
+      "summary": "Measurement of flow using a turbine type flow meter for various fluid type Understand the effect of various configurable parameters on the performance of Turbine flow meter for various services Identify the appropriate sensing technology for the application under test Design the sensor by considering all application specific variables Characterize the sensor and identify static and dynamic characteristics Identify the faults in the sensors and suggest remedial actions",
+      "downloadedAt": "2026-12-12T07:26:22.441Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__3",
+      "name": "Measurement of Flow Using a Rotameter for the Fuel Supply",
+      "url": "https://ic-coep.vlabs.ac.in/exp/flow-using-rotameter/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Measurement of flow using a Rotameter Study technique for flow measurment Identify the faults in rotameter under consideration",
+      "downloadedAt": "2026-12-12T07:26:22.250Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__4",
+      "name": "Power Measurement Using a Dynamometer",
+      "url": "https://ic-coep.vlabs.ac.in/exp/power-measurement-dynamometer/",
+      "extractedTitle": "Power Measurement using dynamometer",
+      "summary": "Power Measurement using dynamometer Power Measurement using Dynamometer Study various techniques of power measurement Configure the rope brake dynamometer for a particular application To test and evaluate how different loads afffect the power output and efficiency of a engine Identify the faults in the sensing system",
+      "downloadedAt": "2026-12-12T07:26:22.250Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__5",
+      "name": "Calibration of Pressure Gauge Using Dead-Weight Tester",
+      "url": "https://ic-coep.vlabs.ac.in/exp/dead-weight-tester/",
+      "extractedTitle": "Calibration of pressure gauge using dead-weight tester",
+      "summary": "Calibration of pressure gauge using dead-weight tester To Characterise and calibrate the pressure gauge using dead-weight tester Study the operation of dead-weight tester Characterise a pressure gauge for the specified range Calibrate a pressure gauge for the specified range Identify the faults in a pressure gauge",
+      "downloadedAt": "2026-12-12T07:26:22.238Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__6",
+      "name": "Identify Suitable Accelerometer for an Application",
+      "url": "https://ic-coep.vlabs.ac.in/exp/accelerometer/",
+      "extractedTitle": "Identify suitable accelerometer for an application",
+      "summary": "Identify suitable accelerometer for an application Design an accelerometer suitable for shaker speed Characterize the acceleration sensor Calibrate the acceleration sensor",
+      "downloadedAt": "2026-12-12T07:26:22.295Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__7",
+      "name": "Vacuum measurement - Thermal Conductivity Gauges",
+      "url": "https://ic-coep.vlabs.ac.in/exp/thermal-conductivity-gauges/",
+      "extractedTitle": "Vacuum Measurement - Thermal Conductivity Gauges",
+      "summary": "Vacuum Measurement - Thermal Conductivity Gauges Vacuum Measurement using Thermal Conductivity Gauges Understand the principle of operation of pirani gauge Configure and test pirani gauge for said vacuum range Calibrate pirani gauge as per standard",
+      "downloadedAt": "2026-12-12T07:26:22.260Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__8",
+      "name": "Measurement and Control System - Implementation for One Application",
+      "url": "https://ic-coep.vlabs.ac.in/exp/implementation/",
+      "extractedTitle": "Measurement and Control system - Implementation for one application",
+      "summary": "Measurement and Control system - Implementation for one application Measurement and Control for industrial application Select suitable sensor for the application Configure the control system required for the application Test the control system in various operating regions Modify the sensing and control system for new region of operation",
+      "downloadedAt": "2026-12-12T07:26:22.275Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__9",
+      "name": "Identifying Building Blocks of Signal Conditioning Technique of a Sensor",
+      "url": "https://ic-coep.vlabs.ac.in/exp/building-blocks-of-signal-conditioning/",
+      "extractedTitle": "Identifying building blocks of signal conditioning technique of a sensor",
+      "summary": "Identifying building blocks of signal conditioning technique of a sensor Design strategy for signal conditioning circuit Configure various parameters suitable for designed output Test the signal conditioning circuit for its effectiveness Identify the fault in the signal Conditioning circuit",
+      "downloadedAt": "2026-12-12T07:26:22.276Z"
+    },
+    {
+      "id": "me-instrumentation-and-control-lab-new__10",
+      "name": "Characterize a Density Sensor for a Particular Application",
+      "url": "https://ic-coep.vlabs.ac.in/exp/density-sensor/",
+      "extractedTitle": "Characterize a density sensor for a particular application",
+      "summary": "Characterize a density sensor for a particular application Measurement of density for different liquid services Understand working of resonant sensor for density measurement Observe the natural frequency of tuning fork with respect to density Calculate density for selected liquid service Identify type of liquid service based on calculated density",
+      "downloadedAt": "2026-12-12T07:26:22.278Z"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "labId": "ece-error-correcting-codes-virtual-lab-new",
+  "name": "Error Correcting Codes Virtual Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__1",
+      "name": "Linear Block Codes",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/linear-block-codes/",
+      "extractedTitle": "Linear Block Codes",
+      "summary": "The aim of this experiment is to introduce students with the basics of linear block codes. The experiment would begin with an introduction to finite fields, binary arithmetic, and vector spaces, which will be useful for other experiments in this lab as well. We will then introduce the definition of a linear block code and also introduce various associated parameters such as length, dimension, and minimum distance of the code. Finally as an illustration, we will introduce students with two simple yet important examples of linear block codes; repetition (REP) and single parity check (SPC) codes. The structure of the experiment is as follows: Pr",
+      "downloadedAt": "2026-12-12T07:26:13.423Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__2",
+      "name": "Generator Matrix and Parity-check Matrix",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/generator-matrix/",
+      "extractedTitle": "Generator Matrix",
+      "summary": "The aim of this experiment is to introduce students with the concepts of a generator matrix and a parity check matrix of a linear block code. Students will learn how to encode a message using the given generator matrix and also construct a generator matrix associated with the given code. We will then introduce a parity check matrix of the code and also explore some properties of the generator and parity check matrix of the code. The structure of the experiment is as follows:",
+      "downloadedAt": "2026-12-12T07:26:13.438Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__3",
+      "name": "Hamming Codes",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/hamming-codes/",
+      "extractedTitle": "Hamming Codes",
+      "summary": "In this experiment, the student will learn about the basic properties of Hamming codes. A binary Hamming code of parameters [7,4,3] can be represented through a diagram of 3 circles. We will illustrate the encoding of Hamming codes through three circles. We will demonstrate the minimum distance of the code. We will also show how a received vector with a single error can be corrected by the Hamming code. The structure of the experiment is as follows:",
+      "downloadedAt": "2026-12-12T07:26:13.945Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__4",
+      "name": "Error Detection and Correction, Standard Array Syndrome Decoding",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/error-detection-correction/",
+      "extractedTitle": "Error Detection and Correction, Standard Array, Syndrome Decoding",
+      "summary": "Error Detection and Correction, Standard Array, Syndrome Decoding The aim of this experiment is to introduce students with standard array and syndrome decoding of linear block codes when the noise is introduced by the binary symmetric channel. Students will first learn how to construct a standard array corresponding to the given code and then use it to decode the given received vector. We will also introduce syndrome decoding method which is a simplified version of the standard array decoding. Through this experiment, students will be able to identify the set of error patterns that the given code is able to correct. The structure of the exper",
+      "downloadedAt": "2026-12-12T07:26:13.438Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__5",
+      "name": "Convolutional Codes and Viterbi Decoding",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/convolutional-codes/",
+      "extractedTitle": "Convolutional Codes and Viterbi Decoding",
+      "summary": "Convolutional Codes and Viterbi Decoding In this experiment, we will introduce a new family of error correcting codes, namely convolutional codes. The aim of this experiment is to introduce students with convolutional codes and their decoding via Viterbi algorithm. Students will learn the encoding of convolutional codes using shift registers. They will understand the concept of state diagram and trellis diagram of a convolutional code. Finally, decoding of convolutional codes using the Viterbi algorithm will be illustrated. The structure of the experiment is as follows:",
+      "downloadedAt": "2026-12-12T07:26:13.462Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__6",
+      "name": "Basics of Finite Fields",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/finite-fields/",
+      "extractedTitle": "Basics of Finite Fields",
+      "summary": "The aim of this experiment is to introduce the concepts of finite fields. The experiment would begin with prime fields F p \\mathbb{F}_{p} F p ​ , where p ≥ 2 p \\geq 2 p ≥ 2 is a prime number. We will then introduce the extended Euclidean Algorithm and the construction of finite fields. Further, the student will learn the representation of field elements and minimal polynomials. The structure of the experiment is as follows:",
+      "downloadedAt": "2026-12-12T07:26:13.461Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__7",
+      "name": "Singleton Bound, MDS Codes, Reed–Solomon Codes",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/reed-solomon-codes/",
+      "extractedTitle": "Reed-Solomon Codes",
+      "summary": "The aim of this experiment is to introduce students to the concepts of Maximum Distance Separable (MDS) codes and the encoding of one such code called the Reed-Solomon (RS) code. RS codes are widely used for error control in communication and storage systems since they have optimal error-correcting capabilities with a field size nearly equal to the length of the code, and they are easy to implement as they are constructed based on evaluating polynomials with coefficients from the finite field. The structure of the experiment is as follows:",
+      "downloadedAt": "2026-12-12T07:26:13.462Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__8",
+      "name": "Cyclic Codes",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/cyclic-codes/",
+      "extractedTitle": "Cyclic codes",
+      "summary": "In this experiment, we will introduce students with the basics of cyclic codes, which form a subclass of linear block codes. We will first provide a definition of cyclic codes and then describe the generator polynomial associated with a cyclic code. While cyclic codes (being linear block codes) can be encoded and decoded using the methods described in Experiments 2 and 4, owing to inherent structural properties, this can be implemented very efficiently using shift registers. In this experiment, students will learn efficient shift register based implementation of an encoder and Meggitt decoder for cyclic codes. The structure of the experiment ",
+      "downloadedAt": "2026-12-12T07:26:13.481Z"
+    },
+    {
+      "id": "ece-error-correcting-codes-virtual-lab-new__9",
+      "name": "BCH Codes",
+      "url": "https://ecc-iiith.vlabs.ac.in/exp/bch-codes/",
+      "extractedTitle": "BCH Codes",
+      "summary": "The aim of this experiment is to introduce students with the concepts of Bose-Chaudhuri-Hocquenghem codes (BCH codes). These codes form a class of cyclic error-correcting codes that are constructed using polynomials over a finite field (Galois field). In this experiment, our focus will be on the encoding and decoding of binary BCH codes. Firstly, we will provide a generator polynomial associated with the t − t- t − error-correcting binary BCH code. Next, we will see the decoding of t t t -error-correcting BCH code by identifying the syndrome components of the received polynomial. Particularly, in this experiment, we will discuss Berlekamp's i",
+      "downloadedAt": "2026-12-12T07:26:13.483Z"
+    }
+  ]
+}

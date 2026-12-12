@@ -1,0 +1,87 @@
+{
+  "labId": "cse-cryptography-virtual-lab-new",
+  "name": "Cryptography Virtual Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-cryptography-virtual-lab-new__1",
+      "name": "DES Key Generation",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/des-key-generation/",
+      "extractedTitle": "Experiment 1 - DES Key Generation",
+      "summary": "Experiment 1 - DES Key Generation The aim of the experiment - DES key generation is to produce a secure 56-bit secret key and derive 16 round subkeys with each size of 48-bit key for the DES encryption and decryption process.",
+      "downloadedAt": "2026-12-12T07:26:15.887Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__2",
+      "name": "DES Encryption",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/des-encryption/",
+      "extractedTitle": "Experiment 2 - DES Encryption",
+      "summary": "The aim of this experiment is to understand and implement the Data Encryption Standard (DES) symmetric key encryption algorithm by performing encryption for a given plaintext and key, and to demonstrate its internal operations including permutations, and Feistel round functions to comprehend how secure data transformation is achieved.",
+      "downloadedAt": "2026-12-12T07:26:15.643Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__3",
+      "name": "DES Decryption",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/des-decryption/",
+      "extractedTitle": "Experiment 3 - DES Decryption",
+      "summary": "To study and implement the Data Encryption Standard (DES) symmetric key decryption on a given ciphertext using a specified key, and to understand the internal operations such as permutations, and Feistel round functions.",
+      "downloadedAt": "2026-12-12T07:26:15.909Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__4",
+      "name": "AES Key Generation",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/aes-key-generation/",
+      "extractedTitle": "Experiment 4 - AES Key Generation",
+      "summary": "Experiment 4 - AES Key Generation To understand the complete round key generation process of the Advanced Encryption Standard (AES) by using a visual simulator that demonstrates each step, including key expansion, word generation, byte substitution, round constant (RCON) application, and XOR operations, thereby enabling clear insight into how round keys are derived from the initial cipher key.",
+      "downloadedAt": "2026-12-12T07:26:15.683Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__5",
+      "name": "AES Encryption",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/aes-encryption/",
+      "extractedTitle": "Experiment 5 - AES Encryption",
+      "summary": "To understand the complete process of message encryption using the Advanced Encryption Standard (AES) by utilizing a visual simulation tool, enabling students to observe each transformation step—including key generation, substitution, permutation, and round-wise operations—thereby gaining practical insight into how AES securely converts plaintext into ciphertext.",
+      "downloadedAt": "2026-12-12T07:26:15.692Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__6",
+      "name": "AES Ciphertext Decryption",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/aes-decryption/",
+      "extractedTitle": "Experiment 6: AES Ciphertext Decryption",
+      "summary": "Experiment 6: AES Ciphertext Decryption To understand the complete process of ciphertext decryption in the Advanced Encryption Standard (AES) using a visual simulator, by observing and analyzing each inverse transformation step—including Inverse SubBytes, Inverse ShiftRows, Inverse MixColumns, and AddRoundKey—to clearly visualize how AES reconstructs the original plaintext from the ciphertext through its structured and reversible round operations.",
+      "downloadedAt": "2026-12-12T07:26:16.196Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__7",
+      "name": "Encryption of plaintext using Twofish algorithm",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/twofish-encryption/",
+      "extractedTitle": "Experiment 7: Encryption of plaintext using Twofish algorithm",
+      "summary": "Experiment 7: Encryption of plaintext using Twofish algorithm To understand and implement the complete encryption process of the Twofish algorithm by converting plaintext into ciphertext. This includes studying its key-dependent S-boxes, Feistel network structure, key schedule generation, MDS matrix operations, whitening steps, and round functions. The experiment aims to provide practical insight into how Twofish achieves high security, efficiency, and flexibility through its advanced cryptographic design.",
+      "downloadedAt": "2026-12-12T07:26:15.662Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__8",
+      "name": "Decryption of ciphertext using Twofish algorithm",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/twofish-decryption/",
+      "extractedTitle": "Experiment 8: Decryption of ciphertext using Twofish algorithm",
+      "summary": "Experiment 8: Decryption of ciphertext using Twofish algorithm To implement and understand the decryption of ciphertext using the Twofish algorithm, including key whitening, inverse Feistel rounds, and the use of key-dependent S-boxes, to retrieve the original plaintext securely.",
+      "downloadedAt": "2026-12-12T07:26:15.694Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__9",
+      "name": "Understanding ElGamal public key cryptosystem",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/elgamal-public-key/",
+      "extractedTitle": "Experiment 9 - Understanding ElGamal public key cryptosystem",
+      "summary": "Experiment 9 - Understanding ElGamal public key cryptosystem To study and understand the ElGamal public key cryptosystem by exploring its key generation, encryption, and decryption mechanisms. The experiment aims to provide practical insight into how asymmetric cryptography secures data, the role of modular arithmetic in the system, and the process of transmitting confidential messages using public and private keys.",
+      "downloadedAt": "2026-12-12T07:26:17.457Z"
+    },
+    {
+      "id": "cse-cryptography-virtual-lab-new__10",
+      "name": "Elliptic-curve Diffie–Hellman (ECDH) Key Exchange Protocol",
+      "url": "https://cpy-amrt.vlabs.ac.in/exp/ecdh-key-exchange/",
+      "extractedTitle": "Experiment 10: Elliptic-curve Diffie–Hellman (ECDH) Key Exchange Protocol",
+      "summary": "Experiment 10: Elliptic-curve Diffie–Hellman (ECDH) Key Exchange Protocol To understand and implement the Elliptic-Curve Diffie–Hellman (ECDH) key exchange protocol, exploring how two parties can securely establish a shared secret over an insecure channel using elliptic-curve cryptography. The experiment aims to demonstrate the principles of public-key cryptography, key generation, and secure shared key derivation, highlighting the efficiency and security advantages of elliptic curves over traditional Diffie–Hellman methods.",
+      "downloadedAt": "2026-12-12T07:26:15.684Z"
+    }
+  ]
+}

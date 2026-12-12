@@ -1,0 +1,55 @@
+{
+  "labId": "chemeng-heat-transfer-lab-new",
+  "name": "Heat Transfer Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-heat-transfer-lab-new__1",
+      "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient under laminar flow conditions",
+      "url": "https://ht-iitb.vlabs.ac.in/exp/laminar-flow/",
+      "extractedTitle": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow con",
+      "summary": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under laminar flow conditions",
+      "downloadedAt": "2026-12-12T07:26:28.420Z"
+    },
+    {
+      "id": "chemeng-heat-transfer-lab-new__2",
+      "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient under turbulent flow conditions",
+      "url": "https://ht-iitb.vlabs.ac.in/exp/turbulent-flow/",
+      "extractedTitle": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow c",
+      "summary": "To study the effect of flow rate on the heat transfer coefficient of a double-pipe heat exchanger under turbulent flow conditions",
+      "downloadedAt": "2026-12-12T07:26:28.431Z"
+    },
+    {
+      "id": "chemeng-heat-transfer-lab-new__3",
+      "name": "To determine the thermal conductivity of metals and study the effect of temperature",
+      "url": "https://ht-iitb.vlabs.ac.in/exp/thermal-conductivity-metals/",
+      "extractedTitle": "To determine the thermal conductivity of metals and study the effect of temperature",
+      "summary": "To determine the thermal conductivity of metals and study the effect of temperature",
+      "downloadedAt": "2026-12-12T07:26:28.684Z"
+    },
+    {
+      "id": "chemeng-heat-transfer-lab-new__4",
+      "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger",
+      "url": "https://ht-iitb.vlabs.ac.in/exp/shell-tube-heat-exchanger/",
+      "extractedTitle": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat e",
+      "summary": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger",
+      "downloadedAt": "2026-12-12T07:26:28.431Z"
+    },
+    {
+      "id": "chemeng-heat-transfer-lab-new__5",
+      "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger",
+      "url": "https://ht-iitb.vlabs.ac.in/exp/plate-heat-exchanger/",
+      "extractedTitle": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchange",
+      "summary": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Plate heat exchanger",
+      "downloadedAt": "2026-12-12T07:26:28.708Z"
+    },
+    {
+      "id": "chemeng-heat-transfer-lab-new__6",
+      "name": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell &amp; Tube heat exchanger",
+      "url": "https://ht-iitb.vlabs.ac.in/exp/shell-tube-heat-exchanger/",
+      "extractedTitle": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat e",
+      "summary": "To study the effect of change in the flow rate and temperature on the heat transfer coefficient in a Shell & Tube heat exchanger",
+      "downloadedAt": "2026-12-12T07:26:28.431Z"
+    }
+  ]
+}

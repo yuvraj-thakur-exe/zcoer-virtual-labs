@@ -1,0 +1,71 @@
+{
+  "labId": "ece-signals-and-systems-virtual-lab-new",
+  "name": "Signals and Systems Virtual Lab (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__1",
+      "name": "Signal representation using orthogonal basis",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/signal-representation/",
+      "extractedTitle": "Signal representation and orthogonality",
+      "summary": "Signal representation and orthogonality Understand orthogonality of signals Look at some common orthogonal signals Learn how orthogonal signals are used in signal representations",
+      "downloadedAt": "2026-12-12T07:26:14.162Z"
+    },
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__2",
+      "name": "LTI system analysis: impulse response and step response",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/impulse-and-response/",
+      "extractedTitle": "LTI systems in time domain",
+      "summary": "Understand linear and time invariant (LTI) systems in time domain Understand impulse response and step response of LTI sytems Build desired LTI systems using basic blocks",
+      "downloadedAt": "2026-12-12T07:26:14.441Z"
+    },
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__3",
+      "name": "LTI system analysis: magnitude and phase response",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/filter-interpretation/",
+      "extractedTitle": "LTI systems in frequency domain",
+      "summary": "Understand LTI system representation in frequency domain Understand magnitude response and phase response of LTI systems Study some common LTI systems in frequency domain Build some LTI systems in frequency domain",
+      "downloadedAt": "2026-12-12T07:26:14.180Z"
+    },
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__4",
+      "name": "Periodic signals",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/periodic-signals/",
+      "extractedTitle": "Periodic Signals",
+      "summary": "Study Fourier series representation of periodic signals Study LTI systems using periodic signal inputs Find period of periodic and quasi-periodic signals",
+      "downloadedAt": "2026-12-12T07:26:15.922Z"
+    },
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__5",
+      "name": "Signal synthesis",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/signal-synthesis/",
+      "extractedTitle": "Music Signal synthesis",
+      "summary": "Synthesize and listen to sinusoidal signals Study effect of amplitude envelop on sounds Synthesize and listen to musical notes",
+      "downloadedAt": "2026-12-12T07:26:14.203Z"
+    },
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__6",
+      "name": "Laplace transform (continuous-time signals & systems)",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/laplace-transform/",
+      "extractedTitle": "Laplace transform",
+      "summary": "Application of Laplace transform for system analysis – Causality and stability Frequency analysis and geometric interpretation",
+      "downloadedAt": "2026-12-12T07:26:14.180Z"
+    },
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__7",
+      "name": "Z-transform (discrete-time signals & systems)",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/z-transform/",
+      "extractedTitle": "Z-Transform",
+      "summary": "Understand z \\text{z} z -transform for LTI systems Perform system stability analysis using z \\text{z} z -transform Design filters using placement of poles & zeros – Low pass filter, High pass filter",
+      "downloadedAt": "2026-12-12T07:26:14.220Z"
+    },
+    {
+      "id": "ece-signals-and-systems-virtual-lab-new__8",
+      "name": "Stability of systems",
+      "url": "https://ss-iiith.vlabs.ac.in/exp/stability-of-systems/",
+      "extractedTitle": "System Stability",
+      "summary": "Apply stability analysis to LTI systems Understand some feedback systems and their stability",
+      "downloadedAt": "2026-12-12T07:26:14.201Z"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "labId": "civil-fluid-mechanics-lab",
+  "name": "Fluid Mechanics Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-fluid-mechanics-lab__1",
+      "name": "Calibration of V notch",
+      "url": "https://fm-nitk.vlabs.ac.in/exp/calibration-of-v-notch/",
+      "extractedTitle": "Calibration of V-Notch",
+      "summary": "To determine the coefficient of discharge of V-notch.",
+      "downloadedAt": "2026-12-12T07:26:25.433Z"
+    },
+    {
+      "id": "civil-fluid-mechanics-lab__2",
+      "name": "Calibration of Rectangular notch",
+      "url": "https://fm-nitk.vlabs.ac.in/exp/calibration-rectangular-notch/",
+      "extractedTitle": "Calibration of Rectangular Notch",
+      "summary": "Calibration of Rectangular Notch To determine the coefficient of discharge of Rectangular notch.",
+      "downloadedAt": "2026-12-12T07:26:25.196Z"
+    },
+    {
+      "id": "civil-fluid-mechanics-lab__3",
+      "name": "Impact of jet",
+      "url": "https://fm-nitk.vlabs.ac.in/exp/impact-of-jet/",
+      "extractedTitle": "Impact of Jet",
+      "summary": "To determine the coefficient of impact of jet on vanes.",
+      "downloadedAt": "2026-12-12T07:26:25.443Z"
+    },
+    {
+      "id": "civil-fluid-mechanics-lab__4",
+      "name": "Friction In pipes",
+      "url": "https://fm-nitk.vlabs.ac.in/exp/friction-in-pipes/",
+      "extractedTitle": "Friction in Pipes",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:25.292Z"
+    },
+    {
+      "id": "civil-fluid-mechanics-lab__5",
+      "name": "Venturimeter",
+      "url": "https://fm-nitk.vlabs.ac.in/exp/venturimeter/",
+      "extractedTitle": "Venturimeter",
+      "summary": "To determine the coefficient of discharge of given venturimeter.",
+      "downloadedAt": "2026-12-12T07:26:25.239Z"
+    }
+  ]
+}

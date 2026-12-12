@@ -1,0 +1,47 @@
+{
+  "labId": "civil-structural-analysis-ii-virtual-lab-new",
+  "name": "Structural Analysis II Virtual Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "civil-structural-analysis-ii-virtual-lab-new__1",
+      "name": "Break down a 3D framed structure into 2D frames",
+      "url": "https://sa2-iitd.vlabs.ac.in/exp/break-down-3d-to-2d-frames/",
+      "extractedTitle": "Break Down a 3D Framed Structure into 2D Frames",
+      "summary": "Break Down a 3D Framed Structure into 2D Frames",
+      "downloadedAt": "2026-12-12T07:26:26.162Z"
+    },
+    {
+      "id": "civil-structural-analysis-ii-virtual-lab-new__2",
+      "name": "Static Indeterminacy",
+      "url": "https://sa2-iitd.vlabs.ac.in/exp/static-indeterminacy/",
+      "extractedTitle": "Determination of Static Indeterminacy",
+      "summary": "Determination of Static Indeterminacy",
+      "downloadedAt": "2026-12-12T07:26:26.712Z"
+    },
+    {
+      "id": "civil-structural-analysis-ii-virtual-lab-new__3",
+      "name": "Kinematic Indeterminacy",
+      "url": "https://sa2-iitd.vlabs.ac.in/exp/kinematic-indeterminacy/",
+      "extractedTitle": "Kinematic Indeterminacy",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:26.711Z"
+    },
+    {
+      "id": "civil-structural-analysis-ii-virtual-lab-new__4",
+      "name": "Slope Deflection Method I (Beams)",
+      "url": "https://sa2-iitd.vlabs.ac.in/exp/slope-deflection-method-1-beams/",
+      "extractedTitle": "Slope Deflection Method-I (Beams)",
+      "summary": "Slope Deflection Method-I (Beams)",
+      "downloadedAt": "2026-12-12T07:26:26.965Z"
+    },
+    {
+      "id": "civil-structural-analysis-ii-virtual-lab-new__5",
+      "name": "Slope Deflection Method II (Frame)",
+      "url": "https://sa2-iitd.vlabs.ac.in/exp/slope-deflection-method-2-frame/",
+      "extractedTitle": "Slope Deflection Method II (Frame)",
+      "summary": "Slope Deflection Method II (Frame)",
+      "downloadedAt": "2026-12-12T07:26:26.226Z"
+    }
+  ]
+}

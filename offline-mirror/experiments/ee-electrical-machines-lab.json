@@ -1,0 +1,71 @@
+{
+  "labId": "ee-electrical-machines-lab",
+  "name": "Electrical Machines Lab",
+  "pic": "IIT Roorkee",
+  "experiments": [
+    {
+      "id": "ee-electrical-machines-lab__1",
+      "name": "Familiarization of the electrical machine laboratory apparatus",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/lab-equipment-familiarization/",
+      "extractedTitle": "Familiarization of the electrical machine laboratory apparatus.",
+      "summary": "Familiarization of the electrical machine laboratory apparatus.",
+      "downloadedAt": "2026-12-12T07:26:18.494Z"
+    },
+    {
+      "id": "ee-electrical-machines-lab__2",
+      "name": "To study the Load Characteristics of DC shunt generator",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/load-characteristics-dc-shunt/",
+      "extractedTitle": "To study the Load Characteristics of DC shunt generator",
+      "summary": "To study the Load Characteristics of DC shunt generator",
+      "downloadedAt": "2026-12-12T07:26:18.495Z"
+    },
+    {
+      "id": "ee-electrical-machines-lab__3",
+      "name": "Speed Control of DC motor by field resistance control",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/dcmotor-field-resistance-control/",
+      "extractedTitle": "Speed Control of DC motor by field resistance control",
+      "summary": "Speed Control of DC motor by field resistance control",
+      "downloadedAt": "2026-12-12T07:26:18.766Z"
+    },
+    {
+      "id": "ee-electrical-machines-lab__4",
+      "name": "Speed Control of DC motor by armature resistance control",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/dcshunt-motor-armature-control/",
+      "extractedTitle": "Speed Control of DC motor by Armature Resistance Control",
+      "summary": "Speed Control of DC motor by Armature Resistance Control",
+      "downloadedAt": "2026-12-12T07:26:18.265Z"
+    },
+    {
+      "id": "ee-electrical-machines-lab__5",
+      "name": "To perform speed control of DC motor by using Ward- Leonard Method of speed control",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/dcmotor-ward-leonard/",
+      "extractedTitle": "To perform speed control of DC motor by using Ward-Leonard Method",
+      "summary": "To perform speed control of DC motor by using Ward-Leonard Method",
+      "downloadedAt": "2026-12-12T07:26:18.539Z"
+    },
+    {
+      "id": "ee-electrical-machines-lab__6",
+      "name": "Determination of Transformer equivalent circuit from Open Circuit and Short Circuit Test",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/circuit-parameters-oc-test/",
+      "extractedTitle": "Determination of Transformer equivalent circuit from Open Circuit and Short Circuit Test.",
+      "summary": "Determination of Transformer equivalent circuit from Open Circuit and Short Circuit Test.",
+      "downloadedAt": "2026-12-12T07:26:18.794Z"
+    },
+    {
+      "id": "ee-electrical-machines-lab__7",
+      "name": "To study Magnetisation Characteristics of DC shunt generator",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/magnetization-characteristics-dcshunt/",
+      "extractedTitle": "To Study Magnetisation Characteristics of DC Shunt Generator.",
+      "summary": "To Study Magnetisation Characteristics of DC Shunt Generator.",
+      "downloadedAt": "2026-12-12T07:26:18.314Z"
+    },
+    {
+      "id": "ee-electrical-machines-lab__8",
+      "name": "Speed control of slipring Induction Motor",
+      "url": "https://ems-iitr.vlabs.ac.in/exp/speed-control-slip-ring/",
+      "extractedTitle": "Speed control of slipring Induction Motor.",
+      "summary": "Speed control of slipring Induction Motor.",
+      "downloadedAt": "2026-12-12T07:26:20.100Z"
+    }
+  ]
+}

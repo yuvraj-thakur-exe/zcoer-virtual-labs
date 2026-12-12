@@ -1,0 +1,11 @@
+{
+  "labId": "cse-deep-learning-virtual-laboratory-new",
+  "name": "Deep Learning Virtual Laboratory (New)",
+  "disciplineId": "cse",
+  "disciplineName": "Computer Science & Engineering",
+  "pic": "Dayalbagh",
+  "labUrl": "https://dp-dei.vlabs.ac.in/",
+  "introduction": "Deep Learning (DL) has emerged as one of the most influential areas of modern Artificial Intelligence, enabling major advances in computer vision, natural language processing, speech recognition, biomedical image analysis, autonomous systems, and intelligent decision-making. As deep learning is now widely included in undergraduate, postgraduate, and specialized AI curricula, there is a growing need for a structured laboratory platform that can support both conceptual understanding and practical experimentation. The proposed Deep Learning Virtual Laboratory is designed to cover foundational as well as advanced topics commonly included in deep learning courses. The lab includes experiments on perceptrons, feedforward neural networks, activation functions and optimization, convolutional neural networks, transfer learning using pretrained deep CNNs, recurrent neural networks, LSTM-based sentiment analysis, autoencoders, generative adversari",
+  "objective": "Primary Objectives of the Deep Learning Virtual Laboratory To provide a web-based interactive environment for learning foundational and advanced deep learning concepts. To enable hands-on experimentation with neural network models using benchmark and real-world datasets. To enhance conceptual understanding through visualization of model architecture, training dynamics, and intermediate outputs. To support guided learning through structured experiment workflows, theory capsules, quizzes, and instructional content. To develop analytical and problem-solving skills through practical implementation and interpretation of deep learning models. To facilitate understanding of complete deep learning workflows, including data preparation, model design, training, tuning, evaluation, and visualization. To make deep learning experimentation accessible to students without requiring specialized local GPU infrastructure or complex software installation.",
+  "downloadedAt": "2026-12-12T07:25:54.802Z"
+}

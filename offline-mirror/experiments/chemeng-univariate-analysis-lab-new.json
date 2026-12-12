@@ -1,0 +1,87 @@
+{
+  "labId": "chemeng-univariate-analysis-lab-new",
+  "name": "Univariate Analysis Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-univariate-analysis-lab-new__1",
+      "name": "Hypothesis Testing The One Sample Z test",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/one-sample-z-test/",
+      "extractedTitle": "Hypothesis Testing using z-test",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:30.015Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__2",
+      "name": "Hypothesis Testing The One Sample T test",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/one-sample-t-test/",
+      "extractedTitle": "1B Hypothesis Testing using t-test",
+      "summary": "1B Hypothesis Testing using t-test",
+      "downloadedAt": "2026-12-12T07:26:30.254Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__3",
+      "name": "Hypothesis Testing The Chi Square Test + Conf Interval",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/chi-square-test/",
+      "extractedTitle": "Hypothesis Testing using Chi square-test",
+      "summary": "Hypothesis Testing using Chi square-test",
+      "downloadedAt": "2026-12-12T07:26:29.727Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__4",
+      "name": "Hypothesis Testing Testing the Proportion of a Binomially Distributed Variable",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/proportion-binomially/",
+      "extractedTitle": "1D: Hypothesis testing: testing the proportion of a Binomially distributed variable",
+      "summary": "1D: Hypothesis testing: testing the proportion of a Binomially distributed variable",
+      "downloadedAt": "2026-12-12T07:26:29.732Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__5",
+      "name": "Hypothesis Testing Comparing the Means of Two Populations (variances known)",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/comparing-populations/",
+      "extractedTitle": "Hypothesis testing: Comparing two populations (Variances known)",
+      "summary": "Hypothesis testing: Comparing two populations (Variances known)",
+      "downloadedAt": "2026-12-12T07:26:29.734Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__6",
+      "name": "Hypothesis Testing Comparing the Means of Two Populations Variances Unknown But Assumed Equal",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/means-populations-equal/",
+      "extractedTitle": "Hypothesis Testing Comparing Means of two populations : variances unknown but assumed equal",
+      "summary": "Hypothesis Testing Comparing Means of two populations : variances unknown but assumed equal",
+      "downloadedAt": "2026-12-12T07:26:29.744Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__7",
+      "name": "Hypothesis Testing Comparing the Variances of Two Populations (F Test)",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/populations-f-test/",
+      "extractedTitle": "Hypothesis testing: Comparing variance of two populations (F test)",
+      "summary": "Hypothesis testing: Comparing variance of two populations (F test)",
+      "downloadedAt": "2026-12-12T07:26:30.005Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__8",
+      "name": "Hypothesis Testing Comparing Means of two populations: variances unknown but assumed unequal",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/means-populations-unequal/",
+      "extractedTitle": "Hypothesis Testing Comparing Means of two populations: variances unknown but assumed unequal",
+      "summary": "Hypothesis Testing Comparing Means of two populations: variances unknown but assumed unequal",
+      "downloadedAt": "2026-12-12T07:26:30.250Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__9",
+      "name": "Hypothesis Testing The paired T test",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/paired-t-test/",
+      "extractedTitle": "Hypothesis Testing: The paired t test",
+      "summary": "Hypothesis Testing: The paired t test",
+      "downloadedAt": "2026-12-12T07:26:29.790Z"
+    },
+    {
+      "id": "chemeng-univariate-analysis-lab-new__10",
+      "name": "Hypothesis Testing One-way ANOVA",
+      "url": "https://nm-ua-iitb.vlabs.ac.in/exp/one-way-anova/",
+      "extractedTitle": "Hypothesis Testing One-way ANOVA",
+      "summary": "Hypothesis Testing One-way ANOVA",
+      "downloadedAt": "2026-12-12T07:26:30.058Z"
+    }
+  ]
+}

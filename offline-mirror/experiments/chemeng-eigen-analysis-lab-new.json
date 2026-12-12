@@ -1,0 +1,31 @@
+{
+  "labId": "chemeng-eigen-analysis-lab-new",
+  "name": "Eigen Analysis Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-eigen-analysis-lab-new__1",
+      "name": "Polynomial Method",
+      "url": "https://nm-ea-iitb.vlabs.ac.in/exp/polynomial-method/",
+      "extractedTitle": "Eigen Analysis - Polynomial Method",
+      "summary": "Eigen Analysis - Polynomial Method",
+      "downloadedAt": "2026-12-12T07:26:27.969Z"
+    },
+    {
+      "id": "chemeng-eigen-analysis-lab-new__2",
+      "name": "Powers Method",
+      "url": "https://nm-ea-iitb.vlabs.ac.in/exp/powers-method/",
+      "extractedTitle": "Eigen Analysis : Power's Method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:27.969Z"
+    },
+    {
+      "id": "chemeng-eigen-analysis-lab-new__3",
+      "name": "Inverse Powers Method",
+      "url": "https://nm-ea-iitb.vlabs.ac.in/exp/inverse-powers-method/",
+      "extractedTitle": "Eigenanalysis - Inverse Power Method",
+      "summary": "Eigenanalysis - Inverse Power Method",
+      "downloadedAt": "2026-12-12T07:26:28.030Z"
+    }
+  ]
+}

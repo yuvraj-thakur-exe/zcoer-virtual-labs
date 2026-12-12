@@ -1,0 +1,87 @@
+{
+  "labId": "chemsci-organic-chemistry-virtual-lab",
+  "name": "Organic Chemistry Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__1",
+      "name": "Detection of Functional Groups",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/detection-functional-groups/",
+      "extractedTitle": "Detection of Functional Groups",
+      "summary": "Systematically identify the functional groups in the given organic compound and perform the confirmatory tests after identifying the functional groups.",
+      "downloadedAt": "2026-12-12T07:26:45.715Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__2",
+      "name": "Detection of Elements: Lassaigne's Test",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/detection-elements-lassaignes-test/",
+      "extractedTitle": "Detection of Elements: Lassaigne's Test",
+      "summary": "Detection of Elements: Lassaigne's Test To detect the halogens, nitrogen and sulphur in an organic compound.",
+      "downloadedAt": "2026-12-12T07:26:45.950Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__3",
+      "name": "Separation of Compounds Using Column Chromatography",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/separation-compounds-column-chromatography/",
+      "extractedTitle": "Separation of Compounds Using Column Chromatography",
+      "summary": "Separation of Compounds Using Column Chromatography To separate Organic compounds with the help of Column Chromatographic technique.",
+      "downloadedAt": "2026-12-12T07:26:45.715Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__4",
+      "name": "Purification by Fractional distillation/crystallisation",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/purification-fractional-distillation-crystallisation/",
+      "extractedTitle": "Purification by Fractional distillation/crystallisation",
+      "summary": "Purification by Fractional distillation/crystallisation To obtain pure components from a mixture of organic compounds using Fractional distillation.",
+      "downloadedAt": "2026-12-12T07:26:45.714Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__5",
+      "name": "Purification by Steam distillation/crystallisation",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/purification-steam-distillation-crystallisation/",
+      "extractedTitle": "Purification by Steam distillation/crystallisation",
+      "summary": "Purification by Steam distillation/crystallisation To obtain pure components from a mixture of organic compounds using steam distillation.",
+      "downloadedAt": "2026-12-12T07:26:45.738Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__6",
+      "name": "Laser Flash Photometer",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/laser-flash-photometer/",
+      "extractedTitle": "Laser Flash Photometer",
+      "summary": "To study the transient absorption spectrum of compounds. To study the reactions of transient species (radicals or excited states).",
+      "downloadedAt": "2026-12-12T07:26:45.975Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__7",
+      "name": "Organic Preparations - Allylation of Isatin",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/organic-preparations-allylation-isatin/",
+      "extractedTitle": "Organic Preparations - Allylation of Isatin",
+      "summary": "Organic Preparations - Allylation of Isatin To expertise the students in the art of synthesizing various organic compounds by applying various organic reactions and thereby introducing the mechanism behind the reaction.",
+      "downloadedAt": "2026-12-12T07:26:45.742Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__8",
+      "name": "Estimation of Aspirin",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/estimation-aspirin/",
+      "extractedTitle": "Estimation of Aspirin",
+      "summary": "To determine the amount of aspirin in the whole of the given solution.",
+      "downloadedAt": "2026-12-12T07:26:45.737Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__9",
+      "name": "Estimation of Glucose",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/estimation-glucose/",
+      "extractedTitle": "Estimation of Glucose",
+      "summary": "To estimate the amount of glucose in the whole of the given solution.",
+      "downloadedAt": "2026-12-12T07:26:45.743Z"
+    },
+    {
+      "id": "chemsci-organic-chemistry-virtual-lab__10",
+      "name": "Calculation of maximum wavelength of Organic Compounds Using Woodward Fieser Rules",
+      "url": "https://oc-amrt.vlabs.ac.in/exp/calculation-maximum-wavelength-organic-compounds-woodward-fieser-rules/",
+      "extractedTitle": "Calculation of λmax of Organic Compounds Using Woodward Fieser Rules",
+      "summary": "Calculation of λmax of Organic Compounds Using Woodward Fieser Rules To familiarize the Woodward-Fieser Rules. To calculate the maximum wave length of organic compounds.",
+      "downloadedAt": "2026-12-12T07:26:45.740Z"
+    }
+  ]
+}

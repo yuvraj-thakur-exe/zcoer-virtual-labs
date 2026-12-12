@@ -1,0 +1,55 @@
+{
+  "labId": "ece-foundations-in-semiconductor-physics-lab-ii-new",
+  "name": "Foundations in Semiconductor Physics Lab II (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__1",
+      "name": "Photon–Semiconductor Interactions",
+      "url": "https://fsp2-iiith.vlabs.ac.in/exp/photon-semiconductor-interactions/",
+      "extractedTitle": "Photon Semiconductor Interactions",
+      "summary": "Photon Semiconductor Interactions To study the interactions between photons and semiconductors, including absorption, emission, and recombination processes, and to understand how direct and indirect bandgap materials influence optoelectronic device behavior such as LEDs, lasers, and solar cells.",
+      "downloadedAt": "2026-12-12T07:26:13.579Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__2",
+      "name": "Optoelectronics: Photodiodes, LEDs, and Solar Cells",
+      "url": "https://fsp2-iiith.vlabs.ac.in/exp/optoelectronics-photodiodes-leds-solar-cells/",
+      "extractedTitle": "Optoelectronics: Photodiodes, LEDs, and Solar Cells",
+      "summary": "Optoelectronics: Photodiodes, LEDs, and Solar Cells To study the working principles, characteristics, and performance parameters of optoelectronic devices, including photodiodes, light-emitting diodes (LEDs), and solar cells, by analyzing their I–V characteristics, quantum efficiency, and energy conversion properties.",
+      "downloadedAt": "2026-12-12T07:26:13.608Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__3",
+      "name": "Bipolar Junction Transistors (BJT)",
+      "url": "https://fsp2-iiith.vlabs.ac.in/exp/bipolar-junction-transistors/",
+      "extractedTitle": "Bipolar Junction Transistors",
+      "summary": "To study the characteristics of a Bipolar Junction Transistor (BJT) in common-emitter and/or common-base configurations and to analyze its behavior in different operating regions (cut-off, active, and saturation) by plotting the input and output characteristics.",
+      "downloadedAt": "2026-12-12T07:26:13.845Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__4",
+      "name": "High-Speed Carrier Transport and Tunneling Devices",
+      "url": "https://fsp2-iiith.vlabs.ac.in/exp/high-speed-carrier-transport-tunneling/",
+      "extractedTitle": "High-Speed Carrier Transport and Tunneling Devices",
+      "summary": "High-Speed Carrier Transport and Tunneling Devices To simulate and analyze high-speed carrier transport mechanisms in semiconductors by comparing drift/diffusion and quantum tunneling regimes, study the negative-resistance behavior of tunnel diodes, and investigate avalanche transit-time effects in IMPATT diodes for understanding ultrafast switching, microwave generation, and high-frequency device performance.",
+      "downloadedAt": "2026-12-12T07:26:13.857Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__5",
+      "name": "MOS Capacitance",
+      "url": "https://fsp2-iiith.vlabs.ac.in/exp/mos-capacitance/",
+      "extractedTitle": "MOS Capacitors",
+      "summary": "The aim of the experiment is to enhance the understanding of MOS capacitors through various experiments for users. The experiment is designed to be simple and easy to follow, with clear instructions and results.",
+      "downloadedAt": "2026-12-12T07:26:13.626Z"
+    },
+    {
+      "id": "ece-foundations-in-semiconductor-physics-lab-ii-new__6",
+      "name": "Metal–Semiconductor Junction",
+      "url": "https://fsp2-iiith.vlabs.ac.in/exp/metal-semiconductor-junction/",
+      "extractedTitle": "Metal-Semiconductor Junctions",
+      "summary": "The aim of this experiment is to investigate the electrical characteristics of metal-semiconductor junctions . By analyzing their behavior under various conditions, we seek to understand their impact on device performance and efficiency in modern electronic applications.",
+      "downloadedAt": "2026-12-12T07:26:13.609Z"
+    }
+  ]
+}

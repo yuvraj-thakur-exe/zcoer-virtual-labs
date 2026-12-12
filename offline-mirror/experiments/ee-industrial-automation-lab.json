@@ -1,0 +1,71 @@
+{
+  "labId": "ee-industrial-automation-lab",
+  "name": "Industrial Automation Lab",
+  "pic": "COEP Pune",
+  "experiments": [
+    {
+      "id": "ee-industrial-automation-lab__1",
+      "name": "Study hardware and software platforms for DCS",
+      "url": "https://ial-coep.vlabs.ac.in/exp/software-platforms-dcs/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Study hardware and software platforms for DCS Learn basics and hardware components of DCS. Understand the architecture of DCS.",
+      "downloadedAt": "2026-12-12T07:26:18.682Z"
+    },
+    {
+      "id": "ee-industrial-automation-lab__2",
+      "name": "Simulate analog and digital function blocks",
+      "url": "https://ial-coep.vlabs.ac.in/exp/digital-function-blocks/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Simulate analog and digital function blocks Study various Function Blocks available in DCS. Develop FBD program using basic digital and analog function blocks.",
+      "downloadedAt": "2026-12-12T07:26:18.678Z"
+    },
+    {
+      "id": "ee-industrial-automation-lab__3",
+      "name": "Study, understand and perform experiments on timers and counters",
+      "url": "https://ial-coep.vlabs.ac.in/exp/experiments-timers-counters/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "To study, understand and perform experiments on timers and counters To understand timers and counters used in DCS Development of application using Timer and Counter blocks",
+      "downloadedAt": "2026-12-12T07:26:18.917Z"
+    },
+    {
+      "id": "ee-industrial-automation-lab__4",
+      "name": "Logic implementation for traffic Control Application",
+      "url": "https://ial-coep.vlabs.ac.in/exp/traffic-control-application/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Logic implementation for traffic Control Application Understand the application details Understand various blocks required for application development Development of logic for specific application",
+      "downloadedAt": "2026-12-12T07:26:18.418Z"
+    },
+    {
+      "id": "ee-industrial-automation-lab__5",
+      "name": "Logic implementation for Bottle Filling Application",
+      "url": "https://ial-coep.vlabs.ac.in/exp/bottle-filling-application/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Logic implementation for Bottle Filling Application Understand the application details Development of logic for specific application",
+      "downloadedAt": "2026-12-12T07:26:18.447Z"
+    },
+    {
+      "id": "ee-industrial-automation-lab__6",
+      "name": "Tune PID controller for heat exchanger using DCS",
+      "url": "https://ial-coep.vlabs.ac.in/exp/heat-exchanger-dcs/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Tune PID controller for heat exchanger using DCS To study PID control action and its function block in DCS To understand the application (Heat Exchanger Unit) To tune PID controller for optimum Heat Exchanger performance",
+      "downloadedAt": "2026-12-12T07:26:18.978Z"
+    },
+    {
+      "id": "ee-industrial-automation-lab__7",
+      "name": "FBD for autoclavable laboratory fermenter",
+      "url": "https://ial-coep.vlabs.ac.in/exp/autoclavable-laboratory-fermenter/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "FBD for autoclavable laboratory fermenter Study autoclavable fementer unit Study Instrumentation and control strategies associated with autoclavable fementer Develop a control scheme for fermenter bed temperature, using PID function block",
+      "downloadedAt": "2026-12-12T07:26:20.202Z"
+    },
+    {
+      "id": "ee-industrial-automation-lab__8",
+      "name": "Develop graphical user interface for the fermenter plant",
+      "url": "https://ial-coep.vlabs.ac.in/exp/fermenter-plant/",
+      "extractedTitle": "Virtual Labs",
+      "summary": "Develop graphical user interface for the fermenter plant Understand the importance of Graphical User Interface Study various features associated with DCS Operator Interface Development of GUI for fermenter plant",
+      "downloadedAt": "2026-12-12T07:26:18.448Z"
+    }
+  ]
+}

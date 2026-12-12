@@ -1,0 +1,87 @@
+{
+  "labId": "chemsci-molecular-absorption-spectroscopy-lab",
+  "name": "Molecular Absorption Spectroscopy Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__1",
+      "name": "Familiarization with the UV-Visible Absorption Spectroscopy",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/uv-visible-spectroscopy/",
+      "extractedTitle": "Familiarization with the UV-Visible Absorption Spectroscopy",
+      "summary": "Familiarization with the UV-Visible Absorption Spectroscopy Originally spectrum referred to the dispersion of visible light according to its wavelength by a prism. In modern science spectroscopy refers to the study of the interaction between matter (viz., atoms, molecules, ions, and solids) and electromagnetic radiation as a function of the radiation energy (often expressed in terms of frequency or wavelength of radiation). When light passes through a medium, some of the light energy may be absorbed, in addition to other processes such as scattering, surface reflectance, etc. If there is a fractional absorption of radiation (energy) and the r",
+      "downloadedAt": "2026-12-12T07:26:45.508Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__2",
+      "name": "Solvent Effects on the UV-visible Absorption Spectra",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/uv-visible-spectra/",
+      "extractedTitle": "Solvent Effects on the UV-visible Absorption Spectra",
+      "summary": "Solvent Effects on the UV-visible Absorption Spectra Spectrophotometric measurements can be carried out in gaseous, liquid or solution as well as solid state of a light absorbing analyte. Majority of UV-visible spectrophotometric measurements require the analyte(s) to be dissolved in an appropriate solvent. Water and many organic solvents such as ethanol, acetonitrile, cyclohexane, dimethylformamide (DMF), dimethylsulfoxide (DMSO), etc. are used for this purpose. Solventsshould dissolve the sample well, be optically transparent (not absorb incident radiation), and chemically inert and pure.Although solvents should be, in principle, optically ",
+      "downloadedAt": "2026-12-12T07:26:45.509Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__3",
+      "name": "Effects of sample path length Dependence of Absorbance (Lambert Law)",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/lambert-law/",
+      "extractedTitle": "Effects of sample path length Dependence of Absorbance (Lambert Law)",
+      "summary": "Effects of sample path length Dependence of Absorbance (Lambert Law) Light absorbing films are coated on glass panes for many applications. We know that more and more light is absorbed with the increase in the thickness of the film. When absorption of light (electromagnetic radiation) occurs while it passes through a substance or a solution, the magnitude of light absorbed depends on the distance traveled by the light inside the absorbing sample. The distance traveled by the light inside the absorbing sample is called sample 'path length'. French scientist Pierre Bouguer and later Johann Heinrich Lambert, a Swiss scientist, investigated the a",
+      "downloadedAt": "2026-12-12T07:26:45.528Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__4",
+      "name": "Effects of sample concentration Dependence of Absorbance (Beer Law)",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/beer-law/",
+      "extractedTitle": "Effects of sample concentration Dependence of Absorbance (Beer Law)",
+      "summary": "Effects of sample concentration Dependence of Absorbance (Beer Law) Have you noted that the color intensity of a colored substance (say, an indicator dye) decreases with the increase in dilution? This is because the magnitude of light absorbed depends on the quantity of light absorbing substance present in a sample, in addition to the sample path length. For a light absorbing substance present in solution, the light attenuation depends on the concentration of the substance. We know that many organic molecules do not absorb electromagnetic radiation in the ultraviolet-visible (UV-VIS) regions (~wavelengths range 190 nm - 800 nm). Absorption sp",
+      "downloadedAt": "2026-12-12T07:26:45.528Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__5",
+      "name": "Determination of the Molar Absorptivity of a Light Absorbing Molecule",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/molar-absorptivity/",
+      "extractedTitle": "Determination of the Molar Absorptivity of a Light Absorbing Molecule",
+      "summary": "Determination of the Molar Absorptivity of a Light Absorbing Molecule In addition to the optical path length and the concentrationof the absorbing species, the intensity of UV-Visible absorption band depends on the oscillator strength of the absorbing species. Oscillator strength of an absorbing species measures the allowedness of an electronic transition. It represents the strength of absorption relative to a completely allowed transition. Oscillator strength ~1 implies a completely allowed transition. The oscillator strength depends on the transition probability and the nature of the absorbing species. The oscillator strength is related to ",
+      "downloadedAt": "2026-12-12T07:26:45.528Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__6",
+      "name": "Verification of Beer-Lambert Law",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/beer-lambert-law/",
+      "extractedTitle": "Verification of Beer-Lambert's law",
+      "summary": "Verification of Beer-Lambert's law In absorption spectrometry, the intensity of transmitted radiation decreases based on two key factors: the path length through the sample and the concentration of the absorbing species. The Beer-Lambert law quantitatively describes this relationship and is fundamental to understanding absorption spectroscopy.",
+      "downloadedAt": "2026-12-12T07:26:45.568Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__7",
+      "name": "Determination of unknown concentration of an analyte by using the Beer-Lambert Law",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/unknown-concentration-analyte/",
+      "extractedTitle": "Determination of unknown concentration of an analyte by using the Beer-Lambert Law",
+      "summary": "Determination of unknown concentration of an analyte by using the Beer-Lambert Law We know that the spectrophotometer is an instrument that separates electromagnetic radiation into its component wavelengths and selectively measures the intensity of radiation after passing through a sample. The quantitative measurement of light absorption as a function of wavelength can not only establish the identity but can also determine the concentration of an absorbing substance in solution. From the Beer-Lambert law we know that more concentrated solution absorbs more of the light.",
+      "downloadedAt": "2026-12-12T07:26:45.541Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__8",
+      "name": "Simultaneous estimation method for multicomponent samples: Principle of additivity of absorbance",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/additivity-of-absorbance/",
+      "extractedTitle": "Simultaneous estimation method for multicomponent samples: Principle of additivity of absorbance",
+      "summary": "Simultaneous estimation method for multicomponent samples: Principle of additivity of absorbance The UV/Vis absorption spectroscopyis often exploited for its application to quantitative measurements. Depending on the nature of the samples, a variety of techniques have been developed. Direct quantitative determinationscan be made when the analyte molecule contains a chromophore. Indirect determinations are used when analyte molecule does not have suitable chromophore but the analyte can be made to quantitatively react with a molecule containing a suitable chromophore or which produces a chromophoric group. It should be noted that it is possibl",
+      "downloadedAt": "2026-12-12T07:26:45.550Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__9",
+      "name": "pH effects on absorption spectra: pKa determination by spectrophotometric method",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/spectrophotometric-method/",
+      "extractedTitle": "pH effects on absorption spectra: pKa determination by spectrophotometric method",
+      "summary": "pH effects on absorption spectra: pKa determination by spectrophotometric method We know that acid-base indicators change color depending on the pH of the solution. This property of indicators is used to locate equivalent point during acid-base titrations. We are familiar with many acid-base indicators, such as phenolphthalein, methyl orange, bromocresol green, etc. For example, phenolphthalein solution is colorless below pH 8.2 and pink in color above pH 10. Similarly, methyl orange indicator changes from red to (orange-) yellow color in pH range 3.1 – 4.4. Methyl orange is used to test whether a sample is highly acidic (< pH 3) or not. Pota",
+      "downloadedAt": "2026-12-12T07:26:45.551Z"
+    },
+    {
+      "id": "chemsci-molecular-absorption-spectroscopy-lab__10",
+      "name": "Study of kinetics of a reaction by using spectrophotometric method",
+      "url": "https://mas-iiith.vlabs.ac.in/exp/study-of-kinetics/",
+      "extractedTitle": "Study of kinetics of a reaction by using spectrophotometric method",
+      "summary": "Study of kinetics of a reaction by using spectrophotometric method Information regarding the kinetics of many reactions has been obtained by using UV-Visible absorption spectroscopy. The progress of a reaction, i.e., change in the concentrations of the reactants or products can be followed spectrophotometrically if one of them is a light absorbing substance. For example, oxidation or reduction reaction of organic dyes can be easily followed by the absorption spectroscopy method, since the dyes are coloured compounds. In addition to organic and inorganic coloured compounds, some metal particles in their dispersed states show distinct colours. ",
+      "downloadedAt": "2026-12-12T07:26:45.569Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "labId": "bio-biochemistry-virtual-lab-i",
+  "name": "Biochemistry Virtual Lab I",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-biochemistry-virtual-lab-i__1",
+      "name": "Isoelectric Precipitation of Proteins: Casein from Milk",
+      "url": "https://biotech01.vlabs.ac.in/exp/casein-from-milk/",
+      "extractedTitle": "Isoelectric Precipitation of Proteins: Casein from Milk",
+      "summary": "Isoelectric Precipitation of Proteins: Casein from Milk To perform the isoelectric precipitation of casein present in milk.",
+      "downloadedAt": "2026-12-12T07:26:29.888Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-lab-i__2",
+      "name": "Detection of Adulteration in Milk",
+      "url": "https://biotech01.vlabs.ac.in/exp/adulteration-in-milk/",
+      "extractedTitle": "Detection of Adulteration in Milk",
+      "summary": "Detection of Adulteration in Milk To detect various adulterants present in milk using specific biochemical tests.",
+      "downloadedAt": "2026-12-12T07:26:30.142Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-lab-i__3",
+      "name": "Estimation of Iodine Value of Fats and Oils",
+      "url": "https://biotech01.vlabs.ac.in/exp/iodine-value-fats-oils/",
+      "extractedTitle": "Estimation of Iodine Value of Fats and Oils",
+      "summary": "Estimation of Iodine Value of Fats and Oils To determine the iodine value of fats and oils and thus estimate the unsaturation of the fats and oils.",
+      "downloadedAt": "2026-12-12T07:26:29.888Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-lab-i__4",
+      "name": "Estimation of Blood Glucose by Glucose Oxidase Method",
+      "url": "https://biotech01.vlabs.ac.in/exp/glucose-oxidase-method/",
+      "extractedTitle": "Estimation of blood glucose by Glucose oxidase method",
+      "summary": "Estimation of blood glucose by Glucose oxidase method To understand the importance of measuring blood glucose level. To understand the principles of enzymatic estimation of glucose.",
+      "downloadedAt": "2026-12-12T07:26:29.899Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-lab-i__5",
+      "name": "Estimation of Saponification Value of Fats/Oils",
+      "url": "https://biotech01.vlabs.ac.in/exp/saponification-value-fats-oils/",
+      "extractedTitle": "Estimation of Saponification Value of Fats/Oils.",
+      "summary": "Estimation of Saponification Value of Fats/Oils. To Estimate the Saponification value of oils.",
+      "downloadedAt": "2026-12-12T07:26:30.145Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-lab-i__6",
+      "name": "Qualitative Analysis of Amino Acid",
+      "url": "https://biotech01.vlabs.ac.in/exp/analysis-of-amino-acid/",
+      "extractedTitle": "Qualitative Analysis of Amino Acid",
+      "summary": "Qualitative Analysis of Amino Acid To detect the presence of amino acid from a given unknown sample.",
+      "downloadedAt": "2026-12-12T07:26:29.898Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-lab-i__7",
+      "name": "Qualitative Analysis of Carbohydrates",
+      "url": "https://biotech01.vlabs.ac.in/exp/analysis-of-carbohydrates/",
+      "extractedTitle": "Qualitative Analysis of Carbohydrates",
+      "summary": "Qualitative Analysis of Carbohydrates To characterize carbohydrates present in an unknown solution on the basis of various chemical assays.",
+      "downloadedAt": "2026-12-12T07:26:29.915Z"
+    },
+    {
+      "id": "bio-biochemistry-virtual-lab-i__8",
+      "name": "Quantitative Estimation of Amino Acids by Ninhydrin",
+      "url": "https://biotech01.vlabs.ac.in/exp/estimation-of-amino-acids/",
+      "extractedTitle": "Quantitative Estimation of Amino Acids by Ninhydrin",
+      "summary": "Quantitative Estimation of Amino Acids by Ninhydrin To quantify the amount of amino acids by using ninhydrin reaction.",
+      "downloadedAt": "2026-12-12T07:26:29.927Z"
+    }
+  ]
+}

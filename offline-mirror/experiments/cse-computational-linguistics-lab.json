@@ -1,0 +1,71 @@
+{
+  "labId": "cse-computational-linguistics-lab",
+  "name": "Computational Linguistics Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-computational-linguistics-lab__1",
+      "name": "Forming Sentences-1",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/forming-sentences-1/",
+      "extractedTitle": "Forming Sentences - 1",
+      "summary": "A sentence is a group of words which forms a meaningful sense. A sentence is formed by following the grammatical rules of syntax. Grammatical rules vary from language to language. Declarative Sentence, or declaration, is the most common type of sentence. It tells something. Interrogative Sentence, or question, asks something. Exclamatory Sentence, or exclamation, says something out of the ordinary. Imperative Sentence, or command, tells someone to do something. The objective of this experiment is to know how to form logically correct sentences from the given words.",
+      "downloadedAt": "2026-12-12T07:26:14.985Z"
+    },
+    {
+      "id": "cse-computational-linguistics-lab__2",
+      "name": "Forming Sentences-2",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/forming-sentences-2/",
+      "extractedTitle": "Forming Sentences - 2",
+      "summary": "A sentence can become more complex, if more than one verb is present or by joining two sentences or words using conjunctions or by some other methods. In this experiment also, you will make more difficult sentences using the given words. The objective of this experiment is to know how to form logically correct sentences from the given words.",
+      "downloadedAt": "2026-12-12T07:24:56.525Z"
+    },
+    {
+      "id": "cse-computational-linguistics-lab__3",
+      "name": "Tokens and Types",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/tokens-and-types/",
+      "extractedTitle": "Tokens and Types",
+      "summary": "Tokens correspond to the total number of word counts in a text while type corresponds to the total count of unique words in a text. The objective of this experiment is to impart basic knowledge about the distinction between types and tokens.",
+      "downloadedAt": "2026-12-12T07:24:56.768Z"
+    },
+    {
+      "id": "cse-computational-linguistics-lab__4",
+      "name": "Heap's Law",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/heaps-law/",
+      "extractedTitle": "Heap's Law",
+      "summary": "As we gather larger copora (more instances of tokens), the corresponding number of distinct types gets diminished as we exhaust the discovery of full vocabulary. This phenomenon can be explained by the Heap's law which is formulated as: where V = types n = tokens K and β are free parameters determined empirically The objective of this experiment is to understand the relation between types and tokens with increasing corpus size.",
+      "downloadedAt": "2026-12-12T07:26:16.757Z"
+    },
+    {
+      "id": "cse-computational-linguistics-lab__5",
+      "name": "Dictionary Generation",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/dictionary-generation/",
+      "extractedTitle": "Dictionary Generation",
+      "summary": "A dictionary is a collection of words containg its all meaning. Words are arranged in some particular order mostly alphabetical. It can contain many information like pronunciation, parts of speech, sample sentences, gloss. The objective of this experiment is to generate a dictionary and use the knowledge from that to mark the correct sense for the selected word in sentences.",
+      "downloadedAt": "2026-12-12T07:26:15.264Z"
+    },
+    {
+      "id": "cse-computational-linguistics-lab__6",
+      "name": "Coarse-grained POS Tagging",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/coarse-grained/",
+      "extractedTitle": "Coarse - grained POS Tagging",
+      "summary": "Part-of-speech tagging is the process of assigning a part-of-speech (lexical class marker) to each word in a corpus. The basic parts of speech are : Noun, Verb, Determiner, Adjective, Adverb, Preposition (in English), Postposition (in Hindi). The objective of this experiment is to test the knowledge of basic part of speech of words as they appear in a sentence.",
+      "downloadedAt": "2026-12-12T07:26:15.030Z"
+    },
+    {
+      "id": "cse-computational-linguistics-lab__7",
+      "name": "Fine-grained POS Tagging",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/fine-grained/",
+      "extractedTitle": "Fine - grained POS Tagging",
+      "summary": "Part-of-speech tagging is the process of assigning a part-of-speech (lexical class marker) to each word in a corpus. In traditional grammars there were generally only a few parts of speech and therefore we need to expand the number of categories. Further distinction within each class helps in incorporating futther knowledge in each tag. To understand and test the knowledge of more fine-grained part of speech of words as they appear in a sentence.",
+      "downloadedAt": "2026-12-12T07:26:15.006Z"
+    },
+    {
+      "id": "cse-computational-linguistics-lab__8",
+      "name": "Chunking",
+      "url": "https://cl-iiith.vlabs.ac.in/exp/chunking-cl/",
+      "extractedTitle": "Chunking",
+      "summary": "Chunking of text invloves dividing a text into syntactically correlated words. For example, the sentence 'He ate an apple.' can be divided as follows: Each chunk has an open boundary and close boundary that delimit the word groups as a minimal non-recursive unit. This can be formally expressed by using IOB prefixes. The objective of this experiment is to understand the concept of chunking and get familiar with the basic chunk tagset.",
+      "downloadedAt": "2026-12-12T07:26:15.039Z"
+    }
+  ]
+}

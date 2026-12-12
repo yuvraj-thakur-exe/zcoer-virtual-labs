@@ -1,0 +1,87 @@
+{
+  "labId": "chemeng-roots-of-equation-lab-new",
+  "name": "Roots of Equation Lab (New)",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-roots-of-equation-lab-new__1",
+      "name": "Bisection Method",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/bisection-method/",
+      "extractedTitle": "Bisection Method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.752Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__2",
+      "name": "False Position Method",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/false-position-method/",
+      "extractedTitle": "False Position Method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.503Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__3",
+      "name": "Secant Method",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/secant-method/",
+      "extractedTitle": "Secant Method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.492Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__4",
+      "name": "Newton Raphson Method",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/newton-raphson-method/",
+      "extractedTitle": "Roots of Equation: Newton Raphson Method",
+      "summary": "Roots of Equation: Newton Raphson Method",
+      "downloadedAt": "2026-12-12T07:26:29.464Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__5",
+      "name": "One Point Iterative Method (Successive)",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/one-point-iterative-method/",
+      "extractedTitle": "Roots of Equation: One Point Iterative Method",
+      "summary": "Roots of Equation: One Point Iterative Method",
+      "downloadedAt": "2026-12-12T07:26:29.485Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__6",
+      "name": "Non-Linear Equation (Successive Substitution Method)",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/nonlinear-equation-substitution/",
+      "extractedTitle": "Non-linear equation - Successive Substitution Method",
+      "summary": "Non-linear equation - Successive Substitution Method",
+      "downloadedAt": "2026-12-12T07:26:29.476Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__7",
+      "name": "Non-Linear Equation (Newton Raphson Method)",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/nonlinear-equation-newton-raphson/",
+      "extractedTitle": "Roots of Equation - Non-Linear Equation (Newton Raphson Method)",
+      "summary": "Roots of Equation - Non-Linear Equation (Newton Raphson Method)",
+      "downloadedAt": "2026-12-12T07:26:29.504Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__8",
+      "name": "Perturbation Method",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/perturbation-method/",
+      "extractedTitle": "Perturbation method",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.545Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__9",
+      "name": "Modified Newton Raphson Method",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/modified-newton-raphson-method/",
+      "extractedTitle": "Roots of Equation: Newton Raphson Method",
+      "summary": "Roots of Equation: Newton Raphson Method",
+      "downloadedAt": "2026-12-12T07:26:29.487Z"
+    },
+    {
+      "id": "chemeng-roots-of-equation-lab-new__10",
+      "name": "Convergence and Computation Time",
+      "url": "https://nm-re-iitb.vlabs.ac.in/exp/convergence-computation-time/",
+      "extractedTitle": "Convergence and computation time",
+      "summary": "Convergence and computation time",
+      "downloadedAt": "2026-12-12T07:26:29.558Z"
+    }
+  ]
+}

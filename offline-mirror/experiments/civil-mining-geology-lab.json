@@ -1,0 +1,63 @@
+{
+  "labId": "civil-mining-geology-lab",
+  "name": "Mining Geology Lab",
+  "pic": "NITK Surathkal",
+  "experiments": [
+    {
+      "id": "civil-mining-geology-lab__1",
+      "name": "Analysis of Contour Maps",
+      "url": "https://mg-nitk.vlabs.ac.in/exp/contour-maps/",
+      "extractedTitle": "Analysis of Contour Maps",
+      "summary": "To describe the topographical cross-section of contour maps.",
+      "downloadedAt": "2026-12-12T07:26:25.721Z"
+    },
+    {
+      "id": "civil-mining-geology-lab__2",
+      "name": "Analysis of Geological Features like Fault and Fold",
+      "url": "https://mg-nitk.vlabs.ac.in/exp/fault-and-fold/",
+      "extractedTitle": "Analysis of Geological Features like Fault and Fold",
+      "summary": "Analysis of Geological Features like Fault and Fold To draw the geological cross section of the map and to find out the downthrow of the fault.",
+      "downloadedAt": "2026-12-12T07:26:25.739Z"
+    },
+    {
+      "id": "civil-mining-geology-lab__3",
+      "name": "Identification of Minerals",
+      "url": "https://mg-nitk.vlabs.ac.in/exp/identification-of-minerals/",
+      "extractedTitle": "Identification of Minerals",
+      "summary": "To identify the mineral based on its physical properties.",
+      "downloadedAt": "2026-12-12T07:26:25.739Z"
+    },
+    {
+      "id": "civil-mining-geology-lab__4",
+      "name": "Identification and Study on Physical Properties of Rocks",
+      "url": "https://mg-nitk.vlabs.ac.in/exp/properties-of-rocks/",
+      "extractedTitle": "Identification and Study on Physical Properties of Rocks",
+      "summary": "Identification and Study on Physical Properties of Rocks To identify the rock based on its physical properties.",
+      "downloadedAt": "2026-12-12T07:26:25.780Z"
+    },
+    {
+      "id": "civil-mining-geology-lab__5",
+      "name": "Structural Geology: Analysis of Dip and Strike",
+      "url": "https://mg-nitk.vlabs.ac.in/exp/dip-and-strike/",
+      "extractedTitle": "Structural Geology: Analysis of Dip and Strike",
+      "summary": "Structural Geology: Analysis of Dip and Strike To draw geological cross section of the map and to find out the dip and strike of the formations.",
+      "downloadedAt": "2026-12-12T07:26:25.761Z"
+    },
+    {
+      "id": "civil-mining-geology-lab__6",
+      "name": "Borehole Problems",
+      "url": "https://mg-nitk.vlabs.ac.in/exp/borehole-problems/",
+      "extractedTitle": "Borehole Problems",
+      "summary": "To determine the underground properties from contour map for borehole construction at given location.",
+      "downloadedAt": "2026-12-12T07:26:25.762Z"
+    },
+    {
+      "id": "civil-mining-geology-lab__7",
+      "name": "Thickness of Strata by Graphical Method",
+      "url": "https://mg-nitk.vlabs.ac.in/exp/graphical-method/",
+      "extractedTitle": "Thickness of Strata by Graphical Method",
+      "summary": "Thickness of Strata by Graphical Method To draw geological cross section of the map and to find out the thickness of rock strata.",
+      "downloadedAt": "2026-12-12T07:26:25.781Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "bio-immunology-virtual-lab-i",
+  "name": "Immunology Virtual Lab I",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "bio-immunology-virtual-lab-i__1",
+      "name": "Collection of Serum from Blood",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/serum-from-blood/",
+      "extractedTitle": "Collection of Serum from Blood",
+      "summary": "To understand the various techniques applied to process a blood sample and obtain serum",
+      "downloadedAt": "2026-12-12T07:26:36.312Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__2",
+      "name": "Blood Grouping Experiment",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/blood-grouping-experiment/",
+      "extractedTitle": "Blood Grouping Experiment",
+      "summary": "To understand the basic concept of Blood Grouping.",
+      "downloadedAt": "2026-12-12T07:26:36.579Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__3",
+      "name": "Latex Agglutination",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/latex-agglutination/",
+      "extractedTitle": "Latex Agglutination",
+      "summary": "To learn the technique of latex agglutination.",
+      "downloadedAt": "2026-12-12T07:26:36.849Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__4",
+      "name": "INDIRECT Elisa",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/indirect-elisa/",
+      "extractedTitle": "INDIRECT Elisa",
+      "summary": "Screening antisera or hybridoma supernatants for specific antibodies. To detect the presence of an antibody in a sample and to use it as a diagnostic tool in medicine. To detect potential food allergens. To be used in toxicology as a rapid presumptive screen for certain classes of drugs.",
+      "downloadedAt": "2026-12-12T07:26:36.346Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__5",
+      "name": "DIRECT Elisa",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/direct-elisa/",
+      "extractedTitle": "DIRECT Elisa",
+      "summary": "To detect the presence of an antigen in a sample and to use it as a diagnostic tool in medicine. To detect potential food allergens. Elisa can also be used in toxicology as a rapid presumptive screen for certain classes of drugs.",
+      "downloadedAt": "2026-12-12T07:26:36.334Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__6",
+      "name": "SANDWICH Elisa",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/sandwich-elisa/",
+      "extractedTitle": "SANDWICH Elisa",
+      "summary": "To detect the presence of an antigen in a sample and to use it as a diagnostic tool in medicine. To detect potential food allergens. To be used in toxicology as a rapid presumptive screen for certain classes of drugs.",
+      "downloadedAt": "2026-12-12T07:26:36.365Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__7",
+      "name": "ELISPOT Assay",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/elispot-assay/",
+      "extractedTitle": "ELISPOT Assay",
+      "summary": "Enumeration and identification of B cells, secreting antigen-specific antibodies and cytokine-producing cells at the single cell level. Visualization of the secretory product of individual activated or responding cells provides both qualitative (type of immune protein) and quantitative (number of responding cells) information.",
+      "downloadedAt": "2026-12-12T07:26:36.357Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__8",
+      "name": "Antibody Labeling with HRP",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/antibody-labeling/",
+      "extractedTitle": "Antibody Labeling with HRP",
+      "summary": "To learn coupling of antibody to enzyme Horse Radish Peroxidase (HRP)",
+      "downloadedAt": "2026-12-12T07:26:36.366Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__9",
+      "name": "Extraction of IgG Antibodies from Immunized Hen Egg",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/immunized-hen-egg/",
+      "extractedTitle": "Extraction of IgG Antibodies from Immunized Hen Egg",
+      "summary": "Extraction of IgG Antibodies from Immunized Hen Egg To study a simple, and large-scale separation method of IgG from immunized hen egg.",
+      "downloadedAt": "2026-12-12T07:26:36.377Z"
+    },
+    {
+      "id": "bio-immunology-virtual-lab-i__10",
+      "name": "Isolation of lymphocytes from whole blood",
+      "url": "https://ivl1-au.vlabs.ac.in/exp/isolation-of-lymphocytes/",
+      "extractedTitle": "Isolation of lymphocytes from whole blood",
+      "summary": "Isolation of lymphocytes from whole blood To isolate the lymphocyte from whole blood by density gradient centrifugation method",
+      "downloadedAt": "2026-12-12T07:26:36.388Z"
+    }
+  ]
+}

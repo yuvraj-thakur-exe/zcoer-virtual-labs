@@ -1,0 +1,71 @@
+{
+  "labId": "phys-harmonic-motion-and-waves-virtual-lab",
+  "name": "Harmonic Motion and Waves Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__1",
+      "name": "Melde's String Apparatus",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/meldes-string-apparatus/",
+      "extractedTitle": "Melde's String Apparatus",
+      "summary": "To determine the frequency of an electrically maintained tuning fork by,",
+      "downloadedAt": "2026-12-12T07:26:40.953Z"
+    },
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__2",
+      "name": "Kundt's Tube Apparatus",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/kundts-tube-apparatus/",
+      "extractedTitle": "Kundt's Tube Apparatus",
+      "summary": "To find the velocity of sound waves in a given rod with Kundt's tube apparatus. To find the Young's modulus of the material of the rod.",
+      "downloadedAt": "2026-12-12T07:26:40.964Z"
+    },
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__3",
+      "name": "Ultrasonic Interferometer",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/ultrasonic-interferometer/",
+      "extractedTitle": "Ultrasonic Interferometer",
+      "summary": "To calculate the velocity of ultrasonic sound through different liquid media. To calculate the adiabatic compressibility of the given liquid.",
+      "downloadedAt": "2026-12-12T07:26:41.221Z"
+    },
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__4",
+      "name": "Doppler Effect",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/doppler-effect/",
+      "extractedTitle": "Doppler Effect",
+      "summary": "To study the Doppler Effect for sound waves To determine the change in apparent frequency due to the relative motion between the source and the observer.",
+      "downloadedAt": "2026-12-12T07:26:40.975Z"
+    },
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__5",
+      "name": "A.C Sonometer",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/ac-sonometer/",
+      "extractedTitle": "A.C. Sonometer",
+      "summary": "To determine the frequency of alternating current using an A.C. sonometer",
+      "downloadedAt": "2026-12-12T07:26:40.977Z"
+    },
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__6",
+      "name": "Astable multivibrator",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/astable-multivibrator/",
+      "extractedTitle": "Astable multivibrator",
+      "summary": "Design and set up an astable multivibrator and calculate the time period and duty cycle of the output waveform.",
+      "downloadedAt": "2026-12-12T07:26:40.987Z"
+    },
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__7",
+      "name": "Colpitts Oscillator",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/colpitts-oscillator/",
+      "extractedTitle": "Colpitts Oscillator",
+      "summary": "To construct a Colpitts oscillator and to measure its output frequency.",
+      "downloadedAt": "2026-12-12T07:26:40.988Z"
+    },
+    {
+      "id": "phys-harmonic-motion-and-waves-virtual-lab__8",
+      "name": "Hartley Oscillator",
+      "url": "https://hmw-amrt.vlabs.ac.in/exp/hartley-oscillator/",
+      "extractedTitle": "Hartley Oscillator",
+      "summary": "To design and construct a Hartley oscillator and to measure its output frequency.",
+      "downloadedAt": "2026-12-12T07:26:40.998Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "cse-problem-solving-lab",
+  "name": "Problem Solving Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-problem-solving-lab__1",
+      "name": "Numerical Representation",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/numerical-representation/",
+      "extractedTitle": "Numerical Representation",
+      "summary": "To investigate how numbers and combinations are represented and indexed in binary and lexicographical order using computer programming techniques.",
+      "downloadedAt": "2026-12-12T07:26:17.150Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__2",
+      "name": "Beauty of Numbers",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/beauty-of-numbers/",
+      "extractedTitle": "Beauty of Numbers",
+      "summary": "To explore and appreciate the mathematical properties and patterns of numbers through computational problem solving, focusing on perfect numbers, continued fractions, and other elegant number-theoretic concepts using programming techniques.",
+      "downloadedAt": "2026-12-12T07:26:17.674Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__3",
+      "name": "More on Numbers",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/more-on-numbers/",
+      "extractedTitle": "More on Numbers",
+      "summary": "To explore and understand advanced properties and patterns of numbers through computational problem solving, focusing on divisibility, digital roots, circular numbers, and other intriguing number-theoretic concepts using programming techniques.",
+      "downloadedAt": "2026-12-12T07:26:17.170Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__4",
+      "name": "Factorials",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/factorials/",
+      "extractedTitle": "Factorials",
+      "summary": "To explore and understand the mathematical properties, computational challenges, and applications of factorials through problem solving and programming, focusing on efficient algorithms and real-world contexts.",
+      "downloadedAt": "2026-12-12T07:26:17.465Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__5",
+      "name": "String Operations",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/string-operations/",
+      "extractedTitle": "String Operations",
+      "summary": "To explore and understand the properties, algorithms, and problem-solving techniques related to strings, focusing on palindromes, subsequences, and other fundamental string operations using programming.",
+      "downloadedAt": "2026-12-12T07:26:17.696Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__6",
+      "name": "Recursion",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/recursion/",
+      "extractedTitle": "Recursion",
+      "summary": "To understand and apply the principles of recursion to solve computational problems, analyze recursive processes, and appreciate the power and elegance of recursive thinking in computer programming.",
+      "downloadedAt": "2026-12-12T07:26:17.202Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__7",
+      "name": "Advanced Arithmatic",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/advanced-arithmatic/",
+      "extractedTitle": "Advanced Arithmetic",
+      "summary": "To understand and apply advanced arithmetic techniques for solving computational problems, focusing on large number operations and efficient algorithms for arithmetic tasks in computer programming.",
+      "downloadedAt": "2026-12-12T07:26:17.203Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__8",
+      "name": "Searching and Sorting",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/searching-and-sorting/",
+      "extractedTitle": "Searching and Sorting",
+      "summary": "To explore and understand the fundamental concepts of searching and sorting in computer science through problem solving, algorithm design, and programming, emphasizing their importance in efficient data processing and real-world applications.",
+      "downloadedAt": "2026-12-12T07:26:17.169Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__9",
+      "name": "Permutation",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/permutation/",
+      "extractedTitle": "Permutations",
+      "summary": "To explore and understand the mathematical principles and computational techniques of permutations and combinations through problem solving, algorithm design, and programming, with a focus on their applications in balancing and arrangement problems.",
+      "downloadedAt": "2026-12-12T07:26:17.222Z"
+    },
+    {
+      "id": "cse-problem-solving-lab__10",
+      "name": "Sequences",
+      "url": "https://ps-iiith.vlabs.ac.in/exp/sequences/",
+      "extractedTitle": "Sequences",
+      "summary": "To explore and understand the mathematical properties and computational techniques of sequences through problem solving, algorithm design, and programming, focusing on increasing and decreasing subsequences and their applications.",
+      "downloadedAt": "2026-12-12T07:26:17.193Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "labId": "math-queuing-theory-and-modelling-lab-new",
+  "name": "Queuing Theory and Modelling Lab (New)",
+  "pic": "IIT Delhi",
+  "experiments": [
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__1",
+      "name": "Markovian queues with single server",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/markovian-queues-single/",
+      "extractedTitle": "Markovian queues with single server (infinite capacity)(M/M/1)",
+      "summary": "Markovian queues with single server (infinite capacity)(M/M/1)",
+      "downloadedAt": "2026-12-12T07:26:46.426Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__2",
+      "name": "Markovian queues with multiple-server",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/markovian-queues-multiple/",
+      "extractedTitle": "Markovian queues with multiple-server (infinite capacity)(M/M/c)",
+      "summary": "Markovian queues with multiple-server (infinite capacity)(M/M/c)",
+      "downloadedAt": "2026-12-12T07:26:46.442Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__3",
+      "name": "Finite capacity single server Markovian Models",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/markovian-models-single/",
+      "extractedTitle": "Finite capacity single server Markovian Models (M/M/1/N)",
+      "summary": "Finite capacity single server Markovian Models (M/M/1/N)",
+      "downloadedAt": "2026-12-12T07:26:46.444Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__4",
+      "name": "Finite capacity multi server Markovian Models",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/markovian-models-multiple/",
+      "extractedTitle": "Markovian queues with multiple-server (finite capacity)(M/M/c/N)",
+      "summary": "Markovian queues with multiple-server (finite capacity)(M/M/c/N)",
+      "downloadedAt": "2026-12-12T07:26:46.706Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__5",
+      "name": "Finite capacity single server queue with general distributed arrivals and exponential service",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/distributed-arrivals/",
+      "extractedTitle": "Finite capacity single server queue with general distributed arrivals and exponential service (GI/M/1/N)",
+      "summary": "Finite capacity single server queue with general distributed arrivals and exponential service (GI/M/1/N)",
+      "downloadedAt": "2026-12-12T07:26:46.947Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__6",
+      "name": "Finite capacity single server queue with exponential arrivals and general distributed service",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/exponential-arrivals/",
+      "extractedTitle": "Finite capacity single server queue with exponential arrivals and general distributed service (M/G/1/N)",
+      "summary": "Finite capacity single server queue with exponential arrivals and general distributed service (M/G/1/N)",
+      "downloadedAt": "2026-12-12T07:26:46.443Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__7",
+      "name": "Finite capacity multi-server queue with general distributed arrivals and exponential service",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/distributed-arrivals-multi/",
+      "extractedTitle": "Finite capacity multi-server queue with general distributed arrivals and exponential service (GI/M/c/N)",
+      "summary": "Finite capacity multi-server queue with general distributed arrivals and exponential service (GI/M/c/N)",
+      "downloadedAt": "2026-12-12T07:26:46.443Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__8",
+      "name": "Finite capacity multi-server queue with exponential arrivals and general distributed service",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/exponential-arrivals-multi/",
+      "extractedTitle": "Finite capacity multi-server queue with exponential arrivals and general distributed service (M/G/c/N)",
+      "summary": "Finite capacity multi-server queue with exponential arrivals and general distributed service (M/G/c/N)",
+      "downloadedAt": "2026-12-12T07:26:46.475Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__9",
+      "name": "Infinite capacity single server queue with general distributed arrivals and exponential service",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/infinite-distributed-arrivals/",
+      "extractedTitle": "Infinite capacity single server queue with general distributed arrivals and exponential service (GI/M/1)",
+      "summary": "Infinite capacity single server queue with general distributed arrivals and exponential service (GI/M/1)",
+      "downloadedAt": "2026-12-12T07:26:46.468Z"
+    },
+    {
+      "id": "math-queuing-theory-and-modelling-lab-new__10",
+      "name": "Infinite capacity single server queue with exponential arrivals and general distributed service",
+      "url": "https://qtm-iitd.vlabs.ac.in/exp/infinite-exponential-arrivals/",
+      "extractedTitle": "Infinite capacity single server queue with exponential arrivals and general distributed service (M/G/1)",
+      "summary": "Infinite capacity single server queue with exponential arrivals and general distributed service (M/G/1)",
+      "downloadedAt": "2026-12-12T07:26:46.463Z"
+    }
+  ]
+}

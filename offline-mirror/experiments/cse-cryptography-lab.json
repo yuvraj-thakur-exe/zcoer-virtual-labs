@@ -1,0 +1,87 @@
+{
+  "labId": "cse-cryptography-lab",
+  "name": "Cryptography Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-cryptography-lab__1",
+      "name": "Breaking the Shift Cipher",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/shift-cipher/",
+      "extractedTitle": "Breaking the Shift Cipher",
+      "summary": "We are able to break many classical ciphers because of their vulnerabilities. In cryptography, we learn that a large key space is necessary for secrecy, but understanding how small key spaces make ciphers vulnerable is equally important for learning cryptographic principles. The Shift Cipher is one of the simplest substitution ciphers and provides an excellent introduction to encryption, decryption, key space, and cryptanalysis. Studying its weaknesses helps us understand why modern cryptographic algorithms employ significantly larger key spaces and more sophisticated encryption techniques. In this experiment, we work with the well-known hist",
+      "downloadedAt": "2026-12-12T07:26:15.554Z"
+    },
+    {
+      "id": "cse-cryptography-lab__2",
+      "name": "Breaking the Mono-alphabetic Substitution Cipher",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/substitution-cipher/",
+      "extractedTitle": "Breaking the Mono-alphabetic Substitution Cipher",
+      "summary": "Breaking the Mono-alphabetic Substitution Cipher We are able to break the shift cipher because of it's small key space. In general, we learnt that the large key space is necesary for secrecy. However, we will now see that large key space is not always sufficient either. In this experiment, we work with another well-known historical encryption scheme, namely the mono-alphabetic substitution cipher, that has a very large key space. However, it is quite easily broken using \"Frequency analysis\" methods. Your task is to break this cipher. Specifically, given (only) the ciphertext in some instance of a mono alphabetic substitution cipher, you need ",
+      "downloadedAt": "2026-12-12T07:26:15.798Z"
+    },
+    {
+      "id": "cse-cryptography-lab__3",
+      "name": "One-Time Pad and Perfect Secrecy",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/one-time-pad/",
+      "extractedTitle": "Vernam Cipher and Perfect secrecy",
+      "summary": "Vernam Cipher and Perfect secrecy A private-key encryption scheme consists of a set of all possible messages, called the message space M , and three algorithms, namely: (a) Gen - Key Generation Algorithm The algorithm for key generation Gen is used to choose a key k at random from the set of all possible secret keys, denoted by the key space K . The algorithm for encryption Enc takes as inputs the message m and the secret key k and outputs the ciphertext c . The algorithm for decryption Dec inputs the ciphertext c and the key k and outputs the message m . Perfect secrecy represents the gold standard of cryptographic security - an encryption s",
+      "downloadedAt": "2026-12-12T07:26:15.798Z"
+    },
+    {
+      "id": "cse-cryptography-lab__4",
+      "name": "Message Authentication Codes",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/message-authentication-codes/",
+      "extractedTitle": "Message Authentication Code (CBC-MAC)",
+      "summary": "Message Authentication Code (CBC-MAC) A message authentication code (MAC) provides a way to verify both the authenticity and integrity of a message. A MAC scheme consists of three main components: The algorithm for key generation Gen is used to choose a secret key k at random from the set of all possible authentication keys, denoted by the key space K . The algorithm for tag generation Mac takes as inputs the message m and the secret key k and outputs the authentication tag t . The algorithm for verification Vrfy inputs the message m , the authentication tag t , and the key k and outputs either accept or reject . A Cipher Block Chaining Messa",
+      "downloadedAt": "2026-12-12T07:26:15.807Z"
+    },
+    {
+      "id": "cse-cryptography-lab__5",
+      "name": "Cryptographic Hash Functions and Applications",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/hash-functions/",
+      "extractedTitle": "Cryptographic Hash Functions and Applications(HMAC)",
+      "summary": "Cryptographic Hash Functions and Applications(HMAC) A cryptographic hash function is a mathematical algorithm that takes an input of arbitrary length and produces a fixed-length output called a hash digest. A secure cryptographic hash function must satisfy several essential properties: (a) Deterministic : The same input always produces the same hash output (b) Fast computation : The hash function should be efficiently computable (c) Pre-image resistance : Given a hash output, it should be computationally infeasible to find the original input (d) Second pre-image resistance : Given an input and its hash, it should be infeasible to find a diffe",
+      "downloadedAt": "2026-12-12T07:26:16.083Z"
+    },
+    {
+      "id": "cse-cryptography-lab__6",
+      "name": "Symmetric Key Encryption Standards (DES)",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/des/",
+      "extractedTitle": "From DES to 3-DES",
+      "summary": "A symmetric-key encryption scheme consists of a message space M , a key space K , and three fundamental algorithms: (a) Gen – Generates a secret key from the key space K . (b) Enc – Encrypts a plaintext message m using the secret key k to produce ciphertext c . (c) Dec – Decrypts the ciphertext c using the same secret key k to recover the original plaintext m . In symmetric cryptography, both the sender and the receiver use the same secret key for encryption and decryption. Such algorithms are widely used because they provide fast and efficient encryption for large amounts of data. The Data Encryption Standard (DES) is one of the earliest sta",
+      "downloadedAt": "2026-12-12T07:26:15.578Z"
+    },
+    {
+      "id": "cse-cryptography-lab__7",
+      "name": "Symmetric Key Encryption Standards (AES)",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/aes/",
+      "extractedTitle": "AES and Modes of Operation",
+      "summary": "A symmetric encryption scheme consists of a set of all possible messages, called the message space M , and three algorithms, namely, The algorithm for key generation Gen is used to choose a key k at random from the set of all possible secret keys, denoted by the key space K . The algorithm for encryption Enc takes as inputs the message m and the secret key k and outputs the ciphertext c . The algorithm for decryption Dec inputs the ciphertext c and the key k and outputs the message m . In practical cryptography, we often need to encrypt messages that are longer than the block size of our encryption algorithm. Block ciphers like AES operate on",
+      "downloadedAt": "2026-12-12T07:26:15.581Z"
+    },
+    {
+      "id": "cse-cryptography-lab__8",
+      "name": "Diffie-Hellman Key Establishment",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/diffie-hellman/",
+      "extractedTitle": "Diffie-Hellman Key Establishment",
+      "summary": "Diffie-Hellman Key Establishment A key exchange protocol allows two parties to establish a shared secret key over an insecure communication channel. A secure key exchange protocol must satisfy several properties: (a) Correctness : Both parties should derive the same shared secret (b) Security : An eavesdropper should not be able to determine the shared secret (c) Authentication : The parties should be able to verify each other's identity (in authenticated versions) The key exchange process involves each party generating their own private information and exchanging public information, from which both can independently compute the same shared s",
+      "downloadedAt": "2026-12-12T07:26:16.126Z"
+    },
+    {
+      "id": "cse-cryptography-lab__9",
+      "name": "Public-Key Cryptosystems (PKCSv1.5)",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/pkcs/",
+      "extractedTitle": "Public-Key Cryptosystems (PKCSv1.5)",
+      "summary": "Public-Key Cryptosystems (PKCSv1.5) A public-key encryption scheme consists of a set of all possible messages, called the message space M , and three algorithms, namely, The algorithm for key generation Gen is used to generate a pair of keys: a public key pk and a private key sk . The algorithm for encryption Enc takes as inputs the message m and the public key pk and outputs the ciphertext c . The algorithm for decryption Dec inputs the ciphertext c and the private key sk and outputs the message m . In cryptographic practice, theoretical algorithms often require additional security measures when implemented in real-world systems. Raw or \"tex",
+      "downloadedAt": "2026-12-12T07:26:15.626Z"
+    },
+    {
+      "id": "cse-cryptography-lab__10",
+      "name": "Digital Signatures",
+      "url": "https://cse29-iiith.vlabs.ac.in/exp/digital-signatures/",
+      "extractedTitle": "Digital Signatures Scheme",
+      "summary": "A Digital Signature is an authentication mechanism that enables the creator of a message to attach a code — the signature — that a receiver can later use to verify the message's origin and integrity. The signature is formed by taking a cryptographic hash of the message and encrypting that hash (not the message itself) with the creator's private key. Because only the corresponding public key can correctly verify a signature produced with a given private key, the signature guarantees the source (authentication) and integrity of the message, and additionally provides non-repudiation — the signer cannot later deny having signed it. Note that a di",
+      "downloadedAt": "2026-12-12T07:26:15.628Z"
+    }
+  ]
+}

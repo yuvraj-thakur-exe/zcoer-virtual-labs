@@ -1,0 +1,63 @@
+{
+  "labId": "cse-creative-design-prototyping-experiential-lab",
+  "name": "Creative Design, Prototyping & Experiential Lab",
+  "pic": "IIT Guwahati",
+  "experiments": [
+    {
+      "id": "cse-creative-design-prototyping-experiential-lab__1",
+      "name": "Serial Position Effect",
+      "url": "https://cpe-iitg.vlabs.ac.in/exp/serial-position-effect/",
+      "extractedTitle": "Serial Position Effect",
+      "summary": "1.You will experience the serial position effect for recalling items from word and color lists. 2.You will be able to effectively design items within toolbar / menus/ control panel as per the context and use.",
+      "downloadedAt": "2026-12-12T07:26:15.729Z"
+    },
+    {
+      "id": "cse-creative-design-prototyping-experiential-lab__2",
+      "name": "Weber's Law",
+      "url": "https://cpe-iitg.vlabs.ac.in/exp/webers-law/",
+      "extractedTitle": "Weber's Law",
+      "summary": "You will know the human ability of distinguishing differences in rectangular shapes. You will know the human ability of distinguishing differences in circular shapes. You will know the human ability of distinguishing differences in color (opacity). You will be able to compute the Weber fraction (K) for various measures mentioned above.",
+      "downloadedAt": "2026-12-12T07:26:15.731Z"
+    },
+    {
+      "id": "cse-creative-design-prototyping-experiential-lab__3",
+      "name": "Fitts Law",
+      "url": "https://cpe-iitg.vlabs.ac.in/exp/fitts-law/",
+      "extractedTitle": "Fitt's Law",
+      "summary": "You will observe the effect of target distance and target size on the GUI target selection time. You can apply Fitt's Law in designing and placing widgets on computer interface.",
+      "downloadedAt": "2026-12-12T07:26:15.494Z"
+    },
+    {
+      "id": "cse-creative-design-prototyping-experiential-lab__4",
+      "name": "Hick Hyman's Law",
+      "url": "https://cpe-iitg.vlabs.ac.in/exp/hick-hymans-law/",
+      "extractedTitle": "Hick Hyman's Law",
+      "summary": "You will understand how the reaction time to make a choice of item on computer screen, depends on number of options available at that moment. You can apply Hick’s Law to effectively design, evaluate and test menus of a GUI or a web interface.",
+      "downloadedAt": "2026-12-12T07:26:15.507Z"
+    },
+    {
+      "id": "cse-creative-design-prototyping-experiential-lab__5",
+      "name": "GOMS Model",
+      "url": "https://cpe-iitg.vlabs.ac.in/exp/goms-model/",
+      "extractedTitle": "GOMS Model",
+      "summary": "You will be able to apply GOMS model for cognitive task analysis and compare user interface designs. You will be able to predict time for performing a task and evaluate user’s performance on a specific user interface (UI).",
+      "downloadedAt": "2026-12-12T07:26:15.505Z"
+    },
+    {
+      "id": "cse-creative-design-prototyping-experiential-lab__6",
+      "name": "Consistency and Inconsistency in Interaction",
+      "url": "https://cpe-iitg.vlabs.ac.in/exp/consistency-and-inconsistency/",
+      "extractedTitle": "Consistency and Inconsistency in Interaction",
+      "summary": "Consistency and Inconsistency in Interaction 1.You will understand the “principle of consistency” for designing an user interface. 2.You will be introduced with conventional rules of consistencies in colors, shapes, actions, labels and screen layouts. 3.You will be able to verify the effects of inconsistencies in interface which cause increase in errors and time taken to perform a task.",
+      "downloadedAt": "2026-12-12T07:26:15.531Z"
+    },
+    {
+      "id": "cse-creative-design-prototyping-experiential-lab__7",
+      "name": "Prototyping of TV Remote Control Panel",
+      "url": "https://cpe-iitg.vlabs.ac.in/exp/prototyping-tv-remote/",
+      "extractedTitle": "Prototyping of TV Remote Control Panel",
+      "summary": "Prototyping of TV Remote Control Panel You will know the funcational, usability and aesthetic requirements for a control panel design. You will understand the design guidelines to be followed for desinging a control panel. You will be able to create and analyse a prototype of TV remote control panel.",
+      "downloadedAt": "2026-12-12T07:26:15.765Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "labId": "phys-heat-and-thermodynamics-virtual-lab",
+  "name": "Heat and Thermodynamics Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__1",
+      "name": "Heat Transfer by Radiation",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/heat-transfer-radiation/",
+      "extractedTitle": "Heat Transfer by Radiation",
+      "summary": "To compare heat transfer between different material surface and the black body surface by radiation. To find the emissivity of different material surface.",
+      "downloadedAt": "2026-12-12T07:26:42.919Z"
+    },
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__2",
+      "name": "Heat transfer by Conduction",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/heat-transfer-conduction/",
+      "extractedTitle": "Heat transfer by Conduction",
+      "summary": "To find the thermal conductivity of a material by the two slabs guarded hot plate method. To find the thermal resistance of the sample.",
+      "downloadedAt": "2026-12-12T07:26:43.184Z"
+    },
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__3",
+      "name": "Heat Transfer by Natural Convection",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/heat-transfer-natural-convection/",
+      "extractedTitle": "Heat Transfer by Natural Convection",
+      "summary": "Heat Transfer by Natural Convection To determine the overall heat transfer coefficient at the surface of a given vertical metal cylinder by the natural convection method. To determine the value of Nusselt number.",
+      "downloadedAt": "2026-12-12T07:26:42.940Z"
+    },
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__4",
+      "name": "The Study of Phase Change",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/study-phase-change/",
+      "extractedTitle": "The Study of Phase Change",
+      "summary": "To study the phase change of a substance from liquid to solid by plotting the cooling curve. To determine the melting point of the given substance and to find out the transition time.",
+      "downloadedAt": "2026-12-12T07:26:42.961Z"
+    },
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__5",
+      "name": "Black Body Radiation: Determination of Stefan's Constant",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/black-body-radiation-stefans/",
+      "extractedTitle": "Black Body Radiation: Determination of Stefan's Constant",
+      "summary": "Black Body Radiation: Determination of Stefan's Constant Determination of Stefan- Boltzmann constant ( σ ) (\\sigma) ( σ ) .",
+      "downloadedAt": "2026-12-12T07:26:43.236Z"
+    },
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__6",
+      "name": "Newton's Law of Cooling",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/newtons-law-cooling/",
+      "extractedTitle": "Newton's Law of Cooling",
+      "summary": "The aim of the experiment is to verify Newton's Law of Cooling of different materials and different liquids.",
+      "downloadedAt": "2026-12-12T07:26:43.464Z"
+    },
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__7",
+      "name": "Thermo Couple-Seebeck Effect",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/thermo-couple-seebeck-effect/",
+      "extractedTitle": "Thermocouple-Seebeck Effect",
+      "summary": "To verify the relation between thermo emf of a thermocouple and temperature difference between two hot junctions.",
+      "downloadedAt": "2026-12-12T07:26:42.963Z"
+    },
+    {
+      "id": "phys-heat-and-thermodynamics-virtual-lab__8",
+      "name": "Lee's Disc Apparatus",
+      "url": "https://ht-amrt.vlabs.ac.in/exp/lees-disc-apparatus/",
+      "extractedTitle": "Lee's Disc Apparatus",
+      "summary": "To determine the coefficient of thermal conductivity of a bad conductor using Lee's disc apparatus.",
+      "downloadedAt": "2026-12-12T07:26:42.960Z"
+    }
+  ]
+}

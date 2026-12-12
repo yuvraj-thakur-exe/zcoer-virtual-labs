@@ -1,0 +1,87 @@
+{
+  "labId": "bio-experimental-biochemistry-virtual-lab-new",
+  "name": "Experimental Biochemistry Virtual Lab (New)",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__1",
+      "name": "Basic Bioinformatics",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/basic-bioinformatics/",
+      "extractedTitle": "Computation of various physical and chemical properties of Proteins and DNA from their primary sequence",
+      "summary": "Computation of various physical and chemical properties of Proteins and DNA from their primary sequence To compute and analyze various physical and chemical properties of protein and DNA based on their primary sequence",
+      "downloadedAt": "2026-12-12T07:26:36.181Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__2",
+      "name": "Polymerase Chain Reaction (PCR)",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/dna-pcr/",
+      "extractedTitle": "DNA amplification by Polymerase Chain Reaction (PCR)",
+      "summary": "DNA amplification by Polymerase Chain Reaction (PCR) Amplification of DNA sequence using Polymerase Chain Reaction (PCR)",
+      "downloadedAt": "2026-12-12T07:26:36.183Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__3",
+      "name": "DNA Gel Electrophoresis",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/dna-gel-electrophoresis/",
+      "extractedTitle": "DNA analysis by agarose gel electrophoresis",
+      "summary": "DNA analysis by agarose gel electrophoresis To prepare and run an agarose gel for the analysis and quantification of the molecular size of a nucleic acid fragment.",
+      "downloadedAt": "2026-12-12T07:26:36.198Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__4",
+      "name": "pH-Titration Of Amino Acids And Peptides",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/ph-titration-amino-acids/",
+      "extractedTitle": "pH-titration of amino acids and small peptides, and estimation of isoelectric point (pI)",
+      "summary": "pH-titration of amino acids and small peptides, and estimation of isoelectric point (pI) Titration of amino acids and small peptides to determine the isoelectric point (pI).",
+      "downloadedAt": "2026-12-12T07:26:36.209Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__5",
+      "name": "Protein Gel Electrophoresis",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/protein-gel-electrophoresis/",
+      "extractedTitle": "Proteins analysis using polyacrylamide gel electrophoresis (PAGE)",
+      "summary": "Proteins analysis using polyacrylamide gel electrophoresis (PAGE) Analysis of proteins by separation using Polyacrylamide Gel Electrophoresis (PAGE)",
+      "downloadedAt": "2026-12-12T07:26:36.228Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__6",
+      "name": "Affinity Chromatography",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/affinity-chromatography/",
+      "extractedTitle": "Protein purification by affinity chromatography",
+      "summary": "Protein purification by affinity chromatography To isolate and purify biomolecules on the basis of their highly specific and reversible interaction with a ligand coupled to the chromatographic matrix.",
+      "downloadedAt": "2026-12-12T07:26:36.228Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__7",
+      "name": "Size Exclusion Chromatography (SEC)",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/size-exclusion-chromatography/",
+      "extractedTitle": "Protein purification by size exclusion chromatography (SEC)",
+      "summary": "Protein purification by size exclusion chromatography (SEC) Separation of protein on the basis of size using size exclusion chromatography",
+      "downloadedAt": "2026-12-12T07:26:36.243Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__8",
+      "name": "Electrophoretic Mobility Shift Assay (EMSA)",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/protein-dna-emsa/",
+      "extractedTitle": "Protein-DNA interaction analysis by electrophoretic mobility shift assay (EMSA)",
+      "summary": "Protein-DNA interaction analysis by electrophoretic mobility shift assay (EMSA) To check the interaction between the nucleic acid and nucleic acid binding protein through EMSA",
+      "downloadedAt": "2026-12-12T07:26:36.243Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__9",
+      "name": "Isothermal Titration Calorimetry (ITC)",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/isothermal-titration-calorimetry/",
+      "extractedTitle": "Thermodynamic characterization of protein-ligand binding by isothermal titration calorimetry (ITC)",
+      "summary": "Thermodynamic characterization of protein-ligand binding by isothermal titration calorimetry (ITC)",
+      "downloadedAt": "2026-12-12T07:26:36.257Z"
+    },
+    {
+      "id": "bio-experimental-biochemistry-virtual-lab-new__10",
+      "name": "Surface Plasmon Resonance (SPR)",
+      "url": "https://eb-iitkgp.vlabs.ac.in/exp/surface-plasmon-resonance/",
+      "extractedTitle": "Kinetic characterization of protein-ligand binding by surface plasmon resonance (SPR)",
+      "summary": "Kinetic characterization of protein-ligand binding by surface plasmon resonance (SPR) To study the interaction between molecules in real-time and label-free environment using surface plasmon resonance technique.",
+      "downloadedAt": "2026-12-12T07:26:36.258Z"
+    }
+  ]
+}

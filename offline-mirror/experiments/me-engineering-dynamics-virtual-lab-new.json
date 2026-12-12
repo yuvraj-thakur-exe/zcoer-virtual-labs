@@ -1,0 +1,87 @@
+{
+  "labId": "me-engineering-dynamics-virtual-lab-new",
+  "name": "Engineering Dynamics Virtual Lab (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__1",
+      "name": "To determine the moment of Inertia of a Flywheel",
+      "url": "https://ed-dei.vlabs.ac.in/exp/moment-of-inertia-flywheel/",
+      "extractedTitle": "MOMENT OF INERTIA OF FLYWHEEL",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:21.566Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__2",
+      "name": "To determine mass moment of inertia of a pendulum (ordinary, compound)",
+      "url": "https://ed-dei.vlabs.ac.in/exp/mass-moment-inertia-pendulum/",
+      "extractedTitle": "Mass Moment Inertia of Pendulum",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:21.540Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__3",
+      "name": "To study rolling motion on horizontal/inclined plane (multiple objects of different MI with and without slipping)",
+      "url": "https://ed-dei.vlabs.ac.in/exp/rolling-motion-inclined-plane/",
+      "extractedTitle": "CONSERVATION OF MECHANICAL ENERGY WITH SLIDING MOTION",
+      "summary": "CONSERVATION OF MECHANICAL ENERGY WITH SLIDING MOTION",
+      "downloadedAt": "2026-12-12T07:26:21.497Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__4",
+      "name": "To determine the gravitational acceleration, terminal speed and drag force",
+      "url": "https://ed-dei.vlabs.ac.in/exp/gravitational-acceleration-drag-force/",
+      "extractedTitle": "ACCELERATION DUE TO GRAVITY AND TERMINAL VELOCITY",
+      "summary": "ACCELERATION DUE TO GRAVITY AND TERMINAL VELOCITY",
+      "downloadedAt": "2026-12-12T07:26:21.517Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__5",
+      "name": "To validate the conservation of total mechanical energy and energy transformation",
+      "url": "https://ed-dei.vlabs.ac.in/exp/conservation-mechanical-energy/",
+      "extractedTitle": "Conservation of Total Mechanical Energy and Energy Transformation",
+      "summary": "Conservation of Total Mechanical Energy and Energy Transformation",
+      "downloadedAt": "2026-12-12T07:26:21.538Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__6",
+      "name": "To measure the coefficient of restitution and validate the conservation of momentum (collision of elastic bodies)",
+      "url": "https://ed-dei.vlabs.ac.in/exp/conservation-of-momentum-collision/",
+      "extractedTitle": "COEFFICIENT OF RESTITUTION AND CONSERVATION OF LINEAR MOMENTUM",
+      "summary": "COEFFICIENT OF RESTITUTION AND CONSERVATION OF LINEAR MOMENTUM",
+      "downloadedAt": "2026-12-12T07:26:21.567Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__7",
+      "name": "To investigate the relationship between torque and angular acceleration and to verify the work-energy theorem for rotational motion",
+      "url": "https://ed-dei.vlabs.ac.in/exp/torque-angular-acceleration/",
+      "extractedTitle": "Rotational Dynamics and Work-Energy Verification",
+      "summary": "Rotational Dynamics and Work-Energy Verification",
+      "downloadedAt": "2026-12-12T07:26:21.835Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__8",
+      "name": "To validate the conservation of angular momentum (Gyroscope)",
+      "url": "https://ed-dei.vlabs.ac.in/exp/conservation-angular-momentum-gyroscope/",
+      "extractedTitle": "CONSERVATION OF ANGULAR MOMENTUM",
+      "summary": "CONSERVATION OF ANGULAR MOMENTUM",
+      "downloadedAt": "2026-12-12T07:26:21.620Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__9",
+      "name": "To find out the coriolis component of acceleration",
+      "url": "https://ed-dei.vlabs.ac.in/exp/coriolis-component-acceleration/",
+      "extractedTitle": "Coriolis’ Component Of Acceleration",
+      "summary": "Coriolis’ Component Of Acceleration",
+      "downloadedAt": "2026-12-12T07:26:21.902Z"
+    },
+    {
+      "id": "me-engineering-dynamics-virtual-lab-new__10",
+      "name": "To study the free vibration of SDOF mass-spring system",
+      "url": "https://ed-dei.vlabs.ac.in/exp/free-vibration-sdof-spring/",
+      "extractedTitle": "Free - Vibration of SDOF Mass-Spring System",
+      "summary": "Free - Vibration of SDOF Mass-Spring System",
+      "downloadedAt": "2026-12-12T07:26:21.568Z"
+    }
+  ]
+}

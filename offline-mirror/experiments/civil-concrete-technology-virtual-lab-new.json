@@ -1,0 +1,87 @@
+{
+  "labId": "civil-concrete-technology-virtual-lab-new",
+  "name": "Concrete Technology Virtual Lab (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__1",
+      "name": "To determine the compressive strength of standard cement mortar cubes",
+      "url": "https://ct-dei.vlabs.ac.in/exp/cement-mortar-cubes/",
+      "extractedTitle": "Compressive strength of standard cement mortar cubes",
+      "summary": "Compressive strength of standard cement mortar cubes",
+      "downloadedAt": "2026-12-12T07:26:24.592Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__2",
+      "name": "To determine the tensile strength of standard cement mortar briquettes",
+      "url": "https://ct-dei.vlabs.ac.in/exp/tensile-strength/",
+      "extractedTitle": "Tensile Strength test of Cement Mortar",
+      "summary": "Tensile Strength test of Cement Mortar",
+      "downloadedAt": "2026-12-12T07:26:24.650Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__3",
+      "name": "To determine the heat of hydration of a given sample of cement",
+      "url": "https://ct-dei.vlabs.ac.in/exp/heat-of-hydration/",
+      "extractedTitle": "Heat of Hydration of Cement",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.887Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__4",
+      "name": "To determine the chemical composition of a given sample of cement",
+      "url": "https://ct-dei.vlabs.ac.in/exp/chemical-composition/",
+      "extractedTitle": "Chemical composition of cement",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.649Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__5",
+      "name": "To determine the soundness of the given sample of cement",
+      "url": "https://ct-dei.vlabs.ac.in/exp/soundness-cement/",
+      "extractedTitle": "Soundness of Cement",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.652Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__6",
+      "name": "To determine the soundness of the fine and coarse aggregate",
+      "url": "https://ct-dei.vlabs.ac.in/exp/soundness-aggregate/",
+      "extractedTitle": "Soundness test of aggregates",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.733Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__7",
+      "name": "To determine bulking of a given sample of fine aggregate",
+      "url": "https://ct-dei.vlabs.ac.in/exp/bulking-fine-aggregate/",
+      "extractedTitle": "Bulking of Fine Aggregate",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:24.762Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__8",
+      "name": "To determine the flakiness index of the coarse aggregate",
+      "url": "https://ct-dei.vlabs.ac.in/exp/flakiness-index/",
+      "extractedTitle": "Flakiness Index",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:25.000Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__9",
+      "name": "To determine the elongation index of the coarse aggregate",
+      "url": "https://ct-dei.vlabs.ac.in/exp/elongation-index/",
+      "extractedTitle": "Elongation Index of the Coarse Aggregate",
+      "summary": "Elongation Index of the Coarse Aggregate",
+      "downloadedAt": "2026-12-12T07:26:24.672Z"
+    },
+    {
+      "id": "civil-concrete-technology-virtual-lab-new__10",
+      "name": "To determine the angularity number of coarse aggregate",
+      "url": "https://ct-dei.vlabs.ac.in/exp/angularity-number/",
+      "extractedTitle": "Angularity Number of Coarse Aggregate",
+      "summary": "Angularity Number of Coarse Aggregate",
+      "downloadedAt": "2026-12-12T07:26:24.731Z"
+    }
+  ]
+}

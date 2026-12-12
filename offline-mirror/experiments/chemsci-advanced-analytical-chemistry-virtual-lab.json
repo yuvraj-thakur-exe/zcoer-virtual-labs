@@ -1,0 +1,71 @@
+{
+  "labId": "chemsci-advanced-analytical-chemistry-virtual-lab",
+  "name": "Advanced Analytical Chemistry Virtual Lab",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__1",
+      "name": "Available Organic Carbon content in the Soil",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/available-organic-carbon-content/",
+      "extractedTitle": "Soil Analysis-Determination of Available Organic Carbon content in the Soil",
+      "summary": "Soil Analysis-Determination of Available Organic Carbon content in the Soil To determine the available organic carbon in the soil.",
+      "downloadedAt": "2026-12-12T07:26:44.850Z"
+    },
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__2",
+      "name": "Available Nitrogen content in the Soil by Kjeldahl method",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/nitrogen-content-kjeldahl/",
+      "extractedTitle": "Soil Analysis-Determination of Available Nitrogen content in the Soil by Kjeldahl method",
+      "summary": "Soil Analysis-Determination of Available Nitrogen content in the Soil by Kjeldahl method To determine the available nitrogen in the soil sample by Kjeldahl Method.",
+      "downloadedAt": "2026-12-12T07:26:45.086Z"
+    },
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__3",
+      "name": "Available Phosphorus content in the Soil by Bray's method",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/phosphorus-content-brays/",
+      "extractedTitle": "Soil Analysis-Determination of Available Phosphorus content in the Soil by Bray's method",
+      "summary": "Soil Analysis-Determination of Available Phosphorus content in the Soil by Bray's method To determine the available phosphorus in the soil sample by Bray's method.",
+      "downloadedAt": "2026-12-12T07:26:45.340Z"
+    },
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__4",
+      "name": "Electrogravimetric Estimation of Metals",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/electrogravimetric-estimation-metals/",
+      "extractedTitle": "Electrogravimetric Estimation of Metals",
+      "summary": "Electrogravimetric Estimation of Metals To determine the mass of metal deposited at an electrode.",
+      "downloadedAt": "2026-12-12T07:26:44.850Z"
+    },
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__5",
+      "name": "Estimation of Phosphate Content in Soft Drinks",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/estimation-phosphate-content/",
+      "extractedTitle": "Estimation of Phosphate Content in Soft Drinks",
+      "summary": "Estimation of Phosphate Content in Soft Drinks To determine the amount of phosphate in soft drinks",
+      "downloadedAt": "2026-12-12T07:26:45.109Z"
+    },
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__6",
+      "name": "Flame Photometry",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/flame-photometry/",
+      "extractedTitle": "Flame Photometry",
+      "summary": "To determine the concentration of alkali and alkaline earth metals in various samples.",
+      "downloadedAt": "2026-12-12T07:26:44.880Z"
+    },
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__7",
+      "name": "Polarography - Determination of Unknown Concentration of Cadmium",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/unknown-concentration-cadmium/",
+      "extractedTitle": "Polarography - Determination of Unknown Concentration of Cadmium",
+      "summary": "Polarography - Determination of Unknown Concentration of Cadmium To discuss the elements or compounds determined with the help of polarography in different types of samples like food stuff, sea water, fuels, etc. To discuss other industrial important determinations for traces or minor constituents.",
+      "downloadedAt": "2026-12-12T07:26:45.150Z"
+    },
+    {
+      "id": "chemsci-advanced-analytical-chemistry-virtual-lab__8",
+      "name": "Polarography - Determination of Unknown Concentration of Vitamin C",
+      "url": "https://aac-amrt.vlabs.ac.in/exp/concentration-vitamin-c/",
+      "extractedTitle": "Polarography - Determination of Unknown Concentration of Vitamin C",
+      "summary": "Polarography - Determination of Unknown Concentration of Vitamin C To discuss the elements or compounds determined with the help of polarography in different types of samples like food stuff, sea water, fuels, etc. To discuss the polarographic analysis of organic compounds. To discuss other industrial important determinations for traces or minor constituents.",
+      "downloadedAt": "2026-12-12T07:26:45.409Z"
+    }
+  ]
+}

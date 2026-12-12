@@ -1,0 +1,71 @@
+{
+  "labId": "cse-computer-forensics-lab-new",
+  "name": "Computer Forensics Lab (New)",
+  "pic": "Amrita Vishwa",
+  "experiments": [
+    {
+      "id": "cse-computer-forensics-lab-new__1",
+      "name": "File signatures and use them for File carving",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/file-signatures-carving/",
+      "extractedTitle": "File Signature Analysis and File Carving Techniques",
+      "summary": "File Signature Analysis and File Carving Techniques The aim of this experiment is to introduce file signatures and demonstrate their use in file carving—the process of extracting files from various sources, such as disk images, network traffic dumps, or corrupted storage mediums. This experiment teaches how to use file signatures to identify, recover, and reconstruct files. Forensic Investigations: File carving helps recover lost or deleted files from storage devices. It is crucial in digital forensics, allowing investigators to extract data even from damaged files, aiding in cybercrime investigations. Data Recovery: File signatures enable th",
+      "downloadedAt": "2026-12-12T07:26:15.295Z"
+    },
+    {
+      "id": "cse-computer-forensics-lab-new__2",
+      "name": "Memory Forensics: Password Hashes & Cached Files",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/memory-forensics-password-hashes/",
+      "extractedTitle": "Retrieving Password Hashes and Dumping Cached Files from Memory Dumps",
+      "summary": "Retrieving Password Hashes and Dumping Cached Files from Memory Dumps The aim of this experiment is to explore memory forensics by analyzing memory dumps to extract critical data such as usernames, password hashes, and cached files. It focuses on the volatile nature of RAM and demonstrates how live memory analysis can reveal sensitive information valuable for forensic investigations. Incident Response: Memory forensics plays a crucial role in responding to security incidents by uncovering malware traces, user credentials, and active processes that may not be present on disk. Credential Theft Investigation: Extracting password hashes from memo",
+      "downloadedAt": "2026-12-12T07:26:15.555Z"
+    },
+    {
+      "id": "cse-computer-forensics-lab-new__3",
+      "name": "Exploring the Master File Table (MFT)",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/master-file-table/",
+      "extractedTitle": "Master File Table",
+      "summary": "The aim of this experiment is to explore key attributes within the Master File Table (MFT), recover the content of deleted resident files, and demonstrate how to add and retrieve data from an Alternate Data Stream (ADS). Helps in digital forensic investigations by revealing deleted files and hidden data. Supports malware analysis by detecting payloads concealed in Alternate Data Streams. Assists in timeline reconstruction through analysis of file metadata and timestamps. Enables detection of suspicious or anomalous file behavior using MFT attributes.",
+      "downloadedAt": "2026-12-12T07:26:15.040Z"
+    },
+    {
+      "id": "cse-computer-forensics-lab-new__4",
+      "name": "LSB Data Hiding & Recovery",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/lsb-data-hiding-recovery/",
+      "extractedTitle": "Data hiding and unhiding: LSB technique",
+      "summary": "Data hiding and unhiding: LSB technique The aim of this experiment is to explore the fundamentals of steganography using the Least Significant Bit (LSB) technique. Participants will learn how to hide and retrieve both text and files within image files by manipulating the least significant bits of pixel data. The experiment also demonstrates how the same technique is leveraged in cyberattacks—specifically, how malware may use LSB-based steganography to stealthily communicate with command-and-control (C2) servers and deploy payloads. This hands-on activity provides a practical understanding of how data can be covertly embedded within benign-loo",
+      "downloadedAt": "2026-12-12T07:26:15.331Z"
+    },
+    {
+      "id": "cse-computer-forensics-lab-new__5",
+      "name": "Distortion Techniques in Steganography",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/distortion-techniques-steganography/",
+      "extractedTitle": "Distortion Steganography",
+      "summary": "To explore and reinforce the concept of steganography through the implementation of an alternate algorithm known as distortion steganography . This technique is aimed at embedding hidden information within digital media by making subtle, controlled modifications that are imperceptible to the human eye. The primary goal is to understand how message concealment works at a deeper technical level using image transformations in the frequency domain, especially with Discrete Cosine Transform (DCT). Students will learn how data can be securely embedded and later extracted without alerting unauthorized viewers. Covert Communication: Enables secure ex",
+      "downloadedAt": "2026-12-12T07:26:15.093Z"
+    },
+    {
+      "id": "cse-computer-forensics-lab-new__6",
+      "name": "Forensic Techniques for Email Analysis",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/forensic-techniques-email-analysis/",
+      "extractedTitle": "Forensic Investigation on Email",
+      "summary": "The aim of performing a forensic investigation on suspicious emails is to understand the methods and tools involved in identifying and analyzing potentially malicious emails. This includes detecting phishing attacks, unauthorized access attempts, and other forms of email-based cybercrimes. The investigation helps to establish the authenticity of emails, trace the source of communication, and prevent security breaches that could lead to data theft, identity fraud, or organizational harm. The forensic investigation of emails is crucial in various real-world applications: Cybersecurity Incident Response: Helps detect phishing attacks and malware",
+      "downloadedAt": "2026-12-12T07:26:15.336Z"
+    },
+    {
+      "id": "cse-computer-forensics-lab-new__7",
+      "name": "TOR Browser Detection",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/tor-browser-detection/",
+      "extractedTitle": "Detecting TOR Browser on a Machine",
+      "summary": "Detecting TOR Browser on a Machine To detect the presence of the Tor Browser on a machine by examining prefetch files and related system artifacts, enabling early identification of potential security risks and ensuring adherence to organizational cybersecurity policies. Identifying the use of Tor Browser is crucial in environments where secure data handling and monitoring of anonymous communications are critical. This aids in: Preventing data breaches and unauthorized data exfiltration. Detecting insider threats or suspicious user activity. Enforcing IT security policies in corporate or institutional networks. Assisting digital forensic inves",
+      "downloadedAt": "2026-12-12T07:26:15.102Z"
+    },
+    {
+      "id": "cse-computer-forensics-lab-new__8",
+      "name": "Network Attack Analysis with Wireshark",
+      "url": "https://cf-amrt.vlabs.ac.in/exp/network-attack-analysis-wireshark/",
+      "extractedTitle": "Identifying and Investigating Various Network Attacks using Wireshark",
+      "summary": "Identifying and Investigating Various Network Attacks using Wireshark To investigate and analyze network traffic using Wireshark by examining .pcap (packet capture) files in order to detect and understand various types of network attacks. This process helps in identifying attack patterns such as plaintext password leaks, DNS anomalies, SYN flood attacks, ARP poisoning, and Xmas scans. This analysis is crucial in cybersecurity, network administration, and digital forensics. The ability to interpret network traffic and recognize attack signatures enables effective network security monitoring, intrusion detection, and incident response in real-w",
+      "downloadedAt": "2026-12-12T07:26:15.353Z"
+    }
+  ]
+}

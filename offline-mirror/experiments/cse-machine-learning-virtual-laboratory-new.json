@@ -1,0 +1,87 @@
+{
+  "labId": "cse-machine-learning-virtual-laboratory-new",
+  "name": "Machine Learning Virtual Laboratory (New)",
+  "pic": "Dayalbagh",
+  "experiments": [
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__1",
+      "name": "Data Preprocessing and Feature Engineering",
+      "url": "https://ml-dei.vlabs.ac.in/exp/data-preprocessing/",
+      "extractedTitle": "Data Preprocessing and Feature Engineering",
+      "summary": "Data Preprocessing and Feature Engineering To perform data preprocessing and feature engineering by handling missing values, normalizing numerical features, encoding categorical variables, and visualizing the data, in order to improve data quality and prepare it for effective machine learning model development.",
+      "downloadedAt": "2026-12-12T07:26:16.838Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__2",
+      "name": "Linear Regression",
+      "url": "https://ml-dei.vlabs.ac.in/exp/linear-regression/",
+      "extractedTitle": "Linear Regression",
+      "summary": "To implement and visualize simple linear regression and multiple linear regression, and to evaluate model performance using standard regression metrics.",
+      "downloadedAt": "2026-12-12T07:26:17.604Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__3",
+      "name": "Binary Classification and Decision Boundary Analysis using Logistic Regression",
+      "url": "https://ml-dei.vlabs.ac.in/exp/logistic-regression/",
+      "extractedTitle": "Binary Classification and Decision Boundary Analysis using Logistic Regression",
+      "summary": "Binary Classification and Decision Boundary Analysis using Logistic Regression To implement and analyze a logistic regression model for binary classification and evaluate its predictive performance using classification performance measures.",
+      "downloadedAt": "2026-12-12T07:26:17.335Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__4",
+      "name": "k-Nearest Neighbors (KNN)",
+      "url": "https://ml-dei.vlabs.ac.in/exp/knn/",
+      "extractedTitle": "k-Nearest Neighbors (KNN)",
+      "summary": "To apply the k-Nearest Neighbours (KNN) algorithm for distance-based classification, investigate the influence of the number of neighbours (k) on model behaviour, and assess its performance using appropriate evaluation measures.",
+      "downloadedAt": "2026-12-12T07:26:16.846Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__5",
+      "name": "Naïve Bayes Classification for Text and Categorical Data using Prior and Posterior Probabilities",
+      "url": "https://ml-dei.vlabs.ac.in/exp/naive-bayes/",
+      "extractedTitle": "Naïve Bayes Classification for Text and Categorical Data using Prior and Posterior Probabilities",
+      "summary": "Naïve Bayes Classification for Text and Categorical Data using Prior and Posterior Probabilities To implement the Naïve Bayes classifier based on Bayes’ theorem for probabilistic classification and evaluate its predictive performance.",
+      "downloadedAt": "2026-12-12T07:26:17.355Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__6",
+      "name": "Decision Trees",
+      "url": "https://ml-dei.vlabs.ac.in/exp/decision-trees/",
+      "extractedTitle": "Decision Trees",
+      "summary": "To implement the Decision Tree algorithm for both binary and multi-class classification by learning feature-based decision rules through recursive data partitioning and to analyze its predictive performance.",
+      "downloadedAt": "2026-12-12T07:26:16.859Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__7",
+      "name": "Random Forest",
+      "url": "https://ml-dei.vlabs.ac.in/exp/random-forest/",
+      "extractedTitle": "Random Forest",
+      "summary": "To implement the Random Forest algorithm as an ensemble of multiple decision trees using random sampling and feature selection, and to evaluate its performance for classification tasks.",
+      "downloadedAt": "2026-12-12T07:26:17.147Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__8",
+      "name": "Support Vector Machine (SVM)",
+      "url": "https://ml-dei.vlabs.ac.in/exp/svm/",
+      "extractedTitle": "Support Vector Machine (SVM)",
+      "summary": "To implement Support Vector Machine classifiers using linear and non-linear kernels for classification tasks, and to evaluate their performance on linearly and non-linearly separable datasets.",
+      "downloadedAt": "2026-12-12T07:26:17.387Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__9",
+      "name": "Clustering: K-Means Algorithm",
+      "url": "https://ml-dei.vlabs.ac.in/exp/kmeans/",
+      "extractedTitle": "Clustering: K-Means Algorithm",
+      "summary": "To perform clustering using the K-Means algorithm and determine the optimal number of clusters using the Elbow method.",
+      "downloadedAt": "2026-12-12T07:26:16.871Z"
+    },
+    {
+      "id": "cse-machine-learning-virtual-laboratory-new__10",
+      "name": "Dimensionality Reduction: Principal Component Analysis (PCA)",
+      "url": "https://ml-dei.vlabs.ac.in/exp/pca/",
+      "extractedTitle": "Dimensionality Reduction: Principal Component Analysis (PCA)",
+      "summary": "Dimensionality Reduction: Principal Component Analysis (PCA) To apply Principal Component Analysis (PCA) for dimensionality reduction by transforming high-dimensional data into a lower-dimensional space while retaining the maximum variance.",
+      "downloadedAt": "2026-12-12T07:26:16.884Z"
+    }
+  ]
+}

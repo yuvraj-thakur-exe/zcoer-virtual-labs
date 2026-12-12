@@ -1,0 +1,87 @@
+{
+  "labId": "ece-vlsi-virtual-laboratory-new",
+  "name": "VLSI Virtual Laboratory (New)",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__1",
+      "name": "Schematic Design Of Transistor Level Inverter",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/transistor-level-inverter/",
+      "extractedTitle": "Schematic Design Of Transistor Level Inverter",
+      "summary": "Schematic Design Of Transistor Level Inverter To design and analyze the transistor-level schematic of a digital inverter using CMOS and Pseudo NMOS logic, and to study the effect of load capacitance and transistor dimensions on its performance.",
+      "downloadedAt": "2026-12-12T07:26:14.318Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__2",
+      "name": "Schematic Design Of Transistor Level NAND & NOR Gate",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/transistor-level-nand/",
+      "extractedTitle": "Schematic Design Of Transistor Level NAND & NOR Gate",
+      "summary": "Schematic Design Of Transistor Level NAND & NOR Gate To design and analyze the transistor-level schematics of 2-input NAND and NOR gates using CMOS logic, and to understand their operation through truth tables, schematics, and switching behavior.",
+      "downloadedAt": "2026-12-12T07:26:14.836Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__3",
+      "name": "Schematic Design Of Transistor Level XOR & XNOR Gate",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/transistor-level-xor/",
+      "extractedTitle": "Schematic Design Of Transistor Level XOR & XNOR Gate",
+      "summary": "Schematic Design Of Transistor Level XOR & XNOR Gate To design and analyze the transistor-level schematics of 2-input XOR and XNOR gates using CMOS logic, and to understand their operation through truth tables, schematics, and logic expressions.",
+      "downloadedAt": "2026-12-12T07:26:15.100Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__4",
+      "name": "Schematic Design Of Pass Transistor Logic & Multiplexer",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/pass-transistor-logic/",
+      "extractedTitle": "Schematic Design Of Pass Transistor Logic & Multiplexer",
+      "summary": "Schematic Design Of Pass Transistor Logic & Multiplexer To design and analyze pass transistor logic circuits and multiplexers, and to understand their operation, advantages, and applications in digital systems.",
+      "downloadedAt": "2026-12-12T07:26:14.351Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__5",
+      "name": "Delay Estimation In Chain Of Inverters",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/chain-of-inverters/",
+      "extractedTitle": "Delay Estimation In Chain Of Inverters",
+      "summary": "Delay Estimation In Chain Of Inverters To study and estimate the propagation delay in a chain of inverters, and to understand how gate sizing affects delay optimization in CMOS logic circuits.",
+      "downloadedAt": "2026-12-12T07:26:14.364Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__6",
+      "name": "Schematic Design Of D-Latch and D-Flip Flop",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/d-latch-and-d-flip-flop/",
+      "extractedTitle": "Schematic Design Of D-Latch and D-Flip Flop",
+      "summary": "Schematic Design Of D-Latch and D-Flip Flop To design and analyze D-latch and D-flip flop circuits, and to understand their operation, timing characteristics, and applications in digital systems.",
+      "downloadedAt": "2026-12-12T07:26:14.596Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__7",
+      "name": "Spice Code Platform",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/spice-code-platform/",
+      "extractedTitle": "Spice Code Platform",
+      "summary": "To learn how to write and simulate SPICE code for transistor-level digital circuits, and to understand the structure, syntax, and analysis capabilities of the SPICE simulation platform.",
+      "downloadedAt": "2026-12-12T07:26:14.363Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__8",
+      "name": "Design Of D-Flip Flop Using Verilog",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/d-flip-flop-verilog/",
+      "extractedTitle": "Design Of D-Flip Flop Using Verilog",
+      "summary": "Design Of D-Flip Flop Using Verilog To design and simulate D flip-flop circuits using the Verilog hardware description language, and to understand their operation, timing characteristics, and practical applications in digital systems.",
+      "downloadedAt": "2026-12-12T07:26:14.616Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__9",
+      "name": "Design Of Digital Circuits Using Verilog",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/circuits-verilog/",
+      "extractedTitle": "Design Of Digital Circuits Using Verilog",
+      "summary": "Design Of Digital Circuits Using Verilog To design, simulate, and analyze digital circuits using the Verilog hardware description language, and to understand its structure, syntax, and practical applications in digital system design.",
+      "downloadedAt": "2026-12-12T07:26:14.351Z"
+    },
+    {
+      "id": "ece-vlsi-virtual-laboratory-new__10",
+      "name": "Layout Design",
+      "url": "https://cse14-iiith.vlabs.ac.in/exp/layout-design/",
+      "extractedTitle": "Layout Design",
+      "summary": "To design transistor-level physical layouts for digital circuits and verify compliance with layout design rules (DRC) to ensure manufacturability and reliability.",
+      "downloadedAt": "2026-12-12T07:26:14.379Z"
+    }
+  ]
+}

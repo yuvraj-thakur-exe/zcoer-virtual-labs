@@ -1,0 +1,79 @@
+{
+  "labId": "cse-speech-signal-processing-lab",
+  "name": "Speech Signal Processing Lab",
+  "pic": "IIIT Hyderabad",
+  "experiments": [
+    {
+      "id": "cse-speech-signal-processing-lab__1",
+      "name": "Manual speech signal-to-symbol transformation",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/speech-signal-to-symbol-transformation/",
+      "extractedTitle": "Manual Speech Signal-to-Symbol Transformation",
+      "summary": "Manual Speech Signal-to-Symbol Transformation The objective of this experiment is to make the student appreciate the difficulties in automating the task of speech signal-to-symbol transformation, by trying to manually segment a given speech signal into its constituent symbols.",
+      "downloadedAt": "2026-12-12T07:26:17.531Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__2",
+      "name": "Speech production mechanism",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/production-mechanism/",
+      "extractedTitle": "Speech Production Mechanism",
+      "summary": "The objective of this experiment is to express the characteristics of speech waveform in terms of the production characteristics. This is done by identifying/locating voiced/unvoiced/plosive/silence regions, and providing acoustic phonetic description of the regions.",
+      "downloadedAt": "2026-12-12T07:26:17.762Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__3",
+      "name": "Nature of speech signal",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/nature-of-speech/",
+      "extractedTitle": "Nature of Speech Signal",
+      "summary": "To study the time-varying nature of the speech signal in the time domain as well as frequency domain. To observe the time-varying nature of the excitation source and the vocal tract system for different sounds uttered by the same speaker. To study the variability of excitation and vocal tract system characteristics across speakers.",
+      "downloadedAt": "2026-12-12T07:26:17.545Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__4",
+      "name": "Basics of DSP",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/basics-of-dsp/",
+      "extractedTitle": "Basics of DSP",
+      "summary": "To study the effects of sampling (aliasing) and quantization on speech signals by playing them at different sampling rates and bits per sample (upto 16 bps).",
+      "downloadedAt": "2026-12-12T07:26:17.786Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__5",
+      "name": "Short-time spectrum analysis of speech",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/short-time-spectrum-analysis/",
+      "extractedTitle": "Short-Time Spectrum Analysis of Speech",
+      "summary": "Short-Time Spectrum Analysis of Speech To understand the issues in short-time spectrum analysis of speech signals. To study the effect of size of the analysis window (less than one pitch period, one pitch period, two to four pitch periods). To study the effect of shape of the analysis window (rectangular, Hamming and Hanning window functions).",
+      "downloadedAt": "2026-12-12T07:26:18.279Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__6",
+      "name": "Spectrographic analysis of speech",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/spectrographic-analysis/",
+      "extractedTitle": "Spectrographic Analysis of Speech",
+      "summary": "Spectrographic Analysis of Speech The objective of this experiment is to observe the spectrographic characteristics of voiced, unvoiced and plosive sounds. This is achieved through computing wideband and narrowband spectrograms, observing the effect of window size and shift, and studying the features of speech from spectrogram (fundamental frequency and formants).",
+      "downloadedAt": "2026-12-12T07:26:17.546Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__7",
+      "name": "Cepstral analysis of speech",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/cepstral-analysis/",
+      "extractedTitle": "Short-Time Cepstrum Analysis of Speech",
+      "summary": "Short-Time Cepstrum Analysis of Speech To analyse speech signals by computing the cepstrum for various voiced and unvoiced sounds To study the characteristics of speech signals using the computed cepstrum To reconstruct the spectrum of various components (source, system) using the cepstrum",
+      "downloadedAt": "2026-12-12T07:26:18.079Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__8",
+      "name": "Linear prediction analysis of speech",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/linear-prediction-analysis/",
+      "extractedTitle": "Linear Prediction Analysis of Speech",
+      "summary": "Linear Prediction Analysis of Speech To study the characteristics of speech using linear prediction (LP) analysis. To observe the LP spectrum and LP residual for voiced and unvoiced segments. To study the effect of order of LP analysis (normalized error), autocorrelation of signal and LP residual for voiced and unvoiced segments. To study the glottal pulse characteristics.",
+      "downloadedAt": "2026-12-12T07:26:18.082Z"
+    },
+    {
+      "id": "cse-speech-signal-processing-lab__9",
+      "name": "Analysis by synthesis of speech",
+      "url": "https://ssp-iiith.vlabs.ac.in/exp/analysis-by-synthesis/",
+      "extractedTitle": "Analysis-by-Synthesis of Speech",
+      "summary": "The objective of this analysis-by-synthesis experiment is to break down the speech signal into different components such as the excitation source information (pitch and gain) and vocal tract system information (formants). The various components derived by analysis of the speech signal is used to resynthesise the speech signal.",
+      "downloadedAt": "2026-12-12T07:26:17.566Z"
+    }
+  ]
+}

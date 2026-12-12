@@ -1,0 +1,143 @@
+{
+  "labId": "chemeng-statistics-and-regression",
+  "name": "Statistics and Regression",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "chemeng-statistics-and-regression__1",
+      "name": "Hypothesis testing: the one sample z test",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e3/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.557Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__2",
+      "name": "Hypothesis testing: the one sample t test",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e4/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.641Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__3",
+      "name": "Hypothesis testing: the chi square test and conf interval",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e5/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.596Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__4",
+      "name": "Hypothesis testing: testing the proportion of a Binomially distributed variable",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e6/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.610Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__5",
+      "name": "Hypothesis testing: Comparing two populations with variances known",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e7/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.603Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__6",
+      "name": "Hypothesis testing: Comparing Means of two populations with variances unknown and assumed equal",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e8/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.571Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__7",
+      "name": "Hypothesis testing: Comparing the variances of two populations (the F test)",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e9/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.581Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__8",
+      "name": "Hypothesis testing: Comparing Means of two populations with variances unknown and assumed unequal",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e10/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.608Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__9",
+      "name": "Hypothesis Testing: The paired t test",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e11/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.611Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__10",
+      "name": "Hypothesis testing: One-way ANOVA",
+      "url": "https://labs.vlabsdev.in/exp/d1-l7-e12/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.592Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__11",
+      "name": "Regression: Check slope of line to be zero",
+      "url": "https://labs.vlabsdev.in/exp/d1-l8-e1/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.667Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__12",
+      "name": "Regression: Interval estimation with mean response",
+      "url": "https://labs.vlabsdev.in/exp/d1-l8-e4/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.613Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__13",
+      "name": "Regression: Prediction Interval for a future response",
+      "url": "https://labs.vlabsdev.in/exp/d1-l8-e5/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.712Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__14",
+      "name": "Regression: Calibration Problem",
+      "url": "https://labs.vlabsdev.in/exp/d1-l8-e6/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.664Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__15",
+      "name": "Regression: Fitting a polynomial",
+      "url": "https://labs.vlabsdev.in/exp/d1-l8-e8/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.659Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__16",
+      "name": "Regression: Ordinary and Total Least Square",
+      "url": "https://labs.vlabsdev.in/exp/d1-l8-e10/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.929Z"
+    },
+    {
+      "id": "chemeng-statistics-and-regression__17",
+      "name": "Regression: Transforming rectangular hyperbola using linear model",
+      "url": "https://labs.vlabsdev.in/exp/d1-l8-e11/index.html",
+      "extractedTitle": "Document",
+      "summary": "",
+      "downloadedAt": "2026-12-12T07:26:29.713Z"
+    }
+  ]
+}
