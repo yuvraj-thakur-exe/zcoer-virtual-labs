@@ -22,14 +22,14 @@
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/simple-harmonic-oscillator/simulation/index.html",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Simple Harmonic Oscillator In this module, basic concepts of simple oscillator are explained. Initially, an example of simple pendulum is taken and the basic terminology i.e., what is initial displacement, initial velocity,natural frequency and time period are explained. Each of these terms is illustrated by giving an example, where user can enter his value and observe the behavior of structure for his input. Simple harmonic oscillator consists of a mass (m) hanging from a string of length (l), fixed at a pivot point P. When the mass is displaced from its mean position by giving ",
-      "downloadedAt": "2026-12-12T07:57:04.029Z"
+      "downloadedAt": "2026-12-12T16:15:39.310Z"
     },
     {
       "id": "civil-structural-dynamics-lab__2",
       "name": "Free Vibration of S.D.O.F System",
       "url": "https://sd-iiith.vlabs.ac.in/exp/free-vibration/",
       "extractedTitle": "Free Vibration of S.D.O.F System",
-      "aim": "Civil Engineering Structural Dynamics Observations Observations Free Vibration of S.D.O.F System Free vibration is a vibration in which energy is neither added to nor removed from the vibrating system. It will just keep vibrating forever at the same amplitude or a structure is said to be undergoing free vibration when it is disturbed from its static equilibrium position without any external dynamic excitation. To understand the behavior of single degree of freedom system vibrating with initial excitation (i.e, initial displacement and/or initial velocity and with or without damping).",
+      "aim": "Civil Engineering Structural Dynamics Observations Observations Free Vibration of S.D.O.F System Free vibration is initiated by disturbing the system from its static equilibrium position by imparting the mass some displacement u(0) and velocity u’(0) at time t=0. There are two cases in free vibration undamped free vibration damped free vibration Undamped free vibration : The governing equation for undamped free vibration is m = mass ,u'' = acceleration, k = stiffness, u = displacement. The solution to homogeneous equation is : u(0) = initial displacement ,u'(0) = initial velocity. Here in this solution we can observe that the system will vibr",
       "theory": "Civil Engineering Structural Dynamics Observations Observations Free Vibration of S.D.O.F System Free vibration is initiated by disturbing the system from its static equilibrium position by imparting the mass some displacement u(0) and velocity u’(0) at time t=0. There are two cases in free vibration undamped free vibration damped free vibration Undamped free vibration : The governing equation for undamped free vibration is m = mass ,u'' = acceleration, k = stiffness, u = displacement. The solution to homogeneous equation is : u(0) = initial displacement ,u'(0) = initial velocity. Here in this solution we can observe that the system will vibrate only if initial displacement and/or initial velocity is given. To read about the Theory of the experiment click here",
       "procedure": [
         "Observe the time period and amplitude.",
@@ -46,8 +46,8 @@
         "Add damping to the system (i.e., 5%) and run the experiment ."
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/free-vibration/simulation/index.html",
-      "summary": "Civil Engineering Structural Dynamics Observations Observations Free Vibration of S.D.O.F System Free vibration is a vibration in which energy is neither added to nor removed from the vibrating system. It will just keep vibrating forever at the same amplitude or a structure is said to be undergoing free vibration when it is disturbed from its static equilibrium position without any external dynamic excitation. To understand the behavior of single degree of freedom system vibrating with initial excitation (i.e, initial displacement and/or initial velocity and with or without damping).",
-      "downloadedAt": "2026-12-12T07:57:03.511Z"
+      "summary": "Civil Engineering Structural Dynamics Observations Observations Free Vibration of S.D.O.F System Free vibration is initiated by disturbing the system from its static equilibrium position by imparting the mass some displacement u(0) and velocity u’(0) at time t=0. There are two cases in free vibration undamped free vibration damped free vibration Undamped free vibration : The governing equation for undamped free vibration is m = mass ,u'' = acceleration, k = stiffness, u = displacement. The solution to homogeneous equation is : u(0) = initial displacement ,u'(0) = initial velocity. Here in this solution we can observe that the system will vibr",
+      "downloadedAt": "2026-12-12T16:15:39.569Z"
     },
     {
       "id": "civil-structural-dynamics-lab__3",
@@ -72,7 +72,7 @@
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/forced-vibration/simulation/index.html",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Forced Vibration of S.D.O.F System Forced vibration is the one in which external energy is added to the vibrating system. The amplitude of a forced-undamped vibration would increase over time until the mechanism was destroyed. The amplitude of a forced-damped vibration will settle to some value where the energy loss per cycle is exactly balanced by the energy gained. Examples of this type of vibration include a structure subjected to vibrating machines, vibration of a building during an earthquake or under the action of wind, etc. To understand the behavior of the single degree o",
-      "downloadedAt": "2026-12-12T07:57:03.945Z"
+      "downloadedAt": "2026-12-12T16:15:38.498Z"
     },
     {
       "id": "civil-structural-dynamics-lab__4",
@@ -87,9 +87,9 @@
         "Vary the impulse force value and note the corresponding variation in the response of SDOF.",
         "Vary the mass or stiffness of the building and note the corresponding variation in the response."
       ],
-      "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/impulse-response/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Impulse Response of S.D.O.F system In many practical situations the dynamic excitation is neither harmonic nor periodic. The dynamic response of single degree of freedom systems to excitations varying arbitrary with time like Step force, Ramp or Linearly increasing force, Step force with finite rise time, Rectangular force and Half Sine pulse force. When a force is applied to a rigid body it changes the momentum of that body. To determine the response of single degree of freedom system to arbitrary, step and pulse excitations.",
-      "downloadedAt": "2026-12-12T07:57:03.611Z"
+      "downloadedAt": "2026-12-12T16:15:39.527Z"
     },
     {
       "id": "civil-structural-dynamics-lab__5",
@@ -112,14 +112,14 @@
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/response-spectrum/simulation/index.html",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Concept of Response Spectrum Response spectrum is one of the useful tools of earthquake engineering for analyzing the performance of structures especially in earthquakes, since many systems behave as single degree of freedom systems. Thus, if you can find out the natural frequency of the structure, then the peak response of the building can be estimated by reading the value from the ground response spectrum for the appropriate frequency. In most building codes in seismic regions, this value forms the basis for calculating the forces that a structure must be designed to resist (se",
-      "downloadedAt": "2026-12-12T07:57:03.546Z"
+      "downloadedAt": "2026-12-12T16:15:37.654Z"
     },
     {
       "id": "civil-structural-dynamics-lab__6",
       "name": "Vibration of M.D.O.F System",
       "url": "https://sd-iiith.vlabs.ac.in/exp/vibration-of-mdof/",
-      "extractedTitle": "Vibration of M.D.O.F system",
-      "aim": "Civil Engineering Structural Dynamics Observations Observations Vibration of M.D.O.F system All the real structures are actually infinite degree of freedom systems. However, for the purpose of studying their dynamic behaviour we can idealize them into single or multi degree of freedom systems. If mass of the structure can be lumped at different locations in the structure then the dynamic behaviour consists of same number of modes of vibration. Such structure is called a multi degree of freedom system. Typically in a multi-storey building, masses of different elements can be lumped at centre of mass at each slab level. To find out natural frequencies and natural mode shapes of multidegree of freedom system. To find out response of each floor to a given ground motion.",
+      "extractedTitle": "Vibration of M.D.O.F System",
+      "aim": "Civil Engineering Structural Dynamics Observations Observations Vibration of M.D.O.F system Equation of motion of multi degree of freedom system in matrix form -- [m]{x''} + [x]{x'} + [k]{x} = -xg(t)[m]{I} [m] = Mass Matrix. [k] = Stiffness Matrix. [c] = Damping Matrix {I} = Unit Vector x''g(t) = Ground Motion The physical coordinates {x} may be related with normal or prinicipal coordinates {q} as, {x} = [φ]{q} where,[φ] = Modal Matrix. Time Derivate of {x} are {x'} = [φ]{q'} {x''} = [φ]{q''}",
       "theory": "Civil Engineering Structural Dynamics Observations Observations Vibration of M.D.O.F system Equation of motion of multi degree of freedom system in matrix form -- [m]{x''} + [x]{x'} + [k]{x} = -xg(t)[m]{I} [m] = Mass Matrix. [k] = Stiffness Matrix. [c] = Damping Matrix {I} = Unit Vector x''g(t) = Ground Motion The physical coordinates {x} may be related with normal or prinicipal coordinates {q} as, {x} = [φ]{q} where,[φ] = Modal Matrix. Time Derivate of {x} are {x'} = [φ]{q'} {x''} = [φ]{q''}",
       "procedure": [
         "Start the experiment with default values of floors' mass and stiffness and mode of vibration. Pause the experiment after a few cycles and observe the response of all the different floors for the same parameters.",
@@ -127,8 +127,8 @@
         "Vary the mode of vibration parameter and note the corresponding variations in all the floors' responses for the different values."
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/vibration-of-mdof/simulation/index.html",
-      "summary": "Civil Engineering Structural Dynamics Observations Observations Vibration of M.D.O.F system All the real structures are actually infinite degree of freedom systems. However, for the purpose of studying their dynamic behaviour we can idealize them into single or multi degree of freedom systems. If mass of the structure can be lumped at different locations in the structure then the dynamic behaviour consists of same number of modes of vibration. Such structure is called a multi degree of freedom system. Typically in a multi-storey building, masses of different elements can be lumped at centre of mass at each slab level. To find out natural freq",
-      "downloadedAt": "2026-12-12T07:57:03.643Z"
+      "summary": "Civil Engineering Structural Dynamics Observations Observations Vibration of M.D.O.F system Equation of motion of multi degree of freedom system in matrix form -- [m]{x''} + [x]{x'} + [k]{x} = -xg(t)[m]{I} [m] = Mass Matrix. [k] = Stiffness Matrix. [c] = Damping Matrix {I} = Unit Vector x''g(t) = Ground Motion The physical coordinates {x} may be related with normal or prinicipal coordinates {q} as, {x} = [φ]{q} where,[φ] = Modal Matrix. Time Derivate of {x} are {x'} = [φ]{q'} {x''} = [φ]{q''}",
+      "downloadedAt": "2026-12-12T16:15:39.853Z"
     },
     {
       "id": "civil-structural-dynamics-lab__7",
@@ -145,7 +145,7 @@
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/behaviour-rigid-blocks/simulation/index.html",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Behaviour of Rigid Blocks Shake table is an experimental set-up where buildings can be vibrated using real ground motion to test the resistance of structures and to demonstrate the sensitivity of structures of different heights to the frequency of the ground motion. To understand the behavior of rigid blocks (or furniture) to given amplitude and frequency of ground motion. Shake table is an experimental set-up where buildings can be vibrated using real ground motion to test the resistance of structures and to demonstrate the sensitivity of structures of different heights to the f",
-      "downloadedAt": "2026-12-12T07:57:04.109Z"
+      "downloadedAt": "2026-12-12T16:15:37.561Z"
     },
     {
       "id": "civil-structural-dynamics-lab__8",
@@ -166,7 +166,7 @@
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/torsional-respons/simulation/index.html",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Torsional Response of Building Torsional responses of building structures could be induced by structural eccentricities and by varying multiple ground excitations. Generally torsion occurs in structures which are unsymmetrical . To find out the responses of 3 DOF's (2 translations and 1 rotation) of a single storey structure especially torsional response along with translations.",
-      "downloadedAt": "2026-12-12T07:57:04.131Z"
+      "downloadedAt": "2026-12-12T16:15:37.721Z"
     },
     {
       "id": "civil-structural-dynamics-lab__9",
@@ -182,7 +182,7 @@
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/continuous-systems/simulation/index.html",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Continuous Systems Some special type of structures like cooling towers, bunkers and silos are considered as continuous systems. These type of structures have importance in their functionality. Some of the continuous systems may have different type of profiles like rectangular, trapezoidal, hyperboloid etc. Their response due to dynamic loading varies for different profiles. To know the response of structure for different profiles and for different behavior (shear(fixed), bending, shear(hinge)) of the structure.",
-      "downloadedAt": "2026-12-12T07:57:03.643Z"
+      "downloadedAt": "2026-12-12T16:15:37.938Z"
     },
     {
       "id": "civil-structural-dynamics-lab__10",
@@ -199,7 +199,7 @@
       ],
       "simulationUrl": "https://sd-iiith.vlabs.ac.in/exp/vibration-control/simulation/index.html",
       "summary": "Civil Engineering Structural Dynamics Observations Observations Vibration Control Vibration control is a set of technical means aimed to mitigate seismic impacts in building and non-building structures. All seismic vibration control devices may be classified as passive and active where: Passive control device (TMD, Base Isolator) imparts forces that are developed directly as a result of motion of structure (i.e., no actuator involved). Active control devices incorporate real-time recoding instrumentation on the ground integrated with earthquake input processing equipment and actuators within the structure. Objective of vibration control exper",
-      "downloadedAt": "2026-12-12T07:57:03.423Z"
+      "downloadedAt": "2026-12-12T16:15:37.496Z"
     }
   ]
 }

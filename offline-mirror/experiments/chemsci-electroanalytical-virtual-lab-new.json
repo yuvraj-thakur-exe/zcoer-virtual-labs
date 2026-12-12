@@ -22,7 +22,7 @@
       ],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Electrolytic Concentration Cell. To study the effect of concentration of solution on the voltage of the cell.",
-      "downloadedAt": "2026-12-12T07:57:28.528Z"
+      "downloadedAt": "2026-12-12T16:17:19.809Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__2",
@@ -45,14 +45,14 @@
       ],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Electrolysis: Faraday Constant & Avogadro Number. Determination Faraday Constant and Avogadro No. through electrolysis.",
-      "downloadedAt": "2026-12-12T07:57:28.302Z"
+      "downloadedAt": "2026-12-12T16:17:19.171Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__3",
       "name": "Cyclic Voltammetry of Ferricyanide System",
       "url": "https://ea-dei.vlabs.ac.in/exp/modified-carbon-paste/",
-      "extractedTitle": "Cyclic Voltammetry of ferricyanide system",
-      "aim": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic voltammetry of ferrocyanide/ferricyanide redox system.",
+      "extractedTitle": "Cyclic Voltammetry of Ferricyanide System",
+      "aim": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic Voltammetry (CV) is an electrochemical technique used to investigate the oxidation–reduction behavior of molecular species and to analyze electron-transfer processes in catalytic reactions. It records the current response (I) as a function of the applied potential (V). The plot of the current charge versus the varying voltage is defined as a voltammogram. For an electrode, a minimum potential is required to initiate a reduction or oxidation reaction. Voltammetric cell comprises of three electrodes system: Working Electrode Auxiliary electrode (Cou",
       "theory": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic Voltammetry (CV) is an electrochemical technique used to investigate the oxidation–reduction behavior of molecular species and to analyze electron-transfer processes in catalytic reactions. It records the current response (I) as a function of the applied potential (V). The plot of the current charge versus the varying voltage is defined as a voltammogram. For an electrode, a minimum potential is required to initiate a reduction or oxidation reaction. Voltammetric cell comprises of three electrodes system: Working Electrode Auxiliary electrode (Counter) Reference electrode Various geometries & material from small Hg drops to flat Pt disks Passes all the current needed to balance the current observed at the working electrode Give information about reversible half reaction. E.g. Calomel electrode Mainly used materials Au, Pt, Glassy carbon electrode Measuring & controlling of working electrode potential. A typical voltammogram of a reversible redox couple displays a pair of well-defined oxidation and reduction peaks, where the anodic peak corresponds to oxidation, and the cathodic peak represents reduction of the electroactive species. The separation between the anodic and cathodic peak potentials (ΔEp = Ea − Ec) is an important indicator of reversibility, with smaller values signifying faster electron-transfer kinetics and a more reversible system. The anodic peak current (iₐ) and cathodic peak current (ic) represent the maximum oxidation and reduction currents, respectively, while Ea and Ec denote the corresponding peak potentials. Additionally, the linear dependence of peak",
       "procedure": [
         "Prepare the solution by weighing 0.32 g of potassium ferricyanide.",
@@ -65,16 +65,16 @@
         "Run the CV scan and record the voltammogram.",
         "After performing the experiment, dispose solution in the specified waste container."
       ],
-      "simulationUrl": "https://ea-dei.vlabs.ac.in/",
-      "summary": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic voltammetry of ferrocyanide/ferricyanide redox system.",
-      "downloadedAt": "2026-12-12T07:57:29.834Z"
+      "simulationUrl": "https://ea-dei.vlabs.ac.in/exp/modified-carbon-paste/simulation/index.html",
+      "summary": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferricyanide system Cyclic Voltammetry (CV) is an electrochemical technique used to investigate the oxidation–reduction behavior of molecular species and to analyze electron-transfer processes in catalytic reactions. It records the current response (I) as a function of the applied potential (V). The plot of the current charge versus the varying voltage is defined as a voltammogram. For an electrode, a minimum potential is required to initiate a reduction or oxidation reaction. Voltammetric cell comprises of three electrodes system: Working Electrode Auxiliary electrode (Cou",
+      "downloadedAt": "2026-12-12T16:17:22.120Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__4",
       "name": "Anodic Stripping Voltammetry",
       "url": "https://ea-dei.vlabs.ac.in/exp/anodic-stripping-voltammetry/",
       "extractedTitle": "Anodic Stripping Voltammetry",
-      "aim": "Chemical Sciences Electroanalytical Virtual Lab Anodic Stripping Voltammetry Pulse voltammetry methods can be coupled with a pre-concentration step ‌to enrich the electrode surface with the analyte of interest, followed by a pulse anodic stripping voltammetry (ASV). It is a voltammetric method for the quantitative determination of specific ionic species. ASV itself is an attractive technique for rapid and sensitive determination of trace metals in solution. The main advantage of this method is the excellent limit of detection (LOD) that can be reached (in the ppb range) and it’s all because of the efficient removal of the capacitive current s",
+      "aim": "Chemical Sciences Electroanalytical Virtual Lab Anodic Stripping Voltammetry Electrochemical measurement of heavy metal ions in a water sample with the help of differential pulse anodic stripping voltammetry. Introduction: Heavy metal ions are one of the primary sources of water pollution, as they are non- biodegradable and contaminate most of the natural resources occurring in the environment. Accumulating toxic metals or an inadequate balance of the required metals in a diet can cause diseases in the human body, such as modifications to blood pressure, triglycerides, the central nervous system, bones, liver, and kidneys. With the increasing demand for heavy metal detection, electrochemical detection is favorable because of its high sensitivity and efficiency. There are a variety of electrochemical methods that can be used for the detect",
       "theory": "Chemical Sciences Electroanalytical Virtual Lab Anodic Stripping Voltammetry Pulse voltammetry methods can be coupled with a pre-concentration step ‌to enrich the electrode surface with the analyte of interest, followed by a pulse anodic stripping voltammetry (ASV). It is a voltammetric method for the quantitative determination of specific ionic species. ASV itself is an attractive technique for rapid and sensitive determination of trace metals in solution. The main advantage of this method is the excellent limit of detection (LOD) that can be reached (in the ppb range) and it’s all because of the efficient removal of the capacitive current since the current is sampled at the end of the pulse potential, where the faradaic current is predominant. ASV or DPASV are widely used especially where high sensitivity is necessary. Nanomolar (10 -9 M) or part per trillion (ppt) detection is achievable using ASV. The metal ions being analyzed are first reduced into a hanging mercury drop electrode for a fixed period. This reduction is performed at a cathodic applied potential E app sufficiently negative to ensure the reduction of all metal ions of interest. The number of metal ions dissolved into mercury drop as elemental metal depends linearly on this “Deposition time’’. It involves a deposition step, at an applied negative potential, for a specified period. The metals as ions in solution are concentrated by plating them onto the electrode in metallic forms. Then the electrode is scanned linearly towards the positive potential so that the metals one at a time are stripped from the electrode and re-oxidized at a potential characteristic of each metal. Differential pulse anodic",
       "procedure": [
         "● Upon application of the deposition potential, metal ions present in the water sample were preconcentrated onto the working electrode surface by reduction.",
@@ -83,9 +83,9 @@
         "● The background current remained low, confirming minimal interference from the electrolyte and supporting selective metal detection.",
         "● The DME assembly should be mounted vertically on a heavy stand to be free from vibrations. ● Polish the glassy carbon electrode under light pressure with an alumina slurry on a micro-cloth polishing pad using a figure 8 motion. ● There should be sufficient mercury in the reservoir so that the pressure changes are negligible."
       ],
-      "simulationUrl": "https://ea-dei.vlabs.ac.in/exp/anodic-stripping-voltammetry/simulation/index.html",
-      "summary": "Chemical Sciences Electroanalytical Virtual Lab Anodic Stripping Voltammetry Pulse voltammetry methods can be coupled with a pre-concentration step ‌to enrich the electrode surface with the analyte of interest, followed by a pulse anodic stripping voltammetry (ASV). It is a voltammetric method for the quantitative determination of specific ionic species. ASV itself is an attractive technique for rapid and sensitive determination of trace metals in solution. The main advantage of this method is the excellent limit of detection (LOD) that can be reached (in the ppb range) and it’s all because of the efficient removal of the capacitive current s",
-      "downloadedAt": "2026-12-12T07:57:30.265Z"
+      "simulationUrl": "https://ea-dei.vlabs.ac.in/",
+      "summary": "Chemical Sciences Electroanalytical Virtual Lab Anodic Stripping Voltammetry Electrochemical measurement of heavy metal ions in a water sample with the help of differential pulse anodic stripping voltammetry. Introduction: Heavy metal ions are one of the primary sources of water pollution, as they are non- biodegradable and contaminate most of the natural resources occurring in the environment. Accumulating toxic metals or an inadequate balance of the required metals in a diet can cause diseases in the human body, such as modifications to blood pressure, triglycerides, the central nervous system, bones, liver, and kidneys. With the increasing",
+      "downloadedAt": "2026-12-12T16:17:19.415Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__5",
@@ -99,7 +99,7 @@
       ],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Potentiometric titration of a strong acid and strong base. Potentiometric titration of a strong acid and strong base.",
-      "downloadedAt": "2026-12-12T07:57:28.575Z"
+      "downloadedAt": "2026-12-12T16:17:19.480Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__6",
@@ -113,7 +113,7 @@
       ],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Heavy metal analysis using Square Wave Voltammetry (SWV) Technique. Heavy metal analysis using Square Wave Voltammetry (SWV) Technique.",
-      "downloadedAt": "2026-12-12T07:57:28.843Z"
+      "downloadedAt": "2026-12-12T16:17:19.156Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__7",
@@ -132,7 +132,7 @@
       ],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Cyclic Voltammetry of ferrocene-ferrocenium system. Cyclic Voltammetry of ferrocene-ferrocenium system.",
-      "downloadedAt": "2026-12-12T07:57:28.680Z"
+      "downloadedAt": "2026-12-12T16:17:19.855Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__8",
@@ -144,7 +144,7 @@
       "procedure": [],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Electrodeposition study using Amperometry technique. Aim of the experiment: Electrodeposition study using amperometry technique.",
-      "downloadedAt": "2026-12-12T07:57:28.698Z"
+      "downloadedAt": "2026-12-12T16:17:19.041Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__9",
@@ -156,7 +156,7 @@
       "procedure": [],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Redox study of Vitamin C using glassy carbon and Bi 2 O 3 modified glassy carbon electrode. Electrochemical study of Vitamin C using glassy carbon & Bi 2 O 3 modified glassy carbon electrode.",
-      "downloadedAt": "2026-12-12T07:57:28.495Z"
+      "downloadedAt": "2026-12-12T16:17:19.966Z"
     },
     {
       "id": "chemsci-electroanalytical-virtual-lab-new__10",
@@ -171,7 +171,7 @@
       ],
       "simulationUrl": "https://ea-dei.vlabs.ac.in/",
       "summary": "Chemical Sciences Electroanalytical Virtual Lab Electrochemical Impedance spectroscopy study of ferricyanide system using different working electrodes Electrochemical Impedance spectroscopy study of ferricyanide systems using different working electrodes.",
-      "downloadedAt": "2026-12-12T07:57:28.699Z"
+      "downloadedAt": "2026-12-12T16:17:19.446Z"
     }
   ]
 }

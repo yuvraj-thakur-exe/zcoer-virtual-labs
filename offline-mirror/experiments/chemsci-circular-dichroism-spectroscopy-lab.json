@@ -18,14 +18,14 @@
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/rotation-of-sugar/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To determine the specific rotation of a sugar using a polarimeter The study of optical activity of liquids began in the early 19th century with Biot and other scientists. They found that solutions of sugar and certain other naturally occurring chemicals would rotate a beam of polarized light passing through the solution. They called such substances optically active, a term which is still used. The instrument used to demonstrate or to measure this rotation was given the name polarimeter. Clockwise rotation is given a positive (+) sign; counterclockwise rotation is given a negative (-) sign. Ce",
-      "downloadedAt": "2026-12-12T07:57:28.097Z"
+      "downloadedAt": "2026-12-12T16:17:18.524Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__2",
       "name": "To understand the effect of chiral substances on plane polarized light as a function of wavelength",
       "url": "https://cds-iiith.vlabs.ac.in/exp/effect-chiral-substances/",
       "extractedTitle": "To understand the effect of chiral substances on plane polarized light as a function of wavelength",
-      "aim": "Chemical Sciences Circular Dichronism Spectroscopy To understand the effect of chiral substances on plane polarized light as a function of wavelength We have already learned from Experiment 1, how chiral molecules are optically active and how chiral substances can be characterized on the basis of their specific rotation [α]. You will have noticed that in that experiment we have used a sodium lamp with a wavelength of 589 nm as the light source, and may be wondering why the wave length of light source needed to be specified. Well, as has been explained in the following video using sucrose solution as an example, the specific rotation [α] for a given substance, and hence the molar rotation [φ], varies as a function of the wavelength (λ) of the light source.This variation in the optical rotation ([α] or [φ] ) of a substance, with the variati",
+      "aim": "Chemical Sciences Circular Dichronism Spectroscopy To understand the effect of chiral substances on plane polarized light as a function of wavelength Recap of Experiment 1 In experiment:1 we have talked about the phenomenon of polarisation of electromagnetic waves. We have tried to emphasize on two aspects of a plane polarised or linearly polarised wave. A plane polarised wave is a composition of a left and a right circularly polarised waves propagating in phase. It is visually described by the following animation. Here the green and the red curve shows propagation of right and left circularly polarised wave respectively. And superposition of",
       "theory": "Chemical Sciences Circular Dichronism Spectroscopy To understand the effect of chiral substances on plane polarized light as a function of wavelength Recap of Experiment 1 In experiment:1 we have talked about the phenomenon of polarisation of electromagnetic waves. We have tried to emphasize on two aspects of a plane polarised or linearly polarised wave. A plane polarised wave is a composition of a left and a right circularly polarised waves propagating in phase. It is visually described by the following animation. Here the green and the red curve shows propagation of right and left circularly polarised wave respectively. And superposition of them is the blue curve which is a plane polarised wave. Whenever a electromagnetic wave enters a medium its velocity gets reduced. The ratio of its velocity in vacuum to its velocity in the medium is known as refractive index and is represented by, n = c0 / v where c0 is the velocity of the wave in vacuum and v is the velocity of the wave in the medium Anisotropic Medium And Speed of Light In an isotropic medium the properties of the medium are the same in all directions. But in an anisotropic medium the properties become directionally dependent. Anisotropic materials may have different indices of refraction associated with different crystallographic directions. A common situation is that, there are two distinct indices of refraction, and they are called birefringent materials. In case of optically active chilral molecules, they have different refractive indices for different circularly polarised components of a plane polarised wave(nL ≠ nR). That means, once the plane polarised wave enters the medium speed of its right circular",
       "procedure": [
         "Study of dispersive effect",
@@ -42,8 +42,8 @@
         "The value of ellipticity is also provided. One can study the changes in that with different choices of e1 and e2."
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/effect-chiral-substances/simulation/index.html",
-      "summary": "Chemical Sciences Circular Dichronism Spectroscopy To understand the effect of chiral substances on plane polarized light as a function of wavelength We have already learned from Experiment 1, how chiral molecules are optically active and how chiral substances can be characterized on the basis of their specific rotation [α]. You will have noticed that in that experiment we have used a sodium lamp with a wavelength of 589 nm as the light source, and may be wondering why the wave length of light source needed to be specified. Well, as has been explained in the following video using sucrose solution as an example, the specific rotation [α] for a",
-      "downloadedAt": "2026-12-12T07:57:28.295Z"
+      "summary": "Chemical Sciences Circular Dichronism Spectroscopy To understand the effect of chiral substances on plane polarized light as a function of wavelength Recap of Experiment 1 In experiment:1 we have talked about the phenomenon of polarisation of electromagnetic waves. We have tried to emphasize on two aspects of a plane polarised or linearly polarised wave. A plane polarised wave is a composition of a left and a right circularly polarised waves propagating in phase. It is visually described by the following animation. Here the green and the red curve shows propagation of right and left circularly polarised wave respectively. And superposition of",
+      "downloadedAt": "2026-12-12T16:17:19.488Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__3",
@@ -61,7 +61,7 @@
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/optical-rotatory-dispersion/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To study the Optical Rotatory Dispersion (ORD) of some chiral substances In Experiment 2 we have seen how an electro magnetic wave interacts with an anisotropic medium. We have observed the phenomena called Optical Rotatory Dispersion where the optical rotation of a plane polarised light is studied as a function of wave length of the incident light. Now we will try to understand how the ORD spectra can be used to study the structure of an optically active substance. We will study different types of normal and abnormal ORD spectra and try to correlate them with structural properties of the chi",
-      "downloadedAt": "2026-12-12T07:57:29.289Z"
+      "downloadedAt": "2026-12-12T16:17:18.831Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__4",
@@ -78,9 +78,9 @@
         "When you come across double and triple bonds, treat them as if they were the same number of single bonds connected to that atom instead. Think of the atoms as duplicated or triplicated:",
         "In next step you will be measuring the CD and ORD spectrum of different chiral samples. First click the \"Switch the CD mode\" button. The samples will be activated for selecting. Select any sample and \"Measure ORD\". The ORD spectrum will be shown on screen. You can \"Measure Again\" or skip the step."
       ],
-      "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/substances-with-chiral-chromophores/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To study the Circular Dichroism of some substances with chiral chromophores In Experiment 3 we have seen variation in ORD spectra for different chiral molecules. In this experiment we will observe variation of CD spectra for chiral molecules with chromophores. We will aslo try to understand the relation between anomalous ORD spectra and CD spectra. A CD spectra can be used as an identifying signature of chiral molecules where chromophore is present. For large chiral molecules like protein CD spectroscopy is used as a primary tool for structural characterization.",
-      "downloadedAt": "2026-12-12T07:57:29.286Z"
+      "downloadedAt": "2026-12-12T16:17:20.212Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__5",
@@ -95,7 +95,7 @@
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/cd-spectrometer/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To Study the operational details of a CD spectrometer As we are already familiar with the concepts of circular dichroism, ellipticity etc. from the previous experiments, here we are going to provide only a brief review of the CD. CD instruments (known as spectropolarimeters) measure the difference in absorbance between the L and R circularly polarized components (ΔA = A L - A R), and generally report this in terms of the ellipticity (θ) in degrees. It should be noted that θ = tan-1 (b/a) where b and a are the minor and major axes of the resulting ellipse . There is a simple numerical relation",
-      "downloadedAt": "2026-12-12T07:57:28.091Z"
+      "downloadedAt": "2026-12-12T16:17:18.842Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__6",
@@ -115,7 +115,7 @@
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/cd-spectrum-of-proteins/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To Study the effect of Secondary Structure elements on CD spectrum of proteins In the previous experiments, we have seen the effect of anisotropic medium on electromagnetic waves. The rationale behind the emergence of the phenomenon of Circular birefringence and Circular Dichroism (CD) from such chiral molecules has clearly been described in the earlier experiments. CD, being an intrinsic property of optically active molecules, can therefore, be used as a method to identify and study the important optically active molecules of nature. One of the most important optically active molecules is a ",
-      "downloadedAt": "2026-12-12T07:57:27.778Z"
+      "downloadedAt": "2026-12-12T16:17:18.372Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__7",
@@ -127,7 +127,7 @@
       "procedure": [],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/secondary-structure-elements/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To deconvolute the CD spectrum of a given protein solution and to classify it in terms of its secondary structure elements In experiment 6 we have seen CD spectrum of pure secondary structures of a protein eg alpha helix,beta sheet, coil etc. We have seen how these spectra have different characteristics. Following diagram shows the nature of such spectra. But in practice, proteins are a combination of different types of secondary structures. So CD spectrum of a protein sample will show a combined effect of different types of secondary structures present in it. Now it is important to extract i",
-      "downloadedAt": "2026-12-12T07:57:28.107Z"
+      "downloadedAt": "2026-12-12T16:17:18.730Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__8",
@@ -147,7 +147,7 @@
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/thermal-stability-of-proteins/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To Study the Thermal Stability of Proteins We all are familiar with the phenomena of boiling an egg. At higher temperature the egg white gets solidified. This phenomenon may be explained by the concept of thermal denaturation. The white portion of an egg is nothing but a protein called albumin. At higher temperatures the protein albumin unfolds and as a result the state of the protein changes from liquid to solid. Another interesting observation is that this process of unfolding is irreversible. So if we decrease the temperature of a boiled egg, the albumin will not refold and form a liquid s",
-      "downloadedAt": "2026-12-12T07:57:28.096Z"
+      "downloadedAt": "2026-12-12T16:17:18.686Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__9",
@@ -171,7 +171,7 @@
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/chemical-denaturants/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To Study The Effect of Chemical Denaturants on Protein Stability. In Experiment 8 we have seen how a protein denatures at high temperature. But temperature is not the sole factor that causes denaturation of proteins. The chemical environment is another factor that is responsible for denaturation of protein. Change of pH of the environment or presence of denaturing chemical in high concentration in the medium causes denaturation of protein. In our daily life we have seen many such examples. Formation of paneer from milk is one of them. The following video shows how egg protein albumin denature",
-      "downloadedAt": "2026-12-12T07:57:27.727Z"
+      "downloadedAt": "2026-12-12T16:17:18.953Z"
     },
     {
       "id": "chemsci-circular-dichroism-spectroscopy-lab__10",
@@ -194,7 +194,7 @@
       ],
       "simulationUrl": "https://cds-iiith.vlabs.ac.in/exp/chemical-denaturing-agents/simulation/index.html",
       "summary": "Chemical Sciences Circular Dichronism Spectroscopy To study the comparison between protein unfolding and protein aggregation in the presence of chemical denaturing agents In experiment 8 and 9 we have seen that how a protein can go from a folded to an unfolded state at extreme environmental conditions (high temperature or presence of other chemical ). At extreme conditions intramolecular bonds are broken and the protein molecule gains a deformed shape. But in a protein solution, in the unfolded state, proteins may form intermolecular bonds and can aggregate among themselves. Whether a protein will aggregate or not that depends on the environm",
-      "downloadedAt": "2026-12-12T07:57:27.944Z"
+      "downloadedAt": "2026-12-12T16:17:18.892Z"
     }
   ]
 }

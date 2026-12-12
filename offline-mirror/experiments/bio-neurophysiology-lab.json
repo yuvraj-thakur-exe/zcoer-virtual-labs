@@ -24,15 +24,15 @@
       ],
       "simulationUrl": "https://nvl-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Voltage Clamp Technique Aim of the experiment To understand the classical voltage clamp experiments and to illustrate how these measurements were used to formulate the kinetics of voltage activated ion channels responsible for excitation (Na+, K+, fast gates, slow gates, etc.)",
-      "downloadedAt": "2026-12-12T07:57:16.953Z"
+      "downloadedAt": "2026-12-12T16:16:27.833Z"
     },
     {
       "id": "bio-neurophysiology-lab__2",
       "name": "Simple Neuron Model - the HH neuron",
       "url": "https://nvl-au.vlabs.ac.in/exp/neuron-model/",
       "extractedTitle": "Simple Neuron Model - the HH neuron",
-      "aim": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Simple Neuron Model - the HH neuron Through this experiment you will be able to: Understand basic theory on neurons, central nervous systems and related physiology. Understand computational neuroscience as an approach. Understand the Hodgkin-Huxley mathematical model in terms of analytical equations. Set-up a simple neuron mathematical model, insert an electrode and make some measurements as done in neurophysiology laboratories.",
-      "theory": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Simple Neuron Model - the HH neuron What are Neurons ? In this section, we address a specific subject biophysicists have been studying --- neurons. A neuron is a nerve cell that is the basic building block of the nervous system. A one-year old human has about 100 billion (1011) neurons. A typical brain neuron will have connections with at least 1,000 other neurons. The brain is a vastly complicated signalling system, with neurons forming the basis of that system. Electrochemical signals flow in one direction only in neurons, originating at the dendrites or cell body (usually in response to stimulation from other neurons) and propagating along axon branches which terminate on the dendrites or cell bodies of perhaps thousands of other neurons. The connections between the ends of axons and the dendrites or cell bodies of other neurons are specialized structures called synapses. Neuronal Function The basis of neuronal electrochemical signals lies in the neuron membrane. Like all cell membranes, the neuron membrane is a phospholipid bilayer. In other words, the membrane is a \"fat sandwich\", with fatty acids between two slices of polar (phosphate) \"bread\". The membrane is pierced with proteins that serve as channels for ions to \"flow\" though (like straws stuck in a sandwich). The two ion-channels in the axon (both voltage-gated) allow passage of positive ions of sodium (Na+) and potassium (K+). A pump in the cell membrane (the \"sodium pump\") actively transports sodium ions out of the cell, and potassium ions into the cell, in a ratio of 3 sodium per 2 potassium. This creates a voltage (potential) difference",
+      "aim": "",
+      "theory": "",
       "procedure": [
         "Initially, select the current clamp mode.",
         "Procedure to Work Simulator",
@@ -45,9 +45,9 @@
         "gK= Conductance of Potassium ions",
         "gCl= Conductance of Chloride ions"
       ],
-      "simulationUrl": "https://nvl-au.vlabs.ac.in/",
-      "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Simple Neuron Model - the HH neuron Through this experiment you will be able to: Understand basic theory on neurons, central nervous systems and related physiology. Understand computational neuroscience as an approach. Understand the Hodgkin-Huxley mathematical model in terms of analytical equations. Set-up a simple neuron mathematical model, insert an electrode and make some measurements as done in neurophysiology laboratories.",
-      "downloadedAt": "2026-12-12T07:57:16.422Z"
+      "simulationUrl": "https://nvl-au.vlabs.ac.in/exp/neuron-model/simulation/index.html",
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:16:29.246Z"
     },
     {
       "id": "bio-neurophysiology-lab__3",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://nvl-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Patch Clamp Technique Aim of the experiment Through this experiment you will be able to: Understand how to make neuronal measurement. Understand what is membrane potential and how it is measured. Apply a suction seal so as to make gigohm seal. Study and emulate the various modes of patch-clamp technique. Understand the differences between various modes of patch clamp operation.",
-      "downloadedAt": "2026-12-12T07:57:16.556Z"
+      "downloadedAt": "2026-12-12T16:16:26.987Z"
     },
     {
       "id": "bio-neurophysiology-lab__4",
@@ -90,7 +90,7 @@
       ],
       "simulationUrl": "https://nvl-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Neurophysiology Virtual Lab Current Clamp Technique Aim of the experiment To understand the classical current clamp experiment and to study the nature of spiking using current injection.",
-      "downloadedAt": "2026-12-12T07:57:16.326Z"
+      "downloadedAt": "2026-12-12T16:16:27.961Z"
     }
   ]
 }

@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/perceptron/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory To develop an understanding of single-layer perceptron learning and the concept of linear separability through the implementation of perceptron models for OR and XOR functions, and to critically examine the limitations of single-layer perceptrons while highlighting the role of Multi-Layer Perceptrons (MLPs) in addressing non-linearly separable problems.",
-      "downloadedAt": "2026-12-12T07:56:38.902Z"
+      "downloadedAt": "2026-12-12T16:14:53.239Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/mlp/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Feedforward Neural Network (MLP) To understand the architecture and training process of a Multilayer Perceptron (MLP) for tabular data by implementing it on the Iris dataset, with detailed visualization of forward propagation, backpropagation, and hidden-layer activations for selected samples.",
-      "downloadedAt": "2026-12-12T07:56:39.952Z"
+      "downloadedAt": "2026-12-12T16:14:53.494Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/activation-optimization/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Activation Functions & Optimization To study and compare different activation functions and optimization algorithms by training the same MLP on the Fashion-MNIST dataset. To analyze the performance of ReLU, Sigmoid, and Tanh activations with SGD and Adam optimizers. To evaluate their impact on training dynamics using overlaid loss/accuracy curves and gradient-flow visualizations.",
-      "downloadedAt": "2026-12-12T07:56:38.728Z"
+      "downloadedAt": "2026-12-12T16:14:53.761Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/cnn/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Convolutional Neural Networks (CNN) To study the theoretical foundations of Convolutional Neural Networks (CNNs) and their application in image classification using color images. The experiment focuses on understanding convolution, feature maps, and pooling operations by implementing a small CNN on a selected subset of CIFAR-10. It further aims to analyze learned filters, intermediate feature maps, and class-wise performance to interpret how CNNs extract and classify visual features.",
-      "downloadedAt": "2026-12-12T07:56:38.460Z"
+      "downloadedAt": "2026-12-12T16:14:54.147Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__5",
@@ -126,7 +126,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/transfer-learning/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Transfer Learning with Deep CNNs To study transfer learning in deep CNNs by fine-tuning pretrained models such as VGG19 and MobileNetV2 on the Oxford Flowers dataset. To analyze how layer freezing, fine-tuning depth, learning rate, and dataset size affect feature extraction, training dynamics, representation quality, gradient flow, overfitting, and final inference performance. To implement and execute the models step by step to understand their architecture, transfer learning workflow, training process, and inference behavior.",
-      "downloadedAt": "2026-12-12T07:56:38.269Z"
+      "downloadedAt": "2026-12-12T16:14:53.458Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__6",
@@ -151,7 +151,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/rnn/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Recurrent Neural Networks (RNN) To study and implement a vanilla Recurrent Neural Network (RNN) for sequence modeling by training a simple character-level language model on a small excerpt of the Tiny Shakespeare dataset, and to understand sequence unrolling and hidden-state evolution through interactive visualization for a short sample sequence.",
-      "downloadedAt": "2026-12-12T07:56:40.040Z"
+      "downloadedAt": "2026-12-12T16:14:55.175Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__7",
@@ -176,7 +176,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/lstm-sentiment/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Long Short-Term Memory (LSTM) for Sentiment Analysis To study Long Short-Term Memory (LSTM) based sentiment analysis by modelling longer-term dependencies in text through training an LSTM on a subset of the IMDB dataset with short training epochs, and to evaluate performance using learning curves and confusion matrix, along with a brief comparison to a simple RNN.",
-      "downloadedAt": "2026-12-12T07:56:38.821Z"
+      "downloadedAt": "2026-12-12T16:14:53.474Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__8",
@@ -185,23 +185,10 @@
       "extractedTitle": "Autoencoders for Representation Learning",
       "aim": "Computer Science and Engineering Deep Learning Virtual Laboratory Autoencoders for Representation Learning To implement and study a basic autoencoder and a denoising autoencoder for unsupervised representation learning on the Fashion-MNIST dataset. The basic autoencoder reconstructs clean images from clean inputs, while the denoising autoencoder reconstructs clean images from noisy inputs. The experiment also compares their compression, reconstruction quality, robustness to noise, and learned 2-D latent representations.",
       "theory": "Computer Science and Engineering Deep Learning Virtual Laboratory Autoencoders for Representation Learning Introduction to Autoencoders Autoencoders are a type of neural network used for unsupervised learning of efficient data representations. Unlike supervised learning methods that require labeled data, autoencoders learn useful features by attempting to reconstruct their input. The main idea is to compress the input into a lower-dimensional representation and then reconstruct the original input from this compressed form using an encoder–decoder architecture. \"High-dimensional data can be converted to low-dimensional codes by training a multilayer neural network with a small central layer to reconstruct high-dimensional input vectors.\" — Hinton & Salakhutdinov, Science, 2006 The model is trained to minimize reconstruction error, so it learns to preserve the most important information while discarding unnecessary detail. This makes autoencoders useful for dimensionality reduction, compression, denoising, and feature learning. An autoencoder consists of two main parts: Encoder : converts the input into a latent-space representation Decoder : reconstructs the input from the latent representation Types of Autoencoders: Basic Autoencoder: A basic autoencoder is trained on clean input images. The input passes through the encoder, which compresses it into a latent vector. The decoder then reconstructs the original image from that vector. The bottleneck layer forces the model to learn a compressed representation that captures the main structure of the input while discarding redundant information. This type of autoencoder is useful when the goal is to learn compact features from",
-      "procedure": [
-        "Encoder: flatten the 28×28 input into 784 features and compress it through multiple dense layers to a 2-dimensional latent vector",
-        "Decoder: expand the 2-dimensional latent vector back to 784 features and reshape it to 28×28",
-        "Use ReLU in the hidden layers and Sigmoid in the final output layer",
-        "Flatten 28×28 input → 784 dimensions",
-        "Linear layers: 784 → 512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 (latent)",
-        "Include BatchNorm1d and ReLU after each layer",
-        "Add Dropout (0.2, 0.2, 0.1) for regularisation in early layers",
-        "Linear layers: 2 → 4 → 8 → 16 → 32 → 64 → 128 → 256 → 512 → 784",
-        "BatchNorm1d and ReLU between layers",
-        "Sigmoid activation at output to produce [0, 1] pixel values",
-        "Reshape to 28×28 image",
-        "Pass clean images through the encoder and decoder"
-      ],
+      "procedure": [],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/autoencoders/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Autoencoders for Representation Learning To implement and study a basic autoencoder and a denoising autoencoder for unsupervised representation learning on the Fashion-MNIST dataset. The basic autoencoder reconstructs clean images from clean inputs, while the denoising autoencoder reconstructs clean images from noisy inputs. The experiment also compares their compression, reconstruction quality, robustness to noise, and learned 2-D latent representations.",
-      "downloadedAt": "2026-12-12T07:56:39.048Z"
+      "downloadedAt": "2026-12-12T16:14:55.162Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__9",
@@ -226,7 +213,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/gans/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Generative Adversarial Networks (GANs) To study Generative Adversarial Networks (GANs) by implementing a Deep Convolutional GAN (DCGAN) on the MNIST dataset for image generation. To understand the step-by-step adversarial training process between the Generator and Discriminator. To analyze how hyperparameter tuning affects generated image quality, mode collapse, training progress, and the continuous latent manifold through interactive and epoch-wise visualizations.",
-      "downloadedAt": "2026-12-12T07:56:38.499Z"
+      "downloadedAt": "2026-12-12T16:14:54.245Z"
     },
     {
       "id": "cse-deep-learning-virtual-laboratory-new__10",
@@ -251,7 +238,7 @@
       ],
       "simulationUrl": "https://dp-dei.vlabs.ac.in/exp/transformers-vision/simulation/index.html",
       "summary": "Computer Science and Engineering Deep Learning Virtual Laboratory Transformers in Vision To understand the core principles of Vision Transformers (ViT) by exploring self-attention mechanisms and patch-based image representations, and to apply a pretrained or lightly fine-tuned ViT model on a CIFAR-10 subset, with detailed visualization of patch embeddings and self-attention maps for selected images.",
-      "downloadedAt": "2026-12-12T07:56:38.295Z"
+      "downloadedAt": "2026-12-12T16:14:53.599Z"
     }
   ]
 }

@@ -16,7 +16,7 @@
       ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Conserving an Endangered Species To develop some essential steps to prevent the extinction of an endangered species by means of mathematical simulations. To understand the dynamics of an endangered species and to figure out the most productive way of reversing the decline in their numbers.",
-      "downloadedAt": "2026-12-12T07:57:18.547Z"
+      "downloadedAt": "2026-12-12T16:16:28.981Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-i__2",
@@ -41,7 +41,7 @@
       ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Interspecific Competition and Coexistence This exercise addresses questions like: How two different species compete for a food resource, if their food resources are overlapped? And how can be these dynamics incorporated into a simulator using mathematically defined equations? And how they coexist in the same habitat even if competition seems to exist all the time?",
-      "downloadedAt": "2026-12-12T07:57:17.570Z"
+      "downloadedAt": "2026-12-12T16:16:27.016Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-i__3",
@@ -66,7 +66,7 @@
       ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Effect of Interspecific Competition on Species Border To understand how the interspecific competition can limit the distributions and population abundances of competing species. To understand the importance of competition in ecological communities.",
-      "downloadedAt": "2026-12-12T07:57:16.855Z"
+      "downloadedAt": "2026-12-12T16:16:28.155Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-i__4",
@@ -75,10 +75,23 @@
       "extractedTitle": "Logistic Population Growth: Continuous and Discrete",
       "aim": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Logistic Population Growth: Continuous and Discrete To study the rate of population growth in a constrained environment. To explore various aspects of logistic population growth models, such as growth rate and carrying capacity. To understand discrete and continuous growth models using mathematically defined equations.",
       "theory": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Logistic Population Growth: Continuous and Discrete Carrying Capacity (K): The maximum population size that an environment can sustain indefinitely, given the available resources such as food, habitat, water, and other necessities. Introduction to Logistic Growth Logistic growth models describe how a population grows in an environment with limited resources and intraspecific competition (competition among individuals of the same species). Unlike exponential growth, which assumes unlimited resources, logistic growth slows as the population approaches the environment's carrying capacity. This type of growth produces an S-shaped curve (sigmoid curve). Initially, the population grows exponentially, but as resources become limited, the growth rate slows and eventually levels off. \"Logistic models are density-dependent, where the growth rate equals the birth rate minus the death rate.\" — Stone, 1980 Exponential Growth Model (Unlimited Resources) When resources are unlimited, population growth is proportional to the current population: P: Population size r: Intrinsic rate of growth The solution to this differential equation is: where P0P_0P0 is the initial population. Logistic Growth Model (Limited Resources) As the population grows and resources become limited, the growth rate decreases: N: Population size r: Maximum per capita growth rate K: Carrying capacity This logistic model accounts for the slowing of growth as population size N approaches K. Graphical Representation Exponential Growth (Magenta Curve): Grows without bound. Logistic Growth (Orange Curve): Grows initially like exponential but slows",
-      "procedure": [],
+      "procedure": [
+        "The simulator generates a logistic population growth curve corresponding to the selected model and parameter values. Users can observe the temporal changes in population size, examine how the population approaches the carrying capacity, and compare the behaviour of continuous and discrete logistic growth under different simulation conditions.",
+        "The simulator enables users to investigate population growth under both continuous and discrete logistic growth models. Users can configure the model parameters, execute the simulation, visualize changes in population size over time, and compare the effects of different growth conditions on population dynamics.",
+        "The simulator consists of a parameter panel on the left and a visualization panel on the right displaying the population animation and the corresponding growth curve.",
+        "Select the simulation mode from the drop-down menu. Choose either the Continuous logistic growth model or the Discrete logistic growth model, depending on the type of population dynamics to be investigated.",
+        "Specify the initial population size (N₀) using the corresponding slider. This parameter defines the number of individuals present at the beginning of the simulation.",
+        "Adjust the intrinsic growth rate (r) using the Growth rate slider. The growth rate determines the rate at which the population increases under ideal environmental conditions. For the discrete model, increasing the growth rate beyond a threshold may produce oscillatory or chaotic population dynamics.",
+        "Set the carrying capacity (K) using the corresponding slider. The carrying capacity represents the maximum population size that the environment can sustainably support.",
+        "Specify the shape parameter (θ) using the Shape slider. This parameter influences the form of density-dependent regulation and modifies the approach of the population towards the carrying capacity.",
+        "Set the total number of simulation steps using the Number of steps slider. This parameter determines the duration of the simulation and the total number of computational iterations.",
+        "After configuring all model parameters, click the Run button to execute the simulation. The simulator computes the population growth trajectory using the selected model and displays the corresponding graphical output.",
+        "Alternatively, click the Play button to visualize the simulation continuously or click the Step button to advance the simulation one iteration at a time, allowing detailed observation of the population changes during each computational step.",
+        "Observe the animation panel displayed above the graph. The animation provides a visual representation of the simulated population, illustrating changes in the number of individuals throughout the simulation."
+      ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Logistic Population Growth: Continuous and Discrete To study the rate of population growth in a constrained environment. To explore various aspects of logistic population growth models, such as growth rate and carrying capacity. To understand discrete and continuous growth models using mathematically defined equations.",
-      "downloadedAt": "2026-12-12T07:57:18.752Z"
+      "downloadedAt": "2026-12-12T16:16:28.138Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-i__5",
@@ -103,7 +116,7 @@
       ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Metapopulation Dynamics - Levins Model To understand the basic concepts and dynamics of metapopulation and population stability with the help of mathematical models. To study how parameters c and e affect the population dynamics. To understand how the initial number of patches occupied in a system affect the local extinction after n years.",
-      "downloadedAt": "2026-12-12T07:57:17.066Z"
+      "downloadedAt": "2026-12-12T16:16:27.035Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-i__6",
@@ -128,7 +141,7 @@
       ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Parasitoid-Host Dynamics Aim of the experiment Explore the two different models of parasitoid-host dynamics for studying the interaction between a host and a parasitoid. Use mathematical models to explore the effect of various kinds of parasitoids on a host population and thus to achieve biological control.",
-      "downloadedAt": "2026-12-12T07:57:17.084Z"
+      "downloadedAt": "2026-12-12T16:16:27.965Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-i__7",
@@ -153,7 +166,7 @@
       ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Population with Continuous and Discrete Growth To study the growth pattern of a population if there are no factors to limit its growth. To understand the various parameters of a population such as per capita rate of increase(r), per capita rate of birth (b) and per capita rate of death(d). To understand how these parameters affect the rate of growth of a population.",
-      "downloadedAt": "2026-12-12T07:57:16.859Z"
+      "downloadedAt": "2026-12-12T16:16:26.960Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-i__8",
@@ -178,7 +191,7 @@
       ],
       "simulationUrl": "https://pev-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab I Spread of a Pest Population - Population Invasion To understand the basic concept of pest population invasion in its biological perspective (using case study of Asian long horned beetle). To understand the concept, \"spread of pest population\" using mathematical simulator.",
-      "downloadedAt": "2026-12-12T07:57:16.904Z"
+      "downloadedAt": "2026-12-12T16:16:27.024Z"
     }
   ]
 }

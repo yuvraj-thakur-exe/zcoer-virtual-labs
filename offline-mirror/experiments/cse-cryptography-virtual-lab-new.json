@@ -22,14 +22,14 @@
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/des-key-generation/simulation/index.html",
       "summary": "Computer Science and Engineering Cryptography Lab Experiment 1 - DES Key Generation Aim of the experiment The aim of the experiment - DES key generation is to produce a secure 56-bit secret key and derive 16 round subkeys with each size of 48-bit key for the DES encryption and decryption process.",
-      "downloadedAt": "2026-12-12T07:56:37.979Z"
+      "downloadedAt": "2026-12-12T16:14:52.668Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__2",
       "name": "DES Encryption",
       "url": "https://cpy-amrt.vlabs.ac.in/exp/des-encryption/",
-      "extractedTitle": "DES Encryption",
-      "aim": "Computer Science and Engineering Cryptography Lab Experiment 2 - DES Encryption The Data Encryption Standard (DES) is a symmetric key block cipher developed by IBM and adopted by the U.S. National Institute of Standards and Technology (NIST) in 1977. It works on 64-bit blocks of plaintext and uses a 48-bit effective key derived from DES key generation process. The DES follows a Feistel network structure consisting of 16 rounds, where each round applies substitution and permutation operations to perform confusion and diffusion. The encryption process begins with an Initial Permutation (IP), followed by splitting the block into left and right h",
+      "extractedTitle": "Experiment 2 - DES Encryption",
+      "aim": "Computer Science and Engineering Cryptography Lab Experiment 2 - DES Encryption Aim of the experiment The aim of this experiment is to understand and implement the Data Encryption Standard (DES) symmetric key encryption algorithm by performing encryption for a given plaintext and key, and to demonstrate its internal operations including permutations, and Feistel round functions to comprehend how secure data transformation is achieved.",
       "theory": "Computer Science and Engineering Cryptography Lab Experiment 2 - DES Encryption The Data Encryption Standard (DES) is a symmetric key block cipher developed by IBM and adopted by the U.S. National Institute of Standards and Technology (NIST) in 1977. It works on 64-bit blocks of plaintext and uses a 48-bit effective key derived from DES key generation process. The DES follows a Feistel network structure consisting of 16 rounds, where each round applies substitution and permutation operations to perform confusion and diffusion. The encryption process begins with an Initial Permutation (IP), followed by splitting the block into left and right halves. In each round, the right half is expanded, XORed with a round-specific subkey generated from the main key, and passed through S-boxes, which provide nonlinearity. The output is then permuted and XORed with the left half to form the new right half. After 16 rounds, the halves are swapped and passed through a Final Permutation (FP) to produce the ciphertext.",
       "procedure": [
         "Welcome to Experiment 2: DES Encryption Simulator! Building on your knowledge from Experiment 1, where you learned about the generation of the 48-bit encryption key, now dive into DES encryption mechanics",
@@ -41,8 +41,8 @@
         "→ Recommendation: Retain a technical journal for tracking insights and inquiries. Engage to truly comprehend DES encryption's underpinnings"
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/des-encryption/simulation/index.html",
-      "summary": "Computer Science and Engineering Cryptography Lab Experiment 2 - DES Encryption The Data Encryption Standard (DES) is a symmetric key block cipher developed by IBM and adopted by the U.S. National Institute of Standards and Technology (NIST) in 1977. It works on 64-bit blocks of plaintext and uses a 48-bit effective key derived from DES key generation process. The DES follows a Feistel network structure consisting of 16 rounds, where each round applies substitution and permutation operations to perform confusion and diffusion. The encryption process begins with an Initial Permutation (IP), followed by splitting the block into left and right h",
-      "downloadedAt": "2026-12-12T07:56:39.647Z"
+      "summary": "Computer Science and Engineering Cryptography Lab Experiment 2 - DES Encryption Aim of the experiment The aim of this experiment is to understand and implement the Data Encryption Standard (DES) symmetric key encryption algorithm by performing encryption for a given plaintext and key, and to demonstrate its internal operations including permutations, and Feistel round functions to comprehend how secure data transformation is achieved.",
+      "downloadedAt": "2026-12-12T16:14:52.290Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__3",
@@ -63,14 +63,14 @@
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/des-decryption/simulation/index.html",
       "summary": "Computer Science and Engineering Cryptography Lab Experiment 3 - DES Decryption Aim of the experiment To study and implement the Data Encryption Standard (DES) symmetric key decryption on a given ciphertext using a specified key, and to understand the internal operations such as permutations, and Feistel round functions.",
-      "downloadedAt": "2026-12-12T07:56:39.227Z"
+      "downloadedAt": "2026-12-12T16:14:53.908Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__4",
       "name": "AES Key Generation",
       "url": "https://cpy-amrt.vlabs.ac.in/exp/aes-key-generation/",
-      "extractedTitle": "AES Key Generation",
-      "aim": "Computer Science and Engineering Cryptography Lab Experiment 4 - AES Key Generation Key Expansion (Key Schedule): Key Input: The original 128-bit key is divided into four words of 32 bits each. Word Expansion: Each word undergoes word expansion using a series of operations: Substitution: Bytes are substituted using the AES S-box, a predefined 8-bit substitution table. Rotation: Bytes in each word are rotated to the left. Round Constant XOR: The first byte of the word is XORed with a round constant derived from Rijndael's Galois field. This process is repeated until the key schedule generates the required number of round keys. Round Key Genera",
+      "extractedTitle": "Experiment 4 - AES Key Generation",
+      "aim": "Computer Science and Engineering Cryptography Lab Experiment 4 - AES Key Generation Aim of the experiment To understand the complete round key generation process of the Advanced Encryption Standard (AES) by using a visual simulator that demonstrates each step, including key expansion, word generation, byte substitution, round constant (RCON) application, and XOR operations, thereby enabling clear insight into how round keys are derived from the initial cipher key.",
       "theory": "Computer Science and Engineering Cryptography Lab Experiment 4 - AES Key Generation Key Expansion (Key Schedule): Key Input: The original 128-bit key is divided into four words of 32 bits each. Word Expansion: Each word undergoes word expansion using a series of operations: Substitution: Bytes are substituted using the AES S-box, a predefined 8-bit substitution table. Rotation: Bytes in each word are rotated to the left. Round Constant XOR: The first byte of the word is XORed with a round constant derived from Rijndael's Galois field. This process is repeated until the key schedule generates the required number of round keys. Round Key Generation: The expanded key is divided into blocks of words, with each block forming a round key. For AES-128, there are a total of 11 round keys (10 additional keys for the 10 rounds, plus the initial key). Round Constants: For each round, a round constant is used in the key expansion process. These round constants are predefined values derived from the mathematical constant Rijndael's Galois field. Final Key Schedule: The final key schedule is a matrix where each column represents a round key. For AES-128, this matrix consists of 11 columns, each corresponding to a round key. The key expansion process is crucial for the security of AES-128, ensuring that each round has a unique and independent key. The operations involved, such as substitution, rotation, and XOR with round constants, contribute to the overall complexity and strength of the encryption key. Theoretical Note: The AES key generation process takes as input a 4-word (16-byte) key and produces a linear array of 44 words (156 bytes). The following pseudo code describes the",
       "procedure": [
         "→ Initiate by entering a sixteen-character string. The simulator promptly translates this into its corresponding hexa-decimal form, paving the way for the AES Key generation journey.",
@@ -82,8 +82,8 @@
         "Use the Below S box open in one tab for reference as it might not be entirely visible in experiment for smaller screens."
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/aes-key-generation/simulation/index.html",
-      "summary": "Computer Science and Engineering Cryptography Lab Experiment 4 - AES Key Generation Key Expansion (Key Schedule): Key Input: The original 128-bit key is divided into four words of 32 bits each. Word Expansion: Each word undergoes word expansion using a series of operations: Substitution: Bytes are substituted using the AES S-box, a predefined 8-bit substitution table. Rotation: Bytes in each word are rotated to the left. Round Constant XOR: The first byte of the word is XORed with a round constant derived from Rijndael's Galois field. This process is repeated until the key schedule generates the required number of round keys. Round Key Genera",
-      "downloadedAt": "2026-12-12T07:56:39.639Z"
+      "summary": "Computer Science and Engineering Cryptography Lab Experiment 4 - AES Key Generation Aim of the experiment To understand the complete round key generation process of the Advanced Encryption Standard (AES) by using a visual simulator that demonstrates each step, including key expansion, word generation, byte substitution, round constant (RCON) application, and XOR operations, thereby enabling clear insight into how round keys are derived from the initial cipher key.",
+      "downloadedAt": "2026-12-12T16:14:52.734Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__5",
@@ -102,14 +102,14 @@
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/aes-encryption/simulation/index.html",
       "summary": "Computer Science and Engineering Cryptography Lab Experiment 5 - AES Encryption Aim of the experiment To understand the complete process of message encryption using the Advanced Encryption Standard (AES) by utilizing a visual simulation tool, enabling students to observe each transformation step—including key generation, substitution, permutation, and round-wise operations—thereby gaining practical insight into how AES securely converts plaintext into ciphertext.",
-      "downloadedAt": "2026-12-12T07:56:37.745Z"
+      "downloadedAt": "2026-12-12T16:14:52.317Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__6",
       "name": "AES Ciphertext Decryption",
       "url": "https://cpy-amrt.vlabs.ac.in/exp/aes-decryption/",
-      "extractedTitle": "Experiment 6: AES Ciphertext Decryption",
-      "aim": "Computer Science and Engineering Cryptography Lab Experiment 6: AES Ciphertext Decryption Aim of the experiment To understand the complete process of ciphertext decryption in the Advanced Encryption Standard (AES) using a visual simulator, by observing and analyzing each inverse transformation step—including Inverse SubBytes, Inverse ShiftRows, Inverse MixColumns, and AddRoundKey—to clearly visualize how AES reconstructs the original plaintext from the ciphertext through its structured and reversible round operations.",
+      "extractedTitle": "AES Ciphertext Decryption",
+      "aim": "Computer Science and Engineering Cryptography Lab Experiment 6: AES Ciphertext Decryption AES Decryption Process The AES is a symmetric block cipher that transforms data securely through a series of mathematical operations performed on 128-bit blocks. Since AES is symmetric, the same secret key is used for both encryption and decryption. While the encryption process applies a set of forward transformations, decryption uses the corresponding inverse operations to reconstruct the original plaintext from the ciphertext. AES supports three key sizes—128, 192, and 256 bits—which correspond to 10, 12, and 14 decryption rounds, respectively. Regardl",
       "theory": "Computer Science and Engineering Cryptography Lab Experiment 6: AES Ciphertext Decryption AES Decryption Process The AES is a symmetric block cipher that transforms data securely through a series of mathematical operations performed on 128-bit blocks. Since AES is symmetric, the same secret key is used for both encryption and decryption. While the encryption process applies a set of forward transformations, decryption uses the corresponding inverse operations to reconstruct the original plaintext from the ciphertext. AES supports three key sizes—128, 192, and 256 bits—which correspond to 10, 12, and 14 decryption rounds, respectively. Regardless of the key size, AES decryption proceeds by reversing the steps of encryption in the exact opposite order and applying the round keys in reverse sequence. These round keys are generated through the AES key expansion process and are essential for both directions of operation. AES Decryption Transformations AES decryption applies the following inverse transformations: Step 1: Inverse ShiftRows This step cyclically shifts the rows of the state matrix in the opposite direction compared to encryption. It restores the original row-byte arrangement and is essential for reversing diffusion introduced during encryption. Step 2: Inverse SubBytes Each byte is substituted using the inverse S-box, which is mathematically derived to reverse the nonlinear substitution applied during SubBytes in encryption. This ensures the restoration of the correct byte values before further transformations. Step 3: Inverse MixColumns (applied in all rounds except the final round) Each column undergoes a matrix multiplication with an inverse transformation",
       "procedure": [
         "AES Plaintext Decryption Simulator! Transitioning from DES, delve into the Advanced Encryption Standard (AES) and its Decryption Process",
@@ -121,8 +121,8 @@
         "→ Enhance your understanding with the Learning Component: a vivid Concept Example. This animated and simulated feature is equipped with a \"Previous\" button, ensuring you can review and reinforce your knowledge as many times as you wish."
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/aes-decryption/simulation/index.html",
-      "summary": "Computer Science and Engineering Cryptography Lab Experiment 6: AES Ciphertext Decryption Aim of the experiment To understand the complete process of ciphertext decryption in the Advanced Encryption Standard (AES) using a visual simulator, by observing and analyzing each inverse transformation step—including Inverse SubBytes, Inverse ShiftRows, Inverse MixColumns, and AddRoundKey—to clearly visualize how AES reconstructs the original plaintext from the ciphertext through its structured and reversible round operations.",
-      "downloadedAt": "2026-12-12T07:56:38.025Z"
+      "summary": "Computer Science and Engineering Cryptography Lab Experiment 6: AES Ciphertext Decryption AES Decryption Process The AES is a symmetric block cipher that transforms data securely through a series of mathematical operations performed on 128-bit blocks. Since AES is symmetric, the same secret key is used for both encryption and decryption. While the encryption process applies a set of forward transformations, decryption uses the corresponding inverse operations to reconstruct the original plaintext from the ciphertext. AES supports three key sizes—128, 192, and 256 bits—which correspond to 10, 12, and 14 decryption rounds, respectively. Regardl",
+      "downloadedAt": "2026-12-12T16:14:53.086Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__7",
@@ -142,7 +142,7 @@
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/twofish-encryption/simulation/index.html",
       "summary": "Computer Science and Engineering Cryptography Lab Experiment 7: Encryption of plaintext using Twofish algorithm Aim of the experiment To understand and implement the complete encryption process of the Twofish algorithm by converting plaintext into ciphertext. This includes studying its key-dependent S-boxes, Feistel network structure, key schedule generation, MDS matrix operations, whitening steps, and round functions. The experiment aims to provide practical insight into how Twofish achieves high security, efficiency, and flexibility through its advanced cryptographic design.",
-      "downloadedAt": "2026-12-12T07:56:37.728Z"
+      "downloadedAt": "2026-12-12T16:14:52.580Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__8",
@@ -150,7 +150,7 @@
       "url": "https://cpy-amrt.vlabs.ac.in/exp/twofish-decryption/",
       "extractedTitle": "Experiment 8: Decryption of ciphertext using Twofish algorithm",
       "aim": "Computer Science and Engineering Cryptography Lab Experiment 8: Decryption of ciphertext using Twofish algorithm Aim of the experiment To implement and understand the decryption of ciphertext using the Twofish algorithm, including key whitening, inverse Feistel rounds, and the use of key-dependent S-boxes, to retrieve the original plaintext securely.",
-      "theory": "Computer Science and Engineering Cryptography Lab Experiment 8: Decryption of ciphertext using Twofish algorithm Twofish Algorithm Decryption Process Twofish is a symmetric key block cipher that operates on 128-bit blocks and supports key sizes of 128, 192, or 256 bits. It uses a 16-round Feistel network, combining key-dependent S-boxes, an MDS (Maximum Distance Separable) matrix, modular arithmetic, and XOR operations to provide high security and strong diffusion. While encryption converts plaintext to ciphertext, the decryption process reverses these steps to recover the original data. The decryption process begins with inverse key whitening, where the ciphertext is XORed with subkeys derived from the original key. Each round applies the inverse Feistel function, reversing the transformations applied during encryption, including operations on key-dependent S-boxes, modular addition, XOR, and rotations. The halves of the data are swapped appropriately, and the F-function is applied in reverse to ensure that all transformations are undone correctly. Finally, the plaintext is recovered after the last round and post-whitening step. Twofish decryption mirrors the encryption structure, ensuring that only those with the correct key can retrieve the original data. Its design makes it highly resistant to attacks while maintaining efficiency in both software and hardware implementations, making it suitable for secure communication and data storage applications.",
+      "theory": "",
       "procedure": [
         "Explore the internal mechanics of the Twofish decryption process and gain a clear, visual understanding of its 16-round reverse transformation.",
         "→ Begin by entering a 16-character ciphertext message. This input is automatically converted into its corresponding 128-bit binary format.",
@@ -160,9 +160,9 @@
         "→ Proceed through all 16 rounds of the Twofish decryption algorithm. At each stage, the simulator displays the internal calculations for rounds 1 through k. Students are challenged to compute the (k+1)th intermediate result. Upon entering the correct value, the simulator reveals the remaining decryption rounds.",
         "→ Strengthen your learning with interactive visualizations. Every step—from data representation to round-by-round reverse operations—is clearly animated. The “Previous” button ensures you can revisit any stage for review and deeper understanding."
       ],
-      "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/twofish-decryption/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Computer Science and Engineering Cryptography Lab Experiment 8: Decryption of ciphertext using Twofish algorithm Aim of the experiment To implement and understand the decryption of ciphertext using the Twofish algorithm, including key whitening, inverse Feistel rounds, and the use of key-dependent S-boxes, to retrieve the original plaintext securely.",
-      "downloadedAt": "2026-12-12T07:56:37.770Z"
+      "downloadedAt": "2026-12-12T16:14:54.298Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__9",
@@ -185,7 +185,7 @@
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/elgamal-public-key/simulation/index.html",
       "summary": "Computer Science and Engineering Cryptography Lab Experiment 9 - Understanding ElGamal public key cryptosystem Aim of the experiment To study and understand the ElGamal public key cryptosystem by exploring its key generation, encryption, and decryption mechanisms. The experiment aims to provide practical insight into how asymmetric cryptography secures data, the role of modular arithmetic in the system, and the process of transmitting confidential messages using public and private keys.",
-      "downloadedAt": "2026-12-12T07:56:37.902Z"
+      "downloadedAt": "2026-12-12T16:14:52.765Z"
     },
     {
       "id": "cse-cryptography-virtual-lab-new__10",
@@ -206,7 +206,7 @@
       ],
       "simulationUrl": "https://cpy-amrt.vlabs.ac.in/exp/ecdh-key-exchange/simulation/index.html",
       "summary": "Computer Science and Engineering Cryptography Lab Experiment 10: Elliptic-curve Diffie–Hellman (ECDH) Key Exchange Protocol Aim of the experiment To understand and implement the Elliptic-Curve Diffie–Hellman (ECDH) key exchange protocol, exploring how two parties can securely establish a shared secret over an insecure channel using elliptic-curve cryptography. The experiment aims to demonstrate the principles of public-key cryptography, key generation, and secure shared key derivation, highlighting the efficiency and security advantages of elliptic curves over traditional Diffie–Hellman methods.",
-      "downloadedAt": "2026-12-12T07:56:38.069Z"
+      "downloadedAt": "2026-12-12T16:14:52.774Z"
     }
   ]
 }

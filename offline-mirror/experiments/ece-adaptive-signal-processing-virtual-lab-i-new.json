@@ -26,57 +26,31 @@
       ],
       "simulationUrl": "https://asp1-iitd.vlabs.ac.in/",
       "summary": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Understand various matrix operations, matrix decompositions, factorization and related operations To explore and understand various matrix operations, decompositions, and factorizations, and to apply these techniques in solving linear systems and simplifying matrix computations.",
-      "downloadedAt": "2026-12-12T07:56:29.510Z"
+      "downloadedAt": "2026-12-12T16:13:44.210Z"
     },
     {
       "id": "ece-adaptive-signal-processing-virtual-lab-i-new__2",
       "name": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
       "url": "https://asp1-iitd.vlabs.ac.in/exp/wide-sense-stationary/",
-      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide sense stationary",
-      "aim": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Study the statistical properties of the output response of a system when the input is wide sense stationary To analyze the statistical properties of the output response of a system when the input is wide-sense stationary, under different conditions: linear time-invariant (LTI) systems, and systems modeled as ARMA",
+      "extractedTitle": "Study the statistical properties of the output response of a system when the input is wide-sense stationary",
+      "aim": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Study the statistical properties of the output response of a system when the input is wide sense stationary Random Variables and Stochastic Processes Understanding and modeling time-dependent data is crucial in many fields i.e. science, economics, finance, and signal processing. Unlike independent observations, time series data exhibits temporal dependence, meaning that current observations are often influenced by past events. The primary objective of time series analysis is to identify these underlying patterns, characterize the statistical behavior of the dat",
       "theory": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Study the statistical properties of the output response of a system when the input is wide sense stationary Random Variables and Stochastic Processes Understanding and modeling time-dependent data is crucial in many fields i.e. science, economics, finance, and signal processing. Unlike independent observations, time series data exhibits temporal dependence, meaning that current observations are often influenced by past events. The primary objective of time series analysis is to identify these underlying patterns, characterize the statistical behavior of the data, and develop mathematical models capable of analysis, prediction, and forecasting. Random variables and Stochastic processes, provide the probabilistic framework for describing random phenomena evolving over time. Random Variables and Stochastic Processes A random variable is a function that assigns a real number to each outcome in a sample space of a random experiment. It's a mathematical representation of a quantity whose value is subject to variations due to chance. Random variables are typically classified as discrete or continuous. A stochastic process is a collection of random variables indexed by time, denoted as {X t | t ∈ T}. Each random variable X t represents the state of a system at time t . Stochastic processes are fundamental for modeling systems that evolve randomly over time. Probability Distributions A Probability Density Function (PDF) describes the likelihood of a continuous random variable taking on a value within a specific range. For a continuous random variable X , the probability that X lies between a and b",
-      "procedure": [
-        "Input Parameters: Number of Samples: Use the input field to enter the total number of discrete data points that represent the signal over a certain time period.",
-        "Mean: Use the input field to enter the mean value of the signal, which represents its average amplitude.",
-        "Variance: Use the input field to enter the variance of the signal, which measures the spread or power of the signal values around the mean.",
-        "Channel Impulse Response: Enter the impulse response values or coefficients that describe how the channel affects the transmitted signal.",
-        "AR Coefficients: Specify the coefficients for the Auto-Regressive (AR) part of the ARMA model, which defines how past signal values influence the current value.",
-        "MA Coefficients: Specify the coefficients for the Moving Average (MA) part of the ARMA model, which defines how past noise terms influence the current value of the signal.",
-        "ARMA Coefficients: Specify the coefficients for the ARMA model, which combine both AR and MA effects to define how past signal values and noise terms influence the current value.",
-        "Noisy Sinusoidal Parameters: Specify the amplitude and frequency values for the noisy sinusoidal signal if it is selected from the 'Choose Input Type' dropdown.",
-        "1. Generate the WSS Signal: Click the “Generate WSS” button to create a WSS signal has statistical properties (like mean and autocorrelation) that do not change with time shifts.",
-        "2. Generate the Channel Impulse Response: Click the “Generate CIR” button to generate the impulse response values or coefficients.",
-        "3. Generate Output Signal when System is LTI: Click the “Generate Output” button to perform the convolution of the input WSS signal with the LTI channel coefficients. The resulting signal is the output.",
-        "4. Check Auto-correlation for the Input Signal: Click the “Check Auto-correlation for Input” button to measure the similarity between the input WSS signal and a time-shifted version of itself."
-      ],
-      "simulationUrl": "https://asp1-iitd.vlabs.ac.in/",
-      "summary": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Study the statistical properties of the output response of a system when the input is wide sense stationary To analyze the statistical properties of the output response of a system when the input is wide-sense stationary, under different conditions: linear time-invariant (LTI) systems, and systems modeled as ARMA",
-      "downloadedAt": "2026-12-12T07:56:29.509Z"
+      "procedure": [],
+      "simulationUrl": "https://asp1-iitd.vlabs.ac.in/exp/wide-sense-stationary/simulation/index.html",
+      "summary": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Study the statistical properties of the output response of a system when the input is wide sense stationary Random Variables and Stochastic Processes Understanding and modeling time-dependent data is crucial in many fields i.e. science, economics, finance, and signal processing. Unlike independent observations, time series data exhibits temporal dependence, meaning that current observations are often influenced by past events. The primary objective of time series analysis is to identify these underlying patterns, characterize the statistical behavior of the dat",
+      "downloadedAt": "2026-12-12T16:13:50.670Z"
     },
     {
       "id": "ece-adaptive-signal-processing-virtual-lab-i-new__3",
       "name": "Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiener Filter)",
       "url": "https://asp1-iitd.vlabs.ac.in/exp/noisy-observation/",
       "extractedTitle": "Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiener Filter)",
-      "aim": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiener Filter) Imagine you have a noisy signal and you want to recover a cleaner, desired version of it. Wiener filtering is a powerful technique that helps achieve exactly that. Here, optimal means minimizing the Mean-Square Error (MSE) , a common performance criterion in signal processing because it is mathematically tractable and provides effective results. e[n] = d[n] - y[n] This defines the error signal $e[n]$, which is the difference between ",
-      "theory": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiener Filter) Imagine you have a noisy signal and you want to recover a cleaner, desired version of it. Wiener filtering is a powerful technique that helps achieve exactly that. Here, optimal means minimizing the Mean-Square Error (MSE) , a common performance criterion in signal processing because it is mathematically tractable and provides effective results. e[n] = d[n] - y[n] This defines the error signal $e[n]$, which is the difference between the desired signal $d[n]$ (what we want) and the output $y[n]$ (what the filter produces). \\xi = E{e^2[n]} This is the Mean-Square Error (MSE) , denoted by $\\xi$. It represents the expected value (average) of the squared error. Squaring ensures all errors are positive and penalizes larger deviations more heavily. $x[n]$: The input signal or observed signal , which often contains noise or distortions. $d[n]$: The desired signal , the clean version we aim to estimate. While it’s not directly available in real time, its statistical properties are crucial. $h[n]$: The impulse response of the Wiener filter, i.e., the set of coefficients that define how the input is transformed. $y[n]$: The output signal of the filter, which serves as the closest possible estimate of $d[n]$. Block Diagram Fig: Block diagram view of the FIR Wiener filter for discrete series. An input signal $x[n]$ is convolved with the Wiener filter $g[n]$ and the result is compared to a reference signal $s[n]$ to obtain the filtering error $e[n]$. In the above figure,",
-      "procedure": [
-        "Input Parameters: Input Signal(s): Specify the type of signal (sine, cosine, amplitude modulated (AM) signal, or double sideband suppressed carrier signal) from the dropdown options, and enter the frequency values of the signal(s).",
-        "Sampling Frequency (in Hz): Enter the sampling frequency in the input field.",
-        "Filter Order: Enter the order of the Wiener filter.",
-        "SNR (in dB): Enter the desired Signal-to-Noise Ratio (SNR) in decibels (dB).",
-        "1. Generate Reference Signal: Click the “Generate Reference Signal” button to generate the reference signal.",
-        "2. Generate Noisy Input Signal: Click the “Generate Noisy Input Signal” button to add Additive White Gaussian Noise (AWGN) to the reference signal and generate the noisy signal.",
-        "3. Display Power Spectral Density (PSD) of the Noisy Signal: Click the “Show PSD for Noisy Signal” button to visualize the PSD of the noisy signal.",
-        "4. Compute Wiener Filter Coefficients: Click the “Compute Filter Coefficients” button to compute and visualize the Wiener filter coefficients, which minimize the error between the estimated signal and the reference signal.",
-        "5. Generate the Estimated Signal: Click the “Generate Estimated Signal” button to visualize the estimated signal produced by the Wiener filter.",
-        "6. Generate the Residual Signal: Click the “Generate Residual Signal” button to display the difference between the reference and the estimated signal.",
-        "7. Compare the Reference Signal and the Estimated Signal: Click the “Compare” button to visualize the comparison between the reference signal and the estimated signal.",
-        "8. Display Power Spectral Density (PSD) of the Estimated Signal: Click the “Show PSD for Estimated Signal” button to visualize the PSD of the estimated signal."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://asp1-iitd.vlabs.ac.in/exp/noisy-observation/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I Estimate the signal from its noisy observation using a linear filter designed by minimizing the mean square error (Wiener Filter) Imagine you have a noisy signal and you want to recover a cleaner, desired version of it. Wiener filtering is a powerful technique that helps achieve exactly that. Here, optimal means minimizing the Mean-Square Error (MSE) , a common performance criterion in signal processing because it is mathematically tractable and provides effective results. e[n] = d[n] - y[n] This defines the error signal $e[n]$, which is the difference between ",
-      "downloadedAt": "2026-12-12T07:56:33.677Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:13:49.613Z"
     },
     {
       "id": "ece-adaptive-signal-processing-virtual-lab-i-new__4",
@@ -85,27 +59,17 @@
       "extractedTitle": "Spectral Estimation Techniques",
       "aim": "",
       "theory": "",
-      "procedure": [
-        "1. Windowed Periodogram: Click to open a new window to perform periodogram analysis on the input signal.",
-        "2. Correlogram: Click to open a new window to perform correlogram-based PSD estimation.",
-        "3. Bartlett's Method: Click to open a new window to perform Bartlett’s PSD estimation.",
-        "4. Blackman-Tukey Method: Click to open a new window to perform Blackman-Tukey PSD estimation.",
-        "5. Welch's Method: Click to open a new window to perform Welch’s PSD estimation.",
-        "Input Parameters: Input Signal(s): Enter the signal frequency (Hz), sampling frequency (Hz), and the signal length. For rectangular or triangular pulse signals, also specify the pulse width in seconds.",
-        "Window Type: Select a window type (e.g., Rectangular, Hann, Hamming) from the dropdown menu, and provide the window size.",
-        "SNR (in dB): Enter the desired Signal-to-Noise Ratio (SNR) in decibels (dB).",
-        "2. Display the PSD Plot: Click the “Simulate” button to view the power spectral density (PSD) plot of the noisy input signal."
-      ],
+      "procedure": [],
       "simulationUrl": "https://asp1-iitd.vlabs.ac.in/exp/spectral-estimates/simulation/index.html",
       "summary": "",
-      "downloadedAt": "2026-12-12T07:56:33.398Z"
+      "downloadedAt": "2026-12-12T16:13:49.290Z"
     },
     {
       "id": "ece-adaptive-signal-processing-virtual-lab-i-new__5",
       "name": "For a broadband, narrowband AR process and sum of sinusoids, evaluate spectral estimates by evaluating various parameters using appropriate method",
       "url": "https://asp1-iitd.vlabs.ac.in/exp/arma-process/",
-      "extractedTitle": "For a broadband, narrowband AR process and sum of sinusoids, evaluate spectral estimates by evaluating various parameters using appropriate method",
-      "aim": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I For a broadband, narrowband AR process and sum of sinusoids evaluate spectral estimates by evaluating various parameters using appropriate method such as yule walker Yule–Walker Estimation (Kay / Proakis Convention) As per standard signal processing literature (e.g., Kay, Proakis), many signals can be modeled as autoregressive (AR) process i.e. a linear combination of past samples plus white noise. The spectrum of these AR modelled signal can be estimated using a parametric spectral estimation approach, where the power spectral density (PSD) can be directly eva",
+      "extractedTitle": "For a broadband, narrowband AR process and sum of sinusoids evaluate spectral estimates by evaluating various parameters",
+      "aim": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I For a broadband, narrowband AR process and sum of sinusoids evaluate spectral estimates by evaluating various parameters using appropriate method such as yule walker To evaluate and compare the spectral estimates of broadband and narrowband AR processes, as well as the sum of sinusoids, by analyzing the effects of various parameters using appropriate methods such as the Yule-Walker approach.",
       "theory": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I For a broadband, narrowband AR process and sum of sinusoids evaluate spectral estimates by evaluating various parameters using appropriate method such as yule walker Yule–Walker Estimation (Kay / Proakis Convention) As per standard signal processing literature (e.g., Kay, Proakis), many signals can be modeled as autoregressive (AR) process i.e. a linear combination of past samples plus white noise. The spectrum of these AR modelled signal can be estimated using a parametric spectral estimation approach, where the power spectral density (PSD) can be directly evaluated using the AR model parameters which describes the signal. This is a parametric spectral estimation approach, where the power spectral density (PSD) is derived from the model parameters. We assume that $x[n]$ is a zero-mean, wide-sense stationary (WSS) random process generated by passing white noise $e[n]$ through an all-pole system. An all-pole system is a system whose transfer function has only poles (no finite zeros), meaning its behavior is entirely determined by the denominator polynomial. In an AR model, white noise is passed through this all-pole filter, and the AR coefficients define the pole locations. These poles shape the frequency response and thus determine the power spectral density of the signal. Autoregressive (AR) Model The AR model of order $p$ is written as: x[n] = \\sum_{k=1}^{p} \\phi_k x[n-k] + e[n] $\\phi_k$ = AR coefficients $e[n]$ = white noise with $E[e[n]] = 0$ and variance $\\sigma_e^2$ $p$ = model order Autocorrelation Function The autocorrelation function is defined as: R[k] = E[x[n] x^*[n-k]] For",
       "procedure": [
         "1. Windowed Periodogram: Click to open a new window to perform periodogram analysis on the input signal.",
@@ -118,9 +82,9 @@
         "SNR (in dB): Enter the desired Signal-to-Noise Ratio (SNR) in decibels (dB).",
         "2. Display the PSD Plot: Click the “Simulate” button to view the power spectral density (PSD) plot of the noisy input signal."
       ],
-      "simulationUrl": "https://asp1-iitd.vlabs.ac.in/exp/arma-process/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I For a broadband, narrowband AR process and sum of sinusoids evaluate spectral estimates by evaluating various parameters using appropriate method such as yule walker Yule–Walker Estimation (Kay / Proakis Convention) As per standard signal processing literature (e.g., Kay, Proakis), many signals can be modeled as autoregressive (AR) process i.e. a linear combination of past samples plus white noise. The spectrum of these AR modelled signal can be estimated using a parametric spectral estimation approach, where the power spectral density (PSD) can be directly eva",
-      "downloadedAt": "2026-12-12T07:56:31.537Z"
+      "simulationUrl": "https://asp1-iitd.vlabs.ac.in/",
+      "summary": "Electronics and Communication Engineering Adaptive Signal Processing Virtual Lab I For a broadband, narrowband AR process and sum of sinusoids evaluate spectral estimates by evaluating various parameters using appropriate method such as yule walker To evaluate and compare the spectral estimates of broadband and narrowband AR processes, as well as the sum of sinusoids, by analyzing the effects of various parameters using appropriate methods such as the Yule-Walker approach.",
+      "downloadedAt": "2026-12-12T16:13:43.949Z"
     }
   ]
 }

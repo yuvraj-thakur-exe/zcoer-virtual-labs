@@ -8,7 +8,7 @@
       "name": "Bio signal import and channel analysis",
       "url": "https://bpa-au.vlabs.ac.in/exp/channel-analysis/",
       "extractedTitle": "Bio signal import and channel analysis",
-      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Bio signal import and channel analysis • To understand basis of neural biosignal activities and their pre-processing methodologies. • To understand various brain rhythms in EEG signals. • To understand about the channel positions of EEG electrode. • To explore open-source and browser-based EEG data analysis platform to validate EEG data that provides fast EEG data analysis and visualization of raw EEG data.",
+      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Bio signal import and channel analysis Introduction Bio signals or bioelectric signals are any signals that transduced from a biological or medical sources at molecular level, cell level, systemic or organ level. It consist of both electrical and non-electrical biosignals.The signals from clinical and research laboratory resources include electrocardiogram (ECG), or electrical activity from the heart; speech signals; the electroencephalogram (EEG), or electrical activity from the brain; evoked potentials (Eps), i.e., auditory, visual, somatosensory, etc.), or elect",
       "theory": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Bio signal import and channel analysis Introduction Bio signals or bioelectric signals are any signals that transduced from a biological or medical sources at molecular level, cell level, systemic or organ level. It consist of both electrical and non-electrical biosignals.The signals from clinical and research laboratory resources include electrocardiogram (ECG), or electrical activity from the heart; speech signals; the electroencephalogram (EEG), or electrical activity from the brain; evoked potentials (Eps), i.e., auditory, visual, somatosensory, etc.), or electrical responses of the brain to specific peripheral stimulation; the electroneurogram, or field potentials from local regions in the brain; action potential signals from individual neurons or heart cells; the electromyogram (EMG), or electrical activity from the muscle; the electroretinogram (ERG) from the eye; electrooculogram (EOG) or electrical activity from the eye movement etc. Neuroimaging studies of these physiological signals have been employed for monitoring and estimating various physiological and pathological states for diagnosis of various clinical conditions and evaluating its therapy. Brain research studies helps the neuroscientist to acquire these bio signals by data acquisition, processing, decoding and further modelling of specific biological systems. Among various bioelectrical signals, analysis of EEG signals have been widely employed by the neurologists to monitor electrical activity of brain or evoked potentials that aid in brain function research ,due to its higher temporal resolution and the device low cost and",
       "procedure": [
         "• The user can upload the recorded raw EEG data as a ﬁle in European Data Format (EDF) to the web -based platform.",
@@ -19,15 +19,15 @@
         "• User can select time-frame and the number of channels to plot."
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/channel-analysis/simulation/index.html",
-      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Bio signal import and channel analysis • To understand basis of neural biosignal activities and their pre-processing methodologies. • To understand various brain rhythms in EEG signals. • To understand about the channel positions of EEG electrode. • To explore open-source and browser-based EEG data analysis platform to validate EEG data that provides fast EEG data analysis and visualization of raw EEG data.",
-      "downloadedAt": "2026-12-12T07:57:13.274Z"
+      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Bio signal import and channel analysis Introduction Bio signals or bioelectric signals are any signals that transduced from a biological or medical sources at molecular level, cell level, systemic or organ level. It consist of both electrical and non-electrical biosignals.The signals from clinical and research laboratory resources include electrocardiogram (ECG), or electrical activity from the heart; speech signals; the electroencephalogram (EEG), or electrical activity from the brain; evoked potentials (Eps), i.e., auditory, visual, somatosensory, etc.), or elect",
+      "downloadedAt": "2026-12-12T16:16:09.255Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__2",
       "name": "Time Frequency Analysis of Bio signals",
       "url": "https://bpa-au.vlabs.ac.in/exp/analysis-biosignals/",
       "extractedTitle": "Time Frequency Analysis of Bio signals",
-      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Time Frequency Analysis of Bio signals • To understand the time domain and frequency domain features of EEG signals. • To understand various methods of Signal extraction by Time frequency Analysis. • To visualize the distribution of power into frequency components spectrum of the provided data.",
+      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Time Frequency Analysis of Bio signals Introduction Electroencephalography is non-invasive tool used to monitor brain activities that measures the electrical activity generated by translating chemical variation in brain into voltage. EEG signals are measured with multi-electrode placed at properly localized (10-20 international system) part of the brain with either intracranial or Scalp EEG method. Electroencephalograph analysis has become very important to diagnose many neurological disorders like schizophrenia, epilepsy, Parkinson’s diseases etc. It identifies se",
       "theory": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Time Frequency Analysis of Bio signals Introduction Electroencephalography is non-invasive tool used to monitor brain activities that measures the electrical activity generated by translating chemical variation in brain into voltage. EEG signals are measured with multi-electrode placed at properly localized (10-20 international system) part of the brain with either intracranial or Scalp EEG method. Electroencephalograph analysis has become very important to diagnose many neurological disorders like schizophrenia, epilepsy, Parkinson’s diseases etc. It identifies sensory and cognitive deficits in individuals with diseased conditions. One of the most important aspect in EEG signals processing is to the use time frequency analysis for possible diagnosis. Advanced methods of spectral analysis can extract new information encompassed in EEG signals by means of specific parameters. The EEG analysis plays very important role in feature extraction of EEG signal for detecting and predicting various brain diseases. Basic Analysis of EEG Signals EEG signals are non-stationary in nature and are time domain signals. These bio signals provide information related to brain in frequency domain with imaging tools to visualize topographies. Modeling and localization of EEG signals were important to obtain the correct information about the signals after capturing through EEG electrodes. Mostly the time frequency analysis of EEG signal is performed using Wavelet transforms to visualize the signals correctly. Time Domain and Frequency Domain features of EEG signals: The time domain features of EEG signals were used",
       "procedure": [
         "User can upload the recorded EEG data as a ﬁle in European Data Format (EDF).",
@@ -38,15 +38,15 @@
         "User have to correlate PSD values to different activities in the bio signal at different time bins applying theoretical background to an experimental output."
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/analysis-biosignals/simulation/index.html",
-      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Time Frequency Analysis of Bio signals • To understand the time domain and frequency domain features of EEG signals. • To understand various methods of Signal extraction by Time frequency Analysis. • To visualize the distribution of power into frequency components spectrum of the provided data.",
-      "downloadedAt": "2026-12-12T07:57:12.805Z"
+      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Time Frequency Analysis of Bio signals Introduction Electroencephalography is non-invasive tool used to monitor brain activities that measures the electrical activity generated by translating chemical variation in brain into voltage. EEG signals are measured with multi-electrode placed at properly localized (10-20 international system) part of the brain with either intracranial or Scalp EEG method. Electroencephalograph analysis has become very important to diagnose many neurological disorders like schizophrenia, epilepsy, Parkinson’s diseases etc. It identifies se",
+      "downloadedAt": "2026-12-12T16:16:10.661Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__3",
       "name": "Point processes and models",
       "url": "https://bpa-au.vlabs.ac.in/exp/point-processes/",
       "extractedTitle": "Point processes and models",
-      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Point processes and models To learn about how point process models like AdEx precisely reproduce different spiking behaviors, similar to the biological neurons. To learn multiple firing patterns of large spiking neuron networks depending on the choice of parameter values",
+      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Point processes and models Introduction The central nervous system is made up of two basic types of cells: neurons and glia. Neurons are the fundamental units of the brain and nervous system, the cells responsible for receiving sensory input from the external world, for sending motor commands to our muscles, and for transforming and relaying the electrical signals at every step in between. Neurons are information messengers. They use electrical impulses and chemical signals to transmit information between different areas of the brain, and between the brain and the ",
       "theory": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Point processes and models Introduction The central nervous system is made up of two basic types of cells: neurons and glia. Neurons are the fundamental units of the brain and nervous system, the cells responsible for receiving sensory input from the external world, for sending motor commands to our muscles, and for transforming and relaying the electrical signals at every step in between. Neurons are information messengers. They use electrical impulses and chemical signals to transmit information between different areas of the brain, and between the brain and the rest of the nervous system. Everything we think and feel and do would be impossible without the work of neurons and their support cells, the glial cells called astrocytes and oligodendrocytes Neurons have three basic parts: a cell body and two extensions called an axon and a dendrite. Within the cell body is a nucleus which controls the cell’s activities and contains the cell’s genetic material. The axon looks like a long tail and transmits messages from the cell. Dendrites look like the branches of a tree and receive messages for the cell. Neurons communicate with each other by sending chemicals, called neurotransmitters, across a tiny space, called a synapse, between the axons and dendrites of adjacent neurons (Fig1) Fig 1: Structure of Neuron Spiking of Neurons Neurons in the brain, communicate with each other using stereotyped electric pulses, called spikes. TAction potentials in neurons are also known as \"nerve impulses\" or \"spikes\", and the temporal sequence of action potentials generated by a neuron is called its \"spike",
       "procedure": [
         "• The Graphical user interface provides parameters of point process models that user can able to adjust.",
@@ -54,15 +54,15 @@
         "• Changing different parameters helps the user to understand the parameters influencing spiking patterns of the model."
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/point-processes/simulation/index.html",
-      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Point processes and models To learn about how point process models like AdEx precisely reproduce different spiking behaviors, similar to the biological neurons. To learn multiple firing patterns of large spiking neuron networks depending on the choice of parameter values",
-      "downloadedAt": "2026-12-12T07:57:13.555Z"
+      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Point processes and models Introduction The central nervous system is made up of two basic types of cells: neurons and glia. Neurons are the fundamental units of the brain and nervous system, the cells responsible for receiving sensory input from the external world, for sending motor commands to our muscles, and for transforming and relaying the electrical signals at every step in between. Neurons are information messengers. They use electrical impulses and chemical signals to transmit information between different areas of the brain, and between the brain and the ",
+      "downloadedAt": "2026-12-12T16:16:11.078Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__4",
       "name": "Analysis of biosignal activity and artifacts",
       "url": "https://bpa-au.vlabs.ac.in/exp/biosignal-activity-artifacts/",
-      "extractedTitle": "Analysis of Biosignals activity and artifacts",
-      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Analysis of Biosignals activity and artifacts • To understand basic concepts of bio signal analysis and to explore characteristics of biosignals in time and frequency domain. • To understand different forms of artifacts; internal artifacts (eye blinks, muscle movements) and external artifacts (environmental noises) in biological signals and learn steps in signal processing techniques for noise removal in EEG signals • To detect the specific events such as motor execution, motor planning etc. in biosignals using signal processing techniques.",
+      "extractedTitle": "Analysis of biosignal activity and artifacts",
+      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Analysis of Biosignals activity and artifacts Introduction Biosignals are biomedical signals that originate from living organisms which provides the information about the biological and physiological structures and their dynamics. It allows the communication between biosystems and the primary source of information on their behavior. It also known as bioelectric signals that originate from neural or muscular activity. These bioelectric signals were differ in their amplitude (microvolt to millivolt) and in their frequency. Some of the bioelectric signals are: • The h",
       "theory": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Analysis of Biosignals activity and artifacts Introduction Biosignals are biomedical signals that originate from living organisms which provides the information about the biological and physiological structures and their dynamics. It allows the communication between biosystems and the primary source of information on their behavior. It also known as bioelectric signals that originate from neural or muscular activity. These bioelectric signals were differ in their amplitude (microvolt to millivolt) and in their frequency. Some of the bioelectric signals are: • The heart which generates electrocardiogram (ECG) • The brain which produces electroencephalogram (EEG) • The activity of the muscles that produces electromyogram (EMG) • The movement of the eyes generates electrooculogram (EOG) • The retina produces electroretinogram (ERG) These biosignals were exist as time functions and are describable in terms of their amplitudes, frequencies and phases. These complex biosignals are generally controlled by the nervous system which is responsible for the transfer, sending and reception of generated micro- information or less from different body parts to the brain for processing. Studies also reported about bio signal, ie EP/RP (evoked-potential/event-related potential) electrical signals as responses of the brain to external (e.g., visual, auditory) stimuli. The range in frequency is from 1 Hz to 3 kHz and signals have an amplitude from 0.1 μV to 20 μV. Electroencephalogram (EEG) Signals EEG signals are produced by the electrical activity of the brain cells. When a neuron fires, an action potential is",
       "procedure": [
         "User can upload the raw EEG data in the platform.",
@@ -72,8 +72,8 @@
         "As result, user can identify specific tasks in the EEG data in a specific time period."
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/biosignal-activity-artifacts/simulation/index.html",
-      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Analysis of Biosignals activity and artifacts • To understand basic concepts of bio signal analysis and to explore characteristics of biosignals in time and frequency domain. • To understand different forms of artifacts; internal artifacts (eye blinks, muscle movements) and external artifacts (environmental noises) in biological signals and learn steps in signal processing techniques for noise removal in EEG signals • To detect the specific events such as motor execution, motor planning etc. in biosignals using signal processing techniques.",
-      "downloadedAt": "2026-12-12T07:57:12.826Z"
+      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Analysis of Biosignals activity and artifacts Introduction Biosignals are biomedical signals that originate from living organisms which provides the information about the biological and physiological structures and their dynamics. It allows the communication between biosystems and the primary source of information on their behavior. It also known as bioelectric signals that originate from neural or muscular activity. These bioelectric signals were differ in their amplitude (microvolt to millivolt) and in their frequency. Some of the bioelectric signals are: • The h",
+      "downloadedAt": "2026-12-12T16:16:10.871Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__5",
@@ -90,7 +90,7 @@
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/artifacts-biosignals/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Filtering and removal of artifacts in Biosignals To understand and analyze common artifacts present in an EEG dataset. To understand various filtering methods for artifact removal from biosignals.",
-      "downloadedAt": "2026-12-12T07:57:12.826Z"
+      "downloadedAt": "2026-12-12T16:16:08.716Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__6",
@@ -107,7 +107,7 @@
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/power-spectrum-calculations/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Power spectrum calculations using different windows • To understand and analyze the distribution of frequency in the EEG data at different time bins. • To understand the signal processing algorithm-Fast Fourier Transform (FFT). • To understand and analyze the average band power (alpha, beta, theta, gamma) of a given frequency band to the overall power of the signal.",
-      "downloadedAt": "2026-12-12T07:57:13.050Z"
+      "downloadedAt": "2026-12-12T16:16:09.612Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__7",
@@ -123,9 +123,9 @@
         "• User can visualize power spectrum distribution of brain rhythms on a millisecond time scale.",
         "• User can identify the variation of spectral density in different lobes of brain at different time bins and can infer the neural oscillatory variations with respect to cognitive tasks."
       ],
-      "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/study-psds/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Study the changes in the PSDs by varying window width • To understand varying power spectrum distribution of brain rhythms (delta, theta, alpha, beta and gamma) in different brain lobes in a shorter time segment window. • To understand event-related EEG epochs in specific cognitive tasks and to characterize magnitude and phase information of EEG signals on a millisecond time scale. • To compute and visualize event-related changes in sensory, cognitive or motor actions depending on time-frequency representations of spectral density.",
-      "downloadedAt": "2026-12-12T07:57:12.859Z"
+      "downloadedAt": "2026-12-12T16:16:10.213Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__8",
@@ -143,14 +143,14 @@
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/eeg/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Temporal structure in EEG • To understand the spatio-temporal changes of an event related EEG data. • Visualize event-related potential (ERP) evoked by cognitive performance such as sensory, cognitive or motor tasks. • Understand temporal characteristics of single-trial EEG data in a short time window. • Characterize temporal amplitudes in EEG wave components such as N200, P300 in response to cognitive performances.",
-      "downloadedAt": "2026-12-12T07:57:12.914Z"
+      "downloadedAt": "2026-12-12T16:16:09.819Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__9",
       "name": "Motor unit firing pattern",
       "url": "https://bpa-au.vlabs.ac.in/exp/firing-pattern/",
       "extractedTitle": "Motor unit firing pattern",
-      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Motor unit firing pattern • To understand about Motor Neurons (MNs) and Motor units. • To learn about Motor control and its neurophysiology. • To generate motor unit firing patterns using AdeX model.",
+      "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Motor unit firing pattern Motor neurons (MNs) or motoneuron or efferent neuron are neuronal cells located in the central nervous system (CNS) controlling motor planning, execution and movement. The cell body of motoneurons located in the motor cortex, brainstem or the spinal cord, and the axons projects to the spinal cord or outside of the spinal cord to directly or indirectly control effector organs such as muscles and glands. The expanded axon tips to the muscle fiber membrane form a neuromuscular junction. The skeletal muscle fibres were stimulated by the chemic",
       "theory": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Motor unit firing pattern Motor neurons (MNs) or motoneuron or efferent neuron are neuronal cells located in the central nervous system (CNS) controlling motor planning, execution and movement. The cell body of motoneurons located in the motor cortex, brainstem or the spinal cord, and the axons projects to the spinal cord or outside of the spinal cord to directly or indirectly control effector organs such as muscles and glands. The expanded axon tips to the muscle fiber membrane form a neuromuscular junction. The skeletal muscle fibres were stimulated by the chemicals released from a somatic motor neuron. There are two main types of motor Neurons, a) Upper Motor Neurons : Located in the pre-motor and primary motor region of the cerebral cortex ie in the precentral gyrus. Also known as the “motor strip.” The upper MNs make glutamatergic connections with lower MNs located in the CNS. The type of cells present in the premotor cortex is Beta cells. b) Lower Motor Neurons : Located in specific nuclei in the brainstem as well as in the ventral horn of the spinal cord. Characteristic feature of lower MNs is their axonal extension and connection outside of the CNS. Lower MNs are cholinergic and receive inputs from upper MNs, sensory neurons (SNs) as well as from interneurons (INs). Types of lower motor neurons are alpha motor neurons, beta motor neurons, and gamma motor neurons. Lower MNs are classified into three groups according to the type of target they innervate: (i) branchial, (ii) visceral, and (iii) somatic MNs. Also Spinal motor neurons (SpMNs ) were located in the ventral horn of the spinal",
       "procedure": [
         "• User can upload a motor related raw EEG data (Motor planning, execution and imaginary) to the GUI platform.",
@@ -159,8 +159,8 @@
         "• Changing different parameters helps the user to understand the parameters influencing motor unit firing patterns."
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/firing-pattern/simulation/index.html",
-      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Motor unit firing pattern • To understand about Motor Neurons (MNs) and Motor units. • To learn about Motor control and its neurophysiology. • To generate motor unit firing patterns using AdeX model.",
-      "downloadedAt": "2026-12-12T07:57:12.897Z"
+      "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Motor unit firing pattern Motor neurons (MNs) or motoneuron or efferent neuron are neuronal cells located in the central nervous system (CNS) controlling motor planning, execution and movement. The cell body of motoneurons located in the motor cortex, brainstem or the spinal cord, and the axons projects to the spinal cord or outside of the spinal cord to directly or indirectly control effector organs such as muscles and glands. The expanded axon tips to the muscle fiber membrane form a neuromuscular junction. The skeletal muscle fibres were stimulated by the chemic",
+      "downloadedAt": "2026-12-12T16:16:11.726Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__10",
@@ -169,16 +169,10 @@
       "extractedTitle": "Modeling network activity as in biological circuits",
       "aim": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Modeling network activity as in biological circuits • To understand about biological neural networks and Artificial neural network algorithms. • To learn computational modeling of organized activity of neuron and reconstruction of network activity. • To understand how brain circuits works during signal propagation and information processing in a central neuronal network • Modeling Biological neural circuits using Adaptive exponential integrate-and-fire neuron model (AdEx).",
       "theory": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Modeling network activity as in biological circuits Neurons or nerve cells are the fundamental units of the brain and nervous system. These specialized cells were designed to transmit information to other nerve cells, muscle, or gland cells. It receives sensory input from the external world and sending motor commands to our muscles, and also transforming the electrical signals for specific tasks and cognitive functions. Neurons were interconnected as wires that provide input signals to the neurons by dendrites and sometimes depending on the incoming signals, the neuron may fire and send a signal out for the other neurons to receive by axons. Each axon may be connected to one or more dendrites at intersections that are called synapses. The interconnected biological neuron system results action from simple to extremely complex mechanisms and it forms biological neural networks. The behavior of the system is determined by the ways in which the neurons are wired together. Each neuron reacts to the incoming signals in a specific way that can also adapt over time. This adaptation is known to be the key to functions such as memory and learning. Neural Networks (NN) or Artificial neural network (ANN) A neural network or artificial Neural networks or simulated neural network (SNN) consists of a large number of simple units, neurons, that receive and transmit signals to each other. The neurons are very simple processors of information, consisting of a cell body and wires that connect the neurons to each other. Neural Networks are the most well-regarded and widely used machine learning techniques.",
-      "procedure": [
-        "User can able to select the neuron model using different parameters provided in the GUI.",
-        "After selecting the model, Connect the neuron models with designated synaptic function.",
-        "Reconstruct the neural networks with constitutive elements and explore the role of single neurons in the network.",
-        "Generate Biological neural firing patterns using Adex algorithms. a) The modelling of biological circuits helps the user how the different parameter influences signal propagation and information processing in a specific time period.",
-        "The modelling helps to understand the abstract representations of neuronal properties and connectivity patterns and map complex input–output signaling using minimal networks of neuronal units."
-      ],
+      "procedure": [],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/biological-circuits/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Modeling network activity as in biological circuits • To understand about biological neural networks and Artificial neural network algorithms. • To learn computational modeling of organized activity of neuron and reconstruction of network activity. • To understand how brain circuits works during signal propagation and information processing in a central neuronal network • Modeling Biological neural circuits using Adaptive exponential integrate-and-fire neuron model (AdEx).",
-      "downloadedAt": "2026-12-12T07:57:12.896Z"
+      "downloadedAt": "2026-12-12T16:16:10.021Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__11",
@@ -195,7 +189,7 @@
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/network-connectivity/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Modeling synaptic network connectivity • To understand and learn about Synaptic communications and dynamics. • To understand how a single neuron can be scaled to replicate a network activity using different synaptic connections. • To understand about the single-compartmental model AdEx model to replicate synaptic network connections using different parameters.",
-      "downloadedAt": "2026-12-12T07:57:13.007Z"
+      "downloadedAt": "2026-12-12T16:16:08.717Z"
     },
     {
       "id": "bio-biosignal-processing-and-analysis-lab__12",
@@ -213,7 +207,7 @@
       ],
       "simulationUrl": "https://bpa-au.vlabs.ac.in/exp/population-response/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Biosignal Processing and Analysis Lab Reconstructing Averaged Population Response • To understand neural population and its activity structure. • Remapping average neural population response to an external stimulus. • Mathematical modeling of neural population response by AdeX MODEL. • Reconstructing the local field potential (LFP) by computational modeling",
-      "downloadedAt": "2026-12-12T07:57:13.006Z"
+      "downloadedAt": "2026-12-12T16:16:08.687Z"
     }
   ]
 }

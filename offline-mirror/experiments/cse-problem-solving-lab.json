@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/numerical-representation/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Numerical Representation To investigate how numbers and combinations are represented and indexed in binary and lexicographical order using computer programming techniques.",
-      "downloadedAt": "2026-12-12T07:56:41.393Z"
+      "downloadedAt": "2026-12-12T16:14:58.115Z"
     },
     {
       "id": "cse-problem-solving-lab__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/beauty-of-numbers/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Beauty of Numbers To explore and appreciate the mathematical properties and patterns of numbers through computational problem solving, focusing on perfect numbers, continued fractions, and other elegant number-theoretic concepts using programming techniques.",
-      "downloadedAt": "2026-12-12T07:56:40.907Z"
+      "downloadedAt": "2026-12-12T16:14:58.368Z"
     },
     {
       "id": "cse-problem-solving-lab__3",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/more-on-numbers/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab More on Numbers To explore and understand advanced properties and patterns of numbers through computational problem solving, focusing on divisibility, digital roots, circular numbers, and other intriguing number-theoretic concepts using programming techniques.",
-      "downloadedAt": "2026-12-12T07:56:41.153Z"
+      "downloadedAt": "2026-12-12T16:14:58.548Z"
     },
     {
       "id": "cse-problem-solving-lab__4",
@@ -93,7 +93,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/factorials/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab To explore and understand the mathematical properties, computational challenges, and applications of factorials through problem solving and programming, focusing on efficient algorithms and real-world contexts.",
-      "downloadedAt": "2026-12-12T07:56:41.190Z"
+      "downloadedAt": "2026-12-12T16:14:58.375Z"
     },
     {
       "id": "cse-problem-solving-lab__5",
@@ -116,7 +116,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/string-operations/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab String Operations To explore and understand the properties, algorithms, and problem-solving techniques related to strings, focusing on palindromes, subsequences, and other fundamental string operations using programming.",
-      "downloadedAt": "2026-12-12T07:56:41.005Z"
+      "downloadedAt": "2026-12-12T16:14:58.107Z"
     },
     {
       "id": "cse-problem-solving-lab__6",
@@ -139,7 +139,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/recursion/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab To understand and apply the principles of recursion to solve computational problems, analyze recursive processes, and appreciate the power and elegance of recursive thinking in computer programming.",
-      "downloadedAt": "2026-12-12T07:56:41.276Z"
+      "downloadedAt": "2026-12-12T16:14:58.105Z"
     },
     {
       "id": "cse-problem-solving-lab__7",
@@ -162,7 +162,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/advanced-arithmatic/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Advanced Arithmetic To understand and apply advanced arithmetic techniques for solving computational problems, focusing on large number operations and efficient algorithms for arithmetic tasks in computer programming.",
-      "downloadedAt": "2026-12-12T07:56:42.525Z"
+      "downloadedAt": "2026-12-12T16:14:58.172Z"
     },
     {
       "id": "cse-problem-solving-lab__8",
@@ -186,7 +186,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/searching-and-sorting/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Searching and Sorting To explore and understand the fundamental concepts of searching and sorting in computer science through problem solving, algorithm design, and programming, emphasizing their importance in efficient data processing and real-world applications.",
-      "downloadedAt": "2026-12-12T07:56:41.293Z"
+      "downloadedAt": "2026-12-12T16:14:57.910Z"
     },
     {
       "id": "cse-problem-solving-lab__9",
@@ -209,7 +209,7 @@
       ],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/permutation/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab Permutations To explore and understand the mathematical principles and computational techniques of permutations and combinations through problem solving, algorithm design, and programming, with a focus on their applications in balancing and arrangement problems.",
-      "downloadedAt": "2026-12-12T07:56:41.361Z"
+      "downloadedAt": "2026-12-12T16:14:58.481Z"
     },
     {
       "id": "cse-problem-solving-lab__10",
@@ -218,21 +218,10 @@
       "extractedTitle": "Sequences",
       "aim": "Computer Science and Engineering Problem Solving Lab To explore and understand the mathematical properties and computational techniques of sequences through problem solving, algorithm design, and programming, focusing on increasing and decreasing subsequences and their applications.",
       "theory": "Computer Science and Engineering Problem Solving Lab Sequences are ordered lists of numbers that follow a specific pattern or rule. They are fundamental in mathematics and computer science, appearing in topics such as number theory, data analysis, and algorithm design. What is a Sequence? A sequence is an ordered list of numbers, such as 1, 2, 3, 4, 5 or 2, 4, 8, 16. Sequences can be increasing, decreasing, or follow more complex patterns. Understanding sequences helps us analyze trends, predict future values, and solve a variety of computational problems. Visualizing Sequences The image below shows a sequence and how its increasing subsequences can be built step by step. Each line represents the current state of the longest increasing subsequence as new numbers are added. This visualization helps you see how dynamic programming builds up the solution: Figure: Building the longest increasing subsequence step by step. In this experiment, you will learn to solve two core problems related to sequences: 1. Longest Continuous Decreasing Subsequence Task: Given a list of numbers, find the length of the longest contiguous subsequence where each number is smaller than the previous one. How to Solve: Initialize two variables: maxLen (to store the maximum length found) and currLen (to store the current length of the decreasing subsequence). Set both to 1. Iterate through the list from the second element: If the current number is less than the previous number, increment currLen . Otherwise, reset currLen to 1 (since the sequence broke). After each step, update maxLen if currLen is greater. Result: After scanning the list, maxLen holds the answer. For the sequence [5, 4, 3, 2, 6, 4,",
-      "procedure": [
-        "Read the Problem Statement: Carefully read the description and requirements for each problem.",
-        "Fill in the Blanks: For each problem, you will be shown a partially completed C/C++ code with several blanks.",
-        "Enter the correct code for each blank based on your understanding of the problem.",
-        "Use Hints if Needed: If you are stuck, use the 'Hint' dropdown to get step-by-step guidance for each blank.",
-        "Compile and Run: Click the 'Compile' button to check your answers for the blanks.",
-        "If all blanks are correct, the 'Run' button will be enabled.",
-        "Click 'Run' to see the expected output for the completed code.",
-        "View Results and Feedback: After compiling, you will see feedback for each blank, indicating which are correct and which need revision.",
-        "The runtime output will show what the program would produce for sample inputs.",
-        "Iterate and Improve: Modify your answers as needed and re-compile until all blanks are correct."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ps-iiith.vlabs.ac.in/exp/sequences/simulation/index.html",
       "summary": "Computer Science and Engineering Problem Solving Lab To explore and understand the mathematical properties and computational techniques of sequences through problem solving, algorithm design, and programming, focusing on increasing and decreasing subsequences and their applications.",
-      "downloadedAt": "2026-12-12T07:56:40.823Z"
+      "downloadedAt": "2026-12-12T16:14:59.904Z"
     }
   ]
 }

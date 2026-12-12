@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/rectangular-concrete-beam/simulation/index.html",
       "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of Rectangular Reinforced Concrete Beam Design a Singly Reinforced Beam To design singly reinforced beam To estimate the cost of beam",
-      "downloadedAt": "2026-12-12T07:57:00.612Z"
+      "downloadedAt": "2026-12-12T16:15:33.652Z"
     },
     {
       "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__2",
@@ -51,14 +51,14 @@
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/flanged-concrete-beam/simulation/index.html",
       "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of flanged Reinforced concrete beam To design a flanged Reinforced concrete beam To analyse and design a flanged beam",
-      "downloadedAt": "2026-12-12T07:57:00.450Z"
+      "downloadedAt": "2026-12-12T16:15:33.083Z"
     },
     {
       "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__3",
       "name": "Design of Reinforced Concrete Slab",
       "url": "https://drccs-coep.vlabs.ac.in/exp/concrete-slab/",
       "extractedTitle": "Design of Reinforced Concrete Slab",
-      "aim": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of Reinforced Concrete Slab To design a one-way reinforced concrete slab for a given set of loading and design parameters To design a two-way reinforced concrete slab to support a given load under specified conditions To understand the principles of structural design related to one-way slabs To determine the design loads including dead load, live load, and other applicable loads To calculate the bending moments, shear forces, and deflections in the one-way slab To select appropriate reinforcement for the slab based on design criteria To sketch the reinforcement layout and detail the reinforcement specifications To understand the principles and concepts involved in the design of two-way reinforced concrete slabs",
+      "aim": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of Reinforced Concrete Slab One-way Slab: One-way slabs are structural elements commonly used in building construction to support loads primarily in one direction, usually spanning between beams or walls. The design of one-way slabs involves determining the slab thickness, reinforcement layout, and other parameters to ensure the slab can safely carry anticipated loads without exceeding allowable deflections or stresses. The design process typically begins with determining the design loads including dead load, live load, and other applicable loads as per relevant build",
       "theory": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of Reinforced Concrete Slab One-way Slab: One-way slabs are structural elements commonly used in building construction to support loads primarily in one direction, usually spanning between beams or walls. The design of one-way slabs involves determining the slab thickness, reinforcement layout, and other parameters to ensure the slab can safely carry anticipated loads without exceeding allowable deflections or stresses. The design process typically begins with determining the design loads including dead load, live load, and other applicable loads as per relevant building codes and standards. Bending moments and shear forces are then calculated based on the applied loads and slab geometry. These are essential for sizing the slab thickness and selecting appropriate reinforcement. Reinforcement in one-way slabs is primarily provided in the form of reinforcing bars (rebars) placed in the tension zone to resist bending moments. The amount and spacing of reinforcement are determined based on the calculated bending moments and applicable design codes. Shear reinforcement may also be necessary to resist shear forces, especially near supports or openings. After determining the reinforcement layout, it is essential to check the deflection criteria to ensure serviceability requirements are met. The design is then validated through structural analysis, either using software tools like ETABS, SAP2000, or manual calculations following established design procedures. Two-way Slab: A rectangular slab supported on four sides, and experiencing two-way bending where transverse loads span in both directions,",
       "procedure": [
         "Enter the larger(Ly) and smaller(Lx) dimensions of slab in mm.",
@@ -75,8 +75,8 @@
         "Calculate the factored load (Wu)."
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/concrete-slab/simulation/index.html",
-      "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of Reinforced Concrete Slab To design a one-way reinforced concrete slab for a given set of loading and design parameters To design a two-way reinforced concrete slab to support a given load under specified conditions To understand the principles of structural design related to one-way slabs To determine the design loads including dead load, live load, and other applicable loads To calculate the bending moments, shear forces, and deflections in the one-way slab To select appropriate reinforcement for the slab based on design criteria To sketch the reinforcement layout",
-      "downloadedAt": "2026-12-12T07:57:00.420Z"
+      "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of Reinforced Concrete Slab One-way Slab: One-way slabs are structural elements commonly used in building construction to support loads primarily in one direction, usually spanning between beams or walls. The design of one-way slabs involves determining the slab thickness, reinforcement layout, and other parameters to ensure the slab can safely carry anticipated loads without exceeding allowable deflections or stresses. The design process typically begins with determining the design loads including dead load, live load, and other applicable loads as per relevant build",
+      "downloadedAt": "2026-12-12T16:15:34.956Z"
     },
     {
       "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/design-staircase/simulation/index.html",
       "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of Staircases To design a safe, functional, and durable reinforced concrete (RC) staircase for a building, considering user comfort, structural integrity, and code requirements Understand the principles and guidelines governing the design of staircases, including building codes, safety regulations, and architectural considerations Calculate the dimensions of the staircase components, including risers, treads, and landing areas, to ensure comfortable and safe usage for occupants load calculations to verify the stability and load-bearing capacity of the staircase under ",
-      "downloadedAt": "2026-12-12T07:57:00.739Z"
+      "downloadedAt": "2026-12-12T16:15:32.837Z"
     },
     {
       "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__5",
@@ -122,7 +122,7 @@
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/rc-short-column/simulation/index.html",
       "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design a reinforced concrete (RC) short column with axial load To design a safe and efficient reinforced concrete (RC) short column subjected to both axial compression (direct force) and uniaxial bending (bending about one axis). Determine the combined effect of axial load and bending moment on the column's capacity Design the column section and reinforcement to resist the applied loads while ensuring strength and serviceability Satisfy all relevant code requirements for short column design under combined axial and flexural loads",
-      "downloadedAt": "2026-12-12T07:57:00.232Z"
+      "downloadedAt": "2026-12-12T16:15:32.781Z"
     },
     {
       "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__6",
@@ -130,7 +130,7 @@
       "url": "https://drccs-coep.vlabs.ac.in/exp/rc-short-column-bending/",
       "extractedTitle": "Design of RC Short Column with Axial Load and Bending Moment",
       "aim": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of RC Short Column with Axial Load and Bending Moment To design a reinforced concrete (RC) short column subjected to an axial load, ensuring that it can safely resist the applied load while meeting the required strength and serviceability criteria. Understand the principles and theories governing the design of RC short columns, including material properties, load combinations, and design codes Determine the required dimensions of the column cross-section Calculate the amount and arrangement of steel reinforcement needed Ensure the column meets strength and serviceability requirements for the applied axial load",
-      "theory": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of RC Short Column with Axial Load and Bending Moment Short columns are RC columns with a slenderness ratio (ratio of effective length to least lateral dimension) less than a specific code limit (typically around 12). Their behaviour is governed by both axial compression and bending moment due to eccentricity of the applied load or inherent imperfections. Possible strain profiles under ultimate limit state in eccentriccompression. The design considers: Equilibrium : Balancing the applied axial load (Pu) and bending moment (Mu) with the resisting forces and moments developed by the concrete and steel reinforcement. Material Properties : Characteristic compressive strength of concrete (fck) and characteristic yield strength of steel reinforcement (fy). Interaction Diagrams : These are code-provided charts that relate the axial load capacity (Pu) to the bending moment capacity (Mu) of a specific section for various reinforcement ratios. Interaction Curve The ‘interaction curve’ is a complete graphical representation of the design strength of a uniaxially eccentrically loaded column of given proportions. Each point on the curve corresponds to the design strength values of (P uR ) and (M uR ) associated with a specific eccentricity (e) of loading. That is to say, if load P is applied on a short column with an eccentricity e, and if this load is gradually increased till the ultimate limit state (defined by the Code) is reached, and that ultimate load at failure is given by Pu = PuR and the corresponding moment by M u = M uR = P uR e, then the coordinates (M uR , P uR )form a unique point on the",
+      "theory": "",
       "procedure": [
         "Enter the following design parameters: Working Load (P) in KN Eccentricity (e) in mm Size of column (b) and (D) in mm Effective cover (d ’ ) in mm",
         "Select the grade of concrete (f ck ) and grade of steel (f y ) in N/mm 2 .",
@@ -147,7 +147,7 @@
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/rc-short-column-bending/simulation/index.html",
       "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of RC Short Column with Axial Load and Bending Moment To design a reinforced concrete (RC) short column subjected to an axial load, ensuring that it can safely resist the applied load while meeting the required strength and serviceability criteria. Understand the principles and theories governing the design of RC short columns, including material properties, load combinations, and design codes Determine the required dimensions of the column cross-section Calculate the amount and arrangement of steel reinforcement needed Ensure the column meets strength and serviceabil",
-      "downloadedAt": "2026-12-12T07:57:00.307Z"
+      "downloadedAt": "2026-12-12T16:15:34.458Z"
     },
     {
       "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__7",
@@ -172,7 +172,7 @@
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/rc-isolated-footing/simulation/index.html",
       "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of RC Isolated Footing with Axial Load To design a safe and stable reinforced concrete (RC) isolated footing that can adequately support the axial load from a column in a structure. Determine the required size and depth of the footing based on the applied axial load and allowable soil bearing capacity Design the reinforcement for the footing slab to resist bending moments and shear forces induced by the load Ensure the footing meets all relevant code requirements for strength, serviceability, and durability",
-      "downloadedAt": "2026-12-12T07:57:00.809Z"
+      "downloadedAt": "2026-12-12T16:15:32.740Z"
     },
     {
       "id": "civil-design-of-reinforced-cement-concrete-structure-lab-new__8",
@@ -197,7 +197,7 @@
       ],
       "simulationUrl": "https://drccs-coep.vlabs.ac.in/exp/rc-footing-bending-moment/simulation/index.html",
       "summary": "Civil Engineering Design of Reinforced Cement Concrete Structure Lab Design of RC Isolated Footing with Axial Load and Bending Moment To design a safe and stable reinforced concrete (RC) isolated footing that can adequately support the axial load from a column in a structure Determine the required size and depth of the footing based on the applied axial load and allowable soil bearing capacity Design the reinforcement for the footing slab to resist bending moments and shear forces induced by the load Ensure the footing meets all relevant code requirements for strength, serviceability, and durability",
-      "downloadedAt": "2026-12-12T07:57:00.347Z"
+      "downloadedAt": "2026-12-12T16:15:32.714Z"
     }
   ]
 }

@@ -10,16 +10,10 @@
       "extractedTitle": "Discrete and Continuous Type Random Variables",
       "aim": "Probability and Statistics Discrete and Continuous Type Random Variables This experiment aims to investigate the probability distributions of discrete and continuous random variables. Specifically, the focus is on understanding the graphical representation of Probability Mass Functions and Probability Density Functions.",
       "theory": "Probability and Statistics Discrete and Continuous Type Random Variables",
-      "procedure": [
-        "In the simulation step, choose the type of distribution of the random variable, which can be either Discrete or Continuous.",
-        "Set all the parameters according to the selected distribution. For example, for the Poisson distribution, ensure that the lambda parameter is set to a value greater than 0.",
-        "For Probability Mass Function (PMF), set the individual probabilities for each outcome and click 'save'. Click 'show data' to view the complete distribution table. For the Probability Density Function (PDF), set the interval for which the graph of the PDF needs to be visualized.",
-        "Initiate the experiment by clicking the 'Draw' button. This will generate the graphical representation of the selected distribution based on the parameters and entries you've set.",
-        "After clicking 'Draw,' observe the graphical representation of the selected distribution. This graph will illustrate the probabilities associated with different outcomes or events within the distribution."
-      ],
-      "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/discrete-continuous-random/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Probability and Statistics Discrete and Continuous Type Random Variables This experiment aims to investigate the probability distributions of discrete and continuous random variables. Specifically, the focus is on understanding the graphical representation of Probability Mass Functions and Probability Density Functions.",
-      "downloadedAt": "2026-12-12T07:57:30.623Z"
+      "downloadedAt": "2026-12-12T16:17:29.871Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__2",
@@ -28,18 +22,10 @@
       "extractedTitle": "Cumulative Distribution Function",
       "aim": "Probability and Statistics Cumulative Distribution Function This experiment aims to provide a graphical representation of the cumulative distribution function for the corresponding random variable and to calculate the probability of a certain event using the cumulative distribution function.",
       "theory": "Probability and Statistics Cumulative Distribution Function",
-      "procedure": [
-        "To run the experiment, one needs to follow the steps outlined below:",
-        "In the simulation step, you will first need to choose the distribution of the random variable. You can select either a Discrete or Continuous distribution for the distribution plot.",
-        "After selecting the distribution type, proceed to set all the parameters according to the chosen distribution. These parameters define the shape, location, and scale of the distribution.",
-        "Next, set the event whose probability needs to be evaluated. Depending on the experiment, this event could vary. For example, it could be finding the probability of obtaining a certain value or falling within a specific range.",
-        "Once all parameters and the event are set, click the 'Go' button to start the experiment. This will trigger the calculation of the cumulative distribution function based on the selected distribution and parameters.",
-        "After the experiment is initiated, the graphical representation of the cumulative distribution function will be displayed. This representation provides insight into the probability distribution of the random variable and how it relates to the defined event.",
-        "By following these steps sequentially, users can effectively experiment and observe the behavior of the cumulative distribution function based on different distributions and parameters."
-      ],
-      "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/cumulative-distribution-function/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Probability and Statistics Cumulative Distribution Function This experiment aims to provide a graphical representation of the cumulative distribution function for the corresponding random variable and to calculate the probability of a certain event using the cumulative distribution function.",
-      "downloadedAt": "2026-12-12T07:57:30.622Z"
+      "downloadedAt": "2026-12-12T16:17:29.873Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__3",
@@ -91,7 +77,7 @@
       ],
       "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/central-limit-theorem/simulation/index.html",
       "summary": "Probability and Statistics Central limit theorem The aim of the experiment is to look at the central limit theorem from a computational simulation perspective.",
-      "downloadedAt": "2026-12-12T07:57:32.091Z"
+      "downloadedAt": "2026-12-12T16:17:29.735Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__6",
@@ -118,16 +104,10 @@
       "extractedTitle": "Estimation",
       "aim": "Probability and Statistics This experiment aims to teach students the principles of point and interval estimation, enabling them to calculate precise point estimates and construct reliable confidence intervals for population parameters based on sample data.",
       "theory": "Probability and Statistics",
-      "procedure": [
-        "In the simulation step, choose the type of estimation you want to perform: Point estimation or Interval estimation.",
-        "Specify the number of samples you want to take, the confidence interval (for interval estimation), and the type of distribution from which the samples will be drawn.",
-        "Enter the sample data obtained from the population you are interested in estimating.",
-        "Choose the parameter from the population that you want to estimate based on the sample data. This could include parameters such as the mean, variance, proportion, etc.",
-        "After completing the above steps, view the graphical representation of the sample data and the required estimates. This visualization may include plots of the sample data, confidence intervals (for interval estimation), and point estimates (for point estimation)."
-      ],
-      "simulationUrl": "https://ps-iitd.vlabs.ac.in/exp/estimation/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Probability and Statistics This experiment aims to teach students the principles of point and interval estimation, enabling them to calculate precise point estimates and construct reliable confidence intervals for population parameters based on sample data.",
-      "downloadedAt": "2026-12-12T07:57:31.121Z"
+      "downloadedAt": "2026-12-12T16:17:31.136Z"
     },
     {
       "id": "math-probability-and-statistics-lab-new__8",

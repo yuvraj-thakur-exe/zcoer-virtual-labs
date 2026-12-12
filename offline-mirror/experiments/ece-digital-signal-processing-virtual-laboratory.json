@@ -10,23 +10,10 @@
       "extractedTitle": "Study of sampling theorem, effect of undersampling",
       "aim": "Electronics and Communication Engineering Digital Signal Processing Study of sampling theorem, effect of undersampling Aim of experiment This experiment enables a student to learn How to view the real life analog signal with an oscilloscope. How to set the amplitude, frequency and phase of the signal source. How to set the sampling frequency of the source such that the signal is exactly reconstructed from its samples. The principal objective of this experiment is to understand the principle of sampling of continuous time analog signal.",
       "theory": "Electronics and Communication Engineering Digital Signal Processing Study of sampling theorem, effect of undersampling Introduction About the Experiment This experiment enables a student to learn -How to view the real life analog signal with an oscilloscope. -How to set the amplitude, frequency and phase of the signal source. -How to set the sampling frequency of the source such that the signal is exactly reconstructed from its samples. The principal objective of this experiment is to understand the principle of sampling of continuous time analog signal. The real life signals that we encounter in our day to day basis are mostly analog signals. These signals are defined continuously in time and have infinite range of amplitude values. In order to process these signals to obtain meaningful information, they need to be converted to a format which is easily handled by computing resources like microprocessors, computers etc... The first step in this process is to convert the real-time signal into discrete-time signals. Discrete-time signals are defined only at a particular set of time instances. They can thus be represented as sequence of numbers with continuous range of values. The process of converting an analog signal (denoted as x(t)) to a digital signal (denoted as x(n)) is called the analog-to-digital conversion (referred to as digitization), usually performed by an analog-to-digital converter (ADC). Here t is the continuous time variable and n is the sequence order. In many applications after the processing of the digital signal is performed, x(n) needs to be converted back to analog signal x(t) before it is applied to appropriate analog device. This reverse process is",
-      "procedure": [
-        "Click on the Experiment tab SIMULATOR will open the workspace",
-        "Read the instruction to understand how the simulation to be executed.",
-        "Observe the block diagram and power on the circuit",
-        "Select the amplitide(A) of the input sine wave signal(x(t)).",
-        "Select the frequency of the signal(fm) for the input signal(x(t)).",
-        "Select the sampling frequency of the signal(fs).",
-        "Click on the \"Channel 1\" buttton to observe the input signal x(t) on graph.",
-        "Click on the \"Channel 2\" to buttton observe the sampled output signal y(n) on graph.",
-        "Click on the \"Dual\" to observe the input signal and output signal on graph.",
-        "Change the values of A, fm, and fs to observe the variation in the input and output signals.",
-        "Hover on the graph to observe the value of the x(t) and y(n) at that instatnt of time T.",
-        "Save the graph if you are done with your experiment."
-      ],
-      "simulationUrl": "https://dsp-iitkgp.vlabs.ac.in/exp/sampling-theorem/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Digital Signal Processing Study of sampling theorem, effect of undersampling Aim of experiment This experiment enables a student to learn How to view the real life analog signal with an oscilloscope. How to set the amplitude, frequency and phase of the signal source. How to set the sampling frequency of the source such that the signal is exactly reconstructed from its samples. The principal objective of this experiment is to understand the principle of sampling of continuous time analog signal.",
-      "downloadedAt": "2026-12-12T07:56:32.389Z"
+      "downloadedAt": "2026-12-12T16:14:01.907Z"
     },
     {
       "id": "ece-digital-signal-processing-virtual-laboratory__2",
@@ -35,23 +22,10 @@
       "extractedTitle": "study of Quantization of continuous-amplitude, discrete-time analog signals.",
       "aim": "Electronics and Communication Engineering Digital Signal Processing study of Quantization of continuous-amplitude, discrete-time analog signals. Aim of experiment This experiment enables a student to learn 1.How to set the number of levels of a quantizer Calculate the error involved after quantization of the signal. The principal objective of this experiment is to understand the principle of quantization of continuous-amplitude discrete-time analog signals",
       "theory": "Electronics and Communication Engineering Digital Signal Processing study of Quantization of continuous-amplitude, discrete-time analog signals. Introduction About the Experiment This experiment enables a student to learn 1.How to set the number of levels of a quantizer 2.Calculate the error involved after quantization of the signal. The principal objective of this experiment is to understand the principle of quantization of continuous-amplitude discrete-time analog signals A discrete time signal is the sampled version of the continuous-time signal, which can theoretically still take on any value within a certain range of values. Thus the next step to convert a discrete-time signal to a digital signal is by restricting the amplitude to certain fixed values from a discrete set. This process is known as quantization and the number of elements in the discrete set is known as the quantization levels. The quantized signal loses information due to rounding-off and thus are only an approximation to the continuous-time signals. The difference between the quantized signal and the continuous amplitude signal is known as quantization noise A sample input-output characteristic of an uniform quantizer is shown in Fig. 1 Here y is the continuous amplitude of the signal within the range of [-4,4]. Any value less than -4, is mapped to the digit d1. Any value between the range [-4,-3] is mapped to the digit d2. Any value within the range of [1,2] is mapped to the digit d7. This kind of quantizer is known as mid tread quantizer. Digital systems like computers however do not represent numbers using decimal digits. Instead they use binary system of representation. Each number there is",
-      "procedure": [
-        "Click on the Simulation menu SIMULATOR will open the workspace",
-        "Read the instruction to understand how the simulation to be executed.",
-        "Observe the block diagram and power on the circuit",
-        "Select the amplitide(A) of the input sine wave signal(x(t)).",
-        "Select the frequency of the signal(fm) for the input signal(x(t)).",
-        "Select the sampling frequency of the signal(fs).",
-        "Click on the \"Channel 1\" buttton to observe the input signal x(t) on graph.",
-        "Click on the \"Channel 2\" to buttton observe the sampled output signal y(n) on graph.",
-        "Click on the \"Dual\" to observe the input signal and output signal on graph.",
-        "Change the values of A, fm, and fs to observe the variation in the input and output signals.",
-        "Hover on the graph to observe the value of the x(t) and y(n) at that instatnt of time T.",
-        "Save the graph if you are done with your experiment."
-      ],
-      "simulationUrl": "https://dsp-iitkgp.vlabs.ac.in/exp/quantization-continuous-amplitude/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Electronics and Communication Engineering Digital Signal Processing study of Quantization of continuous-amplitude, discrete-time analog signals. Aim of experiment This experiment enables a student to learn 1.How to set the number of levels of a quantizer Calculate the error involved after quantization of the signal. The principal objective of this experiment is to understand the principle of quantization of continuous-amplitude discrete-time analog signals",
-      "downloadedAt": "2026-12-12T07:56:32.140Z"
+      "downloadedAt": "2026-12-12T16:14:01.939Z"
     },
     {
       "id": "ece-digital-signal-processing-virtual-laboratory__3",
@@ -121,7 +95,7 @@
       ],
       "simulationUrl": "https://dsp-iitkgp.vlabs.ac.in/exp/convolution-parallel-system/simulation/index.html",
       "summary": "Electronics and Communication Engineering Digital Signal Processing Study of convolution: series and parallel system Aim of experiment This experiment enables a student to understand 1.Linear Convolution 2.Series (cascaded) connection of LTI systems. 3.Parallel connection of LTI systems.",
-      "downloadedAt": "2026-12-12T07:56:32.319Z"
+      "downloadedAt": "2026-12-12T16:14:01.436Z"
     },
     {
       "id": "ece-digital-signal-processing-virtual-laboratory__6",

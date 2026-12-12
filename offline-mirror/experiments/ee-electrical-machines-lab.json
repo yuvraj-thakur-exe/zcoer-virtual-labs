@@ -13,7 +13,7 @@
       "procedure": [],
       "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
       "summary": "Electrical Engineering Electrical Machines (Simulation) Familiarization of the electrical machine laboratory apparatus. To make students familiar with frequently used electrical equipment.",
-      "downloadedAt": "2026-12-12T07:56:44.976Z"
+      "downloadedAt": "2026-12-12T16:15:04.029Z"
     },
     {
       "id": "ee-electrical-machines-lab__2",
@@ -22,10 +22,12 @@
       "extractedTitle": "To study the Load Characteristics of DC shunt generator",
       "aim": "Electrical Engineering Electrical Machines (Simulation) To study the Load Characteristics of DC shunt generator To study the load characterstics of DC Shunt Generator. Draw the internal characteristics and external characteristics under different loading condition.",
       "theory": "Electrical Engineering Electrical Machines (Simulation) To study the Load Characteristics of DC shunt generator Introduction In a shunt generator, the field winding is connected in parallel with the armature winding so that terminal voltage of the generator is applied across it. The shunt field winding has many turns of fine wire having high resistance. Therefore, only a part of armature current flows through shunt field winding and the rest flows through the load. Figure shows the connections of a shunt wound generator. The armature current I a splits up into two parts- a small fraction I sh flowing through shunt field winding while the major part I L goes to the external load. Fig. 1 Equivalent circuit of DC shunt generator for load characteristics Internal characteristic The internal characteristic curve represents the relation between the generated voltage E g and the load current I L . When the generator is loaded then the generated voltage is decreased due to armature reaction. So, generated voltage will be lower than the emf generated at no load. Here in the figure below AD curve is showing the no load voltage curve and AB is the internal characteristic curve. External or Load characteristic AC curve is showing the external characteristic of the shunt wound DC generators. It is showing the variation of terminal voltage with the load current. Ohmic drop due to armature resistance gives lesser terminal voltage the generated voltage. That is why the curve lies below the internal characteristic curve. V = (E g - I a R a ) = E g - (I L + I sh )R a The terminal voltage can always be maintained constant by adjusting the load terminal. External characteristics of shunt dc",
-      "procedure": [],
+      "procedure": [
+        "STEP 1: Make Connections as per the instructions given below:"
+      ],
       "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
       "summary": "Electrical Engineering Electrical Machines (Simulation) To study the Load Characteristics of DC shunt generator To study the load characterstics of DC Shunt Generator. Draw the internal characteristics and external characteristics under different loading condition.",
-      "downloadedAt": "2026-12-12T07:56:44.989Z"
+      "downloadedAt": "2026-12-12T16:15:04.806Z"
     },
     {
       "id": "ee-electrical-machines-lab__3",
@@ -34,17 +36,19 @@
       "extractedTitle": "Speed Control of DC motor by field resistance control",
       "aim": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by field resistance control To study the speed control of DC Motor by field resistance Control. Draw the graph between the armature current and motor speed by varying the field resistance.",
       "theory": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by field resistance control Introduction We know that the speed of shunt motor is given by: N = (V a -I a R a )/kФ Where, V a is the voltage applied across the armature and φ is the flux per pole and is proportional to the field current I f . As explained earlier, armature current I a is decided by the mechanical load present on the shaft. Therefore, by varying V a and If we can vary n. For fixed supply voltage and the motor connected as shunt we can vary V a by controlling an external resistance connected in series with the armature. I f of course can be varied by controlling external field resistance R f connected with the field circuit. Thus for shunt motor we have essentially two methods for controlling speed, namely by: Varying armature resistance. Varying field resistance. Fig. 1 Equivalent circuit for field control of DC motor Speed control by varying field current: In this method field circuit resistance is varied to control the speed of a d.c shunt motor. Let us rewrite the basic equation to understand the method. N = (V a -I a R a )/kФ If we vary I f , flux φ will change, hence speed will vary. To change I f an external resistance is connected in series with the field windings. The resistance is called the shunt field regulator the field coil produces rated flux when no external resistance is connected and rated voltage is applied across field coil. It should be understood that we can only decrease flux from its rated value by adding external resistance. Thus the speed of the motor will rise as we decrease the field current and speed control above the base speed will be achieved.",
-      "procedure": [],
+      "procedure": [
+        "STEP 1: Make connections as per the instructions given below:"
+      ],
       "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
       "summary": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by field resistance control To study the speed control of DC Motor by field resistance Control. Draw the graph between the armature current and motor speed by varying the field resistance.",
-      "downloadedAt": "2026-12-12T07:56:45.215Z"
+      "downloadedAt": "2026-12-12T16:15:04.216Z"
     },
     {
       "id": "ee-electrical-machines-lab__4",
       "name": "Speed Control of DC motor by armature resistance control",
       "url": "https://ems-iitr.vlabs.ac.in/exp/dcshunt-motor-armature-control/",
-      "extractedTitle": "Speed Control of DC motor by armature resistance control",
-      "aim": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by Armature Resistance Control Introduction We know that the speed of DC motor is given by: N = (V a -I a R a )/kФ The above equation shows that the speed depends upon the supply voltage V, the armature circuit resistance Ra, and the field flux Ф, which is produced by the field current. In practice, the variation of these three factors is used for speed control. Thus, there are three general methods of speed control of D.C. Motors. Resistance variation in the armature circuit. This method is called armature resistance control or Rheostat control. Variation of fi",
+      "extractedTitle": "Speed Control of DC motor by Armature Resistance Control",
+      "aim": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by Armature Resistance Control To Study the speed control of D.C. Shunt motor by armature control method. Draw the graph between armature voltage and motor speed by varying the armature voltage.",
       "theory": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by Armature Resistance Control Introduction We know that the speed of DC motor is given by: N = (V a -I a R a )/kФ The above equation shows that the speed depends upon the supply voltage V, the armature circuit resistance Ra, and the field flux Ф, which is produced by the field current. In practice, the variation of these three factors is used for speed control. Thus, there are three general methods of speed control of D.C. Motors. Resistance variation in the armature circuit. This method is called armature resistance control or Rheostat control. Variation of field flux Ф. This method is called field flux control. Variation of the applied voltage. This method is also called armature voltage control. Fig. 1 Equivalent circuit for armature control of DC motor Speed control by varying armature resistance In this method a variable series resistor R ext is put in the armature circuit. In this case the field is directly connected across the supply and therefore the flux ɸ is not affected by variation of R ext . in this case the current and hence the flux are affected by the variation of the armature circuit resistance. The voltage drop in R ext reduces the voltage applied to the armature and therefore the speed is reducing. The slope of the n vs. I a or n vs. Te characteristic can be modified by deliberately connecting external resistance rext in the armature circuit. One can get a family of speed vs. armature curves for various values of r ext . From these characteristics it can be explained how speed control is achieved. Let us assume that the load torque T L is constant and field current is",
       "procedure": [
         "STEP 1: Make connections as per the instructions given below:",
@@ -58,9 +62,9 @@
         "STEP 8: Click on Print button to print the webpage.",
         "STEP 9: Click on Reset button to reset the webpage."
       ],
-      "simulationUrl": "https://ems-iitr.vlabs.ac.in/exp/dcshunt-motor-armature-control/simulation/index.html",
-      "summary": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by Armature Resistance Control Introduction We know that the speed of DC motor is given by: N = (V a -I a R a )/kФ The above equation shows that the speed depends upon the supply voltage V, the armature circuit resistance Ra, and the field flux Ф, which is produced by the field current. In practice, the variation of these three factors is used for speed control. Thus, there are three general methods of speed control of D.C. Motors. Resistance variation in the armature circuit. This method is called armature resistance control or Rheostat control. Variation of fi",
-      "downloadedAt": "2026-12-12T07:56:45.271Z"
+      "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
+      "summary": "Electrical Engineering Electrical Machines (Simulation) Speed Control of DC motor by Armature Resistance Control To Study the speed control of D.C. Shunt motor by armature control method. Draw the graph between armature voltage and motor speed by varying the armature voltage.",
+      "downloadedAt": "2026-12-12T16:15:04.201Z"
     },
     {
       "id": "ee-electrical-machines-lab__5",
@@ -69,12 +73,10 @@
       "extractedTitle": "To perform speed control of DC motor by using Ward-Leonard Method",
       "aim": "Electrical Engineering Electrical Machines (Simulation) To perform speed control of DC motor by using Ward-Leonard Method To perform speed control of DC motor by using Ward-Leonard Method. Draw the graph between armature voltage and speed of motor.",
       "theory": "Electrical Engineering Electrical Machines (Simulation) To perform speed control of DC motor by using Ward-Leonard Method Introduction In the ward-leonard method, the speed control of D.C. motor can be obtained by varying the applied voltage to the armature. In this method M is the main D.C. motor whose speed is to be controlled, and G is a separately excited D.C. generator which is driven by a 3-phase induction motor. The combination of ac driving motor and the dc generator is called the motor-generator set. Speed control by varying armature resistance The speed of a D.C. motor is directly proportional to the back e.m.f and inversely to the net flux per pole Ф,If brush contact drop is neglected i.e., $$N = \\frac {V-I_a.R_a}{kФ}$$ N = Speed in RPM V = Voltage applied across armature circuits R a = armature resistance I a = armature current K = constant Thus, the speed of a D.C motor may be varied by either of the following adjustments: Changing the flux per pole Ф, by varying the field current. Changing external resistance in the armature circuit. Changing the applied voltage V ( Ward-Leonard speed control method). Ward-Leonard System: This system is used where unusually wide and very sensitive speed control is required as for colliery winders, electric excavators, elevators and the main drives in steel mills and blooming and paper mills. M1 is the main motor whose speed control is required. The field of this motor is permanently connected across the dc supply lines. A dc or an ac motor M2 directly coupled to generator G. The motor M2 runs at an approximately constant speed. The output voltage of G is directly fed to the main motor M1. In this method the variable voltage",
-      "procedure": [
-        "STEP 1: Make connections as per the instructions given below:"
-      ],
+      "procedure": [],
       "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
       "summary": "Electrical Engineering Electrical Machines (Simulation) To perform speed control of DC motor by using Ward-Leonard Method To perform speed control of DC motor by using Ward-Leonard Method. Draw the graph between armature voltage and speed of motor.",
-      "downloadedAt": "2026-12-12T07:56:43.308Z"
+      "downloadedAt": "2026-12-12T16:15:05.979Z"
     },
     {
       "id": "ee-electrical-machines-lab__6",
@@ -89,7 +91,7 @@
       ],
       "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
       "summary": "Electrical Engineering Electrical Machines (Simulation) Determination of Transformer equivalent circuit from Open Circuit and Short Circuit Test. Determination of Transformer equivalent circuit from Open Circuit and Short Circuit Test.",
-      "downloadedAt": "2026-12-12T07:56:43.071Z"
+      "downloadedAt": "2026-12-12T16:15:04.898Z"
     },
     {
       "id": "ee-electrical-machines-lab__7",
@@ -112,7 +114,7 @@
       ],
       "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
       "summary": "Electrical Engineering Electrical Machines (Simulation) To Study Magnetisation Characteristics of DC Shunt Generator. To study the magnetisation characteristics of DC Shunt Generator. Draw the graph between the armature voltage and field current.",
-      "downloadedAt": "2026-12-12T07:56:45.224Z"
+      "downloadedAt": "2026-12-12T16:15:04.032Z"
     },
     {
       "id": "ee-electrical-machines-lab__8",
@@ -127,7 +129,7 @@
       ],
       "simulationUrl": "https://ems-iitr.vlabs.ac.in/",
       "summary": "Electrical Engineering Electrical Machines (Simulation) Speed control of slipring Induction Motor. To perform the speed control test on slip ring induction motor by rotor resistance control method. Plot the motor speed characteristics at different values of applied resistance in slip ring of induction motor.",
-      "downloadedAt": "2026-12-12T07:56:43.336Z"
+      "downloadedAt": "2026-12-12T16:15:04.916Z"
     }
   ]
 }

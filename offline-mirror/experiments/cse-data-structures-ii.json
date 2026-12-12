@@ -13,7 +13,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/selection-sort/selection-sort/simulation/selection_demo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Selection Sort Code Assessment Time and Space Complexity Comparison with other Algorithms Further Readings/References Selection Sort Code Assessment Time and Space Complexity Comparison with other Algorithms Further Readings/References Selection Sort Estimated Time Learning Objectives of the Experiment In this experiment, we will be learning about: Given an unsorted array of numbers, generate a sorted array of numbers by applying Selection Sort Demonstrate knowledge of time complexity of Selection Sort by counting the number of operations involved in each iteration. Compare Selection Sort w",
-      "downloadedAt": "2026-12-12T07:56:38.378Z"
+      "downloadedAt": "2026-12-12T16:14:53.290Z"
     },
     {
       "id": "cse-data-structures-ii__2",
@@ -25,7 +25,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/radix-sort/radix-sort/simulation/radix_demo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Code Assessment Time and Space Complexity Stable and Comparison sort Comparison with other Algorithms Further Readings/References Code Assessment Time and Space Complexity Stable and Comparison sort Comparison with other Algorithms Further Readings/References Estimated Time Learning Objectives of the Experiment In this experiment, you will be able to do the following: Given an unsorted array of numbers, generate a sorted array of numbers by applying Radix Sort Understand RadixSort, the conditions under which it is preferred over other algorithms and the associated time and space complexity ",
-      "downloadedAt": "2026-12-12T07:56:38.375Z"
+      "downloadedAt": "2026-12-12T16:14:53.001Z"
     },
     {
       "id": "cse-data-structures-ii__3",
@@ -37,7 +37,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/topo-sort/kahns-algorithm/simulation/topo_demo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Topological Sort Kahns Algorithm Code Assessment Time and Space Complexity Further Readings/References Topological Sort Kahns Algorithm Code Assessment Time and Space Complexity Further Readings/References Topological Sort Estimated Time Learning Objectives of the Experiment In this experiment, we will be able to do the following: Given a directed acyclic graph of numbers, generate a topological ordering of numbers by applying the algorithms. Demonstrate knowledge of time complexity of both algorithms by counting the number of operations involved in each iteration.",
-      "downloadedAt": "2026-12-12T07:56:38.419Z"
+      "downloadedAt": "2026-12-12T16:14:53.046Z"
     },
     {
       "id": "cse-data-structures-ii__4",
@@ -49,7 +49,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/min-spanning-trees/kruskals-algorithm/simulation/mst_kruskal_demo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Recap: Algorithm Kruskals Algorithm Analysis of Kruskals Time and Space Complexity Prims Algorithm Analysis of Prims Time and Space Complexity Comparison with Kruskals and Others Code Assessment Further Readings/References Recap: Algorithm Kruskals Algorithm Analysis of Kruskals Time and Space Complexity Prims Algorithm Analysis of Prims Time and Space Complexity Comparison with Kruskals and Others Code Assessment Further Readings/References Minimum Spanning Trees Estimated Time Learning Objectives of the Experiment In this experiment, you will be able to do the following: Given a connected",
-      "downloadedAt": "2026-12-12T07:56:38.172Z"
+      "downloadedAt": "2026-12-12T16:14:52.857Z"
     },
     {
       "id": "cse-data-structures-ii__5",
@@ -61,7 +61,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/dijkstra-algorithm/dijkstras-algorithm/simulation/DijkstrasDemo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Dijkstra’s Algorithm Code Assessment Time and Space Complexity Comparison with other Algorithms Further Readings/References Dijkstra’s Algorithm Code Assessment Time and Space Complexity Comparison with other Algorithms Further Readings/References Dijkstra's Algorithm Estimated Time Learning Objectives of the Experiment In this experiment on Dijkstra's Shortest Path algorithm, you will learn following: (Understanding) Student is able to describe 2 real-world scenarios where shortest path algorithms are required. (Remembering) Can recall the time complexity of graph traversal. (Applying) Can",
-      "downloadedAt": "2026-12-12T07:56:37.887Z"
+      "downloadedAt": "2026-12-12T16:14:53.475Z"
     },
     {
       "id": "cse-data-structures-ii__6",
@@ -73,7 +73,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/2-3-tree/operations/simulation/TwoThreeTreeDemo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Further Readings/References Further Readings/References Estimated Time Learning Objectives of the Experiment In this experiment, we will learn the following: Structure, representation and implementation of 2-3 Tree data structure. Insertion in a 2-3 tree. Deletion from a 2-3 tree. Find/Search in a 2-3 tree.",
-      "downloadedAt": "2026-12-12T07:56:38.638Z"
+      "downloadedAt": "2026-12-12T16:14:53.452Z"
     },
     {
       "id": "cse-data-structures-ii__7",
@@ -85,7 +85,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/red-black-tree/red-black-tree-oprations/simulation/redblack.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Red Black Tree Structure and Properties Red Black Tree Operations Further Readings/References Red Black Tree Structure and Properties Red Black Tree Operations Further Readings/References Red Black Tree Estimated Time Learning Objectives of the Experiment In this experiment, you will be able to do the following: Structure, representation and Implementation of Red Black Tree. Red Black Tree Properties. Insert, Search and Delete operations on Red Black Tree, their algorithms, time and space complexity analysis. -Advantages of Red Black Tree over other self-balancing trees.",
-      "downloadedAt": "2026-12-12T07:56:38.158Z"
+      "downloadedAt": "2026-12-12T16:14:53.483Z"
     },
     {
       "id": "cse-data-structures-ii__8",
@@ -97,7 +97,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/tries-suffix-trees/searching-in-tries/simulation/tries_demo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Searching in Tries Inserting into Tries Path Compression Suffix Tries Further Readings/References Searching in Tries Inserting into Tries Path Compression Suffix Tries Further Readings/References Tries and Suffix Estimated Time Learning Objectives of the Experiment In this experiment, you will be able to do the following: Given a pre-build Trie, search for a given word in it. Given a list of words, build a Trie. Understand the use of Tries in a practical situation of String Pattern matching.",
-      "downloadedAt": "2026-12-12T07:56:37.934Z"
+      "downloadedAt": "2026-12-12T16:14:53.516Z"
     },
     {
       "id": "cse-data-structures-ii__9",
@@ -109,7 +109,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/kmp-algorithm/naive-string-searching/simulation/naiveDemo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Naive String Searching Knuth-Morris-Pratt Algorithm Code Assessment Preprocessing Further Readings/References Naive String Searching Knuth-Morris-Pratt Algorithm Code Assessment Preprocessing Further Readings/References KMP Algorithm Estimated Time Learning Objectives of the Experiment In this experiment, you will be able to do the following: Search for a pattern in the string using naive string search method. Find the Lowest-Prefix-Suffix array for a search pattern by preprocessing Given a search string and a pattern to search in that string, you will be able to search for that pattern in ",
-      "downloadedAt": "2026-12-12T07:56:38.715Z"
+      "downloadedAt": "2026-12-12T16:14:53.029Z"
     },
     {
       "id": "cse-data-structures-ii__10",
@@ -121,7 +121,7 @@
       "procedure": [],
       "simulationUrl": "https://ds2-iiith.vlabs.ac.in/exp/dijkstra-algorithm/dijkstras-algorithm/simulation/DijkstrasDemo.html",
       "summary": "Computer Science and Engineering Data Structures - 2 Dijkstra’s Algorithm Code Assessment Time and Space Complexity Comparison with other Algorithms Further Readings/References Dijkstra’s Algorithm Code Assessment Time and Space Complexity Comparison with other Algorithms Further Readings/References Dijkstra's Algorithm Estimated Time Learning Objectives of the Experiment In this experiment on Dijkstra's Shortest Path algorithm, you will learn following: (Understanding) Student is able to describe 2 real-world scenarios where shortest path algorithms are required. (Remembering) Can recall the time complexity of graph traversal. (Applying) Can",
-      "downloadedAt": "2026-12-12T07:56:37.887Z"
+      "downloadedAt": "2026-12-12T16:14:53.475Z"
     }
   ]
 }

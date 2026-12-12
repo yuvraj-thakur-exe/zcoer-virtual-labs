@@ -30,21 +30,11 @@
       "url": "https://qtm-iitd.vlabs.ac.in/exp/markovian-queues-multiple/",
       "extractedTitle": "Markovian queues with multiple-server (infinite capacity)(M/M/c)",
       "aim": "Queuing Theory and Modelling Markovian queues with multiple-server (infinite capacity)(M/M/c) The experiment aims to predict the behaviour of systems that attempt to provide service for randomly arising demands through the M/M/c model. More specifically, for an independent customer arriving in a system with multiple server, the number of customers one sees on arrival in the system, the waiting time in the system, the number of customers in the queue, the waiting time in the system and the average service time of a customer can be examined through the experiment.",
-      "theory": "Welcome to Virtual Labs Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Queuing Theory and Modelling Queuing Theory and Modelling is a vital area of operations research and applied mathematics that focuses on analysing and optimizing systems where waiting lines (queues) form. These systems are ubiquitous, found in everyday scenarios such as customer service lines, computer networks, manufacturing processes, and telecommunications. The Queuing Theory and Modelling Virtual Lab provides an interactive platform for students, researchers, and professionals to explore and understand the fundamental principles and advanced concepts of queuing theory. Through a series of simulations and experiments, users can model real-world queuing systems, observe their behaviour, and analyse performance metrics such as wait times, queue lengths, and system efficiency. This virtual lab allows users to experiment with different queue configurations, service disciplines, and arrival patterns, making it easier to visualize and comprehend the impact of various parameters on system performance.",
-      "procedure": [
-        "Set Simulation Parameters : Set the Mean Arrival Rate : Input the average rate at which customers arrive at the system.",
-        "Set the Mean Service Rate : Input the average rate at which each server can process customers.",
-        "Set the Number of Servers : Define the total number of servers in the system.",
-        "Ensure Steady-State Conditions : Check the Relationship between Parameters : Ensure that the mean arrival rate is less than the product of the mean service rate and the number of servers. This condition is necessary for the existence of steady-state distribution, where the system can operate in equilibrium over time without the queue growing indefinitely.",
-        "Set the Simulation Speed : Adjust Simulation Speed : Set the simulation speed according to your requirements. Adjusting the speed can help in either speeding up the simulation process or slowing it down for more detailed observation.",
-        "Start the Experiment : Initiate the Simulation : Click the 'Start' button to begin the simulation. The system will start processing customers based on the parameters you have set, simulating the arrivals, services, and departures.",
-        "Stop the Experiment and View Results : Stop the Simulation : After allowing the simulation to run for a sufficient period to gather data, click the 'Stop' button.",
-        "View Results : Examine the steady-state results provided by the simulation. These results will be available both numerically and graphically, showing metrics such as the average number of customers in the system, the probability of having a certain number of customers in the system, average waiting time, and server utilization.",
-        "Compare Theoretical and Experimental Results : Analyze the Data : Compare the numerical and graphical results obtained from the simulation with the theoretical predictions of the M/M/c model. This comparison helps validate the theoretical model and provides insights into the system's performance under different conditions."
-      ],
-      "simulationUrl": "https://qtm-iitd.vlabs.ac.in/exp/markovian-queues-multiple/simulation/index.html",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Queuing Theory and Modelling Markovian queues with multiple-server (infinite capacity)(M/M/c) The experiment aims to predict the behaviour of systems that attempt to provide service for randomly arising demands through the M/M/c model. More specifically, for an independent customer arriving in a system with multiple server, the number of customers one sees on arrival in the system, the waiting time in the system, the number of customers in the queue, the waiting time in the system and the average service time of a customer can be examined through the experiment.",
-      "downloadedAt": "2026-12-12T07:57:30.945Z"
+      "downloadedAt": "2026-12-12T16:17:31.364Z"
     },
     {
       "id": "math-queuing-theory-and-modelling-lab-new__3",
@@ -97,21 +87,11 @@
       "url": "https://qtm-iitd.vlabs.ac.in/exp/distributed-arrivals/",
       "extractedTitle": "Finite capacity single server queue with general distributed arrivals and exponential service (GI/M/1/N)",
       "aim": "Queuing Theory and Modelling Finite capacity single server queue with general distributed arrivals and exponential service (GI/M/1/N) The experiment aims to predict the behavior of systems that attempt to provide service for randomly arising demands through the GI/M/1/N model. More specifically, when the arrival time for an independent customer arriving in a system follows a general distribution with a single server and finite capacity, the average number of customers in the system, the average time spent in the system, the average number of customers in the queue, and the average time spent in the queue of a customer can be examined through the experiment.",
-      "theory": "Welcome to Virtual Labs Introduction List of experiments Target Audience Course Alignment Introduction List of experiments Target Audience Course Alignment Queuing Theory and Modelling Queuing Theory and Modelling is a vital area of operations research and applied mathematics that focuses on analysing and optimizing systems where waiting lines (queues) form. These systems are ubiquitous, found in everyday scenarios such as customer service lines, computer networks, manufacturing processes, and telecommunications. The Queuing Theory and Modelling Virtual Lab provides an interactive platform for students, researchers, and professionals to explore and understand the fundamental principles and advanced concepts of queuing theory. Through a series of simulations and experiments, users can model real-world queuing systems, observe their behaviour, and analyse performance metrics such as wait times, queue lengths, and system efficiency. This virtual lab allows users to experiment with different queue configurations, service disciplines, and arrival patterns, making it easier to visualize and comprehend the impact of various parameters on system performance.",
-      "procedure": [
-        "Set Simulation Parameters : Select the Arrival Time Distribution : Choose the appropriate distribution for the inter-arrival times, which could be general (GI), meaning it does not follow a specific exponential distribution.",
-        "Set the Mean Arrival Rate : Input the average rate at which customers arrive at the system.",
-        "Set the Mean Service Rate : Input the average rate at which the single server can process customers.",
-        "Set the Maximum Number of Customers : Define the system's capacity, which is the maximum number of customers that can be present in the system (both in service and in the queue) at any given time.",
-        "Ensure Steady-State Conditions : -Ensure that the mean arrival rate is less than the mean service rate. This is crucial for the system to reach a steady state, where the queue does not grow indefinitely, and the system can operate in equilibrium over time.",
-        "Start the Experiment : Initiate the Simulation : Click the 'Start' button to begin the simulation. The system will start processing customers based on the parameters you have set, simulating the arrivals, services, and departures.",
-        "Stop the Experiment and View Results : Halt the Simulation : After allowing the simulation to run for a sufficient period to gather data, click the 'Stop' button.",
-        "View Results : Examine the steady-state results provided by the simulation. These results will be available both numerically and graphically, showing metrics such as the average number of customers in the system, blocking probability, average waiting time, and server utilization.",
-        "Compare Theoretical and Experimental Results : Analyze the Data : Compare the numerical and graphical results obtained from the simulation with the theoretical predictions of the GI/M/1/N model. This comparison helps validate the theoretical model and provides insights into the system's performance under different conditions."
-      ],
-      "simulationUrl": "https://qtm-iitd.vlabs.ac.in/exp/distributed-arrivals/simulation/index.html",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Queuing Theory and Modelling Finite capacity single server queue with general distributed arrivals and exponential service (GI/M/1/N) The experiment aims to predict the behavior of systems that attempt to provide service for randomly arising demands through the GI/M/1/N model. More specifically, when the arrival time for an independent customer arriving in a system follows a general distribution with a single server and finite capacity, the average number of customers in the system, the average time spent in the system, the average number of customers in the queue, and the average time spent in the queue of a customer can be examined through ",
-      "downloadedAt": "2026-12-12T07:57:30.507Z"
+      "downloadedAt": "2026-12-12T16:17:31.769Z"
     },
     {
       "id": "math-queuing-theory-and-modelling-lab-new__6",

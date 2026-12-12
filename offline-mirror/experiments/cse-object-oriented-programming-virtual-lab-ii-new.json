@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/objects-classes-attributes/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Analyze the problem to identify the objects, classes and its attributes. Aim of the experiment This experiment helps the students to perform object-oriented analysis for the given scenario using use case document and object domain model. The students have to identify the objects, its internals, and the relationship among them for a given real world scenario",
-      "downloadedAt": "2026-12-12T07:56:40.954Z"
+      "downloadedAt": "2026-12-12T16:14:57.948Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/sequence-model/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Design the time sequence model from use case depicting the interaction of the objects. Aim of the experiment This experiment helps the students to design the time sequence model for the given scenario using Unified Modelling Language (UML) from use case document. The students must identify how the objects are exchanging sequence of messages that are required to carry out the functionalities of the given scenario.",
-      "downloadedAt": "2026-12-12T07:56:41.195Z"
+      "downloadedAt": "2026-12-12T16:14:57.927Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__3",
@@ -74,7 +74,7 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/uml-class-diagram/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Class Diagram using UML Aim of the experiment This experiment helps the students to design a class diagram for the given scenario using UML from the Object domain model and the time sequence diagram.",
-      "downloadedAt": "2026-12-12T07:56:40.760Z"
+      "downloadedAt": "2026-12-12T16:14:57.793Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__4",
@@ -97,7 +97,7 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/concrete-class-model/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Implement concrete class model using C++ /Java This experiment helps the students to implement basic class structure and object creation of the given scenario for a single concrete class diagram in Java from the class diagram.",
-      "downloadedAt": "2026-12-12T07:56:40.497Z"
+      "downloadedAt": "2026-12-12T16:14:58.181Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__5",
@@ -122,7 +122,7 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/association-relationship/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Implement association relationship between classes using C++/Java This experiment helps the students to implement aggregation and composition relationship of objects for the release vehicle use case in Java from the class diagram.",
-      "downloadedAt": "2026-12-12T07:56:41.247Z"
+      "downloadedAt": "2026-12-12T16:14:57.859Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__6",
@@ -144,7 +144,7 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/inheritance-relationship/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Implementing Inheritance Relationship To implement inheritance relationship between classes in Java from the class diagram",
-      "downloadedAt": "2026-12-12T07:56:42.255Z"
+      "downloadedAt": "2026-12-12T16:14:58.377Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__7",
@@ -169,14 +169,14 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/subtype-polymorphism/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Understand subtype polymorphism in C++/Java Aim of the experiment This experiment helps the students to implement subtype polymorphism relationship for the release vehicle use case in Java.",
-      "downloadedAt": "2026-12-12T07:56:42.253Z"
+      "downloadedAt": "2026-12-12T16:14:58.392Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__8",
       "name": "To implement standard patterns of object creation",
       "url": "https://oop-amrt.vlabs.ac.in/exp/standard-patterns-object-creation/",
       "extractedTitle": "To implement standard patterns of object creation",
-      "aim": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation Creational Patterns provide object creation mechanisms that increase flexibility and reuse of existing code. Everyone knows that new keyword is used to create an object. Sometimes, the nature of the object must be changed according to the nature of the program. In such cases, we must get the help of creational design patterns to provide more general and flexible approach. Consider the following creational patterns: Factory Pattern Factory is a creational design pattern that provides an interface for creating objects in a superclass b",
+      "aim": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation This experiment helps the students to implement standard patterns in Java.",
       "theory": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation Creational Patterns provide object creation mechanisms that increase flexibility and reuse of existing code. Everyone knows that new keyword is used to create an object. Sometimes, the nature of the object must be changed according to the nature of the program. In such cases, we must get the help of creational design patterns to provide more general and flexible approach. Consider the following creational patterns: Factory Pattern Factory is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. Need for Factory Pattern When a class doesn't know what sub-classes will be required to create When a class wants that its sub-classes specify the objects to be created When the parent classes choose the creation of objects to its sub-classes It promotes loose-coupling by eliminating the need to bind application-specific classes into the code. Say you have a class hierarchy of the form: Now creating objects through a factory class as follows: The demo class can be inserted to instantiate the different shapes: The class Shape , Circle and Square are designed as follows: The class ShapeFactory and ShapeDemo are designed as follows: Singleton Pattern Singleton pattern makes sure that there is only one instance of an object created at any point. Singleton Shape class provides a static method to get its static instance to the outside world. Builder Pattern Builder Pattern : A Builder class builds the final object step by step. This builder is independent of other",
       "procedure": [
         "Use Case Name: Release a Vehicle (to a customer)",
@@ -190,8 +190,8 @@
         "Stakeholder: Reservation department"
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/standard-patterns-object-creation/simulation/index.html",
-      "summary": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation Creational Patterns provide object creation mechanisms that increase flexibility and reuse of existing code. Everyone knows that new keyword is used to create an object. Sometimes, the nature of the object must be changed according to the nature of the program. In such cases, we must get the help of creational design patterns to provide more general and flexible approach. Consider the following creational patterns: Factory Pattern Factory is a creational design pattern that provides an interface for creating objects in a superclass b",
-      "downloadedAt": "2026-12-12T07:56:42.762Z"
+      "summary": "Computer Science and Engineering Object Oriented Programming To implement standard patterns of object creation This experiment helps the students to implement standard patterns in Java.",
+      "downloadedAt": "2026-12-12T16:14:57.931Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__9",
@@ -213,7 +213,7 @@
       ],
       "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/structural-behavioral-patterns/simulation/index.html",
       "summary": "Computer Science and Engineering Object Oriented Programming Structural and Behavioural Patterns Aim of the experiment This experiment helps the students to implement structural and behavioural patterns of object creation for the release vehicle use case in Java.",
-      "downloadedAt": "2026-12-12T07:56:42.251Z"
+      "downloadedAt": "2026-12-12T16:14:57.865Z"
     },
     {
       "id": "cse-object-oriented-programming-virtual-lab-ii-new__10",
@@ -233,9 +233,9 @@
         "Postconditions: The customer departs with the vehicle and the reservation contract is marked active, or the reservation is cancelled.",
         "Stakeholder: Reservation department"
       ],
-      "simulationUrl": "https://oop-amrt.vlabs.ac.in/exp/parameterized-polymorphism/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Computer Science and Engineering Object Oriented Programming Exception Handling and Parameterized Polymorphism This experiment helps the students to implement exception handling and generic methods in the release vehicle use case in Java.",
-      "downloadedAt": "2026-12-12T07:56:41.277Z"
+      "downloadedAt": "2026-12-12T16:14:59.753Z"
     }
   ]
 }

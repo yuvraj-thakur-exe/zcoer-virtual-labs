@@ -24,9 +24,9 @@
         "Calculate error from above table and submit answer",
         "Calculate sensitivity and submit answer"
       ],
-      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/pressure-sensor-applications/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of pressure sensor and its applications Design of diaphragm type pressure sensor and evaluate sensor performance Undersatand working of diaphragm pressure sensor Configure diaphragm design parameters Observe diaphragm displacement for change in pressure Calculate stress and strain for applied pressure Design signal conditioning and observe output voltage Evaluate sensor performance for applied pressure",
-      "downloadedAt": "2026-12-12T07:56:58.055Z"
+      "downloadedAt": "2026-12-12T16:15:30.507Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__2",
@@ -51,14 +51,14 @@
       ],
       "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/load-cell-applications/simulation/index.html",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of load cell and its characterization Design of Load cell and its characterization Understand operation of load cell Configuration of load cell Validate stress and strain for change in pressure Design signal conditioning for load cell Observe performance of designed load cell",
-      "downloadedAt": "2026-12-12T07:56:58.329Z"
+      "downloadedAt": "2026-12-12T16:15:29.866Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__3",
       "name": "Design of Speed Sensor and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/speed-sensor-applications/",
-      "extractedTitle": "Design of speed sensor and its application",
-      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Understand operation of speed sensor Understand working of photoelectric tachometer Configure tachometer for speed measurement Application of photoelectric tachometer Observe standard and actual output",
+      "extractedTitle": "Design of Speed Sensor and its Applications",
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Photoelectric Tachometer Introduction : The tachometer, which uses the light for measuring the speed of rotation of a shaft or disc of machines is known as the photoelectric tachometer. The opaque disc with holes on its periphery, light source and laser are the essential parts of the photoelectric tachometer. The tachometer consists of the opaque disc, which is mounted on the shaft whose speed needs to be measured. The disc consists of the equivalent holes around the periphery. The light source is placed on one side of the disc and the light sens",
       "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Photoelectric Tachometer Introduction : The tachometer, which uses the light for measuring the speed of rotation of a shaft or disc of machines is known as the photoelectric tachometer. The opaque disc with holes on its periphery, light source and laser are the essential parts of the photoelectric tachometer. The tachometer consists of the opaque disc, which is mounted on the shaft whose speed needs to be measured. The disc consists of the equivalent holes around the periphery. The light source is placed on one side of the disc and the light sensor on the other side. They are in line with each other. When the opaque portion comes in the line of light source and sensor, then the disc blocks the light source, and the output becomes zero. The production of pulses depends on the following factor- The number of holes on the disc The speed of rotation of the disc The holes are fixed, and hence the pulse generation depends on the speed of the rotation of the disc. The electronic counter is used for measuring the pulse rate. When the disc rotates their holes, and the opaque portion comes alternatively between the light source and light sensor. When the holes come in the line of the light source and the light sensor, then the light passes through the holes and collapses to the sensor. Hence the pulse is generated. These pulses are measured through the electric counter. Working Principle This method of measuring speed of rotation consists of mounting an opaque disc on the rotating shaft, as is shown in Fig. The disc has a number of equidistant holes on its periphery. On one side of",
       "procedure": [
         "Attempt all questions",
@@ -73,8 +73,8 @@
         "Step 9 : Go to next level and observe graph"
       ],
       "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/speed-sensor-applications/simulation/index.html",
-      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Understand operation of speed sensor Understand working of photoelectric tachometer Configure tachometer for speed measurement Application of photoelectric tachometer Observe standard and actual output",
-      "downloadedAt": "2026-12-12T07:56:57.813Z"
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of speed sensor and its application Photoelectric Tachometer Introduction : The tachometer, which uses the light for measuring the speed of rotation of a shaft or disc of machines is known as the photoelectric tachometer. The opaque disc with holes on its periphery, light source and laser are the essential parts of the photoelectric tachometer. The tachometer consists of the opaque disc, which is mounted on the shaft whose speed needs to be measured. The disc consists of the equivalent holes around the periphery. The light source is placed on one side of the disc and the light sens",
+      "downloadedAt": "2026-12-12T16:15:30.896Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__4",
@@ -89,7 +89,7 @@
       ],
       "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/proximity-sensors-applications/simulation/index.html",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Configuration of proximity sensors and its application Understand operation of proximity sensor Understand operation of proximity sensor Configure sensor parameters Integrate complete wiring diagram for NPN and PNP type proximity sensor Observe proximity sensors output for different object",
-      "downloadedAt": "2026-12-12T07:56:58.379Z"
+      "downloadedAt": "2026-12-12T16:15:30.094Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__5",
@@ -114,7 +114,7 @@
       ],
       "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/piezoelectric-sensor-applications/simulation/index.html",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of Piezoelectric sensor and its application Understand operation of piezoelectric sensor and its application Understand operation of piezoelectric sensor Configure sensor parameters based on material type Characterize piezoelectric sensor Identify suitability",
-      "downloadedAt": "2026-12-12T07:56:57.844Z"
+      "downloadedAt": "2026-12-12T16:15:28.982Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__6",
@@ -139,7 +139,7 @@
       ],
       "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/ultrasonic-sensors-applications/simulation/index.html",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of ultrasonic sensors and its application Understand working of ultrasonic sensor and its application for level measurement Understand working of ultrasonic sensor Configure ultrasonic sensor design parameters Calculate ultrasonic sensor time of flight Use ultrasonic sensor for level measurement application",
-      "downloadedAt": "2026-12-12T07:56:58.575Z"
+      "downloadedAt": "2026-12-12T16:15:30.183Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__7",
@@ -161,34 +161,21 @@
         "Step 9 : Repeat Steps 1 to Step 5 for change in thickness.",
         "Step 10 : To get observation table and graph, click on \"Result\" button."
       ],
-      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/hall-sensors-applications/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of hall sensors and its applications Design of hall sensors and its applications Understand working of Hall sensor Configure Hall sensor parameters like current,thickness and material Observe hall sensor output voltage for change in thickness Observe hall sensor output voltage for change in current Compare sensor output voltage for different material",
-      "downloadedAt": "2026-12-12T07:56:57.866Z"
+      "downloadedAt": "2026-12-12T16:15:30.654Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__8",
       "name": "Design of Capacitive Sensors and its Applications",
       "url": "https://sil-coep.vlabs.ac.in/exp/capacitive-sensors-applications/",
-      "extractedTitle": "Design of capacitive sensors and its applications",
-      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications Design of capacitive sensor and its application for thickness measurement Understand working of capacitive sensor Configure capacitive sensor parameters like length, width and thickness Observe capacitive sensor output for change in thickness Use capacitive sensor for thickness measurment of sample material sheet",
+      "extractedTitle": "Design of Capacitive Sensors and its Applications",
+      "aim": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications The capacitive transducer is used for measuring the displacement, pressure and other physical quantities. It is a passive transducer which means it requires external power for operation. The capacitive transducer works on the principle of variable capacitances. The capacitance of the capacitive transducer changes because of many reasons like overlapping plates, changes in distance between the plates and dielectric constants. The capacitive transducer contains two parallel metal plates. These plates are separated by the dielectric medium wh",
       "theory": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications The capacitive transducer is used for measuring the displacement, pressure and other physical quantities. It is a passive transducer which means it requires external power for operation. The capacitive transducer works on the principle of variable capacitances. The capacitance of the capacitive transducer changes because of many reasons like overlapping plates, changes in distance between the plates and dielectric constants. The capacitive transducer contains two parallel metal plates. These plates are separated by the dielectric medium which is either air, material, gas or liquid. In a normal capacitor, the distance between the plates is fixed, but in a capacitive transducer, the distance between them is varied. The capacitive transducer uses the electrical quantity of capacitance for converting the mechanical movement into an electrical signal. The input quantity causes the change of the capacitance which is directly measured by the capacitive transducer. The capacitors measure both the static and dynamic changes. The displacement is also measured directly by connecting the measurable devices to the movable plate of the capacitor. It works with both the contacting and non-contacting modes. Principle of Operation The equations below express the capacitance between the plates of a capacitor A – overlapping area of plates in m 2 d – the distance between two plates in meter ε – permittivity of the medium in F/m ε r – relative permittivity ε 0 – the permittivity of free space The schematic diagram of a parallel plate capacitive transducer is shown in the figure below.",
-      "procedure": [
-        "Answer all the questions and click on next level",
-        "Configure the sensor parameters width , length ,thickness and dielctric material",
-        "Calculate the capacitance for change in thickness",
-        "Submit the answer to capacitance tab and validate",
-        "Repeat the steps 2 and 3 to get 5 readings",
-        "Observe sensor output for change in thickness",
-        "Select material of sample sheet",
-        "Set the output voltage for Air",
-        "Calculate thickness sensitivity factor for sensor",
-        "Click on \"SHEET\" button to place the sample sheet for thickness testing",
-        "Click on \"TEST\" button to observe output voltage",
-        "Calculate sample sheet thickness"
-      ],
+      "procedure": [],
       "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/capacitive-sensors-applications/simulation/index.html",
-      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications Design of capacitive sensor and its application for thickness measurement Understand working of capacitive sensor Configure capacitive sensor parameters like length, width and thickness Observe capacitive sensor output for change in thickness Use capacitive sensor for thickness measurment of sample material sheet",
-      "downloadedAt": "2026-12-12T07:56:57.936Z"
+      "summary": "Mechanical Engineering Sensors and Instrumentation Lab Design of capacitive sensors and its applications The capacitive transducer is used for measuring the displacement, pressure and other physical quantities. It is a passive transducer which means it requires external power for operation. The capacitive transducer works on the principle of variable capacitances. The capacitance of the capacitive transducer changes because of many reasons like overlapping plates, changes in distance between the plates and dielectric constants. The capacitive transducer contains two parallel metal plates. These plates are separated by the dielectric medium wh",
+      "downloadedAt": "2026-12-12T16:15:33.100Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__9",
@@ -196,24 +183,11 @@
       "url": "https://sil-coep.vlabs.ac.in/exp/smoke-detectors-applications/",
       "extractedTitle": "Smoke detectors and its applications",
       "aim": "Mechanical Engineering Sensors and Instrumentation Lab Smoke detectors and its applications Understand operation of smoke detectors Understand operation of smoke detectors Configure different requirements Select smoke detectors as per requirements Review configuration and analyses output",
-      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Smoke detectors and its applications A smoke detector is a device that senses smoke, typically as an indicator of fire. Household smoke detectors, also known as smoke alarms, generally issue an audible or visual alarm from the detector itself or several detectors if there are multiple devices interlinked. Smoke alarms detect particles in the air. Smoke detectors use a photoelectric beam between a receiving element and a light source. If smoke obscures the beam, an alarm is sounded. There are also refraction-type models that measure the light changes that occur within the instrument when smoke particles enter it. Area smoke detectors are generally installed in buildings and accommodation areas. Where this is not practical—say in the galley area—other types of fire detectors should be used. Actuation of a single smoke detector will initiate a fire alarm. If additional detectors sound an alarm, the equipment in the area of the fire and HVAC systems will be shut down. Types of smoke detectors There are two types of smoke detector. Ionization detectors Photoelectric detectors Ionization detectors First, there are ionization detectors. These use a small bit of safely shielded radioactive material that electrically charges, or ionizes, the air molecules between two metal plates. This produces a small electric current flowing from one plate to the other in the air. When particles enter the chamber, they attract the ions and carry them away, reducing the current. When the number of particles entering the chamber is enough to reduce that current below a certain amount, the device will register those particles as smoke and the",
-      "procedure": [
-        "Read and understand all instructions and questions provided",
-        "Answer all questions and click on the \"Submit Test\" button",
-        "Upon successful completion, click on the \"Next Level\" button which will appear in place of the \"Submit Test\" button",
-        "Select detector placement",
-        "Select parameter for detection and click on check configuration button",
-        "Calculate number of detectors and submit the answer",
-        "Repeat the same process for other two different types of placement detector",
-        "Click on \"GO TO APPLICATION level\" button",
-        "Select Location, particle size and Sensor type",
-        "Click on \"CHECK CONFIGURATION\" button",
-        "Click on \"STOP\" button",
-        "Repeat above steps for other applications"
-      ],
-      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/smoke-detectors-applications/simulation/index.html",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Smoke detectors and its applications Understand operation of smoke detectors Understand operation of smoke detectors Configure different requirements Select smoke detectors as per requirements Review configuration and analyses output",
-      "downloadedAt": "2026-12-12T07:56:57.980Z"
+      "downloadedAt": "2026-12-12T16:15:30.655Z"
     },
     {
       "id": "me-sensors-and-instrumentation-lab-new__10",
@@ -221,21 +195,11 @@
       "url": "https://sil-coep.vlabs.ac.in/exp/sound-meter-applications/",
       "extractedTitle": "Sound level meter and its applications",
       "aim": "Mechanical Engineering Sensors and Instrumentation Lab Sound level meter and its applications Understand operation of sound level meter Understand working of sound level meter Calculate sound pressure level for different sound sources Observe sound pressure level for different sound sources",
-      "theory": "Mechanical Engineering Sensors and Instrumentation Lab Sound level meter and its applications Sound waves or acoustic pulses are vibrations that consist of a succession of rapid variations in air pressure, usually of a small magnitude. These are transmitted through the fluid (liquid or gaseous medium) and produce the sensation of hearing in the hearing meachanism. Sound forms an important part of man's environment. In some ways, it is quite useful to us. It makes speech communication possible, warns a person of danger, enables a person to enjoy music, etc. However, much of the sound one encounters unfortunately is unwanted sound termed noise. Some of the detrimental effects of noise are that excessive noise causes irritation, distraction or annoyance i.e., it hurts people psychologically and physiologically and tends to reduce man's efficiency. Further, it interfere with the communication between people and tends to mask audible warning signals thereby reducing the safety in workshops. In addition, prolonged exposure to noise can cause noise-induced hearing loss. Characteristics of sound Sound is characterised by the following parameters: Its intensity in W/m² or its pressure in µbar Its frequency in cycles per second or Hz The nature of noise which may be either continuous or impulsive Its loudness or loudness level Its noise rating which is also called annoyance rating based on the sound pressure level and frequency Sound level meter Sound pressure levels are measured by sound level meters, which convert acoustic pressure into a directly proportional voltage indicated on a meter. The meter is positioned at the desired location with no obstruction from the sound source",
-      "procedure": [
-        "Observe frequency and reference sound pressure",
-        "Select the sound pressure and calculate sound pressure level",
-        "Repeat steps for all sound pressure",
-        "Click on \"GO TO NEXT LEVEL\" button for applications",
-        "Select source of sound and click on the \"MEASUREMENT OF SOUND LEVEL\" button",
-        "Press on \"START\" and observe sound pressure level",
-        "Repeat steps 5 and 6 for all applications",
-        "Click on \"GO TO NEXT LEVEL\" button for tables and graphs",
-        "Press the \"RESULT\" button for performance assessment"
-      ],
-      "simulationUrl": "https://sil-coep.vlabs.ac.in/exp/sound-meter-applications/simulation/index.html",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Mechanical Engineering Sensors and Instrumentation Lab Sound level meter and its applications Understand operation of sound level meter Understand working of sound level meter Calculate sound pressure level for different sound sources Observe sound pressure level for different sound sources",
-      "downloadedAt": "2026-12-12T07:56:58.770Z"
+      "downloadedAt": "2026-12-12T16:15:30.657Z"
     }
   ]
 }

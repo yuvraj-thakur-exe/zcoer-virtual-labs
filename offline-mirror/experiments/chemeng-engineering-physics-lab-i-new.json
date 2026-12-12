@@ -51,20 +51,13 @@
       "id": "chemeng-engineering-physics-lab-i-new__3",
       "name": "Laurentz half shade polarimeter: To determine the specific rotation of optically active substance",
       "url": "https://ep-iitb.vlabs.ac.in/exp/laurentz-half-shade-polarimeter/",
-      "extractedTitle": "Laurent's half shade polarimeter: To determine the specific rotation of optically active substance",
-      "aim": "Chemical Engineering Engineering Physics Laurent's half shade polarimeter: To determine the specific rotation of optically active substance To determine the Specific Rotation of an optically active substance (Sugar solution) by using Laurentz’s half Shade Polarimeter.",
-      "theory": "Chemical Engineering Engineering Physics Laurent's half shade polarimeter: To determine the specific rotation of optically active substance Polarimeter, lamp, distilled water, sugar solution. C - Concentration of solution, θ - Angleof rotation in degrees, S - Specific Rotation, l - Length of a tube. Prior concept Transverse wave, longitudinal wave, unpolarized light, polarized light, plane of polarization, plane of vibrations, double refracting crystals, Nicol prism, optical rotation, etc. Polarimeter is an instrument designed to major the angle of rotation produce by substance. The essential parts of a Laurentz’s half shade polarimeter are shown in fig. above, S is the source of monochromatic light. L is convex lens which renders the incident light in to a parallel beam. N1 & N2 are two Nicole prisms, N1 acts as a polarizer while in to act as a analyzer, N2 is a capable of rotations about a common exist of N1 & N2. The rotations of analyzer N2 can be read on a graduated scale. The venire is also provided to read the fraction of degrees. light after passing through polarizer becomes plane polarized with its vibrations in the principal plane of Nicole prism N1 the plane polarized light now passes through half shade device (H.S.) & then through a tube T containing the solution of optically active substance. Usually, T is a hallow last tube having a large diameter in the middle so that no air bubble be in the path of light when field with liquid the emergent light on passing through analyzer N2 is viewed through telescope T.",
-      "procedure": [
-        "Fill the Polarimeter tube with water & put it in the Polarimeter",
-        "The telescope is focused on the half shade & the analyzer is rotated till the equal intensity of light is obtained the reading for this position of telescope is noted.",
-        "Now the tube filled with optically active liquid",
-        "The analyzer is rotated till the equal intensity of light is obtained in the field of view of telescope. The new position of analyzer is noted in the observation table. The difference in the two readings gives the angle of rotation. Specific rotation of solution can be determine use in the above formula.",
-        "Least count of Polarimeter = ______",
-        "For angle of rotation(θ)"
-      ],
+      "extractedTitle": "Laurentz half shade polarimeter: To determine the specific rotation of optically active substance",
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://ep-iitb.vlabs.ac.in/exp/laurentz-half-shade-polarimeter/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics Laurent's half shade polarimeter: To determine the specific rotation of optically active substance To determine the Specific Rotation of an optically active substance (Sugar solution) by using Laurentz’s half Shade Polarimeter.",
-      "downloadedAt": "2026-12-12T07:57:07.042Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:15:49.501Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-i-new__4",
@@ -91,8 +84,8 @@
       "name": "Energy band gap of a semiconductor",
       "url": "https://ep-iitb.vlabs.ac.in/exp/energy-band-gap-semiconductor/",
       "extractedTitle": "Energy band gap of a semiconductor",
-      "aim": "Chemical Engineering Engineering Physics Energy band gap of a semiconductor To determine the Energy Band Gap (Eg) of semiconductor using PN junction diode.",
-      "theory": "Chemical Engineering Engineering Physics Energy band gap of a semiconductor In semiconductor there is a energy gap (Eg) between the its conduction band & valance band. For conduction certain amount of energy is to be given to the electron so that goes from the valance band to the conduction band. The energy needed is the energy gap between 2 bands. When P-N junction is reverse biased the minority carrier concentration depends on the energy gap E1. The reverse current is (saturated value) is a function of temperature of the junction diode.",
+      "aim": "",
+      "theory": "",
       "procedure": [
         "Trace the circuit switch on the training board. Insert the thermometer provided with the unit into the opening of the Bakelite cap.",
         "Now varying biasing voltage in step of 1V note that current. The current of saturation current is at given temp.",
@@ -105,8 +98,8 @@
         "The Energy Band Gap (Eg) for Germanium diode is ____________ eV."
       ],
       "simulationUrl": "https://ep-iitb.vlabs.ac.in/exp/energy-band-gap-semiconductor/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics Energy band gap of a semiconductor To determine the Energy Band Gap (Eg) of semiconductor using PN junction diode.",
-      "downloadedAt": "2026-12-12T07:57:05.363Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:15:48.391Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-i-new__6",
@@ -133,43 +126,31 @@
       "name": "To determine the Planck's constant from kinetic energy versus frequency graph",
       "url": "https://ep-iitb.vlabs.ac.in/exp/plancks-constant-graph/",
       "extractedTitle": "To determine the Planck's constant from kinetic energy versus frequency graph",
-      "aim": "Chemical Engineering Engineering Physics To determine the Planck's constant from kinetic energy versus frequency graph To determine the Planck's constant from kinetic energy versus frequency graph",
-      "theory": "Chemical Engineering Engineering Physics To determine the Planck's constant from kinetic energy versus frequency graph 0-10 V power supply, a one way key, a rheostat, a digital milliammeter, a digital voltmeter, a 1 K resistor and different known wavelength LED’s (Light-Emitting Diodes). Planck’s constant (h), a physical constant was introduced by German physicist named Max Planck in 1900. The significance of Planck’s constant is that ‘quanta’ (small packets of energy) can be determined by frequency of radiation and Planck’s constant. It describes the behavior of particle and waves at atomic level as well as the particle nature of light. An LED is a two terminal semiconductor light source. In the unbiased condition a potential barrier is developed across the p-n junction of the LED. When we connect the LED to an external voltage in the forward biased direction, the height of potential barrier across the p-n junction is reduced. At a particular voltage the height of potential barrier becomes very low and the LED starts glowing, i.e., in the forward biased condition electrons crossing the junction are excited, and when they return to their normal state, energy is emitted. This particular voltage is called the knee voltage or the threshold voltage. Once the knee voltage is reached, the current may increase but the voltage does not change. The light energy (E) emitted during forward biasing is given as , c -> velocity of light. h -> Planck’s constant. λ -> wavelength of light. If V is the forward voltage applied across the LED when it begins to emit light (the knee voltage), the energy given to electrons crossing the junction is, Equating (1) and (2), we get, The knee",
-      "procedure": [
-        "Connections are made as shown in circuit diagram.",
-        "Insert key to start the experiment.",
-        "Adjust the rheostat value till the LED starts glowing, or in the case of the IR diode, whose light is not visible, until the ammeter indicates that current has begun to increase.",
-        "Corresponding voltage across the LED is measured using a voltmeter, which is the knee voltage.",
-        "Repeat, by changing the LED and note down the corresponding knee voltage.",
-        "Using the formula given, find the value of the Planck's constant."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://ep-iitb.vlabs.ac.in/exp/plancks-constant-graph/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics To determine the Planck's constant from kinetic energy versus frequency graph To determine the Planck's constant from kinetic energy versus frequency graph",
-      "downloadedAt": "2026-12-12T07:57:05.484Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:15:49.841Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-i-new__8",
       "name": "Measurement of Planck’s constant through Black Body Radiation",
       "url": "https://ep-iitb.vlabs.ac.in/exp/black-body-radiation/",
       "extractedTitle": "Measurement of Planck’s constant through Black Body Radiation",
-      "aim": "Chemical Engineering Engineering Physics Measurement of Planck’s constant through Black Body Radiation To determine Planck's constant using black body radiation.",
-      "theory": "Chemical Engineering Engineering Physics Measurement of Planck’s constant through Black Body Radiation A commercially available tungsten filament incandescent light bulb rated at 60 W, 220-240 V. Variac (0-220 V), Connecting wires, Digital multimeters to measure current I and voltage V , Bandpassfilter of red wavelength (650 nm, Thorlabs FB 650-10), Silicon photo-detector (Newport 818-SL), Aperture to modulate power density incident on detector, Digital oscilloscope (BK Precision 2534), Enclosing black box and cylindrical tube (inner diameter= 87:42 mm, outer diameter= 89:39 and length= 41 cm), homemade, Optical rail, homemade. Thermal or blackbody radiation We see objects when light is reflected from them. At high temperatures, bodies become self luminous and start glowing even in the dark. Radiation emitted by a body due to its temperature is called thermal radiation. All bodies not only emit but also absorb such radiations from their surroundings and finally come into thermal equilibrium. If we steadily increase the temperature we notice that the predominant color shifts from dull red through bright yellow-orange to bluish white heat. This change in color shows that the frequency distribution of the emitted radiation changes with temperature. Since the thermal radiation spectrum strongly depends on temperature, we can easily estimate the temperature of a hot body through the emitted radiation. This is the basis of color thermometry [1]. In real practice, the radiation emitted by a body not only depends on the temperature but also depends on the material, shape and nature of its surface. Such factors make it difficult to understand thermal radiation in terms of simple",
-      "procedure": [
-        "The experimental setup is shown in Figure (5). Complete the assembly as sketched in figure (5a). Connect a 60W incandescent light bulb to the variac through an ammeter (digital mulimetrer) in series. A digital voltmeter is also connected in parallel to measure voltage values. The variac is an AC transformer that gives variable voltages.",
-        "Note: Make sure the variac is unplugged when you are making electrical connections. Wear safety gloves. Remember, never touch bare electric wires.",
-        "You are provided with a cylindrical tube with bulb fitted inside it. Inert this cylindrical tube into the black box. Fix the bulb position as shown in Figure (5c). Now assemble the optical components in a way shown in Figure (5d) and connect the silicon photodiode to digital oscilloscope.",
-        "Table 2: Model table for experimental results."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://ep-iitb.vlabs.ac.in/exp/black-body-radiation/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics Measurement of Planck’s constant through Black Body Radiation To determine Planck's constant using black body radiation.",
-      "downloadedAt": "2026-12-12T07:57:05.606Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:15:49.843Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-i-new__9",
       "name": "Determination of ultrasonic waves velocity in liquid media",
       "url": "https://ep-iitb.vlabs.ac.in/exp/ultrasonic-waves-velocity/",
       "extractedTitle": "Determination of ultrasonic waves velocity in liquid media",
-      "aim": "Chemical Engineering Engineering Physics Determination of ultrasonic waves velocity in liquid media To calculate the velocity of ultrasonic sound through liquid media.",
+      "aim": "Chemical Engineering Engineering Physics Determination of ultrasonic waves velocity in liquid media Ultrasonic interferometer (High frequency generator, measuring cell), given liquid. High frequency generator, which excites the quartz crystal, generates longitudinal ultrasonic wave in the experimental liquid. Standing waves are formed within the medium. This results in the formation of resonance and causes a change in the potential difference at the generator which excites the crystal. Due to this, anode current of the generator becomes maximum. The change in the anode current can be measured from the micrometer. The determination of ultrason",
       "theory": "Chemical Engineering Engineering Physics Determination of ultrasonic waves velocity in liquid media Ultrasonic interferometer (High frequency generator, measuring cell), given liquid. High frequency generator, which excites the quartz crystal, generates longitudinal ultrasonic wave in the experimental liquid. Standing waves are formed within the medium. This results in the formation of resonance and causes a change in the potential difference at the generator which excites the crystal. Due to this, anode current of the generator becomes maximum. The change in the anode current can be measured from the micrometer. The determination of ultrasonic wave velocity in liquid media using an ultrasonic interferometer is based on the principles of interference of ultrasonic waves and their propagation through a medium. The determination of ultrasonic wave velocity in liquid media using an ultrasonic interferometer relies on the interference of waves, the measurement of wavelength, and the calculation of velocity based on the change in interference patterns. This experiment is performed to measure the speed of sound in various liquids. The ultrasonic waves generated by transducer crystal at the bottom of the cell passes through the liquid medium being studied. These waves travel to the receiver and reflected back from the metal plate, placed at a distance from the transducer in the liquid. The interference of to and fro waves is observed. The key to measuring the velocity of ultrasonic waves in the liquid is to determine the maximum current generated which occurs with the formation of standing wave pattern. The reflective wave is received by the same transducer and a meter",
       "procedure": [
         "Insert the quartz crystal in the socket at the base and clamp it tightly with the help of a screw provided on one side of the instrument.",
@@ -179,16 +160,16 @@
         "Increase the micrometer setting till the anode current in the ammeter shows a maximum."
       ],
       "simulationUrl": "https://ep-iitb.vlabs.ac.in/exp/ultrasonic-waves-velocity/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics Determination of ultrasonic waves velocity in liquid media To calculate the velocity of ultrasonic sound through liquid media.",
-      "downloadedAt": "2026-12-12T07:57:05.445Z"
+      "summary": "Chemical Engineering Engineering Physics Determination of ultrasonic waves velocity in liquid media Ultrasonic interferometer (High frequency generator, measuring cell), given liquid. High frequency generator, which excites the quartz crystal, generates longitudinal ultrasonic wave in the experimental liquid. Standing waves are formed within the medium. This results in the formation of resonance and causes a change in the potential difference at the generator which excites the crystal. Due to this, anode current of the generator becomes maximum. The change in the anode current can be measured from the micrometer. The determination of ultrason",
+      "downloadedAt": "2026-12-12T16:15:49.842Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-i-new__10",
       "name": "Determination of Hall voltage, and Hall coefficient in Hall effect set up",
       "url": "https://ep-iitb.vlabs.ac.in/exp/hall-voltage-coefficient/",
       "extractedTitle": "Determination of Hall voltage, and Hall coefficient in Hall effect set up",
-      "aim": "Chemical Engineering Engineering Physics Determination of Hall voltage, and Hall coefficient in Hall effect set up 1. To determine the Hall voltage developed across the sample material. 2. To calculate the Hall coefficient and the carrier concentration of the sample",
-      "theory": "Chemical Engineering Engineering Physics Determination of Hall voltage, and Hall coefficient in Hall effect set up Two solenoids, Constant current supply, four probe, Digital gauss meter, Hall effect apparatus (which consist of Constant Current Generator (CCG), digital milli voltmeter and Hall probe). If a current carrying conductor placed in a perpendicular magnetic field, a potential difference will generate in the conductor which is perpendicular to both magnetic field and current. This phenomenon is called Hall Effect. In solid state physics, Hall effect is an important tool to characterize the materials especially semiconductors. It directly determines both the sign and density of charge carriers in a given sample. Consider a rectangular conductor of thickness t kept in XY plane. An electric field is applied in X-direction using Constant Current Generator (CCG), so that current I flow through the sample. If w is the width of the sample and t is the thickness. There for current density is given by If the magnetic field is applied along negative z-axis, the Lorentz force moves the charge carriers (say electrons) toward the y-direction. This results in accumulation of charge carriers at the top edge of the sample. This set up a transverse electric field E y in the sample. This develop a potential difference along y-axis is known as Hall voltage V H and this effect is called Hall Effect. A current is made to flow through the sample material and the voltage difference between its top and bottom is measured using a voltmeter. When the applied magnetic field B=0, the voltage difference will be zero. We know that a current flows in response to an applied electric field with",
+      "aim": "",
+      "theory": "",
       "procedure": [
         "Magnetic field Vs Current.",
         "Hall effect setup.",
@@ -203,9 +184,9 @@
         "Select the Thickness of the material using the slider Thickness.",
         "Vary the Hall current using the slider Hall current."
       ],
-      "simulationUrl": "https://ep-iitb.vlabs.ac.in/exp/hall-voltage-coefficient/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics Determination of Hall voltage, and Hall coefficient in Hall effect set up 1. To determine the Hall voltage developed across the sample material. 2. To calculate the Hall coefficient and the carrier concentration of the sample",
-      "downloadedAt": "2026-12-12T07:57:05.661Z"
+      "simulationUrl": "",
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:15:51.208Z"
     },
     {
       "id": "chemeng-engineering-physics-lab-i-new__11",
@@ -237,17 +218,12 @@
       "name": "Measurement of Planck's constant through Black Body Radiation",
       "url": "https://ep-iitb.vlabs.ac.in/exp/black-body-radiation/",
       "extractedTitle": "Measurement of Planck’s constant through Black Body Radiation",
-      "aim": "Chemical Engineering Engineering Physics Measurement of Planck’s constant through Black Body Radiation To determine Planck's constant using black body radiation.",
-      "theory": "Chemical Engineering Engineering Physics Measurement of Planck’s constant through Black Body Radiation A commercially available tungsten filament incandescent light bulb rated at 60 W, 220-240 V. Variac (0-220 V), Connecting wires, Digital multimeters to measure current I and voltage V , Bandpassfilter of red wavelength (650 nm, Thorlabs FB 650-10), Silicon photo-detector (Newport 818-SL), Aperture to modulate power density incident on detector, Digital oscilloscope (BK Precision 2534), Enclosing black box and cylindrical tube (inner diameter= 87:42 mm, outer diameter= 89:39 and length= 41 cm), homemade, Optical rail, homemade. Thermal or blackbody radiation We see objects when light is reflected from them. At high temperatures, bodies become self luminous and start glowing even in the dark. Radiation emitted by a body due to its temperature is called thermal radiation. All bodies not only emit but also absorb such radiations from their surroundings and finally come into thermal equilibrium. If we steadily increase the temperature we notice that the predominant color shifts from dull red through bright yellow-orange to bluish white heat. This change in color shows that the frequency distribution of the emitted radiation changes with temperature. Since the thermal radiation spectrum strongly depends on temperature, we can easily estimate the temperature of a hot body through the emitted radiation. This is the basis of color thermometry [1]. In real practice, the radiation emitted by a body not only depends on the temperature but also depends on the material, shape and nature of its surface. Such factors make it difficult to understand thermal radiation in terms of simple",
-      "procedure": [
-        "The experimental setup is shown in Figure (5). Complete the assembly as sketched in figure (5a). Connect a 60W incandescent light bulb to the variac through an ammeter (digital mulimetrer) in series. A digital voltmeter is also connected in parallel to measure voltage values. The variac is an AC transformer that gives variable voltages.",
-        "Note: Make sure the variac is unplugged when you are making electrical connections. Wear safety gloves. Remember, never touch bare electric wires.",
-        "You are provided with a cylindrical tube with bulb fitted inside it. Inert this cylindrical tube into the black box. Fix the bulb position as shown in Figure (5c). Now assemble the optical components in a way shown in Figure (5d) and connect the silicon photodiode to digital oscilloscope.",
-        "Table 2: Model table for experimental results."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://ep-iitb.vlabs.ac.in/exp/black-body-radiation/simulation/index.html",
-      "summary": "Chemical Engineering Engineering Physics Measurement of Planck’s constant through Black Body Radiation To determine Planck's constant using black body radiation.",
-      "downloadedAt": "2026-12-12T07:57:05.606Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:15:49.843Z"
     }
   ]
 }

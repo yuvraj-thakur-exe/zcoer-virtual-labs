@@ -13,7 +13,7 @@
       "procedure": [],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/arithmetic-operations/simulation/index.html",
       "summary": "Computer Science and Engineering Python Programming Lab Arithmetic Operations In this experiment the Student will be able to understand the basics of Arithmetic Operations used in Python programming Language with the help of a iterative simulator.",
-      "downloadedAt": "2026-12-12T07:56:41.360Z"
+      "downloadedAt": "2026-12-12T16:14:58.360Z"
     },
     {
       "id": "cse-python-programming-lab__2",
@@ -25,7 +25,7 @@
       "procedure": [],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/built-in-functions/simulation/index.html",
       "summary": "Computer Science and Engineering Python Programming Lab Built-in Functions In this experiment the Student will be able to understand the basics of functions used in Python programming language with the help of a iterative simulator.",
-      "downloadedAt": "2026-12-12T07:56:41.159Z"
+      "downloadedAt": "2026-12-12T16:14:59.950Z"
     },
     {
       "id": "cse-python-programming-lab__3",
@@ -35,21 +35,21 @@
       "aim": "Computer Science and Engineering Python Programming Lab In this experiment the Student will be able to understand the flow of controls and types of loops used in Python programming language with the help of a iterative simulator.",
       "theory": "Computer Science and Engineering Python Programming Lab The execution of programming language codes is done by a compiler. A compiler is given a set of codes or rather a sequence of codes that perform a desired task. The task may or may not be repetitive but the compiler is smart enough to process it. Such repetitive code is known as a 'loop'. Loop is a sequential set of instructions which gets executed multiple times to reduce minimize the repetition of code. In Python, we have two types of loops : ii. while loop To understand the functioning and flow of a loop, you must get familiar with the term 'block'. A block is the smallest unit in a loop which performs one particular task. 'For' loop : for object in range(initialization, limit, update ): The above given syntax is of for loop where we put the object name after 'for' and the limit inside 'range( )'. 'While' loop : while expression: The above statement is for while loop, where the testing condition is placed after while and it is followed by the statements placed in the loop body. Hello people Hello people Hello people Nested loops : A nested loop is an inner loop in the loop body of the outer loop. The inner or outer loop can be any type, such as a while loop or for loop. For example, the outer for loop can contain a while loop and vice versa 1 Outer loop is executed only once 1 Inner loop is executed until to completion 2 Inner loop is executed until to completion 2 Outer loop is executed only once 1 Inner loop is executed until to completion 2 Inner loop is executed until to completion",
       "procedure": [],
-      "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/loops/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Computer Science and Engineering Python Programming Lab In this experiment the Student will be able to understand the flow of controls and types of loops used in Python programming language with the help of a iterative simulator.",
-      "downloadedAt": "2026-12-12T07:56:41.110Z"
+      "downloadedAt": "2026-12-12T16:15:00.334Z"
     },
     {
       "id": "cse-python-programming-lab__4",
       "name": "Data Types",
       "url": "https://python-iitk.vlabs.ac.in/exp/data-types/",
       "extractedTitle": "Data Types",
-      "aim": "Computer Science and Engineering Python Programming Lab In this experiment, user will learn about the various array types in Python programming language. To implement those data types in programs.",
+      "aim": "Computer Science and Engineering Python Programming Lab Before starting with arrays you must know the concept of mutability. An object may be classified into two categories : ii. Immutable Mutable are those objects whose value can be altered after assigning a particular value. Immutable are those objects whose value can not be altered after assigning of a value. List And Dictionary are Mutable. Tuples are Immutable. Data Type Character i.List Mutable ii.Tuple Immutable iii.Dictionary Mutable It is a collection of data in which date is stored in ordered form. Syntax : object_name = [ elements ] The above mentioned syntax is of list where the e",
       "theory": "Computer Science and Engineering Python Programming Lab Before starting with arrays you must know the concept of mutability. An object may be classified into two categories : ii. Immutable Mutable are those objects whose value can be altered after assigning a particular value. Immutable are those objects whose value can not be altered after assigning of a value. List And Dictionary are Mutable. Tuples are Immutable. Data Type Character i.List Mutable ii.Tuple Immutable iii.Dictionary Mutable It is a collection of data in which date is stored in ordered form. Syntax : object_name = [ elements ] The above mentioned syntax is of list where the elements are mentioned in square brackets. ['apple', 'banana', 'cherry'] A tuple is a collection of data which is mostly similar to a list except that it is immutable i.e. the value once stored in a tuple cannot be changed. Though tuple allows concatenation. Syntax : object_name = ( elements ) This is the syntax of a tuple, where elements are placed under parenthesis. ('apple', 'banana', 'cherry') Tuples allow duplicate values: ('apple', 'banana', 'cherry','apple') Dictionary is a collection of data which is not sequential like a list, thus indexing is not possible. It consists of a key and its value. Example : dict1 = {1 : \"Red\", 2 : \"Blue\", 3 : \"Green\"} The above syntax is for a dictionary where the elements are placed under curly brackets. {'brand': 'Ford', 'model': 'Mustang', 'year': 1964} Duplicates are not allowed in dictionary. {'brand': 'Ford', 'model': 'Mustang', 'year': 2020} Duplicate values will overwrite existing values",
       "procedure": [],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/data-types/simulation/index.html",
-      "summary": "Computer Science and Engineering Python Programming Lab In this experiment, user will learn about the various array types in Python programming language. To implement those data types in programs.",
-      "downloadedAt": "2026-12-12T07:56:40.896Z"
+      "summary": "Computer Science and Engineering Python Programming Lab Before starting with arrays you must know the concept of mutability. An object may be classified into two categories : ii. Immutable Mutable are those objects whose value can be altered after assigning a particular value. Immutable are those objects whose value can not be altered after assigning of a value. List And Dictionary are Mutable. Tuples are Immutable. Data Type Character i.List Mutable ii.Tuple Immutable iii.Dictionary Mutable It is a collection of data in which date is stored in ordered form. Syntax : object_name = [ elements ] The above mentioned syntax is of list where the e",
+      "downloadedAt": "2026-12-12T16:15:01.466Z"
     },
     {
       "id": "cse-python-programming-lab__5",
@@ -61,19 +61,19 @@
       "procedure": [],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/strings/simulation/index.html",
       "summary": "Computer Science and Engineering Python Programming Lab In this experiment, user will learn - The concepts of string in Python programming language. To implement the operations that can be performed in a string.",
-      "downloadedAt": "2026-12-12T07:56:40.910Z"
+      "downloadedAt": "2026-12-12T16:14:58.953Z"
     },
     {
       "id": "cse-python-programming-lab__6",
       "name": "Classes and Objects",
       "url": "https://python-iitk.vlabs.ac.in/exp/classes-and-objects/",
-      "extractedTitle": "Classes And Objects",
-      "aim": "Computer Science and Engineering Python Programming Lab Classes And Objects In this experiment Student will learn the concept of class and object",
+      "extractedTitle": "Classes and Objects",
+      "aim": "Computer Science and Engineering Python Programming Lab Classes And Objects A class is a user-defined blueprint or prototype from which objects are created. Classes provide a means of bundling data and functionality together. Creating a new class creates a new type of object, allowing new instances of that type to be made class class_name: How to define class objects An Object is an instance of a Class. A class is like a blueprint while an instance is a copy of the class with actual values. An object consists of : State: It is represented by the attributes of an object. It also reflects the properties of an object. Behavior: It is represented",
       "theory": "Computer Science and Engineering Python Programming Lab Classes And Objects A class is a user-defined blueprint or prototype from which objects are created. Classes provide a means of bundling data and functionality together. Creating a new class creates a new type of object, allowing new instances of that type to be made class class_name: How to define class objects An Object is an instance of a Class. A class is like a blueprint while an instance is a copy of the class with actual values. An object consists of : State: It is represented by the attributes of an object. It also reflects the properties of an object. Behavior: It is represented by the methods of an object. It also reflects the response of an object to other objects. Identity: It gives a unique name to an object and enables one object to interact with other objects Object_name.class_name() I'm a graduate I'm a student The self method Class methods must have an extra first parameter in the method definition. We do not give a value for this parameter when we call the method, Python provides it. If we have a method that takes no arguments, then we still have to have one argument. When we call a method of this object as myobject.method(arg1, arg2), this is automatically converted by Python into MyClass.method(myobject, arg1, arg2) The init method is similar to constructors in C++ and Java. Constructors are used to initializing the object’s state. It runs as soon as an object of a class is instantiated. The method is useful to do any initialization you want to do with your object. Hello, my name is John Class and Instance Variables: Class variables is a variable that is shared by all instances of a class. They",
       "procedure": [],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/classes-and-objects/simulation/index.html",
-      "summary": "Computer Science and Engineering Python Programming Lab Classes And Objects In this experiment Student will learn the concept of class and object",
-      "downloadedAt": "2026-12-12T07:56:40.886Z"
+      "summary": "Computer Science and Engineering Python Programming Lab Classes And Objects A class is a user-defined blueprint or prototype from which objects are created. Classes provide a means of bundling data and functionality together. Creating a new class creates a new type of object, allowing new instances of that type to be made class class_name: How to define class objects An Object is an instance of a Class. A class is like a blueprint while an instance is a copy of the class with actual values. An object consists of : State: It is represented by the attributes of an object. It also reflects the properties of an object. Behavior: It is represented",
+      "downloadedAt": "2026-12-12T16:15:01.543Z"
     },
     {
       "id": "cse-python-programming-lab__7",
@@ -93,7 +93,7 @@
       ],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/built-in-modules/simulation/index.html",
       "summary": "Computer Science and Engineering Python Programming Lab Modules in Python In this experiment you will perform specific functions.",
-      "downloadedAt": "2026-12-12T07:56:41.417Z"
+      "downloadedAt": "2026-12-12T16:14:58.161Z"
     },
     {
       "id": "cse-python-programming-lab__8",
@@ -105,7 +105,7 @@
       "procedure": [],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/constructors-and-inheritance/simulation/index.html",
       "summary": "Computer Science and Engineering Python Programming Lab Constructor and Inheritance In this experiment, user will learn the concepts of Constructor and Inheritance in Python programming language. To implement those concepts in solving a simple problem in the simulator.",
-      "downloadedAt": "2026-12-12T07:56:41.448Z"
+      "downloadedAt": "2026-12-12T16:14:58.670Z"
     },
     {
       "id": "cse-python-programming-lab__9",
@@ -124,7 +124,7 @@
       ],
       "simulationUrl": "https://python-iitk.vlabs.ac.in/exp/file-operators/simulation/index.html",
       "summary": "Computer Science and Engineering Python Programming Lab File Operation In this experiment user will understand file operations.",
-      "downloadedAt": "2026-12-12T07:56:40.918Z"
+      "downloadedAt": "2026-12-12T16:14:58.484Z"
     }
   ]
 }

@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "",
       "summary": "Computer Science and Engineering Pattern recognition Feature Representation To understand how the representation of an object within a computer influences its classification as a member of a particular class. This experiment involves exploring the concept of feature space, designing custom features, and evaluating classification performance using a Nearest Neighbor approach.",
-      "downloadedAt": "2026-12-12T07:56:42.742Z"
+      "downloadedAt": "2026-12-12T16:15:00.100Z"
     },
     {
       "id": "cse-pattern-recognition-virtual-lab__2",
@@ -49,14 +49,14 @@
       ],
       "simulationUrl": "https://cse20-iiith.vlabs.ac.in/exp/mean-and-covariance/simulation/index.html",
       "summary": "Computer Science and Engineering Pattern recognition Mean and Covariance The locations at which the samples of a class can appear in the feature space can be statistically modeled using a distribution or density function. There are different properties of the density function that allows us to gain an understanding of the class under consideration. The most popular metrics are the mean and variance (or covariance matrix). In the case of normal densities, these two parameters completely characterize the density itself, and hence are denoted as the parameters of the density: N(mean,cov). In this experiment, we will try to gain an understanding ",
-      "downloadedAt": "2026-12-12T07:56:40.847Z"
+      "downloadedAt": "2026-12-12T16:14:58.262Z"
     },
     {
       "id": "cse-pattern-recognition-virtual-lab__3",
       "name": "Linear Perceptron Learning",
       "url": "https://cse20-iiith.vlabs.ac.in/exp/linear-perceptron-learning/",
       "extractedTitle": "Linear Perceptron Learning",
-      "aim": "Computer Science and Engineering Pattern recognition Linear Perceptron Learning The linear perceptron is one of the simplest learning algorithms for a two-class classifier. Given a set of data points in d-dimensions, belonging to two classes, C₁ and C₂, the algorithm tries to find a linear separating hyper-plane between the samples of the two classes. Key Concepts If the samples are in one dimension, the separating hyperplane would be a point If the samples are in two dimensions, the separating hyperplane would be a line If the samples are in three dimensions, the separating hyperplane would be a plane The specific algorithm that we look into is a special case of a class of algorithms that uses gradient descent on a carefully defined objective function to arrive at a solution.",
+      "aim": "Computer Science and Engineering Pattern recognition Linear Perceptron Learning Basic Concepts The linear perceptron is a fundamental algorithm for binary classification that learns a linear decision boundary to separate two classes. The key components are: Input Space : A d d d -dimensional feature space where each data point is represented as a vector x = ( x 1 , x 2 , … , x n ) \\mathbf{x} = (x_1, x_2, \\ldots, x_n) x = ( x 1 ​ , x 2 ​ , … , x n ​ ) Weight Vector : A vector w = ( w 1 , w 2 , … , w n ) \\mathbf{w} = (w_1, w_2, \\ldots, w_n) w = ( w 1 ​ , w 2 ​ , … , w n ​ ) that defines the orientation of the decision boundary Bias Term : A sca",
       "theory": "Computer Science and Engineering Pattern recognition Linear Perceptron Learning Basic Concepts The linear perceptron is a fundamental algorithm for binary classification that learns a linear decision boundary to separate two classes. The key components are: Input Space : A d d d -dimensional feature space where each data point is represented as a vector x = ( x 1 , x 2 , … , x n ) \\mathbf{x} = (x_1, x_2, \\ldots, x_n) x = ( x 1 ​ , x 2 ​ , … , x n ​ ) Weight Vector : A vector w = ( w 1 , w 2 , … , w n ) \\mathbf{w} = (w_1, w_2, \\ldots, w_n) w = ( w 1 ​ , w 2 ​ , … , w n ​ ) that defines the orientation of the decision boundary Bias Term : A scalar w 0 w_0 w 0 ​ that shifts the decision boundary from the origin Decision Function : f ( x ) = w ⋅ x + w 0 f(\\mathbf{x}) = \\mathbf{w} \\cdot \\mathbf{x} + w_0 f ( x ) = w ⋅ x + w 0 ​ , where: f ( x ) > 0 f(\\mathbf{x}) > 0 f ( x ) > 0 for class C 1 C_1 C 1 ​ f ( x ) < 0 f(\\mathbf{x}) < 0 f ( x ) < 0 for class C 2 C_2 C 2 ​ Mathematical Formulation Decision Boundary The decision boundary is defined by the hyperplane: w ⋅ x + w 0 = 0 \\mathbf{w} \\cdot \\mathbf{x} + w_0 = 0 w ⋅ x + w 0 ​ = 0 Learning Rule The perceptron learning algorithm updates the weights using the following rule: If a point x \\mathbf{x} x is misclassified: For class C 1 C_1 C 1 ​ (should be positive but is negative): w = w + η x \\mathbf{w} = \\mathbf{w} + \\eta\\mathbf{x} w = w + η x w 0 = w 0 + η w_0 = w_0 + \\eta w 0 ​ = w 0 ​ + η For class C 2 C_2 C 2 ​ (should be negative but is positive): w = w − η x \\mathbf{w} = \\mathbf{w} - \\eta\\mathbf{x} w = w − η x w 0 = w 0 − η w_0 = w_0 - \\eta w 0 ​ = w 0 ​ − η where η \\eta η is the learning rate. Convergence Properties Linear",
       "procedure": [
         "Click anywhere on the canvas to add a training point.",
@@ -73,8 +73,8 @@
         "Modify the Decay Rate using its slider. This influences how quickly the learning rate decays over time: Low decay → stable learning"
       ],
       "simulationUrl": "https://cse20-iiith.vlabs.ac.in/exp/linear-perceptron-learning/simulation/index.html",
-      "summary": "Computer Science and Engineering Pattern recognition Linear Perceptron Learning The linear perceptron is one of the simplest learning algorithms for a two-class classifier. Given a set of data points in d-dimensions, belonging to two classes, C₁ and C₂, the algorithm tries to find a linear separating hyper-plane between the samples of the two classes. Key Concepts If the samples are in one dimension, the separating hyperplane would be a point If the samples are in two dimensions, the separating hyperplane would be a line If the samples are in three dimensions, the separating hyperplane would be a plane The specific algorithm that we look into",
-      "downloadedAt": "2026-12-12T07:56:41.075Z"
+      "summary": "Computer Science and Engineering Pattern recognition Linear Perceptron Learning Basic Concepts The linear perceptron is a fundamental algorithm for binary classification that learns a linear decision boundary to separate two classes. The key components are: Input Space : A d d d -dimensional feature space where each data point is represented as a vector x = ( x 1 , x 2 , … , x n ) \\mathbf{x} = (x_1, x_2, \\ldots, x_n) x = ( x 1 ​ , x 2 ​ , … , x n ​ ) Weight Vector : A vector w = ( w 1 , w 2 , … , w n ) \\mathbf{w} = (w_1, w_2, \\ldots, w_n) w = ( w 1 ​ , w 2 ​ , … , w n ​ ) that defines the orientation of the decision boundary Bias Term : A sca",
+      "downloadedAt": "2026-12-12T16:14:59.826Z"
     },
     {
       "id": "cse-pattern-recognition-virtual-lab__4",
@@ -99,7 +99,7 @@
       ],
       "simulationUrl": "https://cse20-iiith.vlabs.ac.in/exp/generation-of-random-variables/simulation/index.html",
       "summary": "Computer Science and Engineering Pattern recognition Generation of Random Variables Understanding Random Variables Random numbers are fundamental in modeling noise and uncertainty in real-world processes. The nature of randomness varies according to the underlying phenomena. This experiment aims to help you understand: Different types of probability distributions How to generate random numbers with specific distributions The relationship between probability distributions and real-world phenomena Example: Rolling Dice Consider the following examples: Rolling a single die: Results vary between 1 to 6, with equal probability Rolling two dice: Th",
-      "downloadedAt": "2026-12-12T07:56:41.386Z"
+      "downloadedAt": "2026-12-12T16:14:57.929Z"
     },
     {
       "id": "cse-pattern-recognition-virtual-lab__5",
@@ -124,7 +124,7 @@
       ],
       "simulationUrl": "https://cse20-iiith.vlabs.ac.in/exp/bayesian-classification/simulation/index.html",
       "summary": "Computer Science and Engineering Pattern recognition Bayesian Classification Understanding Classification Approaches Discriminative vs Generative Classifiers Discriminative Classifiers (e.g., Linear Perceptrons) Learn decision boundaries directly Effective for well-separated classes Focus on class separation Simpler to implement Generative Classifiers (Bayesian Approach) Model each class as a random vector Use probability distributions/density functions Consider class likelihoods More flexible in handling complex data Bayesian Classification The experiment focuses on understanding how Bayesian classification: Computes class probabilities usin",
-      "downloadedAt": "2026-12-12T07:56:41.123Z"
+      "downloadedAt": "2026-12-12T16:14:58.014Z"
     },
     {
       "id": "cse-pattern-recognition-virtual-lab__6",
@@ -149,7 +149,7 @@
       ],
       "simulationUrl": "https://cse20-iiith.vlabs.ac.in/exp/mle/simulation/index.html",
       "summary": "Computer Science and Engineering Pattern recognition MLE: Learning the Classifier from Data In the previous experiment, we learned how to generate a classifier, given models for each of the classes, using Bayes' Rule. The next goal is to learn such a classifier automatically, given a set of labelled samples from each of the possible classes. Before doing this experiment, you should ensure that you have understood the previous experiment on Bayesian Classification as well as the experiment on Mean and Covariance Estimation from Data. The idea behind maximum likelihood parameter estimation is to determine the parameters that maximize the probab",
-      "downloadedAt": "2026-12-12T07:56:41.146Z"
+      "downloadedAt": "2026-12-12T16:14:58.263Z"
     },
     {
       "id": "cse-pattern-recognition-virtual-lab__7",
@@ -174,7 +174,7 @@
       ],
       "simulationUrl": "https://cse20-iiith.vlabs.ac.in/exp/mst-based/simulation/index.html",
       "summary": "Computer Science and Engineering Pattern recognition Data Clustering: K-means, MST based Data clustering is the process of organizing objects into groups or clusters based on similarity, where objects within the same cluster are more similar to each other than to those in other clusters. Key Components of Clustering 1. Similarity Measures Define proximity between pairs of objects Calculate relationships between data points Help determine cluster membership 2. Clustering Algorithms Two main approaches: Hierarchical : Builds nested clusters Partition-based : Divides data into non-overlapping clusters 3. Algorithm Selection Criteria Type and siz",
-      "downloadedAt": "2026-12-12T07:56:40.588Z"
+      "downloadedAt": "2026-12-12T16:14:59.814Z"
     }
   ]
 }

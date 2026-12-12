@@ -8,8 +8,8 @@
       "name": "Policy Iteration",
       "url": "https://ai1-iiith.vlabs.ac.in/exp/policy-iteration/",
       "extractedTitle": "Policy Iteration",
-      "aim": "Computer Science and Engineering Artificial Intelligence I Policy Iteration This experiment is designed to demonstrate the policy iteration algorithm applied in a Gridworld setting. It offers an interactive platform where users can observe and analyze the evolution of policies at each iteration within the Markov Decision Process (MDP). Interactive Policy Visualization: Enable users to visually track policy changes in the Gridworld at each iteration. Customizable MDP Dynamics: Allow users to modify the MDP dynamics, facilitating a deeper understanding of how policy adaptation occurs under different conditions. Demonstrate Convergence: Clearly illustrate the process of convergence, showing how iterative policy refinement leads to optimal decision-making in the Gridworld. The experiment is tailored for learners interested in reinforcement le",
-      "theory": "Computer Science and Engineering Artificial Intelligence I Policy Iteration Policy Iteration Introduction to Policy Iteration Policy Iteration is a fundamental algorithm in reinforcement learning, particularly suited for optimizing decision-making processes in environments modeled by Markov Decision Processes (MDPs). It's like having a map and a compass in a territory where each crossroad is a decision point that leads to different paths with varying rewards. Policy Iteration methodically tests and refines each route, aiming to discover the most rewarding path through the set of decisions. Imagine playing a game where every move dictates the outcome, but the best strategies aren't clear-cut. This is where Policy Iteration comes into play. In artificial intelligence, particularly within environments that require a series of decisions leading to a goal, we seek a guide—a policy—that consistently leads to success. Policy Iteration is the rigorous, step-wise guide that leads the path to the best possible decisions in complex, uncertain environments known as Markov Decision Processes (MDPs). Consider a game of Gridworld, where an agent must navigate through a grid to reach a goal. The agent can move up, down, left, or right, and each action leads to a different cell—or state—on the grid. Some cells might offer rewards (like coins) while others might present penalties (like traps). Policy Iteration helps the agent explore different paths, learn from each move, and ultimately find the most rewarding route to the goal. Markov Decision Processes (MDPs) MDPs offer a structured approach to decision-making problems where outcomes are partly random and partly under the control of a",
+      "aim": "",
+      "theory": "",
       "procedure": [
         "Double Click/Single Click on any cell in the grid to change its state. Terminal States: These are your target or end points (like a charging station).",
         "Blocked States: These are obstacles or no-go areas.",
@@ -22,15 +22,15 @@
         "When the State Value Functions of all cells stabilize, an Optimal Policy is achieved. A message will be displayed indicating that the best strategy has been found."
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/policy-iteration/simulation/index.html",
-      "summary": "Computer Science and Engineering Artificial Intelligence I Policy Iteration This experiment is designed to demonstrate the policy iteration algorithm applied in a Gridworld setting. It offers an interactive platform where users can observe and analyze the evolution of policies at each iteration within the Markov Decision Process (MDP). Interactive Policy Visualization: Enable users to visually track policy changes in the Gridworld at each iteration. Customizable MDP Dynamics: Allow users to modify the MDP dynamics, facilitating a deeper understanding of how policy adaptation occurs under different conditions. Demonstrate Convergence: Clearly ",
-      "downloadedAt": "2026-12-12T07:56:35.523Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:14:34.672Z"
     },
     {
       "id": "cse-artificial-intelligence-i-lab-new__2",
       "name": "Value Iteration",
       "url": "https://ai1-iiith.vlabs.ac.in/exp/value-iteration/",
       "extractedTitle": "Value Iteration",
-      "aim": "Computer Science and Engineering Artificial Intelligence I Value Iteration Value Iteration Introduction to Value Iteration Value Iteration is a core algorithm in reinforcement learning, designed to find the optimal policy π in environments modeled as Markov Decision Processes (MDPs). It differentiates from other strategies like Policy Iteration by focusing on perfecting the value function V(s), which quantifies the expected long-term return from each state s. Picture a robot in a labyrinth, tasked with finding the most efficient route to a charging station. Each decision it makes can lead to different outcomes—a dead-end, a step closer to the",
+      "aim": "Computer Science and Engineering Artificial Intelligence I Value Iteration This experiment is structured to demonstrate the value iteration algorithm applied in a Gridworld setting. It provides an interactive and educational platform where users can observe and analyze the evolution of value functions and derived policies at each iteration within the Markov Decision Process (MDP). Interactive Value Function Visualization: Enable users to visually track the changes in value functions across the Gridworld at each iteration, enhancing understanding of the value iteration process. Customizable MDP Dynamics: Allow users to adjust the MDP parameters and environmental conditions, offering insights into how different settings influence the value iteration process and the resulting policies. Demonstrate Convergence and Policy Extraction: Clearly i",
       "theory": "Computer Science and Engineering Artificial Intelligence I Value Iteration Value Iteration Introduction to Value Iteration Value Iteration is a core algorithm in reinforcement learning, designed to find the optimal policy π in environments modeled as Markov Decision Processes (MDPs). It differentiates from other strategies like Policy Iteration by focusing on perfecting the value function V(s), which quantifies the expected long-term return from each state s. Picture a robot in a labyrinth, tasked with finding the most efficient route to a charging station. Each decision it makes can lead to different outcomes—a dead-end, a step closer to the goal, or reaching the goal itself. Value Iteration arms the robot with the ability to foresee and evaluate the potential future payoff of each action, thereby guiding it to choose the path that optimizes its chances of reaching the charger in the most effective way. Gridworld Example In Gridworld, the agent needs to find the optimal path to a charging station, navigating a grid that contains rewards and pitfalls. Value Iteration methodically updates the expected utility of each grid cell, enabling the robot to eventually discern the most rewarding path to its destination. Markov Decision Processes (MDPs) Explained MDPs are frameworks for decision-making where outcomes are partially random and partially under your control. They consist of: States (S): These are like the rooms in our game. Each state represents a scenario you might find yourself in. Actions (A): These are the choices you can make in each state, like choosing a door in a room. Transition Probabilities (P(s'|s,a)): This tells you the likelihood of ending up in a new",
       "procedure": [
         "In the practice section, double click/single click on cells to change them. Terminal States: Goal states like the charging station.",
@@ -43,15 +43,15 @@
         "A message will be displayed when the State Value Functions of all states converge, indicating the selection of an Optimal Policy ."
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/value-iteration/simulation/index.html",
-      "summary": "Computer Science and Engineering Artificial Intelligence I Value Iteration Value Iteration Introduction to Value Iteration Value Iteration is a core algorithm in reinforcement learning, designed to find the optimal policy π in environments modeled as Markov Decision Processes (MDPs). It differentiates from other strategies like Policy Iteration by focusing on perfecting the value function V(s), which quantifies the expected long-term return from each state s. Picture a robot in a labyrinth, tasked with finding the most efficient route to a charging station. Each decision it makes can lead to different outcomes—a dead-end, a step closer to the",
-      "downloadedAt": "2026-12-12T07:56:36.943Z"
+      "summary": "Computer Science and Engineering Artificial Intelligence I Value Iteration This experiment is structured to demonstrate the value iteration algorithm applied in a Gridworld setting. It provides an interactive and educational platform where users can observe and analyze the evolution of value functions and derived policies at each iteration within the Markov Decision Process (MDP). Interactive Value Function Visualization: Enable users to visually track the changes in value functions across the Gridworld at each iteration, enhancing understanding of the value iteration process. Customizable MDP Dynamics: Allow users to adjust the MDP parameter",
+      "downloadedAt": "2026-12-12T16:14:32.216Z"
     },
     {
       "id": "cse-artificial-intelligence-i-lab-new__3",
       "name": "Q learning",
       "url": "https://ai1-iiith.vlabs.ac.in/exp/q-learning/",
-      "extractedTitle": "Q-Learning",
-      "aim": "Computer Science and Engineering Artificial Intelligence I This experiment is designed to illustrate the Q-Learning algorithm in a Gridworld setting. It serves as an educational and interactive tool, allowing users to observe and analyze the update process of Q-values and the development of policies in real-time within a Reinforcement Learning (RL) framework. Interactive Q-Value Visualization: This feature allows users to visually monitor the updates of Q-values in the Gridworld after each action. The visualization aims to enhance the understanding of the Q-Learning process, highlighting how state-action pairs are evaluated and revised, which reflects the learning progress of the agent. Customizable RL Scenarios: Participants can adjust key parameters and environmental conditions relevant to Q-Learning, such as the learning rate, discount",
+      "extractedTitle": "Q learning",
+      "aim": "Computer Science and Engineering Artificial Intelligence I Introduction Q-learning is a popular reinforcement learning algorithm that enables an agent to learn an optimal policy for taking actions in an environment by estimating the expected long-term reward of each action in a given state. It is a model-free approach, meaning it does not require knowledge of the underlying dynamics of the environment. Q-learning uses a trial-and-error approach to iteratively update the Q-values for each state-action pair, based on the reward feedback received from the environment. Through repeated interactions with the environment, the agent gradually learns",
       "theory": "Computer Science and Engineering Artificial Intelligence I Introduction Q-learning is a popular reinforcement learning algorithm that enables an agent to learn an optimal policy for taking actions in an environment by estimating the expected long-term reward of each action in a given state. It is a model-free approach, meaning it does not require knowledge of the underlying dynamics of the environment. Q-learning uses a trial-and-error approach to iteratively update the Q-values for each state-action pair, based on the reward feedback received from the environment. Through repeated interactions with the environment, the agent gradually learns an optimal policy that maximizes its long-term reward. Q-learning has several parameters that can be tuned to improve its performance in different environments. Here are some of the key parameters used in Q-learning: Learning rate (alpha) : The learning rate controls how much the Q-values are updated at each iteration. A high learning rate means that the agent learns quickly from new experiences, but may also overwrite useful information from previous experiences. A low learning rate means that the agent learns slowly but is more likely to converge to the optimal policy. Discount factor (gamma) : The discount factor controls the importance of future rewards in the agent's decision-making. A high discount factor means that the agent cares more about long-term rewards, while a low discount factor means that the agent focuses more on short-term rewards. Choosing the right discount factor depends on the environment and the task, as it affects the tradeoff between exploration and exploitation. Exploration rate (epsilon) : The exploration",
       "procedure": [
         "In the practice section, double click/single click on cells to modify them. Terminal States: Mark goal states (e.g., charging stations) by single-clicking to turn them green.",
@@ -65,15 +65,15 @@
         "A notification will be displayed when the Q values for all actions converge, indicating the selection of an Optimal Policy ."
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/q-learning/simulation/index.html",
-      "summary": "Computer Science and Engineering Artificial Intelligence I This experiment is designed to illustrate the Q-Learning algorithm in a Gridworld setting. It serves as an educational and interactive tool, allowing users to observe and analyze the update process of Q-values and the development of policies in real-time within a Reinforcement Learning (RL) framework. Interactive Q-Value Visualization: This feature allows users to visually monitor the updates of Q-values in the Gridworld after each action. The visualization aims to enhance the understanding of the Q-Learning process, highlighting how state-action pairs are evaluated and revised, which",
-      "downloadedAt": "2026-12-12T07:56:34.871Z"
+      "summary": "Computer Science and Engineering Artificial Intelligence I Introduction Q-learning is a popular reinforcement learning algorithm that enables an agent to learn an optimal policy for taking actions in an environment by estimating the expected long-term reward of each action in a given state. It is a model-free approach, meaning it does not require knowledge of the underlying dynamics of the environment. Q-learning uses a trial-and-error approach to iteratively update the Q-values for each state-action pair, based on the reward feedback received from the environment. Through repeated interactions with the environment, the agent gradually learns",
+      "downloadedAt": "2026-12-12T16:14:33.359Z"
     },
     {
       "id": "cse-artificial-intelligence-i-lab-new__4",
       "name": "AI Depth First Search",
       "url": "https://ai1-iiith.vlabs.ac.in/exp/ai-depth-first-search/",
-      "extractedTitle": "Depth First Search",
-      "aim": "Computer Science and Engineering Artificial Intelligence I Depth First Search To understand how Depth First Search algorithm works.",
+      "extractedTitle": "AI Depth First Search",
+      "aim": "Computer Science and Engineering Artificial Intelligence I Depth First Search Introduction Depth First Search (DFS) is an uninformed search algorithm for traversing a graph. DFS explores as far as possible along each branch of a search tree it creates, before backtracking and exploring the next branch. It uses a LIFO (Last In First Out) queue to keep track of the vertices yet to be explored and visits the child vertices before visiting the neighbor vertices. A LIFO queue means that the most recently generated node is chosen for expansion. The search proceeds immediately to the deepest level of the search tree, where the nodes have no successo",
       "theory": "Computer Science and Engineering Artificial Intelligence I Depth First Search Introduction Depth First Search (DFS) is an uninformed search algorithm for traversing a graph. DFS explores as far as possible along each branch of a search tree it creates, before backtracking and exploring the next branch. It uses a LIFO (Last In First Out) queue to keep track of the vertices yet to be explored and visits the child vertices before visiting the neighbor vertices. A LIFO queue means that the most recently generated node is chosen for expansion. The search proceeds immediately to the deepest level of the search tree, where the nodes have no successors. It is a fundamental algorithm used in various applications such as maze solving, topological sorting, and finding connected components due to its simplicity and efficiency. The DFS algorithm explores the graph by visiting child vertices before visiting the neighbor vertices. It uses a stack (LIFO queue) to keep track of the vertices yet to be explored. Here are the steps for the DFS algorithm based on graph traversal: STEP 1: Set visited as 0 for all nodes in the Graph. STEP 2: Create an empty stack and push the selected root node onto the stack. STEP 3: While the stack is not empty, do the following: Pop a node N from the stack. If N has not been visited, mark it as visited (visited[N] = 1) and process it (e.g., print it or perform an operation). Push all the unvisited child nodes of N onto the stack. STEP 4: Repeat step 3 until the stack is empty. STEP 5: EXIT Tree Formation During the execution of DFS on a graph, a depth-first search tree (also known as a DFS tree) is formed. The DFS tree is an undirected tree that represents",
       "procedure": [
         "In practice section, create a graph, or use the preset tree and select the starting node.",
@@ -81,8 +81,8 @@
         "After all the nodes have turned black, you have reached the end. You can start again with different parameters."
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/ai-depth-first-search/simulation/simulation.html",
-      "summary": "Computer Science and Engineering Artificial Intelligence I Depth First Search To understand how Depth First Search algorithm works.",
-      "downloadedAt": "2026-12-12T07:56:35.000Z"
+      "summary": "Computer Science and Engineering Artificial Intelligence I Depth First Search Introduction Depth First Search (DFS) is an uninformed search algorithm for traversing a graph. DFS explores as far as possible along each branch of a search tree it creates, before backtracking and exploring the next branch. It uses a LIFO (Last In First Out) queue to keep track of the vertices yet to be explored and visits the child vertices before visiting the neighbor vertices. A LIFO queue means that the most recently generated node is chosen for expansion. The search proceeds immediately to the deepest level of the search tree, where the nodes have no successo",
+      "downloadedAt": "2026-12-12T16:14:33.372Z"
     },
     {
       "id": "cse-artificial-intelligence-i-lab-new__5",
@@ -98,7 +98,7 @@
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/greedy-best-first-search/simulation/simulation.html",
       "summary": "Computer Science and Engineering Artificial Intelligence I Greedy Best First Search To understand how the Best First Search Algorithm Works",
-      "downloadedAt": "2026-12-12T07:56:35.652Z"
+      "downloadedAt": "2026-12-12T16:14:32.028Z"
     },
     {
       "id": "cse-artificial-intelligence-i-lab-new__6",
@@ -115,7 +115,7 @@
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/minimax-search/simulation/simulation.html",
       "summary": "Computer Science and Engineering Artificial Intelligence I Minimax Search This experiment is designed to illustrate the Minimax Search algorithm in strategy games, focusing on its decision-making process. Interactive Decision Tree Visualization Graphical representation of decision-making process. Illustration of depth-first search and minimax decision rule. Customizable Game Scenarios Adjustable parameters like depth of search on different graphs with different values. Insights into algorithm performance in various scenarios. Optimal Move Selection and Adversarial Strategy Showcase of strategic balance in move selection. Emphasis on algorithm",
-      "downloadedAt": "2026-12-12T07:56:34.844Z"
+      "downloadedAt": "2026-12-12T16:14:32.489Z"
     },
     {
       "id": "cse-artificial-intelligence-i-lab-new__7",
@@ -134,7 +134,7 @@
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/construction-bayesian-network/simulation/practice.html",
       "summary": "Computer Science and Engineering Artificial Intelligence I Construction of Bayesian Network To understand what Bayesian Networks are and how they are usefull. Constructing Bayesian Network for a given problem statement.",
-      "downloadedAt": "2026-12-12T07:56:34.926Z"
+      "downloadedAt": "2026-12-12T16:14:32.009Z"
     },
     {
       "id": "cse-artificial-intelligence-i-lab-new__8",
@@ -154,7 +154,7 @@
       ],
       "simulationUrl": "https://ai1-iiith.vlabs.ac.in/exp/inference-bayesian-network/simulation/simulation.html",
       "summary": "Computer Science and Engineering Artificial Intelligence I Inference of Bayesian Network Help students infer useful information from Bayesian Network. Help them calculate posterior probabilities given some evidence. Using constructed Bayesian network to calculate the probabilites of the posterior probabilities.",
-      "downloadedAt": "2026-12-12T07:56:35.426Z"
+      "downloadedAt": "2026-12-12T16:14:32.020Z"
     }
   ]
 }

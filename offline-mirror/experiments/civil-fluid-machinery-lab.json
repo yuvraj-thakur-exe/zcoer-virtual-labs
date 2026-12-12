@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://fmc-nitk.vlabs.ac.in/exp/centrifugal-pump/simulation/index.html",
       "summary": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Centrifugal Pump To conduct the performance test on centrifugal pump and to plot the operating characteristics.",
-      "downloadedAt": "2026-12-12T07:57:01.616Z"
+      "downloadedAt": "2026-12-12T16:15:33.526Z"
     },
     {
       "id": "civil-fluid-machinery-lab__2",
@@ -35,29 +35,17 @@
       "extractedTitle": "Performance Characteristics of Hydraulic Ram",
       "aim": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Hydraulic Ram To conduct the performance test on hydraulic ram and to plot the operating characteristics.",
       "theory": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Hydraulic Ram INTRODUCTION Everything on earth requires energy to carry out work. Various technologies are used to transform one source of energy to another like chemical energy of the fuel into mechanical energy, electricity to transform electrical energy into potential energy of the lifted water. There are two types of energy conversion system: Hydrostatic system : In this system transmission is due to hydraulic pressure. The main elements are, Pumping unit : That act as a power source to develop the hydraulic pressure from mechanical work, usually it is a rotary or a reciprocating pump. Transmission line : Through the transmission line power and energy are transmitted from the place of production to the place of its necessity. Hydraulic motor : This reconverts the hydraulic pressure into mechanical work. Again this can be of rotary or reciprocating type in the form of cylinder and piston. Piston in the cylinder is moved by the fluid pressure providing useful work. E.g. Hydraulic press, lift, crane etc. Hydro Kinematics system : In this transmission is due to change in the velocity and the direction of fluid flow. With negligible change in the pressure of the fluid it has two main elements. Pump : Impeller driven by the driving shaft. Turbine Runner to run the driven shaft : There is circulation of oil from the pump impeller to the runner that transmits power. e.g. Hydraulic Ram. The hydraulic Ram pump or hydram is a complete automatic device that uses the energy in the flowing water such as spring, stream or river to pump part of the water to a height above that of the source. With a continuous flow",
-      "procedure": [
-        "Open the Hydraulic Ram experiment and click on the arrow mark shown at the bottom right corner.",
-        "Click on the green button to start the pump and click on NEXT button.",
-        "Click on inlet valve and click on hand to rotate the inlet valve.",
-        "Note the supply head reading and click on the NEXT button as shown in circle.",
-        "Click on delivery valve and click on the hand to open the delivery valve.",
-        "Note the delivery head of water and click on NEXT button.",
-        "Note the time and calculate the discharge in the waste water tank which is collected upto 10cm height over a period of time. Click on NEXT button.",
-        "Note the time and calculate the discharge in the useful water tank which is collected upto 10cm height over a period of time. Click on NEXT button.",
-        "Note the results of first trial and click on NEXT button.",
-        "Repeat the same procedure, after certain trials, click on the red button to stop the pump and click on the NEXT button to see the characteristic graphs.",
-        "Click on each label button to see the different characteristic graph."
-      ],
+      "procedure": [],
       "simulationUrl": "https://fmc-nitk.vlabs.ac.in/exp/hydraulic-ram/simulation/index.html",
       "summary": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Hydraulic Ram To conduct the performance test on hydraulic ram and to plot the operating characteristics.",
-      "downloadedAt": "2026-12-12T07:57:01.226Z"
+      "downloadedAt": "2026-12-12T16:15:34.982Z"
     },
     {
       "id": "civil-fluid-machinery-lab__3",
       "name": "Performance Characteristics of Kaplan Turbine",
       "url": "https://fmc-nitk.vlabs.ac.in/exp/kaplan-turbine/",
       "extractedTitle": "Performance Characteristics of Kaplan Turbine",
-      "aim": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Kaplan Turbine To conduct the performance test on kaplan turbine under constant head and to plot the operating characteristics.",
+      "aim": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Kaplan Turbine INTRODUCTION Turbines are the turbo machines transferring fluid energy into mechanical energy. Victor Kaplan designed a turbine similar to the propellers of ships for generating hydropower in locations where large quantities of water are available under a relatively low head. The Kaplan Turbine is also called as Propeller Turbine. It has a propeller like blades, here Instead of displacing the water axially using shaft power and creating axial thrust, the axial force of water acts on the blades of Kaplan Turbine and generates shaft power. To generate substantia",
       "theory": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Kaplan Turbine INTRODUCTION Turbines are the turbo machines transferring fluid energy into mechanical energy. Victor Kaplan designed a turbine similar to the propellers of ships for generating hydropower in locations where large quantities of water are available under a relatively low head. The Kaplan Turbine is also called as Propeller Turbine. It has a propeller like blades, here Instead of displacing the water axially using shaft power and creating axial thrust, the axial force of water acts on the blades of Kaplan Turbine and generates shaft power. To generate substantial amount of power from small heads of water using Kaplan Turbine it is necessary to have large flow rates through the turbine. Kaplan Turbine is designed to accommodate the required large flow rates. Consequently the specific speed of these turbines is high, viz., 300 to 1000. Kaplan Turbine is an Axial Flow Reaction Turbine, which means that the flow direction does not change as it crosses the rotor. For Axial Flow Turbines, the water flows through the runner along the direction parallel to the axis of rotation of the runner. Reaction Turbine means that the water at the inlet of the Turbine possesses kinetic energy as well as pressure energy. Kaplan Turbine Source: ( http://engineering.myindialist.com/2009/lab-manual-kaplan-turbine/#.XWTJpegzbIU ) Components of Kaplan Turbine: Except the alignment of the blades the construction of the Kaplan Turbine is very much similar to that of the Francis Turbine. Sectional View of Kaplan Turbine Source: ( https://www.brainkart.com/article/Kaplan-turbine_5578 ) Penstock : It is a waterway used",
       "procedure": [
         "Open the Kaplan turbine experiment under constant head condition and click on the arrow mark shown at the bottom right corner.",
@@ -74,8 +62,8 @@
         "Click on each label box to see the different characteristic graph."
       ],
       "simulationUrl": "https://fmc-nitk.vlabs.ac.in/exp/kaplan-turbine/simulation/index.html",
-      "summary": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Kaplan Turbine To conduct the performance test on kaplan turbine under constant head and to plot the operating characteristics.",
-      "downloadedAt": "2026-12-12T07:57:01.780Z"
+      "summary": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Kaplan Turbine INTRODUCTION Turbines are the turbo machines transferring fluid energy into mechanical energy. Victor Kaplan designed a turbine similar to the propellers of ships for generating hydropower in locations where large quantities of water are available under a relatively low head. The Kaplan Turbine is also called as Propeller Turbine. It has a propeller like blades, here Instead of displacing the water axially using shaft power and creating axial thrust, the axial force of water acts on the blades of Kaplan Turbine and generates shaft power. To generate substantia",
+      "downloadedAt": "2026-12-12T16:15:35.730Z"
     },
     {
       "id": "civil-fluid-machinery-lab__4",
@@ -100,7 +88,7 @@
       ],
       "simulationUrl": "https://fmc-nitk.vlabs.ac.in/exp/reciprocating-pump/simulation/index.html",
       "summary": "Civil Engineering Fluid Machinery Lab Double Acting Reciprocating Pump To conduct a performance test on double acting reciprocating pump and to plot the operating characteristics.",
-      "downloadedAt": "2026-12-12T07:57:01.448Z"
+      "downloadedAt": "2026-12-12T16:15:33.783Z"
     },
     {
       "id": "civil-fluid-machinery-lab__5",
@@ -125,7 +113,7 @@
       ],
       "simulationUrl": "https://fmc-nitk.vlabs.ac.in/exp/pelton-turbine/simulation/index.html",
       "summary": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Pelton Turbine To conduct performance test on pelton turbine under various heads, speeds and loads and to plot the operating characteristics.",
-      "downloadedAt": "2026-12-12T07:57:01.222Z"
+      "downloadedAt": "2026-12-12T16:15:33.684Z"
     },
     {
       "id": "civil-fluid-machinery-lab__6",
@@ -148,7 +136,7 @@
       ],
       "simulationUrl": "https://fmc-nitk.vlabs.ac.in/exp/pipe-bursting/simulation/index.html",
       "summary": "Civil Engineering Fluid Machinery Lab Pipe Bursting To find out the bursting pressure of PVC pipe.",
-      "downloadedAt": "2026-12-12T07:57:01.312Z"
+      "downloadedAt": "2026-12-12T16:15:34.281Z"
     },
     {
       "id": "civil-fluid-machinery-lab__7",
@@ -173,7 +161,7 @@
       ],
       "simulationUrl": "https://fmc-nitk.vlabs.ac.in/exp/francis-turbine/simulation/index.html",
       "summary": "Civil Engineering Fluid Machinery Lab Performance Characteristics of Francis Turbine To conduct performance test on francis turbine under various heads, speeds and loads and to plot the operating characteristics.",
-      "downloadedAt": "2026-12-12T07:57:01.312Z"
+      "downloadedAt": "2026-12-12T16:15:33.462Z"
     }
   ]
 }

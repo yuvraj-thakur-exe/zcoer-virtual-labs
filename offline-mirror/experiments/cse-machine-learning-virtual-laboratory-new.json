@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/data-preprocessing/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Data Preprocessing and Feature Engineering To perform data preprocessing and feature engineering by handling missing values, normalizing numerical features, encoding categorical variables, and visualizing the data, in order to improve data quality and prepare it for effective machine learning model development.",
-      "downloadedAt": "2026-12-12T07:56:40.515Z"
+      "downloadedAt": "2026-12-12T16:14:57.260Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/linear-regression/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Linear Regression To implement and visualize simple linear regression and multiple linear regression, and to evaluate model performance using standard regression metrics.",
-      "downloadedAt": "2026-12-12T07:56:40.328Z"
+      "downloadedAt": "2026-12-12T16:14:57.573Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__3",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/logistic-regression/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Binary Classification and Decision Boundary Analysis using Logistic Regression To implement and analyze a logistic regression model for binary classification and evaluate its predictive performance using classification performance measures.",
-      "downloadedAt": "2026-12-12T07:56:41.853Z"
+      "downloadedAt": "2026-12-12T16:14:57.259Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__4",
@@ -93,7 +93,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/knn/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory k-Nearest Neighbors (KNN) To apply the k-Nearest Neighbours (KNN) algorithm for distance-based classification, investigate the influence of the number of neighbours (k) on model behaviour, and assess its performance using appropriate evaluation measures.",
-      "downloadedAt": "2026-12-12T07:56:40.539Z"
+      "downloadedAt": "2026-12-12T16:14:57.630Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__5",
@@ -116,7 +116,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/naive-bayes/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Naïve Bayes Classification for Text and Categorical Data using Prior and Posterior Probabilities To implement the Naïve Bayes classifier based on Bayes’ theorem for probabilistic classification and evaluate its predictive performance.",
-      "downloadedAt": "2026-12-12T07:56:40.359Z"
+      "downloadedAt": "2026-12-12T16:14:57.536Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__6",
@@ -133,7 +133,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/decision-trees/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Decision Trees To implement the Decision Tree algorithm for both binary and multi-class classification by learning feature-based decision rules through recursive data partitioning and to analyze its predictive performance.",
-      "downloadedAt": "2026-12-12T07:56:40.364Z"
+      "downloadedAt": "2026-12-12T16:14:57.105Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__7",
@@ -158,7 +158,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/random-forest/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Random Forest To implement the Random Forest algorithm as an ensemble of multiple decision trees using random sampling and feature selection, and to evaluate its performance for classification tasks.",
-      "downloadedAt": "2026-12-12T07:56:40.379Z"
+      "downloadedAt": "2026-12-12T16:14:57.423Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__8",
@@ -183,7 +183,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/svm/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Support Vector Machine (SVM) To implement Support Vector Machine classifiers using linear and non-linear kernels for classification tasks, and to evaluate their performance on linearly and non-linearly separable datasets.",
-      "downloadedAt": "2026-12-12T07:56:40.888Z"
+      "downloadedAt": "2026-12-12T16:14:57.387Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__9",
@@ -208,7 +208,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/kmeans/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Clustering: K-Means Algorithm To perform clustering using the K-Means algorithm and determine the optimal number of clusters using the Elbow method.",
-      "downloadedAt": "2026-12-12T07:56:40.122Z"
+      "downloadedAt": "2026-12-12T16:14:58.686Z"
     },
     {
       "id": "cse-machine-learning-virtual-laboratory-new__10",
@@ -223,7 +223,7 @@
       ],
       "simulationUrl": "https://ml-dei.vlabs.ac.in/exp/pca/simulation/index.html",
       "summary": "Computer Science and Engineering Machine Learning Virtual Laboratory Dimensionality Reduction: Principal Component Analysis (PCA) To apply Principal Component Analysis (PCA) for dimensionality reduction by transforming high-dimensional data into a lower-dimensional space while retaining the maximum variance.",
-      "downloadedAt": "2026-12-12T07:56:41.919Z"
+      "downloadedAt": "2026-12-12T16:14:57.252Z"
     }
   ]
 }

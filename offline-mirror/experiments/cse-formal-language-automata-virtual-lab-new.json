@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Conversion of RE to NFA The objective of this experiment is to convert a given Regular Expression (RE) into an equivalent Non-Deterministic Finite Automaton (NFA) using Thompson’s Construction method . This experiment demonstrates the step-by-step transformation process, enabling learners to understand how regular expressions can be systematically represented as finite automata. This is a key concept in pattern recognition, lexical analysis, and compiler design . Thompson’s Construction is an algorithmic method that constructs an NFA from a regular expression by recursively",
-      "downloadedAt": "2026-12-12T07:56:39.802Z"
+      "downloadedAt": "2026-12-12T16:14:56.124Z"
     },
     {
       "id": "cse-formal-language-automata-virtual-lab-new__2",
@@ -42,7 +42,7 @@
       ],
       "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Conversion of NFA to RE To demonstrate the conversion of a Nondeterministic Finite Automaton (NFA) into an equivalent Regular Expression (RE) using state elimination, thereby illustrating their equivalence in formal language theory. This process is fundamental in applications such as lexical analyzer design, pattern matching, and compiler construction, where regular expressions are used to specify and recognize patterns efficiently.",
-      "downloadedAt": "2026-12-12T07:56:39.530Z"
+      "downloadedAt": "2026-12-12T16:14:55.942Z"
     },
     {
       "id": "cse-formal-language-automata-virtual-lab-new__3",
@@ -64,7 +64,7 @@
       ],
       "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Minimization of DFA The objective of this experiment is to demonstrate the process of minimizing a Deterministic Finite Automaton (DFA) by eliminating redundant states, resulting in an equivalent DFA with the minimal number of states. This minimization ensures that the DFA operates efficiently while preserving its language recognition capabilities. Minimizing DFAs has several practical applications: Compiler Design: Minimized DFAs are utilized in lexical analysis to efficiently recognize tokens, enhancing the performance of the compilation process. Hardware Design: In digit",
-      "downloadedAt": "2026-12-12T07:56:39.307Z"
+      "downloadedAt": "2026-12-12T16:14:55.494Z"
     },
     {
       "id": "cse-formal-language-automata-virtual-lab-new__4",
@@ -73,23 +73,17 @@
       "extractedTitle": "Identify Non Context-free Language using Pumping Lemma",
       "aim": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Context-free Language using Pumping Lemma The aim of this experiment is to determine whether a given language is context-free using the Pumping Lemma. The Pumping Lemma provides a necessary condition that all context-free languages must satisfy. By applying this theorem, we can prove that certain languages are not context-free.",
       "theory": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Context-free Language using Pumping Lemma 1. Context-Free Grammar (CFG) A Context-Free Grammar (CFG) is a formal grammar that generates strings belonging to a context-free language. It is defined as a 4-tuple: G = (V, Σ, P, S) V → Finite set of variables (nonterminals) Σ → Finite set of terminals, with V ∩ Σ = ∅ P → Finite set of productions of the form A → α , where A ∈ V and α ∈ (V ∪ Σ)* S → Start symbol, S ∈ V A string w ∈ Σ* belongs to the language L(G) if and only if (i.e., w can be derived from S using the productions). 2. Pumping Lemma for Context-Free Languages (CFLs) The Pumping Lemma for CFLs is used to prove that certain languages are not context-free. Theorem (CFL Pumping Lemma): If L is a context-free language, then there exists a pumping length p ≥ 1 such that every string s ∈ L with |s| ≥ p can be written as: s = u v x y z v y ≠ ε (at least one of v or y is nonempty), |v x y| ≤ p , For all i ≥ 0 , the string u v^i x y^i z ∈ L . Important clarifications: v and y are not required to be identical. x is not a “separator”; any of u, x, z may be empty. Only the constraints v y ≠ ε and |v x y| ≤ p are guaranteed. 3. Why the Pumping Lemma Holds (Proof Sketch) Convert the grammar of L into Chomsky Normal Form (CNF) . Let the number of variables be k . Any parse tree deriving a sufficiently long string ( |s| ≥ p ) must contain a long path from root to leaf. By the pigeonhole principle , some variable A repeats along this path: S ⇒* u A z ⇒* u v A y z ⇒* u v x y z The repeated variable A allows pumping : replacing the subtree derived from the second A by more/fewer copies gives valid",
-      "procedure": [
-        "The length of the string must be at least p (pumping length).",
-        "The string is divided into five parts: u, v, x, y, z .",
-        "v and y must not be empty ( |vy| > 0 ).",
-        "vxy must be within the first p characters.",
-        "The string must remain in the language for all values of i (pumping)."
-      ],
+      "procedure": [],
       "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Context-free Language using Pumping Lemma The aim of this experiment is to determine whether a given language is context-free using the Pumping Lemma. The Pumping Lemma provides a necessary condition that all context-free languages must satisfy. By applying this theorem, we can prove that certain languages are not context-free.",
-      "downloadedAt": "2026-12-12T07:56:39.565Z"
+      "downloadedAt": "2026-12-12T16:14:56.869Z"
     },
     {
       "id": "cse-formal-language-automata-virtual-lab-new__5",
       "name": "Experiment to identify Regular Language using Pumping lemma",
       "url": "https://fla-amrt.vlabs.ac.in/exp/regular-language-pumping-lemma/",
-      "extractedTitle": "Identify Non Regular Language using Pumping Lemma",
-      "aim": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Regular Language using Pumping Lemma The aim of this experiment is to apply the Pumping Lemma for Regular Languages to analyze formal languages and determine whether they are regular or not. Using the lemma, we will examine strings of sufficient length in a language, decompose them into parts according to the lemma’s conditions, and attempt to \"pump\" specific substrings. If the pumped strings do not remain within the language, it serves as proof that the language is not regular . This experiment highlights the theoretical limitations of regular languages and the practical application of the Pumping Lemma in proving non-regularity.",
+      "extractedTitle": "Experiment to identify Regular Language using Pumping lemma",
+      "aim": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Regular Language using Pumping Lemma 1. Regular Languages A language is regular if it can be described using a regular expression . Regular languages are exactly the set of languages that can be recognized by finite automata (DFA or NFA) . Regular expressions provide an algebraic representation of these languages. Regular languages are closed under the following operations: Concatenation Kleene star (*) Intersection and Complement 2. Pumping Lemma The Pumping Lemma is a theoretical tool used to prove that certain languages are not regular . Pumping: Repeating a",
       "theory": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Regular Language using Pumping Lemma 1. Regular Languages A language is regular if it can be described using a regular expression . Regular languages are exactly the set of languages that can be recognized by finite automata (DFA or NFA) . Regular expressions provide an algebraic representation of these languages. Regular languages are closed under the following operations: Concatenation Kleene star (*) Intersection and Complement 2. Pumping Lemma The Pumping Lemma is a theoretical tool used to prove that certain languages are not regular . Pumping: Repeating a specific substring multiple times. Lemma: An intermediate result (theorem) used in proofs. There are two versions of the pumping lemma: For regular languages For context-free languages 3. Pumping Lemma for Regular Languages If (L) is a regular language, then there exists a pumping length (p > 0) such that every string (s \\in L) with (|s| \\geq p) can be split into three parts (s = xyz), satisfying: ( xy^i z \\in L \\quad \\forall ; i \\geq 0 ) ( |xy| \\leq p ) In a finite automaton , if a string’s length exceeds the number of states ((p)), then by the pigeonhole principle , at least one state is visited more than once . This repetition forms a loop , corresponding to the substring (y). The loop can be repeated (pumped) or removed, generating new strings of the form ( xy^i z ). All such strings must also belong to the language (L), if (L) is regular. If this property fails for some language, then that language is not regular . 4. Steps to Apply the Pumping Lemma Assume the language (L) is regular. Let (p) be the pumping length . Choose a",
       "procedure": [
         "String (s): Enter a string from the language with length ≥ p.",
@@ -102,9 +96,9 @@
         "If it is Success: The pumped string does not belong to the language, so a contradiction is found. This proves that the given language is not regular .",
         "If it is Not Success: The pumped string is still valid, so no contradiction is found. Try another split or a different value of i to test again."
       ],
-      "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
-      "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Regular Language using Pumping Lemma The aim of this experiment is to apply the Pumping Lemma for Regular Languages to analyze formal languages and determine whether they are regular or not. Using the lemma, we will examine strings of sufficient length in a language, decompose them into parts according to the lemma’s conditions, and attempt to \"pump\" specific substrings. If the pumped strings do not remain within the language, it serves as proof that the language is not regular . This experiment highlights the theoretical limitations of regular languages and th",
-      "downloadedAt": "2026-12-12T07:56:39.455Z"
+      "simulationUrl": "https://fla-amrt.vlabs.ac.in/exp/regular-language-pumping-lemma/simulation/index.html",
+      "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Identify Non Regular Language using Pumping Lemma 1. Regular Languages A language is regular if it can be described using a regular expression . Regular languages are exactly the set of languages that can be recognized by finite automata (DFA or NFA) . Regular expressions provide an algebraic representation of these languages. Regular languages are closed under the following operations: Concatenation Kleene star (*) Intersection and Complement 2. Pumping Lemma The Pumping Lemma is a theoretical tool used to prove that certain languages are not regular . Pumping: Repeating a",
+      "downloadedAt": "2026-12-12T16:14:57.030Z"
     },
     {
       "id": "cse-formal-language-automata-virtual-lab-new__6",
@@ -129,7 +123,7 @@
       ],
       "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Conversion of CFG in GNF to NPDA The aim of this experiment is to demonstrate how a Context-Free Grammar (CFG) in Greibach Normal Form (GNF) can be converted into an equivalent Non-Deterministic Pushdown Automaton (NPDA) . To understand the structure and significance of CFGs when expressed in GNF. To explore the working of NPDAs as computational models for recognizing context-free languages. To gain practical knowledge of the step-by-step method for transforming grammar rules into automaton transitions. This experiment connects the theoretical foundations of formal language",
-      "downloadedAt": "2026-12-12T07:56:39.665Z"
+      "downloadedAt": "2026-12-12T16:14:56.753Z"
     },
     {
       "id": "cse-formal-language-automata-virtual-lab-new__7",
@@ -154,7 +148,7 @@
       ],
       "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab CFG Converter This experiment is designed to explain the conversion of context-free grammars into Chomsky Normal Form (CNF) and Greibach Normal Form (GNF) for a clearer understanding of formal language theory",
-      "downloadedAt": "2026-12-12T07:56:39.383Z"
+      "downloadedAt": "2026-12-12T16:14:56.037Z"
     },
     {
       "id": "cse-formal-language-automata-virtual-lab-new__8",
@@ -179,7 +173,7 @@
       ],
       "simulationUrl": "https://fla-amrt.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Formal Language Automata Virtual Lab Construct Pushdown Automata To design, construct, and analyze a Pushdown Automaton (PDA) that recognizes strings of a specified Context-Free Language (CFL) . The experiment aims to provide hands-on understanding of how a PDA operates, including the role of states, stack operations, input processing, and transition rules . Additionally, it demonstrates the connection between context-free grammars and automata , helping students visualize how abstract grammatical rules are implemented computationally.",
-      "downloadedAt": "2026-12-12T07:56:39.403Z"
+      "downloadedAt": "2026-12-12T16:14:56.109Z"
     }
   ]
 }

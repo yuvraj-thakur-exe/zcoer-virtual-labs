@@ -10,30 +10,17 @@
       "extractedTitle": "Familiarisation with General Bread Board",
       "aim": "",
       "theory": "",
-      "procedure": [
-        "Click on “Click Here” in Simulation tab.",
-        "Read every slide carefully to know about Breadboard connections.",
-        "For next slide click on > button and for previous slide click on < button.",
-        "Connect +5 V and ground terminals of the power supply to different power rails of one side of breadboard.",
-        "Connect the power rails on both sides by using jumper wires.",
-        "Connect horizontal rows by using jumper wires.",
-        "Thus, top and bottom rail sets of power rails become active which is shown by blue colour. Now, all holes of two sets of power rails are ready to use.",
-        "As different components are placed over breadboard, all the holes which are internally connected become active and are shown in red colour.",
-        "Click on the Component button to place components on the table.",
-        "Make connections as per the circuit diagram or connection table.",
-        "All five holes in a vertical column are electrically connected; hence two legs of LED and resistance should be in different vertical columns.",
-        "Click on Check Connections button. If connections are right, click on ‘OK’ , then Simulation will become active."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/general-bread-board/simulation/index.html",
       "summary": "",
-      "downloadedAt": "2026-12-12T07:56:33.623Z"
+      "downloadedAt": "2026-12-12T16:13:50.803Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__2",
       "name": "Familiarization of ICs",
       "url": "https://ade-iitr.vlabs.ac.in/exp/familiarization-of-ics/",
-      "extractedTitle": "Familiarization of ICs",
-      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. Introduction List of logic gate ICs used in simulation: • IC-7404 (NOT Gate) • IC-7432 (2-Input OR Gate) • IC-7408 (2-Input AND Gate) • IC-7400 (2-Input NAND Gate) • IC-7402 (2-Input NOR Gate) • IC-7486 (2-Input EX-OR Gate) • IC-74266 (2-Input EX-NOR Gate) • IC-7411 (3-Input AND Gate) • IC-74HC4075 (3-Input OR Gate) • IC-7410 (3-Input NAND Gate) • IC-7427 (3-Input NOR Gate) A gate may be regarded as a barrier which when closed prevents the passage of information but if opened allows the signals to pass through freely. Logic gates are the buildin",
+      "extractedTitle": "Familiarisation of ICs.",
+      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. To study basic logic ICs and verify their truth tables.",
       "theory": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. Introduction List of logic gate ICs used in simulation: • IC-7404 (NOT Gate) • IC-7432 (2-Input OR Gate) • IC-7408 (2-Input AND Gate) • IC-7400 (2-Input NAND Gate) • IC-7402 (2-Input NOR Gate) • IC-7486 (2-Input EX-OR Gate) • IC-74266 (2-Input EX-NOR Gate) • IC-7411 (3-Input AND Gate) • IC-74HC4075 (3-Input OR Gate) • IC-7410 (3-Input NAND Gate) • IC-7427 (3-Input NOR Gate) A gate may be regarded as a barrier which when closed prevents the passage of information but if opened allows the signals to pass through freely. Logic gates are the building blocks of digital electronics. They are used in digital electronics to change one voltage level (input voltage) into another (output voltage) according to some logical statement relating them. ‘Thus, logic gate is a digital circuit which works according to some logical relationship between input and output voltages.’ A logic gate may have one or more inputs, but it has only one output. The relationship between the possible values of input and output voltages are expressed in the form of a table called truth table or table of combinations. Truth table of a logic gate is a table that shows all input and output possibilities for the logic gate. The basic logic gates are: • EX-OR gate • EX-NOR gate The logical statements that logic gates follow are called Boolean expressions. eg: Y = A + B, Y = A.B, Y = A’ are Boolean expressions for the OR, AND and NOT gates respectively. Logic functions can be implemented in several ways. In the past, vacuum tube and relay circuits performed logic functions. Now a days digital logic gates can be made",
       "procedure": [
         "Select an IC from the list.",
@@ -46,8 +33,8 @@
         "Click on Reset button to reset the page and repeat steps 1 to 8."
       ],
       "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/familiarization-of-ics/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. Introduction List of logic gate ICs used in simulation: • IC-7404 (NOT Gate) • IC-7432 (2-Input OR Gate) • IC-7408 (2-Input AND Gate) • IC-7400 (2-Input NAND Gate) • IC-7402 (2-Input NOR Gate) • IC-7486 (2-Input EX-OR Gate) • IC-74266 (2-Input EX-NOR Gate) • IC-7411 (3-Input AND Gate) • IC-74HC4075 (3-Input OR Gate) • IC-7410 (3-Input NAND Gate) • IC-7427 (3-Input NOR Gate) A gate may be regarded as a barrier which when closed prevents the passage of information but if opened allows the signals to pass through freely. Logic gates are the buildin",
-      "downloadedAt": "2026-12-12T07:56:31.740Z"
+      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Familiarisation of ICs. To study basic logic ICs and verify their truth tables.",
+      "downloadedAt": "2026-12-12T16:13:43.765Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__3",
@@ -108,7 +95,7 @@
       ],
       "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/full-subtractor/simulation/index.html",
       "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Full Subtractor using 4:1 MUX. To design full subtractor using 74153 MUX IC and verify the truth table.",
-      "downloadedAt": "2026-12-12T07:56:29.522Z"
+      "downloadedAt": "2026-12-12T16:13:44.184Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__6",
@@ -158,12 +145,12 @@
       "name": "Generation of clock using NAND and NOR gate",
       "url": "https://ade-iitr.vlabs.ac.in/exp/generation-of-clock/",
       "extractedTitle": "Generation of clock using NAND and NOR gate",
-      "aim": "Electronics and Communication Engineering Analog and Digital Electronics I Generation of Clock Pulse using NAND gate. Introduction Timing components are one of the most ubiquitous components in electronics. Since all logic operations in a synchronous machine occur in synchronism with a clock, the system clock becomes the basic timing unit. The system clock must provide a periodic wave form that can be used as a synchronous signal. The square waveform is a typical clock waveform used in a digital system. A clock generator is a circuit that produces a timing signal (known as a clock signal) for use in synchronizing a circuit's operation. The si",
-      "theory": "Electronics and Communication Engineering Analog and Digital Electronics I Generation of Clock Pulse using NAND gate. Introduction Timing components are one of the most ubiquitous components in electronics. Since all logic operations in a synchronous machine occur in synchronism with a clock, the system clock becomes the basic timing unit. The system clock must provide a periodic wave form that can be used as a synchronous signal. The square waveform is a typical clock waveform used in a digital system. A clock generator is a circuit that produces a timing signal (known as a clock signal) for use in synchronizing a circuit's operation. The signal can range from a simple symmetrical square wave to more complex arrangements. Clock signal is a periodic signal that oscillates between a high and a low state. It’s ON time and OFF time need not be the same. The signal acts like a metronome which the digital circuit follows in time to coordinate its sequence of actions. Digital circuits rely on clock signals to know when and how to execute the functions that are programmed. The clock signal can be represented as a square wave when both its ON time and OFF time are same (As shown in Fig. 1). This clock signal is shown in the following figure. Fig. 1 clock signal when both its ON time and OFF time are same This signal stays at logic High (5 V) for some time and stays at logic Low (0 V) for equal amount of time. This pattern repeats with some time period. In this case, the time period will be equal to either twice of ON time or twice of OFF time. The clock signal can be represented as train of pulses when ON time and OFF time are not same (As shown in Fig. 2). This clock signal is",
+      "aim": "",
+      "theory": "",
       "procedure": [],
       "simulationUrl": "https://ade-iitr.vlabs.ac.in/exp/generation-of-clock/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Analog and Digital Electronics I Generation of Clock Pulse using NAND gate. Introduction Timing components are one of the most ubiquitous components in electronics. Since all logic operations in a synchronous machine occur in synchronism with a clock, the system clock becomes the basic timing unit. The system clock must provide a periodic wave form that can be used as a synchronous signal. The square waveform is a typical clock waveform used in a digital system. A clock generator is a circuit that produces a timing signal (known as a clock signal) for use in synchronizing a circuit's operation. The si",
-      "downloadedAt": "2026-12-12T07:56:33.662Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:13:49.856Z"
     },
     {
       "id": "ece-analog-and-digital-electronics-lab-i-new__9",

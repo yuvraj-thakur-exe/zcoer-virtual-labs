@@ -24,9 +24,9 @@
         "So to keep the voltage of generator constant at load condition adjust the field excitation of generator.",
         "Now again increase the load by closing another load switch."
       ],
-      "simulationUrl": "https://em-coep.vlabs.ac.in/exp/load-test-dc-motor/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electrical Engineering Electrical Machines Lab Load Test On Seperately Excited DC Motor Aim: To Study Load Test on Separately Excited DC Motor",
-      "downloadedAt": "2026-12-12T07:56:43.181Z"
+      "downloadedAt": "2026-12-12T16:15:06.001Z"
     },
     {
       "id": "ee-electrical-machines-coep-lab__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://em-coep.vlabs.ac.in/exp/speed-control-dc-motor/simulation/index.html",
       "summary": "Electrical Engineering Electrical Machines Lab Speed Control of Seperately Excited DC Motor Aim: To Study the Speed Control of Separately Excited DC Motor",
-      "downloadedAt": "2026-12-12T07:56:43.189Z"
+      "downloadedAt": "2026-12-12T16:15:04.447Z"
     },
     {
       "id": "ee-electrical-machines-coep-lab__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://em-coep.vlabs.ac.in/exp/no-load-test-induction-motor/simulation/index.html",
       "summary": "Electrical Engineering Electrical Machines Lab No load test on three phase induction motor Aim : To Study No Load Test on Three Phase Induction Motor",
-      "downloadedAt": "2026-12-12T07:56:43.511Z"
+      "downloadedAt": "2026-12-12T16:15:04.937Z"
     },
     {
       "id": "ee-electrical-machines-coep-lab__4",
@@ -100,7 +100,7 @@
       ],
       "simulationUrl": "https://em-coep.vlabs.ac.in/exp/blocked-rotor-test-induction-motor/simulation/index.html",
       "summary": "Electrical Engineering Electrical Machines Lab Blocked rotor test on three phase induction motor Aim: Study blocked rotor test on induction motor",
-      "downloadedAt": "2026-12-12T07:56:43.723Z"
+      "downloadedAt": "2026-12-12T16:15:04.853Z"
     },
     {
       "id": "ee-electrical-machines-coep-lab__5",
@@ -125,7 +125,7 @@
       ],
       "simulationUrl": "https://em-coep.vlabs.ac.in/exp/open-circuit-phase-alternator/simulation/index.html",
       "summary": "Electrical Engineering Electrical Machines Lab Open Circuit Test on Three Phase Alternator Aim: Study Open Circuit Test on Three Phase Alternator",
-      "downloadedAt": "2026-12-12T07:56:44.788Z"
+      "downloadedAt": "2026-12-12T16:15:04.004Z"
     },
     {
       "id": "ee-electrical-machines-coep-lab__6",
@@ -150,7 +150,7 @@
       ],
       "simulationUrl": "https://em-coep.vlabs.ac.in/exp/short-circuit-phase-alternator/simulation/index.html",
       "summary": "Electrical Engineering Electrical Machines Lab Short Circuit Test on Three Phase Alternator Aim: To Study Short Circuit Test on Three Phase Alternator",
-      "downloadedAt": "2026-12-12T07:56:42.998Z"
+      "downloadedAt": "2026-12-12T16:15:04.446Z"
     },
     {
       "id": "ee-electrical-machines-coep-lab__7",
@@ -159,23 +159,10 @@
       "extractedTitle": "Virtual Labs",
       "aim": "Electrical Engineering Electrical Machines Lab Load Test on Three Phase Alternator Aim: To Study Load Test on Three Phase Alternator",
       "theory": "Electrical Engineering Electrical Machines Lab Load Test on Three Phase Alternator The most commonly used machine for generation of electrical power for commercial purpose is the synchronous generator or alternator. An alternator works as a generator when its rotor carrying the field system is rotated by a prime-mover which in this case is DC shunt motor. The terminal voltage of an alternator changes with load. Alternators are by far the most important source of electric energy. Alternators generate an AC voltage whose frequency depends entirely upon the speed of rotation. The generated voltage value depends upon the speed, the dc field excitation and the power factor of the load. As the DC field excitation of an alternator is increased, its speed being held constant, the magnetic flux, and hence, the output voltage, will also increase in direct proportion to the current. However, with progressive increases in DC field current, the flux will eventually reach a high enough value to saturate the iron in the alternator. Saturation in the iron means that there will be a smaller increase in flux for a given increase in DC field current. Because the generated voltage is directly related to the magnetic flux intensity, it can be used as a measure of the degree of saturation. When an alternator delivering full rated output voltage is suddenly subjected to a short-circuit, very large currents will initially flow. However, these large short-circuit currents drop off rapidly to safe values if the short-circuit is maintained. The output voltage of an alternator depends essentially upon the total flux in the air-gap. At no load this flux is established and determined exclusively by",
-      "procedure": [
-        "Close DPST (double pole single throw) switch connected to the DC shunt motor and apply voltage in steps till desired speed of the alternator is attained.",
-        "When desired speed is reached, turn on DC excitation to synchronous generator field winding so that rated value of terminal voltage of alternator in open circuit condition is reached. Now DC excitation will be held constant hereafter",
-        "To test the machine on load, we insert the resistances from resistive load bank.",
-        "As we go on inserting resistances, the terminal voltage of 3 phase alternator will reduce and also the speed",
-        "Store this data by clicking \"Start Storing Data\"",
-        "Now again increase the load by closing another load switch.",
-        "Go on repeating this procedure till all load are connected and data is stored.",
-        "Now display the data by clicking \"Show data\". For Ex",
-        "Vfa=field voltage of alternator",
-        "Ifa=field current of alternator",
-        "Vin=input voltage DC motor",
-        "Iin=input current of DC motor"
-      ],
+      "procedure": [],
       "simulationUrl": "https://em-coep.vlabs.ac.in/exp/load-test-phase-alternator/simulation/index.html",
       "summary": "Electrical Engineering Electrical Machines Lab Load Test on Three Phase Alternator Aim: To Study Load Test on Three Phase Alternator",
-      "downloadedAt": "2026-12-12T07:56:43.004Z"
+      "downloadedAt": "2026-12-12T16:15:05.938Z"
     },
     {
       "id": "ee-electrical-machines-coep-lab__8",
@@ -200,7 +187,7 @@
       ],
       "simulationUrl": "https://em-coep.vlabs.ac.in/exp/synchronous-motor/simulation/index.html",
       "summary": "Electrical Engineering Electrical Machines Lab V and Inverted V curves of Synchronous Motor Aim: V Curves and Inverted V curves of Three Phase Synchronous Motor",
-      "downloadedAt": "2026-12-12T07:56:43.480Z"
+      "downloadedAt": "2026-12-12T16:15:04.389Z"
     }
   ]
 }

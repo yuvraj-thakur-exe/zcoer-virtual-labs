@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/pile-based-breakwater/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Wave Attenuation in Pile Based Breakwater To understand the wave attenuation pattern in single row and double row pile based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
-      "downloadedAt": "2026-12-12T07:57:02.573Z"
+      "downloadedAt": "2026-12-12T16:15:36.241Z"
     },
     {
       "id": "civil-marine-structure-lab__2",
@@ -35,20 +35,10 @@
       "extractedTitle": "Wave Attenuation in Vegetation Based Breakwater",
       "aim": "Civil Engineering Marine Structures Wave Attenuation in Vegetation Based Breakwater To understand the wave attenuation pattern in, with vegetation and without vegetation based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
       "theory": "Civil Engineering Marine Structures Wave Attenuation in Vegetation Based Breakwater INTRODUCTION Coastal vegetation aids in shoreline protection by damping the incoming waves and dissipating the energy. Vegetation characteristics, wave conditions, and the water depth are the function of wave attenuation by vegetation. The vegetation characteristics include stem density, leaf structure, geometry, stiffness and the wave conditions include wave period, wave height, water depth and direction. The variability of wave damping is very large and it is difficult to define a generalized behaviour of the \"plant-induced dissipation\" as wave attenuation depends on the characteristics of the plant (geometry, buoyancy, density, stiffness, degrees of freedom and spatial configuration) as well as wave parameters (mainly wave height, period and direction). One such structure that helps in wave attenuation is vegetation breakwater. Vegetation breakwater is usually located away from the beach and it attenuates wave energy due to the turbulence caused by the wave structure interaction. They allow the incoming waves to pass through the gaps and hence reflection decreases, and also water circulation occurs within the protected area with no blocking or obstructing of any moving objects / organisms. Due to these reasons they are constructed for the protection of coast, without spoiling the beauty of the natural beach. For solving the above problems, Computational Fluid Dynamics (CFD) is introduced, wherein full scaled, three dimensional perspective of the interactions can be obtained using a three dimensional numerical simulation. The concept of CFD is nothing but utilisation of advanced",
-      "procedure": [
-        "Click on Wave attenuation in Vegetation Based Breakwater, go through the description and then click on NEXT button shown at the bottom right corner.",
-        "Hover mouse pointer on the experimental setup to know the naming of the setup.",
-        "Now select the answer from the given option and click on NEXT button.",
-        "Again select the condition to carry out the test, note the frequency and eccentricity value from wave calibration table and then click NEXT button.",
-        "Now set the selected frequency using speed knob.",
-        "Set the eccentricity by adjusting the knob.",
-        "Click on \"ON\" button to switch on the machine.",
-        "View the wave attenuation pattern in the wave flume and click on zoom button to view in zoomed view.",
-        "View the wave attenuation pattern on zoomed view."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/vegetation-based-breakwater/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Wave Attenuation in Vegetation Based Breakwater To understand the wave attenuation pattern in, with vegetation and without vegetation based wave flume, and to analyse the effect of separation between piles, wave period and wave height on wave attenuation.",
-      "downloadedAt": "2026-12-12T07:57:02.594Z"
+      "downloadedAt": "2026-12-12T16:15:37.973Z"
     },
     {
       "id": "civil-marine-structure-lab__3",
@@ -73,7 +63,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/cement-and-aggregates/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Specific Gravity of Cement and Aggregates To determine the specific gravity of cement and aggregates using Le-Chatelier flask and Pycnometer respectively.",
-      "downloadedAt": "2026-12-12T07:57:02.587Z"
+      "downloadedAt": "2026-12-12T16:15:37.731Z"
     },
     {
       "id": "civil-marine-structure-lab__4",
@@ -98,7 +88,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/fineness-modulus-of-aggregates/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Fineness Modulus of Cement and Aggregates To determine the fineness modulus of cement, fine aggregate and course aggregate.",
-      "downloadedAt": "2026-12-12T07:57:02.869Z"
+      "downloadedAt": "2026-12-12T16:15:36.354Z"
     },
     {
       "id": "civil-marine-structure-lab__5",
@@ -123,7 +113,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/time-of-cement/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Standard Consistency and Initial Setting Time of Cement To determine standard consistency and initial setting time of a given cement sample by Vicat apparatus, and to analyse the effect on consistency of cement with increasing water content.",
-      "downloadedAt": "2026-12-12T07:57:02.549Z"
+      "downloadedAt": "2026-12-12T16:15:36.459Z"
     },
     {
       "id": "civil-marine-structure-lab__6",
@@ -147,7 +137,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/concrete-mix-design/simulation/index.html",
       "summary": "Civil Engineering Marine Structures Concrete Mix Design To determine the mix proportion for selected grades of concrete, and to understand the effect of water-cement ratio on strength of concrete and effect under or over-designed concrete.",
-      "downloadedAt": "2026-12-12T07:57:02.342Z"
+      "downloadedAt": "2026-12-12T16:15:37.003Z"
     },
     {
       "id": "civil-marine-structure-lab__7",
@@ -172,7 +162,7 @@
       ],
       "simulationUrl": "https://ms-nitk.vlabs.ac.in/exp/slump-test/simulation/index.html",
       "summary": "Civil Engineering Marine Structures To determine the workability of concrete mix.",
-      "downloadedAt": "2026-12-12T07:57:02.371Z"
+      "downloadedAt": "2026-12-12T16:15:36.242Z"
     }
   ]
 }

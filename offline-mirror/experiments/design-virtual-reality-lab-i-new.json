@@ -54,46 +54,24 @@
       "name": "Perform CRO based experiment using Virtual Reality",
       "url": "https://vr1-iitk.vlabs.ac.in/exp/cro-based-experiment-using-virtual-reality/",
       "extractedTitle": "Perform CRO based experiment using Virtual Reality",
-      "aim": "Design Engineering Virtual Reality Lab I Perform CRO based experiment using Virtual Reality To study the operation and controls of a Cathode Ray Oscilloscope (CRO) by displaying various input waveforms from a function generator in a VR-based virtual laboratory.",
-      "theory": "Design Engineering Virtual Reality Lab I Perform CRO based experiment using Virtual Reality A Cathode Ray Oscilloscope (CRO) is an electronic instrument used to display and study the variation of voltage with time. It allows observation of waveform characteristics such as amplitude, frequency, time period, and shape, making it a vital tool in electronics. In this VR-based experiment, the CRO and signal generator are simulated in a virtual environment. Students can connect components, adjust CRO settings like volts/div and time/div, and view different waveforms such as sine, square, and triangular waves on the virtual screen. This virtual setup provides a safe, cost-effective, and repeatable way to learn CRO operation. It helps students practice measuring waveform parameters and understand control functions without requiring physical hardware, making it ideal for both in-person and remote learning.",
-      "procedure": [
-        "Note: This is a VR-based experiment; in the simulation, you can learn from scratch how to download the APK and use VR, while the Procedure section explains the actual lab experiment steps as performed in the Virtual Reality (VR) Lab.",
-        "Actual (Physical Wiring) Select the physical resistor and capacitor components. Physically push the component leads into the holes on the breadboard to complete the R-C series circuit.",
-        "Virtual Reality (VR) Lab Procedure The user uses the VR Controller's grip/trigger action to virtually pick up the resistor and capacitor (as seen in the video) and snap them into the correct holes on the virtual breadboard.",
-        "Actual (Physical Wiring) Connect the Function Generator's output using BNC cables and probes to the input points of the R-C circuit on the breadboard.",
-        "Virtual Reality (VR) Lab Procedure The virtual Function Generator (Signal Source) is already connected to the breadboard. The system ensures the wire terminals connect logically based on the virtual circuit rules.",
-        "Actual (Physical Wiring) Attach the CRO Probe to the specific test points to measure the output signal (e.g., across the capacitor). Ensure probes are correctly calibrated and grounded.",
-        "Virtual Reality (VR) Lab Procedure The user virtually grabs the CRO probe and clicks on the designated node of the R-C circuit on the virtual breadboard. The system immediately draws the virtual connection wire.",
-        "Actual (Physical Wiring) Turn on the CRO and Function Generator. Adjust the Time/Div and Volts/Div knobs on the CRO screen until a stable, visible waveform appears.",
-        "Virtual Reality (VR) Lab Procedure The user interacts with the virtual CRO knobs using controller gestures (e.g., rotary motion or virtual slider) to adjust the scale. The waveform appears instantly on the virtual CRO screen, reflecting the circuit's dynamic response (as seen in the video, 0:40).",
-        "Actual (Physical Wiring) Use the physical graticule on the CRO screen and knob settings to calculate the Time Constant (τ). Record the value."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://vr1-iitk.vlabs.ac.in/exp/cro-based-experiment-using-virtual-reality/simulation/index.html",
-      "summary": "Design Engineering Virtual Reality Lab I Perform CRO based experiment using Virtual Reality To study the operation and controls of a Cathode Ray Oscilloscope (CRO) by displaying various input waveforms from a function generator in a VR-based virtual laboratory.",
-      "downloadedAt": "2026-12-12T07:57:31.393Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:17:42.713Z"
     },
     {
       "id": "design-virtual-reality-lab-i-new__4",
       "name": "Undertaking qualitative analysis in Chemistry using Virtual Reality",
       "url": "https://vr1-iitk.vlabs.ac.in/exp/qualitative-analysis-in-chemistry-using-virtual-reality/",
-      "extractedTitle": "Undertaking Qualitative Analysis in Chemistry using Virtual Reality",
-      "aim": "Design Engineering Virtual Reality Lab I Undertaking Qualitative Analysis in Chemistry using Virtual Reality To study the process of qualitative analysis of inorganic salts using Virtual Reality (VR) laboratory setup and to identify cations and anions present in unknown samples through virtual experiments.",
-      "theory": "Design Engineering Virtual Reality Lab I Undertaking Qualitative Analysis in Chemistry using Virtual Reality Qualitative analysis in chemistry involves the systematic identification of cations and anions present in an inorganic salt sample. Traditionally, this is achieved by performing preliminary tests (such as color, flame test, and solubility) followed by confirmatory tests using group reagents. In a Virtual Reality (VR) laboratory, students perform the same steps in a simulated environment. They can pick up test tubes, reagents, burners, and observe reactions like precipitation, color change, or gas evolution virtually. This method provides: A safe and eco-friendly environment (no harmful chemicals). Repeatability without wastage of reagents. Cost-effective, interactive, and engaging learning. Thus, VR-based qualitative analysis allows students to practice systematically identifying unknown salts without physical hazards while still learning real chemical concepts.",
-      "procedure": [
-        "Note: This is a VR-based experiment; in the simulation, you can learn from scratch how to download the APK and use VR, while the Procedure section explains the actual lab experiment steps as performed in the Virtual Reality (VR) Lab.",
-        "Actual (Physical Flame Test) Wear safety goggles and a lab coat. Ensure the work area is clean. Obtain the wire loop and the beaker of concentrated HCl.",
-        "Virtual Reality (VR) Lab Procedure The user enters the virtual lab. The system enforces a virtual safety check (e.g., requiring the user to wear virtual goggles with a click).",
-        "Actual (Physical Flame Test) Dip the wire loop into the concentrated HCl to clean it, then place it in the hottest part of the Bunsen flame until no color is visible (clean).",
-        "Virtual Reality (VR) Lab Procedure The user uses the VR Controller to grab the virtual wire loop and place it into the virtual cleaning solution. The system provides visual confirmation (e.g., a sparkle effect) that the loop is clean.",
-        "Actual (Physical Flame Test) Dip the now-clean wire loop into the unknown metal salt sample to pick up a small amount of the substance.",
-        "Virtual Reality (VR) Lab Procedure The user grabs a virtual cube (representing the metal salt, as seen in the video) or a virtual reagent container. The system ensures the correct amount adheres to the virtual loop.",
-        "Actual (Physical Flame Test) Place the loop (with the salt) into the Bunsen burner flame and observe the color emitted. This color often flashes briefly.",
-        "Virtual Reality (VR) Lab Procedure The user places the virtual loop/cube into the virtual flame. The flame instantly changes color (e.g., bright orange/red, as suggested by the changing flame color in the video, 0:34).",
-        "Actual (Physical Flame Test) Repeat the cleaning and testing process multiple times to ensure the result is consistent. Compare the observed color to a chart of known metal ion colors."
-      ],
+      "extractedTitle": "Undertaking qualitative analysis in Chemistry using Virtual Reality",
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://vr1-iitk.vlabs.ac.in/exp/qualitative-analysis-in-chemistry-using-virtual-reality/simulation/index.html",
-      "summary": "Design Engineering Virtual Reality Lab I Undertaking Qualitative Analysis in Chemistry using Virtual Reality To study the process of qualitative analysis of inorganic salts using Virtual Reality (VR) laboratory setup and to identify cations and anions present in unknown samples through virtual experiments.",
-      "downloadedAt": "2026-12-12T07:57:31.205Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:17:42.717Z"
     },
     {
       "id": "design-virtual-reality-lab-i-new__5",
@@ -123,23 +101,12 @@
       "name": "Simulation of Fight/Vehicle/Space Station",
       "url": "https://vr1-iitk.vlabs.ac.in/exp/simulation-of-fight-vehicle-space-station/",
       "extractedTitle": "Simulation of Fight/Vehicle/Space Station",
-      "aim": "Design Engineering Virtual Reality Lab I Simulation of Fight/Vehicle/Space Station VR Simulation of car driving",
-      "theory": "Design Engineering Virtual Reality Lab I Simulation of Fight/Vehicle/Space Station Vehicle simulation in Virtual Reality (VR) is a powerful tool for learning and training, as it replicates real-world driving experiences in a safe and controlled environment. The simulation makes use of 3D environments, physics engines, and motion controls to mimic actual vehicle dynamics. In VR-based vehicle simulation, students can: Operate vehicles with controllers that simulate steering, gear shifting, and acceleration. Experience road conditions such as turns, slopes, and obstacles. Practice safe driving techniques without the risk of accidents. Learn concepts of speed, braking distance, fuel consumption, and environmental impact. Advantages of VR vehicle simulation include: Safe, risk-free driving practice. Cost-effective compared to real training vehicles. Repeatability for skill improvement. Realistic scenarios for enhanced learning.",
-      "procedure": [
-        "Note: This is a VR-based experiment; in the simulation, you can learn from scratch how to download the APK and use VR, while the Procedure section explains the actual lab experiment steps as performed in the Virtual Reality (VR) Lab.",
-        "Actual (Physical Test Track) The test driver secures safety gear (helmet, harness). Vehicle pre-checks are conducted. Tire pressure and fuel load are set to precise, verifiable levels.",
-        "Virtual Reality (VR) Lab Procedure The user/driver calibrates the physical controls (wheel/pedals) to the virtual vehicle. Virtual parameters (e.g., road friction, weather) are selected from the system menu.",
-        "Actual (Physical Test Track) The driver stages the car, shifts into drive, and applies full throttle from a stop to assess power and acceleration.",
-        "Virtual Reality (VR) Lab Procedure The user applies the simulated accelerator pedal to perform a full throttle launch. The virtual dashboard shows real-time speed (MPH/KMH) and RPMs.",
-        "Actual (Physical Test Track) The driver navigates a winding road section or slalom course, actively managing the physical steering wheel and monitoring real G-force readings.",
-        "Virtual Reality (VR) Lab Procedure The user steers through the virtual city and winding roads. The physics engine calculates and displays virtual G-forces and handling response on the data overlay.",
-        "Actual (Physical Test Track) At a specific marker and speed (e.g., 80 km/h), the driver executes a hard brake application to trigger the Anti-lock Braking System (ABS) and measure the stopping distance.",
-        "Virtual Reality (VR) Lab Procedure The user hits the virtual brake pedal completely to simulate an emergency stop. The system logs the virtual stopping distance and deceleration rate. The car halts smoothly and safely (as mentioned in the video).",
-        "Actual (Physical Test Track) A physical obstacle (e.g., car or pedestrian dummy) is placed in the lane. The vehicle's collision warning (Radar/Lidar) is tested for correct detection and auto-braking activation."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://vr1-iitk.vlabs.ac.in/exp/simulation-of-fight-vehicle-space-station/simulation/index.html",
-      "summary": "Design Engineering Virtual Reality Lab I Simulation of Fight/Vehicle/Space Station VR Simulation of car driving",
-      "downloadedAt": "2026-12-12T07:57:33.041Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:17:42.716Z"
     },
     {
       "id": "design-virtual-reality-lab-i-new__7",
@@ -169,23 +136,12 @@
       "name": "Developing concept of Virtual class room with multiplayer",
       "url": "https://vr1-iitk.vlabs.ac.in/exp/developing-concept-of-virtual-class-room-with-multiplayer/",
       "extractedTitle": "Developing concept of Virtual class room with multiplayer",
-      "aim": "Design Engineering Virtual Reality Lab I Developing concept of Virtual class room with multiplayer To develop a smart classroom that presents interactive questions to participants for collaborative learning, real-time assessment and enhanced engagement",
-      "theory": "Design Engineering Virtual Reality Lab I Developing concept of Virtual class room with multiplayer A smart classroom integrates digital technology into the learning environment to create an interactive and engaging educational experience. In this virtual lab, multiple display systems are used to present questions and activities to participants. Learners interact with the system using controllers or input devices, enabling real-time participation and assessment. This setup promotes active learning by encouraging students to respond to questions, test their knowledge, and receive immediate feedback. The virtual environment eliminates physical constraints, allowing participants to collaborate and practice in a simulated classroom regardless of location. Such a system enhances understanding, retention, and problem-solving skills while making the learning process more dynamic and enjoyable.",
-      "procedure": [
-        "Note: This is a VR-based experiment; in the simulation, you can learn from scratch how to download the APK and use VR, while the Procedure section explains the actual lab experiment steps as performed in the Virtual Reality (VR) Lab.",
-        "Actual (Traditional Quiz) The instructor distributes physical test papers or directs students to log into a quiz portal. Students are instructed to begin.",
-        "Virtual Reality (VR) Lab Procedure Users load the Virtual Smart Classroom (0:11). The virtual screen displays the “Welcome to the Quiz” interface. Users click Start using the VR controller raycast (0:19).",
-        "Actual (Traditional Quiz) Students read the question and options on paper or a computer screen.",
-        "Virtual Reality (VR) Lab Procedure The first question appears clearly on the virtual screen or monitor (0:20).",
-        "Actual (Traditional Quiz) Students mark their choice on paper or click a radio button on the screen and click submit.",
-        "Virtual Reality (VR) Lab Procedure The user points the controller raycast at their chosen virtual option (e.g., DELHI or GOA) and clicks the trigger to select (0:20–0:21).",
-        "Actual (Traditional Quiz) Students wait for the instructor to collect all papers and grade them, or the system waits for all submissions before proceeding.",
-        "Virtual Reality (VR) Lab Procedure The screen instantly displays feedback (“Your answer is correct” or “Your answer is wrong”) and prompts the user to click Next to continue to the next question (0:21–0:28).",
-        "Actual (Traditional Quiz) Scores are tallied manually or through the network. Multiplayer interaction is limited or basic (e.g., a leaderboard)."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://vr1-iitk.vlabs.ac.in/exp/developing-concept-of-virtual-class-room-with-multiplayer/simulation/index.html",
-      "summary": "Design Engineering Virtual Reality Lab I Developing concept of Virtual class room with multiplayer To develop a smart classroom that presents interactive questions to participants for collaborative learning, real-time assessment and enhanced engagement",
-      "downloadedAt": "2026-12-12T07:57:31.272Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:17:42.750Z"
     }
   ]
 }

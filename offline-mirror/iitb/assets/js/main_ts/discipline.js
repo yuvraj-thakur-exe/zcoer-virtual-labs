@@ -1,19 +1,7 @@
 var $;
 function getParameterByName(name) {
     const urlParams = new URLSearchParams(window.location.search);
-    const val = urlParams.get(name);
-    if (val) return val.split('_').join(' ');
-    const p = window.location.pathname || '';
-    if (p.includes('discipline-cse')) return 'Computer Science & Engineering';
-    if (p.includes('discipline-ece')) return 'Electronics & Communications';
-    if (p.includes('discipline-ee')) return 'Electrical Engineering';
-    if (p.includes('discipline-me')) return 'Mechanical Engineering';
-    if (p.includes('discipline-chemeng')) return 'Chemical Engineering';
-    if (p.includes('discipline-bio')) return 'Biotechnology and Biomedical Engineering';
-    if (p.includes('discipline-civil')) return 'Civil Engineering';
-    if (p.includes('discipline-phys')) return 'Physical Sciences';
-    if (p.includes('discipline-chem')) return 'Chemical Sciences';
-    return 'All';
+    return urlParams.get(name).split('_').join(' ');
 }
 const discipline_value = getParameterByName('discipline');
 let dis = (document.getElementById('discipline'));

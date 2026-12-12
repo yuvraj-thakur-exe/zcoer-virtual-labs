@@ -155,17 +155,12 @@
       "name": "Crystal Structure",
       "url": "https://ssp-amrt.vlabs.ac.in/exp/crystal-structure/",
       "extractedTitle": "Crystal Structure",
-      "aim": "Physical Sciences Solid State Physics Virtual Lab Crystal Structure Aim of the experiment To study various crystals structures.",
-      "theory": "Physical Sciences Solid State Physics Virtual Lab Crystal Structure Matter exist usually in solid or fluid (liquid, gas) state. According to modern concept matter classification is specified as condensed state and gaseous state. Solids and liquids come under condensed state. Any material whose position of constituent particles is fixed can be regarded as solids. Solids are characterized by incompressibility, rigidity and mechanical strength. This indicates that the molecules, atoms or ions that make up as solid is closely packed. Thus in solids we will have a well ordered molecular, atomic or ionic arrangement. In general solids can be classified into: Crystalline-particles are orderly arranged (long range order). Amorphous-particles are randomly oriented. If the atoms or molecules are uniquely arranged in crystalline solid or liquid we call it as a crystal structure. A crystal posses long range order and symmetry. The main property of crystal structure is its periodicity. This periodicity is due to the arrangement of atoms/molecules in the lattice points. The crystal structure as a whole can be considered as the repetition of unit cell. For a given crystal structure the shape of unit cell is same but varies from crystal to crystal. X-ray diffraction studies reveal that the constituent particles (molecules, atoms or ions) are arranged in a definite pattern in the crystal. To get the diffraction pattern the wavelength of light used must be comparable with the atomic spacing. A crystal structure is formed only when the group of atoms is arranged identically at the lattice point. The group of atoms or molecules is called a basis. Lattice point is actually an imaginary",
-      "procedure": [
-        "Select crystal lattice type from Lattice Type combo box.",
-        "Choose the corresponding crystal lattice sub type from Sub Type combo box.",
-        "Adjust the crystal lattice transparency by using the Lattice Transparency slider.",
-        "For viewing the angles and sides, click and drag the crystal lattice so as to rotate it."
-      ],
-      "simulationUrl": "https://ssp-amrt.vlabs.ac.in/",
-      "summary": "Physical Sciences Solid State Physics Virtual Lab Crystal Structure Aim of the experiment To study various crystals structures.",
-      "downloadedAt": "2026-12-12T07:57:25.173Z"
+      "aim": "",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "https://ssp-amrt.vlabs.ac.in/exp/crystal-structure/simulation/index.html",
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:17:13.079Z"
     }
   ]
 }

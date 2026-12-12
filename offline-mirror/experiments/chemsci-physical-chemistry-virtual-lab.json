@@ -26,14 +26,14 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab Spectrophotometry Aim of the experiment To measure the absorbance of the sample at different wavelengths. To find out the unknown concentration of the sample. Verification of Beer-Lambert's Law.",
-      "downloadedAt": "2026-12-12T07:57:30.203Z"
+      "downloadedAt": "2026-12-12T16:17:24.986Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__2",
       "name": "Cryoscopy",
       "url": "https://pcv-amrt.vlabs.ac.in/exp/cryoscopy/",
       "extractedTitle": "Cryoscopy",
-      "aim": "Chemical Sciences Physical Chemistry Virtual Lab Aim of the experiment To understand colligative properties of solutes. To find the freezing point depression of a solution. To determine the van 't Hoff factor of solutes. To find the molar mass of an unknown solute.",
+      "aim": "Chemical Sciences Physical Chemistry Virtual Lab Depression in Freezing Point: The freezing point of a liquid substance is the temperature at which the liquid and its solid form are in equilibrium. The phenomenon that the Freezing point of a solvent will be lower when another compound is added is known as depression in freezing point, i.e., a pure solvent has a higher freezing point than a solution. This happens whenever a solute is added to a pure solvent. It is also a colligative property dependent only on the number of particles added and not the kind. It is defined as the difference in the freezing points of the pure solvent and solution,",
       "theory": "Chemical Sciences Physical Chemistry Virtual Lab Depression in Freezing Point: The freezing point of a liquid substance is the temperature at which the liquid and its solid form are in equilibrium. The phenomenon that the Freezing point of a solvent will be lower when another compound is added is known as depression in freezing point, i.e., a pure solvent has a higher freezing point than a solution. This happens whenever a solute is added to a pure solvent. It is also a colligative property dependent only on the number of particles added and not the kind. It is defined as the difference in the freezing points of the pure solvent and solution, the difference between the freezing points of the solution, T f ′ T'_f T f ′ ​ and the pure solvent, T f T_f T f ​ . Δ T f = T f − T f ′ \\Delta T_f=T_f-T'_f Δ T f ​ = T f ​ − T f ′ ​ This is a colligative property which does not depend on the nature of solute particles but depend only on the number of those solute particles in solution. The elevation of the boiling point can be calculated by applying the assumption of the non-volatility of the solute together with the Clausius-Clapeyron relation and Raoult's law. Raoult's law: The vapour pressure of a solution of a non-volatile solute is equal to the product of the vapour pressure of the pure solvent at that temperature and its mole fraction. In equilibrium, the total vapour pressure, ρ \\rho ρ of the solution is: ρ = ρ A ∗ X A + ρ B ∗ X B \\rho = \\rho^*_A X_A + \\rho^*_B X_B ρ = ρ A ∗ ​ X A ​ + ρ B ∗ ​ X B ​ As the number of components in a solution increases, the individual vapour pressure decreases, i.e. the mole fraction of each component is indirectly proportional to each",
       "procedure": [
         "Carbon disulfide",
@@ -49,16 +49,16 @@
         "Place the test tube in the water bath",
         "Click the power on button"
       ],
-      "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
-      "summary": "Chemical Sciences Physical Chemistry Virtual Lab Aim of the experiment To understand colligative properties of solutes. To find the freezing point depression of a solution. To determine the van 't Hoff factor of solutes. To find the molar mass of an unknown solute.",
-      "downloadedAt": "2026-12-12T07:57:29.689Z"
+      "simulationUrl": "https://pcv-amrt.vlabs.ac.in/exp/cryoscopy/simulation/index.html",
+      "summary": "Chemical Sciences Physical Chemistry Virtual Lab Depression in Freezing Point: The freezing point of a liquid substance is the temperature at which the liquid and its solid form are in equilibrium. The phenomenon that the Freezing point of a solvent will be lower when another compound is added is known as depression in freezing point, i.e., a pure solvent has a higher freezing point than a solution. This happens whenever a solute is added to a pure solvent. It is also a colligative property dependent only on the number of particles added and not the kind. It is defined as the difference in the freezing points of the pure solvent and solution,",
+      "downloadedAt": "2026-12-12T16:17:26.833Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__3",
       "name": "Ebullioscopy",
       "url": "https://pcv-amrt.vlabs.ac.in/exp/ebullioscopy/",
       "extractedTitle": "Ebullioscopy",
-      "aim": "Chemical Sciences Physical Chemistry Virtual Lab Ebullioscopy Aim of the experiment To understand colligative properties of solutes. To find the boiling point elevation of a solution. To determine the van 't Hoff factor of solutes. To find the molar mass of an unknown solute.",
+      "aim": "Chemical Sciences Physical Chemistry Virtual Lab Ebullioscopy Ebullioscopy: Elevation of Boiling Point: The boiling point of a liquid is the temperature at which its vapour pressure becomes equal to the external atmospheric pressure. The phenomenon that the boiling point of a solvent will be higher when another compound is added is known as Boiling point elevation, ie., the boiling point of a pure solvent will always less than its solution. The boiling point of a substance can be measured by using ebullioscopy. The addition of a non-volatile solute to pure solvent increases the boiling point of the solution. The difference between the boiling",
       "theory": "Chemical Sciences Physical Chemistry Virtual Lab Ebullioscopy Ebullioscopy: Elevation of Boiling Point: The boiling point of a liquid is the temperature at which its vapour pressure becomes equal to the external atmospheric pressure. The phenomenon that the boiling point of a solvent will be higher when another compound is added is known as Boiling point elevation, ie., the boiling point of a pure solvent will always less than its solution. The boiling point of a substance can be measured by using ebullioscopy. The addition of a non-volatile solute to pure solvent increases the boiling point of the solution. The difference between the boiling points of the solution, T b ′ T'_b T b ′ ​ and the pure solvent, T b T_b T b ​ is called elevation of boiling point of the solvent. Δ T b = T b ′ − T b \\Delta T_b=T'_b - T_b Δ T b ​ = T b ′ ​ − T b ​ This is a colligative property which does not depend on the nature of solute particles but depend only on the number of those solute particles in solution. The elevation of the boiling point can be calculated by applying the assumption of the non-volatility of the solute together with the Clausius-Clapeyron relation and Raoul's law. Raoult's law: The vapour pressure of a solution of a non-volatile solute is equal to the product of the vapour pressure of the pure solvent at that temperature and its mole fraction. In equilibrium, the total vapour pressure , ρ \\rho ρ of the solution is: ρ = ρ A ∗ X A + ρ B ∗ X B \\rho=\\rho^*_AX_A+\\rho^*_BX_B ρ = ρ A ∗ ​ X A ​ + ρ B ∗ ​ X B ​ As the number of components in a solution increases, the individual vapour pressure decreases, i.e. the mole fraction of each component is indirectly proportional to",
       "procedure": [
         "Carbon disulfide",
@@ -74,9 +74,9 @@
         "Click the power on button.",
         "Record the temperature of the solvent."
       ],
-      "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
-      "summary": "Chemical Sciences Physical Chemistry Virtual Lab Ebullioscopy Aim of the experiment To understand colligative properties of solutes. To find the boiling point elevation of a solution. To determine the van 't Hoff factor of solutes. To find the molar mass of an unknown solute.",
-      "downloadedAt": "2026-12-12T07:57:29.986Z"
+      "simulationUrl": "https://pcv-amrt.vlabs.ac.in/exp/ebullioscopy/simulation/index.html",
+      "summary": "Chemical Sciences Physical Chemistry Virtual Lab Ebullioscopy Ebullioscopy: Elevation of Boiling Point: The boiling point of a liquid is the temperature at which its vapour pressure becomes equal to the external atmospheric pressure. The phenomenon that the boiling point of a solvent will be higher when another compound is added is known as Boiling point elevation, ie., the boiling point of a pure solvent will always less than its solution. The boiling point of a substance can be measured by using ebullioscopy. The addition of a non-volatile solute to pure solvent increases the boiling point of the solution. The difference between the boiling",
+      "downloadedAt": "2026-12-12T16:17:26.573Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab EMF measurement Aim of the experiment To find EMF of the cell. To calculate the Gibbs free energy change of the cell reaction. To calculate the Equilibrium constant. To predict the spontaneity of the cell reaction.",
-      "downloadedAt": "2026-12-12T07:57:29.720Z"
+      "downloadedAt": "2026-12-12T16:17:24.458Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__5",
@@ -126,7 +126,7 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab Determination of Viscosity of Organic Solvents Aim of the experiment Determine the absolute viscosity of organic liquids.",
-      "downloadedAt": "2026-12-12T07:57:29.461Z"
+      "downloadedAt": "2026-12-12T16:17:24.871Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__6",
@@ -151,7 +151,7 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab Determination of Viscosity Average Molecular Weight of Polymer Aim of the experiment Determine the absolute viscosity of Polymer solutions of different concentrations Determine the viscosity average molecular weight of a polymer.",
-      "downloadedAt": "2026-12-12T07:57:29.506Z"
+      "downloadedAt": "2026-12-12T16:17:24.811Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__7",
@@ -176,7 +176,7 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab Calorimetry -Water equivalent Calorimetry Aim of the experiment To determine the water equivalent of calorimeter.",
-      "downloadedAt": "2026-12-12T07:57:30.027Z"
+      "downloadedAt": "2026-12-12T16:17:24.952Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__8",
@@ -201,7 +201,7 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab Calorimetry -Heat of Neutralization Aim of the experiment To determine the heat of neutralisation of strong acid by strong base.",
-      "downloadedAt": "2026-12-12T07:57:29.872Z"
+      "downloadedAt": "2026-12-12T16:17:24.778Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__9",
@@ -226,7 +226,7 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab Adsorption Isotherm Aim of the experiment To demonstrate the adsorption phenomena. To show students how to determine the adsorption parameters.",
-      "downloadedAt": "2026-12-12T07:57:29.663Z"
+      "downloadedAt": "2026-12-12T16:17:24.274Z"
     },
     {
       "id": "chemsci-physical-chemistry-virtual-lab__10",
@@ -251,7 +251,7 @@
       ],
       "simulationUrl": "https://pcv-amrt.vlabs.ac.in/",
       "summary": "Chemical Sciences Physical Chemistry Virtual Lab Verification of Tafel Equation Aim of the experiment Study about the irreversible behaviour of an electrode. Understand the mechanism of electron transfer to an electrode. Determine the current density. Verifying Tafel plot.",
-      "downloadedAt": "2026-12-12T07:57:29.653Z"
+      "downloadedAt": "2026-12-12T16:17:25.119Z"
     }
   ]
 }

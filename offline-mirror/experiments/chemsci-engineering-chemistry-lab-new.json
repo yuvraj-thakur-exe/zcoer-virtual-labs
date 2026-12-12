@@ -15,9 +15,9 @@
         "1.Add few drops of potassium Chromate indicator into sample water. 2.The colour changes to yellow.",
         "1.Set the normality of titrate(Silver Nitrate solution) and volume of titrant(Sample water solution) start button. 2.Fix the nozzle opening size by nozzle open slider.Shake the flask while Titrating. 3.Titrate the solution till it turn to brick-red colour."
       ],
-      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/chloride-content-mohrs/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of chloride content in water by Mohr’s method To determine the chloride content of water by Mohr’s method using an external indicator.",
-      "downloadedAt": "2026-12-12T07:57:28.816Z"
+      "downloadedAt": "2026-12-12T16:17:21.167Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__2",
@@ -40,7 +40,7 @@
       ],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/water-hardness/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of temporary and permanent hardness of water To determine the temporary and permanent hardness of water by complexometric titration.",
-      "downloadedAt": "2026-12-12T07:57:28.487Z"
+      "downloadedAt": "2026-12-12T16:17:20.219Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__3",
@@ -48,7 +48,7 @@
       "url": "https://ec-iitr.vlabs.ac.in/exp/hardness-removal/",
       "extractedTitle": "Removal of Hardness of Water by Ion Exchange Column",
       "aim": "Chemical Sciences Engineering Chemistry Lab Removal of Hardness of Water by Ion Exchange Column The aim of this experiment is to remove hardness from water using an ion exchange column.",
-      "theory": "Chemical Sciences Engineering Chemistry Lab Removal of Hardness of Water by Ion Exchange Column Introduction The water containing dissolved calcium and magnesium salts more than the permissible limit i.e., more than 60 ppm than such water is called hard water. If the hardness is in larger quantity then the water has to be treated to remove the hardness causing salts from it. There are various methods available to remove the hardness from water such as soda-lime process, zeolite process, reverse osmosis process and ion-exchange method, etc. Ion exchange water treatment method involves the exchange of positively or negatively charged ions between solid resin and the come in contact with it with the water passing through it. Ion exchange resins are of two types namely cation exchange resin and anion exchange resins e.g., phenolic resins and resins consisting of polystyrene with sulphonic/ carboxylic acid attached to the polymeric backbone form cation exchange resins and with amine groups form anion exchange resins that are used commonly. In case of softening of water ion exchange process targets the removal of calcium and magnesium ions that are responsible for causing hardness to the water. These ion-exchange resins are generally insoluble, cross linking polymers with porous spherical polymeric bed with specific functional groups. On passing the solution through column packed with the resin bed, the water sample come in intimate contact with the exchange sites and the hardness causing salts calcium/ magnesium ions get attached to the resin leaving the Na+/H+ ions in the solution. That are more soluble and do not cause sludge and scale. The basic principle is electrostatic",
+      "theory": "",
       "procedure": [
         "Ion Exchange Column: Pass the water sample through the ion exchange column containing cation exchange resin, discard the first few milliliters of water, then collect the water sample",
         "Determination of Total Hardness: Repeat the above method for hard water sample before and after passing through the column and note the initial and final burette readings.",
@@ -63,9 +63,9 @@
         "Remove funnel after filling burette upto mark zero. Read the lower meniscus of the burette.",
         "Add basic buffer (NH4Cl + NH4OH) to maintain the pH =10 during titration. Add ammonia buffer just before starting the titration if you add long before the titration pH of the solution may vary due to evolution of NH3(g) from the solution."
       ],
-      "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/hardness-removal/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Sciences Engineering Chemistry Lab Removal of Hardness of Water by Ion Exchange Column The aim of this experiment is to remove hardness from water using an ion exchange column.",
-      "downloadedAt": "2026-12-12T07:57:29.006Z"
+      "downloadedAt": "2026-12-12T16:17:21.400Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__4",
@@ -90,7 +90,7 @@
       ],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/water-alkalinity/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of constituents and amount of alkalinity in the supplied water sample To determine the constituents and amount of alkalinity in the supplied water sample",
-      "downloadedAt": "2026-12-12T07:57:28.476Z"
+      "downloadedAt": "2026-12-12T16:17:19.400Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__5",
@@ -99,23 +99,10 @@
       "extractedTitle": "Determination of Ferrous Content in the Supplied Iron Ore Sample",
       "aim": "Chemical Sciences Engineering Chemistry Lab Determination of Ferrous Content in the Supplied Iron Ore Sample To determine the Ferrous Content in the Supplied Iron Ore Sample",
       "theory": "Chemical Sciences Engineering Chemistry Lab Determination of Ferrous Content in the Supplied Iron Ore Sample Introduction Potassium dichromate acts as an oxidizing agent (E⁰_red = +1.33 V) in the presence of an acid, and each molecule of it gives up three atoms of oxygen available for oxidation of the reducing agent. Potassium dichromate is a primary standard and is less powerful as an oxidizing agent than KMnO₄ (E⁰_red = +1.33 V). The oxidizing character of these species depends on the pH of the solution. KMnO₄ acts as an oxidizing agent in acidic, basic, and neutral media, but has the strongest oxidizing character in acidic medium. Unlike KMnO₄, K₂Cr₂O₇ behaves as an oxidizing agent only in acidic medium according to the following reaction: K 2 Cr 2 O 7 + 4H 2 SO 4 → K 2 SO 4 + Cr(SO 4 ) 3 + 4H 2 O + 3[O] When acidic K₂Cr₂O₇ is added an iron ore sample containing Fe²⁺ ions, Fe²⁺ gets oxidized to Fe³⁺ ions according to the following reaction: K 2 Cr 2 O 7 + 4H 2 SO 4 → K 2 SO 4 + Cr(SO 4 ) 3 + 4H 2 O + 3[O] In this titration, K₃Fe(CN)₆ is used as an external indicator. It gives a blue color upon reaction. If ferrous ions (Fe²⁺) are present, a strong blue color is developed due to: 2K 3 [Fe(CN) 6 ] + FeSO 4 → Fe 3 [Fe(CN) 6 ] 2 + 3K 2 SO 4 At the end point, no Fe²⁺ ions are present in the solution, so the indicator fails to produce a blue color. Fig. 1 Titration of FAS solution against K₂Cr₂O₇ solution Fig. 2 K₃Fe(CN)₆ as an External Indicator Applications of Determination of Ferrous Content 1.Quality Control in Iron and Steel Production 2.Metallurgical Process Optimization 3.Environmental Monitoring and Compliance 4.Research in Ore Characterization 5.Educational",
-      "procedure": [
-        "Fill the burette with N/20 K₂Cr₂O₇.",
-        "Take 25 ml of ferrous ammonium sulphate solution.",
-        "Add 5 ml H₂SO₄.",
-        "Place a small drop of the indicator on a white glazed tile.",
-        "Run into dichromate from the burette into the titration flask, 1 ml at a time with constant shaking/swirling.",
-        "Now withdraw a drop at mixture from the flask with a thin glass rod and mix it with one drop of indicator on the tile (i.e., outside the titration flask).",
-        "If a blue color appears, it means the end point has not yet been reached.",
-        "Now add another 1 ml dichromate and again test it with the indicator until no blue color is obtained. The reading of the burette at this point will give the volume required for oxidation.",
-        "Repeat the titration for concordant readings.",
-        "Click on the tap to open it and titrate it.",
-        "Drop a few drops of indicator on the petri dish with dropper.",
-        "Then touch the glass rod to it."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/ferrous-content/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of Ferrous Content in the Supplied Iron Ore Sample To determine the Ferrous Content in the Supplied Iron Ore Sample",
-      "downloadedAt": "2026-12-12T07:57:28.839Z"
+      "downloadedAt": "2026-12-12T16:17:21.255Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__6",
@@ -140,7 +127,7 @@
       ],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/surface-tension/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of surface tension of liquid using a stalagmometer. To determine the surface tension of liquid by Stalagmometer.",
-      "downloadedAt": "2026-12-12T07:57:28.508Z"
+      "downloadedAt": "2026-12-12T16:17:20.013Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__7",
@@ -165,7 +152,7 @@
       ],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/acid-adsorption/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of absorption of acetic acid by Charcoal The aim of this experiment is to determine the adsorption of acetic acid by charcoal.",
-      "downloadedAt": "2026-12-12T07:57:28.400Z"
+      "downloadedAt": "2026-12-12T16:17:19.957Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__8",
@@ -190,7 +177,7 @@
       ],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/ester-kinetics/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Study of the kinetics of saponification of an ester by titrimetric mathod To Study of the kinetics of saponification of an ester by titrimetric method",
-      "downloadedAt": "2026-12-12T07:57:28.607Z"
+      "downloadedAt": "2026-12-12T16:17:19.869Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__9",
@@ -215,7 +202,7 @@
       ],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/cuso4-strength/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of an unknown CuSO₄ solution To determine the strength of an unknown solution of CuSO₄ with the help of Sodium thiosulphate (hypo) solution and determine the amount of Cu in the copper ore.",
-      "downloadedAt": "2026-12-12T07:57:28.386Z"
+      "downloadedAt": "2026-12-12T16:17:21.331Z"
     },
     {
       "id": "chemsci-engineering-chemistry-lab-new__10",
@@ -240,7 +227,7 @@
       ],
       "simulationUrl": "https://ec-iitr.vlabs.ac.in/exp/ferrous-ammonium-strength/simulation/index.html",
       "summary": "Chemical Sciences Engineering Chemistry Lab Determination of the strength of ferrous ammonium sulphate solution Determination of the strength of Ferrous Ammonium sulphate solution with the help of K₂Cr₂O₇ solution",
-      "downloadedAt": "2026-12-12T07:57:28.649Z"
+      "downloadedAt": "2026-12-12T16:17:20.085Z"
     }
   ]
 }

@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/sba/simulation/index.html",
       "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Implement Service-Based Architecture (SBA) Implement and understand Service Based Architecture (SBA) in 5G core, including connectivity and components.",
-      "downloadedAt": "2026-12-12T07:56:29.262Z"
+      "downloadedAt": "2026-12-12T16:13:43.768Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/core-network-functions/simulation/index.html",
       "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Implementation of Core Network (CN) Function (NFV) Analyze roles and interactions of core network functions (NFV) AMF, SMF, UPF, AUSF, and PCF using Like OAI and Open5GS.",
-      "downloadedAt": "2026-12-12T07:56:29.546Z"
+      "downloadedAt": "2026-12-12T16:13:43.725Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/deployments-basic-core/simulation/index.html",
       "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Deployments Basic Core Network (SDN) Deploy a basic 5G Core Network (5GC) using Custom JavaScript setup to illustrate like Docker/Kubernetes, on Linux, incorporating SDN principles.",
-      "downloadedAt": "2026-12-12T07:56:29.778Z"
+      "downloadedAt": "2026-12-12T16:13:44.117Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__4",
@@ -101,107 +101,55 @@
       ],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/interface-management/simulation/index.html",
       "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Interface Management Procedures Understand NG Setup and RAN Configuration Update procedure on the N2 interface.",
-      "downloadedAt": "2026-12-12T07:56:30.004Z"
+      "downloadedAt": "2026-12-12T16:13:44.008Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__5",
       "name": "Demonstrate Registration Management Procedures",
       "url": "https://5g-core-dei.vlabs.ac.in/exp/registration-management/",
       "extractedTitle": "Demonstrate Registration Management Procedures",
-      "aim": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Registration Management Procedures To implement the registration procedure of User Equipments (UEs) with the Core Network through interaction with the AMF. To study and analyze the NAS signaling involved in the UE registration process.",
-      "theory": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Registration Management Procedures Audio Explanations: For a more comprehensive understanding of these theoretical concepts, supplementary audio guides are available on YouTube. Listen in English Listen in Hindi 1. Introduction Registration Management is one of the most fundamental procedures in 5G Standalone (SA) networks, serving as the gateway through which User Equipment gains authorized access to network services. This experiment provides comprehensive hands-on experience with both Initial Registration and Mobility Registration Update procedures, demonstrating how 5G networks manage user identity, authentication, security, and mobility. The registration procedure represents a sophisticated orchestration of signaling between multiple network functions. When a UE attempts to access the 5G network, it initiates a complex dialogue involving identity verification, mutual authentication, security establishment, and policy application. This process ensures that only authorized subscribers can access network resources while maintaining privacy and security throughout. 1.1 Background and Theoretical Concepts: In 5G networks, Registration Management has evolved significantly from its 4G predecessor to support the Service-Based Architecture (SBA) paradigm. The procedure now handles network slicing, enhanced privacy protection through Subscription Concealed Identifier (SUCI), and more granular mobility management through Registration Areas. Initial Registration occurs when a UE connects to the 5G network for the first time or after being deregistered. During this procedure, the UE must",
-      "procedure": [
-        "docker compose - Docker Compose tool for managing multi-container applications",
-        "-f docker-compose.yml - Specifies the compose file to use (default configuration for core network)",
-        "up - Creates and starts all services defined in the compose file",
-        "-d - Runs containers in detached mode (background), allowing the terminal to remain usable",
-        "-f docker-compose-gnb.yml - Specifies the gNode B compose configuration file",
-        "up - Creates and starts all gNB-related services",
-        "-d - Runs in detached mode (background)",
-        "-f docker-compose-ue.yml - Specifies the User Equipment compose configuration file",
-        "up - Creates and starts all UE-related services",
-        "docker ps - Lists all currently running containers",
-        "Shows container ID, image name, status, ports, and other metadata",
-        "Useful for verifying all services are up and running"
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/registration-management/simulation/index.html",
-      "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Registration Management Procedures To implement the registration procedure of User Equipments (UEs) with the Core Network through interaction with the AMF. To study and analyze the NAS signaling involved in the UE registration process.",
-      "downloadedAt": "2026-12-12T07:56:29.558Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:13:49.441Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__6",
       "name": "Demonstrate Connection Management Procedures",
       "url": "https://5g-core-dei.vlabs.ac.in/exp/connection-management/",
       "extractedTitle": "Demonstrate Connection Management Procedures",
-      "aim": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Connection Management Procedures Study Service Request and UE Context Release procedures for CM-IDLE/CM-CONNECTED transitions.",
-      "theory": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Connection Management Procedures Audio Explanations: For a more comprehensive understanding of these theoretical concepts, supplementary audio guides are available on YouTube. Listen in English Listen in Hindi 1. 5G Connection Management (CM) Connection Management (CM) is one of the fundamental Non-Access Stratum (NAS) functions in the 5G Core network. It defines how a User Equipment (UE) establishes, maintains, suspends, and resumes signaling connectivity with the Access and Mobility Management Function (AMF) . This connectivity is required not only for user data delivery but also for several important network procedures such as registration updates, authentication, policy enforcement, session management signaling, and mobility handling . Compared to 4G LTE, 5G introduces a more efficient design by adopting a Service-Based Architecture (SBA) . In this architecture, the control plane (AMF) and user plane (UPF) are separated, allowing flexible management of signaling and data traffic. To optimize resource usage, the UE signaling connectivity is controlled through two major procedures: Service Request Procedure — transitions UE from CM-IDLE → CM-CONNECTED UE Context Release Procedure — transitions UE from CM-CONNECTED → CM-IDLE Understanding these procedures is important for analyzing UE behavior, network resource management, and signaling operations in 5G networks. 2. CM States in 5G In the 5G Core network, Connection Management (CM) states describe the signaling connectivity between the UE and the AMF . As illustrated in Figure 1 , 5G defines two primary CM states that control the",
-      "procedure": [
-        "docker compose - Docker Compose orchestration tool",
-        "-f docker-compose.yml - Specifies the compose file for core network services",
-        "up - Creates and starts containers",
-        "-d - Detached mode (runs in background)",
-        "-f docker-compose-gnb.yml - Specifies the compose file for gNB services",
-        "Establishes N2 interface connection to AMF for control plane",
-        "Establishes N3 interface connection to UPF for user plane",
-        "-f docker-compose-ue.yml - Specifies the compose file for UE services",
-        "UE containers connect to gNB via Uu interface (radio interface)",
-        "Enables establishment of PDU sessions and data transfer",
-        "Container ID, Image name, Status, and Port mappings",
-        "All core network functions, gNB, and UE containers"
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/connection-management/simulation/index.html",
-      "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Connection Management Procedures Study Service Request and UE Context Release procedures for CM-IDLE/CM-CONNECTED transitions.",
-      "downloadedAt": "2026-12-12T07:56:29.517Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:13:49.600Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__7",
       "name": "Demonstrate Session Management Procedures",
       "url": "https://5g-core-dei.vlabs.ac.in/exp/session-management/",
       "extractedTitle": "Demonstrate Session Management Procedures",
-      "aim": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Session Management Procedures Demonstrate PDU Session Establishment/Release for UP connectivity.",
-      "theory": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Session Management Procedures Audio Explanations: For a more comprehensive understanding of these theoretical concepts, supplementary audio guides are available on YouTube. Listen in English Listen in Hindi 1. 5G Session Management 1.1 Introduction to Session Management in 5G Session Management is a core functionality of the 5G Core (5GC) network that enables communication between the User Equipment (UE) and external Data Networks (DN) such as the internet, IMS, or enterprise services. Unlike 4G LTE, where connectivity is managed through EPS bearers, 5G introduces a more flexible and scalable concept known as the PDU (Protocol Data Unit) Session . A PDU session represents a logical connection that allows the UE to send and receive data through the 5G network. At the center of this architecture is the Session Management Function (SMF) , which acts as the control entity responsible for managing the entire lifecycle of a session. 1.2 Key Responsibilities of Session Management Establishing PDU sessions between UE and Data Network Allocating IP addresses to the UE Selecting appropriate User Plane Function (UPF) Applying Quality of Service (QoS) policies Managing session mobility and continuity Handling session modification and release The 5G session management framework is built on the Service-Based Architecture (SBA) , where network functions communicate using HTTP/2 REST APIs , making the system highly scalable, modular, and cloud-native. This design allows: Dynamic traffic routing Low-latency communication Efficient resource utilization Seamless mobility support As illustrated in",
-      "procedure": [
-        "Right Panel (PDU Session Establishment): A step-by-step interactive flow for the PDU session creation process.",
-        "Left Panel (PDU Session Messages): An inspector panel that displays the JSON content of every Request and Response message sent between NFs.",
-        "Action: UE sends a PDU Session Establishment Request to the AMF via N1 interface.",
-        "Observation: A packet travels from UE to AMF. The left panel shows the NAS message details including supi, dnn, and requestType.",
-        "Action: AMF forwards the request to the SMF by sending Nsmf_PDUSession_Create.",
-        "Observation: A packet travels from AMF to SMF. The left panel verifies that AMF has selected an SMF.",
-        "Action: SMF instructs the UPF to establish a user plane session via N4 Session Establishment Request.",
-        "Observation: A packet travels from SMF to UPF. This requests resource allocation on the User Plane.",
-        "Action: UPF processes the request, allocates an IP address for the UE, and sends an N4 Session Establishment Response back to the SMF.",
-        "Observation: A packet travels from UPF to SMF. The response JSON contains the assigned ueIp and tunnelId.",
-        "Action: SMF sends a Nsmf_PDUSession_Create Response back to the AMF, confirming the session is ready.",
-        "Observation: A packet travels from SMF to AMF. The message includes QoS rules and the allocated IP address."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/session-management/simulation/index.html",
-      "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate Session Management Procedures Demonstrate PDU Session Establishment/Release for UP connectivity.",
-      "downloadedAt": "2026-12-12T07:56:29.756Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:13:50.681Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__8",
       "name": "Demonstrate NRF Management Procedures",
       "url": "https://5g-core-dei.vlabs.ac.in/exp/nrf-management/",
       "extractedTitle": "Demonstrate NRF Management Procedures",
-      "aim": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate NRF Management Procedures Aim of the experiment To Understand NF Registration, Discovery, and Deregistration in 5GC SBA.",
-      "theory": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate NRF Management Procedures Audio Explanations: For a more comprehensive understanding of these theoretical concepts, supplementary audio guides are available on YouTube. Listen in English Listen in Hindi 1. Network Repository Function (NRF) 1.1 What is NRF? The NRF acts as the central directory or information hub of the entire 5G Core Network. It maintains a complete registry of all active Network Functions and their capabilities. 1.2 Information Stored by NRF: As illustrated in Figure 1 , the NRF acts as a centralized repository within the 5G Core architecture. By allowing Network Functions (such as AMF, SMF, PCF, and UDM) to register their profiles and discover available services, it enables a dynamic and interconnected network ecosystem. To support this, the NRF stores critical information for each registered NF, including: NF Identity and NF Type (AMF, SMF, PCF, UDM, AUSF, etc.) Instance ID (UUID) - Globally unique identifier IPv4/IPv6 addresses and Port numbers Supported services and API versions Heartbeat timer value Operational status (REGISTERED / UNAVAILABLE) Figure 1: NRF Central Registry Architecture 1.3 Why NRF is Critical: Without NRF, each NF would need manual configuration with addresses of every other NF, which is impossible in cloud-native 5G systems where NFs: Scale up or down dynamically Restart due to failures Relocate across cloud nodes Launch multiple instances based on load The NRF makes 5G Core flexible, dynamic, self-adapting, intelligent, and easy to scale. 2. Network Function Registration Registration is the first and most essential procedure when any",
-      "procedure": [
-        "All core network functions are initialized",
-        "Service ports are exposed and configured",
-        "Network communication channels are established between the functions",
-        "Base station (gNB) is initialized with proper configuration",
-        "gNB registers itself with the NRF (Network Repository Function) — essentially checking in with the core network",
-        "Radio interface is configured and ready to accept UE connections",
-        "User Equipment devices are spun up and initialized",
-        "UEs are configured with proper identities (IMSI, etc.)",
-        "UEs automatically search for and connect to the nearby gNB",
-        "Connection negotiation begins with the core network",
-        "A table with all running containers",
-        "Container status (should be \"Up\" for all deployed components)"
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://5g-core-dei.vlabs.ac.in/exp/nrf-management/simulation/index.html",
-      "summary": "Electronics and Communication Engineering 5G Core Network Virtual Laboratory Demonstrate NRF Management Procedures Aim of the experiment To Understand NF Registration, Discovery, and Deregistration in 5GC SBA.",
-      "downloadedAt": "2026-12-12T07:56:31.047Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:13:49.601Z"
     },
     {
       "id": "ece-5g-core-network-virtual-laboratory-new__9",

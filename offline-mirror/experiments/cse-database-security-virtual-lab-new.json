@@ -24,9 +24,9 @@
         "Login Request : User credentials are submitted to the server.",
         "Input Validation : The system checks for empty fields or invalid formats."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/user-authentication-mechanisms/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Implementation and Analysis of User Authentication Mechanisms in Database Systems The objective of this experiment is to understand how database systems authenticate users. The outcome of this experiment lies in the ability to configure and manage database user authentication mechanisms.",
-      "downloadedAt": "2026-12-12T07:56:40.114Z"
+      "downloadedAt": "2026-12-12T16:14:53.163Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__2",
@@ -35,10 +35,23 @@
       "extractedTitle": "Access Control in Databases",
       "aim": "Computer Science and Engineering Database Security Access Control in Databases The objective of this experiment is to understand how database systems control and restrict access to data using different access control mechanisms. Specifically, the experiment aims to: Role-Based Access Control (RBAC): To learn how to assign privileges based on user roles in order to simplify privilege management and enforce the principle of least privilege. Discretionary Access Control (DAC): To explore fine-grained access control using GRANT and REVOKE commands and understand how access rights can be flexibly granted and revoked in relational databases. Mandatory Access Control (MAC): To enforce data access restrictions based on classification levels and understand the concept of data classification and policy enforcement.",
       "theory": "Computer Science and Engineering Database Security Access Control in Databases Access Control in Databases Access control in databases refers to mechanisms that regulate which users are permitted to view, modify, or manage data within a database system. Its purpose is to ensure that data is accessed securely and only by authorized users according to predefined security policies. The three primary access control models used in database environments are Role-Based Access Control (RBAC) , Discretionary Access Control (DAC) , and Mandatory Access Control (MAC) . Each model enforces access restrictions using a different approach and is applied based on specific security requirements. 1. Role-Based Access Control (RBAC) Role-Based Access Control (RBAC) manages access by assigning permissions to roles rather than directly to users. A role represents a specific job function or responsibility within an organization, and each role contains a predefined set of permissions. Key Concepts Permissions are grouped into roles. Users are assigned roles instead of individual permissions. Users inherit permissions based on their assigned roles. Enforces the principle of least privilege , ensuring users receive only the minimum permissions required to perform their tasks. Simplifies administration and improves scalability in large systems. RBAC reduces administrative complexity because administrators manage permissions at the role level instead of configuring privileges separately for each user. This model is widely used in enterprise database systems due to its efficiency and structured approach. 2. Discretionary Access Control (DAC) Discretionary Access Control (DAC) allows the owner of a",
-      "procedure": [],
+      "procedure": [
+        "Review the available permissions defined by the Super Admin to understand what actions they allow.",
+        "Drag and drop permissions from the pool into the predefined role cards to build each role. (You can also create custom roles by entering a name and clicking Add Role ).",
+        "Click \" Assign Permissions to Roles \" to verify your configuration. A green \"Completed\" status indicates success.",
+        "Click \" Next: Assign Roles to Users \" to continue once all roles are correct.",
+        "Review the users and their job responsibilities.",
+        "Assign an appropriate role to each user using the dropdown menu. (You can also add a new user from the left panel).",
+        "Click \" Verify User Roles \" to check your assignments.",
+        "Click \" Next: Testing Phase \" to continue once all roles are correct.",
+        "Select a user who has assigned roles.",
+        "Choose an action from the grid to test the user's access against the Employee Records table.",
+        "Click \" Test Access \" to simulate the permission check.",
+        "Review the result on the Employee Records preview panel (which will show 🔓 Access Granted or 🔒 Access Denied) and observe the action details recorded below in the Access Log ."
+      ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/db-access-control/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Access Control in Databases The objective of this experiment is to understand how database systems control and restrict access to data using different access control mechanisms. Specifically, the experiment aims to: Role-Based Access Control (RBAC): To learn how to assign privileges based on user roles in order to simplify privilege management and enforce the principle of least privilege. Discretionary Access Control (DAC): To explore fine-grained access control using GRANT and REVOKE commands and understand how access rights can be flexibly granted and revoked in relational databases. Mandat",
-      "downloadedAt": "2026-12-12T07:56:39.920Z"
+      "downloadedAt": "2026-12-12T16:14:53.431Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__3",
@@ -63,19 +76,32 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/virtual-private-db/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Design and Implementation of Virtual Private Databases for Row-Level Access Control To implement row-level access control based on user identity in order to restrict unauthorized access and protect confidential data.",
-      "downloadedAt": "2026-12-12T07:56:38.817Z"
+      "downloadedAt": "2026-12-12T16:14:53.683Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__4",
       "name": "Auditing and Monitoring User Activities in Database Systems",
       "url": "https://ds-amrt.vlabs.ac.in/exp/auditing-monitoring-user-activities/",
       "extractedTitle": "Auditing and Monitoring User Activities in Database Systems",
-      "aim": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems To implement user activity and access log tracking in order to monitor system usage and detect policy violations or unauthorized system access.",
+      "aim": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems Introduction Database auditing involves the monitoring and recording of user activities within a database system. It is a critical component of a comprehensive database security strategy, enabling organizations to track who accessed or modified data, what specific actions were performed, and when they occurred. The primary goal of auditing is to ensure accountability, detect unauthorized access or anomalous behavior, and comply with various industry regulations and data protection standards (e.g., GDPR, HIPAA, SOX). Types of Auditing",
       "theory": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems Introduction Database auditing involves the monitoring and recording of user activities within a database system. It is a critical component of a comprehensive database security strategy, enabling organizations to track who accessed or modified data, what specific actions were performed, and when they occurred. The primary goal of auditing is to ensure accountability, detect unauthorized access or anomalous behavior, and comply with various industry regulations and data protection standards (e.g., GDPR, HIPAA, SOX). Types of Auditing Standard/Mandatory Auditing: This level of auditing usually tracks baseline activities, such as user logons and logoffs, structural changes to the database schema (DDL operations), and changes to user privileges. Fine-Grained Auditing (FGA): FGA allows for more granular tracking. It can log specific Data Manipulation Language (DML) operations (like SELECT , INSERT , UPDATE , DELETE ) based on specific conditions, such as the time of day, the specific columns accessed, or the IP address of the user. Key Concepts in Monitoring User Activities Auditing DDL vs. DML Operations: Data Definition Language (DDL) operations (e.g., CREATE , ALTER , DROP table) modify the structure of the database. Auditing these is crucial to prevent unauthorized schema changes that could compromise data integrity or availability. Data Manipulation Language (DML) operations (e.g., SELECT , INSERT , UPDATE , DELETE ) affect the actual data stored within the tables. Auditing DML is vital for tracking data breaches, unauthorized modifications, or identifying",
-      "procedure": [],
+      "procedure": [
+        "Navigate to the simulation start page.",
+        "Log in using the provided Admin credentials (Username: admin , Password: admin ).",
+        "This first step allows you to access the management tools to configure auditing.",
+        "Create a new user by entering a username and password, then selecting a role (e.g., Analyst).",
+        "Initialize the database with dummy data (e.g., the EMPLOYEES table) to use for testing.",
+        "Review the generated list in the database panel and click Next: Enable Auditing Policy .",
+        "Select the user you created from the dropdown menu to start monitoring them.",
+        "Select specific Data Manipulation Language (DML) operations (SELECT, INSERT, etc.) and Data Definition Language (DDL) operations (CREATE, ALTER, etc.) to track.",
+        "Click Enable Auditing to apply the policy, then click Confirm & Logout to transition to the user simulation.",
+        "The system will prompt you to select a user for the simulation session.",
+        "Choose the user for whom you previously enabled the auditing policy and enter their credentials.",
+        "Click Login as user to enter the restricted database environment."
+      ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/auditing-monitoring-user-activities/simulation/index.html",
-      "summary": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems To implement user activity and access log tracking in order to monitor system usage and detect policy violations or unauthorized system access.",
-      "downloadedAt": "2026-12-12T07:56:39.937Z"
+      "summary": "Computer Science and Engineering Database Security Auditing and Monitoring User Activities in Database Systems Introduction Database auditing involves the monitoring and recording of user activities within a database system. It is a critical component of a comprehensive database security strategy, enabling organizations to track who accessed or modified data, what specific actions were performed, and when they occurred. The primary goal of auditing is to ensure accountability, detect unauthorized access or anomalous behavior, and comply with various industry regulations and data protection standards (e.g., GDPR, HIPAA, SOX). Types of Auditing",
+      "downloadedAt": "2026-12-12T16:14:55.169Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__5",
@@ -100,7 +126,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/database-encryption-techniques/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Securing Sensitive Information through Database Encryption Techniques To protect sensitive data by implementing encryption techniques for securing data-at-rest using database encryption tools.",
-      "downloadedAt": "2026-12-12T07:56:38.002Z"
+      "downloadedAt": "2026-12-12T16:14:54.797Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__6",
@@ -125,7 +151,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/statistical-inference-control/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Statistical Inference Control The objective of this experiment is to understand and prevent data leakage in statistical databases by analyzing how aggregate query patterns can expose sensitive individual information and by implementing defense mechanisms such as noise addition, k-anonymity (query-set-size control), rate limiting, and differencing protection.",
-      "downloadedAt": "2026-12-12T07:56:38.024Z"
+      "downloadedAt": "2026-12-12T16:14:53.483Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__7",
@@ -150,7 +176,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/sql-injection-mitigation/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security SQL Injection Attack Simulation and Mitigation Techniques To understand SQL injection attacks and implement appropriate countermeasures to identify and prevent SQL injection vulnerabilities in applications.",
-      "downloadedAt": "2026-12-12T07:56:38.334Z"
+      "downloadedAt": "2026-12-12T16:14:53.277Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__8",
@@ -175,7 +201,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/covert-channels-information-leakage/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Covert Channels and Information Leakage To demonstrate covert channels as unintended communication paths for information leakage in computer systems through simulation. The experiment examines both storage and timing covert channels, allowing observation of hidden data transmission and identification of leakage through system behavior and audit logs.",
-      "downloadedAt": "2026-12-12T07:56:38.564Z"
+      "downloadedAt": "2026-12-12T16:14:53.121Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__9",
@@ -200,7 +226,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/secure-encrypted-db-connectivity/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Configuring Secure Connectivity for Encrypted Client–Server Database Communication To implement secure communication between client and server by encrypting data transmission, and to establish secure channels for database communication in order to prevent eavesdropping and unauthorized access.",
-      "downloadedAt": "2026-12-12T07:56:38.130Z"
+      "downloadedAt": "2026-12-12T16:14:53.801Z"
     },
     {
       "id": "cse-database-security-virtual-lab-new__10",
@@ -225,7 +251,7 @@
       ],
       "simulationUrl": "https://ds-amrt.vlabs.ac.in/exp/db-honeypot-intrusion-detection/simulation/index.html",
       "summary": "Computer Science and Engineering Database Security Honeypots for Database Attack Detection To design and implement a database honeypot system that detects unauthorized access attempts by creating decoy sensitive tables and monitoring suspicious database interactions, thereby demonstrating the effectiveness of deception-based security mechanisms in database systems.",
-      "downloadedAt": "2026-12-12T07:56:38.116Z"
+      "downloadedAt": "2026-12-12T16:14:53.018Z"
     }
   ]
 }

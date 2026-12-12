@@ -10,23 +10,10 @@
       "extractedTitle": "Calibration of Pressure Gauge using Dead Weight Gauge Calibrator -->",
       "aim": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Pressure Gauge using Dead Weight Gauge Calibrator Aim of the experiment To calibrate a pressure gauge using a Dead Weight Pressure Gauge.",
       "theory": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Pressure Gauge using Dead Weight Gauge Calibrator Pressure gauges are essential instruments for measuring fluid pressure accurately in industrial, scientific, and engineering applications. However, their readings can drift over time due to mechanical wear, environmental factors, or material fatigue, which can potentially lead to unsafe or unreliable outcomes. To maintain precision, gauges must be periodically calibrated against a primary standard of measurement. One of the most common methods for calibrating a pressure gauge is the use of a dead-weight tester. This instrument generates a known pressure by applying accurately calibrated weights to a piston of known cross-sectional area. The pressure is transmitted through an incompressible fluid (usually oil), ensuring that the force applied is entirely converted into fluid pressure. The dead-weight tester operates on the fundamental hydrostatic principle that a known force applied over a precise area generates a predictable pressure. Weights of calibrated masses are stacked on a free-floating piston immersed in a cylinder filled with oil. The downward gravitational force from these weights balances the upward hydrostatic force from the pressurized oil, achieving equilibrium when: $$Pressure = \\frac{F}{A} \\tag{1}$$ $$F = M g \\tag{2}$$ F = force applied to the liquid in the calibrator cylinder in Newton (N); M = Total mass including the mass of the piston in kilograms (kg); A = cross-sectional area of the piston in square meter (m 2 ); g = Acceleration due to gravity in meter per second square (m/s 2 ). Therefore, for each weight added, the pressure",
-      "procedure": [
-        "Begin by dragging a 0.5 kg mass from the set of Mass Blocks and placing it onto the blue box above the piston. The selected mass will appear in the “Mass (kg)” input field.",
-        "When the mass is placed, the piston will move downward due to the applied pressure.",
-        "Click the hand wheel to rotate it clockwise. This action increases the oil pressure inside the chamber. The pressure gauge will display the increasing pressure as the wheel turns.",
-        "Continue turning until the pressure shown on the gauge equals the pressure caused by the weight. The piston will return to its original position when this balance is reached.",
-        "Click “Table” at the bottom of the page to view the observation table. Then, press “Add to Table” to record your reading.",
-        "Repeat these steps by adding each subsequent mass (1 kg, 2.5 kg, 5 kg, 10 kg) one at a time, always making sure the total mass is shown in the input field and the piston is brought back up after each adjustment.",
-        "After recording three or four sets of data, click “Plot” to generate a graph of Percentage Error (%) versus Gauge Reading (kPa). To save the plot, hover your mouse over the plot area and click on the camera icon that appears in the top right corner.",
-        "Use the “Clear” button to erase your data and graph if you need to restart. You can also hide the table by clicking “Table” again.",
-        "After completing the loading phase, start removing weights. Drag the topmost mass from the blue box on the piston back to the Mass Block. The updated mass will display in the “Mass (kg)” input field.",
-        "As you remove each mass, the piston will rise due to the decreasing pressure.",
-        "Rotate the wheel anti-clockwise to gradually reduce the oil pressure. Stop when the gauge pressure once again matches the pressure due to the remaining mass; the piston should just return to its previous position.",
-        "As before, open the observation table with “Table” and record your reading by clicking “Add to Table.”"
-      ],
+      "procedure": [],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-pressure-guage-dead/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Pressure Gauge using Dead Weight Gauge Calibrator Aim of the experiment To calibrate a pressure gauge using a Dead Weight Pressure Gauge.",
-      "downloadedAt": "2026-12-12T07:56:57.464Z"
+      "downloadedAt": "2026-12-12T16:15:29.579Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__2",
@@ -35,22 +22,10 @@
       "extractedTitle": "Measurement of Displacement using LVDT",
       "aim": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Displacement using LVDT Aim of experiment To measure the displacement using a linear variable differential transformer (LVDT).",
       "theory": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Displacement using LVDT Displacement measurement plays a vital role in numerous engineering and scientific applications. One of the most widely employed transducers for measuring linear displacement is the Linear Variable Differential Transformer (LVDT). The LVDT is a passive inductive transducer that converts linear mechanical displacement into a corresponding electrical signal. Structurally, it consists of a primary coil and two secondary coils wound on a cylindrical hollow form, as illustrated in Fig. 1. A soft iron core, capable of moving freely within the hollow form alters the magnetic coupling between the primary and secondary windings. An alternating current (AC) excitation voltage is applied to the primary coil, which is centrally positioned between the two secondary coils. The secondary coils are connected in such a way that their induced voltages are in opposition (series opposition). The displacement to be measured is transmitted to the movable soft iron core through an attached mechanical arm. When the core is in its null or central position, the magnetic flux linking the two secondary coils is equal and opposite, resulting in zero net output voltage. However, when the core is displaced from the central position, the magnetic coupling becomes unbalanced, causing a differential voltage to be induced in the secondary coils. The magnitude of this output voltage is directly proportional to the extent of core displacement, while its phase (polarity) indicates the direction of movement. Thus, the LVDT provides a highly sensitive, accurate, and continuous electrical representation of linear",
-      "procedure": [
-        "Power ON the LVDT by clicking the green 'Power' button.",
-        "Set the micrometer to 10 mm (mean position). Rotate the thimble until the ‘0’ mark on the circular scale coincides with the ‘10 mm’ mark on the main scale. This can be done by clicking the clockwise arrow sign on the 'Rotate Gauge' button.",
-        "For positive core displacement (movement towards the left), click the clockwise arrow sign on 'Rotate Gauge'. Wait until the 'Rotate Gauge' button gets enabled.",
-        "For negative core displacement (movement towards the right), click the anticlockwise arrow sign on 'Rotate Gauge'. Wait until the 'Rotate Gauge' button gets enabled.",
-        "The Displacement (mm) display on the trainer will now read 0, indicating that the core is at its central position, where equal magnetic flux links both secondary coils.",
-        "Click on the 'Table' button at the bottom of the page to view the observation table, then click 'Add to Table' to record the reading.",
-        "Click the clockwise arrow sign on 'Rotate Gauge' to move the core in +2 mm increments. After each +2 mm movement, note the displayed displacement and click 'Add to Table' to record the value. Continue this process until the display shows +10 mm.",
-        "After reaching +10 mm, return the micrometer to the mean position (10 mm) by clicking the anticlockwise arrow sign on 'Rotate Gauge'. When the display again shows 0 mm, click 'Add to Table' to record this value.",
-        "Now move the core in the negative direction by clicking the anticlockwise arrow sign on 'Rotate Gauge' to obtain –2 mm displacement. Record the reading by clicking 'Add to Table'. Continue the same steps in –2 mm intervals until the display reaches –10 mm.",
-        "Once all readings are recorded, click the 'Plot' button. The graph 'Output Voltage (|E₀|) vs. Core Displacement (mm)' will be displayed. Hover the cursor over the plot; a camera icon will appear in the top-right corner. Click it to download the plot.",
-        "To reset, click the 'Clear' button to erase all data and the plot. Click 'Table' again to hide the observation table."
-      ],
+      "procedure": [],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-displacement-lvdt/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Displacement using LVDT Aim of experiment To measure the displacement using a linear variable differential transformer (LVDT).",
-      "downloadedAt": "2026-12-12T07:56:56.957Z"
+      "downloadedAt": "2026-12-12T16:15:29.611Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__3",
@@ -75,7 +50,7 @@
       ],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-taper-using-sine/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Taper using Sine Bar Aim of the experiment To measure the taper of a one-side taper and V-block using a sine bar.",
-      "downloadedAt": "2026-12-12T07:56:57.564Z"
+      "downloadedAt": "2026-12-12T16:15:28.033Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__4",
@@ -95,7 +70,7 @@
       ],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/calibration-of-strain-gauge/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Calibration of Strain Gauge Aim of the experiment To calibrate a strain gauge.",
-      "downloadedAt": "2026-12-12T07:56:57.292Z"
+      "downloadedAt": "2026-12-12T16:15:27.845Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__5",
@@ -120,7 +95,7 @@
       ],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-gear-tooth-vernier/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer Aim of the experiment Measurement of Gear Tooth Profile using Gear Tooth Vernier and Gear Tooth Micrometer.",
-      "downloadedAt": "2026-12-12T07:56:57.226Z"
+      "downloadedAt": "2026-12-12T16:15:28.210Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__6",
@@ -145,7 +120,7 @@
       ],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/study-use-of-optical/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Study and Use of Optical Flats Aim of the experiment Study and use of Optical flats.",
-      "downloadedAt": "2026-12-12T07:56:57.028Z"
+      "downloadedAt": "2026-12-12T16:15:28.447Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__7",
@@ -167,7 +142,7 @@
       ],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-screw-threads/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Screw Threads Parameters using Two-Wire or Three-Wire Methods Aim of the experiment Measurement of screw-thread parameters, such as the effective diameter and height over wires, using the two-wire and three-wire methods.",
-      "downloadedAt": "2026-12-12T07:56:57.056Z"
+      "downloadedAt": "2026-12-12T16:15:28.296Z"
     },
     {
       "id": "me-metrology-and-measurement-virtual-laboratory-new__8",
@@ -187,7 +162,7 @@
       ],
       "simulationUrl": "https://mm-iitkgp.vlabs.ac.in/exp/measurement-of-alignment-using/simulation/index.html",
       "summary": "Mechanical Engineering Metrology and Measurement Laboratory Measurement of Flatness of a Surface using Autocollimator Aim of the experiment Measurement of flatness of a surface using Autocollimator.",
-      "downloadedAt": "2026-12-12T07:56:57.110Z"
+      "downloadedAt": "2026-12-12T16:15:27.822Z"
     }
   ]
 }

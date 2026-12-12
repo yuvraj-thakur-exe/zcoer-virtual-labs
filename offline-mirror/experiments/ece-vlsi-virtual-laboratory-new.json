@@ -8,22 +8,12 @@
       "name": "Schematic Design Of Transistor Level Inverter",
       "url": "https://cse14-iiith.vlabs.ac.in/exp/transistor-level-inverter/",
       "extractedTitle": "Schematic Design Of Transistor Level Inverter",
-      "aim": "Electronics and Communication Engineering Schematic Design Of Transistor Level Inverter To design and analyze the transistor-level schematic of a digital inverter using CMOS and Pseudo NMOS logic, and to study the effect of load capacitance and transistor dimensions on its performance.",
+      "aim": "Electronics and Communication Engineering Schematic Design Of Transistor Level Inverter INVERTER: BASIC OPERATION An inverter is a fundamental logic gate with one input and one output. Its output is always the complement of the input: if the input is 0, the output is 1, and vice versa. Truth Table: The transistor-level schematic of an inverter can be designed using different logics. In this experiment, we focus on two approaches: Pseudo NMOS logic CMOS INVERTER In the transistor-level design of a CMOS inverter, NMOS and PMOS transistors are arranged in series. The PMOS transistor is connected between Vdd and the output node, whereas the NMOS ",
       "theory": "Electronics and Communication Engineering Schematic Design Of Transistor Level Inverter INVERTER: BASIC OPERATION An inverter is a fundamental logic gate with one input and one output. Its output is always the complement of the input: if the input is 0, the output is 1, and vice versa. Truth Table: The transistor-level schematic of an inverter can be designed using different logics. In this experiment, we focus on two approaches: Pseudo NMOS logic CMOS INVERTER In the transistor-level design of a CMOS inverter, NMOS and PMOS transistors are arranged in series. The PMOS transistor is connected between Vdd and the output node, whereas the NMOS is connected between the output node and ground. WORKING OF CMOS INVERTER Before knowing the working of CMOS inverter we will see the regions of operation of transistor so that we can understand what is actually happening inside the inverter. MOS transistors have three regions of operations : Cut-off region Linear region Saturation region The transistor is said to be in cut-off region when V gs < V t . V gs is the voltage applied at gate with respect to source and V t is the threshhold voltage below which the transistor does not work. So for transistor to work V gs - V t should be greater than zero always. The transistor is in linear region when V gs - V t > V ds where V ds is the voltage at drain with respect to source. The transistor is said to be in saturation region when v gs - V t < V ds The transfer characteristic(i.e. the output voltage vs input voltage) is shown in the figure below. The operation is divided into 5 regions depending on the range of input voltage. The output voltage in every region is obtained by equating drain",
-      "procedure": [
-        "Drag the PMOS, NMOS, VDD and GND components to the workspace",
-        "Connect the upper node of PMOS to VDD and lower node of NMOS to GND respectively",
-        "Connect the input terminals to the middle nodes of both PMOS and NMOS",
-        "Lower node of PMOS and higher node of NMOS are respectively connected to the output",
-        "On clicking \"validate\" option after completing the circuit (assuming all connections are done correctly) you should see a table on the right side of the workspace",
-        "By default, the input has been set to 1 and the corresponding output observed is 0. To check otherwise, double-click the input.",
-        "Connect the input terminals to the middle node of NMOS",
-        "Connect the middle node of PMOS to GND",
-        "By default, the input has been set to 1 and the corresponding output observed is 0. To check otherwise, double-click or long tap the input."
-      ],
-      "simulationUrl": "https://cse14-iiith.vlabs.ac.in/exp/transistor-level-inverter/simulation/cmos-demo.html",
-      "summary": "Electronics and Communication Engineering Schematic Design Of Transistor Level Inverter To design and analyze the transistor-level schematic of a digital inverter using CMOS and Pseudo NMOS logic, and to study the effect of load capacitance and transistor dimensions on its performance.",
-      "downloadedAt": "2026-12-12T07:56:34.287Z"
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Schematic Design Of Transistor Level Inverter INVERTER: BASIC OPERATION An inverter is a fundamental logic gate with one input and one output. Its output is always the complement of the input: if the input is 0, the output is 1, and vice versa. Truth Table: The transistor-level schematic of an inverter can be designed using different logics. In this experiment, we focus on two approaches: Pseudo NMOS logic CMOS INVERTER In the transistor-level design of a CMOS inverter, NMOS and PMOS transistors are arranged in series. The PMOS transistor is connected between Vdd and the output node, whereas the NMOS ",
+      "downloadedAt": "2026-12-12T16:14:30.912Z"
     },
     {
       "id": "ece-vlsi-virtual-laboratory-new__2",
@@ -73,25 +63,12 @@
       "name": "Schematic Design Of Pass Transistor Logic & Multiplexer",
       "url": "https://cse14-iiith.vlabs.ac.in/exp/pass-transistor-logic/",
       "extractedTitle": "Schematic Design Of Pass Transistor Logic & Multiplexer",
-      "aim": "Electronics and Communication Engineering Schematic Design Of Pass Transistor Logic & Multiplexer To design and analyze pass transistor logic circuits and multiplexers, and to understand their operation, advantages, and applications in digital systems.",
+      "aim": "Electronics and Communication Engineering Schematic Design Of Pass Transistor Logic & Multiplexer TRANSMISSION GATE AND PASS TRANSISTOR LOGIC Transmission gates are used in digital circuits to pass or block particular signals. In transmission gates, NMOS and PMOS are connected in parallel. Schematic representation and circuit symbol: In transmission gates, the input acts as the controlling input. Depending on the value of the control variable, the input at the source end of the transistor appears at the drain end. The control variable controls the transmission gate to which pass variables are applied. In the figure above, A is the control sig",
       "theory": "Electronics and Communication Engineering Schematic Design Of Pass Transistor Logic & Multiplexer TRANSMISSION GATE AND PASS TRANSISTOR LOGIC Transmission gates are used in digital circuits to pass or block particular signals. In transmission gates, NMOS and PMOS are connected in parallel. Schematic representation and circuit symbol: In transmission gates, the input acts as the controlling input. Depending on the value of the control variable, the input at the source end of the transistor appears at the drain end. The control variable controls the transmission gate to which pass variables are applied. In the figure above, A is the control signal. Applications of Transmission Gate: Building blocks for logic circuitry (e.g., D Latch, D Flip-Flop) Basic building block for multiplexers Used for blocking particular components from live signals Advantages of Pass Transistor Logic over Complementary CMOS: Decreased node capacitance Reduced transistor count for logic functions Lower switching energy due to low voltage swing Better speed Low power design No static power consumption PASS TRANSISTOR LOGIC THROUGH NMOS As we already know NMOS permits flow of current from source to drain when the input to the gate is 1 therefore when control variable is equal to 1 the input at the source end appears on the drain. PASS TRANSISTOR LOGIC THROUGH PMOS As we already know PMOS permits flow of current from source to drain when the input to the gate is 0 therefore when control variable is equal to 0 the input at the source end appears on the drain. The above shown pass transistor will now be able to give a good one as well as good zero. At the time when S=1, both will be able to pass so",
-      "procedure": [
-        "2 Pass transistors",
-        "Drag the Pass transistors on the workspace",
-        "Connect the left node of pass transistors 1 and 2 to input 1 and input 2 respectively",
-        "Clk is connected to the top node of pass transistor 1 and bottom node of pass transistor 2",
-        "Clk_bar is connected to the bottom node of pass transistor 2 and top node of pass transistor 1",
-        "Right nodes of pass transistors are then connected to the output",
-        "On clicking \"validate\" option after completing the circuit (assuming all connections are done correctly) you should see a graph under the observations tab",
-        "Observe the fluctuations occurring",
-        "By default, the input has been set to 1 and the corresponding output observed is 0. To check otherwise, double-click the input.",
-        "Drag the Clk, Clk_bar, PMOS and NMOS to the workspace",
-        "Connect input 1 to the top node of PMOS and bottom node of NMOS",
-        "Connect Clk to the middle node of PMOS and Clk_bar to the middle node of NMOS"
-      ],
-      "simulationUrl": "https://cse14-iiith.vlabs.ac.in/exp/pass-transistor-logic/demo-pass-transistor.html",
-      "summary": "Electronics and Communication Engineering Schematic Design Of Pass Transistor Logic & Multiplexer To design and analyze pass transistor logic circuits and multiplexers, and to understand their operation, advantages, and applications in digital systems.",
-      "downloadedAt": "2026-12-12T07:56:36.272Z"
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Schematic Design Of Pass Transistor Logic & Multiplexer TRANSMISSION GATE AND PASS TRANSISTOR LOGIC Transmission gates are used in digital circuits to pass or block particular signals. In transmission gates, NMOS and PMOS are connected in parallel. Schematic representation and circuit symbol: In transmission gates, the input acts as the controlling input. Depending on the value of the control variable, the input at the source end of the transistor appears at the drain end. The control variable controls the transmission gate to which pass variables are applied. In the figure above, A is the control sig",
+      "downloadedAt": "2026-12-12T16:14:30.911Z"
     },
     {
       "id": "ece-vlsi-virtual-laboratory-new__5",
@@ -116,8 +93,8 @@
       "name": "Schematic Design Of D-Latch and D-Flip Flop",
       "url": "https://cse14-iiith.vlabs.ac.in/exp/d-latch-and-d-flip-flop/",
       "extractedTitle": "Schematic Design Of D-Latch and D-Flip Flop",
-      "aim": "Electronics and Communication Engineering Schematic Design Of D-Latch and D-Flip Flop To design and analyze D-latch and D-flip flop circuits, and to understand their operation, timing characteristics, and applications in digital systems.",
-      "theory": "Electronics and Communication Engineering Schematic Design Of D-Latch and D-Flip Flop Latch is an electronic device that can be used to store one bit of information. The D latch is used to capture, or 'latch' the logic level present on the Data line when the clock input is high. If the data on the D line changes state while the clock pulse is high, then the output, Q, follows the input, D. When the CLK input falls to logic 0, the last state of the D input is trapped and held in the latch. Timing diagram: From the timing diagram, the output Q's waveform resembles that of input D's waveform when the clock is high, whereas when the clock is low Q retains the previous value of D (the value before clock dropped down to 0). The working of D flip flop is similar to the D latch except that the output of D Flip Flop takes the state of the D input at the moment of a positive edge at the clock pin (or negative edge if the clock input is active low) and delays it by one clock cycle. That's why, it is commonly known as a delay flip flop. The D Flip-Flop can be interpreted as a delay line or zero order hold. The advantage of the D flip-flop over the D-type \"transparent latch\" is that the signal on the D input pin is captured the moment the flip-flop is clocked, and subsequent changes on the D input will be ignored until the next clock event. Timing diagram: From the timing diagram, the output Q changes only at the positive edge. At each positive edge the output Q becomes equal to the input D at that instant and this value of Q is held until the next positive edge. Characteristics and applications of D latch and D Flip Flop: D-latch is a level Triggering device while D Flip Flop is an",
+      "aim": "",
+      "theory": "",
       "procedure": [
         "Drag the inverters and multiplexer to the workspace",
         "The D and Clk inputs are connected to the upper node of MUX",
@@ -132,9 +109,9 @@
         "Connect the input terminal to left node of Latch 1 and right node of Latch 1 is subsequently connected to Latch 2",
         "Connect the output terminal to the right node of Latch 2"
       ],
-      "simulationUrl": "https://cse14-iiith.vlabs.ac.in/exp/d-latch-and-d-flip-flop/demo-latch.html",
-      "summary": "Electronics and Communication Engineering Schematic Design Of D-Latch and D-Flip Flop To design and analyze D-latch and D-flip flop circuits, and to understand their operation, timing characteristics, and applications in digital systems.",
-      "downloadedAt": "2026-12-12T07:56:36.271Z"
+      "simulationUrl": "",
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:14:31.533Z"
     },
     {
       "id": "ece-vlsi-virtual-laboratory-new__7",
@@ -166,25 +143,12 @@
       "name": "Design Of D-Flip Flop Using Verilog",
       "url": "https://cse14-iiith.vlabs.ac.in/exp/d-flip-flop-verilog/",
       "extractedTitle": "Design Of D-Flip Flop Using Verilog",
-      "aim": "Electronics and Communication Engineering Design Of D-Flip Flop Using Verilog To design and simulate D flip-flop circuits using the Verilog hardware description language, and to understand their operation, timing characteristics, and practical applications in digital systems.",
+      "aim": "Electronics and Communication Engineering Design Of D-Flip Flop Using Verilog A D Flip-Flop is a fundamental sequential circuit element used to store and transfer data in digital systems. Unlike combinational circuits, sequential circuits use memory elements (like flip-flops) to store state information. The D Flip-Flop, also known as a data or delay flip-flop, captures the value of the input (D) at a specific clock edge and holds it until the next clock event. Working Principle Positive Edge D Flip-Flop: The output Q takes the value of D at the rising (positive) edge of the clock (CLK). Negative Edge D Flip-Flop: The output Q takes the value ",
       "theory": "Electronics and Communication Engineering Design Of D-Flip Flop Using Verilog A D Flip-Flop is a fundamental sequential circuit element used to store and transfer data in digital systems. Unlike combinational circuits, sequential circuits use memory elements (like flip-flops) to store state information. The D Flip-Flop, also known as a data or delay flip-flop, captures the value of the input (D) at a specific clock edge and holds it until the next clock event. Working Principle Positive Edge D Flip-Flop: The output Q takes the value of D at the rising (positive) edge of the clock (CLK). Negative Edge D Flip-Flop: The output Q takes the value of D at the falling (negative) edge of the clock. Rising/Falling Rising/Falling Timing Diagram The output Q changes only at the specified clock edge, matching the value of D at that instant. Verilog Implementation A D Flip-Flop can be described in Verilog using an always block triggered by the clock edge: module d_flip_flop ( output reg Q always @(posedge CLK) // Use negedge CLK for negative edge Q <= D; // Non-blocking assignment for sequential logic The module defines inputs D and CLK, and output Q. The always block updates Q at the clock edge. Non-blocking assignment ( <= ) ensures correct sequential behavior. Testbench and Simulation To verify the D Flip-Flop, a testbench is used to generate input waveforms and observe the output: Declare D and CLK as registers, Q as a wire. Instantiate the D Flip-Flop module. Define input and clock waveforms. Observe the output Q in response to changes in D and CLK. Experiment Simulation Steps The simulation page divides the Verilog module and testbench into colored code blocks. Drag and drop",
-      "procedure": [
-        "Arrange the Code Blocks: Place the code block that defines the Verilog module name, inputs, and outputs first.",
-        "Next, add the code block that defines the module functionality (the always block).",
-        "Finally, add the code block that ends the module.",
-        "Drag and Drop: Drag and drop the code blocks to arrange them in the order mentioned above for both the Verilog module and the testbench.",
-        "Complete the Code Blocks: For the Verilog module: Enter a name for the module. The name should begin with an alphabet and can include alphanumeric characters and underscores ( _ ). No spaces or special characters allowed.",
-        "Select the inputs as D and CLK , and the output as Q .",
-        "In the always block, assign Q the value of D at the clock edge: For a positive edge D Flip-Flop, select posedge CLK .",
-        "For a negative edge D Flip-Flop, select negedge CLK .",
-        "Use the non-blocking assignment operator ( <= ) for sequential logic.",
-        "For the Verilog testbench: Enter a name for the testbench. The name should begin with an alphabet, include only alphanumeric characters and underscores, and must not match the module name.",
-        "Declare D and CLK as registers, and Q as a wire.",
-        "Instantiate the D Flip-Flop module by entering its name and selecting the arguments in the same order as in the module definition."
-      ],
-      "simulationUrl": "https://cse14-iiith.vlabs.ac.in/exp/d-flip-flop-verilog/simulation/practice.html",
-      "summary": "Electronics and Communication Engineering Design Of D-Flip Flop Using Verilog To design and simulate D flip-flop circuits using the Verilog hardware description language, and to understand their operation, timing characteristics, and practical applications in digital systems.",
-      "downloadedAt": "2026-12-12T07:56:34.678Z"
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Design Of D-Flip Flop Using Verilog A D Flip-Flop is a fundamental sequential circuit element used to store and transfer data in digital systems. Unlike combinational circuits, sequential circuits use memory elements (like flip-flops) to store state information. The D Flip-Flop, also known as a data or delay flip-flop, captures the value of the input (D) at a specific clock edge and holds it until the next clock event. Working Principle Positive Edge D Flip-Flop: The output Q takes the value of D at the rising (positive) edge of the clock (CLK). Negative Edge D Flip-Flop: The output Q takes the value ",
+      "downloadedAt": "2026-12-12T16:14:32.008Z"
     },
     {
       "id": "ece-vlsi-virtual-laboratory-new__9",

@@ -9,7 +9,7 @@
       "url": "https://bop2-iitk.vlabs.ac.in/exp/newtons-ring-experiment/",
       "extractedTitle": "Determine the wavelength of sodium light by Newtons ring experiment.",
       "aim": "Physical Sciences Basics of Physics Lab 2 Determine the wavelength of sodium light by Newtons ring experiment. To determine the wavelength of sodium light by Newtons ring experiment",
-      "theory": "Physical Sciences Basics of Physics Lab 2 Determine the wavelength of sodium light by Newtons ring experiment. Theory of Newton’s Rings Newton's Rings is a phenomenon that arises due to the interference of light. When a Plano-convex lens is placed on a flat glass plate, a thin air film is formed between the two surfaces. The thickness of this air film varies radially, being zero at the point of contact between the lens and the glass plate and increasing outward. When monochromatic light is incident on the lens, interference occurs between the light rays reflected from the top and bottom surfaces of the air film. Interference Mechanism Reflected Rays: A portion of the incident light is reflected at the air-lens interface, and another portion is reflected at the air-glass interface. These two reflected rays have a path difference due to the varying thickness of the air film. Phase Change: When light is reflected from a denser medium (e.g., air to glass), a phase change of π (or half a wavelength) occurs. This phase shift plays a crucial role in determining whether constructive or destructive interference occurs. Constructive and Destructive Interference: Bright Rings (Constructive Interference): Occur when the path difference between the two rays is an integral multiple of the wavelength ( Dark Rings (Destructive Interference): Formed when the path difference is an odd multiple of half the wavelength ( Characteristics of Newton’s Rings Concentric Circular Rings: The interference pattern consists of alternate bright and dark concentric circular rings with the center being either bright or dark, depending on the conditions of interference. Radius of Rings: The radius of each",
+      "theory": "",
       "procedure": [
         "Select any radius to perform the calculation.",
         "Click on both ends of the rings to measure their diameter, and observe the values as they appear in the table.",
@@ -17,9 +17,9 @@
         "Calculate the wavelength using the formula: λ = (D²n+m - D²n) / 4mR",
         "Click the Calculate button to determine the wavelength."
       ],
-      "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/newtons-ring-experiment/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Physical Sciences Basics of Physics Lab 2 Determine the wavelength of sodium light by Newtons ring experiment. To determine the wavelength of sodium light by Newtons ring experiment",
-      "downloadedAt": "2026-12-12T07:57:19.270Z"
+      "downloadedAt": "2026-12-12T16:16:32.524Z"
     },
     {
       "id": "phys-basics-of-physics-lab-ii-new__2",
@@ -37,9 +37,9 @@
         "Repeat the process for different spectral lines to determine the wavelengths of multiple lines.",
         "Compare the calculated wavelengths with the known wavelengths of mercury spectral lines to confirm the accuracy of the measurement. Note: This procedure assumes that the grating is a plane transmission grating and that the incident light is collimated."
       ],
-      "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/plane-transmission-grating/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Physical Sciences Basics of Physics Lab 2 Determine the wavelength of different spectral lines of mercury light using plane transmission grating To determine the wavelength of different spectral lines of mercury light using plane transmission grating",
-      "downloadedAt": "2026-12-12T07:57:19.519Z"
+      "downloadedAt": "2026-12-12T16:16:32.629Z"
     },
     {
       "id": "phys-basics-of-physics-lab-ii-new__3",
@@ -47,24 +47,11 @@
       "url": "https://bop2-iitk.vlabs.ac.in/exp/single-slit-diffraction/",
       "extractedTitle": "To determine the wavelength of He-Ne laser light using single slit diffraction.",
       "aim": "Physical Sciences Basics of Physics Lab 2 To determine the wavelength of He-Ne laser light using single slit diffraction. To determine the wavelength of a He-Ne laser",
-      "theory": "Physical Sciences Basics of Physics Lab 2 To determine the wavelength of He-Ne laser light using single slit diffraction. Light transverse wave. When two waves of same wavelength and amplitude travel through same medium, their amplitudes combine. A wave of greater or lesser amplitude than the original will be the result. The addition of amplitudes due to superposition of the waves is called interference. if the crest of one wave meets with the trough of the other, the resultant intensity will be zero and the waves are said to interfere destructively. Alternatively, if the crest of one wave meets with the crest of the other the resultant will be maximum intensity and the way are said to interfere constructively, Suppose two coherent (i.e. their initial phase relationship remains constant) waves start from the same point and travel different paths before coming back together and interfering with each other, Suppose also that the re-combined waves illuminate a screen where the position on the screen depends on the difference in the lengths of the paths traveled by the two waves. Then the resulting alternating bright and dark bands on the screen are called interference fringes, In constructive interference, bright fringe (band) is obtained on the screen. For constructive interference to occur, the path difference between two beams must be an integral multiple mλ of the wavelength λ A where m is the order, with m= 0,1,2….. If the path difference between two waves is (m + 1/2) λ , the interference between them is destructive, and a dark fringe appear on the screen. Michelson’s Interferometer: The Michelson interferometer (invented by the American physicist Albert A. Michelson,",
-      "procedure": [
-        "The laser beam must strike at the center of the movable mirror and should be reflected directly back into the laser aperture.",
-        "Adjust the position of the beam splitter so that the beam is reflected to the fixed mirror.",
-        "Adjust the angle of beam splitter to be 45 degrees. There will be two sets of bright spots on the screen, one set from the fixed mirror and another from the movable mirror.",
-        "Adjust the angle of the beam splitter to make the two sets of spots as close together as possible.",
-        "With the screws on the back of the adjustable mirror, adjust the mirror’s tilt until the two sets of spots on the screen coincide.",
-        "Expand the laser beam slowly by rotating the collimating lens in front of the laser.",
-        "Align the laser with the interferometer and make certain that the fringes are moving when the micrometer screw is turned.",
-        "Mark a point on the screen and note the micrometer reading.",
-        "As the screw is moved, the fringes begin to displace. Count the number of fringes N that move past the mark (either inward or outward). To avoid the effects of backlash in the micrometer screw, turn the micrometer handle one full turn before starting the count.",
-        "Note the micrometer readings at the beginning and end of the count. Calculate the distance d' the mirror is moved, according to the beginning and ending micrometer readings. Repeat the procedure several times. Average the readings.",
-        "With a known wavelength laser, use d = Nλ/2 to calculate the actual distance moved. The calibration constant of the interferometer is then k= d/d'. All subsequent distance measurements with the micrometer should be multiplied by the calibration constant k. Ideally, k would be exactly 1, but factors such as wear and thermal expansion can cause it to vary.",
-        "Once the calibration constant is known, if the laser source has an unknown wavelength, it can be calculated with the same equation."
-      ],
-      "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/single-slit-diffraction/simulation/index.html",
+      "theory": "",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Physical Sciences Basics of Physics Lab 2 To determine the wavelength of He-Ne laser light using single slit diffraction. To determine the wavelength of a He-Ne laser",
-      "downloadedAt": "2026-12-12T07:57:19.537Z"
+      "downloadedAt": "2026-12-12T16:16:32.630Z"
     },
     {
       "id": "phys-basics-of-physics-lab-ii-new__4",
@@ -92,23 +79,10 @@
       "extractedTitle": "To study Hall effect and determine hall coefficient , carrier density and mobility of a given semiconductor material usi",
       "aim": "Physical Sciences Basics of Physics Lab 2 To study Hall effect and determine hall coefficient , carrier density and mobility of a given semiconductor material using hall effect Set up To determine hall coefficient , carrier density and mobility of a given semiconductor material",
       "theory": "Physical Sciences Basics of Physics Lab 2 To study Hall effect and determine hall coefficient , carrier density and mobility of a given semiconductor material using hall effect Set up Hall Effect: The principle of the Hall effect states that when a current-carrying conductor or a semiconductor is introduced to a perpendicular magnetic field, a voltage can be measured at the right angle to the current path. This effect of obtaining a measurable voltage is known as the Hall effect. The Hall voltage represented as VH is given by the formula: I is the current flowing through the sensor B is the magnetic field strength q is the charge n is the number of charge carriers per unit volume d is the thickness of the sensor. When a conductive plate is connected to a circuit with a battery, then a current start flowing. The charge carriers will follow a linear path from one end of the plate to the other end. The motion of charge carriers results in the production of magnetic fields. When a magnet is placed near the plate, the magnetic field of the charge carriers is distorted. This upsets the straight flow of the charge carriers. The force which upsets the direction of the flow of charge carriers is known as Lorentz force. Due to the distortion in the magnetic field of the charge carriers, the negatively charged electrons will be deflected to one side of the plate and positively charged holes to the other side. A potential difference, known as the Hall voltage will be generated between both sides of the plate which can be measured using a metre. Calculation of Hall effect coefficient: Calculation of carrier density Where n is the number of charge carrier density. Charge Carriers In a",
-      "procedure": [
-        "Magnetic field Vs Current.",
-        "Hall effect setup.",
-        "Select Magnetic field Vs Current from the procedure combo-box.",
-        "Click Insert Probe button",
-        "Placing the probe in between the solenoid by clicking the probe in the simulator.",
-        "Using Current slider, varying the current through the solenoid and corresponding magnetic field is to be noted from Gauss meter.",
-        "Select Hall Effect Setup from the Select the procedure combo box",
-        "Click Insert Hall Probe button",
-        "Placing the probe in between the solenoid by clicking the wooden stand in the simulator.",
-        "Set \"current slider\" value to minimum.",
-        "Select the material from “Select Material” combo-box.",
-        "Select the Thickness of the material using the slider Thickness."
-      ],
-      "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/hall-effect-setup/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Physical Sciences Basics of Physics Lab 2 To study Hall effect and determine hall coefficient , carrier density and mobility of a given semiconductor material using hall effect Set up To determine hall coefficient , carrier density and mobility of a given semiconductor material",
-      "downloadedAt": "2026-12-12T07:57:19.534Z"
+      "downloadedAt": "2026-12-12T16:16:32.596Z"
     },
     {
       "id": "phys-basics-of-physics-lab-ii-new__6",
@@ -127,9 +101,9 @@
         "Use the formula for magnetic field due to a solenoid to calculate the radius of the coil.",
         "Compare the calculated radius with the actual radius to determine accuracy."
       ],
-      "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/variation-magnetic-field/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Physical Sciences Basics of Physics Lab 2 Variation of magnetic field with the distance along the axis of a current carrying coil and estimate the radius of the coil To determine the variation of magnetic field with the distance along the axis of a current carrying coil and estimate the radius of the coil",
-      "downloadedAt": "2026-12-12T07:57:19.330Z"
+      "downloadedAt": "2026-12-12T16:16:32.704Z"
     },
     {
       "id": "phys-basics-of-physics-lab-ii-new__7",
@@ -174,7 +148,7 @@
       ],
       "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/voltmeter-by-potentiometer/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Lab 2 Calibration of ammeter and voltmeter by potentiometer To calibrate the given ammeter and voltmeter by potentiometer",
-      "downloadedAt": "2026-12-12T07:57:19.165Z"
+      "downloadedAt": "2026-12-12T16:16:30.567Z"
     },
     {
       "id": "phys-basics-of-physics-lab-ii-new__9",
@@ -183,16 +157,10 @@
       "extractedTitle": "Draw hysteresis (B-H curve) of a specimen in the form of a transformer and to determine its hysteresis loss",
       "aim": "Physical Sciences Basics of Physics Lab 2 Draw hysteresis (B-H curve) of a specimen in the form of a transformer and to determine its hysteresis loss To draw hysteresis (B-H curve) of a specimen in the form of a transformer and to determine its hysteresis loss",
       "theory": "Physical Sciences Basics of Physics Lab 2 Draw hysteresis (B-H curve) of a specimen in the form of a transformer and to determine its hysteresis loss Hysteresis is based on a Greek word that means lagging. So Magnetic Hysteresis is all about how a material's magnetic properties lag behind the force that creates those properties. The hysteresis curve tells us a lot about a material's response to a magnetic field, so if we know how to interpret it, we will know and understand a lot about the material's response to magnetic input. The plot of Hysteresis is known as a B-H curve, where B (The Material's Flux Density, measured in Teslas or Mega Gauss) is plotted on the vertical axis and H (The External Applied Magnetizing Force, measured in Amperes per meter) is plotted on the horizontal axis. Circuit Diagram: Interpreting the Hysteresis Curve: The shape and size of the hysteresis loop provide valuable insights into the material's magnetic behavior. The width of the loop indicates the magnitude of the energy dissipated as heat during each cycle of magnetization and demagnetization. This energy loss is known as hysteresis loss and is represented by the area enclosed within the hysteresis loop. The coercivity (Hc) of the material, which represents the magnetic field strength required to reduce the material's magnetization to zero, can be determined from the hysteresis curve. Additionally, the remanence (Br) and saturation magnetization (Bs) of the material, which denote the residual magnetization and the maximum attainable magnetization under the applied field, respectively, can also be inferred from the hysteresis curve. Mathematical Representation: The hysteresis loss (Ph) in",
-      "procedure": [
-        "Preparation of the specimen: A specimen in the form of a small transformer should be prepared. The core material of the transformer can be made of laminated iron or any other suitable magnetic material.",
-        "AC excitation: Apply an AC voltage to the primary coil of the transformer. This will cause the core to magnetize and demagnetize periodically, leading to cyclic changes in the magnetic flux density (B) and magnetic field strength (H).",
-        "Measurement of B and H: Measure the magnetic flux density (B) and magnetic field strength (H) at various points in the cycle. This can be done by using a Gauss meter for measuring B and a Hall effect sensor for measuring H.",
-        "Plotting the B-H curve: Plot the B-H values on a graph with B on the vertical axis and H on the horizontal axis. Repeat the measurement and plotting process for different AC excitation frequencies and amplitudes.",
-        "Repeat the experiment with different core materials and compare the hysteresis loss values to observe the effect of different core materials on hysteresis loss."
-      ],
-      "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/hysteresis-loss/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Physical Sciences Basics of Physics Lab 2 Draw hysteresis (B-H curve) of a specimen in the form of a transformer and to determine its hysteresis loss To draw hysteresis (B-H curve) of a specimen in the form of a transformer and to determine its hysteresis loss",
-      "downloadedAt": "2026-12-12T07:57:20.982Z"
+      "downloadedAt": "2026-12-12T16:16:32.736Z"
     },
     {
       "id": "phys-basics-of-physics-lab-ii-new__10",
@@ -211,7 +179,7 @@
       ],
       "simulationUrl": "https://bop2-iitk.vlabs.ac.in/exp/series-lcr-circuit/simulation/index.html",
       "summary": "Physical Sciences Basics of Physics Lab 2 To study the resonance condition of a series LCR circuit To determine the frequency of a series LCR resonance circuit",
-      "downloadedAt": "2026-12-12T07:57:19.230Z"
+      "downloadedAt": "2026-12-12T16:16:30.743Z"
     }
   ]
 }

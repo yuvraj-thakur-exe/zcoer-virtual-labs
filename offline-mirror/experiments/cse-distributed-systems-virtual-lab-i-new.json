@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/physical-clocks-ntp/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - I Physical Clocks and Clock Synchronization To investigate the challenges of physical clock synchronization in distributed systems and demonstrate their resolution using Cristian's Algorithm and the Network Time Protocol (NTP).",
-      "downloadedAt": "2026-12-12T07:56:39.283Z"
+      "downloadedAt": "2026-12-12T16:14:55.167Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-i-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/scalar-logical-time/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - I Scalar Logical time In this experiment, we discuss a system for ordering events in a distributed setting. An interactive simulation serves to demonstrate the system and a test reinforces the idea and working of this system.",
-      "downloadedAt": "2026-12-12T07:56:39.337Z"
+      "downloadedAt": "2026-12-12T16:14:54.751Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-i-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/vector-logical-time/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - I Vector Logical time This experiment deals with developing a more sophisticated system for the ordering of events in distributed systems. The functionality of this system is illustrated via a simulation and accompanying tests",
-      "downloadedAt": "2026-12-12T07:56:39.805Z"
+      "downloadedAt": "2026-12-12T16:14:54.988Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-i-new__4",
@@ -98,7 +98,7 @@
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/computing-pi/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - I Computing Pi using the Monte Carlo Method The aim of this experiment is to approximate the value of Pi using the Monte Carlo method. This experiment will help in understanding the probabilistic approach to solving mathematical problems.",
-      "downloadedAt": "2026-12-12T07:56:39.586Z"
+      "downloadedAt": "2026-12-12T16:14:55.194Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-i-new__5",
@@ -123,14 +123,14 @@
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/matrix-multiplication/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - I MPI Matrix Multiplication To understand the principles of parallel matrix multiplication using the Message Passing Interface (MPI). This experiment demonstrates how a complex computational task can be divided among multiple processes to achieve faster execution times.",
-      "downloadedAt": "2026-12-12T07:56:40.843Z"
+      "downloadedAt": "2026-12-12T16:14:54.793Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-i-new__6",
       "name": "Sorting using MapReduce",
       "url": "https://dsys1-iiith.vlabs.ac.in/exp/sorting-mapreduce/",
-      "extractedTitle": "Sorting through Reducing",
-      "aim": "Computer Science and Engineering Distributed Systems - I Sorting through Reducing The aim of this experiment is to understand and implement divide-and-conquer sorting algorithms that work by reducing the problem size through partitioning. Students will learn how algorithms like QuickSort and its variants use pivot elements to partition arrays into smaller subarrays, recursively sort these partitions, and combine them to achieve a fully sorted array. Learning Objectives: Understand the Divide-and-Conquer Paradigm : Learn how complex sorting problems can be broken down into smaller, more manageable subproblems. Master Partitioning Techniques : Understand how pivot selection and partitioning strategies affect algorithm performance. Analyze Time and Space Complexity : Explore best-case, average-case, and worst-case scenarios for partition-bas",
+      "extractedTitle": "Sorting using MapReduce",
+      "aim": "Computer Science and Engineering Distributed Systems - I Sorting through Reducing Introduction Sorting through reducing is a fundamental approach in computer science that employs the divide-and-conquer strategy. The most prominent example of this approach is the QuickSort algorithm , which reduces the sorting problem by partitioning the array around a pivot element. Divide-and-Conquer Paradigm The divide-and-conquer approach follows three main steps: Divide : Split the problem into smaller subproblems Conquer : Solve the subproblems recursively Combine : Merge the solutions to get the final result QuickSort Algorithm QuickSort is the quintess",
       "theory": "Computer Science and Engineering Distributed Systems - I Sorting through Reducing Introduction Sorting through reducing is a fundamental approach in computer science that employs the divide-and-conquer strategy. The most prominent example of this approach is the QuickSort algorithm , which reduces the sorting problem by partitioning the array around a pivot element. Divide-and-Conquer Paradigm The divide-and-conquer approach follows three main steps: Divide : Split the problem into smaller subproblems Conquer : Solve the subproblems recursively Combine : Merge the solutions to get the final result QuickSort Algorithm QuickSort is the quintessential example of sorting through reducing. It works by: Choosing a Pivot : Select an element from the array as the pivot Partitioning : Rearrange the array so that: Elements smaller than the pivot come before it Elements greater than the pivot come after it Recursively Sort : Apply the same process to the subarrays before and after the pivot Partitioning Process The partitioning step is crucial and can be implemented using various schemes: Lomuto Partition Scheme: function partition(arr, low, high): pivot = arr[high] // Choose last element as pivot i = low - 1 // Index of smaller element for j = low to high-1: if arr[j] <= pivot: swap arr[i] with arr[j] swap arr[i+1] with arr[high] return i + 1 Hoare Partition Scheme: function partition(arr, low, high): pivot = arr[low] // Choose first element as pivot j = high + 1 do i = i + 1 while arr[i] < pivot do j = j - 1 while arr[j] > pivot swap arr[i] with arr[j] Pivot Selection Strategies The choice of pivot significantly affects performance: First Element : Simple but can lead to",
       "procedure": [
         "Load the Simulation : Open the sorting simulation interface",
@@ -147,15 +147,15 @@
         "Random Element : Randomly selects pivot"
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/sorting-mapreduce/simulation/index.html",
-      "summary": "Computer Science and Engineering Distributed Systems - I Sorting through Reducing The aim of this experiment is to understand and implement divide-and-conquer sorting algorithms that work by reducing the problem size through partitioning. Students will learn how algorithms like QuickSort and its variants use pivot elements to partition arrays into smaller subarrays, recursively sort these partitions, and combine them to achieve a fully sorted array. Learning Objectives: Understand the Divide-and-Conquer Paradigm : Learn how complex sorting problems can be broken down into smaller, more manageable subproblems. Master Partitioning Techniques : ",
-      "downloadedAt": "2026-12-12T07:56:39.378Z"
+      "summary": "Computer Science and Engineering Distributed Systems - I Sorting through Reducing Introduction Sorting through reducing is a fundamental approach in computer science that employs the divide-and-conquer strategy. The most prominent example of this approach is the QuickSort algorithm , which reduces the sorting problem by partitioning the array around a pivot element. Divide-and-Conquer Paradigm The divide-and-conquer approach follows three main steps: Divide : Split the problem into smaller subproblems Conquer : Solve the subproblems recursively Combine : Merge the solutions to get the final result QuickSort Algorithm QuickSort is the quintess",
+      "downloadedAt": "2026-12-12T16:14:56.828Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-i-new__7",
       "name": "MST via Boruvka",
       "url": "https://dsys1-iiith.vlabs.ac.in/exp/mst-boruvka/",
-      "extractedTitle": "Minimum Spanning Tree using Boruvka's Algorithm",
-      "aim": "Computer Science and Engineering Distributed Systems - I Minimum Spanning Tree using Boruvka's Algorithm To understand the working of Boruvka's algorithm for finding the Minimum Spanning Tree (MST) of a given graph. The user will be able to visualize the algorithm and interact with it to see how it finds the MST.",
+      "extractedTitle": "MST via Boruvka",
+      "aim": "Computer Science and Engineering Distributed Systems - I Minimum Spanning Tree using Boruvka's Algorithm Minimum Spanning Tree A minimum spanning tree (MST) or minimum weight spanning tree is a subset of the edges of a connected, edge-weighted undirected graph that connects all the vertices together, without any cycles and with the minimum possible total edge weight. Boruvka's algorithm is a greedy algorithm for finding a minimum spanning tree in a graph, or a minimum spanning forest in a disconnected graph. The algorithm works as follows: Initialize a forest F to be a set of one-vertex trees, one for each vertex of the graph. While the fores",
       "theory": "Computer Science and Engineering Distributed Systems - I Minimum Spanning Tree using Boruvka's Algorithm Minimum Spanning Tree A minimum spanning tree (MST) or minimum weight spanning tree is a subset of the edges of a connected, edge-weighted undirected graph that connects all the vertices together, without any cycles and with the minimum possible total edge weight. Boruvka's algorithm is a greedy algorithm for finding a minimum spanning tree in a graph, or a minimum spanning forest in a disconnected graph. The algorithm works as follows: Initialize a forest F to be a set of one-vertex trees, one for each vertex of the graph. While the forest F has more than one component: a. For each component C in F, find the cheapest edge from C to any other component C'. b. Add all such cheapest edges to the forest F. These edges will connect components together to form larger components. The final forest F is the minimum spanning tree of the graph. Let's consider a graph with vertices {A, B, C, D, E, F} and the following edges and weights: (A, B, 4), (A, F, 2), (B, C, 6), (B, F, 5), (C, D, 3), (C, E, 2), (D, E, 4), (E, F, 1) Initialization: Each vertex is a component: {A}, {B}, {C}, {D}, {E}, {F}. Iteration 1: Component {A}: cheapest edge is (A, F, 2) to component {F}. Component {B}: cheapest edge is (B, A, 4) to component {A}. Component {C}: cheapest edge is (C, E, 2) to component {E}. Component {D}: cheapest edge is (D, C, 3) to component {C}. Component {E}: cheapest edge is (E, F, 1) to component {F}. Component {F}: cheapest edge is (F, E, 1) to component {E}. The cheapest edges to add are (A,F,2), (C,E,2), (E,F,1). Note that (F,E,1) is the same as (E,F,1). We add these edges.",
       "procedure": [
         "Graph Input : The user can create a graph by adding nodes and edges. The user will specify the weight for each edge.",
@@ -172,8 +172,8 @@
         "Observe the initial state: Each vertex is highlighted as its own separate component (different colors may be used to distinguish components)."
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/mst-boruvka/simulation/index.html",
-      "summary": "Computer Science and Engineering Distributed Systems - I Minimum Spanning Tree using Boruvka's Algorithm To understand the working of Boruvka's algorithm for finding the Minimum Spanning Tree (MST) of a given graph. The user will be able to visualize the algorithm and interact with it to see how it finds the MST.",
-      "downloadedAt": "2026-12-12T07:56:39.211Z"
+      "summary": "Computer Science and Engineering Distributed Systems - I Minimum Spanning Tree using Boruvka's Algorithm Minimum Spanning Tree A minimum spanning tree (MST) or minimum weight spanning tree is a subset of the edges of a connected, edge-weighted undirected graph that connects all the vertices together, without any cycles and with the minimum possible total edge weight. Boruvka's algorithm is a greedy algorithm for finding a minimum spanning tree in a graph, or a minimum spanning forest in a disconnected graph. The algorithm works as follows: Initialize a forest F to be a set of one-vertex trees, one for each vertex of the graph. While the fores",
+      "downloadedAt": "2026-12-12T16:14:56.741Z"
     },
     {
       "id": "cse-distributed-systems-virtual-lab-i-new__8",
@@ -198,7 +198,7 @@
       ],
       "simulationUrl": "https://dsys1-iiith.vlabs.ac.in/exp/lamport-mutual-exclusion/simulation/index.html",
       "summary": "Computer Science and Engineering Distributed Systems - I Lamport’s algorithm The aim of this experiment is to demonstrate and test Lamport's Mutual Exclusion algorithm in a distributed system, where users interact with processes requesting and releasing critical section access while managing communication delays.",
-      "downloadedAt": "2026-12-12T07:56:39.454Z"
+      "downloadedAt": "2026-12-12T16:14:54.855Z"
     }
   ]
 }

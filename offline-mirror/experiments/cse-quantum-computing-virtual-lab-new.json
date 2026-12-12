@@ -20,7 +20,7 @@
       ],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/expectation-value-calculation/simulation/index.html",
       "summary": "Computer Science and Engineering Quantum Computing Lab Expectation value calculation To calculate the expectation value of a quantum observable for a given qubit state.",
-      "downloadedAt": "2026-12-12T07:56:41.560Z"
+      "downloadedAt": "2026-12-12T16:14:59.595Z"
     },
     {
       "id": "cse-quantum-computing-virtual-lab-new__2",
@@ -40,7 +40,7 @@
       ],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/factorization-shors-algorithm/simulation/index.html",
       "summary": "Computer Science and Engineering Quantum Computing Lab Factorization Using Shor’s Algorithm To demonstrate integer factorization using a quantum algorithm.",
-      "downloadedAt": "2026-12-12T07:56:41.791Z"
+      "downloadedAt": "2026-12-12T16:14:58.914Z"
     },
     {
       "id": "cse-quantum-computing-virtual-lab-new__3",
@@ -65,14 +65,14 @@
       ],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/variational-quantum-eigensolver-vqe/simulation/index.html",
       "summary": "Computer Science and Engineering Quantum Computing Lab Variational Quantum Eigen solver To demonstrate quantum job scheduling optimization by encoding task constraints into a Hamiltonian and using the Variational Quantum Eigensolver (VQE) to find the optimal schedule with minimum energy.",
-      "downloadedAt": "2026-12-12T07:56:41.394Z"
+      "downloadedAt": "2026-12-12T16:14:58.606Z"
     },
     {
       "id": "cse-quantum-computing-virtual-lab-new__4",
       "name": "Quantum Measurement and Result Interpretation",
       "url": "https://qc-amrt.vlabs.ac.in/exp/quantum-measurement-result/",
       "extractedTitle": "Quantum Measurement and Result Interpretation",
-      "aim": "Computer Science and Engineering Quantum Computing Lab Quantum Measurement and Result Interpretation To understand quantum measurement postulates and simulate output analysis",
+      "aim": "Computer Science and Engineering Quantum Computing Lab Quantum Measurement and Result Interpretation Quantum State A quantum state is a mathematical description of a quantum system. It represents all possible information about the system. In a qubit (quantum bit), the state can be represented as: |\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle where $\\alpha$ and $\\beta$ are complex amplitudes with the normalization condition: |\\alpha|^2 + |\\beta|^2 = 1 $|0\\rangle \\text{ and } |1\\rangle$: Basis states (computational basis) $|\\alpha|^2$: Probability of measuring state $|0\\rangle$ $|\\beta|^2$: Probability of measuring state $|1\\rangle$ Measureme",
       "theory": "Computer Science and Engineering Quantum Computing Lab Quantum Measurement and Result Interpretation Quantum State A quantum state is a mathematical description of a quantum system. It represents all possible information about the system. In a qubit (quantum bit), the state can be represented as: |\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle where $\\alpha$ and $\\beta$ are complex amplitudes with the normalization condition: |\\alpha|^2 + |\\beta|^2 = 1 $|0\\rangle \\text{ and } |1\\rangle$: Basis states (computational basis) $|\\alpha|^2$: Probability of measuring state $|0\\rangle$ $|\\beta|^2$: Probability of measuring state $|1\\rangle$ Measurement Postulate Measurement is a fundamental operation in quantum mechanics. When we measure a quantum state: The quantum state collapses to one of the basis states The outcome is probabilistic based on the amplitudes After measurement, the state is in the measured eigenstate Repeated measurements on the same prepared state yield the same result (no further collapse) Measurement Basis A measurement basis is a set of orthogonal quantum states used to measure a quantum system. Common bases include: Computational (Z) Basis : {|0\\rangle,\\ |1\\rangle} Hadamard (X) Basis : {|+\\rangle,\\ |-\\rangle} |+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle) |-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle) Y Basis : Related to phase information Mixed States So far, we have described quantum systems using pure states , where the system is in a well-defined quantum state vector $|\\psi\\rangle$. However, in many practical scenarios, a system may not be in a single pure state but rather in a statistical mixture of different states . Such systems are",
       "procedure": [
         "Computational (Z) Basis",
@@ -80,8 +80,8 @@
         "Apply basis rotation if needed"
       ],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/quantum-measurement-result/simulation/index.html",
-      "summary": "Computer Science and Engineering Quantum Computing Lab Quantum Measurement and Result Interpretation To understand quantum measurement postulates and simulate output analysis",
-      "downloadedAt": "2026-12-12T07:56:41.392Z"
+      "summary": "Computer Science and Engineering Quantum Computing Lab Quantum Measurement and Result Interpretation Quantum State A quantum state is a mathematical description of a quantum system. It represents all possible information about the system. In a qubit (quantum bit), the state can be represented as: |\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle where $\\alpha$ and $\\beta$ are complex amplitudes with the normalization condition: |\\alpha|^2 + |\\beta|^2 = 1 $|0\\rangle \\text{ and } |1\\rangle$: Basis states (computational basis) $|\\alpha|^2$: Probability of measuring state $|0\\rangle$ $|\\beta|^2$: Probability of measuring state $|1\\rangle$ Measureme",
+      "downloadedAt": "2026-12-12T16:15:01.525Z"
     },
     {
       "id": "cse-quantum-computing-virtual-lab-new__5",
@@ -106,7 +106,7 @@
       ],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/quantum-linear-algebra-matrix/simulation/index.html",
       "summary": "Computer Science and Engineering Quantum Computing Lab Quantum Linear Algebra – Matrix and Vector Operations To simulate basic linear algebra operations (addition, multiplication, tensor product) in quantum computing",
-      "downloadedAt": "2026-12-12T07:56:42.905Z"
+      "downloadedAt": "2026-12-12T16:14:58.829Z"
     },
     {
       "id": "cse-quantum-computing-virtual-lab-new__6",
@@ -127,7 +127,7 @@
       ],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/applied-linear-algebra-quantum/simulation/index.html",
       "summary": "Computer Science and Engineering Quantum Computing Lab Applied Linear Algebra – Quantum Gates in Action To apply linear algebra concepts to real quantum gates and circuits",
-      "downloadedAt": "2026-12-12T07:56:41.463Z"
+      "downloadedAt": "2026-12-12T16:14:58.752Z"
     },
     {
       "id": "cse-quantum-computing-virtual-lab-new__7",
@@ -152,7 +152,7 @@
       ],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/quantum-kernel-alignment-ml/simulation/index.html",
       "summary": "Computer Science and Engineering Quantum Computing Lab Quantum Kernel Alignment in Machine Learning To visualize how quantum kernels can transform data into higher-dimensional spaces.",
-      "downloadedAt": "2026-12-12T07:56:41.181Z"
+      "downloadedAt": "2026-12-12T16:14:59.003Z"
     },
     {
       "id": "cse-quantum-computing-virtual-lab-new__8",
@@ -161,23 +161,10 @@
       "extractedTitle": "Quantum Support Vector Machines (QSVM)",
       "aim": "Computer Science and Engineering Quantum Computing Lab Quantum Support Vector Machines (QSVM) To perform binary classification using QSVM.",
       "theory": "Computer Science and Engineering Quantum Computing Lab Quantum Support Vector Machines (QSVM) Introduction Support Vector Machines (SVMs) are supervised learning algorithms used for classification and regression. The primary goal of an SVM is to find an optimal hyperplane that separates data points of different classes with the maximum margin, ensuring better generalization on unseen data. In many real-world scenarios, datasets are not linearly separable in their original feature space. Classical SVMs address this limitation using the kernel trick, which implicitly maps data into a higher-dimensional feature space where a linear separation becomes possible. However, designing effective kernels and computing them for large or complex datasets can be computationally expensive. With the emergence of quantum computing, there is growing interest in leveraging quantum systems to enhance machine learning models. One key idea is that quantum computers naturally operate in high-dimensional Hilbert spaces, which can be exploited for feature representation. Quantum Support Vector Machines (QSVMs) extend classical SVMs by using quantum feature mapping and quantum kernel estimation. Instead of manually designing kernels, QSVMs use quantum circuits to encode classical data into quantum states, enabling access to richer and potentially more expressive feature spaces. Quantum Support Vector Machines (QSVM) Quantum Support Vector Machines (QSVMs) leverage quantum computing principles to enhance the classical SVM algorithm. The core idea is to use a quantum computer to map classical data into a high-dimensional quantum Hilbert space, which might uncover patterns that are difficult to find",
-      "procedure": [
-        "Navigate to the \"Data Selection\" stage in the simulation.",
-        "Choose a dataset from the available options (e.g., Linear Dataset, Circular Dataset, Xor Dataset).",
-        "Observe the \"Dataset Distribution\" scatter plot. The objective is to find a boundary separating the classes (green vs. red).",
-        "Click Next Step .",
-        "In the \"Classical SVM\" stage, review the prompt. This step trains a classical Support Vector Machine using a Linear Kernel.",
-        "Click the Run Classical SVM button.",
-        "Once completed, view the results: Identify the straight line (hyperplane) separating the classes.",
-        "Note the Accuracy (e.g., 98%).",
-        "Highlighted points denote the Support Vectors defining the margin.",
-        "In the \"Quantum Feature Map\" stage, configure the map parameters to map data into a high-dimensional quantum state space: Feature Map Type: Set to ZZFeatureMap .",
-        "Circuit Depth (Repetitions): Set the slider (e.g., 2).",
-        "Entanglement: Select from Linear, Full, or Circular (e.g., Full )."
-      ],
+      "procedure": [],
       "simulationUrl": "https://qc-amrt.vlabs.ac.in/exp/quantum-support-vector-machines/simulation/index.html",
       "summary": "Computer Science and Engineering Quantum Computing Lab Quantum Support Vector Machines (QSVM) To perform binary classification using QSVM.",
-      "downloadedAt": "2026-12-12T07:56:42.010Z"
+      "downloadedAt": "2026-12-12T16:15:00.401Z"
     }
   ]
 }

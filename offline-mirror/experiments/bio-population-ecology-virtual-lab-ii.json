@@ -26,14 +26,14 @@
       ],
       "simulationUrl": "https://pevii-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Effects of Carrying Capacity and Satiation in Predator-Prey Dynamics To understand the basic definitions of carrying capacity, satiation and how they relate to each other on an actual field. Understanding how these dynamics could be implemented with the help of mathematical equations.",
-      "downloadedAt": "2026-12-12T07:57:17.917Z"
+      "downloadedAt": "2026-12-12T16:16:28.523Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-ii__2",
       "name": "Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability",
       "url": "https://pevii-au.vlabs.ac.in/exp/equilibrium-densities-pop-stability/",
       "extractedTitle": "Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability",
-      "aim": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability To understand the effect of predator efficiency on equilibrium densities using logistic growth equation (continuous). To analyze the effect on equilibrium densities of predator and prey populations by varying the predator efficiency (\"Encounters result in kill of the prey\" parameter in the simulator). To understand the effect of predator efficiency on population stability using established Mathematical model of Lotka-Volterra Equations. To analyze the effect of the predator efficiency on stability of the interaction, by changing critical parameters like \"Encounters result in kill of the prey\".",
+      "aim": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability Predator Efficiency: The number of encounters that a predator had made which resulted in successful kills of the prey. Zero population growth rate: The rate at which number of births=number of deaths which means that the population is at equilibrium state. Carrying capacity: The maximum number of individuals that a population can support. Crowding: The population will be at a very high density after a certain period of growth. When crowding happens, the rate of growth per individual decreases, poss",
       "theory": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability Predator Efficiency: The number of encounters that a predator had made which resulted in successful kills of the prey. Zero population growth rate: The rate at which number of births=number of deaths which means that the population is at equilibrium state. Carrying capacity: The maximum number of individuals that a population can support. Crowding: The population will be at a very high density after a certain period of growth. When crowding happens, the rate of growth per individual decreases, possibly due to the restricted food supply, etc. When there is no or less crowding, it means that very few individuals exist, where the rate of growth will be at a very high rate. Logistic Population Growth: Population growth with a carrying capacity. (Logistic means to calculate or to predict from an equation) Predation is a process that involves interactions between prey defences and the foraging tactics of predators. Prey items (species, age class and quality) are assumed to exist in patches and it is also assumed that these patches differ in prey density or quality. The forager (predator) exploits and chooses patches in a manner that maximises energy intake or maximises its prey encounter rate. The success rate in the killing of the prey depends on the efficacy of the predator. The more efficient the predator, the more easy way they hunt down the prey. Organisms that experience high mortality compensate by producing lots of young. For this fundamental reason, most population ecologists believe that most populations are stabilized by",
       "procedure": [
         "The simulator consists of a parameter panel on the left and a visualization panel on the right for displaying the selected graphical output.",
@@ -49,9 +49,9 @@
         "Specify the predator efficiency (e) using the corresponding slider. This parameter represents the efficiency with which consumed prey biomass is converted into predator population growth.",
         "Adjust the predator death rate (d) using the corresponding slider. This parameter defines the natural mortality rate of the predator population."
       ],
-      "simulationUrl": "https://pevii-au.vlabs.ac.in/",
-      "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability To understand the effect of predator efficiency on equilibrium densities using logistic growth equation (continuous). To analyze the effect on equilibrium densities of predator and prey populations by varying the predator efficiency (\"Encounters result in kill of the prey\" parameter in the simulator). To understand the effect of predator efficiency on population stability using established Mathematical model of Lotka-Volterra Equations. To analyze the effect of the predator efficiency on stability ",
-      "downloadedAt": "2026-12-12T07:57:17.670Z"
+      "simulationUrl": "https://pevii-au.vlabs.ac.in/exp/equilibrium-densities-pop-stability/simulation/index.html",
+      "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Effect of Predator Efficiency on Equilibrium Densities & Pop. Stability Predator Efficiency: The number of encounters that a predator had made which resulted in successful kills of the prey. Zero population growth rate: The rate at which number of births=number of deaths which means that the population is at equilibrium state. Carrying capacity: The maximum number of individuals that a population can support. Crowding: The population will be at a very high density after a certain period of growth. When crowding happens, the rate of growth per individual decreases, poss",
+      "downloadedAt": "2026-12-12T16:16:29.714Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-ii__3",
@@ -60,23 +60,10 @@
       "extractedTitle": "Harvesting a Prey Population",
       "aim": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Harvesting a Prey Population To understand the concept of harvesting. To study this concept with the help of mathematically defined equations.",
       "theory": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Harvesting a Prey Population In a predator-prey system, the prey is consumed by the predator to survive while the prey continuously adds individuals to the system as they are hunted down to maintain the state of equilibrium. On the other hand, human interaction with nature is quite the contrary. Primitive human beings used to hunt down animals or harvest the crops yield, leaving behind a group of individuals to grow for future harvest. The concept of harvesting comes only when the interaction involves human beings as we kill or harvest a proportion of individuals unlike a typical predator. The day-to-day human activities like agriculture, rearing cattle, sheep, hens etc. come under the category of harvesting. Human beings learnt how to do agriculture and they harvest the product at the time of ripening. During evolution, we learnt how to make use of these things and harvest them for beneficial purpose. Many typical examples support the harvesting phenomena like growing cattle’s and sheep for their milk and wool, maintaining poultry farms for their meat, maintaining fisheries for fish, etc. Fisheries are another important area where the harvesting is done with extreme caution. In order to maintain an equilibrium state the proportion of individuals that are harvested depends on the maximum sustainable yield (MSY). MSY refers to the maximum number of individuals that can be harvested from the population which equals the recruitment rate of that population. Recruitment rate refers to the number of new individuals added to the existing population. High yields are obtained from populations held below,",
-      "procedure": [
-        "The simulator consists of a parameter panel on the left and a graphical visualization panel on the right for displaying the selected simulation output.",
-        "Select the desired graphical output from the Plot drop-down menu. The simulator provides different graphical representations for analysing prey population dynamics under harvesting. Select the required plot for the intended analysis.",
-        "Adjust the intrinsic growth rate (r) using the corresponding slider. This parameter represents the natural rate at which the prey population increases in the absence of harvesting.",
-        "Specify the carrying capacity (K) using the Carrying capacity slider. This parameter defines the maximum population size that the environment can sustainably support.",
-        "Adjust the shape parameter (θ) using the corresponding slider. This parameter modifies the growth curve of the prey population and influences the way the population approaches its carrying capacity.",
-        "Specify the harvest rate (H per year) using the corresponding slider. This parameter defines the number of individuals removed from the prey population annually through harvesting and enables the investigation of different harvesting intensities.",
-        "Set the duration of the simulation using the Number of years slider. This parameter determines the total simulation period over which the prey population dynamics are evaluated.",
-        "Adjust the simulation step size (Δt) using the corresponding slider. This parameter specifies the numerical time interval used in solving the population growth equations. Smaller values generally improve the numerical accuracy and stability of the simulation.",
-        "After configuring all simulation parameters, click the Run button to execute the simulation and generate the selected graphical output.",
-        "Observe the graph displayed in the visualization panel. The graph illustrates the changes in prey population size over time for multiple initial population sizes under the selected harvesting conditions.",
-        "Interpret the X-axis (Years) to determine the progression of the simulation and the Y-axis (Population, N) to examine changes in prey population size throughout the simulation period.",
-        "Use the graph legend to distinguish the population trajectories corresponding to different initial population sizes (N₀)."
-      ],
+      "procedure": [],
       "simulationUrl": "https://pevii-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Harvesting a Prey Population To understand the concept of harvesting. To study this concept with the help of mathematically defined equations.",
-      "downloadedAt": "2026-12-12T07:57:17.691Z"
+      "downloadedAt": "2026-12-12T16:16:30.496Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-ii__4",
@@ -101,7 +88,7 @@
       ],
       "simulationUrl": "https://pevii-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Predator - Prey Dynamics: Rats and Snakes (Lotka Volterra Simulation) To understand the basic concept of Prey-Predator dynamics using the established Mathematical model of Lotka-Volterra Equations, i.e., how predators affect prey populations, and vice-versa. To analyze the population pattern variation, by changing Critical parameters like initial population of either Prey and/or Predator.",
-      "downloadedAt": "2026-12-12T07:57:17.724Z"
+      "downloadedAt": "2026-12-12T16:16:28.511Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-ii__5",
@@ -126,7 +113,7 @@
       ],
       "simulationUrl": "https://pevii-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Optimal Pollinators To study the optimal foraging model of bumblebee and its foraging behavior. To analyze whether the bumblebees forage optimally or not.",
-      "downloadedAt": "2026-12-12T07:57:17.986Z"
+      "downloadedAt": "2026-12-12T16:16:28.586Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-ii__6",
@@ -151,7 +138,7 @@
       ],
       "simulationUrl": "https://pevii-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Optimal Foraging: Searching Predators that Maximize Energy To study the basic concept of optimal foraging theory. To study the behaviour of a searching predator whose optimal foraging policy is to maximize the energy that it gains.",
-      "downloadedAt": "2026-12-12T07:57:17.754Z"
+      "downloadedAt": "2026-12-12T16:16:29.866Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-ii__7",
@@ -176,7 +163,7 @@
       ],
       "simulationUrl": "https://pevii-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Optimal Foraging: Sit-and-wait Predators that Maximize Energy To understand the basic concept of optimal foraging theory and its relevance with regards to different foraging modes. To analyze the behavior of a sit-and-wait (ambush) predator whose optimal foraging strategy is to maximize the energy that it gains. To estimate the average time and total energy gain for each hunting.",
-      "downloadedAt": "2026-12-12T07:57:17.765Z"
+      "downloadedAt": "2026-12-12T16:16:28.658Z"
     },
     {
       "id": "bio-population-ecology-virtual-lab-ii__8",
@@ -201,7 +188,7 @@
       ],
       "simulationUrl": "https://pevii-au.vlabs.ac.in/",
       "summary": "Biotechnology and Biomedical Engineering Population Ecology Virtual Lab II Optimal Foraging with Minimal Time: A Case of Searching Predators To study the basic concept of optimal foraging theory. To understand the significant variation in abundance of a prey when two or more prey available for a predator. To estimate total time to find and handle a prey.",
-      "downloadedAt": "2026-12-12T07:57:17.571Z"
+      "downloadedAt": "2026-12-12T16:16:28.538Z"
     }
   ]
 }

@@ -17,7 +17,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/sequence-data-r/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Writing and Reading Sequence Data in R To teach R as a general programming language, rather than to focus on issues specific to computational biology. To teach users how to read and write data sequence using R programming. Users will be able to read and write any kind of sequence files in CSV format. To briefly introduce the use of R in data manipulation, statistics and graphical representations. To explore application of R software environment by statisticians and data miners for developing statistical software and data analysis.",
-      "downloadedAt": "2026-12-12T07:57:09.840Z"
+      "downloadedAt": "2026-12-12T16:15:58.376Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__2",
@@ -36,7 +36,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/dna-sequence-statistics/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Guanine-Cytosine Content Analysis and Basics of DNA Sequence Statistics • To find guanine-cytosine content in a DNA sequence using R programming.",
-      "downloadedAt": "2026-12-12T07:57:09.628Z"
+      "downloadedAt": "2026-12-12T16:15:58.361Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__3",
@@ -54,7 +54,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/pairwise-sequence-alignment/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Pairwise sequence alignment of Protein or DNA sequences To understand how to perform pairwise sequence alignment using R programming. To study the pairwise sequence similarity search of biological sequences using R. To study functional and evolutionary relationships between different DNA or protein sequences.",
-      "downloadedAt": "2026-12-12T07:57:09.855Z"
+      "downloadedAt": "2026-12-12T16:15:58.294Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__4",
@@ -77,7 +77,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/open-reading-frames/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab DNA sequence analysis and determining DNA open reading frames • To understand how to determine Open Reading Frame (ORF) of a nucleotide sequence using R programming. • To analyze ORF for predicting the amino acids that might be producing during translation process. • To apply ORF mapping methods to find gene location in a DNA sequence.",
-      "downloadedAt": "2026-12-12T07:57:09.626Z"
+      "downloadedAt": "2026-12-12T16:15:58.707Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__5",
@@ -102,7 +102,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/sequinr/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Reading FASTA using SequinR Basic understanding of sequence alignment in bioinformatics. To understand how to read FASTA sequence file using R programming with \"seqinr\" library.",
-      "downloadedAt": "2026-12-12T07:57:11.391Z"
+      "downloadedAt": "2026-12-12T16:15:58.113Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__6",
@@ -121,7 +121,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/querying-ncbi/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Querying NCBI database in R Basic understanding of the importance of NCBI in biological sciences. To understand how to retrieve sequence data from NCBI using R programming.",
-      "downloadedAt": "2026-12-12T07:57:09.916Z"
+      "downloadedAt": "2026-12-12T16:15:57.868Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__7",
@@ -139,7 +139,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/sequence-retrieval/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab UniProt Protein Sequence Retrieval in R To understand basics of protein sequence databases. To understand how to retrieve sequence data from UniProt database using R programming",
-      "downloadedAt": "2026-12-12T07:57:09.658Z"
+      "downloadedAt": "2026-12-12T16:15:57.890Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__8",
@@ -162,7 +162,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/gene-finding/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Gene finding: Finding Start and Stop codons using R • To understand basics of translation process • To understand basics of genetic codes in translation • To understand how to find start codon and stop codon from a nucleotide sequence using R programming.",
-      "downloadedAt": "2026-12-12T07:57:09.671Z"
+      "downloadedAt": "2026-12-12T16:15:58.143Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__9",
@@ -184,7 +184,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/uniprot/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Retrieving a list of sequences from UniProt • To understand how to retrieve protein sequence data from Uniprot database using R programming. • Identifying the functional and evolutionary relationships between the sequences of interest with Uniprot database",
-      "downloadedAt": "2026-12-12T07:57:09.711Z"
+      "downloadedAt": "2026-12-12T16:15:58.487Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__10",
@@ -205,7 +205,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/long-pairwise-alignment/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Computing scoring matrices for amino acids and long pairwise alignment in R To understand basics of pairwise sequence alignment using R programming. To create scoring matrices for amino acids for determining relative score made by matching pairs in a sequence alignment. To study functional, structural and evolutionary relationships between different aminoacids sequences with the aid of scoring matrices.",
-      "downloadedAt": "2026-12-12T07:57:09.685Z"
+      "downloadedAt": "2026-12-12T16:15:57.934Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__11",
@@ -227,7 +227,7 @@
       ],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/protein-sequences/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Calculating Genetic Distances between Protein Sequences • To learn multiple sequence alignment of protein sequences having similar length. • Identify functional and structural similarities, conserved sequence homologies and evolutionary relationships among different protein sequences. • To learn domain analysis, motif findings and phylogenetic reconstruction for identifying ancestral linkages.",
-      "downloadedAt": "2026-12-12T07:57:09.708Z"
+      "downloadedAt": "2026-12-12T16:15:57.936Z"
     },
     {
       "id": "bio-bioinformatics-and-data-science-in-biotechnology-lab__12",
@@ -239,7 +239,7 @@
       "procedure": [],
       "simulationUrl": "https://bds-au.vlabs.ac.in/exp/rna-seq/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Bioinformatics and Data Science in Biotechnology Lab Differential expression analyses of RNA-seq • Understand basics of RNA sequencing. • Determining gene expression at different levels between conditions. • To detect and quantify non-protein-coding transcripts, slice isoforms, novel transcripts and sites of protein-RNA interactions.",
-      "downloadedAt": "2026-12-12T07:57:09.752Z"
+      "downloadedAt": "2026-12-12T16:15:57.947Z"
     }
   ]
 }

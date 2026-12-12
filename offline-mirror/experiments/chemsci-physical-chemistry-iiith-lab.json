@@ -7,8 +7,8 @@
       "id": "chemsci-physical-chemistry-iiith-lab__1",
       "name": "Instrumentation and working principles of infra red (IR) spectroscopy using salt plates",
       "url": "https://ccnsb06-iiith.vlabs.ac.in/exp/infra-red-spectroscopy/",
-      "extractedTitle": "Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates",
-      "aim": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates The infrared region lies between the visible and microwave regions of the electromagnetic spectrum and works mostly based on absorption spectroscopy. The infrared portion of the electromagnetic spectrum is usually divided into three regions; near or higher energy IR, mid-IR, and far or low energy infrared. The mid-infrared which is (4000 - 400 cm-1 ) gives the fundamental vibrations and associated rotational-vibrational structure of the substance under study. Infrared spectroscopy is the absorption of infrared radiation by the molecules and is used to elucidate the structure of the molecule by identifying their functional groups. One of the common laboratory instruments that use this technique is a Fourier transform",
+      "extractedTitle": "Instrumentation and working principles of infra red (IR) spectroscopy using salt plates",
+      "aim": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates When two atoms combine to form a stable covalent molecular, there are two repulsion forces acting between the two heteroatoms. One between the positively charged nuclei of both the atoms and the other between the negative electron clouds. The other force is the attraction between the nucleus of one atom with the electrons of the other atom. Balancing the forces between them, the two atoms settle at a mean internuclear distance or the bond length where the total energy of the system is minimum. Any change like pulling th",
       "theory": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates When two atoms combine to form a stable covalent molecular, there are two repulsion forces acting between the two heteroatoms. One between the positively charged nuclei of both the atoms and the other between the negative electron clouds. The other force is the attraction between the nucleus of one atom with the electrons of the other atom. Balancing the forces between them, the two atoms settle at a mean internuclear distance or the bond length where the total energy of the system is minimum. Any change like pulling the atoms away or squeezing them brings a change in the bond length which requires an input of energy. A diatomic molecule with the above description is considered as two vibrating masses that are connected by a spring. The internuclear distance between the atoms at energy minimum is referred to as the equilibrium distance (re)Any change in this distance is given by Hooke' law as: f = -k(r-r e ) where f is the restoring force and r is the bond length. The energy associated considering the energy curve to be parabolic is given as : E= 1/2k(r-r e ) 2 Figure 2: Vibrational energy levels and allowed transitions between them for a diatomic molecule in a simple harmonic motion. Picture source: http://condensedconcepts.blogspot.in/2011/10/concrete-test-of-morse-potential-in.htm For any harmonic oscillator, when the bond vibrates, its energy of vibration is changing continually and periodically from kinetic to potential energy and back again. The total energy is proportional to the frequency of vibration, and is given as: E osc = hν osc The",
       "procedure": [
         "Click on the Sample Beaker to transfer small amount (around 1mg) of the Sample substance into the empty Mortar.",
@@ -21,8 +21,8 @@
         "Click on the Restart button in the Control Menu to repeat the experiment from scratch."
       ],
       "simulationUrl": "https://ccnsb06-iiith.vlabs.ac.in/exp/infra-red-spectroscopy/simulation/index.html",
-      "summary": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates The infrared region lies between the visible and microwave regions of the electromagnetic spectrum and works mostly based on absorption spectroscopy. The infrared portion of the electromagnetic spectrum is usually divided into three regions; near or higher energy IR, mid-IR, and far or low energy infrared. The mid-infrared which is (4000 - 400 cm-1 ) gives the fundamental vibrations and associated rotational-vibrational structure of the substance under study. Infrared spectroscopy is the absorption of infrared radiation",
-      "downloadedAt": "2026-12-12T07:57:30.157Z"
+      "summary": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Infra-Red (IR) Spectroscopy Using Salt Plates When two atoms combine to form a stable covalent molecular, there are two repulsion forces acting between the two heteroatoms. One between the positively charged nuclei of both the atoms and the other between the negative electron clouds. The other force is the attraction between the nucleus of one atom with the electrons of the other atom. Balancing the forces between them, the two atoms settle at a mean internuclear distance or the bond length where the total energy of the system is minimum. Any change like pulling th",
+      "downloadedAt": "2026-12-12T16:17:24.928Z"
     },
     {
       "id": "chemsci-physical-chemistry-iiith-lab__2",
@@ -31,19 +31,10 @@
       "extractedTitle": "Instrumentation and Working Principles of Solutions Infra Red (IR) Spectroscopy",
       "aim": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Solutions Infra Red (IR) Spectroscopy Infrared spectroscopy or IR spectroscopy is the technique that involves the infrared region of the electromagnetic spectrum. IR region lies between the visible and microwave regions and works mostly based on absorption spectroscopy. The infrared portion of the electromagnetic spectrum is usually divided into three regions; near or higher energy IR (14000 - 4000 cm -1 ), mid-IR (4000 - 400 cm -1 ), and far or low energy infrared (400 - 10 cm -1 ). The mid-infrared gives the fundamental vibrations and associated rotational-vibrational structure of the substance under study. Infrared spectroscopy is the absorption of infrared radiation by the molecules and is used to elucidate the structure of the molecule by identifying its f",
       "theory": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Solutions Infra Red (IR) Spectroscopy When two atoms combine to form a stable covalent molecule, there are two repulsion forces acting between the two atoms. One is between the positively charged nuclei of both the atoms and the other between the negative electron clouds. The only other force which keeps the molecule intact is the attraction between the nucleus of one atom with the electrons of the other atom. Balancing the forces between them, the two atoms settle at a mean internuclear distance or the bond length where the total energy of the system is minimum. Any change like pulling the atoms away or squeezing them brings a change in the bond length which requires an input of energy. A diatomic molecule with the above description is considered as two vibrating masses that are connected by a spring. The internuclear distance between the atoms at energy minima is referred to as the equilibrium distance (re). Any change in this distance is given by Hooke's law as f = -k(r-r e ) Where f is the restoring force, and r is the bond length. The energy associated considering the energy curve to be parabolic is given as : E= 1/2k(r-r e ) 2 . This equation is also known as the Morse Potential curve, which approximates the anharmonic motion of the atoms to a harmonic oscillator. For any harmonic oscillator, when the bond vibrates, its energy of vibration is changing continuously and periodically from kinetic to potential energy and back again. The total energy is proportional to the frequency of vibration and is given as: E osc = h ¦Íosc The elastic nature of the bond has an intrinsic vibrational",
-      "procedure": [
-        "Click on the Sample Beaker to transfer a small amount (around 1mg) of the Sample substance into the empty Solution Beaker.",
-        "Click on the Solvent Beaker to transfer 5 ml of the Solvent (methanol) to the Solution Beaker.",
-        "Click on the Solution Beaker to shake it and make a clear solution.",
-        "Click on the Solution Beaker to draw 1 ml of the solution prepared to load onto the slit of the JR Cell.",
-        "Click on the JR Cell to put it back into the Desiccator.",
-        "Click on the Observe button in the Control Menu to observe what is happening inside the Desiccator.",
-        "Click on the Observe button again to observe the Intensity graph plotted.",
-        "Click on the Restart button in the Control Menu to repeat the experiment from scratch."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ccnsb06-iiith.vlabs.ac.in/exp/solutions-infra-red-spectroscopy/simulation/index.html",
       "summary": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles of Solutions Infra Red (IR) Spectroscopy Infrared spectroscopy or IR spectroscopy is the technique that involves the infrared region of the electromagnetic spectrum. IR region lies between the visible and microwave regions and works mostly based on absorption spectroscopy. The infrared portion of the electromagnetic spectrum is usually divided into three regions; near or higher energy IR (14000 - 4000 cm -1 ), mid-IR (4000 - 400 cm -1 ), and far or low energy infrared (400 - 10 cm -1 ). The mid-infrared gives the fundamental vibrations and associated rotational-vibrat",
-      "downloadedAt": "2026-12-12T07:57:29.751Z"
+      "downloadedAt": "2026-12-12T16:17:25.171Z"
     },
     {
       "id": "chemsci-physical-chemistry-iiith-lab__3",
@@ -60,7 +51,7 @@
       ],
       "simulationUrl": "https://ccnsb06-iiith.vlabs.ac.in/exp/mass-spectroscopy/simulation/index.html",
       "summary": "Chemical Sciences Physical Chemistry Instrumentation and Working Principles Principles of Mass Spectroscopy Mass spectroscopy is the most accurate analytical tool to weigh the molar masses of a given molecule. The principle consists of ionizing the sample in the gas phase to form positively charged ion or radical ions and then measure the mass to charge ratio of all ions. It is largely used in Industry and Academia and finds application in Chemistry, Biotechnology, Pharmaceutical, Environmental, Clinical, Geological fields. Different methods use different techniques for ionization which in turn determines what types of samples can be analyzed",
-      "downloadedAt": "2026-12-12T07:57:29.883Z"
+      "downloadedAt": "2026-12-12T16:17:24.199Z"
     },
     {
       "id": "chemsci-physical-chemistry-iiith-lab__4",
@@ -81,7 +72,7 @@
       ],
       "simulationUrl": "https://ccnsb06-iiith.vlabs.ac.in/exp/determination-molar-mass/simulation/index.html",
       "summary": "Chemical Sciences Physical Chemistry Determination of Molar Mass of Simple Compounds Using Mass Spectroscopy Mass spectroscopy is the most powerful technique to weigh the molar masses of a given molecule. It is useful in identifying unknown compounds and studying their molecular structure. The principle consists of ionizing the sample in the gas phase to form positively charged ion or radical ions and then measure the mass to charge ratio of all ions. It is largely used in industry and academia and finds application in chemistry, Biotechnology, pharmaceutical, environmental, Clinical, Geological fields. Different methods use different techniq",
-      "downloadedAt": "2026-12-12T07:57:30.189Z"
+      "downloadedAt": "2026-12-12T16:17:24.001Z"
     },
     {
       "id": "chemsci-physical-chemistry-iiith-lab__5",
@@ -90,10 +81,13 @@
       "extractedTitle": "Nuclear Magnetic Resosnance Spectrocopy and Evaulation of Simple 1H NMR Spectra of Select Organic Compounds",
       "aim": "Chemical Sciences Physical Chemistry Nuclear Magnetic Resosnance Spectrocopy and Evaulation of Simple 1H NMR Spectra of Select Organic Compounds The aim of this experiment is: To understand the basic principles of proton NMR. To systemically evaluate three sets of compounds with n equivalent number of protons.",
       "theory": "Chemical Sciences Physical Chemistry Nuclear Magnetic Resosnance Spectrocopy and Evaulation of Simple 1H NMR Spectra of Select Organic Compounds Nuclear Magnetic Resonance (NMR) spectroscopy is one of the powerful analytical techniques used in determining the structure of organic compounds. Isotopes of 1H, 13C, 19F, and 31P have I = 0.5 and are of great interest. 1H NMR or the proton NMR is the technique in which the hydrogen nuclei of the compound/substance are studied in order to determine the structure of the compound under study. The two most important characteristics of NMR spectra are the chemical shift and the coupling constant. This experiment deals with virtually recording the proton NMR spectra for a set of samples and analyzing them. Nuclei with odd atomic (number of protons) or mass number (total number of protons and neutrons) or both have quantized spin angular momentum and a magnetic moment. Interaction of the magnetic moment of an atomic nucleus (µ) with an external magnetic field results in the absorption of energy and changes their spin orientation with respect to the external field. NMR gives the chemical properties of molecules by studying the magnetic properties of the atomic nuclei, which is measured by resonant absorption by nuclei. The nuclear spin energy levels in an external magnetic field B0. Chemical Shift: Nuclei in a different chemical environment experience different magnetic fields. The electron cloud around the nuclei induces electronic angular momentum, which gives rise to an additional magnetic field ß, which is given as: Where 'σ' is the shield constant, the electrons around the nucleus shield the nuclei from an effective magnetic",
-      "procedure": [],
+      "procedure": [
+        "Click on the Benzene beaker to transfer a small amount of Benzene into the NMR Tube.",
+        "Click on the NMR Tube to place it inside the NMR Spectrometer."
+      ],
       "simulationUrl": "https://ccnsb06-iiith.vlabs.ac.in/exp/nuclear-magnetic-resonance-spectroscopy/simulation/index.html",
       "summary": "Chemical Sciences Physical Chemistry Nuclear Magnetic Resosnance Spectrocopy and Evaulation of Simple 1H NMR Spectra of Select Organic Compounds The aim of this experiment is: To understand the basic principles of proton NMR. To systemically evaluate three sets of compounds with n equivalent number of protons.",
-      "downloadedAt": "2026-12-12T07:57:31.352Z"
+      "downloadedAt": "2026-12-12T16:17:24.271Z"
     },
     {
       "id": "chemsci-physical-chemistry-iiith-lab__6",
@@ -102,14 +96,10 @@
       "extractedTitle": "Identification of Unknown Components Using Spectroscopic Techniques",
       "aim": "Chemical Sciences Physical Chemistry Identification of Unknown Components Using Spectroscopic Techniques The aim of this experiment is the identification of unknown compounds through a combination of spectroscopic methods. Used here are Infrared spectroscopy, Nuclear Magnetic Resonance, and Mass spectroscopy.",
       "theory": "Chemical Sciences Physical Chemistry Identification of Unknown Components Using Spectroscopic Techniques Spectroscopy is the study of interaction of matter with light. It is used as a tool to explore the composition (IR and NMR), physical structure(XRD) and electronic structure(UV) of matter at atomic scale. Molecules are known to undergo internal processes like nuclear, vibrational, rotational and electronic transitions between energy levels corresponding to different regions in the electromagnetic(EM) spectrum. The underlying principle to interact with incoming EM radiation is that the molecules must possess some electric and magnetic properties which can be influenced by the electric and magnetic part of the radiation. Some examples with respect to common spectroscopic techniques are given below. In NMR spectroscopy, the nuclear spins have dipoles (magnetic) which are either aligned along or against a magnetic field. Interaction with a radiowave of appropriate energy results in the transition among these dipoles. Vibrations among the molecules can also produce changes in the dipole (electric) that can interact with the electrical component of the EMR. Molecules/Atoms also possess internal electronic energy levels (AOs or MOs) among which transitions of electrons can take place on absorption of appropriate energy from incoming EMR. These interactions also arise from changes in the electric dipole due to size, geometry and spatial organization of different orbitals. Molecules possessing a permanent net dipole moment when undergoing rotation produce a change in dipole which can interact with the electrical part of the incoming radiation and hence undergo transition among",
-      "procedure": [
-        "Click on the Sample beaker to transfer some amount of the sample substance into the Tube.",
-        "Click on the Tube to place it inside the Spectrometer/Desiccator.",
-        "Click on the Observe option in the Control Menu to observe the zoomed-in animation of what is happening inside the Spectrometer/Desiccator."
-      ],
-      "simulationUrl": "https://ccnsb06-iiith.vlabs.ac.in/exp/spectroscopic-techniques/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Chemical Sciences Physical Chemistry Identification of Unknown Components Using Spectroscopic Techniques The aim of this experiment is the identification of unknown compounds through a combination of spectroscopic methods. Used here are Infrared spectroscopy, Nuclear Magnetic Resonance, and Mass spectroscopy.",
-      "downloadedAt": "2026-12-12T07:57:31.142Z"
+      "downloadedAt": "2026-12-12T16:17:25.460Z"
     }
   ]
 }

@@ -10,20 +10,10 @@
       "extractedTitle": "Determine Frequency Response of Zero Order Hold and First Order Hold using Actual Transfer Functions and Pade Approximat",
       "aim": "Electrical Engineering Digital Control Laboratory Determine Frequency Response of Zero Order Hold and First Order Hold using Actual Transfer Functions and Pade Approximations Aim of the experiment Study the transfer functions for ZOH, FOH and plot the frequency response. Find approximate transfer functions of ZOH and FOH using Pade Approximations and sketch the Bode Plot.",
       "theory": "Electrical Engineering Digital Control Laboratory Determine Frequency Response of Zero Order Hold and First Order Hold using Actual Transfer Functions and Pade Approximations The Hold Operation In the computer-controlled systems, it is necessary to convert the control actions calculated by the computer as a sequence of numbers, to a continuous-time signal that can be applied to the process. The problem of hold operation may be posed as follows: Given a sequence { y ( 0 ), y ( 1 ), ... , y ( k ), ...}, construct y a ( t ), t ≥ 0 . A commonly used solution to the problem of hold operation is polynomial extrapolation. Using Taylor’s series expansion about , y a ( t ) can be expressed as $$ y_a(t) = y_a(kT) + \\dot y_a (kT)(t-kT)+ \\frac {\\ddot y_a(kT)}{2!} (t-kT)^2 +...; kT \\le t \\lt (k+1)T \\tag{1} $$ $$ \\dot y_a (kT) \\cong \\frac{1}{T} [y_a(kT)-y_a((k-1)T)] $$ $$ \\ddot y_a(kT) \\cong \\frac{1}{T^2} [y_a(kT)-2y_a((k-1)T)+y_a((k-2)T)] $$ If only the first term in expansion (1) is used, the data hold is called a Zero-Order Hold (ZOH). Here we assume that the function y a ( t ) is approximately constant within the sampling interval, at a value equal to that of the function at the preceding sampling instant. Therefore, for a given input sequence { y ( k )}, the output of ZOH is given by $$ y_a(t) = y(k) ; kT \\le t \\lt (k+1)T \\tag{2} $$ The first two terms in expansion (1) are used to realize the first-order hold. For a given input sequence { y ( k )}, the output of the first-order hold is given by $$ y_a(t) = y(k) + \\frac {t-kT}{T} [y(k) - y(k-1)] \\tag{3} $$ It is obvious from expansion (1) that the higher the order of the derivative to be approximated, the larger will be the number",
-      "procedure": [
-        "At first enter the desired values of minimum frequency, maximum frequency and sampling time. Here default values are 1 for minimum frequency, 100 for maximum frequency and 0.1 for sampling frequency.",
-        "Click on 'Select method for linear scale' dropdown-menu and select the desired option. Fig.2. Selecting method for linear scale simulation",
-        "Click on 'Select method for semilog scale' dropdown-menu and select the desired option. Fig.3. Selecting method for semilog simulation",
-        "Click on 'Plot' button for simulation.",
-        "Click on the 'Download Plot' button to download the simulation results.",
-        "Click on 'Clear' button before every simulation to clear the previous plot.",
-        "To compare plots, select the desired options from the dropdown-menu without using the 'Clear' button.",
-        "Place the cursor on the plot to read the exact values at any point for detailed analysis.",
-        "Note: A maximum of four frequency response experiments can be conducted and plotted for comparison."
-      ],
+      "procedure": [],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/zoh-foh/simulation/index.html",
       "summary": "Electrical Engineering Digital Control Laboratory Determine Frequency Response of Zero Order Hold and First Order Hold using Actual Transfer Functions and Pade Approximations Aim of the experiment Study the transfer functions for ZOH, FOH and plot the frequency response. Find approximate transfer functions of ZOH and FOH using Pade Approximations and sketch the Bode Plot.",
-      "downloadedAt": "2026-12-12T07:56:43.585Z"
+      "downloadedAt": "2026-12-12T16:15:05.940Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__2",
@@ -43,14 +33,14 @@
       ],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/mapping-s-z-plane/simulation/index.html",
       "summary": "Electrical Engineering Digital Control Laboratory Mapping of S-Plane to Z-Plane Analytically and Verification using Simulation Aim of the experiment Mapping the pole-zero locations of s plane into z plane. Try for various pole-zero locations in s plane corresponding to Constant Damping ratio ζ , Constant Attenuation σ , Constant Frequency ω, Check corresponding z domain mapping.",
-      "downloadedAt": "2026-12-12T07:56:43.145Z"
+      "downloadedAt": "2026-12-12T16:15:04.448Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__3",
       "name": "Discretization of Continuous System",
       "url": "https://dcl-iitkgp.vlabs.ac.in/exp/discretization/",
       "extractedTitle": "Discretization of Continuous System",
-      "aim": "Electrical Engineering Digital Control Laboratory Discretization of Continuous System Aim of the experiment Discretization of continuous system (Notch Filter Transfer Function) uses Impulse Invariance method and Bilinear Transformation for different sampling times.",
+      "aim": "Electrical Engineering Digital Control Laboratory Discretization of Continuous System Impulse Invariance Method: Using the impulse invariance method, H ( z ) is directly generated from H ( s ) using a mapping that depends on the sampling period and the locations of the poles of H ( s ). Because the input is an impulse, the system transfer function H ( s ) is the same as the Laplace transform of the response y ( t ). The method starts by expressing the Laplace transfer function H ( s ) in partial form $$ H(s) = \\sum_{i=1}^{N}\\frac{A_i}{(s-p_i)} \\tag{1}$$ where N is the order of the system, poles are located at the points p i . Then the discret",
       "theory": "Electrical Engineering Digital Control Laboratory Discretization of Continuous System Impulse Invariance Method: Using the impulse invariance method, H ( z ) is directly generated from H ( s ) using a mapping that depends on the sampling period and the locations of the poles of H ( s ). Because the input is an impulse, the system transfer function H ( s ) is the same as the Laplace transform of the response y ( t ). The method starts by expressing the Laplace transfer function H ( s ) in partial form $$ H(s) = \\sum_{i=1}^{N}\\frac{A_i}{(s-p_i)} \\tag{1}$$ where N is the order of the system, poles are located at the points p i . Then the discrete system can be written as $$ H(z) = \\sum_{i=1}^{N}\\frac{T A_i}{(1-z^{-1} e^{Tp_i})} \\tag{2}$$ where T is the sampling period for the analog system. This formula applies when the poles p i are all distinct. In the case of a pole of order two, which pertains to the damping ratio ζ = 1 , $$ H(z) = \\sum_{i=1}^{N}\\frac{T z e^{Tp_i}}{(e^{Tp_i}-z)^2} \\tag{3}$$ Bilinear Transform Method: The bilinear transform is used in digital control theory and digital signal processing to transform continuous-time system representation to discrete-time and vice-versa. The bilinear transform is often used to convert a transfer function H a ( s ) of a linear time-invariant (LTI) in the continuous-time domain to a transfer function H d ( z ) of a linear shift-invariant in the discrete time domain. The bilinear transform is a first-order pade approximation of the natural logrithm function that is an exact mapping of the z -plane to the s -plane. When the Laplace transform is performed on a discrete-time signal, the result is precisely the z -transform of",
       "procedure": [
         "Click the appropriate button for the system type: 'First Order' or 'Second Order'.",
@@ -64,8 +54,8 @@
         "Click on 'Clear' button to get results for new transfer function."
       ],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/discretization/simulation/index.html",
-      "summary": "Electrical Engineering Digital Control Laboratory Discretization of Continuous System Aim of the experiment Discretization of continuous system (Notch Filter Transfer Function) uses Impulse Invariance method and Bilinear Transformation for different sampling times.",
-      "downloadedAt": "2026-12-12T07:56:42.889Z"
+      "summary": "Electrical Engineering Digital Control Laboratory Discretization of Continuous System Impulse Invariance Method: Using the impulse invariance method, H ( z ) is directly generated from H ( s ) using a mapping that depends on the sampling period and the locations of the poles of H ( s ). Because the input is an impulse, the system transfer function H ( s ) is the same as the Laplace transform of the response y ( t ). The method starts by expressing the Laplace transfer function H ( s ) in partial form $$ H(s) = \\sum_{i=1}^{N}\\frac{A_i}{(s-p_i)} \\tag{1}$$ where N is the order of the system, poles are located at the points p i . Then the discret",
+      "downloadedAt": "2026-12-12T16:15:07.308Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__4",
@@ -90,14 +80,14 @@
       ],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/frequency-responses/simulation/index.html",
       "summary": "Electrical Engineering Digital Control Laboratory Compare the Frequency Responses using Different Methods and Sampling Times Aim of the experiment Compare the frequency responses of the Impulse Invariant and Bilinear Transformation methods at different sampling times, and compare the frequency responses of the two methods with each other.",
-      "downloadedAt": "2026-12-12T07:56:43.645Z"
+      "downloadedAt": "2026-12-12T16:15:04.013Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__5",
       "name": "Determine the Pulse Transfer Function and State Space Model of the DC Motor",
       "url": "https://dcl-iitkgp.vlabs.ac.in/exp/pulse-dc-motor/",
       "extractedTitle": "Determine the Pulse Transfer Function and State Space Model of the DC Motor",
-      "aim": "Electrical Engineering Digital Control Laboratory Determine the Pulse Transfer Function and State Space Model of the DC Motor Aim of the experiment Determine the Pulse Transfer Function and State Space Model of the DC Motor. I) Simulate the state space model for DC motor dynamically and observe the effect of i) Change in armature voltage and observe effect of motor speed and current ii) Change in torque (positive and negative) and observe effect on speed and current.",
+      "aim": "Electrical Engineering Digital Control Laboratory Determine the Pulse Transfer Function and State Space Model of the DC Motor Fig.1. DC Motor Model The DC motor dynamics: The DC motor dynamics are represented by the following equations: Mechanical equation: $$ J\\dot{\\omega}(t)+K_f \\ {\\omega}(t) = K_m \\ i(t) \\tag{1}$$ J is the motor inertia, K f is the damping coefficient, K m is the motor constant, ω(t) is the angular speed of the motor, i(t) is the armature current, E b (t) is the back electromotive force, given by E b (t) = K b ω(t) , and K b is the back EMF constant. Electrical equation: $$ L \\dot{i}(t)+R {i}(t) + E_b (t)= V(t) \\tag{2}$$ L",
       "theory": "Electrical Engineering Digital Control Laboratory Determine the Pulse Transfer Function and State Space Model of the DC Motor Fig.1. DC Motor Model The DC motor dynamics: The DC motor dynamics are represented by the following equations: Mechanical equation: $$ J\\dot{\\omega}(t)+K_f \\ {\\omega}(t) = K_m \\ i(t) \\tag{1}$$ J is the motor inertia, K f is the damping coefficient, K m is the motor constant, ω(t) is the angular speed of the motor, i(t) is the armature current, E b (t) is the back electromotive force, given by E b (t) = K b ω(t) , and K b is the back EMF constant. Electrical equation: $$ L \\dot{i}(t)+R {i}(t) + E_b (t)= V(t) \\tag{2}$$ L is the inductance, R is the resistance, i(t) is the armature current, V(t) is the armature voltage (input). Transfer Function: $$ G(s) = \\frac{\\omega(s)}{V(s)} = \\frac{K_m}{JL s^2 + (JR + LK_f) s + (RK_f + K_mK_b)} \\tag{3}$$ Pulse Transfer Function: The bilinear transform is used to transform continuous-time system representation to discrete-time. $$ s = \\frac{1}{T} ln(z) $$ $$ \\approx \\frac{2}{T} \\frac{z -1}{z+1} $$ $$ \\approx \\frac{2}{T} \\frac{1- z^{-1}}{1+z^{-1}}\\tag{4} $$ where T s is the sampling period. $$ G(z) = \\frac{\\omega(z)}{V(z)} = \\frac{(z^2+2z+1)K_m}{z^2[\\frac{4JL}{{T_{s}}^2}+\\frac{2(LK_f+RJ)}{T_{s}}+(RK_f+K_mK_b)]+z[2(RK_f+K_mK_b)-\\frac{8JL}{{T_{s}}^2}]+[\\frac{4JL}{{T_{s}}^2}-\\frac{2(LK_f+RJ)}{T_{s}}+(RK_f+K_mK_b)]} \\tag{5}$$ $$ G(z) = \\frac{\\omega(z)}{V(z)} = \\frac{(K_m+2K_mz^{-1}+K_m z^{-2})}{[\\frac{4JL}{{T_{s}}^2}+\\frac{2(LK_f+RJ)}{T_{s}}+(RK_f+K_mK_b)]+z^{-1}[2(RK_f+K_mK_b)-\\frac{8JL}{{T_{s}}^2}]+z^{-2}[\\frac{4JL}{{T_{s}}^2}-\\frac{2(LK_f+RJ)}{T_{s}}+(RK_f+K_mK_b)]} \\tag{6}$$ State Space Model of the DC motor:",
       "procedure": [
         "Enter the values of the DC motor parameter.",
@@ -112,8 +102,8 @@
         "Click on 'Clear' button to enter the new parameter values of the system."
       ],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/pulse-dc-motor/simulation/index.html",
-      "summary": "Electrical Engineering Digital Control Laboratory Determine the Pulse Transfer Function and State Space Model of the DC Motor Aim of the experiment Determine the Pulse Transfer Function and State Space Model of the DC Motor. I) Simulate the state space model for DC motor dynamically and observe the effect of i) Change in armature voltage and observe effect of motor speed and current ii) Change in torque (positive and negative) and observe effect on speed and current.",
-      "downloadedAt": "2026-12-12T07:56:42.926Z"
+      "summary": "Electrical Engineering Digital Control Laboratory Determine the Pulse Transfer Function and State Space Model of the DC Motor Fig.1. DC Motor Model The DC motor dynamics: The DC motor dynamics are represented by the following equations: Mechanical equation: $$ J\\dot{\\omega}(t)+K_f \\ {\\omega}(t) = K_m \\ i(t) \\tag{1}$$ J is the motor inertia, K f is the damping coefficient, K m is the motor constant, ω(t) is the angular speed of the motor, i(t) is the armature current, E b (t) is the back electromotive force, given by E b (t) = K b ω(t) , and K b is the back EMF constant. Electrical equation: $$ L \\dot{i}(t)+R {i}(t) + E_b (t)= V(t) \\tag{2}$$ L",
+      "downloadedAt": "2026-12-12T16:15:06.591Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__6",
@@ -122,19 +112,10 @@
       "extractedTitle": "Controllability and Observability of Inverted Pendulum on Cart",
       "aim": "Electrical Engineering Digital Control Laboratory Controllability and Observability of Inverted Pendulum on Cart Aim of the experiment Study Controllability, Observability of a given system (Inverted Pendulum on Cart) analytically and verify using simulation.",
       "theory": "Electrical Engineering Digital Control Laboratory Controllability and Observability of Inverted Pendulum on Cart Linear time invariant system may be represented in state space form by the following equations: State equation: $$ \\dot{x}(t)=A x(t)+B u(t) \\tag{1a} $$ Output equation: $$ y(t)= C x(t) + D u(t) \\tag{1b} $$ Controllability: The system described by equation (1a) is said to be state controllable at time t = t 0 if it is possible to construct an unconstrained control signal that will transfer an initial state x ( t 0 ) to any final state x ( t f ) in a finite time interval t 0 ≤ t ≤ t f . If every state is controllable, then the system is said to be completely state controllable. Controllability Test: The system given by equation (1a) is completely state controllable if and only if the vectors B, AB, A 2 B,...,A n-1 B are linearly independent or the matrix $$ Q_c = [B,AB,A^2B,...A^{n-1}B]$$ has full row rank n. Q c is commonly called the controllability matrix. Observability: A system is said to be completely observable if every state x ( t 0 ) can be determined from the observation of the output y ( t ) over a finite time interval t 0 ≤ t ≤ t f . The system is, therefore, completely observable if every transistion of the state eventually affects every element of the output vector. Observability Test: The system is completely observable if and only if the matrix $$ Q_o = [C, CA, CA^2,...,CA^{n-1}]^T$$ is of rank n or has n linearly independent column vectors. Q o is commonly called the Observability matrix. State Space Model of Inverted Pendulumn on cart: The system consists of an inverted pendulum mounted to a motorized cart. Its popularity derives in part from",
-      "procedure": [
-        "Enter the values of the Inverted Pendulum on cart quantities. Note: Default values are already given.",
-        "Click on 'State Space Model' button to get the state space form of the system.",
-        "Clicking on 'Test' dropdown-menu for type of test.",
-        "Click on the desired option to get the required type of test.",
-        "Click on the 'Run' button to run the selected test.",
-        "Click on the 'Rank' or 'Determinant' or \"Inference' buttons to get the the Controllability test.",
-        "Click on the 'Rank' or 'Determinant' or \"Inference' buttons to get the the Observability test.",
-        "Click on 'Clear' button to enter the new values of quantities."
-      ],
-      "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/controllability-observability/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Electrical Engineering Digital Control Laboratory Controllability and Observability of Inverted Pendulum on Cart Aim of the experiment Study Controllability, Observability of a given system (Inverted Pendulum on Cart) analytically and verify using simulation.",
-      "downloadedAt": "2026-12-12T07:56:43.131Z"
+      "downloadedAt": "2026-12-12T16:15:06.138Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__7",
@@ -158,7 +139,7 @@
       ],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/pole-placement-precompensator/simulation/index.html",
       "summary": "Electrical Engineering Digital Control Laboratory Control Design via Pole Placement for an Inverted Pendulum on a Cart with Pre-Compensator Design Aim of the experiment Design a controller via pole placement for an inverted pendulum on a cart with Pre-compensator design.",
-      "downloadedAt": "2026-12-12T07:56:43.400Z"
+      "downloadedAt": "2026-12-12T16:15:03.963Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__8",
@@ -181,9 +162,9 @@
         "Enter the required values and click on the 'State Estimation Response' button to generate the response plot.",
         "Note for Observer: Enter the initial position value between -10 m to +10 m (as per the practical experiment point of view). Click on the \"State Estimation Response\" button."
       ],
-      "simulationUrl": "",
+      "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/state-observer/simulation/index.html",
       "summary": "Electrical Engineering Digital Control Laboratory State Observer and Controller Design for an Inverted Pendulum on a Cart Aim of the experiment State Observer Design and Pole Placement based Controller Design for an Inverted Pendulum on a Cart.",
-      "downloadedAt": "2026-12-12T07:56:45.026Z"
+      "downloadedAt": "2026-12-12T16:15:04.104Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__9",
@@ -206,7 +187,7 @@
       ],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/digital-control/simulation/index.html",
       "summary": "Electrical Engineering Digital Control Laboratory Design of Digital Control Systems with Deadbeat Response and Other Controllers Aim of the experiment Design of digital control systems with deadbeat response and other controllers.",
-      "downloadedAt": "2026-12-12T07:56:42.921Z"
+      "downloadedAt": "2026-12-12T16:15:03.862Z"
     },
     {
       "id": "ee-digital-control-virtual-laboratory-new__10",
@@ -230,7 +211,7 @@
       ],
       "simulationUrl": "https://dcl-iitkgp.vlabs.ac.in/exp/discrete-pid/simulation/index.html",
       "summary": "Electrical Engineering Digital Control Laboratory Design of a Discrete PID Controller for a DC Motor Aim of the experiment Design of a discrete PID controller using State Space model for a DC motor.",
-      "downloadedAt": "2026-12-12T07:56:43.501Z"
+      "downloadedAt": "2026-12-12T16:15:04.721Z"
     }
   ]
 }

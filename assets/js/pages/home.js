@@ -14,24 +14,6 @@
     const simCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
 
-    const elDiscs = document.getElementById('kpiDiscs');
-    const elLabs = document.getElementById('kpiLabs');
-    const elSims = document.getElementById('kpiSims');
-    const elCompleted = document.getElementById('kpiCompleted');
-
-    if (elDiscs) elDiscs.textContent = String(stats.disciplineCount);
-    if (elLabs) elLabs.textContent = `${stats.labCount} / ${stats.experimentCount.toLocaleString()}`;
-    if (elSims) elSims.textContent = `${simCount} + ${repoCount} Repos`;
-    if (elCompleted) elCompleted.textContent = `${ZCOER.storage.getCompletedCount()} / ${simCount}`;
-
-    const heroZprnNote = document.getElementById('heroZprnNote');
-    const heroZprnCta = document.getElementById('heroZprnCta');
-    if (heroZprnNote && heroZprnCta) {
-      heroZprnNote.textContent = `Open to all · ${repoCount} Cloned Repos + Offline Mirror ready on PC.`;
-      heroZprnCta.textContent = 'Repos & Mirror';
-      heroZprnCta.href = 'zeal.html';
-    }
-
     const iconMap = {
       featIcon1: ['laptop', 19],
       featIcon2: ['activity', 19],
@@ -119,12 +101,12 @@
               </a>
               <div style="min-width:0;">
                 <h3 style="font-size:15px; font-weight:700; line-height:1.25;">Full Consortium Matrix</h3>
-                <div style="font-size:12px; color:var(--muted); margin-top:2px;">All ${stats.disciplineCount} Disciplines · Offline Cached</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;">All ${stats.disciplineCount} Disciplines · National Catalog</div>
               </div>
             </div>
             <span class="badge badge-success tnum" style="flex-shrink:0;">${stats.labCount} &middot; ${stats.experimentCount.toLocaleString()}</span>
           </div>
-          <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">Search across all ${stats.experimentCount.toLocaleString()} experiments, ${simCount} HiDPI interactive benches &amp; ${repoCount} cloned MoE repositories.</p>
+          <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">Search across all ${stats.experimentCount.toLocaleString()} experiments, ${simCount} HiDPI interactive benches &amp; ${repoCount} MoE institute simulators.</p>
           <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
             <a href="labs.html" class="btn btn-primary btn-sm">Open Experiments Table</a>
             <a href="labs.html?source=local-repo" class="btn btn-secondary btn-sm">${repoCount} MoE Repos</a>

@@ -174,25 +174,12 @@
       "name": "Advanced Smart Contract Writing",
       "url": "https://bc-amrt.vlabs.ac.in/exp/advanced-smart-contract-writing/",
       "extractedTitle": "Advanced Smart Contract Writing",
-      "aim": "Computer Science and Engineering Blockchain Lab Advanced Smart Contract Writing The aim of this experiment is to understand the fundamental programming constructs of Solidity smart contracts. This includes learning the syntax of Solidity, exploring Mapping, Array, and Struct , gaining initial exposure to transactions and gas fees, and applying these concepts by coding simple applications such as Car Rental, Land Buy/Sell, and KYC Verification for hands-on experience.",
-      "theory": "Computer Science and Engineering Blockchain Lab Advanced Smart Contract Writing Solidity is a high-level, contract-oriented programming language specifically designed for writing smart contracts on the Ethereum blockchain. It enables developers to define logic, rules, and data structures for decentralized applications (dApps). Its syntax is similar to JavaScript, making it accessible for developers with basic programming experience. A smart contract is a self-executing program stored on the blockchain. Once deployed, it automatically executes predefined rules, enabling operations such as transactions, record-keeping, and data validation without intermediaries. In advanced smart contract development, data management is essential, and Solidity provides mappings, arrays, and structs to store and manipulate structured information effectively. Hands-On Focus of This Experiment: Students will implement key–value data storage where values can be efficiently retrieved using unique keys (e.g., mapping student IDs to details). Students will declare and manipulate both fixed-size and dynamic arrays to store sequential data (e.g., maintaining a list of registered users). Learn to group multiple related variables into a single data type, allowing for complex data representation (e.g., storing student name, age, and grade in one struct). Integration of Data Structures: Students will combine mappings, arrays, and structs in practical contracts to handle real-world requirements. Practical Applications: Student Records Management – add, update, and retrieve student information. Voting System – maintain voter details and track votes securely. Asset Tracking – register and transfer",
-      "procedure": [
-        "Click the Files button in the left sidebar.",
-        "Under the Contracts section, select Struct.sol .",
-        "The Advanced Smart Contract Development welcome screen is displayed, confirming the tutorial is loaded.",
-        "After selecting Struct.sol , the Struct – Logic page opens.",
-        "Observe the interactive flowchart that visually represents the conditional execution flow: You can drag the canvas to move the flowchart.",
-        "Scroll to zoom in or out for better visibility.",
-        "Click Proceed to Exercise after understanding the execution flow.",
-        "The Struct – Exercise panel appears on the right side of the screen.",
-        "Question 1 asks you to define a struct named Student.",
-        "Enter the required struct keyword to complete the struct definition as shown.",
-        "Click the Next button to proceed to the next exercise.",
-        "Question 2 asks you to declare an array of type Student ."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://bc-amrt.vlabs.ac.in/exp/advanced-smart-contract-writing/simulation/index.html",
-      "summary": "Computer Science and Engineering Blockchain Lab Advanced Smart Contract Writing The aim of this experiment is to understand the fundamental programming constructs of Solidity smart contracts. This includes learning the syntax of Solidity, exploring Mapping, Array, and Struct , gaining initial exposure to transactions and gas fees, and applying these concepts by coding simple applications such as Car Rental, Land Buy/Sell, and KYC Verification for hands-on experience.",
-      "downloadedAt": "2026-12-12T07:56:35.981Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:14:42.158Z"
     },
     {
       "id": "cse-blockchain-virtual-lab-new__9",

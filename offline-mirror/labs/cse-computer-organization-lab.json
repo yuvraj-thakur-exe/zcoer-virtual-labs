@@ -7,5 +7,5 @@
   "labUrl": "https://cse11-iiith.vlabs.ac.in",
   "introduction": "Computer science is all about providing abstractions and their efficient implementation. An abstraction provides a logical view of a certain service or a resource by giving a well-defined black-box model, its associated properties and hides the internal details of the black-box. For example, the design and implementation of a processor are abstracted away through the Instruction Set Architecture (ISA) of the processor. Further high-level programming languages like C, C++ abstract away the ISA of a processor by allowing the programmers to express their intent using language constructs like for-loops, while-loops, etc. Wherever we use abstractions we have to rely on someone for efficient realization of those abstractions. In the case of ISA of a processor, we rely on the processor designer, and in the case of high-level programming languages, we rely on a compiler. In this lab, the first two experiments deal with the two primitive data ab",
   "objective": "To determine the various courses of computer organization.",
-  "downloadedAt": "2026-12-12T07:56:09.453Z"
+  "downloadedAt": "2026-12-12T16:13:13.371Z"
 }

@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/isolation-visualization-t-b-cells/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Isolation and Microscopic Visualization of T cells and B cells To isolate B-cells and T-cells from blood sample. Microscopic Visualization of B-cells and T-cells.",
-      "downloadedAt": "2026-12-12T07:57:18.606Z"
+      "downloadedAt": "2026-12-12T16:16:29.656Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__2",
@@ -45,7 +45,7 @@
       ],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/flow-cytometry-immune-cells/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Flow Cytometry of the Immune Cells Understanding the definition of Flow Cytometry. Why flow Cytometry is important? Conducting Flow Cytometry of immune cells. There will be 2 tests for practice to get a good hold of the topic. One followed by the Theory and other followed by the Procedure of the experiment.",
-      "downloadedAt": "2026-12-12T07:57:18.332Z"
+      "downloadedAt": "2026-12-12T16:16:29.708Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__3",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/western-blot-cell-lysate-antibody/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Western Blot Analysis of the Cell Lysate using Antibody To detect and quantify specific proteins within cell lysate using Western Blot technique",
-      "downloadedAt": "2026-12-12T07:57:18.586Z"
+      "downloadedAt": "2026-12-12T16:16:29.735Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__4",
@@ -95,7 +95,7 @@
       ],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/2d-gel-electrophoresis-egg-proteins/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab 2D Gel Electrophoresis of the Egg Proteins 2-D gel electrophoresis (2DE) is a powerful tool in proteomics that combines two techniques namely Isoelectric focussing (IEF) and Sodium dodecyl sulphate-polyacrylamide gel electrophoresis (SDS-PAGE) to separate and analyze a mixture of complex proteins extracted from biological samples. Proteins are first separated in first dimension with IEF according to their pI values and then separated in second dimension with SDS-PAGE according to their molecular weight. Proteins with comparable molecular weights but different pI values o",
-      "downloadedAt": "2026-12-12T07:57:18.883Z"
+      "downloadedAt": "2026-12-12T16:16:29.707Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__5",
@@ -104,23 +104,10 @@
       "extractedTitle": "Immunoprecipitation of protein from Cell Lysate using Antibody",
       "aim": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Immunoprecipitation of protein from Cell Lysate using Antibody To isolate and purify a protein from cell lysate using immunoprecipitation with a targeted antibody.",
       "theory": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Immunoprecipitation of protein from Cell Lysate using Antibody Immunoprecipitation (IP) is a process that separates the target antigen from a mixture by using a specific antibody that binds to the target antigen, in this case, a protein. IP is based on the small-scale affinity purification of antigens by immobilising a specific antibody on a solid substrate, such as magnetic particles or agarose resin. Co-immunoprecipitation, chromatin immunoprecipitation, RNA immunoprecipitation, tandem immunoprecipitation, and individual nucleotide resolution crosslinking immunoprecipitation are some of the several types of immunoprecipitation, each of which is intended for a particular use. This technique uses the specificity of antigen-antibody interactions to investigate the roles, relationships, and alterations of proteins in biological materials. There are a variety of applications of immunoprecipitation, viz. protein-protein interactions, protein-DNA interactions, post-translational modifications, purification of proteins, detection of antigens in complex samples, etc. Affinity beads are crucial in immunoprecipitation because they attach to specific antibodies that bind to the target protein to create the antigen-antibody complex. The target protein's antigen may drag the entire target protein after an antigen-antibody combination has formed. After binding the antigen, antibody, and support, the beads are thoroughly cleaned. Using the proper elution buffer, the antigen is removed from the support, alternatively, antibodies and materials (such as cell lysate) can be incorporated after adding affinity beads to",
-      "procedure": [
-        "Lysis Buffer-Tris, NaCl, EDTA, Glycerol (Maintained at pH-7.4)",
-        "Saline Solution- NaCl",
-        "SDS PAGE Sample Buffer-Contains Tris HCl, DTT, SDS, Glycerol, Bromophenol blue. It is usually diluted 2X",
-        "Elution Buffer-IgG Elution Buffer or Glycine HCL.",
-        "Protease inhibitors",
-        "X microliter of Sepharose Beads Mixture is added to Cell Lysate. All the steps have to be done on ice till now.",
-        "The mixture of Lysate and Beads is kept in a Rotary Agitator for 4 hours in 4 degrees.",
-        "After the Incubation Time is over, the mixture is centrifuged, and the precipitate is washed with Lysis Buffer for three times.",
-        "Wash the mixture with 100 microliters of Saline Solution",
-        "Finally, X microliter of Loading Buffer is added, and the mixture is boiled at 100 degrees for 5 minutes to separate the beads and protein. Further, the centrifuged supernatant is stored.",
-        "The isolated proteins can undergo a western blot for further analysis.",
-        "Carefully remove the culture medium from confluent cells."
-      ],
+      "procedure": [],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/immunoprecipitation-protein-cell-lysate/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Immunoprecipitation of protein from Cell Lysate using Antibody To isolate and purify a protein from cell lysate using immunoprecipitation with a targeted antibody.",
-      "downloadedAt": "2026-12-12T07:57:18.129Z"
+      "downloadedAt": "2026-12-12T16:16:30.612Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__6",
@@ -145,7 +132,7 @@
       ],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/elisa-protein-antibody/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Enzyme-linked immunosorbent assay (ELISA) using protein and antibody Studying the Enzyme-linked immunosorbent assay (ELISA) using protein and antibody.",
-      "downloadedAt": "2026-12-12T07:57:18.185Z"
+      "downloadedAt": "2026-12-12T16:16:29.902Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__7",
@@ -168,9 +155,9 @@
         "Day 12: The toes get formed fully.",
         "Day 13: Scales and claws start to appear"
       ],
-      "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/stages-chick-embryo/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Study of different stages of Chick Embryo Study of different stages of Chick Embryo",
-      "downloadedAt": "2026-12-12T07:57:18.208Z"
+      "downloadedAt": "2026-12-12T16:16:30.826Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__8",
@@ -194,7 +181,7 @@
       ],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/effect-environment-growth/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Effect of physical and chemical environment on growth Studying the effect of temperature and pH on the growth of bacteria (E. coli)",
-      "downloadedAt": "2026-12-12T07:57:18.255Z"
+      "downloadedAt": "2026-12-12T16:16:29.878Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__9",
@@ -217,9 +204,9 @@
         "Identify the point along the strip where bacterial growth is inhibited this represents the MIC.",
         "Prepare an agar plate and evenly spread the bacterial culture using a sterile swab."
       ],
-      "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/mic-antibiotic/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Determination of minimal inhibitory concentration (MIC) of an antibiotic To understand the term MIC - minimal inhibitory concentration of an antibiotic To determine MIC experimentally",
-      "downloadedAt": "2026-12-12T07:57:18.277Z"
+      "downloadedAt": "2026-12-12T16:16:30.842Z"
     },
     {
       "id": "bio-techniques-in-immunology-and-microbiology-lab-new__10",
@@ -244,7 +231,7 @@
       ],
       "simulationUrl": "https://im-iitg.vlabs.ac.in/exp/cloning-expression-gfp-sequence/simulation/index.html",
       "summary": "Biotechnology and Biomedical Engineering Immunology and Microbiology Lab Cloning and expression of GFP sequence/gene in the expression vector Studying the cloning and expression of GFP gene in the expression vector",
-      "downloadedAt": "2026-12-12T07:57:18.330Z"
+      "downloadedAt": "2026-12-12T16:16:30.507Z"
     }
   ]
 }

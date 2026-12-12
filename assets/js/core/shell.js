@@ -22,7 +22,6 @@
     } catch (e) {}
     const isFile = global.location && global.location.protocol === 'file:';
     const reportsHref = isFile ? 'login.html' : '/reports';
-    const reposHref = isFile ? 'zeal.html' : '/repos';
     return `<a href="${reportsHref}" class="pill-btn" aria-label="Open Portfolio and Lab Reports" title="Open Progress, Profile & Lab Attendance Log">
       ${ZCOER.icon('fileText', 15)}
       <span>${profileName ? escapeHtml(profileName.split(/\s+/)[0]) : 'Reports'}</span>
@@ -37,8 +36,7 @@
     const links = [
       { id: 'home', href: isFile ? 'index.html' : '/', label: 'Portal', icon: 'compass' },
       { id: 'labs', href: isFile ? 'labs.html' : '/labs', label: 'Directory', icon: 'layers' },
-      { id: 'lab', href: isFile ? 'lab.html' : '/lab', label: 'Workbench', icon: 'flask' },
-      { id: 'zeal', href: isFile ? 'zeal.html' : '/repos', label: 'Repos & Mirror', icon: 'code' }
+      { id: 'lab', href: isFile ? 'lab.html' : '/lab', label: 'Workbench', icon: 'flask' }
     ];
 
     headerEl.className = 'site-header';
@@ -130,8 +128,7 @@
               <li><a href="index.html">Institute Portal</a></li>
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
               <li><a href="labs.html?source=native">17 Interactive Simulators</a></li>
-              <li><a href="labs.html?source=local-repo">17 Cloned MoE Repos</a></li>
-              <li><a href="zeal.html">Offline Mirror &amp; Repos Hub</a></li>
+              <li><a href="labs.html?source=local-repo">17 MoE Institute Labs</a></li>
               <li><a href="login.html">Progress, Reports &amp; Presenty</a></li>
             </ul>
           </div>
@@ -156,7 +153,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>ZCOER Virtual Labs &mdash; Local PC Offline Engine (${stats.experimentCount.toLocaleString()} Experiments across ${stats.disciplineCount} Disciplines)</span>
+          <span>ZCOER Virtual Labs &mdash; Open Engineering Laboratories (${stats.experimentCount.toLocaleString()} Experiments across ${stats.disciplineCount} Disciplines)</span>
           <span>Aligned with MoE Virtual Labs Phase-3</span>
         </div>
       </div>
@@ -202,10 +199,6 @@
         .filter((u) => !q || u.title.toLowerCase().includes(q) || u.repo.toLowerCase().includes(q) || u.institute.toLowerCase().includes(q))
         .slice(0, 3);
 
-      const platformMatches = q
-        ? platform.filter((p) => p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)).slice(0, 2)
-        : [];
-
       const vlabMatches = [];
       const vlabLabMatches = [];
       if (q) {
@@ -246,12 +239,7 @@
       upstreamMatches.forEach((u) => {
         rows.push(`<a class="cmd-item" href="lab.html?repo=${encodeURIComponent(u.repo)}">
           <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(u.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(u.institute)} &middot; ${escapeHtml(u.repo)}</div></div>
-          <span class="badge badge-accent">Local MoE Repo</span></a>`);
-      });
-      platformMatches.forEach((p) => {
-        rows.push(`<a class="cmd-item" href="zeal.html?tab=platform">
-          <div><div style="font-size:13.5px; font-weight:600;" class="mono">${escapeHtml(p.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(p.role)} &middot; repos/platform</div></div>
-          <span class="badge">Platform Repo</span></a>`);
+          <span class="badge badge-accent">MoE Sim</span></a>`);
       });
 
       resultsBox.innerHTML = rows.length

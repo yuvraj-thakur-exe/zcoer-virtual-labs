@@ -25,7 +25,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/izod-impact-test/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Izod Impact Test To find the impact resistance of mild steel and cast iron.",
-      "downloadedAt": "2026-12-12T07:57:03.210Z"
+      "downloadedAt": "2026-12-12T16:15:37.700Z"
     },
     {
       "id": "civil-strength-of-materials-lab__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/charpy-impact-test/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Charpy Impact Test To find the impact resistance of mild steel.",
-      "downloadedAt": "2026-12-12T07:57:04.689Z"
+      "downloadedAt": "2026-12-12T16:15:37.390Z"
     },
     {
       "id": "civil-strength-of-materials-lab__3",
@@ -68,7 +68,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-rod/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Rod To determine experimentally, the ultimate shear strength in double shear of mild steel rod.",
-      "downloadedAt": "2026-12-12T07:57:03.236Z"
+      "downloadedAt": "2026-12-12T16:15:37.450Z"
     },
     {
       "id": "civil-strength-of-materials-lab__4",
@@ -89,7 +89,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-timber/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Direct Shear Test on Timber Specimen To determine experimentally, the ultimate shear strength of timber.",
-      "downloadedAt": "2026-12-12T07:57:03.278Z"
+      "downloadedAt": "2026-12-12T16:15:38.887Z"
     },
     {
       "id": "civil-strength-of-materials-lab__5",
@@ -110,7 +110,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/direct-shear-test-steel-plate/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Direct Shear Test on Mild Steel Plate To determine experimentally, the ultimate shear strength in double shear of mild steel plate.",
-      "downloadedAt": "2026-12-12T07:57:03.223Z"
+      "downloadedAt": "2026-12-12T16:15:37.672Z"
     },
     {
       "id": "civil-strength-of-materials-lab__6",
@@ -135,7 +135,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/brinell-hardness-test/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Brinell Hardness Test To determine the indentation hardness of, Mild steel specimen Cast iron specimen Brass specimen Aluminum specimen",
-      "downloadedAt": "2026-12-12T07:57:03.008Z"
+      "downloadedAt": "2026-12-12T16:15:38.804Z"
     },
     {
       "id": "civil-strength-of-materials-lab__7",
@@ -160,7 +160,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/bending-test-mild-steel/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Bending Test on Mild Steel To study the behaviour of mild steel rod subjected to gradual increasing equal loads at 1/3rd span and to determine its mechanical properties.",
-      "downloadedAt": "2026-12-12T07:57:03.524Z"
+      "downloadedAt": "2026-12-12T16:15:37.099Z"
     },
     {
       "id": "civil-strength-of-materials-lab__8",
@@ -169,19 +169,10 @@
       "extractedTitle": "Rockwell Hardness Test",
       "aim": "Civil Engineering Strength of Materials Lab Rockwell Hardness Test To find the Rockwell hardness number of mild steel, cast iron, brass, aluminium and spring steel etc.",
       "theory": "Civil Engineering Strength of Materials Lab Rockwell Hardness Test Hardness represents the resistance of material surface to abrasion, scratching and cutting, hardness after gives clear indication of strength. In all hardness tests, a define force is mechanically applied on the piece, varies in size and shape for different tests. Common indenters are made of hardened steel or diamond. Rockwell hardness tester presents direct reading of hardness number on a dial provided with the machine. Principally this testing is similar to brinell hardness testing. It differs only in diameter and material of the indenter and the applied force. Although there are many scales having different combinations of load and size of indenter but commonly 'C' scale is used and hardness is presented as HRC. Here the indenter has a diamond cone at the tip and applied force is of 150 kgf. Soft materials are often tested in 'B' scale with a 1.6mm dia. Steel indenter at 60kgf. Types of Rockwell Test : Rockwell Test : In this minor load of 10kgf and major loads of 60, 100, 150kgf is applied. Superficial Rockwell Test : In this minor load of 3kgf and major loads of 15, 30, 45kgf is applied. Specification of Hardness Testing M/C and Indenters : Rockwell hardness testing machine essentially consist of a supporting table for placing the specimen, a hand wheel to raise or lower the supporting table, a Rockwell ball indenter which is a hardened steel ball 1/6'' in diameter, a Rockwell cone indenter which is a diamond cone of 120°. Apex angle: load stages adjustable by means of push button switches, a light signal to indicate the application of minor load of 10kg, a clamping sleeve to hold the specimen",
-      "procedure": [
-        "Click on the Rockwell Hardness Test file, a window will open as shown.",
-        "Click on the next step to continue.",
-        "Select the specimen and also the indenter to be used.",
-        "Move mouse pointer over the hand wheel to apply 10Kg minor load on the specimen.",
-        "The major load is set by rotating the knob, hand lever is pulled to load position.",
-        "Again click on hand lever to stop the loading process,then note down the reading.",
-        "The results of the first trial.",
-        "All the above steps are repeated for the second trial and the average Rockwell hardness number for the selected specimen is obtained."
-      ],
+      "procedure": [],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/rockwell-hardness-test/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Rockwell Hardness Test To find the Rockwell hardness number of mild steel, cast iron, brass, aluminium and spring steel etc.",
-      "downloadedAt": "2026-12-12T07:57:02.994Z"
+      "downloadedAt": "2026-12-12T16:15:38.973Z"
     },
     {
       "id": "civil-strength-of-materials-lab__9",
@@ -203,7 +194,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/vickers-hardness-test/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Vickers Hardness Test To determine the indentation hardness of mild steel, brass, aluminium etc. using Vickers hardness testing machine.",
-      "downloadedAt": "2026-12-12T07:57:03.054Z"
+      "downloadedAt": "2026-12-12T16:15:37.164Z"
     },
     {
       "id": "civil-strength-of-materials-lab__10",
@@ -226,9 +217,9 @@
         "Click on Join the pieces of the specimen to join it to measure the change in diameter.",
         "Join the two specimen to measure the change in specimen length."
       ],
-      "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-mild-steel/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Civil Engineering Strength of Materials Lab Tensile Test on Mild Steel To study the mechanical properties of Mild Steel specimen under tension load.",
-      "downloadedAt": "2026-12-12T07:57:03.034Z"
+      "downloadedAt": "2026-12-12T16:15:39.246Z"
     },
     {
       "id": "civil-strength-of-materials-lab__11",
@@ -252,7 +243,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/tensile-test-cast-iron/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Tensile Test on Cast Iron To study the mechanical properties of cast iron specimen under tension load.",
-      "downloadedAt": "2026-12-12T07:57:03.040Z"
+      "downloadedAt": "2026-12-12T16:15:37.678Z"
     },
     {
       "id": "civil-strength-of-materials-lab__12",
@@ -275,7 +266,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/compression-test-mild-steel/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Compression Test on Mild Steel To study the mechanical properties of Mild Steel specimen under compression.",
-      "downloadedAt": "2026-12-12T07:57:03.812Z"
+      "downloadedAt": "2026-12-12T16:15:37.473Z"
     },
     {
       "id": "civil-strength-of-materials-lab__13",
@@ -297,7 +288,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/compression-test-cast-iron/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Compression Test on Cast Iron To study the mechanical properties of cast iron specimen under compression.",
-      "downloadedAt": "2026-12-12T07:57:03.041Z"
+      "downloadedAt": "2026-12-12T16:15:37.094Z"
     },
     {
       "id": "civil-strength-of-materials-lab__14",
@@ -321,7 +312,7 @@
       ],
       "simulationUrl": "https://sm-nitk.vlabs.ac.in/exp/torsion-test-mild-steel/simulation/index.html",
       "summary": "Civil Engineering Strength of Materials Lab Torsion Test on Mild Steel To study the mechanical properties of mild steel under torsion.",
-      "downloadedAt": "2026-12-12T07:57:03.847Z"
+      "downloadedAt": "2026-12-12T16:15:37.207Z"
     }
   ]
 }

@@ -10,23 +10,10 @@
       "extractedTitle": "Crankshaft-Applications",
       "aim": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Crankshaft-Applications To study the construction and working of a crankshaft and understand its forming and manufacturing process.",
       "theory": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Crankshaft-Applications Crankshaft Forming: The crankshaft is a part of an engine which translates reciprocating linear piston motion into rotation. It convert the reciprocating motion into rotation by crankpins, additional bearing surfaces whose axis is offset from that of the crank, to which the big ends of the connecting rods from each cylinder attach. It is also known as crank. Crankshaft is generally connected to a flywheel to reduce the pulsation characteristic of the four-stroke cycle and also act as a torsional or vibrational damper at the opposite end. Figure: CrankShaft DESCRIPTION: The crankshaft is designed to convert the up and down motion of the pistons into horizontal rotation. The shaft is one solid piece made from cast iron or forged steel. Steel is usually used in high loading situations, such as diesel or turbocharged engines. Oil passages are either cast or drilled into the crankshaft to distribute lubricant to the main and rod journals. The basic parts of the crankshaft as shown in above figure are: SHAFT: Shaft is a mechanical component for transmitting torque and rotation, and usually used to connect other components of a drive train that cannot be connected directly because of distance or the need to allow for relative movement between them. Here one side of the shaft is connected to the flywheel and the other end is connected to the clutch plate and gear box assembly. CRANKPIN: In a reciprocating engine, the crank pins are the journals of the off-centre bearings of the crankshaft. The bigger end of the connecting rod is connected to the crankpin, so as to convert",
-      "procedure": [
-        "Study the crankshaft diagram and identify its main parts such as crank pins, main journals, crank webs, and counterweights.",
-        "Select a suitable steel billet of required size and composition for crankshaft manufacturing.",
-        "Heat the billet uniformly in a furnace to the required forging temperature (hot forging range).",
-        "Place the heated billet in the lower forging die of the crankshaft die set.",
-        "Align the upper die properly with the lower die to ensure correct crank geometry.",
-        "Apply compressive force using a forging press or hammer to deform the billet and initiate metal flow.",
-        "Carry out successive forging operations using appropriately shaped dies to form crank pins, journals, and webs gradually.",
-        "Ensure uniform metal flow and proper grain orientation along the crankshaft profile during forging.",
-        "Remove excess material(flash) formed during forging.",
-        "Allow the forged crankshaft to cool under controlled conditions.",
-        "Perform heat treatment (induction hardening or nitriding) on journals and fillets to improve surface hardness and fatigue strength.",
-        "Carry out machining operations such as turning, milling, drilling, and grinding to achieve final dimensions and surface finish."
-      ],
+      "procedure": [],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Crankshaft-Applications To study the construction and working of a crankshaft and understand its forming and manufacturing process.",
-      "downloadedAt": "2026-12-12T07:56:56.856Z"
+      "downloadedAt": "2026-12-12T16:15:29.031Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__2",
@@ -51,7 +38,7 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Study of Connecting Rod in an Internal Combustion Engine To study the construction, design features, materials, and working of a connecting rod in an internal combustion engine, and to understand its role in transmitting piston thrust and converting reciprocating motion into rotary motion.",
-      "downloadedAt": "2026-12-12T07:56:56.691Z"
+      "downloadedAt": "2026-12-12T16:15:27.767Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__3",
@@ -76,14 +63,14 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Study of Screw Head Forming and Screw Thread Geometry To study screw head forming, identify different type of screws, and understand basic screw thread parameters.",
-      "downloadedAt": "2026-12-12T07:56:56.990Z"
+      "downloadedAt": "2026-12-12T16:15:27.736Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__4",
       "name": "Applications of Gear Manufacturing",
       "url": "https://msvs3-dei.vlabs.ac.in/exp/gear-manufacturing-applications/",
-      "extractedTitle": "Gear Manufacturing by Extrusion",
-      "aim": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Gear Manufacturing by Extrusion To study the manufacturing of gears using the extrusion process and understand how gear teeth are formed to achieve effective torque and power transmission.",
+      "extractedTitle": "Applications of Gear Manufacturing",
+      "aim": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Gear Manufacturing by Extrusion A gear is a rotating machine part having cut teeth, or cogs, which mesh with another toothed part in order to transmit torque. Two or more gears working in tandem are called a transmission and can produce a mechanical advantage through a gear ratio and thus may be considered a simple machine. Geared devices can change the speed, torque, and direction of a power source. Figure: Gear Manufacturing Gears by Extrusion Extruding is used to form teeth on long rods, which are then cut into usable lengths and machined for bores and keyways",
       "theory": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Gear Manufacturing by Extrusion A gear is a rotating machine part having cut teeth, or cogs, which mesh with another toothed part in order to transmit torque. Two or more gears working in tandem are called a transmission and can produce a mechanical advantage through a gear ratio and thus may be considered a simple machine. Geared devices can change the speed, torque, and direction of a power source. Figure: Gear Manufacturing Gears by Extrusion Extruding is used to form teeth on long rods, which are then cut into usable lengths and machined for bores and keyways etc. Nonferrous materials such as Aluminium and Copper alloys are commonly extruded rather than steels. This result in good surface finishes with clean edges and pore free dense structure with higher strength. Figure: Gears Manufacturing",
       "procedure": [
         "Action: Play the simulation “Gear Setup” .",
@@ -99,9 +86,9 @@
         "Observation: Observe the first stage of bevel gear formation. The upper yellow die moves downward while the lower green die remains stationary.",
         "Analysis: Watch the billet undergo plastic deformation to reach an intermediate \"preform\" shape."
       ],
-      "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
-      "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Gear Manufacturing by Extrusion To study the manufacturing of gears using the extrusion process and understand how gear teeth are formed to achieve effective torque and power transmission.",
-      "downloadedAt": "2026-12-12T07:56:58.456Z"
+      "simulationUrl": "https://msvs3-dei.vlabs.ac.in/exp/gear-manufacturing-applications/simulation/index.html",
+      "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Gear Manufacturing by Extrusion A gear is a rotating machine part having cut teeth, or cogs, which mesh with another toothed part in order to transmit torque. Two or more gears working in tandem are called a transmission and can produce a mechanical advantage through a gear ratio and thus may be considered a simple machine. Geared devices can change the speed, torque, and direction of a power source. Figure: Gear Manufacturing Gears by Extrusion Extruding is used to form teeth on long rods, which are then cut into usable lengths and machined for bores and keyways",
+      "downloadedAt": "2026-12-12T16:15:29.567Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__5",
@@ -125,7 +112,7 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Bar-Shearing To study the bar shearing process using a hydraulic bar shearing setup.",
-      "downloadedAt": "2026-12-12T07:56:56.690Z"
+      "downloadedAt": "2026-12-12T16:15:27.497Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__6",
@@ -148,7 +135,7 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Medical-Implants To study the use of Equal Channel Angular Extrusion (ECAE) for producing high-strength and biocompatible materials suitable for medical implant applications.",
-      "downloadedAt": "2026-12-12T07:56:56.817Z"
+      "downloadedAt": "2026-12-12T16:15:27.765Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__7",
@@ -171,7 +158,7 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Ripple-Process To Study the ripple forming process in metal bellows through bulging and axial compression of a metallic tube.",
-      "downloadedAt": "2026-12-12T07:56:56.852Z"
+      "downloadedAt": "2026-12-12T16:15:27.720Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__8",
@@ -196,7 +183,7 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Stamping Process To understand the mechanics of the metal stamping process, specifically focusing on blanking and piercing operations. This experiment aims to demonstrate the relationship between punch force, material properties (shear strength, thickness), and die clearance. Students will analyze the force-displacement characteristics and identify the energy requirements for different materials.",
-      "downloadedAt": "2026-12-12T07:56:56.888Z"
+      "downloadedAt": "2026-12-12T16:15:27.534Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__9",
@@ -211,7 +198,7 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III MEM-103 Manufacturing Processes-I Aim of the experiment To visualize and simulate fundamental manufacturing processes—such as casting, forming, machining, and welding—enabling a comprehensive understanding of equipment operation, process parameters, and industrial safety in a risk-free environment.",
-      "downloadedAt": "2026-12-12T07:56:57.014Z"
+      "downloadedAt": "2026-12-12T16:15:27.631Z"
     },
     {
       "id": "me-metal-forming-virtual-simulation-lab-iii-applications__10",
@@ -236,7 +223,7 @@
       ],
       "simulationUrl": "https://msvs3-dei.vlabs.ac.in/",
       "summary": "Mechanical Engineering Metal Forming Virtual Simulation Lab (Applications) - III Aim of the experiment To acquire comprehensive proficiency in precision measurement and layout techniques using a diverse range of mechanical workshop tools, from basic rules to advanced instruments like micrometers and vernier height gages. This involves mastering the principles of metrology, correct tool handling, and inspection procedures to ensure high-accuracy fabrication and quality control.",
-      "downloadedAt": "2026-12-12T07:56:56.952Z"
+      "downloadedAt": "2026-12-12T16:15:27.636Z"
     }
   ]
 }

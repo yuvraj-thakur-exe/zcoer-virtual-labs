@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/pole-zero-plot/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering Analyze the transfer function and pole-zero plot of a control system. To obtain gain value and locations of poles, zeros to plot in s-plane from a given transfer function of a second order system. To obtain transfer function from the given locations of poles, zeroes and gain value and plot in s-plane",
-      "downloadedAt": "2026-12-12T07:56:42.761Z"
+      "downloadedAt": "2026-12-12T16:15:03.516Z"
     },
     {
       "id": "ee-control-engineering-lab-new__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/first-order-unity-feedback/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering First order unity feedback system To determine: Step Response of 1 st order transfer function Impulse Response of 1 st order transfer function",
-      "downloadedAt": "2026-12-12T07:56:43.460Z"
+      "downloadedAt": "2026-12-12T16:15:04.957Z"
     },
     {
       "id": "ee-control-engineering-lab-new__3",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/second-order-unity-feedback-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering Determination of step and impulse response for a second order unity feedback system To determine: i. Step response of 2nd order system ii. Impulse response of 2nd order system",
-      "downloadedAt": "2026-12-12T07:56:43.551Z"
+      "downloadedAt": "2026-12-12T16:15:03.765Z"
     },
     {
       "id": "ee-control-engineering-lab-new__4",
@@ -93,7 +93,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/type-zero-one-two-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering Determine the impulse and step response for type ‘0’, type ‘1’ and type ‘2’ systems To determine : Impulse response of Type ‘0’ system Step response of Type ‘0’ system Impulse response of Type ‘1’ system Step response of Type ‘1’ system Impulse response of Type ‘2’ system Step response of Type ‘2’ system",
-      "downloadedAt": "2026-12-12T07:56:42.999Z"
+      "downloadedAt": "2026-12-12T16:15:03.558Z"
     },
     {
       "id": "ee-control-engineering-lab-new__5",
@@ -102,14 +102,10 @@
       "extractedTitle": "Virtual Labs",
       "aim": "Electrical Engineering Control Engineering Study the effect of addition of zeros to the forward path transfer function of a closed loop Aim of the experiment Effect of addition of zeros to forward path of an open loop system. Effect of addition of zeros to forward path of a closed loop system.",
       "theory": "Electrical Engineering Control Engineering Study the effect of addition of zeros to the forward path transfer function of a closed loop The forward path transfer function of general second order system is given by, Addition of zero to forward path transfer function: When we add a zero the forward path transfer function becomes,",
-      "procedure": [
-        "Study the effect of addition of zeros to the forward path transfer function of a closed loop system",
-        "5.2. Calculations:",
-        "5.3.1. Once more click on the “Run” button to obtain the step response plot for the addition of zeros to the forward path transfer function of a closed loop system in s-plane in the result section and conclusion in the conclusions section (bottom)."
-      ],
+      "procedure": [],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/study-the-effect-of-addition-of-zeros-to-the-forward-path-transfer-function-of-a-closed-loop-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering Study the effect of addition of zeros to the forward path transfer function of a closed loop Aim of the experiment Effect of addition of zeros to forward path of an open loop system. Effect of addition of zeros to forward path of a closed loop system.",
-      "downloadedAt": "2026-12-12T07:56:42.978Z"
+      "downloadedAt": "2026-12-12T16:15:05.405Z"
     },
     {
       "id": "ee-control-engineering-lab-new__6",
@@ -125,7 +121,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/study-the-effect-of-addition-of-poles-to-the-forward-path-transfer-function-of-a-control-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering Study the effect of addition of poles to the forward path transfer function of a control Aim of the experiment ​ 1. Effect of addition of poles to forward path of an open loop system. ​ 2. Effect of addition of poles to forward path of a closed loop system.",
-      "downloadedAt": "2026-12-12T07:56:43.280Z"
+      "downloadedAt": "2026-12-12T16:15:03.523Z"
     },
     {
       "id": "ee-control-engineering-lab-new__7",
@@ -140,7 +136,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/to-obtain-root-locus-for-a-given-transfer-function-of-the-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering To obtain root locus for a given transfer function of the system",
-      "downloadedAt": "2026-12-12T07:56:43.005Z"
+      "downloadedAt": "2026-12-12T16:15:03.660Z"
     },
     {
       "id": "ee-control-engineering-lab-new__8",
@@ -155,7 +151,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/to-obtain-bode-plot-for-a-given-transfer-function-of-the-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering To obtain bode plot for a given transfer function of the system",
-      "downloadedAt": "2026-12-12T07:56:43.037Z"
+      "downloadedAt": "2026-12-12T16:15:03.726Z"
     },
     {
       "id": "ee-control-engineering-lab-new__9",
@@ -171,7 +167,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/nyquist-plot-of-a-second-order-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering Determine the nyquist plot of the given transfer function Aim of the experiment To determine : Nyquist plot of a second order system",
-      "downloadedAt": "2026-12-12T07:56:43.062Z"
+      "downloadedAt": "2026-12-12T16:15:05.891Z"
     },
     {
       "id": "ee-control-engineering-lab-new__10",
@@ -187,7 +183,7 @@
       ],
       "simulationUrl": "https://ce-dei.vlabs.ac.in/exp/to-study-the-effect-of-pi-pd-and-pid-controller-on-a-control-system/simulation/index.html",
       "summary": "Electrical Engineering Control Engineering Study the effect of PI, PD and PID controller on system performance. To study the effect of PI, PD and PID controller on a control system",
-      "downloadedAt": "2026-12-12T07:56:42.784Z"
+      "downloadedAt": "2026-12-12T16:15:03.609Z"
     }
   ]
 }

@@ -15,7 +15,7 @@
       ],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/auto-level/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Study of various parts of auto level. To study various parts of auto level.",
-      "downloadedAt": "2026-12-12T07:57:03.975Z"
+      "downloadedAt": "2026-12-12T16:15:38.017Z"
     },
     {
       "id": "civil-surveying-lab__2",
@@ -27,7 +27,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/plane-table/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Study of plane table and its accessories. To study various accessories of plane table for preparing engineering maps in the field.",
-      "downloadedAt": "2026-12-12T07:57:04.028Z"
+      "downloadedAt": "2026-12-12T16:15:38.642Z"
     },
     {
       "id": "civil-surveying-lab__3",
@@ -39,7 +39,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/radiation-method/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Detail plotting by radiation method. To plot the details by radiation method using plane table.",
-      "downloadedAt": "2026-12-12T07:57:04.293Z"
+      "downloadedAt": "2026-12-12T16:15:38.599Z"
     },
     {
       "id": "civil-surveying-lab__4",
@@ -51,7 +51,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/intersection-method/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Detail plotting by intersection method. To plot the details by intersection method using plane table.",
-      "downloadedAt": "2026-12-12T07:57:04.274Z"
+      "downloadedAt": "2026-12-12T16:15:38.481Z"
     },
     {
       "id": "civil-surveying-lab__5",
@@ -63,7 +63,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/contouring/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Carry out contouring in the field. To draw contours (lines of equal elevation) of land surface to represent the topography of the terrain.",
-      "downloadedAt": "2026-12-12T07:57:03.748Z"
+      "downloadedAt": "2026-12-12T16:15:38.338Z"
     },
     {
       "id": "civil-surveying-lab__6",
@@ -75,14 +75,14 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/study-of-gps/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Study of GPS and its accessories. Study of global positiong system and its accessories to find out location of various points.",
-      "downloadedAt": "2026-12-12T07:57:03.758Z"
+      "downloadedAt": "2026-12-12T16:15:37.965Z"
     },
     {
       "id": "civil-surveying-lab__7",
       "name": "Observations using GPS",
       "url": "https://sl-iitr.vlabs.ac.in/exp/observations-using-gps/",
-      "extractedTitle": "Measurements using GPS.",
-      "aim": "Civil Engineering Surveying Lab Measurements using GPS. To find out location (planimetric coordinates and elevations) of various points using GPS.",
+      "extractedTitle": "Observations using GPS",
+      "aim": "Civil Engineering Surveying Lab Measurements using GPS. Introduction GPS measures the time phase difference of signals travelled from satellite to receiver instrument and computes the distance using simple relationship \"distance = velocity*time\" and then determines the coordinates using empheris of the satellites. This experiment is useful to study of measurements using GPS. GPS measures the time phase difference of signals travelled from satellite to receiver instrument and computes the distance using simple relationship \"distance = velocity*time\" and thendetermines the coordinates using empheris of the satellites. Equipments Used Controller",
       "theory": "Civil Engineering Surveying Lab Measurements using GPS. Introduction GPS measures the time phase difference of signals travelled from satellite to receiver instrument and computes the distance using simple relationship \"distance = velocity*time\" and then determines the coordinates using empheris of the satellites. This experiment is useful to study of measurements using GPS. GPS measures the time phase difference of signals travelled from satellite to receiver instrument and computes the distance using simple relationship \"distance = velocity*time\" and thendetermines the coordinates using empheris of the satellites. Equipments Used Controller (display and commands). Battery for power supply. Tripod or stand. Dos and Don'ts Always calibrate the GPS receiver to a known benchmark. Always take the observations when more than four satellites are tracked as it will give a better intersection. Spend more than 5 minutes for observation on each point in order to have better mean value. Use DGPS technique if higher accuracy of observation is desired. Never take single observation of a point from GPS, as it may give incorrect reading. Never keep the GPS instrument surrounded by high rise buildings, forest area etc., as these surrounding features will block the signals from satellites.",
       "procedure": [
         "Step-1) Click on the main file and wait until home screen appears.",
@@ -97,8 +97,8 @@
         "Step-10) Click on the ESC Button to exit the experiment."
       ],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/observations-using-gps/simulation/index.html",
-      "summary": "Civil Engineering Surveying Lab Measurements using GPS. To find out location (planimetric coordinates and elevations) of various points using GPS.",
-      "downloadedAt": "2026-12-12T07:57:04.065Z"
+      "summary": "Civil Engineering Surveying Lab Measurements using GPS. Introduction GPS measures the time phase difference of signals travelled from satellite to receiver instrument and computes the distance using simple relationship \"distance = velocity*time\" and then determines the coordinates using empheris of the satellites. This experiment is useful to study of measurements using GPS. GPS measures the time phase difference of signals travelled from satellite to receiver instrument and computes the distance using simple relationship \"distance = velocity*time\" and thendetermines the coordinates using empheris of the satellites. Equipments Used Controller",
+      "downloadedAt": "2026-12-12T16:15:39.884Z"
     },
     {
       "id": "civil-surveying-lab__8",
@@ -110,7 +110,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/exp-total-station-iitr/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Observations of vertical and horizontal angles using total station. Measurement of horizontal and vertical angles by using total station.",
-      "downloadedAt": "2026-12-12T07:57:03.605Z"
+      "downloadedAt": "2026-12-12T16:15:38.739Z"
     },
     {
       "id": "civil-surveying-lab__9",
@@ -122,7 +122,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/exp-profile-levelling-method-iitr/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Carry out profile levelling using auto level. To find out elevations of various points on the ground using auto level by profile levelling method (longitudinal sectioning).",
-      "downloadedAt": "2026-12-12T07:57:03.523Z"
+      "downloadedAt": "2026-12-12T16:15:38.388Z"
     },
     {
       "id": "civil-surveying-lab__10",
@@ -134,7 +134,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/exp-fly-level-iitr/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Carry out fly leveling using auto level. To find out elevations of various points on the ground using auto level.",
-      "downloadedAt": "2026-12-12T07:57:03.636Z"
+      "downloadedAt": "2026-12-12T16:15:38.695Z"
     },
     {
       "id": "civil-surveying-lab__11",
@@ -146,7 +146,7 @@
       "procedure": [],
       "simulationUrl": "https://sl-iitr.vlabs.ac.in/exp/exp-resection-method-iitr/simulation/index.html",
       "summary": "Civil Engineering Surveying Lab Detail plotting by resection method. To determine the location of station occupied by the plane table with the help of three control points for detailed plotting.",
-      "downloadedAt": "2026-12-12T07:57:03.607Z"
+      "downloadedAt": "2026-12-12T16:15:38.210Z"
     }
   ]
 }

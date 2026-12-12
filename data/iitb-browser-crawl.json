@@ -1,8 +1,8 @@
 {
-  "crawledAt": "2026-12-12T07:25:48.519Z",
-  "elapsedMs": 13930,
+  "crawledAt": "2026-12-12T16:13:00.706Z",
+  "elapsedMs": 61915,
   "browserExecutable": "chrome.exe",
-  "mode": "headless",
+  "mode": "visible",
   "visitedPagesCount": 10,
   "navLinksDiscovered": [
     {
@@ -60,8 +60,8 @@
     {
       "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Electronics_%26_Communications",
       "discipline": "Electronics & Communications",
-      "tablePagesWalked": 2,
-      "rowsCaptured": 116
+      "tablePagesWalked": 1,
+      "rowsCaptured": 0
     },
     {
       "url": "https://iitb.vlabs.co.in/discipline.html?discipline=Computer_Science_%26_Engineering",
@@ -120,9 +120,9 @@
   "syncMeta": {
     "sourceUrl": "https://iitb.vlabs.co.in",
     "sourceMode": "live-browser-cdp",
-    "lastScrapedAt": "2026-12-12T07:25:48.506Z",
-    "scrapedRawCount": 1237,
-    "scrapedValidCount": 1236,
+    "lastScrapedAt": "2026-12-12T16:13:00.696Z",
+    "scrapedRawCount": 1121,
+    "scrapedValidCount": 1120,
     "skippedInvalidCount": 1,
     "addedLabs": 0,
     "addedExps": 0

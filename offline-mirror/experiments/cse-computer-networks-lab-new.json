@@ -92,35 +92,24 @@
       "name": "Link State Routing Algorithm",
       "url": "https://cn-iiith.vlabs.ac.in/exp/link-state-routing/",
       "extractedTitle": "Link State Routing Algorithm",
-      "aim": "Computer Science and Engineering Computer Networks Lab Link State Routing Algorithm This module explains the working of Link State Routing Algorithm in Computer Networks. It is a major routing algorithm which uses global information for determining least-cost routes.",
-      "theory": "Computer Science and Engineering Computer Networks Lab Link State Routing Algorithm Introduction Link-State Routing is a dynamic routing algorithm that provides each node with a complete view of the network topology . It uses link-state packets (LSPs) to share information about directly connected neighbors and link costs. Each node independently computes the shortest path to all destinations using the Dijkstra algorithm . Link-State Packet (LSP) and Network View Each node broadcasts Link-State Packets containing: Its own identity . The cost of links to directly connected neighbors. The link-state broadcast algorithm ensures that all nodes receive identical LSPs, leading to a consistent view of the network. Shortest Path Calculation Each node runs the Link-State (LS) algorithm to compute the shortest path from itself to all other nodes. The key update step in the algorithm is: D(v) = min{D(v), D(w) + c(w,v)} D(v): Cost of the least-cost path from the source to destination v at this iteration. D(w): Cost of the least-cost path from the source to node w . c(w,v): Cost of the link between w and v . Forwarding Table Construction After running the algorithm, each node determines: The predecessor node along the least-cost path to each destination. Using this information, a forwarding table is created, mapping each destination to its next-hop node. Example (from Computer Networking: A Top-Down Approach - Chapter 5)",
-      "procedure": [
-        "Fill in the shortest distance of the nodes by observing the graph.",
-        "Then click on Submit to validate.",
-        "Calculate the Link State for the nodes.",
-        "Execute the entire Link State Algorithm and calculate the Least-Cost path for a node.",
-        "Practice to execute the entire Link State Algorithm and calculate the Least-Cost path for a node."
-      ],
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/link-state-routing/simulation/index.html",
-      "summary": "Computer Science and Engineering Computer Networks Lab Link State Routing Algorithm This module explains the working of Link State Routing Algorithm in Computer Networks. It is a major routing algorithm which uses global information for determining least-cost routes.",
-      "downloadedAt": "2026-12-12T07:56:37.066Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:14:49.640Z"
     },
     {
       "id": "cse-computer-networks-lab-new__6",
       "name": "Chat Application using UDP",
       "url": "https://cn-iiith.vlabs.ac.in/exp/udp-chat/",
-      "extractedTitle": "User Datagram Protocol",
-      "aim": "Computer Science and Engineering Computer Networks Lab User Datagram Protocol This module explains the working of User Datagram Protocol in Computer Networks. It is a commonly used light-weight, connectionless transport protocol.",
-      "theory": "Computer Science and Engineering Computer Networks Lab User Datagram Protocol What is UDP ? User Datagram Protocol (UDP) is a lightweight, connectionless transport protocol that provides minimal services. Unlike TCP, UDP does not require handshaking before communication begins. It is commonly used in applications where low latency and efficiency are more critical than reliability. UDP Packet Creation and Transmission UDP does not require a handshake before communication begins, unlike TCP. When an application sends data, UDP creates a packet called a datagram . This datagram includes a fixed 8-byte header and the data payload. The header contains essential information such as the source and destination port numbers. UDP sends this datagram directly to the destination IP address without any confirmation from the receiver. Unreliable and Connectionless Nature Datagrams are independent units and may arrive out of order, or not at all. UDP does not have built-in error recovery . If a packet is lost or corrupted, it is not retransmitted. This lack of guaranteed delivery and retransmission is why UDP is considered an unreliable protocol . UDP communication is connectionless , meaning it doesn't establish or maintain a connection. This reduces overhead and delay, which is ideal for time-sensitive applications. If reliability is a requirement, the application must handle packet loss and retransmission on its own. Key Characteristics: Unreliable data transfer : UDP does not guarantee delivery of data. No ordering of messages : Packets may arrive out of order . No error recovery : If a packet is lost or corrupted, it is not retransmitted . Connectionless communication : No need to",
-      "procedure": [
-        "Send PING messages.",
-        "On receiving the PING , the receiver sends a PONG message.",
-        "There is chance of failure in message transmission.",
-        "The aim is to receive a 3 PONG messages and fill in the number of PING messages required for this."
-      ],
+      "extractedTitle": "Chat Application using UDP",
+      "aim": "",
+      "theory": "",
+      "procedure": [],
       "simulationUrl": "https://cn-iiith.vlabs.ac.in/exp/udp-chat/simulation/index.html",
-      "summary": "Computer Science and Engineering Computer Networks Lab User Datagram Protocol This module explains the working of User Datagram Protocol in Computer Networks. It is a commonly used light-weight, connectionless transport protocol.",
-      "downloadedAt": "2026-12-12T07:56:36.990Z"
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:14:49.641Z"
     },
     {
       "id": "cse-computer-networks-lab-new__7",

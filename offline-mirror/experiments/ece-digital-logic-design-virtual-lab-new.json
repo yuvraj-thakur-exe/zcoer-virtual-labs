@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/adder-circuit/simulation/demo-half-adder.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design Adder Circuit To design, build and verify binary adder circuits using logic gates and full adder blocks: a 1-bit half adder using an XOR gate and an AND gate, a 1-bit full adder using XOR, AND and OR gates, a 4-bit ripple carry adder by cascading four 1-bit full adders, and a 4-bit adder-subtractor by combining four full adders with XOR gates to perform subtraction using the 2's complement method, and to verify the working of each circuit by simulating it and comparing its outputs with the expected truth table.",
-      "downloadedAt": "2026-12-12T07:56:31.985Z"
+      "downloadedAt": "2026-12-12T16:13:59.052Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/multiplexer/simulation/demo.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design To design, build and verify multiplexer circuits: a 2 x 1 multiplexer using AND, OR and NOT gates, and a 4 x 1 multiplexer using three 2 x 1 multiplexers, and to verify the working of each circuit by simulating it and comparing its output with the expected truth table. A multiplexer (MUX) is a combinational circuit that selects one of its 2 n data inputs, using n select lines, and forwards it to a single output.",
-      "downloadedAt": "2026-12-12T07:56:33.585Z"
+      "downloadedAt": "2026-12-12T16:13:59.610Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__3",
@@ -60,23 +60,10 @@
       "extractedTitle": "Decoder with 7 segment display",
       "aim": "Electronics and Communication Engineering Digital Logic Design Decoder with 7 segment display To design a BCD to 7-segment decoder using logic gates, and to connect it to a 7-segment display to verify that the display shows the decimal digits 0 to 9 for the 4-bit BCD inputs 0000 to 1001. A 7-segment display cannot understand binary or BCD codes directly. A BCD to 7-segment decoder is the combinational circuit that converts the 4-bit code into the seven signals (a, b, c, d, e, f, g) that switch the individual segments of the display ON or OFF.",
       "theory": "Electronics and Communication Engineering Digital Logic Design Decoder with 7 segment display BCD to 7-Segment Display Decoder The animation counts through all 16 values from 0 to F (hexadecimal). A BCD decoder only needs the digits 0 to 9. A BCD to 7-segment decoder is a combinational circuit that converts a 4-bit Binary Coded Decimal (BCD) input into the appropriate output signals to drive a 7-segment display device for displaying decimal digits 0 through 9. The decoder takes four input bits (A, B, C, D) representing BCD numbers and generates seven output signals (a, b, c, d, e, f, g) to control the individual segments of a 7-segment display. A is the most significant bit and D is the least significant bit, so the weights of A, B, C and D are 8, 4, 2 and 1 (for example, ABCD = 0101 is the digit 5). Understanding 7-Segment Display Structure A 7-segment display consists of seven individual LED segments arranged in a figure-8 pattern, labeled as a, b, c, d, e, f, and g in a clockwise sequence starting from the top horizontal segment. Each segment can be individually controlled to display decimal digits 0-9. An optional eighth segment, the decimal point (DP), is used for displaying fractional numbers. Key Features of 7-Segment Displays: Seven segments labeled a, b, c, d, e, f, g (lowercase for segment identification). The figure above labels the segments with capital letters; in this experiment they are written in lowercase so that they are not confused with the inputs. BCD inputs labeled A, B, C, D (uppercase for binary input signals) Common-cathode or common-anode configurations available Individual segment control enables digit formation Display Configuration Types",
-      "procedure": [
-        "NOT, AND and OR gates (the reference circuit in Figure 1 also uses XNOR gates)",
-        "Drag logic gates from the Components panel on the left side to the circuit board.",
-        "Connect the input bits A, B, C, and D to the appropriate logic gates according to the circuit diagram. An input bit or a gate output can be connected to several gates: drag a new wire from an output point that is already connected.",
-        "Implement the Boolean expressions for each segment (a, b, c, d, e, f, g) using the required logic gates: Segment a : a = A + C + BD + B'D'",
-        "Segment b : b = B' + C'D' + CD",
-        "Segment c : c = B + C' + D",
-        "Segment d : d = A + B'D' + B'C + CD' + BC'D",
-        "Segment e : e = B'D' + CD'",
-        "Segment f : f = A + C'D' + BC' + BD'",
-        "Segment g : g = A + BC' + B'C + CD'",
-        "Connect the outputs of your logic circuits to the corresponding output points (a, b, c, d, e, f, g).",
-        "Set the input values for A, B, C, and D by clicking on the input bits. Each click toggles the bit between 1 and 0."
-      ],
+      "procedure": [],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/7-segment-display/simulation/demo.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design Decoder with 7 segment display To design a BCD to 7-segment decoder using logic gates, and to connect it to a 7-segment display to verify that the display shows the decimal digits 0 to 9 for the 4-bit BCD inputs 0000 to 1001. A 7-segment display cannot understand binary or BCD codes directly. A BCD to 7-segment decoder is the combinational circuit that converts the 4-bit code into the seven signals (a, b, c, d, e, f, g) that switch the individual segments of the display ON or OFF.",
-      "downloadedAt": "2026-12-12T07:56:31.806Z"
+      "downloadedAt": "2026-12-12T16:14:00.675Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__4",
@@ -101,7 +88,7 @@
       ],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/alu/simulation/demo.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design ALU with function The aim of this experiment is to design and verify a programmable 1-bit Arithmetic Logic Unit (ALU) that performs addition, AND, OR and XOR on two 1-bit operands, with the operation chosen by two select lines S₁S₀ through a 4-to-1 multiplexer. Prerequisites: Before attempting this experiment, you should have completed and understood: Multiplexer (MUX) Experiment : Essential understanding of how multiplexers work, including signal selection based on control inputs and internal signal flow. This knowledge is crucial as the ALU heavily relies on multiplexer operatio",
-      "downloadedAt": "2026-12-12T07:56:32.097Z"
+      "downloadedAt": "2026-12-12T16:14:00.615Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__5",
@@ -124,9 +111,9 @@
         "A = B output is high when both A and B have the same value (both 0 or both 1).",
         "A < B output is high when A = 0 and B = 1."
       ],
-      "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/comparator/demo.html",
+      "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/comparator/simulation/demo.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design The aim of this experiment is to design and verify 2-bit magnitude comparator circuits, first with logic gates and then with a subtractor built from full adders, and to understand how the same principle extends to larger comparators. What you will learn: Through this interactive experiment, you will: Understand the fundamentals of magnitude comparison of binary numbers and the three mutually exclusive outputs A > B, A = B and A < B Analyze the 1-bit comparator, the building block of larger comparators (studied in the theory and procedure) Build a 2-bit comparator from logic gates ",
-      "downloadedAt": "2026-12-12T07:56:34.001Z"
+      "downloadedAt": "2026-12-12T16:13:59.676Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__6",
@@ -151,7 +138,7 @@
       ],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/latch-and-flip-flops/simulation/demo.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design Latch and Flip-Flops The aim of this experiment is to understand and build the basic memory elements of sequential digital circuits: the RS flip-flop (a clocked SR latch), the D flip-flop, the master-slave JK flip-flop and the T flip-flop, and to verify their behaviour for a given clock. What you will learn: Through this interactive experiment, you will: Understand the fundamentals of sequential logic circuits and memory elements Analyze the basic SR latch (NOR and NAND versions) and the gated SR latch, and see why a clock input is added Construct an RS flip-flop from logic gates ",
-      "downloadedAt": "2026-12-12T07:56:32.075Z"
+      "downloadedAt": "2026-12-12T16:13:59.886Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__7",
@@ -176,7 +163,7 @@
       ],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/registers/simulation/practice.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design The aim of this experiment is to understand and implement different types of register circuits used in digital systems. What you will learn: Through this interactive experiment, you will: Understand the fundamentals of register design and memory storage in digital circuits Design and analyze basic register circuits for data storage and manipulation Construct a shift register (SISO) and a parallel register (PIPO) from D flip-flops, and study the serial-in parallel-out and parallel-in serial-out variants in the theory See how registers lead to counter circuits (ring and Johnson coun",
-      "downloadedAt": "2026-12-12T07:56:32.555Z"
+      "downloadedAt": "2026-12-12T16:14:00.405Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__8",
@@ -201,7 +188,7 @@
       ],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/counters/simulation/basic_counter.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design The aim of this experiment is to understand and implement different types of counter circuits used in digital systems. What you will learn: Through this interactive experiment, you will: Understand the fundamentals of digital counters and their role in sequential circuits Design and analyze binary counters that count in standard binary sequence (0, 1, 2, 3...) Build a 2-bit asynchronous (ripple) binary counter from J-K flip-flops, and learn in the theory how down counters and synchronous counters differ from it Build a 3-bit ring counter from D flip-flops and a frequency divider f",
-      "downloadedAt": "2026-12-12T07:56:31.893Z"
+      "downloadedAt": "2026-12-12T16:14:00.414Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__9",
@@ -224,9 +211,9 @@
         "Drag the third AND gate and connect its inputs to A1 and B0 (P10 = A1·B0).",
         "Drag the fourth AND gate and connect its inputs to A1 and B1 (P11 = A1·B1)."
       ],
-      "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/multipliers/simulation/demo.html",
+      "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/multipliers/demo.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design The aim of this experiment is to understand and implement different types of multiplier circuits used in digital systems. What you will learn: Through this interactive experiment, you will: Understand the fundamentals of binary multiplication in digital circuits Design and analyze basic multiplier circuits for binary number multiplication Construct array multipliers using AND gates and adder circuits Build a Wallace tree multiplier for efficient high-speed multiplication Understand Booth's algorithm for signed multiplication with reduced partial products (in the theory) Explore op",
-      "downloadedAt": "2026-12-12T07:56:32.093Z"
+      "downloadedAt": "2026-12-12T16:14:01.768Z"
     },
     {
       "id": "ece-digital-logic-design-virtual-lab-new__10",
@@ -251,7 +238,7 @@
       ],
       "simulationUrl": "https://cse15-iiith.vlabs.ac.in/exp/state-diagrams/simulation/demo.html",
       "summary": "Electronics and Communication Engineering Digital Logic Design State Diagrams The aim of this experiment is to understand and implement finite state machines (FSMs) and their state diagrams in digital systems. What you will learn: Through this interactive experiment, you will: Understand the fundamentals of finite state machines and state diagram representation Design and analyze Mealy and Moore state machines for sequential circuit applications Construct state diagrams for various digital systems including counters, sequence detectors, and control units Implement state machines using flip-flops and combinational logic circuits Explore state ",
-      "downloadedAt": "2026-12-12T07:56:32.681Z"
+      "downloadedAt": "2026-12-12T16:14:01.491Z"
     }
   ]
 }

@@ -7,25 +7,25 @@
       "id": "chemeng-interpolation-lab-new__1",
       "name": "Lagrange's Interpolation",
       "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/lagrange-interpolation/",
-      "extractedTitle": "Interpolation: Lagrange's Interpolation",
-      "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Lagrange's Interpolation To study Lagrange's Interpolation",
+      "extractedTitle": "Lagrange's Interpolation",
+      "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Lagrange's Interpolation",
       "theory": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Lagrange's Interpolation",
       "procedure": [],
       "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/lagrange-interpolation/simulation/index.html",
-      "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Lagrange's Interpolation To study Lagrange's Interpolation",
-      "downloadedAt": "2026-12-12T07:57:07.260Z"
+      "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Lagrange's Interpolation",
+      "downloadedAt": "2026-12-12T16:15:54.094Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__2",
       "name": "Newton Interpolation Forward",
       "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-forward/",
-      "extractedTitle": "Newton Interpolation Forward",
-      "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Forward Interpolation",
+      "extractedTitle": "Interpolation - Newton's Forward Interpolation",
+      "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Forward Interpolation To study the Newton Forward Interpolation",
       "theory": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Forward Interpolation",
       "procedure": [],
       "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-forward/simulation/index.html",
-      "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Forward Interpolation",
-      "downloadedAt": "2026-12-12T07:57:09.237Z"
+      "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Forward Interpolation To study the Newton Forward Interpolation",
+      "downloadedAt": "2026-12-12T16:15:52.416Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__3",
@@ -37,7 +37,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-backward/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Backward Interpolation To study the Newton Backward Interpolation",
-      "downloadedAt": "2026-12-12T07:57:07.767Z"
+      "downloadedAt": "2026-12-12T16:15:52.400Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__4",
@@ -45,11 +45,11 @@
       "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-divided-difference/",
       "extractedTitle": "Interpolation - Newton's Divided Difference Interpolation",
       "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Divided Difference Interpolation To study Newton Divided Difference Interpolation",
-      "theory": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Divided Difference Interpolation Divided Differences There are two disadvantages to using the Lagrangian polynomial or Neville's method for interpolation. First, it involves more arithmetic operations than does the divided-difference method we now discuss. Second, and more importantly, if we desire to add or subtract a point from the set used to construct the polynomial, we essentially have to start over in the computations. Both the Lagrangian polynomials and Neville's method also must repeat all of the arithmetic if we must interpolate at a new x-value. The divided-difference method avoids all of this computation. Actually, we will not get a polynomial different from that obtained by Lagrange's technique. As we will show later on, every nth-degree polynomial that passes through the same n + 1 points is identical. Only the way that the polynomial is expressed is different. Our treatment of divided-difference tables assumes that the function, f(x), is known at several values for x: x_0 \\qquad f_0 \\ x_1 \\qquad f_1 \\ x_2 \\qquad f_2 \\ x_3 \\qquad f_3 \\ We do not assume that the x's are evenly spaced or even that the values are arranged in any particular order (but some ordering may be advantageous). Consider the nth-degree polynomial written in a special way: P_n(x) = a_0 + (x-x_0)a_1 + (x-x_0)(x-x_1)a_2 + ... + (x-x_0)(x-x_1) ...(x-x_{n-1})a_n \\qquad ...equ(1) If we chose the a i so that P n (x) = f(x) at the n + 1 known points, (x i ,f i ),i = 0, . . . .n, then P n (x) is an interpolating polynomial. We will show that the a i 's are readily determined by using what are called the divided",
+      "theory": "",
       "procedure": [],
-      "simulationUrl": "",
+      "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/newton-interpolation-divided-difference/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation - Newton's Divided Difference Interpolation To study Newton Divided Difference Interpolation",
-      "downloadedAt": "2026-12-12T07:57:09.193Z"
+      "downloadedAt": "2026-12-12T16:15:53.619Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__5",
@@ -61,19 +61,19 @@
       "procedure": [],
       "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/hermite-spline-interpolation-cubic/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Hermite Cubic Spline Interpolation To study Hermite spline(cubic) Interpolation",
-      "downloadedAt": "2026-12-12T07:57:07.858Z"
+      "downloadedAt": "2026-12-12T16:15:52.561Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__6",
       "name": "Cubic Spline Interpolation",
       "url": "https://nm-interpolation-iitb.vlabs.ac.in/exp/cubic-spline-interpolation/",
-      "extractedTitle": "Interpolation: Cubic Spline Interpolation",
-      "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Spline Interpolation To study Cubic Spline Interpolation",
+      "extractedTitle": "Cubic Spline Interpolation",
+      "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Spline Interpolation",
       "theory": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Spline Interpolation",
       "procedure": [],
       "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/cubic-spline-interpolation/simulation/index.html",
-      "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Spline Interpolation To study Cubic Spline Interpolation",
-      "downloadedAt": "2026-12-12T07:57:07.557Z"
+      "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Spline Interpolation",
+      "downloadedAt": "2026-12-12T16:15:54.083Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__7",
@@ -83,9 +83,9 @@
       "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation: β-Spline Interpolation To study β-Spline Interpolation",
       "theory": "Chemical Engineering Numerical Methods - Interpolation Interpolation: β-Spline Interpolation",
       "procedure": [],
-      "simulationUrl": "",
+      "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/beta-splines-cubic/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: β-Spline Interpolation To study β-Spline Interpolation",
-      "downloadedAt": "2026-12-12T07:57:09.217Z"
+      "downloadedAt": "2026-12-12T16:15:52.478Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__8",
@@ -97,7 +97,7 @@
       "procedure": [],
       "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/inverse-interpolation/simulation/index.html",
       "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Inverse Interpolation To study Inverse Interpolation",
-      "downloadedAt": "2026-12-12T07:57:07.327Z"
+      "downloadedAt": "2026-12-12T16:15:52.159Z"
     },
     {
       "id": "chemeng-interpolation-lab-new__9",
@@ -107,9 +107,9 @@
       "aim": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Bezier Interpolation To study Cubic Bezier Interpolation",
       "theory": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Bezier Interpolation",
       "procedure": [],
-      "simulationUrl": "https://nm-interpolation-iitb.vlabs.ac.in/exp/cubic-bezier-interpolation/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Engineering Numerical Methods - Interpolation Interpolation: Cubic Bezier Interpolation To study Cubic Bezier Interpolation",
-      "downloadedAt": "2026-12-12T07:57:07.320Z"
+      "downloadedAt": "2026-12-12T16:15:53.844Z"
     }
   ]
 }

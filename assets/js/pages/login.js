@@ -41,13 +41,12 @@
                     <span class="badge badge-primary">No Login Required</span>
                   </div>
                   <h1 style="font-size:22px; font-weight:800; margin-top:4px;">Progress, Report Identity &amp; Lab Logbook</h1>
-                  <div style="font-size:13px; color:var(--muted);">Everything saves locally on your PC inside browser storage and SQLite.</div>
+                  <div style="font-size:13px; color:var(--muted);">Your observation logs, completed modules, and report profile stay saved on this device.</div>
                 </div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <a href="labs.html" class="btn btn-primary btn-sm">Explore 306 Labs</a>
-                <a href="zeal.html" class="btn btn-secondary btn-sm">Repos &amp; Mirror</a>
-                <button id="dlPortfolioBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup PC (.json)</button>
+                <button id="dlPortfolioBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup Data (.json)</button>
                 <label for="restorePortfolioInput" class="btn btn-secondary btn-sm" style="cursor:pointer;">
                   ${ZCOER.icon('upload', 14)} <span>Restore Backup</span>
                   <input id="restorePortfolioInput" type="file" accept="application/json" aria-label="Restore local PC backup JSON" style="display:none;" />

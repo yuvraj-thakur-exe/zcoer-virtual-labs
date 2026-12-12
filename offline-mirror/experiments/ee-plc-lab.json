@@ -15,9 +15,9 @@
         "You have to classify the symbols in the various categories as AI, AO,DI and DO.",
         "Left click on the nomenclature and symbols one by one and drag it to the right side (Workspace) to build the architecture of the PLC."
       ],
-      "simulationUrl": "https://plc-coep.vlabs.ac.in/exp/hardware-software-plc/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electrical Engineering Programmable Logic Controller Study Hardware and Software used in PLC Aim : To study hardware and software associated with PLC. Learn the basics and hardware components of PLC Understand configuration of PLC system Study various building blocks of PLC",
-      "downloadedAt": "2026-12-12T07:56:45.911Z"
+      "downloadedAt": "2026-12-12T16:15:09.335Z"
     },
     {
       "id": "ee-plc-lab__2",
@@ -42,7 +42,7 @@
       ],
       "simulationUrl": "",
       "summary": "Electrical Engineering Programmable Logic Controller Implementation of Logic Gates Aim : To understand Simple Ladder program. Develop a ladder using standard procedure. Solve the problem using ladder programming.",
-      "downloadedAt": "2026-12-12T07:56:46.329Z"
+      "downloadedAt": "2026-12-12T16:15:09.333Z"
     },
     {
       "id": "ee-plc-lab__3",
@@ -51,18 +51,10 @@
       "extractedTitle": "Virtual Labs",
       "aim": "Electrical Engineering Programmable Logic Controller Implementation Of DOL Starter Aim : To develop a ladder program for DOL starter. To understand working of DOL starter Develop a ladder program for starting an electrical motor using DOL starter",
       "theory": "Electrical Engineering Programmable Logic Controller Implementation Of DOL Starter Working of Direct-On-Line (DOL) starter: One method of starting electric motors is using direct on line (DOL) or across the line starter. In this method full line voltage is applied to the motor terminals. This is simplest type of motor starter. An electrical wiring diagram for single phase DOL starter is shown below. A DOL motor starter contains fuse and over load relay (OLR) for protection purpose. The starter can be contain momentary contact or maintained contact push buttons. The example considered here is momentary contact push buttons. For starting purpose normally open (NO) push button is preferred whereas normally closed (NC) push button is used to stop the motor. The excessive supply voltage drop causing high inrush current is the criteria to limit the use of DOL starter. Conveyor motors, water pumps are the applications where DOL starters are used. Problem Statement: To start a motor using DOL starter . The simple P&I ; diagram for this problem is as below. Listing of Input and Output devices: Inputs: PB1- To start the motor PB2- To stop the motor Output: M1- Motor Sequence of Events : When Start push button (PB1) is pressed, Motor (M1) has to start. If Start pushbutton (PB1) is released and Stop pushbutton (PB2) is not pressed, Motor (M1) should remain on. When Stop push button (PB2 is pressed, Motor (M1) has tol stop. If stop push button is released and start is not pressed (released) motor shouldl remain off. The Boolean equation to represent this sequence is The ladder diagram to implement these equations is shown below. As the momentary contact push buttons are used here,",
-      "procedure": [
-        "The Latch and unlatch instructions are used for holding the output status.",
-        "The tag name of latch and unlatch output bit must be same.",
-        "Once you toggle the input bit for the latch; even if you release it by toggling once again, the output bit remains latched.",
-        "To unlatch the output you will have to toggle the input bit in the unlatch rung and the output will be de-energised.",
-        "You can develop ladder for a DOL \"Direct On Line\" starter using these instructions.",
-        "You can also develop the logic using start and stop push buttons as explained under theory tab.",
-        "Observe the output status at different input conditions."
-      ],
-      "simulationUrl": "https://plc-coep.vlabs.ac.in/exp/dol-starter/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Electrical Engineering Programmable Logic Controller Implementation Of DOL Starter Aim : To develop a ladder program for DOL starter. To understand working of DOL starter Develop a ladder program for starting an electrical motor using DOL starter",
-      "downloadedAt": "2026-12-12T07:56:44.673Z"
+      "downloadedAt": "2026-12-12T16:15:09.483Z"
     },
     {
       "id": "ee-plc-lab__4",
@@ -87,7 +79,7 @@
       ],
       "simulationUrl": "https://plc-coep.vlabs.ac.in/exp/on-delay-timer/simulation/index.html",
       "summary": "Electrical Engineering Programmable Logic Controller Implementation Of On-Delay Timer Aim : To develop an application using On-Delay timer. Study the timing diagram of On Delay Timer Solve the assignment of Ton timer",
-      "downloadedAt": "2026-12-12T07:56:45.943Z"
+      "downloadedAt": "2026-12-12T16:15:07.551Z"
     },
     {
       "id": "ee-plc-lab__5",
@@ -96,13 +88,10 @@
       "extractedTitle": "Virtual Labs",
       "aim": "Electrical Engineering Programmable Logic Controller Implementation Of Off-Delay Timer Aim: To develop an application using Off-Delay timer Study the timing diagram of OFF Delay Timer Solve the assignment of Toff timer",
       "theory": "Electrical Engineering Programmable Logic Controller Implementation Of Off-Delay Timer Introduction The timer concept and details of on delay timers with its terminology is discussed in the previous experiment. Let us learn about Off-Delay Timer (TOF). OFF-Delay Timer: Consider an example where the contents of a storage tank are to transfer to further process. When the low level is detected by level switch the outlet valve is to be closed. To allow entire contents to drain out, some time delay is needed as the level switch is installed slightly above the tank bottom level. This can be achieved by using off delay timer. Consider an example that, there is a Low level switch to a tank, and we have to close the drain valve of the tank after 5 second delay when low level is reached. In this case this 5 seconds delay can be given using off delay timer as we have to close the drain valve after delay. The figure below shows a symbolic representation of the off delay timer. The instruction mainly includes three status bits namely EN, TT, DN. Their significance is as follows: EN-Enable Bit: - The enable bit indicates the TOF instruction is enabled. TT-Timer-Timing Bit: - The timing bit indicates the timing operation is in process. DN- Done Bit: - The done bit changes state whenever the accumulated value reaches the preset value. ACC- Accumulator Bit: - The accumulated value specifies the number of milliseconds that have elapsed since the TOF instruction was enabled. Pre-Preset Bit: - The preset value specifies the value (1msec units) which the accumulated value must reach before the instruction clears the DN bit. The figure shows the timing diagram which illustrates the",
-      "procedure": [
-        "Implement the operation using Simulator. The configuration of off delay timer is same as 'on delay timer'. A typical difference can be observed in the operation (in Run mode) . When the q bit is energised the output DN bit goes high. The timer starts only after toggling the initialisation bit again.",
-        "Implement the operation using Simulator. To test the EN, DN, and TT bits; Configure the timer. The same tag name is to be used in the new rung to test the status or to verify the output status. You can also test the cascading of the timer using these bits."
-      ],
-      "simulationUrl": "https://plc-coep.vlabs.ac.in/exp/off-delay-timer/simulation/index.html",
+      "procedure": [],
+      "simulationUrl": "",
       "summary": "Electrical Engineering Programmable Logic Controller Implementation Of Off-Delay Timer Aim: To develop an application using Off-Delay timer Study the timing diagram of OFF Delay Timer Solve the assignment of Toff timer",
-      "downloadedAt": "2026-12-12T07:56:44.170Z"
+      "downloadedAt": "2026-12-12T16:15:09.350Z"
     },
     {
       "id": "ee-plc-lab__6",
@@ -114,7 +103,7 @@
       "procedure": [],
       "simulationUrl": "https://plc-coep.vlabs.ac.in/exp/up-down-counter/simulation/index.html",
       "summary": "Electrical Engineering Programmable Logic Controller Implementation Of Up-Down Counter Aim: To Develop an application using UP/DOWN counter Study Counter timing diagram Develop an application specific ladder program using counters",
-      "downloadedAt": "2026-12-12T07:56:44.202Z"
+      "downloadedAt": "2026-12-12T16:15:07.350Z"
     },
     {
       "id": "ee-plc-lab__7",
@@ -123,10 +112,15 @@
       "extractedTitle": "Virtual Labs",
       "aim": "Electrical Engineering Programmable Logic Controller Implementation Of PLC Arithmatic Instructions Aim: To Study computational / arithmatic instructions used in PLC ladder pogramming Study Comutational Instructions available in PLC Understand the use of arithmatic instructions",
       "theory": "Electrical Engineering Programmable Logic Controller Implementation Of PLC Arithmatic Instructions In case of PLC various instructions are available which can be used for computational purpose. The compute/math instructions evaluate arithmetic operations using an expression or a specific arithmetic instruction. Various instructions PLC can support are as follows. Add two values Subtract two values Multiply two values Divide two values Determine the remainder after one value is divided by another Calculate the square root of a value Take the opposite sign of a value Take the absolute value of a value When these operations are carried out in the PLC, the type should be the same for source and destination e.g. real, integer etc. You can use mix data types, but loss of accuracy and rounding error occurs. The instruction may take more time to execute. A compute/math instruction executes once each time the instruction is scanned as long as the rung-condition-in is true. Out of the above; ADD, SUB, MUL and DIV instructions are available in the PLC simulator. The input and output parameters associated with these instructions are: Input Parameter Enable input. If cleared, the instruction does not execute and outputs are not updated Value to add to Source B Value to add to Source A Output Parameter Enable output Result of the math instruction ADD instruction: The ADD instruction adds Source A to Source B and places the result in the Destination. When the instruction is used in Relay Ladder the output parameter conditions are defined as mentioned below. The rung-condition-out is set to false. rung-condition-in is false The rung-condition-out is set to false. rung-condition-in is",
-      "procedure": [],
+      "procedure": [
+        "Add a new rung.",
+        "Insert NO contact. Add the ADD block provided in the simulator. The screen shot will look as follows.",
+        "Assign tag to NO contact and enter the addresses. Enter values for source A and B. Observe following screen shot.",
+        "For executing the instruction switch to run mode. Toggle the input contact and see the result at output Y as shown below."
+      ],
       "simulationUrl": "https://plc-coep.vlabs.ac.in/exp/plc-arithmatic-instructions/simulation/index.html",
       "summary": "Electrical Engineering Programmable Logic Controller Implementation Of PLC Arithmatic Instructions Aim: To Study computational / arithmatic instructions used in PLC ladder pogramming Study Comutational Instructions available in PLC Understand the use of arithmatic instructions",
-      "downloadedAt": "2026-12-12T07:56:46.153Z"
+      "downloadedAt": "2026-12-12T16:15:07.459Z"
     },
     {
       "id": "ee-plc-lab__8",
@@ -146,7 +140,7 @@
       ],
       "simulationUrl": "https://plc-coep.vlabs.ac.in/exp/pid-controller/simulation/index.html",
       "summary": "Electrical Engineering Programmable Logic Controller Implementation Of PID Controller Aim: To understand working of PID function block. To understand proportional, integral and derivative control actions. To study working of PID instruction using PLC simulator. Observe the effect of change in Proporotional Band, Integral gain and Derivative gain values on PID performance",
-      "downloadedAt": "2026-12-12T07:56:44.231Z"
+      "downloadedAt": "2026-12-12T16:15:07.460Z"
     }
   ]
 }

@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/piezoelectric-sensors/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Vibration Characteristics of Aluminium Cantilever Beam Using Piezoelectric Sensor This experiment aims to study the vibration characteristics of an aluminium cantilever beam using piezoelectric-ceramic (PZT) sensor. The first natural frequency and the corresponding damping ratio is determined through vibration analysis.",
-      "downloadedAt": "2026-12-12T07:57:02.843Z"
+      "downloadedAt": "2026-12-12T16:15:36.569Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__2",
@@ -47,7 +47,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/electro-mechanical-impedance/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Identification of High Frequency Axial Modes of Beam in “Free-Free” Condition Using Electro-Mechanical Impedance (EMI) Technique This experiment aims to identify the high frequency modes of an aluminium beam in “free-free” condition (which otherwise cannot be captured by the usual vibration techniques) using the electromechanical impedance (EMI) technique.",
-      "downloadedAt": "2026-12-12T07:57:02.641Z"
+      "downloadedAt": "2026-12-12T16:15:36.451Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__3",
@@ -70,7 +70,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/portable-shaker/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Forced Excitation of Steel Beam Using Portable Shaker This experiment aims to obtain the vibration response of 3 m to 5.5 m long beam using a portable dynamic shaker. Unlike experiment 1 which deals with free vibration response, this experiment deals with forced vibration response. Using external shaker, the excitation can be effectively controlled. Modes otherwise missed out during impact excitation may be specifically excited.",
-      "downloadedAt": "2026-12-12T07:57:02.888Z"
+      "downloadedAt": "2026-12-12T16:15:37.166Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__4",
@@ -79,10 +79,21 @@
       "extractedTitle": "Photogrammetry for Displacement Measurement",
       "aim": "Civil Engineering Smart Structures and Dynamics Laboratory Photogrammetry for Displacement Measurement This experiment aims to use the photogrammetry technique to measure structural deflections. Photogrammetry technique relies on image processing to measure real-life deflections.",
       "theory": "Civil Engineering Smart Structures and Dynamics Laboratory Photogrammetry for Displacement Measurement This virtual experiment simulates measurement of structural deflections by image analysis. The simulated experimental setup is shown in Fig. 1. It consists of a simply supported aluminium beam which acts as the structure undergoing deflections. A stationary reference frame with two cross marks A and B 100 mm apart is fixed above the beam. The reference frame C is attached to the beam at the mid-point and marked as C. The beam is loaded leading to deflection and movement of C relative to A and B. The pictures of the set-up are captured before and after the movement to determine the deflection of the beam. Fig. 1 Experimental set up The photographs can be analysed for deflections using MS paint, MS word, ADOBE Photoshop or MATLAB. The pixel count of the normal drawn from C to AB can be used to determine the vertical deflections of C in mm, using the principle of proportioning and making use of the fact that the real distance between points A and B is 100 mm. If using MATLAB, following command can be used I = imread('filename'); The concept can be extended to structural dynamics problems also by taking pictures at a very small interval, say one hundredth of a second, and analyzing them using the computer.",
-      "procedure": [],
+      "procedure": [
+        "Click on start experiment button to start the experiment.",
+        "Step 1: a). Click on add button to add left block in the lab.",
+        "Step 1: b). Click on add button to add right block in the lab.",
+        "Step 1: c). Click on add button to add alluminium beam in the lab.",
+        "Step 1: d). Click on add button to add plate of beam in the lab.",
+        "Step 1: d). Click on add button to get marker to mark A, B, C points.",
+        "Step 1: e). Click on camera icon to capture screenshot.",
+        "Step 1: f). Click on eye icon to see the table top view for measurement.",
+        "Step 2: a). Click on calculate button.",
+        "Step 2: b). Click on next button."
+      ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/photogrammetry/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Photogrammetry for Displacement Measurement This experiment aims to use the photogrammetry technique to measure structural deflections. Photogrammetry technique relies on image processing to measure real-life deflections.",
-      "downloadedAt": "2026-12-12T07:57:04.563Z"
+      "downloadedAt": "2026-12-12T16:15:36.574Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__5",
@@ -91,17 +102,28 @@
       "extractedTitle": "Modes of Vibration of Simply Supported Beam Under Flexure",
       "aim": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Beam Under Flexure This simulation based experiment aims to study the modes of vibration of simply supported beams under flexure.",
       "theory": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Beam Under Flexure This simulation based experiment aims to study the modes of vibration of simply supported beams under flexure. The simply supported beam, a continuous system, is different from a discrete system, where stiffness, mass, and damping are modelled as discrete properties. An alternative method of modelling physical system, which is considered for this beam, is based on the principle of distributed mass and stiffness characteristics. Such a system for which stiffness and mass are considered to be distributed properties (rather than discrete) is referred as a distributed or continuous system. Unlike a discrete system that possess a finite number of degree of freedom (DOF), the distributed systems, which are considered to be composed of infinite number of infinitesimal mass particles, theoretically possess an infinite number of DOF. However, only the first few modes are significant. It is therefore not necessary to study all of them. This computational model of simply supported beam is based on distributed system. By using this online simulation, the student/user can easily determine the natural frequencies of beams and simulate the first five mode shapes. In addition, there is an exercise for user: The user can study and plot a graph between natural frequency and length of beams keeping all others factors constant. Similarly, relation between natural frequency and the Young’s modulus of elasticity can be studied. Figure 1 shows the profile of n th modes of vibration of a simply supported beam. where, L is the length of beam, EI is the flexural rigidity ( E =",
-      "procedure": [],
-      "simulationUrl": "",
+      "procedure": [
+        "Click on start experiment button to start the experiment.",
+        "Preparation of specimens:",
+        "Select all the parameters.",
+        "Step-1: a) Click on add button to bring blocks in the lab.",
+        "Step-1: b) Click on add button to bring beam in the lab.",
+        "Step-1: c) Click on blocks to arrange them in right position.",
+        "Step-1: d) Click on beam to put it on the blocks.",
+        "Click on calculate button to calculate Frequency.",
+        "Step-3: a) Click on add button to bring blocks in the lab.",
+        "Step-3: b) Click on add button to bring beam in the lab."
+      ],
+      "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-beam/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Beam Under Flexure This simulation based experiment aims to study the modes of vibration of simply supported beams under flexure.",
-      "downloadedAt": "2026-12-12T07:57:04.763Z"
+      "downloadedAt": "2026-12-12T16:15:36.594Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__6",
       "name": "Modes of Vibration of Simply Supported Plate",
       "url": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-plate/",
-      "extractedTitle": "Modes of Vibration of Simply Supported Square Plate",
-      "aim": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aim to study the modes of vibrations of square plate simply supported on all edges.",
+      "extractedTitle": "Modes of Vibration of Simply Supported Plate",
+      "aim": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aims to study the modes of vibrations of square plate simply supported on all edges. This plate is different from a discrete system, where the stiffness, mass and damping are modelled as discrete properties. The alternative continuous method of modelling physical system, which is considered here, is based on the principle of distributed mass and stiffness characteristics. Such a system is considered to be composed of an infinite number of infinitesimal particles. Theoretically, such a system possesses an in",
       "theory": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aims to study the modes of vibrations of square plate simply supported on all edges. This plate is different from a discrete system, where the stiffness, mass and damping are modelled as discrete properties. The alternative continuous method of modelling physical system, which is considered here, is based on the principle of distributed mass and stiffness characteristics. Such a system is considered to be composed of an infinite number of infinitesimal particles. Theoretically, such a system possesses an infinite number of degrees of freedom (DOF). However, only the first few modes are much significant. It is thus not necessary to study all of them. The distributed systems are considered. Theoretically, they possess an infinite number of degrees of freedom (DOF). Only the first few modes are much significant. It is thus not necessary to study all of them. The computational model of a square plate simply supported on all edges is based on continuous system approach. By using this online simulation, the student/user can easily determine the natural frequencies of plate as well as the corresponding mode shapes. In addition, there is an exercise for user. The user can study and plot a graph between the natural frequency and the length of the plate keeping all others factors constant. Similarly, relation between the natural frequency and the Young’s modulus of elasticity can be studied. For this plate, the frequencies f n and the mode shapes Φ(x,y) are given by (Mukhopadhyay, 2006) n and m are number of troughs/ crests in x and y directions",
       "procedure": [
         "Click start experiment button to start the experiment.",
@@ -111,8 +133,8 @@
         "Enter details for Specimen 3."
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/simply-supported-plate/simulation/index.html",
-      "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aim to study the modes of vibrations of square plate simply supported on all edges.",
-      "downloadedAt": "2026-12-12T07:57:03.406Z"
+      "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Modes of Vibration of Simply Supported Square Plate This simulation experiment aims to study the modes of vibrations of square plate simply supported on all edges. This plate is different from a discrete system, where the stiffness, mass and damping are modelled as discrete properties. The alternative continuous method of modelling physical system, which is considered here, is based on the principle of distributed mass and stiffness characteristics. Such a system is considered to be composed of an infinite number of infinitesimal particles. Theoretically, such a system possesses an in",
+      "downloadedAt": "2026-12-12T16:15:38.637Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__7",
@@ -129,7 +151,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/damage-detection/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Damage Detection and Qualitative Severity Estimation Using EMI Technique This experiment aims to teach the user, through a database of measured data, how occurrence of damage in a structure can be detected by using EMI technique.",
-      "downloadedAt": "2026-12-12T07:57:02.994Z"
+      "downloadedAt": "2026-12-12T16:15:36.905Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__8",
@@ -152,7 +174,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/sea-link-brigde/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Dynamics of Bandra Worli Sea Link Bridge This experiment aims to study the modes of vibration of a real-life bridge – Bandra Worli Sea Link Bridge.",
-      "downloadedAt": "2026-12-12T07:57:03.192Z"
+      "downloadedAt": "2026-12-12T16:15:36.659Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__9",
@@ -175,7 +197,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/thin-surface-bonded/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Piezoelectric Energy Harvesting and Structural Health Monitoring using Thin Surface Bonded PZT Patches This simulation based experiment is designed to teach the concept of piezoelectric energy harvesting through a combination of animation and the analytical model developed by Dr. Kaur and Prof. Bhalla (2014, 2015). The basic idea is to harvest vibration energy using thin PZT patch surface bonded on a bridge and to use that energy for structural health monitoring (SHM).",
-      "downloadedAt": "2026-12-12T07:57:03.432Z"
+      "downloadedAt": "2026-12-12T16:15:36.371Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__10",
@@ -198,7 +220,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/electro-mechanical-admittance/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Shear Lag Effect in Electro-Mechanical Impedance (EMI) Technique This simulation based experiment is designed to teach the concept of shear lag in piezo based sensing/actuation operating through the medium of a bonding layer. The effect of shear lag on EMI signatures is studied with the aid of analytical models",
-      "downloadedAt": "2026-12-12T07:57:02.731Z"
+      "downloadedAt": "2026-12-12T16:15:37.261Z"
     },
     {
       "id": "civil-smart-structures-and-dynamics-lab__11",
@@ -221,7 +243,7 @@
       ],
       "simulationUrl": "https://vssd-iitd.vlabs.ac.in/exp/corrosion-rate/simulation/index.html",
       "summary": "Civil Engineering Smart Structures and Dynamics Laboratory Corrosion Assessment in Rebars of RC Structures Using PZT Patches This simulation is based on experimental data measured during actual accelerated corrosion tests carried out on reinforced concrete (RC) structures.",
-      "downloadedAt": "2026-12-12T07:57:02.721Z"
+      "downloadedAt": "2026-12-12T16:15:37.047Z"
     }
   ]
 }

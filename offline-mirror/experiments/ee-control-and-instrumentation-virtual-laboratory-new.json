@@ -26,7 +26,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/arsonval-galvanometer-response/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Transient and Frequency Response of D’ Arsonval Galvanometer Aim of the experiment To find galvanometer constants (galvanometer displacement constant ( G ), restoring constant ( K ), moment of inertia ( J )). To find transient response of galvanometer. To find frequency response of galvanometer.",
-      "downloadedAt": "2026-12-12T07:56:42.809Z"
+      "downloadedAt": "2026-12-12T16:15:03.711Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/rectilinear-motion/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Study of Rectilinear Motion Aim of the experiment To study about Rectilinear motion of a Mass Spring Damper system. To observe Open Loop Step response for different masses in the Mass Spring Damper system. To identify the plant parameters (Mass of the carriage ( M c ), Spring Constant ( k ), Damping Coefficient ( c )). To calculate approximate hardware gain of the system.",
-      "downloadedAt": "2026-12-12T07:56:42.826Z"
+      "downloadedAt": "2026-12-12T16:15:03.593Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/study-dc-motor/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Study of DC Motor Aim of the experiment To study the torque-speed characteristics of a dc motor. Determine the transfer function of a dc motor.",
-      "downloadedAt": "2026-12-12T07:56:42.593Z"
+      "downloadedAt": "2026-12-12T16:15:04.682Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/ac-servomotor-transfer-function/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Determination of the Incremental Transfer Function of an AC Servomotor Aim of the experiment To find the incremental transfer function of an AC Servomotor.",
-      "downloadedAt": "2026-12-12T07:56:42.659Z"
+      "downloadedAt": "2026-12-12T16:15:03.596Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__5",
@@ -126,7 +126,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/process-trainer-setup/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of the Process Trainer Setup Aim of the experiment To characterize a typical process in terms of its time lags and control it using proportional and on-off control algorithms.",
-      "downloadedAt": "2026-12-12T07:56:42.937Z"
+      "downloadedAt": "2026-12-12T16:15:04.955Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__6",
@@ -151,7 +151,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/process-simulator-setup/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of the Process Simulator Setup Aim of the experiment To study the dynamic responses of linear processes and applications of proportional, integral, derivative control of the processes.",
-      "downloadedAt": "2026-12-12T07:56:42.631Z"
+      "downloadedAt": "2026-12-12T16:15:03.448Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__7",
@@ -175,14 +175,14 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/magnetic-levitation/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of Magnetic Levitation Aim of the experiment Controlling the magnetic levitation control system using PID controller.",
-      "downloadedAt": "2026-12-12T07:56:42.657Z"
+      "downloadedAt": "2026-12-12T16:15:04.939Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__8",
       "name": "Study and Operation of the DC Speed and Position Control Setup",
       "url": "https://ci-iitkgp.vlabs.ac.in/exp/dc-speed-position-control/",
       "extractedTitle": "Study and Operation of the DC Speed and Position Control Setup",
-      "aim": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of the DC Speed and Position Control Setup Aim of the experiment To find the tachogenerator constant. Open loop and closed loop speed control of dc motor. To study the pre amplifier characteristics of dc motor. Position control of dc motor.",
+      "aim": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of the DC Speed and Position Control Setup In the dc machine, the field winding is placed on the stator and the armature winding on the rotor. A dc current is passed through the field winding to produce flux in the machine. Voltage induced in the armature winding is alternating. A mechanical commutator and a brush assembly function as a rectifier or inverter, make the armature terminal voltage unidirectional. Fig. 1. Cross section view of a dc machine Although a dc machine can be operated as either a generator or a motor, at present its use as a generator is lim",
       "theory": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of the DC Speed and Position Control Setup In the dc machine, the field winding is placed on the stator and the armature winding on the rotor. A dc current is passed through the field winding to produce flux in the machine. Voltage induced in the armature winding is alternating. A mechanical commutator and a brush assembly function as a rectifier or inverter, make the armature terminal voltage unidirectional. Fig. 1. Cross section view of a dc machine Although a dc machine can be operated as either a generator or a motor, at present its use as a generator is limited because of the wide spread use of ac power. The dc machine is extensively used as a motor in industry. Its speed can be controlled over a wide range with relative ease. Large dc motors (in tens or hundreds of horsepower) are used in machine tools, printing presses, fans, pumps, hoists, cranes, paper mills, textile mills, rolling mills and so forth. Additionally, dc motors still dominate as traction motors used in transit cars and locomotives. Small dc machines (in fractional horsepower rating) are used primarily as control devices, such as tachogenerators for speed sensing and servomotors for positioning and tracking. The dc machine definitely plays an important role in industry. Speed Control of DC Motors The term 'speed control' stands for intentional speed variation, carried out manually or automatically. Natural speed change due to load, is not included in the term 'speed control'. DC motors are most suitable for wide range speed control and are therefore indispensable for many adjustable speed drives. The speed of a dc",
       "procedure": [
         "First connect the circuit diagram properly through the connecting dots (black dots) according to the instructions below in simulation page. Note: Example: connection point 1 - connection point 2 (drag the wire from connection point 1 by pressing left mouse button and release on connection point 2).",
@@ -199,8 +199,8 @@
         "Observe the tacho generator voltage in the black box above dc motor tacho unit plate."
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/dc-speed-position-control/simulation/index.html",
-      "summary": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of the DC Speed and Position Control Setup Aim of the experiment To find the tachogenerator constant. Open loop and closed loop speed control of dc motor. To study the pre amplifier characteristics of dc motor. Position control of dc motor.",
-      "downloadedAt": "2026-12-12T07:56:42.884Z"
+      "summary": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of the DC Speed and Position Control Setup In the dc machine, the field winding is placed on the stator and the armature winding on the rotor. A dc current is passed through the field winding to produce flux in the machine. Voltage induced in the armature winding is alternating. A mechanical commutator and a brush assembly function as a rectifier or inverter, make the armature terminal voltage unidirectional. Fig. 1. Cross section view of a dc machine Although a dc machine can be operated as either a generator or a motor, at present its use as a generator is lim",
+      "downloadedAt": "2026-12-12T16:15:04.933Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__9",
@@ -225,7 +225,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/temperature-control-system/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Temperature Control System Aim of the experiment To study the performance of various types of controllers (Proportional, Proportional-Integral, Proportional-Integral-Derivative and ON-OFF or relay) used to control the temperature of an oven.",
-      "downloadedAt": "2026-12-12T07:56:43.420Z"
+      "downloadedAt": "2026-12-12T16:15:02.878Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__10",
@@ -250,7 +250,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/two-tank-water-level-control/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Two Tank Water Level Control Aim of the experiment Study and operation of coupled tanks in two different configurations. i) Configuration-1 The control task involves accurately following a specified trajectory for the water level in the top tank (i.e. tank-1) based on the applied voltage to the pump. ii) Configuration-2 The control task is to accurately trace a specified trajectory for the water level in the bottom tank (i.e. tank-2) using the water flow discharged from the top tank (i.e. tank-1).",
-      "downloadedAt": "2026-12-12T07:56:42.675Z"
+      "downloadedAt": "2026-12-12T16:15:03.375Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__11",
@@ -275,7 +275,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/inverted-pendulum-system/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Study and Operation of Inverted Pendulum System Aim of the experiment To stabilize the inverted pendulum in the vertically upright position.",
-      "downloadedAt": "2026-12-12T07:56:43.418Z"
+      "downloadedAt": "2026-12-12T16:15:03.244Z"
     },
     {
       "id": "ee-control-and-instrumentation-virtual-laboratory-new__12",
@@ -300,7 +300,7 @@
       ],
       "simulationUrl": "https://ci-iitkgp.vlabs.ac.in/exp/simulation-control-systems/simulation/index.html",
       "summary": "Electrical Engineering Control and Instrumentation Laboratory Simulation of Control Systems Aim of the experiment To simulate some control systems and study their behaviour. To plot the response of a unity negative feedback system for different values of damping ratio (ζ = 0, 0.2, 0.4, 0.6, 0.8, 1.0) upto 10 sec when the inputs applied to the system are the unit step and unit impulse. To plot its rise time ( t r ), settling time ( t s ), % maximum overshoot for different values of ζ for step input. To plot three dimensional diagram of unit step and unit impulse response curves of the given system (taking x-axis as time (t), y-axis as ζ and z-",
-      "downloadedAt": "2026-12-12T07:56:42.708Z"
+      "downloadedAt": "2026-12-12T16:15:03.773Z"
     }
   ]
 }

@@ -7,8 +7,8 @@
       "id": "me-vibration-lab-ii-new__1",
       "name": "Free Vibration Analysis of Two Degree of Freedom System",
       "url": "https://vibration2-nitk.vlabs.ac.in/exp/free-vibration-analysis-two-degree-freedom/",
-      "extractedTitle": "Free Vibration Analysis of 2 DOF Undamped System",
-      "aim": "Mechanical Engineering Vibration Lab II Free Vibration Analysis of 2 DOF Undamped System To understand the application of initial excitation given on the Two DOF spring mass system and observe its characteristics by varying it's parameters.",
+      "extractedTitle": "Free Vibration Analysis of Two Degree of Freedom System",
+      "aim": "Mechanical Engineering Vibration Lab II Free Vibration Analysis of 2 DOF Undamped System A two degree of freedom system can be defined as a system, that requires two independent variables to describe its position from the equilibrium. It has two equations of motion i.e., for two masses or for each degree of freedom. It introduces the coupling phenomenon where the motion of any one of the two independent coordinates is dependent on the other, through the coupling springs or dash-pots. Consider an ideal two degrees of freedom system as shown in Fig 1, where the masses are constrained to move in the direction of the spring axes. Let x 1 x_1 x 1 ",
       "theory": "Mechanical Engineering Vibration Lab II Free Vibration Analysis of 2 DOF Undamped System A two degree of freedom system can be defined as a system, that requires two independent variables to describe its position from the equilibrium. It has two equations of motion i.e., for two masses or for each degree of freedom. It introduces the coupling phenomenon where the motion of any one of the two independent coordinates is dependent on the other, through the coupling springs or dash-pots. Consider an ideal two degrees of freedom system as shown in Fig 1, where the masses are constrained to move in the direction of the spring axes. Let x 1 x_1 x 1 ​ and x 2 x_2 x 2 ​ be the displacements of the masses at any instant measured from the equilibrium positions of these masses respectively, which are positive in the direction shown. Let’s assume X 2 X_2 X 2 ​ > X 1 X_1 X 1 ​ . Fig 1.(a) A schematic representation of Spring mass system (b) and its free body diagram Then the spring forces acting on these masses are shown below, giving us the following differential equations: m 1 x ¨ _ 1 + k 1 x 1 + k 2 ( x 1 − x 2 ) = 0 m_1 \\ddot{x}\\_1 + k_1 x_1 + k_2 (x_1 - x_2) = 0 m 1 ​ x ¨ _1 + k 1 ​ x 1 ​ + k 2 ​ ( x 1 ​ − x 2 ​ ) = 0 m 2 x ¨ _ 2 + k 2 ( x 2 − x 1 ) = 0 m_2 \\ddot{x}\\_2 + k_2 (x_2 - x_1) = 0 m 2 ​ x ¨ _2 + k 2 ​ ( x 2 ​ − x 1 ​ ) = 0 On re-arranging the equations, m 1 x ¨ 1 + ( k 1 + k 2 ) x 1 = k 2 x 2 m_1 \\ddot{x}_1 + (k_1 + k_2) x_1 = k_2 x_2 m 1 ​ x ¨ 1 ​ + ( k 1 ​ + k 2 ​ ) x 1 ​ = k 2 ​ x 2 ​ m 2 x ¨ 2 + k 2 x 2 = k 2 x 1 m_2 \\ddot{x}_2 + k_2 x_2 = k_2 x_1 m 2 ​ x ¨ 2 ​ + k 2 ​ x 2 ​ = k 2 ​ x 1 ​ Assuming the solutions for x 1 x_1 x 1 ​ and x 2 x_2 x 2 ​ to be harmonic in",
       "procedure": [
         "Click on the Simulation icon to view the simulation.",
@@ -19,15 +19,15 @@
         "click on the result icon to view the result."
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/free-vibration-analysis-two-degree-freedom/simulation/index.html",
-      "summary": "Mechanical Engineering Vibration Lab II Free Vibration Analysis of 2 DOF Undamped System To understand the application of initial excitation given on the Two DOF spring mass system and observe its characteristics by varying it's parameters.",
-      "downloadedAt": "2026-12-12T07:56:58.502Z"
+      "summary": "Mechanical Engineering Vibration Lab II Free Vibration Analysis of 2 DOF Undamped System A two degree of freedom system can be defined as a system, that requires two independent variables to describe its position from the equilibrium. It has two equations of motion i.e., for two masses or for each degree of freedom. It introduces the coupling phenomenon where the motion of any one of the two independent coordinates is dependent on the other, through the coupling springs or dash-pots. Consider an ideal two degrees of freedom system as shown in Fig 1, where the masses are constrained to move in the direction of the spring axes. Let x 1 x_1 x 1 ",
+      "downloadedAt": "2026-12-12T16:15:30.955Z"
     },
     {
       "id": "me-vibration-lab-ii-new__2",
       "name": "Impulse Response Analysis of Two Degree of Freedom System",
       "url": "https://vibration2-nitk.vlabs.ac.in/exp/impulse-response-analysis-two-degree-freedom/",
-      "extractedTitle": "Impulse Response Analysis of 2 DOF System",
-      "aim": "Mechanical Engineering Vibration Lab II Impulse Response Analysis of 2 DOF System To visualize response of a 2 DOF system and find natural frequencies of system under impulse excitation.",
+      "extractedTitle": "Impulse Response Analysis of Two Degree of Freedom System",
+      "aim": "Mechanical Engineering Vibration Lab II Impulse Response Analysis of 2 DOF System Impulse force can be defined as a large magnitude force that acts for a short time. An example of an Impulse force is a blast load applied on top of a building. For this experiment, a building with two floors is considered. A blast load is a load applied on the structure which comes immediately after an explosion. It combines overpressure and impulse which lasts for a short duration of time. The response of the structure due to the impulse load is influenced by the stiffness and mass of the structure. However, the stiffness and mass of the structures are influen",
       "theory": "Mechanical Engineering Vibration Lab II Impulse Response Analysis of 2 DOF System Impulse force can be defined as a large magnitude force that acts for a short time. An example of an Impulse force is a blast load applied on top of a building. For this experiment, a building with two floors is considered. A blast load is a load applied on the structure which comes immediately after an explosion. It combines overpressure and impulse which lasts for a short duration of time. The response of the structure due to the impulse load is influenced by the stiffness and mass of the structure. However, the stiffness and mass of the structures are influenced by the nature of construction and materials used. The magnitude of the impulse force can be calculated by the impulse momentum principle. Impulse = F Δ T = m x ˙ 2 − m x ˙ 1 \\text{Impulse} = F \\Delta T = m \\dot{x}_2 - m \\dot{x}_1 Impulse = F Δ T = m x ˙ 2 ​ − m x ˙ 1 ​ The initial conditions are given by x ( t = 0 ) = x 0 = 0 x(t=0) = x_0 = 0 x ( t = 0 ) = x 0 ​ = 0 x ˙ ( t = 0 ) = x ˙ 0 = 1 m \\dot{x}(t=0) = \\dot{x}_0 = \\frac{1}{m} x ˙ ( t = 0 ) = x ˙ 0 ​ = m 1 ​ The governing differential equation are, m 1 x ¨ 1 ( t ) + ( k 1 + k 2 ) x 1 ( t ) − k 2 x 2 ( t ) = 0 m_1 \\ddot{x}_1(t) + (k_1 + k_2) x_1(t) - k_2 x_2(t) = 0 m 1 ​ x ¨ 1 ​ ( t ) + ( k 1 ​ + k 2 ​ ) x 1 ​ ( t ) − k 2 ​ x 2 ​ ( t ) = 0 m 2 x ¨ 2 ( t ) − k 2 x 1 ( t ) + k 2 x 2 ( t ) = 0 m_2 \\ddot{x}_2(t) - k_2 x_1(t) + k_2 x_2(t) = 0 m 2 ​ x ¨ 2 ​ ( t ) − k 2 ​ x 1 ​ ( t ) + k 2 ​ x 2 ​ ( t ) = 0 Writing in matrix form, [ m 1 0 0 m 2 ] { x ¨ 1 ( t ) x ¨ 2 ( t ) } + [ k 1 + k 2 − k 2 − k 2 k 2 ] { x 1 ( t ) x 2 ( t ) } = { 0 0 } \\begin{bmatrix} m_1 & 0 \\\\ 0 & m_2",
       "procedure": [
         "Click on the Simulation icon to view the simulation.",
@@ -38,15 +38,15 @@
         "Click on the Next or Prev icon to cycle through different pages."
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/impulse-response-analysis-two-degree-freedom/simulation/index.html",
-      "summary": "Mechanical Engineering Vibration Lab II Impulse Response Analysis of 2 DOF System To visualize response of a 2 DOF system and find natural frequencies of system under impulse excitation.",
-      "downloadedAt": "2026-12-12T07:56:58.802Z"
+      "summary": "Mechanical Engineering Vibration Lab II Impulse Response Analysis of 2 DOF System Impulse force can be defined as a large magnitude force that acts for a short time. An example of an Impulse force is a blast load applied on top of a building. For this experiment, a building with two floors is considered. A blast load is a load applied on the structure which comes immediately after an explosion. It combines overpressure and impulse which lasts for a short duration of time. The response of the structure due to the impulse load is influenced by the stiffness and mass of the structure. However, the stiffness and mass of the structures are influen",
+      "downloadedAt": "2026-12-12T16:15:31.299Z"
     },
     {
       "id": "me-vibration-lab-ii-new__3",
       "name": "Tuned Dynamic Vibration Absorber",
       "url": "https://vibration2-nitk.vlabs.ac.in/exp/tuned-dynamic-vibration-absorber/",
       "extractedTitle": "Tuned Dynamic Vibration Absorber",
-      "aim": "Mechanical Engineering Vibration Lab II Tuned Dynamic Vibration Absorber To understand the response characteristics of tuned vibration absorber under variable frequency excitation.",
+      "aim": "Mechanical Engineering Vibration Lab II Tuned Dynamic Vibration Absorber A vibration absorber is a mechanical device which is tuned to reduce or eliminate undesired vibrations, it must shift the natural frequencies, away from the excitation frequency, as shown in Fig. 1. Fig. 1 Comparing response of system, with and without absorber An additional spring mass system is attached to the main spring mass system, so that the resonance of the original system will not occur. The addition of spring mass system results in a two degree of freedom system, having two natural frequencies. General applications include reciprocating tools such as saws, dril",
       "theory": "Mechanical Engineering Vibration Lab II Tuned Dynamic Vibration Absorber A vibration absorber is a mechanical device which is tuned to reduce or eliminate undesired vibrations, it must shift the natural frequencies, away from the excitation frequency, as shown in Fig. 1. Fig. 1 Comparing response of system, with and without absorber An additional spring mass system is attached to the main spring mass system, so that the resonance of the original system will not occur. The addition of spring mass system results in a two degree of freedom system, having two natural frequencies. General applications include reciprocating tools such as saws, drills, rotary hammers which requires to balance the reciprocating force. Fig. 2 shows a schematic representation of an undamped dynamic vibration absorber. Fig. 2 Undamped dynamic vibration absorber. Mathematically, a mass m 2 m_2 m 2 ​ attached to a machine of mass m 1 m_1 m 1 ​ , through a stiffness of k 2 k_2 k 2 ​ , will be m 1 x ¨ 1 + k 1 x 1 + k 2 ( x 1 − x 2 ) = F 0 sin ⁡ ω t m_1 \\ddot{x}_1 + k_1 x_1 + k_2 (x_1 - x_2) = F_0 \\sin \\omega t m 1 ​ x ¨ 1 ​ + k 1 ​ x 1 ​ + k 2 ​ ( x 1 ​ − x 2 ​ ) = F 0 ​ sin ω t m 2 x ¨ 2 + k 2 ( x 2 − x 1 ) = 0 m_2 \\ddot{x}_2 + k_2 (x_2 - x_1) = 0 m 2 ​ x ¨ 2 ​ + k 2 ​ ( x 2 ​ − x 1 ​ ) = 0 By assuming harmonic solution, x j ( t ) = X j sin ⁡ ω t , j = 1 , 2 x_j(t) = X_j \\sin \\omega t, \\quad j = 1, 2 x j ​ ( t ) = X j ​ sin ω t , j = 1 , 2 The steady state amplitudes are, X 1 = ( k 2 − m 2 ω 2 ) F 0 ( k 1 + k 2 − m 1 ω 2 ) ( k 2 − m 2 ω 2 ) − k 2 2 X_1 = \\frac{(k_2 - m_2 \\omega^2) F_0}{(k_1 + k_2 - m_1 \\omega^2)(k_2 - m_2 \\omega^2) - k_2^2} X 1 ​ = ( k 1 ​ + k 2 ​ − m 1 ​ ω 2 ) ( k 2 ​ − m 2 ​ ω 2 ) −",
       "procedure": [
         "Click on the Simulation icon to view the simulation.",
@@ -56,15 +56,15 @@
         "click on the result icon to view the result."
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/tuned-dynamic-vibration-absorber/simulation/index.html",
-      "summary": "Mechanical Engineering Vibration Lab II Tuned Dynamic Vibration Absorber To understand the response characteristics of tuned vibration absorber under variable frequency excitation.",
-      "downloadedAt": "2026-12-12T07:56:58.343Z"
+      "summary": "Mechanical Engineering Vibration Lab II Tuned Dynamic Vibration Absorber A vibration absorber is a mechanical device which is tuned to reduce or eliminate undesired vibrations, it must shift the natural frequencies, away from the excitation frequency, as shown in Fig. 1. Fig. 1 Comparing response of system, with and without absorber An additional spring mass system is attached to the main spring mass system, so that the resonance of the original system will not occur. The addition of spring mass system results in a two degree of freedom system, having two natural frequencies. General applications include reciprocating tools such as saws, dril",
+      "downloadedAt": "2026-12-12T16:15:31.028Z"
     },
     {
       "id": "me-vibration-lab-ii-new__4",
       "name": "Motor on a Foundation as a Two Degree of Freedom System - Free vibration",
       "url": "https://vibration2-nitk.vlabs.ac.in/exp/motor-foundation-two-degree/",
-      "extractedTitle": "Motor on a Foundation as a 2DOF system - Free Vibration",
-      "aim": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Free Vibration To understand the behaviour of 2DOF system with rotating unbalance under free vibrations",
+      "extractedTitle": "Motor on a Foundation as a Two Degree of Freedom System - Free vibration",
+      "aim": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Free Vibration An electric motor as shown in Fig. 1, is used for power transmission. It consists of many parts such as stator and rotor, where the performance of motor depends on how precisely it's rotor is manufactured. A simple error wile manufacturing a rotor leads to unbalanced forces acting on the entire system, that creates unwanted vibrations. Fig. 1. Schematic of Motor Now, to analyze the vibration of the motor with rotation of unbalance of mass is modelled as 2DOF system as shown in Fig. 2. Fig. 2. Schematic of motor of unbalanced mass as 2DOF (a) Combin",
       "theory": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Free Vibration An electric motor as shown in Fig. 1, is used for power transmission. It consists of many parts such as stator and rotor, where the performance of motor depends on how precisely it's rotor is manufactured. A simple error wile manufacturing a rotor leads to unbalanced forces acting on the entire system, that creates unwanted vibrations. Fig. 1. Schematic of Motor Now, to analyze the vibration of the motor with rotation of unbalance of mass is modelled as 2DOF system as shown in Fig. 2. Fig. 2. Schematic of motor of unbalanced mass as 2DOF (a) Combined system (b) Free body diagram A two degree of freedom system can be defined as a system, that requires two independent variables to describe its position from the equilibrium. It has two equations of motion i.e., for two masses or for each degree of freedom. It introduces the coupling phenomenon where the motion of any one of the two independent coordinates is dependent on the other, through the coupling springs or dash-pots. Consider an ideal two degrees of freedom system as shown in Fig. 2, where the masses are constrained to move in the direction of the spring axes. Let x 1 x_1 x 1 ​ and x 2 x_2 x 2 ​ be the displacements of the masses at any instant measured from the equilibrium positions of these masses respectively, which are positive in the direction shown. Let’s assume x 2 x_2 x 2 ​ > x 1 x_1 x 1 ​ The governing differential equations are m 1 x ¨ 1 + k 1 ( x 1 − x 2 ) = 0 m_1 \\ddot{x}_1 + k_1 (x_1 - x_2) = 0 m 1 ​ x ¨ 1 ​ + k 1 ​ ( x 1 ​ − x 2 ​ ) = 0 m 1 x ¨ 2 + k 2 x 2 − k 1 ( x 1 − x 2 ) = 0 m_1 \\ddot{x}_2 + k_2 x_2 -",
       "procedure": [
         "Click on the Simulation icon to view the simulation.",
@@ -75,15 +75,15 @@
         "click on the result icon to view the result."
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/motor-foundation-two-degree/simulation/index.html",
-      "summary": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Free Vibration To understand the behaviour of 2DOF system with rotating unbalance under free vibrations",
-      "downloadedAt": "2026-12-12T07:56:58.660Z"
+      "summary": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Free Vibration An electric motor as shown in Fig. 1, is used for power transmission. It consists of many parts such as stator and rotor, where the performance of motor depends on how precisely it's rotor is manufactured. A simple error wile manufacturing a rotor leads to unbalanced forces acting on the entire system, that creates unwanted vibrations. Fig. 1. Schematic of Motor Now, to analyze the vibration of the motor with rotation of unbalance of mass is modelled as 2DOF system as shown in Fig. 2. Fig. 2. Schematic of motor of unbalanced mass as 2DOF (a) Combin",
+      "downloadedAt": "2026-12-12T16:15:31.233Z"
     },
     {
       "id": "me-vibration-lab-ii-new__5",
       "name": "Motor on a Foundation as a Two Degree of Freedom System-Forced vibration with rotating unbalance",
       "url": "https://vibration2-nitk.vlabs.ac.in/exp/motor-foundation-two-degree-rotating-unbalance/",
-      "extractedTitle": "Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance",
-      "aim": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance To understand the behaviour of 2DOF system with rotating unbalance under forced vibration",
+      "extractedTitle": "Motor on a Foundation as a Two Degree of Freedom System-Forced vibration with rotating unbalance",
+      "aim": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance An electric motor as shown in Fig. 1, is used for power transmission. It consists of many parts such as stator and rotor, where the performance of motor depends on how precisely it's rotor is manufactured. A simple error wile manufacturing a rotor leads to unbalanced forces acting on the entire system, that creates unwanted vibrations. Fig. 1. Schematic of Motor Now, to analyze the vibration of the motor with rotation of unbalance of mass is modelled as 2DOF system as shown in Fig. 2. Fig. 2. Schematic of motor of unbalanc",
       "theory": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance An electric motor as shown in Fig. 1, is used for power transmission. It consists of many parts such as stator and rotor, where the performance of motor depends on how precisely it's rotor is manufactured. A simple error wile manufacturing a rotor leads to unbalanced forces acting on the entire system, that creates unwanted vibrations. Fig. 1. Schematic of Motor Now, to analyze the vibration of the motor with rotation of unbalance of mass is modelled as 2DOF system as shown in Fig. 2. Fig. 2. Schematic of motor of unbalanced mass as 2DOF a. Combined system b. Free body diagram A two degree of freedom system can be defined as a system, that requires two independent variables to describe its position from the equilibrium. It has two equations of motion i.e., for two masses or for each degree of freedom. It introduces the coupling phenomenon where the motion of any one of the two independent coordinates is dependent on the other, through the coupling springs or dash-pots. Consider an ideal two degrees of freedom system as shown in Fig. 2, where the masses are constrained to move in the direction of the spring axes. Let x 1 x_1 x 1 ​ and x 2 x_2 x 2 ​ be the displacements of the masses at any instant measured from the equilibrium positions of these masses respectively, which are positive in the direction shown. Let’s assume X 2 X_2 X 2 ​ > X 1 X_1 X 1 ​ The governing differential equations are m 1 x ¨ 1 + k 1 ( x 1 − x 2 ) = F 0 sin ⁡ ω t m_1 \\ddot{x}_1 + k_1 (x_1 - x_2) = F_0 \\sin \\omega t m 1 ​ x ¨ 1 ​ + k 1 ​ ( x 1 ​ − x 2 ​ ) = F 0 ​ sin ω t m 1 x ¨ 2",
       "procedure": [
         "Click on the Simulation icon to view the simulation.",
@@ -93,15 +93,15 @@
         "Click on the Graph icon to view the graph."
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/motor-foundation-two-degree-rotating-unbalance/simulation/index.html",
-      "summary": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance To understand the behaviour of 2DOF system with rotating unbalance under forced vibration",
-      "downloadedAt": "2026-12-12T07:56:58.473Z"
+      "summary": "Mechanical Engineering Vibration Lab II Motor on a Foundation as a 2DOF system - Forced Vibration with rotating unbalance An electric motor as shown in Fig. 1, is used for power transmission. It consists of many parts such as stator and rotor, where the performance of motor depends on how precisely it's rotor is manufactured. A simple error wile manufacturing a rotor leads to unbalanced forces acting on the entire system, that creates unwanted vibrations. Fig. 1. Schematic of Motor Now, to analyze the vibration of the motor with rotation of unbalance of mass is modelled as 2DOF system as shown in Fig. 2. Fig. 2. Schematic of motor of unbalanc",
+      "downloadedAt": "2026-12-12T16:15:31.118Z"
     },
     {
       "id": "me-vibration-lab-ii-new__6",
       "name": "Forging hammer as a Two Degree of Freedom System - Free vibration",
       "url": "https://vibration2-nitk.vlabs.ac.in/exp/forging-hammer-two-degree-freedom/",
-      "extractedTitle": "Forging hammer as 2DOF system - Free Vibration",
-      "aim": "Mechanical Engineering Vibration Lab II Forging hammer as 2DOF system - Free Vibration To visualize response of forging hammer as a 2 DOF system under free vibrations.",
+      "extractedTitle": "Forging hammer as a Two Degree of Freedom System - Free vibration",
+      "aim": "Mechanical Engineering Vibration Lab II Forging hammer as 2DOF system - Free Vibration Forging is a manufacturing process which involves shaping metals using localized compressive forces i.e., blows are delivered by hammers on the billet. The governing differential equation are, m 1 x ¨ 1 ( t ) + ( k 1 + k 2 ) x 1 ( t ) − k 2 x 2 ( t ) = 0 m_1 \\ddot{x}_1(t) + (k_1 + k_2) x_1(t) - k_2 x_2(t) = 0 m 1 ​ x ¨ 1 ​ ( t ) + ( k 1 ​ + k 2 ​ ) x 1 ​ ( t ) − k 2 ​ x 2 ​ ( t ) = 0 m 2 x ¨ 2 ( t ) − k 2 x 1 ( t ) + k 2 x 2 ( t ) = 0 m_2 \\ddot{x}_2(t) - k_2 x_1(t) + k_2 x_2(t) = 0 m 2 ​ x ¨ 2 ​ ( t ) − k 2 ​ x 1 ​ ( t ) + k 2 ​ x 2 ​ ( t ) = 0 Writing in m",
       "theory": "Mechanical Engineering Vibration Lab II Forging hammer as 2DOF system - Free Vibration Forging is a manufacturing process which involves shaping metals using localized compressive forces i.e., blows are delivered by hammers on the billet. The governing differential equation are, m 1 x ¨ 1 ( t ) + ( k 1 + k 2 ) x 1 ( t ) − k 2 x 2 ( t ) = 0 m_1 \\ddot{x}_1(t) + (k_1 + k_2) x_1(t) - k_2 x_2(t) = 0 m 1 ​ x ¨ 1 ​ ( t ) + ( k 1 ​ + k 2 ​ ) x 1 ​ ( t ) − k 2 ​ x 2 ​ ( t ) = 0 m 2 x ¨ 2 ( t ) − k 2 x 1 ( t ) + k 2 x 2 ( t ) = 0 m_2 \\ddot{x}_2(t) - k_2 x_1(t) + k_2 x_2(t) = 0 m 2 ​ x ¨ 2 ​ ( t ) − k 2 ​ x 1 ​ ( t ) + k 2 ​ x 2 ​ ( t ) = 0 Writing in matrix form, [ m 1 0 0 m 2 ] { x ¨ 1 ( t ) x ¨ 2 ( t ) } + [ k 1 + k 2 − k 2 − k 2 k 2 ] { x 1 ( t ) x 2 ( t ) } = { 0 0 } \\begin{bmatrix} m_1 & 0 \\\\ 0 & m_2 \\end{bmatrix} \\begin{Bmatrix} \\ddot{x}_1(t) \\\\ \\ddot{x}_2(t) \\end{Bmatrix} + \\begin{bmatrix} k_1 + k_2 & -k_2 \\\\ -k_2 & k_2 \\end{bmatrix} \\begin{Bmatrix} x_1(t) \\\\ x_2(t) \\end{Bmatrix} = \\begin{Bmatrix} 0 \\\\ 0 \\end{Bmatrix} [ m 1 ​ 0 ​ 0 m 2 ​ ​ ] { x ¨ 1 ​ ( t ) x ¨ 2 ​ ( t ) ​ } + [ k 1 ​ + k 2 ​ − k 2 ​ ​ − k 2 ​ k 2 ​ ​ ] { x 1 ​ ( t ) x 2 ​ ( t ) ​ } = { 0 0 ​ } x 1 ( t ) = X 1 cos ⁡ ( ω t + ϕ ) x_1(t) = X_1 \\cos(\\omega t + \\phi) x 1 ​ ( t ) = X 1 ​ cos ( ω t + ϕ ) x 2 ( t ) = X 2 cos ⁡ ( ω t + ϕ ) x_2(t) = X_2 \\cos(\\omega t + \\phi) x 2 ​ ( t ) = X 2 ​ cos ( ω t + ϕ ) Substituting this and writing in the matrix form, [ − m 1 ω 2 + k 1 + k 2 − k 2 − k 2 − m 2 ω 2 + k 2 ] { X 1 X 2 } = { 0 0 } \\begin{bmatrix} -m_1 \\omega^2 + k_1 + k_2 & -k_2 \\\\ -k_2 & -m_2 \\omega^2 + k_2 \\end{bmatrix} \\begin{Bmatrix} X_1 \\\\ X_2 \\end{Bmatrix} = \\begin{Bmatrix} 0 \\\\ 0 \\end{Bmatrix} [ − m 1 ​ ω 2",
       "procedure": [
         "Click on the Simulation icon to view the simulation.",
@@ -113,8 +113,8 @@
         "Click on the Refresh icon to restart the experiment."
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/forging-hammer-two-degree-freedom/simulation/index.html",
-      "summary": "Mechanical Engineering Vibration Lab II Forging hammer as 2DOF system - Free Vibration To visualize response of forging hammer as a 2 DOF system under free vibrations.",
-      "downloadedAt": "2026-12-12T07:56:58.482Z"
+      "summary": "Mechanical Engineering Vibration Lab II Forging hammer as 2DOF system - Free Vibration Forging is a manufacturing process which involves shaping metals using localized compressive forces i.e., blows are delivered by hammers on the billet. The governing differential equation are, m 1 x ¨ 1 ( t ) + ( k 1 + k 2 ) x 1 ( t ) − k 2 x 2 ( t ) = 0 m_1 \\ddot{x}_1(t) + (k_1 + k_2) x_1(t) - k_2 x_2(t) = 0 m 1 ​ x ¨ 1 ​ ( t ) + ( k 1 ​ + k 2 ​ ) x 1 ​ ( t ) − k 2 ​ x 2 ​ ( t ) = 0 m 2 x ¨ 2 ( t ) − k 2 x 1 ( t ) + k 2 x 2 ( t ) = 0 m_2 \\ddot{x}_2(t) - k_2 x_1(t) + k_2 x_2(t) = 0 m 2 ​ x ¨ 2 ​ ( t ) − k 2 ​ x 1 ​ ( t ) + k 2 ​ x 2 ​ ( t ) = 0 Writing in m",
+      "downloadedAt": "2026-12-12T16:15:31.220Z"
     },
     {
       "id": "me-vibration-lab-ii-new__7",
@@ -134,7 +134,7 @@
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/forging-hammer-system-impulse-excitation/simulation/index.html",
       "summary": "Mechanical Engineering Vibration Lab II Forging Hammer as 2DOF system - Impulse Excitation To visualize the transient response of forging hammer as a 2 DOF system under impulse excitation.",
-      "downloadedAt": "2026-12-12T07:56:58.548Z"
+      "downloadedAt": "2026-12-12T16:15:30.078Z"
     },
     {
       "id": "me-vibration-lab-ii-new__8",
@@ -143,15 +143,10 @@
       "extractedTitle": "Automotive Vehicle as a Two Degree of Freedom System",
       "aim": "Mechanical Engineering Vibration Lab II Automotive Vehicle as a Two Degree of Freedom System To visualize pitch (angular motion) and bounce (up and down linear motion) motions and locate nodes of the automobile by varying torque, frequency, stiffness of the front wheel and rear wheel, and center of gravity of the automobile.",
       "theory": "Mechanical Engineering Vibration Lab II Automotive Vehicle as a Two Degree of Freedom System An automobile carries passengers or goods from one place to another. Generally, it consists of a suspension, tire, and other electrical systems which assist in either the maintenance or efficient functioning of the vehicle. The automobile can be modeled as a two-degree-of-freedom lumped parametric system to study pitch and bounce motions, as shown in Figure 1. Fig. 1. Pitch and bounce motion of a Car As a two-degree of freedom system, x (bounce) and θ (pitch) are the independent parameters that will give the equations of motion. m x ¨ = − k f ( x − l 1 θ ) − k r ( x + l 2 θ ) m\\ddot x = -k_f(x - l_1 \\theta) - k_r(x+l_2\\theta) m x ¨ = − k f ​ ( x − l 1 ​ θ ) − k r ​ ( x + l 2 ​ θ ) J 0 θ ¨ = k f ( x − l 1 θ ) l 1 − k r ( x + l 2 θ ) l 2 J_0\\ddot \\theta = k_f(x - l_1 \\theta)l_1 - k_r(x + l_2\\theta)l_2 J 0 ​ θ ¨ = k f ​ ( x − l 1 ​ θ ) l 1 ​ − k r ​ ( x + l 2 ​ θ ) l 2 ​ In the matrix form, [ m 0 0 J 0 ] { x ¨ θ ¨ } + [ ( k f + k r ) − ( k f l 1 − k r l 2 ) − ( k f l 1 − k r l 2 ) ( k f l 1 2 + k r l 2 2 ) ] { x θ } = { 0 0 } \\begin{bmatrix} \\end{bmatrix} \\begin{Bmatrix} \\ddot{\\theta} \\end{Bmatrix} + \\begin{bmatrix} (k_{f} + k_{r}) & -(k_{f}l_{1} - k_{r}l_{2}) \\\\ -(k_{f}l_{1} - k_{r}l_{2}) & (k_{f}l_{1}^{2} + k_{r}l_{2}^{2}) \\end{bmatrix} \\begin{Bmatrix} \\end{Bmatrix} = \\begin{Bmatrix} \\end{Bmatrix} [ m 0 ​ 0 J 0 ​ ​ ] { x ¨ θ ¨ ​ } + [ ( k f ​ + k r ​ ) − ( k f ​ l 1 ​ − k r ​ l 2 ​ ) ​ − ( k f ​ l 1 ​ − k r ​ l 2 ​ ) ( k f ​ l 1 2 ​ + k r ​ l 2 2 ​ ) ​ ] { x θ ​ } = { 0 0 ​ } Assuming a harmonic solution, x ( t ) = X c o s ( ω t + ϕ ) θ ( t ) = θ cos ⁡ ( ω t + ϕ ) x(t) = X",
-      "procedure": [
-        "Click on the Simulation icon to view the simulation screen.",
-        "In order to view the variable section click on the Variable icon.",
-        "Click on Play icon to run the simulation and click on Pause icon to stop it.",
-        "Click on the Result icon to view the result tab."
-      ],
+      "procedure": [],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/automotive-vehicle-static-dynamics-coupling/simulation/index.html",
       "summary": "Mechanical Engineering Vibration Lab II Automotive Vehicle as a Two Degree of Freedom System To visualize pitch (angular motion) and bounce (up and down linear motion) motions and locate nodes of the automobile by varying torque, frequency, stiffness of the front wheel and rear wheel, and center of gravity of the automobile.",
-      "downloadedAt": "2026-12-12T07:56:59.319Z"
+      "downloadedAt": "2026-12-12T16:15:31.741Z"
     },
     {
       "id": "me-vibration-lab-ii-new__9",
@@ -169,7 +164,7 @@
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/torsional-system-two-degree-freedom/simulation/index.html",
       "summary": "Mechanical Engineering Vibration Lab II Torsional System as Two Degree of Freedom System To visualize torsional oscillations of a two-degree-of-freedom system and find its natural frequencies.",
-      "downloadedAt": "2026-12-12T07:56:58.560Z"
+      "downloadedAt": "2026-12-12T16:15:29.863Z"
     },
     {
       "id": "me-vibration-lab-ii-new__10",
@@ -187,7 +182,7 @@
       ],
       "simulationUrl": "https://vibration2-nitk.vlabs.ac.in/exp/compound-pendulum/simulation/index.html",
       "summary": "Mechanical Engineering Vibration Lab II Double Pendulum To understand the response characteristics of the double pendulum, by varying the paramenters such as mass, length and angle of the pendulum.",
-      "downloadedAt": "2026-12-12T07:56:58.626Z"
+      "downloadedAt": "2026-12-12T16:15:29.981Z"
     }
   ]
 }

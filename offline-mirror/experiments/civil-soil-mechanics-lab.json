@@ -22,7 +22,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/water-content/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Water Content To determine the water content of a soil sample using the standard oven drying method.",
-      "downloadedAt": "2026-12-12T07:57:04.445Z"
+      "downloadedAt": "2026-12-12T16:15:36.899Z"
     },
     {
       "id": "civil-soil-mechanics-lab__2",
@@ -42,7 +42,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/unit-weight/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics To determine the field density or unit weight of a soil sample using the core cutter method.",
-      "downloadedAt": "2026-12-12T07:57:03.337Z"
+      "downloadedAt": "2026-12-12T16:15:37.146Z"
     },
     {
       "id": "civil-soil-mechanics-lab__3",
@@ -62,7 +62,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/specific-gravity/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Specific Gravity To determine the specific gravity of a soil sample using the pycnometer method.",
-      "downloadedAt": "2026-12-12T07:57:03.055Z"
+      "downloadedAt": "2026-12-12T16:15:36.955Z"
     },
     {
       "id": "civil-soil-mechanics-lab__4",
@@ -83,7 +83,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/grain-size-distribution/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Grain Size Distribution To determine the grain size distribution of a soil sample and classify the soil based on particle size.",
-      "downloadedAt": "2026-12-12T07:57:03.508Z"
+      "downloadedAt": "2026-12-12T16:15:37.174Z"
     },
     {
       "id": "civil-soil-mechanics-lab__5",
@@ -108,7 +108,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/atterberg-limits/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Atterberg Limits To determine the liquid limit and plastic limit of a given soil sample.",
-      "downloadedAt": "2026-12-12T07:57:03.020Z"
+      "downloadedAt": "2026-12-12T16:15:37.291Z"
     },
     {
       "id": "civil-soil-mechanics-lab__6",
@@ -117,23 +117,10 @@
       "extractedTitle": "Permeability",
       "aim": "Civil Engineering Soil Mechanics Permeability To determine the coefficient of permeability of a soil sample using the constant head and variable head permeability tests.",
       "theory": "Civil Engineering Soil Mechanics Permeability Permeability is the property of soil that permits the flow of water through its interconnected void spaces. The ease with which water flows through soil is measured by the coefficient of permeability. The coefficient of permeability, denoted by k k k , represents the velocity of flow through a soil under a unit hydraulic gradient and has the dimensions of velocity. Importance of Permeability Permeability influences: Seepage through earth dams. Drainage of foundations. Groundwater flow. Consolidation of soils. Stability of slopes and retaining structures. Knowledge of permeability is essential for many geotechnical engineering problems. Principle of Permeability Tests The determination of permeability is based on Darcy's law, which states that the rate of flow through a porous medium is proportional to the hydraulic gradient. Q Q Q = discharge per unit time, k k k = coefficient of permeability, A A A = cross-sectional area, i i i = hydraulic gradient. Constant Head Test The constant head test is suitable for coarse-grained soils such as sands and gravels. k = Q L A h t k=\\frac{QL}{Aht} k = A h t Q L ​ Q Q Q = quantity of water collected, L L L = length of soil specimen, A A A = cross-sectional area, h h h = hydraulic head difference, t t t = time. Variable Head Test The variable head test is suitable for fine-grained soils such as silts and clays. k = 2.303 a L A t log ⁡ 10 ( h 1 h 2 ) k=\\frac{2.303aL}{At}\\log_{10}\\left(\\frac{h_1}{h_2}\\right) k = A t 2.303 a L ​ lo g 10 ​ ( h 2 ​ h 1 ​ ​ ) a a a = cross-sectional area of standpipe, L L L = specimen length, A A A = specimen area, t t t = elapsed time, h 1 h_1 h 1 ​ = initial",
-      "procedure": [
-        "Add a permeameter from the apparatus menu.",
-        "Add filters from the apparatus menu to the top and bottom of the permeameter. Each of the filters has an attached pipe for inflow/outflow of liquid.",
-        "Add a water supply from the apparatus menu to the top filter's pipe. This consists of a filled reservoir and a tap. The tap is to maintain a constant head at the input/reservoir.",
-        "Add a container from the apparatus menu to collect the outgoing liquid (water). The container has markings to help determine the quantity of water collected.",
-        "Allow water to flow through the permeameter (and hence the soil) by clicking on the reservoir. Observe the change in the water heads at the two manometers. Note that before the main procedure (water flow), some water is allowed to pass through to saturate the sample.",
-        "The water flows at a steady rate. Various values such as the time taken, quantity of water, and the constant head are recorded as is visible from the table. The procedure is repeated for different head values. Finally, the permeability is computed for each of the different trials using the formula mentioned in the theory.",
-        "Click the restart button to perform the experiment again.",
-        "Add a mould from the apparatus menu.",
-        "Add filters from the apparatus menu to the top and bottom of the mould. Each of the filters has an attached pipe for inflow/outflow of liquid. Additionally, the top filter pipe has an attached stand pipe used for the measurement of change in the water head and its cross-sectional area is determined as is visible from the value in the observations menu.",
-        "Add water from the apparatus menu to the top filter's stand pipe.",
-        "Add a filled tank from the apparatus menu. The mould is placed inside the tank.",
-        "Allow water to flow through the mould (and hence the soil) by clicking on the mould. Observe the change in the water head in the stand pipe."
-      ],
+      "procedure": [],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/permeability/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Permeability To determine the coefficient of permeability of a soil sample using the constant head and variable head permeability tests.",
-      "downloadedAt": "2026-12-12T07:57:02.844Z"
+      "downloadedAt": "2026-12-12T16:15:38.573Z"
     },
     {
       "id": "civil-soil-mechanics-lab__7",
@@ -154,7 +141,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/compaction-test/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Compaction Test To determine the optimum moisture content and maximum dry density of a soil sample using the Standard Proctor compaction test.",
-      "downloadedAt": "2026-12-12T07:57:02.911Z"
+      "downloadedAt": "2026-12-12T16:15:36.821Z"
     },
     {
       "id": "civil-soil-mechanics-lab__8",
@@ -176,7 +163,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/consolidation-test/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Consolidation Test To determine the consolidation characteristics of a soil sample by conducting a one-dimensional consolidation test.",
-      "downloadedAt": "2026-12-12T07:57:03.086Z"
+      "downloadedAt": "2026-12-12T16:15:38.606Z"
     },
     {
       "id": "civil-soil-mechanics-lab__9",
@@ -197,7 +184,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/direct-shear-test/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Direct Shear Test To determine the shear strength parameters of a soil sample using the Direct Shear Test.",
-      "downloadedAt": "2026-12-12T07:57:02.870Z"
+      "downloadedAt": "2026-12-12T16:15:36.690Z"
     },
     {
       "id": "civil-soil-mechanics-lab__10",
@@ -218,7 +205,7 @@
       ],
       "simulationUrl": "https://smfe-iiith.vlabs.ac.in/exp/triaxial-test/simulation/index.html",
       "summary": "Civil Engineering Soil Mechanics Triaxial Test To determine the shear strength characteristics of a soil sample using the undrained triaxial test.",
-      "downloadedAt": "2026-12-12T07:57:02.940Z"
+      "downloadedAt": "2026-12-12T16:15:37.525Z"
     }
   ]
 }

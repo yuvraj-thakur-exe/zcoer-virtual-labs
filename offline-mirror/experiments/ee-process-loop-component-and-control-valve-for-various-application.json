@@ -22,9 +22,9 @@
         "To go to the next level of experiment click on 'Next' button.",
         "Calculate the required parameter using given formula and enter answer in the given box and click on 'Submit' button. If the submitted answer is incorrect you will get message like 'Answer is incorrect', do the calculations again and enter correct answer.\\"
       ],
-      "simulationUrl": "https://plccom-coep.vlabs.ac.in/exp/pneumatically-operated-control/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Control Valve Size and select a pneumatically operated control valve for a particular application.",
-      "downloadedAt": "2026-12-12T07:56:45.532Z"
+      "downloadedAt": "2026-12-12T16:15:10.802Z"
     },
     {
       "id": "ee-process-loop-component-and-control-valve-for-various-application__2",
@@ -49,7 +49,7 @@
       ],
       "simulationUrl": "https://plccom-coep.vlabs.ac.in/exp/transmitter-particular-process/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Configure a Transmitter for a particular process application Understand effect of various configurable parameters on performance of transmitter",
-      "downloadedAt": "2026-12-12T07:56:45.339Z"
+      "downloadedAt": "2026-12-12T16:15:09.079Z"
     },
     {
       "id": "ee-process-loop-component-and-control-valve-for-various-application__3",
@@ -74,14 +74,14 @@
       ],
       "simulationUrl": "https://plccom-coep.vlabs.ac.in/exp/current-pneumatic-converter/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Calibration and fault finding of current to pneumatic converter Configure, and calibrate the I/P converter",
-      "downloadedAt": "2026-12-12T07:56:45.378Z"
+      "downloadedAt": "2026-12-12T16:15:09.564Z"
     },
     {
       "id": "ee-process-loop-component-and-control-valve-for-various-application__4",
       "name": "Calibration and fault finding of pneumatic to current converter",
       "url": "https://plccom-coep.vlabs.ac.in/exp/pneumatic-current-converter/",
-      "extractedTitle": "Calibration and fault finding of pneumatic to current converter",
-      "aim": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Calibration and fault finding of pneumatic to current converter Prerequisite: Basic block diagram of Feedback control system Working of Piezo-resistive sensor Working of LVDT Working of voltage to current converter Necessity of P to E converter: In certain areas of process plants use of electrical transmitters are not recommended. The basic nature of process as unsafe for any spark or flash due to which the plant may be exposed to fire. Many other ways of mitigating this hazard are available like use of pneumatic transmitters, ex-proof housings, zener bar",
+      "extractedTitle": "Virtual Labs",
+      "aim": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Calibration and fault finding of pneumatic to current converter Configure, and calibrate the P/I converter",
       "theory": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Calibration and fault finding of pneumatic to current converter Prerequisite: Basic block diagram of Feedback control system Working of Piezo-resistive sensor Working of LVDT Working of voltage to current converter Necessity of P to E converter: In certain areas of process plants use of electrical transmitters are not recommended. The basic nature of process as unsafe for any spark or flash due to which the plant may be exposed to fire. Many other ways of mitigating this hazard are available like use of pneumatic transmitters, ex-proof housings, zener barriers etc. In most of the modern plants the control system is electronic due to its inherent strengths the sensing must be done using pneumatic principle. The P to E converter is used to interface these transmitters to electronic control systems. Hence it is essential to use these converters in process plants. The input signal which is air pressure in the range 0.2 to 1.0 kg/cm2 which is output of the pneumatic transmitter is applied to a solid-state piezo-resistive transducer/LVDT which converts the air pressure into corresponding resistance/voltage. This transducer is connected in Wheatstone's bridge circuit in case of a strain gauge. When there is no pressure the bridge is balanced. According to the variations in the input control signal, small output voltage is available as the bridge is unbalanced. The voltage obtained is amplified and further converted in mA current. When the input signal is 0.2 kg/cm2 the output is adjusted to 4 mA with zero adjustment and for 1.0 kg/cm2 the output is adjusted to 20 mA with span adjustment.",
       "procedure": [
         "Introduction \\",
@@ -98,8 +98,8 @@
         "Click check connection button."
       ],
       "simulationUrl": "https://plccom-coep.vlabs.ac.in/exp/pneumatic-current-converter/simulation/index.html",
-      "summary": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Calibration and fault finding of pneumatic to current converter Prerequisite: Basic block diagram of Feedback control system Working of Piezo-resistive sensor Working of LVDT Working of voltage to current converter Necessity of P to E converter: In certain areas of process plants use of electrical transmitters are not recommended. The basic nature of process as unsafe for any spark or flash due to which the plant may be exposed to fire. Many other ways of mitigating this hazard are available like use of pneumatic transmitters, ex-proof housings, zener bar",
-      "downloadedAt": "2026-12-12T07:56:47.360Z"
+      "summary": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Calibration and fault finding of pneumatic to current converter Configure, and calibrate the P/I converter",
+      "downloadedAt": "2026-12-12T16:15:09.515Z"
     },
     {
       "id": "ee-process-loop-component-and-control-valve-for-various-application__5",
@@ -124,7 +124,7 @@
       ],
       "simulationUrl": "https://plccom-coep.vlabs.ac.in/exp/high-low-selector/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Design High/Low selector for interlocking in process industry Design High/Low selector for interlocking in process industry",
-      "downloadedAt": "2026-12-12T07:56:45.715Z"
+      "downloadedAt": "2026-12-12T16:15:09.018Z"
     },
     {
       "id": "ee-process-loop-component-and-control-valve-for-various-application__6",
@@ -138,7 +138,7 @@
       ],
       "simulationUrl": "https://plccom-coep.vlabs.ac.in/exp/alarm-annunciator/simulation/index.html",
       "summary": "Electrical Engineering Process Loop Component and Control Valve for Various Applications Design an alarm annunciator Design an alarm annunciator",
-      "downloadedAt": "2026-12-12T07:56:45.466Z"
+      "downloadedAt": "2026-12-12T16:15:08.909Z"
     }
   ]
 }

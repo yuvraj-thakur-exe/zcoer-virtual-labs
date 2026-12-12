@@ -20,7 +20,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/movemaster/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab Forward Kinematics of Movemaster RM-501 To identify the geometric relationship between input and output motion parameters of Movemaster RM-501 robotic arm. Formation of the transformation matrix though which a relationship is established between different links of the manipulator. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs. Simulate the robot motion for various inputs of the joint angular value. Robot Trajectory Visualization while moving from one position to another .",
-      "downloadedAt": "2026-12-12T07:56:55.822Z"
+      "downloadedAt": "2026-12-12T16:15:25.372Z"
     },
     {
       "id": "me-mechanisms-and-robotics-lab__2",
@@ -40,7 +40,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/forward-kinematics/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab Forward Kinematics of PUMA 560 To identify the geometric relationship between input and output motion parameters of PUMA 560 robot manipulator. Formation of the transformation matrix though which a relationship is established between different links of the manipulator. Simulate the robot motion for various inputs of the joint angular value. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs.",
-      "downloadedAt": "2026-12-12T07:56:55.439Z"
+      "downloadedAt": "2026-12-12T16:15:24.987Z"
     },
     {
       "id": "me-mechanisms-and-robotics-lab__3",
@@ -58,7 +58,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/inverse-kinematics/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab Inverse Kinematics of PUMA 560 To identify the geometric relationship between input and output motion parameters of PUMA 560 robot manipulator. To verify the robot configuration for a particular set of joint solution. Simulate the robot motion for various inputs of the manipulator position.",
-      "downloadedAt": "2026-12-12T07:56:55.444Z"
+      "downloadedAt": "2026-12-12T16:15:26.086Z"
     },
     {
       "id": "me-mechanisms-and-robotics-lab__4",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/kgp/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab To identify the geometric relationship between input and output motion parameters of KGP 50 robot. Formation of the transformation matrix though which a relationship is established between different links of the manipulator. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs. Simulate the robot motion for various inputs of the joint angular value.",
-      "downloadedAt": "2026-12-12T07:56:55.521Z"
+      "downloadedAt": "2026-12-12T16:15:26.206Z"
     },
     {
       "id": "me-mechanisms-and-robotics-lab__5",
@@ -94,7 +94,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/oldham-coupling-mechanism/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab Oldham Coupling Mechanism To study about the Oldham Coupling Mechanism",
-      "downloadedAt": "2026-12-12T07:56:55.699Z"
+      "downloadedAt": "2026-12-12T16:15:26.079Z"
     },
     {
       "id": "me-mechanisms-and-robotics-lab__6",
@@ -112,7 +112,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/quick-return-mechanism/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab Quick Return Mechanism To study about the Quick Return Mechanism",
-      "downloadedAt": "2026-12-12T07:56:55.473Z"
+      "downloadedAt": "2026-12-12T16:15:24.547Z"
     },
     {
       "id": "me-mechanisms-and-robotics-lab__7",
@@ -129,7 +129,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/cam-follower-mechanism/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab CAM Follower Mechanism To study about the CAM Follower Mechanism",
-      "downloadedAt": "2026-12-12T07:56:55.846Z"
+      "downloadedAt": "2026-12-12T16:15:24.696Z"
     },
     {
       "id": "me-mechanisms-and-robotics-lab__8",
@@ -150,7 +150,7 @@
       ],
       "simulationUrl": "https://mr-iitkgp.vlabs.ac.in/exp/val-programming/simulation/index.html",
       "summary": "Mechanical Engineering Mechanisms and Robotics Lab Robot Teaching Using VAL (Versatile Assembly Language) Programming Familiarize with VAL Programming Formation of the transformation matrix though which a relationship is established between different links of the manipulator. Simulate the robot motion for various inputs of the joint angular value. To have a brief idea about the workspace through a 3D graph plot of manipulator position for various inputs.",
-      "downloadedAt": "2026-12-12T07:56:55.778Z"
+      "downloadedAt": "2026-12-12T16:15:25.776Z"
     }
   ]
 }

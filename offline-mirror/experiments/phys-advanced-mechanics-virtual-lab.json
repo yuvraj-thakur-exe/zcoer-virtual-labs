@@ -24,7 +24,7 @@
       ],
       "simulationUrl": "https://am-amrt.vlabs.ac.in/",
       "summary": "Physical Sciences Advanced Mechanics Virtual Lab Self-Evaluation Self-Evaluation Rigidity Modulus of the Suspension Wire of a Torsion Pendulum Aim of the experiment Determine the rigidity modulus of the suspension wire using torsion pendulum. To experimentally determine the rigidity modulus (shear modulus) of the suspension wire by analyzing the torsional oscillations of a disk suspended from the wire, using a torsion pendulum setup.",
-      "downloadedAt": "2026-12-12T07:57:18.862Z"
+      "downloadedAt": "2026-12-12T16:16:30.493Z"
     },
     {
       "id": "phys-advanced-mechanics-virtual-lab__2",
@@ -44,14 +44,14 @@
       ],
       "simulationUrl": "https://am-amrt.vlabs.ac.in/",
       "summary": "Physical Sciences Advanced Mechanics Virtual Lab Young's Modulus-Uniform Bending Aim of the experiment To find the Young's modulus of the given material bar by uniform bending using pin and microscope method.",
-      "downloadedAt": "2026-12-12T07:57:18.872Z"
+      "downloadedAt": "2026-12-12T16:16:30.213Z"
     },
     {
       "id": "phys-advanced-mechanics-virtual-lab__3",
       "name": "Compound Pendulum Symmetric",
       "url": "https://am-amrt.vlabs.ac.in/exp/compound-pendulum-symmetric/",
-      "extractedTitle": "Compound Pendulum- Symmetric",
-      "aim": "Physical Sciences Advanced Mechanics Virtual Lab Compound Pendulum- Symmetric Aim of the experiment To determine: The acceleration due to gravity (g) using a compound pendulum. The radius of gyration (k G ) of the compound pendulum about an axis perpendicular to the plane of oscillation and passing through its centre of mass. The moment of inertia (I G ) of the compound pendulum about an axis perpendicular to the plane of oscillation and passing through its centre of mass.",
+      "extractedTitle": "Compound Pendulum Symmetric",
+      "aim": "Physical Sciences Advanced Mechanics Virtual Lab Compound Pendulum- Symmetric In Fig. 1, O is the point of suspension of the compound pendulum and G is its centre of mass; we consider the force of gravity to be acting at G. If h is the distance from O to G, the equation of motion of the compound pendulum is Where I 0 is the moment of inertia of the compound pendulum about the point O. Comparing to the equation of motion for a simple pendulum We see that the two equations of motion are the same if we take It is convenient to define the radius of gyration k 0 of the compound pendulum such that if all the mass M were at a distance k 0 from O, th",
       "theory": "Physical Sciences Advanced Mechanics Virtual Lab Compound Pendulum- Symmetric In Fig. 1, O is the point of suspension of the compound pendulum and G is its centre of mass; we consider the force of gravity to be acting at G. If h is the distance from O to G, the equation of motion of the compound pendulum is Where I 0 is the moment of inertia of the compound pendulum about the point O. Comparing to the equation of motion for a simple pendulum We see that the two equations of motion are the same if we take It is convenient to define the radius of gyration k 0 of the compound pendulum such that if all the mass M were at a distance k 0 from O, the moment of inertia about O would be I 0 , which we do by writing I 0 = Mk 0 2 Substituting this into (1) gives us The point O², a distance l from O along a line through G, is called the center of oscillation. Let h² be the distance from G to O², so that l=h+h'. Substituting this into (2), we have If I G is the moment of inertia of the compound pendulum about its centre of mass, we can also define the radius of gyration k G about the centre of mass by writing IG = Mk G 2 . The parallel axis theorem gives us Comparing to (3), we have, If we switch h with h², equation (4) does not change, so we could have derived it by suspending the pendulum from O². In that case, the center of oscillation would be at O and the equivalent simple pendulum would have the same length l. Therefore the period would be the same as when suspended from O. Thus if we know the location of G, by measuring the period T with suspension at O and at various points along the extended line from O to G, we can find O² and thus h². Then using equation (4), we can",
       "procedure": [
         "The compound bar pendulum AB is suspended by passing a knife edge through the first hole at the end A. The pendulum is pulled aside through a small angle and released, whereupon it oscillates in a vertical plane with a small amplitude. The time for 10 oscillations is measured. From this the period T of oscillation of the pendulum is determined.",
@@ -65,9 +65,9 @@
         "Repeat the experiment in different gravitational environments by selecting an environment from the drop-down environment menu. If the pendulum has been oscillating, press the Stop button to activate the environment menu.",
         "To find the value of 'g' :"
       ],
-      "simulationUrl": "https://am-amrt.vlabs.ac.in/",
-      "summary": "Physical Sciences Advanced Mechanics Virtual Lab Compound Pendulum- Symmetric Aim of the experiment To determine: The acceleration due to gravity (g) using a compound pendulum. The radius of gyration (k G ) of the compound pendulum about an axis perpendicular to the plane of oscillation and passing through its centre of mass. The moment of inertia (I G ) of the compound pendulum about an axis perpendicular to the plane of oscillation and passing through its centre of mass.",
-      "downloadedAt": "2026-12-12T07:57:18.901Z"
+      "simulationUrl": "https://am-amrt.vlabs.ac.in/exp/compound-pendulum-symmetric/simulation/index.html",
+      "summary": "Physical Sciences Advanced Mechanics Virtual Lab Compound Pendulum- Symmetric In Fig. 1, O is the point of suspension of the compound pendulum and G is its centre of mass; we consider the force of gravity to be acting at G. If h is the distance from O to G, the equation of motion of the compound pendulum is Where I 0 is the moment of inertia of the compound pendulum about the point O. Comparing to the equation of motion for a simple pendulum We see that the two equations of motion are the same if we take It is convenient to define the radius of gyration k 0 of the compound pendulum such that if all the mass M were at a distance k 0 from O, th",
+      "downloadedAt": "2026-12-12T16:16:34.493Z"
     },
     {
       "id": "phys-advanced-mechanics-virtual-lab__4",
@@ -92,7 +92,7 @@
       ],
       "simulationUrl": "https://am-amrt.vlabs.ac.in/",
       "summary": "Physical Sciences Advanced Mechanics Virtual Lab Kater's pendulum Aim of the experiment To determine the acceleration due to gravity ( g g g ) by measuring the period of oscillation ( T 1 T_1 T 1 ​ and T 2 T_2 T 2 ​ ) of a Kater's pendulum about two knife edges ( K 1 K_1 K 1 ​ and K 2 K_2 K 2 ​ ).",
-      "downloadedAt": "2026-12-12T07:57:18.724Z"
+      "downloadedAt": "2026-12-12T16:16:31.292Z"
     },
     {
       "id": "phys-advanced-mechanics-virtual-lab__5",
@@ -117,7 +117,7 @@
       ],
       "simulationUrl": "https://am-amrt.vlabs.ac.in/",
       "summary": "Physical Sciences Advanced Mechanics Virtual Lab Young's Modulus-Uniform Bending Aim of the experiment To determine the Young's Modulus (Y) of the given material by the method of uniform bending.",
-      "downloadedAt": "2026-12-12T07:57:18.894Z"
+      "downloadedAt": "2026-12-12T16:16:32.304Z"
     },
     {
       "id": "phys-advanced-mechanics-virtual-lab__6",
@@ -126,19 +126,10 @@
       "extractedTitle": "Moment of inertia of a Torsion Pendulum",
       "aim": "Physical Sciences Advanced Mechanics Virtual Lab Moment of inertia of a Torsion Pendulum Aim of the experiment To determine the moment of inertia of the given disc using Torsion pendulum, with identical masses.",
       "theory": "Physical Sciences Advanced Mechanics Virtual Lab Moment of inertia of a Torsion Pendulum What is Torsional Oscillation? A body suspended by a thread or wire which twists first in one direction and then in the reverse direction, in the horizontal plane is called a torsional pendulum.The first torsion pendulum was developed by Robert Leslie in 1793. A simple schematic representation of a torsion pendulum is given below, The period of oscillation of torsion pendulum is given as, T = 2 π I C . . . . . . . . . ( 1 ) T=2\\pi\\sqrt{\\frac{I}{C}}.........(1) T = 2 π C I ​ ​ ......... ( 1 ) Where I=moment of inertia of the suspended body; C=couple/unit twist But we have an expression for couple per unit twist C as, Where l =length of the suspension wire; r=radius of the wire; n=rigidity modulus of the suspension wire Substituting (2) in (1) and squaring,we get an expression for rigidity modulus for the suspension wire as, We can use the above formula directly if we calculate the moment of inertia of the disc,I as (1/2)MR 2 . Now, let I0 be the moment of inertia of the disc alone and I 1 & I 2 be the moment of inertia of the disc with identical masses at distances d1&d2 respectively.If I1 is the moment of inertia of each identical mass about the vertical axis passing through its centre of gravity, then But from equation (1) , Where T0,T1,T2 are the periods of torsional oscillation without identical mass,with identical pass at position d1,d2 respectively. Dividing equation (6) by (9) and using (5), Therefore, the moment of inertia of the disc,",
-      "procedure": [
-        "The radius of the suspension wire is measured using a screw gauge.",
-        "The length of the suspension wire is adjusted to suitable values like 0.3m,0.4m,0.5m,.....0.9m,1m etc.",
-        "The disc is set in oscillation.Find the time for 20 oscillations twice and determine the mean period of oscillation ' T0 '.",
-        "The two identical masses are placed symmetrically on either side of the suspension wire as close as possible to the centre of the disc, and measure d1 which is the distance between the centres of the disc and one of the identical masses.",
-        "Find the time for 20 oscillations twice and determine the mean period of oscillation ' T1 '.",
-        "The two identical masses are placed symmetrically on either side of the suspension wire as far as possible to the centre of the disc, and measure d2 which is the distance between the centres of the disc and one of the identical masses.",
-        "Find the time for 20 oscillations twice and determine the mean period of oscillation ' T2 '.",
-        "Find the moment of inertia of the disc using the given formulae."
-      ],
+      "procedure": [],
       "simulationUrl": "https://am-amrt.vlabs.ac.in/",
       "summary": "Physical Sciences Advanced Mechanics Virtual Lab Moment of inertia of a Torsion Pendulum Aim of the experiment To determine the moment of inertia of the given disc using Torsion pendulum, with identical masses.",
-      "downloadedAt": "2026-12-12T07:57:18.803Z"
+      "downloadedAt": "2026-12-12T16:16:32.098Z"
     },
     {
       "id": "phys-advanced-mechanics-virtual-lab__7",
@@ -147,19 +138,10 @@
       "extractedTitle": "Rigidity Modulus -Static Torsion",
       "aim": "Physical Sciences Advanced Mechanics Virtual Lab Rigidity Modulus -Static Torsion Aim of the experiment To determine the rigidity modulus of the material of a given cylindrical rod through telescope and scale method.",
       "theory": "Physical Sciences Advanced Mechanics Virtual Lab Rigidity Modulus -Static Torsion Shear modulus, or rigidity modulus n is defined as the ratio of stress F/A to strain Δ x / l \\Delta x/l Δ x / l when a shearing force F is applied to a rigid block of height l and area A. Δ x \\Delta x Δ x is the deformation of the block, and This is similar to what happens when a torque τ \\tau τ is applied to a rigid rod of length l and radius r. Looking at the cross-section of the rod, consider a ring of width dr' at radius r' , which will have area 2 π r ′ d r ′ 2\\pi r'dr' 2 π r ′ d r ′ , with force applied tangentially. The weighted average force over the cross-sectional area A of the rod is then 1 A ∫ 0 r τ r ′ 2 π r ′ d r ′ = 1 π r 2 2 π r τ = 2 τ r . . . . . . . . ( 2 ) \\frac{1}{A}\\int_{0}^{r}\\frac{\\tau}{r'}2\\pi r'dr'=\\frac{1}{\\pi r^{2}}2\\pi r\\tau = \\frac{2\\tau}{r}........(2) A 1 ​ ∫ 0 r ​ r ′ τ ​ 2 π r ′ d r ′ = π r 2 1 ​ 2 π r τ = r 2 τ ​ ........ ( 2 ) If the torque deforms the rod by twisting it through a small angle θ \\theta θ , the deformation distance (corresponding to Δ x \\Delta x Δ x ) at the outside edge of the rod is approximately 2 π r 2\\pi r 2 π r . The definition of the rigidity modulus n becomes n = F / A Δ x / l = 2 τ r / π r 2 θ r / l = 2 τ l π r 4 θ . . . . . . . ( 3 ) n=\\frac{F/A}{\\Delta x/l}=\\frac{\\frac{2\\tau}{r}/\\pi r^{2}}{\\theta r/l}=\\frac{2\\tau l}{\\pi r^{4}\\theta} .......(3) n = Δ x / l F / A ​ = θ r / l r 2 τ ​ / π r 2 ​ = π r 4 θ 2 τ l ​ ....... ( 3 ) In our apparatus the torque τ \\tau τ is supplied by hanging a weight of mass M from a string wound round a pulley of radius R, so τ = M g R \\tau = MgR τ = M g R and our definition of rigidity modulus n becomes n",
-      "procedure": [
-        "Choose material and select the environment.",
-        "Using the Mirror from fixed end slider, the mirror is fixed on the experimental rod at a suitable distance l (say 25 cm) from the fixed end of the rod.",
-        "Using the Scale from mirror slider, the scale and the telescope are placed in front of the mirror at a distance D of 100 to 150 cm. Adjust the Position of Telescope slider to the same reading as the distance l you chose in the first step. This will bring the image of the scale in the mirror into the center of the viewing field of the telescope.",
-        "Using the Mass of weight rings slider, the slotted weights are placed on the weight hanger one by one and are removed one by one so as to deform the rod elastically. This procedure is done with the string wound both in clockwise and anti-clockwise direction. (For anti-clockwise, just check the anti-clockwise box at the top of the simulator control panel.)",
-        "Minimum value of weight w0 is fixed at 500g.",
-        "The readings are tabulated and the mean shift S for a mass m is determined.",
-        "l D S \\frac{lD}{S} S l D ​ is calculated",
-        "The rigidity modulus is calculated using equation (5) from the Theory page."
-      ],
+      "procedure": [],
       "simulationUrl": "https://am-amrt.vlabs.ac.in/",
       "summary": "Physical Sciences Advanced Mechanics Virtual Lab Rigidity Modulus -Static Torsion Aim of the experiment To determine the rigidity modulus of the material of a given cylindrical rod through telescope and scale method.",
-      "downloadedAt": "2026-12-12T07:57:18.788Z"
+      "downloadedAt": "2026-12-12T16:16:32.066Z"
     },
     {
       "id": "phys-advanced-mechanics-virtual-lab__8",

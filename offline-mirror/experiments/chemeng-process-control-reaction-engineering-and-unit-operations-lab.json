@@ -24,9 +24,9 @@
         "Pressure drop in m of water",
         "Cross sectional area of the pipe A ="
       ],
-      "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-pipes/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Flow Through Pipes To determine the frictional losses encountered in a hydraulically smooth pipe under laminar and turbulent flow situations. To determine the effect of Reynolds number on Fanning friction factor for laminar and turbulent flow situations in a hydraulically smooth pipe. Verify the correlations for laminar flow and turbulent flow (Blasius correlation and Nicurdse's correlation)",
-      "downloadedAt": "2026-12-12T07:57:08.593Z"
+      "downloadedAt": "2026-12-12T16:15:56.459Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__2",
@@ -51,7 +51,7 @@
       ],
       "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-fittings/simulation/index.html",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Flow Through Fittings To determine the equivalent length of the following fittings : (a) Globe valve (b) Gate valve (c) Regular 45° Bend (d) Regular 90° Bend (f) Return bend 180°",
-      "downloadedAt": "2026-12-12T07:57:08.107Z"
+      "downloadedAt": "2026-12-12T16:15:54.719Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__3",
@@ -76,7 +76,7 @@
       ],
       "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-orifice-meter/simulation/index.html",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Flow through orifice meter To calibrate orifice meter with different * ratios. Determine the flow head relationship for this flow meter and determine the effect of Reynolds number on the coefficient of discharge (C d ) with different ratios. * is the ratio of orifice diameter to pipe diameter",
-      "downloadedAt": "2026-12-12T07:57:07.878Z"
+      "downloadedAt": "2026-12-12T16:15:54.766Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__4",
@@ -101,7 +101,7 @@
       ],
       "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-venturi-meter/simulation/index.html",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Flow through Venturi meter To calibrate venturimeter with different * ratios. Determine the flow head relationship for this flow meter. Determine the effect of Reynolds number on the coefficient of discharge (C D ). * is the ratio of throat diameter to pipe diameter",
-      "downloadedAt": "2026-12-12T07:57:08.088Z"
+      "downloadedAt": "2026-12-12T16:15:54.860Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__5",
@@ -121,7 +121,7 @@
       ],
       "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-packed-bed/simulation/index.html",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Flow through Packed Bed To determine the effect of superficial mass velocity on pressure drop across the packed bed with liquid flow. Verify Erguns equation. Determine the effect of modified Reynolds number on modified friction factor.",
-      "downloadedAt": "2026-12-12T07:57:08.162Z"
+      "downloadedAt": "2026-12-12T16:15:54.489Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__6",
@@ -140,16 +140,16 @@
         "Use Hg manometer for higher flow rates.",
         "Collect the the fluid present in the static bed after closing the main valve, to calculate the void volume."
       ],
-      "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/flow-through-fluidized-bed/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Flow through Fluidized Bed To conduct an experiment on the flow of water through fluidized bed and to obtain the effect of superficial velocity on bed porosity and pressure drop. Determine the minimum fluidization velocity from the experimental data.",
-      "downloadedAt": "2026-12-12T07:57:07.917Z"
+      "downloadedAt": "2026-12-12T16:15:56.453Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__7",
       "name": "Reaction kinetic studies in a batch reactor",
       "url": "https://uorepc-nitk.vlabs.ac.in/exp/batch-reactor/",
       "extractedTitle": "Reaction kinetic studies in a batch reactor",
-      "aim": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Reaction kinetic studies in a batch reactor Conduct a simulation experiment and determine the rate constant for the saponification of ethyl acetate (A) with NaOH (B) in a batch reactor at a specified temperature. To study the effect of temperature on the rate constant. To determine the frequency factor and activation energy. CH 3 COOC 2 H 5 (A)+ NaOH (B)-> CH 3 COONa + C 2 H 5 OH. It is an elementary reaction. Ethyl acetate is the limiting reactant",
+      "aim": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Reaction kinetic studies in a batch reactor Background and Theory The Batch reactor is the generic term for a type of vessel widely used in the process industries. In a batch reactor the reactants and the catalyst are placed in the reactor and the reaction is allowed to proceed for a given time whereupon the mixture of unreacted material together with the products is withdrawn. Provision for mixing may be required. In an ideal batch reactor, the concentration and temperature are assumed to be spatially uniform. In practice, the condition can be approximately re",
       "theory": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Reaction kinetic studies in a batch reactor Background and Theory The Batch reactor is the generic term for a type of vessel widely used in the process industries. In a batch reactor the reactants and the catalyst are placed in the reactor and the reaction is allowed to proceed for a given time whereupon the mixture of unreacted material together with the products is withdrawn. Provision for mixing may be required. In an ideal batch reactor, the concentration and temperature are assumed to be spatially uniform. In practice, the condition can be approximately realized by vigorous agitation or stirring. All the elements of the fluid spend the same amount of time in the reactor, and hence have the same residence time. From the viewpoint of thermodynamics, a batch reactor represents a closed system. The steady states of the batch reactor correspond to states of reaction equilibria. Batch reactors are simple and needs little supporting equipment, and is therefore ideal for small scale experimental studies on reaction kinetics. Industrially it is used when relatively small amounts of material are to treated and when the product demand varies. Batch reactors are often used in the pharmaceutical industry, where small volumes of high-value products are made. Researchers typically use a batch reactor to study reaction kinetics under ideal conditions. A batch reactor can be used to find the reaction rate constant, activation energy and order of the reaction. The data reflect the intrinsic kinetics for the reaction being investigated. A typical batch reactor consists of a tank with an agitator and",
       "procedure": [
         "Standardise the NaOH stock solution and note down its concentration. Note down the strength of ethyl acetate stock solution.",
@@ -162,8 +162,8 @@
         "Repeat the experiment at different temperatures."
       ],
       "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/batch-reactor/simulation/index.html",
-      "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Reaction kinetic studies in a batch reactor Conduct a simulation experiment and determine the rate constant for the saponification of ethyl acetate (A) with NaOH (B) in a batch reactor at a specified temperature. To study the effect of temperature on the rate constant. To determine the frequency factor and activation energy. CH 3 COOC 2 H 5 (A)+ NaOH (B)-> CH 3 COONa + C 2 H 5 OH. It is an elementary reaction. Ethyl acetate is the limiting reactant",
-      "downloadedAt": "2026-12-12T07:57:08.081Z"
+      "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Reaction kinetic studies in a batch reactor Background and Theory The Batch reactor is the generic term for a type of vessel widely used in the process industries. In a batch reactor the reactants and the catalyst are placed in the reactor and the reaction is allowed to proceed for a given time whereupon the mixture of unreacted material together with the products is withdrawn. Provision for mixing may be required. In an ideal batch reactor, the concentration and temperature are assumed to be spatially uniform. In practice, the condition can be approximately re",
+      "downloadedAt": "2026-12-12T16:15:56.521Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__8",
@@ -186,9 +186,9 @@
         "Start the stirrer in the reactor. Close the drain valve completely. Allow the reaction to proceed till steady state is attained, as indicated by constant reading in the conductivity meter.",
         "Note down the conductivity (in mS/cm) of the reaction mixture in, after steady state is attained. Note: Some conductivity meters may display conductance (mS) not the conductivity(mS/cm) [Refer theory for more information]."
       ],
-      "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/mixed-flow-reactor/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Reaction kinetic studies in a mixed flow reactor Conduct simulation based experiments to determine the rate constant for the saponification of ethyl acetate with NaOH at different temperatures using a mixed flow reactor(continuous stirred tank reactor). Also calculate the frequency factor and activation energy for the reaction. Discuss on temperature dependency of rate constant. CH 3 COOC 2 H 5 (A)+ NaOH (B)-> CH 3 COONa + C 2 H 5 OH. It is an elementary reaction. Ethyl acetate is the limiting reactant",
-      "downloadedAt": "2026-12-12T07:57:07.938Z"
+      "downloadedAt": "2026-12-12T16:15:56.452Z"
     },
     {
       "id": "chemeng-process-control-reaction-engineering-and-unit-operations-lab__9",
@@ -211,9 +211,9 @@
         "Note down the conductivity (in mS/cm) of the reaction mixture in, after steady state is attained. Note: Some conductivity meters may display conductance (mS) not the conductivity(mS/cm) [Refer theory for more information].",
         "Determine the concentration of unreacted NaOH in the reaction mixture by using the conductivity meter calibration equation."
       ],
-      "simulationUrl": "https://uorepc-nitk.vlabs.ac.in/exp/plug-flow-reactor/simulation/index.html",
+      "simulationUrl": "",
       "summary": "Chemical Engineering Process Control, Reaction Engineering and Unit Operations Lab Reaction kinetic studies in a plug flow reactor To determine the rate constant for the saponification of ethyl acetate with NaOH at ambient temperature of 28°C using a Plug flow reactor. CH 3 COOC 2 H 5 (A)+ NaOH (B)-> CH 3 COONa + C 2 H 5 OH. It is an elementary reaction. Ethyl acetate is the limiting reaction.",
-      "downloadedAt": "2026-12-12T07:57:08.120Z"
+      "downloadedAt": "2026-12-12T16:15:56.450Z"
     }
   ]
 }

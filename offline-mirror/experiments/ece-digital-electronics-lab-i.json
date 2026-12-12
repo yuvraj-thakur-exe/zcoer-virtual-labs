@@ -7,9 +7,9 @@
       "id": "ece-digital-electronics-lab-i__1",
       "name": "Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates",
       "url": "https://de-iitr.vlabs.ac.in/exp/truth-table-gates/",
-      "extractedTitle": "Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates.",
-      "aim": "Electronics and Communication Engineering Digital Electronics 1 Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates. To verify and interpret the logic and truth table for OR gate using Diode Resistance Logic (DRL), NOT gate using Transistor and AND, NAND, NOR, Ex-OR & Ex-NOR gates using Resistor Transistor Logic (RTL) in simulator 1 and verify the truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates in simulator 2.",
-      "theory": "Electronics and Communication Engineering Digital Electronics 1 Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates. Introduction Logic gates are the basic building blocks of any digital system. Logic gates are electronic circuits having one or more than one input and only one output. The relationship between the input and the output is based on a certain logic. Based on this, logic gates are named as The AND gate is an electronic circuit that gives a high output (1) only if all its inputs are high. A dot (.) is used to show the AND operation i.e. A.B or can be written as AB Figure-1:Logic Symbol of AND Gate Figure-2:Truth Table of AND Gate A simple 2-input logic AND gate can be constructed using RTL (Resistor-Transistor-Logic) switches connected together as shown below with the inputs connected directly to the transistor bases. Both transistors must be saturated “ON” for an output at Q. Figure-3:AND Gate through RTL logic The OR gate is an electronic circuit that gives a high output (1) if one or more of its inputs are high. A plus (+) is used to show the OR operation. Figure-4:Logic Symbol of OR Gate Figure-5:Truth Table of OR Gate OR gate can be realized by DRL (Diode-Resistance-Logic) or by TTL (Transistor-Transistor-Logic). Presently, we will learn how to implement the OR gate using DRL (Diode-Resistance-Logic). To realise OR gate, we will use a diode at every input of the OR gate. The anode part of diode is connected with input while the cathode part is joined together and a resistor, connected with the cathode is grounded. In this case, we have taken two inputs which can be seen in the circuit below. When both the inputs",
+      "extractedTitle": "Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates",
+      "aim": "",
+      "theory": "",
       "procedure": [
         "Step-1) Enter the Boolean input \"A\" and \"B\". Step-2) Enter the Boolean output for your corresponding inputs. Step-3) Click on \"Check\" Button to verify your output. Step-4) Click \"Print\" if you want to get print out of Truth Table.",
         "Step-1) Connect the supply(+5V) to the circuit. Step-2) Press the switches for inputs \"A\" and \"B\". The switch in ON state is and the switch in OFF state is Step-3) The bulb glows if any one or both the switches are ON else it won't glow. The bulb in OFF state is and the bulb in ON state is . Step-4) Repeat step-2 and step-3 for all state of inputs.",
@@ -19,9 +19,9 @@
         "Step-1) Connect the supply(+5V) to the circuit . Step-2) Press the switches for inputs \"A\" and \"B\". The switch in ON state is and the switch in OFF state is Step-3) The bulb glows if one of the switches is ON and one of the switches is OFF else it won't glow. The bulb in OFF state is and the bulb in ON state is .",
         "Step-1) Connect the supply(+5V) to the circuit . Step-2) Press the switches for inputs \"A\" and \"B\". The switch in ON state is and the switch in OFF state is Step-3) The bulb glows if both the switches are ON or if both the switches are OFF else it won't glow. The bulb in OFF state is and the bulb in ON state is ."
       ],
-      "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/truth-table-gates/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Digital Electronics 1 Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates. To verify and interpret the logic and truth table for OR gate using Diode Resistance Logic (DRL), NOT gate using Transistor and AND, NAND, NOR, Ex-OR & Ex-NOR gates using Resistor Transistor Logic (RTL) in simulator 1 and verify the truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates in simulator 2.",
-      "downloadedAt": "2026-12-12T07:56:31.633Z"
+      "simulationUrl": "",
+      "summary": "",
+      "downloadedAt": "2026-12-12T16:14:03.103Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__2",
@@ -39,54 +39,51 @@
       "id": "ece-digital-electronics-lab-i__3",
       "name": "To Study and Verify Half and Full Subtractor",
       "url": "https://de-iitr.vlabs.ac.in/exp/half-full-subtractor/",
-      "extractedTitle": "To Study & Verify Half and Full Subtractor",
-      "aim": "Electronics and Communication Engineering Digital Electronics 1 To Study & Verify Half and Full Subtractor To verify the truth table of half subtractor by using the ICs of XOR, NOT and AND gates and of full subtractor by using the ICs of XOR, AND, NOT and OR gates respectively and analyse the working of half subtractor and full subtractor circuit with the help of LEDs in simulator 1 and verify the truth table only of half subtractor and full subtractor in simulator 2.",
+      "extractedTitle": "To Study and Verify Half and Full Subtractor",
+      "aim": "Electronics and Communication Engineering Digital Electronics 1 To Study & Verify Half and Full Subtractor Introduction Subtractor circuits take two binary numbers as input and subtract one binary number input from the other binary number input. Similar to adders, it gives out two outputs, difference and borrow (carry-in the case of Adder). There are two types of subtractors. Half Subtractor Full Subtractor 1) Half Subtractor The half-subtractor is a combinational circuit which is used to perform subtraction of two bits. It has two inputs, A (minuend) and B (subtrahend) and two outputs Difference and Borrow. The logic symbol and truth table a",
       "theory": "Electronics and Communication Engineering Digital Electronics 1 To Study & Verify Half and Full Subtractor Introduction Subtractor circuits take two binary numbers as input and subtract one binary number input from the other binary number input. Similar to adders, it gives out two outputs, difference and borrow (carry-in the case of Adder). There are two types of subtractors. Half Subtractor Full Subtractor 1) Half Subtractor The half-subtractor is a combinational circuit which is used to perform subtraction of two bits. It has two inputs, A (minuend) and B (subtrahend) and two outputs Difference and Borrow. The logic symbol and truth table are shown below. Figure-1:Logic Symbol of Half subtractor Figure-2:Truth Table of Half subtractor Figure-3:Circuit Diagram of Half subtractor From the above truth table we can find the boolean expression. Difference = A ⊕ B Borrow = A' B From the equation we can draw the half-subtractor circuit as shown in the figure 3. 2) Full Subtractor A full subtractor is a combinational circuit that performs subtraction involving three bits, namely A (minuend), B (subtrahend), and Bin (borrow-in) . It accepts three inputs: A (minuend), B (subtrahend) and a Bin (borrow bit) and it produces two outputs: D (difference) and Bout (borrow out). The logic symbol and truth table are shown below. Figure-4:Logic Symbol of Full subtractor Figure-5:Truth Table of Full subtractor From the above truth table we can find the boolean expression. D = A ⊕ B ⊕ Bin Bout = A' Bin + A' B + B Bin From the equation we can draw the Full-subtractor circuit as shown in the figure 6. Figure-6:Circuit Diagram of Full subtractor",
-      "procedure": [
-        "Step-1) Enter the Boolean input \"A\" and \"B\". Step-2) Enter the Boolean output for your corresponding inputs. Step-3) Click on \"Check\" Button to verify your output. Step-4) Click \"Print\" if you want to get print out of Truth Table. Step-5) Click \"Reset\" if you want to reset inputs and outputs.",
-        "Step-1) Enter the Boolean inputs \"A\" and \"B\" and \"Bin\". Step-2) Enter the Boolean output for your corresponding inputs. Step-3) Click on \"Check\" Button to verify your output. Step-4) Click \"Print\" if you want to get print out of Truth Table. Step-5) Click \"Reset\" if you want to reset inputs and outputs."
-      ],
-      "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/half-full-subtractor/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Digital Electronics 1 To Study & Verify Half and Full Subtractor To verify the truth table of half subtractor by using the ICs of XOR, NOT and AND gates and of full subtractor by using the ICs of XOR, AND, NOT and OR gates respectively and analyse the working of half subtractor and full subtractor circuit with the help of LEDs in simulator 1 and verify the truth table only of half subtractor and full subtractor in simulator 2.",
-      "downloadedAt": "2026-12-12T07:56:31.176Z"
+      "procedure": [],
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Digital Electronics 1 To Study & Verify Half and Full Subtractor Introduction Subtractor circuits take two binary numbers as input and subtract one binary number input from the other binary number input. Similar to adders, it gives out two outputs, difference and borrow (carry-in the case of Adder). There are two types of subtractors. Half Subtractor Full Subtractor 1) Half Subtractor The half-subtractor is a combinational circuit which is used to perform subtraction of two bits. It has two inputs, A (minuend) and B (subtrahend) and two outputs Difference and Borrow. The logic symbol and truth table a",
+      "downloadedAt": "2026-12-12T16:14:03.167Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__4",
       "name": "Realization of logic functions with the help of Universal Gates (NAND, NOR)",
       "url": "https://de-iitr.vlabs.ac.in/exp/realization-of-logic-functions/",
-      "extractedTitle": "Realization of logic functions with the help of universal gates NAND and NOR Gate",
-      "aim": "Electronics and Communication Engineering Digital Electronics 1 Realization of logic functions with the help of universal gates NAND and NOR Gate To implement the logic functions i.e. AND, OR, NOT, Ex-OR, Ex- NOR and a logical expression with the help of NAND and NOR universal gates respectively.",
+      "extractedTitle": "Realization of logic functions with the help of Universal Gates (NAND, NOR)",
+      "aim": "Electronics and Communication Engineering Digital Electronics 1 Realization of logic functions with the help of universal gates NAND and NOR Gate Introduction Logic gates are electronic circuits which perform logical functions on one or more inputs to produce one output. There are seven logic gates. When all the input combinations of a logic gate are written in a series and their corrresponding outputs written along them, then this input/ output combination is called Truth Table. 1)Nand gate as Universal gate NAND gate is actually a combination of two logic gates i.e. AND gate followed by NOT gate. So its output is complement of the output of",
       "theory": "Electronics and Communication Engineering Digital Electronics 1 Realization of logic functions with the help of universal gates NAND and NOR Gate Introduction Logic gates are electronic circuits which perform logical functions on one or more inputs to produce one output. There are seven logic gates. When all the input combinations of a logic gate are written in a series and their corrresponding outputs written along them, then this input/ output combination is called Truth Table. 1)Nand gate as Universal gate NAND gate is actually a combination of two logic gates i.e. AND gate followed by NOT gate. So its output is complement of the output of an AND gate.This gate can have minimum two inputs. By using only NAND gates, we can realize all logic functions: AND, OR, NOT, Ex-OR, Ex-NOR, NOR. So this gate is also called as universal gate. 1.1)NAND gates as OR gate From DeMorgan’s theorems: (A.B)’ = A’ + B’ (A’.B’)’ = A’’ + B’’ = A + B So, give the inverted inputs to a NAND gate, obtain OR operation at output. Figure-1:NAND gates as OR gate Figure-2:Truth table of OR 1.2)NAND gates as AND gate A NAND produces complement of AND gate. So, if the output of a NAND gate is inverted, overall output will be that of an AND gate. Y = ((A.B)’)’ Figure-3:NAND gates as AND gate Figure-4:Truth table of AND 1.3)NAND gates as Ex-OR gate The output of a two input Ex-OR gate is shown by: Y = A’B + AB’. This can be achieved with the logic diagram shown in the left side. Figure-5:NAND gate as Ex-OR gate Figure-6:Truth table of Ex-OR 1.4)NAND gates as Ex-NOR gate Ex-NOR gate is actually Ex-OR gate followed by NOT gate. So give the output of Ex-OR gate to a NOT gate, overall output is that of an",
       "procedure": [
         "Step-1) Select and drag \" \" for generating wire of the circuit. Step-2)Join the wire to perform the required logic. Step-3) Click on check button to check the connections. Step-4) If connections are wrong click on reset button to reset connections."
       ],
-      "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/realization-of-logic-functions/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Digital Electronics 1 Realization of logic functions with the help of universal gates NAND and NOR Gate To implement the logic functions i.e. AND, OR, NOT, Ex-OR, Ex- NOR and a logical expression with the help of NAND and NOR universal gates respectively.",
-      "downloadedAt": "2026-12-12T07:56:31.373Z"
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Digital Electronics 1 Realization of logic functions with the help of universal gates NAND and NOR Gate Introduction Logic gates are electronic circuits which perform logical functions on one or more inputs to produce one output. There are seven logic gates. When all the input combinations of a logic gate are written in a series and their corrresponding outputs written along them, then this input/ output combination is called Truth Table. 1)Nand gate as Universal gate NAND gate is actually a combination of two logic gates i.e. AND gate followed by NOT gate. So its output is complement of the output of",
+      "downloadedAt": "2026-12-12T16:14:02.440Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__5",
       "name": "Construction of a NOR gate latch and verification of its operation",
       "url": "https://de-iitr.vlabs.ac.in/exp/nor-gate-latch/",
-      "extractedTitle": "Construction of NOR gate latch and verification of its operation",
-      "aim": "Electronics and Communication Engineering Digital Electronics 1 Construction of NOR gate latch and verification of its operation To verify the truth table and timing diagram of NOR gate latch using NOR gate IC and analyse the circuit of NOR gate latch with the help of LEDs display.",
+      "extractedTitle": "Construction of a NOR gate latch and verification of its operation",
+      "aim": "Electronics and Communication Engineering Digital Electronics 1 Construction of NOR gate latch and verification of its operation Introduction Latches are basic storage elements that operate with signal levels (rather than signal transitions). Latches controlled by a clock transition are flip-flops. Latches are edge-sensitive devices. Latches are useful for the design of the asynchronous sequential circuit. SR (Set-Reset) Latch – SR Latch is a circuit with: (i) 2 cross-coupled NOR gates or 2 cross-coupled NAND gates. (ii) 2 inputs S for SET and R for RESET. (iii) 2 outputs Q, Q . The SR Latch using NOR gate is shown below with its truth table:",
       "theory": "Electronics and Communication Engineering Digital Electronics 1 Construction of NOR gate latch and verification of its operation Introduction Latches are basic storage elements that operate with signal levels (rather than signal transitions). Latches controlled by a clock transition are flip-flops. Latches are edge-sensitive devices. Latches are useful for the design of the asynchronous sequential circuit. SR (Set-Reset) Latch – SR Latch is a circuit with: (i) 2 cross-coupled NOR gates or 2 cross-coupled NAND gates. (ii) 2 inputs S for SET and R for RESET. (iii) 2 outputs Q, Q . The SR Latch using NOR gate is shown below with its truth table: Figure-1:Logic Symbol of NOR gate latch Figure-2:Truth Table of NOR gate latch While the R and S inputs are both low, feedback maintains the Q and Q outputs in a constant state, with Q the complement of Q. If S (Set) is pulsed high while R (Reset) is held low, then the Q output is forced high, and stays high when S returns to low; similarly, if R is pulsed high while S is held low, then the Q output is forced low, and stays low when R returns to low.The R = S = 1 combination is called a restricted combination or a forbidden state because, as both NOR gates then output zeros, it breaks the logical equation Q = Q . The combination is also inappropriate in circuits where both inputs may go low simultaneously (i.e. a transition from restricted to keep). The output would lock at either 1 or 0 depending on the propagation time relations between the gates (a race condition). Figure-3:Timing Diagram of NOR gate latch",
       "procedure": [],
       "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/nor-gate-latch/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Digital Electronics 1 Construction of NOR gate latch and verification of its operation To verify the truth table and timing diagram of NOR gate latch using NOR gate IC and analyse the circuit of NOR gate latch with the help of LEDs display.",
-      "downloadedAt": "2026-12-12T07:56:31.722Z"
+      "summary": "Electronics and Communication Engineering Digital Electronics 1 Construction of NOR gate latch and verification of its operation Introduction Latches are basic storage elements that operate with signal levels (rather than signal transitions). Latches controlled by a clock transition are flip-flops. Latches are edge-sensitive devices. Latches are useful for the design of the asynchronous sequential circuit. SR (Set-Reset) Latch – SR Latch is a circuit with: (i) 2 cross-coupled NOR gates or 2 cross-coupled NAND gates. (ii) 2 inputs S for SET and R for RESET. (iii) 2 outputs Q, Q . The SR Latch using NOR gate is shown below with its truth table:",
+      "downloadedAt": "2026-12-12T16:14:00.842Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__6",
       "name": "Verify the truth table of RS, JK, T and D flip-flops using NAND and NOR gates",
       "url": "https://de-iitr.vlabs.ac.in/exp/truth-tables-flip-flops/",
-      "extractedTitle": "Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates",
-      "aim": "Electronics and Communication Engineering Digital Electronics 1 Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates To verify the truth table and timing diagram of RS, JK, T and D flip-flops by using NAND & NOR gates ICs and analyse the circuit of RS, JK, T and D flip-flops with the help of LEDs display.",
+      "extractedTitle": "Verify the truth table of RS, JK, T and D flip-flops using NAND and NOR gates",
+      "aim": "Electronics and Communication Engineering Digital Electronics 1 Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates Introduction A flip flop is an electronic circuit with two stable states that can be used to store binary data. The stored data can be changed by applying varying inputs. Flip-flops and latches are fundamental building blocks of digital electronics systems used in computers, communications, and many other types of systems. R-S flip flop J-K flip flop 1) RS flip flop The basic NAND gate RS flip flop circuit is used to store the data and thus provides feedback from both of its outputs again back to its inpu",
       "theory": "Electronics and Communication Engineering Digital Electronics 1 Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates Introduction A flip flop is an electronic circuit with two stable states that can be used to store binary data. The stored data can be changed by applying varying inputs. Flip-flops and latches are fundamental building blocks of digital electronics systems used in computers, communications, and many other types of systems. R-S flip flop J-K flip flop 1) RS flip flop The basic NAND gate RS flip flop circuit is used to store the data and thus provides feedback from both of its outputs again back to its inputs. The RS flip flop actually has three inputs, SET, RESET and clock pulse. Figure-1:R-S flip flop circuit diagram Figure-2:Characteristics table of R-S flip flop 2) D flip flop A D flip flop has a single data input. This type of flip flop is obtained from the SR flip flop by connecting the R input through an inverter, and the S input is connected directly to data input. The modified clocked SR flip-flop is known as D-flip-flop and is shown below. From the truth table of SR flip-flop we see that the output of the SR flip-flop is in unpredictable state when the inputs are same and high. In many practical applications, these input conditions are not required. These input conditions can be avoided by making them complement of each other. Figure-3:Circuit diagram of D flip flop Figure-4:Characteristics table of D flip flop 3) J-K flip flop In a RS flip-flop the input R=S=1 leads to an indeterminate output. The RS flip-flop circuit may be re-joined if both inputs are 1 than also the outputs are complement of each other as shown in",
       "procedure": [],
-      "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/truth-tables-flip-flops/simulation/index.html",
-      "summary": "Electronics and Communication Engineering Digital Electronics 1 Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates To verify the truth table and timing diagram of RS, JK, T and D flip-flops by using NAND & NOR gates ICs and analyse the circuit of RS, JK, T and D flip-flops with the help of LEDs display.",
-      "downloadedAt": "2026-12-12T07:56:31.987Z"
+      "simulationUrl": "",
+      "summary": "Electronics and Communication Engineering Digital Electronics 1 Verify the truth table of RS, JK, T and D flip-flops using NAND & NOR gates Introduction A flip flop is an electronic circuit with two stable states that can be used to store binary data. The stored data can be changed by applying varying inputs. Flip-flops and latches are fundamental building blocks of digital electronics systems used in computers, communications, and many other types of systems. R-S flip flop J-K flip flop 1) RS flip flop The basic NAND gate RS flip flop circuit is used to store the data and thus provides feedback from both of its outputs again back to its inpu",
+      "downloadedAt": "2026-12-12T16:14:02.992Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__7",
@@ -98,7 +95,7 @@
       "procedure": [],
       "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/4bit-sipo-shift-register/simulation/index.html",
       "summary": "Electronics and Communication Engineering Digital Electronics 1 Design and Verify the 4-Bit Serial In - Parallel Out Shift Registers. To analyse the circuit and truth table of 4-bit SIPO (serial input parallel output) shift register by using IC 7474 (D flip flop).",
-      "downloadedAt": "2026-12-12T07:56:31.455Z"
+      "downloadedAt": "2026-12-12T16:13:59.238Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__8",
@@ -110,7 +107,7 @@
       "procedure": [],
       "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/decoder-demultiplexer-encoder/simulation/index.html",
       "summary": "Electronics and Communication Engineering Digital Electronics 1 Implementation and verification of decoder/de-multiplexer and encoder using logic gates. To analyse the truth table of 4 * 2 decoder/de-multiplexer using NOT (7404) and AND (7408) logic gate ICs and 2 * 4 encoder using OR (7432) logic gate IC and to understand the working of 4 * 2 decoder and 2 * 4 encoder circuit with the help of LEDs display.",
-      "downloadedAt": "2026-12-12T07:56:31.197Z"
+      "downloadedAt": "2026-12-12T16:14:00.006Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__9",
@@ -122,7 +119,7 @@
       "procedure": [],
       "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/multiplexer-demultiplexer/simulation/index.html",
       "summary": "Electronics and Communication Engineering Digital Electronics 1 Implementation of 4x1 multiplexer and 1x4 demultiplexer using logic gates. To analyse the truth table and working of 1x4 De-Multiplexer by using 3-input NAND and 1-input NOT logic gate ICs and 4x1 Multiplexer by using 3-input AND, 3-input OR, and 1-input NOT logic gate ICs.",
-      "downloadedAt": "2026-12-12T07:56:31.248Z"
+      "downloadedAt": "2026-12-12T16:13:58.999Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__10",
@@ -134,7 +131,7 @@
       "procedure": [],
       "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/4bit-synchronous-asynchronous-counter/simulation/index.html",
       "summary": "Electronics and Communication Engineering Digital Electronics 1 Design and verify the 4- Bit Synchronous/ Asynchronous Counter using JK flip flop To verify the truth table and timing diagram of 4-bit synchronous parallel counter and 4-bit asynchronous parallel counter by using JK flip flop ICs and analyse the circuit of 4-bit synchronous parallel counter and 4-bit asynchronous parallel counter with the help of LEDs display.",
-      "downloadedAt": "2026-12-12T07:56:31.507Z"
+      "downloadedAt": "2026-12-12T16:13:59.396Z"
     },
     {
       "id": "ece-digital-electronics-lab-i__11",
@@ -161,7 +158,7 @@
       ],
       "simulationUrl": "https://de-iitr.vlabs.ac.in/exp/comparator-using-logic-gates/simulation/index.html",
       "summary": "Electronics and Communication Engineering Digital Electronics 1 Verify the truth table of one bit and two bit comparator using logic gates. To analyse the truth table of 1-bit comparator by using NOT, AND and NOR logic gate ICs and 2-bit comparator by using 1-input NOT, 3-input AND, 2-input AND, 3-input OR and 2-input Ex-NOR logic gate ICs and to understand the working of 1-bit comparator and 2- bit comparator with the help of LEDs display.",
-      "downloadedAt": "2026-12-12T07:56:31.269Z"
+      "downloadedAt": "2026-12-12T16:13:59.858Z"
     }
   ]
 }

@@ -26,26 +26,39 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Time complexities of Algorithms Aim of Experiment To study and analyze different time complexities of Algorithms. Comparison of Linear, Polynomial and Exponential Time Complexities.",
-      "downloadedAt": "2026-12-12T07:56:38.842Z"
+      "downloadedAt": "2026-12-12T16:14:53.682Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__2",
       "name": "Recursion vs Iteration: Fibonacci Numbers",
       "url": "https://daa-dei.vlabs.ac.in/exp/recursion-iteration/",
-      "extractedTitle": "Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods",
-      "aim": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods Aim of the experiment To study and compare the Fibonacci series generation using iterative and recursive approaches in terms of logic, execution, and efficiency.",
+      "extractedTitle": "Recursion vs Iteration: Fibonacci Numbers",
+      "aim": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods 1. Introduction The Fibonacci series is one of the most famous numerical sequences in mathematics and computer science. It appears in many real-world applications such as algorithm design, data structures, nature patterns, and problem-solving techniques. In programming, the Fibonacci series is commonly used to understand: Looping concepts Function calls Time and space complexity comparison Real-World Applications Used in algorithm analysis to explain recursion and dynamic programming Ap",
       "theory": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods 1. Introduction The Fibonacci series is one of the most famous numerical sequences in mathematics and computer science. It appears in many real-world applications such as algorithm design, data structures, nature patterns, and problem-solving techniques. In programming, the Fibonacci series is commonly used to understand: Looping concepts Function calls Time and space complexity comparison Real-World Applications Used in algorithm analysis to explain recursion and dynamic programming Applied in data structures like trees and heaps Seen in nature patterns such as leaf arrangement and shell spirals Used in financial models for trend and ratio analysis Helpful in teaching problem-solving and optimization techniques 2. Definition of Fibonacci Series The Fibonacci series is a sequence of numbers where each number is the sum of the previous two numbers . Mathematical Definition: F(n) = F(n−1) + F(n−2) for n ≥ 2 0, 1, 1, 2, 3, 5, 8, 13, 21, ... 3. Methods to Generate Fibonacci Series There are two commonly used programming approaches: Iterative Method Recursive Method Each approach has its own advantages and disadvantages. Dynamic programming bridges these two approaches by combining recursive problem decomposition with iterative-style reuse of previously computed results (memoization/tabulation). 4. Iterative Approach The iterative approach generates the Fibonacci series using loops such as for or while . It calculates each Fibonacci number step-by-step and stores only the required values. Working Principle Initialize",
-      "procedure": [],
-      "simulationUrl": "https://daa-dei.vlabs.ac.in/",
-      "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods Aim of the experiment To study and compare the Fibonacci series generation using iterative and recursive approaches in terms of logic, execution, and efficiency.",
-      "downloadedAt": "2026-12-12T07:56:40.324Z"
+      "procedure": [
+        "Iterative Fibonacci – Loop-based computation with animated state and array",
+        "Recursive Fibonacci – Tree-based computation with a dynamic recursion tree",
+        "Iterative Fibonacci",
+        "Recursive Fibonacci",
+        "Input Value (n): Set the Fibonacci number to compute Recommended: n ≤ 15 for iterative, n ≤ 5 for recursive",
+        "Execution Speed: Slow / Normal / Fast",
+        "Play / Pause: Automatic step-through",
+        "Next Line: Step through code one line at a time",
+        "Reset: Restart the walkthrough",
+        "The currently executing line is highlighted",
+        "An inline explanation appears beside the highlighted line",
+        "The code view scrolls automatically to keep the active line visible"
+      ],
+      "simulationUrl": "https://daa-dei.vlabs.ac.in/exp/recursion-iteration/simulation/index.html",
+      "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Comparison of Fibonacci Series Generation Using Iterative and Recursive Methods 1. Introduction The Fibonacci series is one of the most famous numerical sequences in mathematics and computer science. It appears in many real-world applications such as algorithm design, data structures, nature patterns, and problem-solving techniques. In programming, the Fibonacci series is commonly used to understand: Looping concepts Function calls Time and space complexity comparison Real-World Applications Used in algorithm analysis to explain recursion and dynamic programming Ap",
+      "downloadedAt": "2026-12-12T16:14:55.867Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__3",
       "name": "Divide and Conquer Strategies I: Sorting",
       "url": "https://daa-dei.vlabs.ac.in/exp/divide-conquer-sorting/",
       "extractedTitle": "Divide and Conquer Strategies I: Sorting",
-      "aim": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Divide and Conquer Strategies I: Sorting Aim of the Experiment To implement and visualize Divide and Conquer based sorting algorithms: Merge Sort and Quick Sort, and observe their step-by-step process of problem decomposition and merging/partitioning on randomly generated input lists. To analyze and compare their efficiency in terms of time complexity, number of comparisons performed, and scalability with increasing input size.",
+      "aim": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Divide and Conquer Strategies I: Sorting Introduction Sorting is a fundamental operation in computer science that involves arranging elements of a dataset in a specified order, typically in ascending or descending order. Efficient sorting is essential because many operations such as searching, indexing, data analysis, and optimization perform significantly faster on sorted data. Among various sorting techniques, Divide and Conquer–based algorithms are widely used due to their efficiency and structured approach. These algorithms decompose a large problem into smalle",
       "theory": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Divide and Conquer Strategies I: Sorting Introduction Sorting is a fundamental operation in computer science that involves arranging elements of a dataset in a specified order, typically in ascending or descending order. Efficient sorting is essential because many operations such as searching, indexing, data analysis, and optimization perform significantly faster on sorted data. Among various sorting techniques, Divide and Conquer–based algorithms are widely used due to their efficiency and structured approach. These algorithms decompose a large problem into smaller subproblems, solve them independently, and then combine their results to obtain the final solution. In this experiment, two important Divide and Conquer sorting algorithms—Merge Sort and Quick Sort—are studied and visualized. Divide and Conquer Paradigm The Divide and Conquer strategy consists of three fundamental steps: The given problem is divided into smaller subproblems of the same type. Each subproblem is solved recursively until it becomes simple enough to solve directly. The solutions of the subproblems are combined to produce the final solution. This paradigm significantly reduces computational complexity for large input sizes and forms the theoretical foundation of efficient sorting algorithms. Merge Sort is a stable, comparison-based sorting algorithm that strictly follows the Divide and Conquer approach. Its performance is predictable and independent of the initial arrangement of elements. Working Principle The input array is recursively divided into two halves. The division continues until each subarray contains only",
       "procedure": [
         "Open the Divide and Conquer Simulation experiment.",
@@ -61,9 +74,9 @@
         "Use the Prev button to go back and re-analyze a specific split or merge.",
         "Click Auto Run to watch the sorting process automatically. You can choose the speed ( Slow, Normal, Fast )."
       ],
-      "simulationUrl": "https://daa-dei.vlabs.ac.in/",
-      "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Divide and Conquer Strategies I: Sorting Aim of the Experiment To implement and visualize Divide and Conquer based sorting algorithms: Merge Sort and Quick Sort, and observe their step-by-step process of problem decomposition and merging/partitioning on randomly generated input lists. To analyze and compare their efficiency in terms of time complexity, number of comparisons performed, and scalability with increasing input size.",
-      "downloadedAt": "2026-12-12T07:56:38.669Z"
+      "simulationUrl": "https://daa-dei.vlabs.ac.in/exp/divide-conquer-sorting/simulation/index.html",
+      "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Divide and Conquer Strategies I: Sorting Introduction Sorting is a fundamental operation in computer science that involves arranging elements of a dataset in a specified order, typically in ascending or descending order. Efficient sorting is essential because many operations such as searching, indexing, data analysis, and optimization perform significantly faster on sorted data. Among various sorting techniques, Divide and Conquer–based algorithms are widely used due to their efficiency and structured approach. These algorithms decompose a large problem into smalle",
+      "downloadedAt": "2026-12-12T16:14:55.869Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__4",
@@ -88,7 +101,7 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Divide and Conquer Strategies II: Closest Pair of Points Aim of the experiment To implement and visualize the Divide and Conquer algorithm for finding the closest pair of points in a two-dimensional plane, and observe the step-by-step process of spatial decomposition, recursive subdivision, and strip-based comparison on randomly generated point sets. To analyze and compare the algorithm’s efficiency under best-case and worst-case scenarios in terms of execution time, number of distance computations, and scalability, and to highlight the limitations of the brute for",
-      "downloadedAt": "2026-12-12T07:56:38.653Z"
+      "downloadedAt": "2026-12-12T16:14:53.519Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__5",
@@ -113,7 +126,7 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Greedy Algorithms 1: Coin Change Problem Aim of the experiment To implement and visualize the Greedy Algorithm for the Coin Change Problem and observe its step-by-step coin selection process for a given amount. To compare the greedy solution with the optimal Dynamic Programming solution, in order to analyze cases where the greedy approach fails and the optimal method provides a better solution in terms of minimum number of coins.",
-      "downloadedAt": "2026-12-12T07:56:38.691Z"
+      "downloadedAt": "2026-12-12T16:14:53.789Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__6",
@@ -138,7 +151,7 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Greedy Algorithms 2: Fractional Knapsack Problem Aim of the experiment To study the greedy algorithm for the fractional knapsack problem. To analyze its efficiency in terms of execution time and scalability with increasing problem sizes.",
-      "downloadedAt": "2026-12-12T07:56:38.934Z"
+      "downloadedAt": "2026-12-12T16:14:53.646Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__7",
@@ -163,7 +176,7 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Longest Common Subsequence (LCS) Visualizer Aim of the Experiment To develop an interactive virtual laboratory for visualizing and comparing different algorithms for finding the Longest Common Subsequence (LCS) between two sequences.",
-      "downloadedAt": "2026-12-12T07:56:40.226Z"
+      "downloadedAt": "2026-12-12T16:14:53.679Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__8",
@@ -188,7 +201,7 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Rod Cutting Problem Visualizer Aim of the Experiment To understand the use of Dynamic Programming for finding the optimal revenue in the rod cutting problem.",
-      "downloadedAt": "2026-12-12T07:56:38.739Z"
+      "downloadedAt": "2026-12-12T16:14:53.576Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__9",
@@ -213,7 +226,7 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Bellman-Ford Algorithm for Single Source Shortest Path Aim of the experiment To understand and visualize the Bellman-Ford algorithm for finding the shortest paths from a single source vertex to all other vertices in a weighted directed graph, including graphs with negative edge weights.",
-      "downloadedAt": "2026-12-12T07:56:38.726Z"
+      "downloadedAt": "2026-12-12T16:14:53.929Z"
     },
     {
       "id": "cse-design-and-analysis-of-algorithms-virtual-lab-new__10",
@@ -238,7 +251,7 @@
       ],
       "simulationUrl": "https://daa-dei.vlabs.ac.in/",
       "summary": "Computer Science and Engineering Design and Analysis of Algorithms Virtual Lab Ford - Fulkerson Algorithm Aim of the Experiment To implement and visualize the Ford–Fulkerson Algorithm for computing maximum flow in a network while ensuring capacity and conservation constraints are met. The experiment focuses on analyzing algorithmic efficiency through execution time and augmenting path counts across varying network scales. Additionally, it demonstrates the Max-Flow Min-Cut Theorem by identifying the bottleneck edges that limit total network throughput.",
-      "downloadedAt": "2026-12-12T07:56:38.497Z"
+      "downloadedAt": "2026-12-12T16:14:53.745Z"
     }
   ]
 }
