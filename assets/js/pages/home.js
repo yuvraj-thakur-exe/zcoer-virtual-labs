@@ -26,19 +26,10 @@
 
     const heroZprnNote = document.getElementById('heroZprnNote');
     const heroZprnCta = document.getElementById('heroZprnCta');
-    const authUser = ZCOER.auth && ZCOER.auth.getUser ? ZCOER.auth.getUser() : null;
-    if (authUser && heroZprnNote && heroZprnCta) {
-      if (authUser.role === 'admin') {
-        heroZprnNote.innerHTML = `Active Admin: <strong class="mono">${esc(authUser.zprn)}</strong>`;
-        heroZprnCta.textContent = 'Admin (/zeal)';
-        heroZprnCta.href = '/index.html/zeal';
-      } else if (authUser.role === 'teacher' || authUser.role === 'faculty') {
-        heroZprnNote.innerHTML = `Signed in: <strong class="mono">${esc(authUser.zprn)}</strong> (${esc(authUser.fullName)})`;
-        heroZprnCta.textContent = 'Presenty Console';
-      } else {
-        heroZprnNote.innerHTML = `Signed in: <strong class="mono">${esc(authUser.zprn)}</strong> (${esc(authUser.fullName)})`;
-        heroZprnCta.textContent = 'My Portfolio';
-      }
+    if (heroZprnNote && heroZprnCta) {
+      heroZprnNote.textContent = `Open to all · ${repoCount} Cloned Repos + Offline Mirror ready on PC.`;
+      heroZprnCta.textContent = 'Repos & Mirror';
+      heroZprnCta.href = 'zeal.html';
     }
 
     const iconMap = {

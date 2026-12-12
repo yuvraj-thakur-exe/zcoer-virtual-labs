@@ -1,319 +1,389 @@
 /**
- * ZCOER Virtual Labs — Principal / HOD Admin Teacher Confirmation Console (/zeal & /index.html/zeal)
+ * ZCOER Virtual Labs — Open Access Offline Mirror Explorer & Cloned Repositories Hub
+ * Exposes offline-mirror/ (17 IITB pages, 295 labs, 2,607 experiments) + repos/ (17 experiment & 7 platform packages)
+ * Completely open to all users — zero login or authentication barriers.
  */
 (function (global) {
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
 
-  document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('DOMContentLoaded', async function () {
     ZCOER.shell.init('zeal');
     const esc = ZCOER.escapeHtml;
     const host = document.getElementById('zealAdminHost');
 
-    function renderGate(currentUser) {
-      const urlTab = new URLSearchParams(global.location.search).get('tab') || '';
-      const syncMeta = ZCOER.vlabSyncMeta || { sourceUrl: 'https://iitb.vlabs.co.in', scrapedValidCount: 1238, sourceMode: 'offline-bundle' };
-      const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
-      const upstream = ZCOER.upstreamExperiments || [];
+    const params = new URLSearchParams(global.location.search);
+    let activeTab = params.get('tab') || 'mirror';
+    if (activeTab === 'developer') activeTab = 'platform';
+    if (!['mirror', 'repos', 'platform', 'attendance'].includes(activeTab)) activeTab = 'mirror';
 
-      host.innerHTML = `
-        <div class="card" style="max-width:520px; margin:20px auto; padding:28px;">
-          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
-            <img src="/assets/images/zes-logo.png" alt="Zeal Education Society Crest" style="width:48px; height:48px; object-fit:contain; border-radius:10px; background:#fff; padding:3px; border:1px solid var(--border);" />
-            <div>
-              <span class="badge badge-primary">ZCOER Institutional Governance</span>
-              <h1 style="font-size:21px; font-weight:800; margin-top:4px;">Teacher Confirmation Portal</h1>
-            </div>
-          </div>
-          <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px; line-height:1.55;">
-            Sign in with your <strong>ZCOER Admin Credentials</strong> to verify pending faculty registrations, monitor student ZPRN sign-ins, and review lab lecture attendance.
-          </p>
-          ${currentUser ? `<div style="padding:10px 12px; border-radius:var(--r-sm); background:var(--primary-soft); color:var(--primary); font-size:12.5px; margin-bottom:14px;">Currently signed in as <strong class="mono">${esc(currentUser.zprn)}</strong> (${esc(currentUser.role)}). Admin sign-in will elevate to governance mode.</div>` : ''}
-          <form id="zealAdminLoginForm" style="display:flex; flex-direction:column; gap:12px;">
-            <div>
-              <label for="admId" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Admin ID</label>
-              <input id="admId" class="input mono" type="text" required value="ZCOER-ADMIN" autocomplete="username" />
-            </div>
-            <div>
-              <label for="admPass" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Admin Passcode</label>
-              <div style="position:relative; display:flex; align-items:center;">
-                <input id="admPass" class="input" type="password" required placeholder="Enter ZCOER Admin Passcode" autocomplete="current-password" style="padding-right:42px;" />
-                <button id="toggleAdmEye" type="button" class="icon-btn" style="position:absolute; right:4px; width:30px; height:30px; border:none; background:transparent;" aria-label="Show admin passcode">
-                  ${ZCOER.icon('eye', 16)}
-                </button>
-              </div>
-            </div>
-            <div id="admErr" style="display:none; padding:10px 12px; border-radius:var(--r-sm); background:var(--danger-soft); color:var(--danger); font-size:13px; font-weight:600;"></div>
-            <button type="submit" class="btn btn-primary">${ZCOER.icon('shieldCheck', 15)} Open Admin Approval Console</button>
-          </form>
-        </div>
-      `;
+    let mirrorManifest = null;
+    try {
+      const mResp = await fetch('/offline-mirror/manifest.json');
+      if (mResp.ok) mirrorManifest = await mResp.json();
+    } catch (_) {}
 
-      const pIn = document.getElementById('admPass');
-      const eyeBtn = document.getElementById('toggleAdmEye');
-      eyeBtn.addEventListener('click', () => {
-        const show = pIn.type === 'password';
-        pIn.type = show ? 'text' : 'password';
-        eyeBtn.innerHTML = ZCOER.icon(show ? 'eyeOff' : 'eye', 16);
-      });
+    const IITB_MIRROR_FILES = [
+      ['index.html', 'IITB Virtual Labs Home', 'Main portal entry HTML snapshot'],
+      ['discipline.html', 'All-Disciplines Explorer', 'Searchable National DataTable page'],
+      ['discipline-cse.html', 'Computer Science & Engineering', 'CS / IT / AI / Architecture view'],
+      ['discipline-ece.html', 'Electronics & Communications', 'ECE / VLSI / Comm. / Signals view'],
+      ['discipline-ee.html', 'Electrical Engineering', 'Machines, KCL/KVL, Power view'],
+      ['discipline-me.html', 'Mechanical Engineering', 'BOSCH / CAD / Fluid / Mechanisms view'],
+      ['discipline-chemeng.html', 'Chemical Engineering', 'Transport / Unit Ops / Kinetics view'],
+      ['discipline-bio.html', 'Biotechnology & Biomedical', 'Bioprocess & Bio-Signals view'],
+      ['discipline-civil.html', 'Civil Engineering', 'Structural, Soil, Hydraulics view'],
+      ['discipline-phys.html', 'Physical Sciences', 'Optics, Semiconductor, Mechanics'],
+      ['discipline-chemsci.html', 'Chemical Sciences', 'Spectroscopy & Physical Chemistry'],
+      ['excel_to_json.json', 'IITB Raw Master Dataset (.json)', 'Live parsed upstream JSON rows']
+    ];
 
-      document.getElementById('zealAdminLoginForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const errEl = document.getElementById('admErr');
-        errEl.style.display = 'none';
-        const res = await ZCOER.auth.adminLogin(document.getElementById('admId').value, pIn.value);
-        if (!res.ok) {
-          errEl.textContent = res.error || 'Authentication failed.';
-          errEl.style.display = 'block';
-          return;
-        }
-        render();
-      });
+    const catalog = ZCOER.vlabCatalog || [];
+    const labDetails = ZCOER.vlabLabDetails || {};
+    const expDetails = ZCOER.vlabExpDetails || {};
+    const allLabs = catalog.flatMap((d) => (d.labs || []).map((l) => ({ ...l, discShort: d.short, discName: d.name })));
+    const upstreamExps = ZCOER.upstreamExperiments || [];
+    const platformRepos = ZCOER.upstreamPlatformRepos || [];
+
+    let mirrorQuery = '';
+    let mirrorDisc = 'all';
+    let selectedLabId = allLabs[0] ? allLabs[0].id : '';
+    let repoQuery = '';
+
+    async function loadMirroredLabJson(labId) {
+      const out = { labJson: null, expJson: null };
+      try {
+        const [r1, r2] = await Promise.allSettled([
+          fetch(`/offline-mirror/labs/${encodeURIComponent(labId)}.json`),
+          fetch(`/offline-mirror/experiments/${encodeURIComponent(labId)}.json`)
+        ]);
+        if (r1.status === 'fulfilled' && r1.value.ok) out.labJson = await r1.value.json();
+        if (r2.status === 'fulfilled' && r2.value.ok) out.expJson = await r2.value.json();
+      } catch (_) {}
+      return out;
     }
 
-    async function renderDashboard() {
-      const ov = await ZCOER.auth.getAdminOverview();
-      if (!ov || !ov.ok) {
-        await ZCOER.auth.logout();
-        renderGate(null);
-        return;
-      }
-
-      const c = ov.counts || {};
-      const pending = ov.pendingTeachers || [];
-      const approved = ov.approvedTeachers || [];
-      const rejected = ov.rejectedTeachers || [];
-      const students = ov.students || [];
-      const lectures = ov.lectures || [];
-
-      const urlTab = new URLSearchParams(global.location.search).get('tab') || '';
-      const syncMeta = ZCOER.vlabSyncMeta || { sourceUrl: 'https://iitb.vlabs.co.in', scrapedValidCount: 1238, sourceMode: 'offline-bundle' };
+    async function render() {
       const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
-      const upstream = ZCOER.upstreamExperiments || [];
+      const mf = mirrorManifest || {
+        iitbPagesCount: 17,
+        downloadedLabs: Object.keys(labDetails).length,
+        totalLabs: stats.labCount,
+        downloadedExperiments: 2607,
+        uniqueExperimentUrls: 2752,
+        richExperimentSummaries: Object.keys(expDetails).length
+      };
 
       host.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:20px;">
           <section class="card" style="padding:24px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--border);">
               <div style="display:flex; align-items:center; gap:12px;">
-                <div class="disc-icon" style="width:50px; height:50px;">${ZCOER.icon('shieldCheck', 24)}</div>
+                <div class="disc-icon" style="width:48px; height:48px;">${ZCOER.icon('code', 22)}</div>
                 <div>
-                  <span class="badge badge-primary">ZCOER Principal / Admin Portal (/index.html/zeal)</span>
-                  <h1 style="font-size:22px; font-weight:800; margin-top:4px;">Teacher Confirmation &amp; Governance</h1>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <span class="badge badge-success"><span class="dot"></span> Open to All</span>
+                    <span class="badge badge-primary">PC Offline Mirror + Cloned Repos</span>
+                  </div>
+                  <h1 style="font-size:22px; font-weight:800; margin-top:4px;">Offline Mirror &amp; Repositories Hub</h1>
+                  <p style="font-size:13px; color:var(--muted); margin-top:2px;">Direct open access to <code class="mono">offline-mirror/</code> (${mf.downloadedLabs}/${mf.totalLabs} labs, ${mf.downloadedExperiments} experiments) and <code class="mono">repos/</code> (${upstreamExps.length} experiment + ${platformRepos.length} platform repos).</p>
                 </div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="zealRefreshBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 14)} Refresh Queue</button>
-                <button id="zealExportSyncBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Export Sync (.json)</button>
-                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                  ${ZCOER.icon('upload', 14)} <span>Import Sync</span>
-                  <input id="zealImportSyncFile" type="file" accept="application/json" aria-label="Import ZCOER governance snapshot JSON" style="display:none;" />
-                </label>
-                <a href="/login.html" class="btn btn-secondary btn-sm">Login Portal</a>
-                <button id="zealLogoutBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('logOut', 14)} Sign Out Admin</button>
+                <a href="labs.html" class="btn btn-secondary btn-sm">306 Labs Directory</a>
+                <a href="login.html" class="btn btn-secondary btn-sm">Progress &amp; Presenty</a>
+                <button id="hubExportBackupBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('download', 14)} Export PC Backup</button>
               </div>
             </div>
 
             <div class="grid-4" style="margin-top:16px; gap:12px;">
-              <div class="kpi-box"><div class="kpi-label">Pending Teachers</div><div class="kpi-val tnum" style="color:${pending.length ? 'var(--warning)' : 'var(--success)'};">${c.pendingTeachers || 0}</div></div>
-              <div class="kpi-box"><div class="kpi-label">Approved Faculty</div><div class="kpi-val tnum">${c.approvedTeachers || 0}</div></div>
-              <div class="kpi-box"><div class="kpi-label">Active Students (ZPRN)</div><div class="kpi-val tnum">${c.students || 0}</div></div>
-              <div class="kpi-box"><div class="kpi-label">Lectures / Presenty Marks</div><div class="kpi-val tnum">${c.lectures || 0} / ${c.presentyMarks || 0}</div></div>
+              <div class="kpi-box"><div class="kpi-label">IITB Portal Mirror</div><div class="kpi-val tnum">${mf.iitbPagesCount} pages</div></div>
+              <div class="kpi-box"><div class="kpi-label">Lab Mirrors Saved</div><div class="kpi-val tnum">${mf.downloadedLabs} / ${mf.totalLabs}</div></div>
+              <div class="kpi-box"><div class="kpi-label">Experiment URLs Cached</div><div class="kpi-val tnum">${mf.downloadedExperiments.toLocaleString()}</div></div>
+              <div class="kpi-box"><div class="kpi-label">Cloned Repos Ready</div><div class="kpi-val tnum">${upstreamExps.length} Exp + ${platformRepos.length} Pkg</div></div>
+            </div>
+
+            <div class="filter-pills" role="tablist" aria-label="Archive Sections" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+              <button type="button" class="filter-pill ${activeTab === 'mirror' ? 'active' : ''}" data-htab="mirror">Offline Mirror (${mf.downloadedLabs} Labs &amp; IITB HTML)</button>
+              <button type="button" class="filter-pill ${activeTab === 'repos' ? 'active' : ''}" data-htab="repos">Cloned Experiment Repos (${upstreamExps.length})</button>
+              <button type="button" class="filter-pill ${activeTab === 'platform' ? 'active' : ''}" data-htab="platform">Platform Repos (${platformRepos.length}) &amp; Sync Tools</button>
+              <button type="button" class="filter-pill ${activeTab === 'attendance' ? 'active' : ''}" data-htab="attendance">Open Faculty &amp; Lecture Overview</button>
             </div>
           </section>
 
-          <section class="card" style="padding:24px;">
+          <section id="hubTabBody"></section>
+        </div>
+      `;
+
+      host.querySelectorAll('[data-htab]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeTab = b.getAttribute('data-htab');
+          const u = new URL(global.location.href);
+          u.searchParams.set('tab', activeTab);
+          global.history.replaceState({}, '', u.toString());
+          render();
+        });
+      });
+
+      document.getElementById('hubExportBackupBtn').addEventListener('click', () => {
+        if (ZCOER.offlinePc && ZCOER.offlinePc.exportBackup) ZCOER.offlinePc.exportBackup();
+      });
+
+      const body = document.getElementById('hubTabBody');
+      if (activeTab === 'mirror') await renderMirrorTab(body);
+      else if (activeTab === 'repos') renderReposTab(body);
+      else if (activeTab === 'platform') await renderPlatformTab(body);
+      else await renderAttendanceTab(body);
+    }
+
+    async function renderMirrorTab(container) {
+      const q = mirrorQuery.trim().toLowerCase();
+      const filteredLabs = allLabs.filter((l) => {
+        if (mirrorDisc !== 'all' && l.disciplineId !== mirrorDisc) return false;
+        if (!q) return true;
+        return l.name.toLowerCase().includes(q) || l.pic.toLowerCase().includes(q) || (l.experiments || []).some((e) => e.name.toLowerCase().includes(q));
+      });
+      if (filteredLabs.length && !filteredLabs.some((l) => l.id === selectedLabId)) {
+        selectedLabId = filteredLabs[0].id;
+      }
+
+      container.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <section class="card" style="padding:20px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
               <div>
-                <h2 style="font-size:18px; font-weight:800;">Pending Teacher Approvals (${pending.length})</h2>
-                <p style="font-size:13px; color:var(--muted);">Approve newly registered teachers so they can sign in and access Lab Lecture Presenty reports.</p>
+                <h2 style="font-size:17px; font-weight:800;">IIT Bombay Portal Local Snapshots (<code class="mono">offline-mirror/iitb/</code>)</h2>
+                <p style="font-size:12.5px; color:var(--muted);">Raw open-portal HTML &amp; dataset files saved locally onto your PC and bundled inside Firebase Hosting.</p>
               </div>
-              <span class="badge ${pending.length ? 'badge-warning' : 'badge-success'}">${pending.length ? `${pending.length} Awaiting Confirmation` : 'All Caught Up'}</span>
+              <span class="badge badge-primary">${IITB_MIRROR_FILES.length} Local Snapshots</span>
             </div>
-
-            ${pending.length ? `
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                ${pending.map((t) => `
-                  <article class="card" style="padding:14px; background:var(--bg-subtle); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                    <div>
-                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <span class="badge badge-primary mono">${esc(t.zprn)}</span>
-                        <strong style="font-size:15px;">${esc(t.fullName)}</strong>
-                        <span class="badge badge-warning">Pending Confirmation</span>
-                      </div>
-                      <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">
-                        ${esc(t.department)} ${t.email ? `&middot; ${esc(t.email)}` : ''} ${t.subjects ? `&middot; Subjects: ${esc(t.subjects)}` : ''}
-                      </div>
-                    </div>
-                    <div style="display:flex; gap:8px;">
-                      <button type="button" class="btn btn-success btn-sm adm-status-btn" data-z="${esc(t.zprn)}" data-st="approved">${ZCOER.icon('check', 14)} Confirm &amp; Approve</button>
-                      <button type="button" class="btn btn-secondary btn-sm adm-status-btn" data-z="${esc(t.zprn)}" data-st="rejected" style="color:var(--danger);">${ZCOER.icon('close', 14)} Decline</button>
-                    </div>
-                  </article>
-                `).join('')}
-              </div>
-            ` : '<div style="padding:18px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:var(--r-sm); font-size:13.5px;">No pending teacher applications right now.</div>'}
-          </section>
-
-          <section class="card" style="padding:24px;">
-            <h2 style="font-size:17px; font-weight:800; margin-bottom:10px;">Teacher Directory (${approved.length + rejected.length})</h2>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Teacher ID</th><th>Full Name</th><th>Department</th><th>Email / Subjects</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody>
-                  ${approved.concat(rejected).map((t) => `
-                    <tr>
-                      <td class="mono" style="font-weight:700;">${esc(t.zprn)}</td>
-                      <td>${esc(t.fullName)}</td>
-                      <td>${esc(t.department)}</td>
-                      <td style="font-size:12.5px;">${esc(t.email || '-')} ${t.subjects ? `(${esc(t.subjects)})` : ''}</td>
-                      <td><span class="badge ${t.approvalStatus === 'approved' ? 'badge-success' : ''}" style="${t.approvalStatus === 'rejected' ? 'background:var(--danger-soft); color:var(--danger);' : ''}">${esc(t.approvalStatus)}</span></td>
-                      <td>
-                        ${t.zprn === 'FAC-ZCOER-01'
-                          ? '<span style="font-size:12px; color:var(--muted);">Core Coordinator</span>'
-                          : (t.approvalStatus === 'approved'
-                            ? `<button type="button" class="btn btn-ghost btn-sm adm-status-btn" data-z="${esc(t.zprn)}" data-st="rejected" style="color:var(--danger);">Revoke Access</button>`
-                            : `<button type="button" class="btn btn-success btn-sm adm-status-btn" data-z="${esc(t.zprn)}" data-st="approved">Approve</button>`)}
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <div class="grid-2" style="gap:20px; align-items:start;">
-            <section class="card" style="padding:20px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                <h2 style="font-size:16px; font-weight:800;">Self-Registered Students (${students.length})</h2>
-                <input id="stuOversightSearch" class="input" style="max-width:190px; padding:6px 10px; font-size:12.5px;" type="search" placeholder="Search ZPRN / Name..." aria-label="Search self-registered students" />
-              </div>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead><tr><th>ZPRN No.</th><th>Name</th><th>Department</th><th>Division</th></tr></thead>
-                  <tbody id="stuOversightBody">${students.slice(0, 30).map((s) => `<tr><td class="mono" style="font-weight:700;">${esc(s.zprn)}</td><td>${esc(s.fullName)}</td><td>${esc(s.department)}</td><td>${esc(s.division)}</td></tr>`).join('')}</tbody>
-                </table>
-              </div>
-            </section>
-
-            <section class="card" style="padding:20px;">
-              <h2 style="font-size:16px; font-weight:800; margin-bottom:10px;">Lab Lectures &amp; Admin Passcode</h2>
-              <div style="margin-bottom:16px;">
-                ${lectures.slice(0, 4).map((l) => `
-                  <div style="padding:8px 10px; border:1px solid var(--border); border-radius:var(--r-sm); margin-bottom:6px; font-size:12.5px;">
-                    <strong>${esc(l.title)}</strong> <span class="badge badge-primary" style="margin-left:4px;">${l.presentCount || 0} Present</span>
-                    <div style="color:var(--muted); margin-top:2px;">${esc(l.lectureDate)} &middot; ${esc(l.teacherName)} (${esc(l.division)})</div>
+            <div class="grid-3" style="gap:10px;">
+              ${IITB_MIRROR_FILES.map(([file, label, desc]) => `
+                <a href="/offline-mirror/iitb/${esc(file)}" target="_blank" rel="noopener" class="card card-hover" style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(label)}</div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(desc)}</div>
+                    <div class="mono" style="font-size:12px; color:var(--primary); margin-top:3px;">${esc(file)}</div>
                   </div>
-                `).join('') || '<div style="font-size:12.5px; color:var(--muted);">No lab lectures scheduled yet.</div>'}
-              </div>
-              <form id="admChangePassForm" style="display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--border);">
-                <strong style="font-size:13px;">Update Admin Passcode</strong>
-                <label for="admUserGhost" style="display:none;">Admin</label>
-                <input id="admUserGhost" type="text" autocomplete="username" value="ZCOER-ADMIN" style="display:none;" aria-hidden="true" tabindex="-1" />
-                <div>
-                  <label for="admOldPass" style="display:block; font-size:12px; color:var(--muted); margin-bottom:3px;">Current Passcode</label>
-                  <input id="admOldPass" class="input" type="password" required autocomplete="current-password" placeholder="Current Admin Passcode" />
-                </div>
-                <div>
-                  <label for="admNewPass" style="display:block; font-size:12px; color:var(--muted); margin-bottom:3px;">New Passcode (min 6 chars)</label>
-                  <input id="admNewPass" class="input" type="password" required minlength="6" autocomplete="new-password" placeholder="New Admin Passcode" />
-                </div>
-                <button type="submit" class="btn btn-secondary btn-sm">Update Admin Passcode</button>
-                <div id="admCpMsg" style="display:none; font-size:12px; font-weight:600;"></div>
-              </form>
-            </section>
-          </div>
+                  <span style="color:var(--muted); flex-shrink:0;">${ZCOER.icon('externalLink', 15)}</span>
+                </a>
+              `).join('')}
+            </div>
+          </section>
 
-          <section id="zealDevSection" class="card" style="padding:20px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <section class="card" style="padding:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
               <div>
-                <span class="badge badge-primary">/developer · Engineering &amp; Catalog Sync</span>
-                <h2 style="font-size:17px; font-weight:700; margin-top:4px;">Open IITB Scraper &amp; Phase 1–5 Stack</h2>
+                <h2 style="font-size:17px; font-weight:800;">Mirrored Lab &amp; Experiment JSON Explorer (<code class="mono">offline-mirror/labs/</code> &amp; <code class="mono">experiments/</code>)</h2>
+                <p style="font-size:12.5px; color:var(--muted);">Search all ${allLabs.length} mirrored lab portals and inspect every downloaded introduction, objective, and experiment summary.</p>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a href="/labs.html" class="btn btn-secondary btn-sm">Open 2,788-Exp Table</a>
-                <a href="/labs.html?source=local-repo" class="btn btn-secondary btn-sm">Inspect ${upstream.length} MoE Repos</a>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <select id="mirrorDiscSel" class="select" style="width:auto; min-width:190px;" aria-label="Filter mirrored labs by discipline">
+                  <option value="all">All 11 Disciplines</option>
+                  ${catalog.map((d) => `<option value="${esc(d.id)}" ${mirrorDisc === d.id ? 'selected' : ''}>${esc(d.name)} (${d.labCount})</option>`).join('')}
+                </select>
+                <input id="mirrorSearchInp" class="input" style="min-width:240px;" type="search" value="${esc(mirrorQuery)}" placeholder="Search mirrored labs or experiments..." aria-label="Search mirrored labs or experiments" />
               </div>
             </div>
-            <div class="grid-3" style="gap:10px; margin-bottom:14px;">
-              <div class="kpi-box"><div class="kpi-label">IITB Open Source</div><div class="kpi-val tnum" style="font-size:15px;">${syncMeta.scrapedValidCount || 1238} scraped rows</div></div>
-              <div class="kpi-box"><div class="kpi-label">Offline Bundle Total</div><div class="kpi-val tnum" style="font-size:15px;">${stats.labCount} Labs &middot; ${stats.experimentCount}</div></div>
-              <div class="kpi-box"><div class="kpi-label">One-Click Windows Batch</div><div class="kpi-val mono" style="font-size:13px;">Scrape-Browser-All-Pages.bat</div></div>
-            </div>
-            <div id="zealDevLiveHost" style="font-size:12.5px; color:var(--muted);">
-              Run <code class="mono">Scrape-Browser-All-Pages.bat</code> (or <code class="mono">npm run crawl:iitb</code> / <code class="mono">Sync-IITB-And-Launch.bat</code>) on your Windows PC to navigate &amp; scrape <strong class="mono">${esc(syncMeta.sourceUrl || 'https://iitb.vlabs.co.in')}</strong> page-by-page in real Chrome/Edge and rebuild offline cache.
+
+            <div class="grid-2" style="gap:16px; align-items:start;">
+              <div style="display:flex; flex-direction:column; gap:8px; max-height:560px; overflow-y:auto; padding-right:4px;">
+                ${filteredLabs.slice(0, 60).map((l) => `
+                  <button type="button" class="exp-row mirror-lab-pick" data-lid="${esc(l.id)}" style="width:100%; text-align:left; cursor:pointer; background:${l.id === selectedLabId ? 'var(--primary-soft)' : 'var(--bg-subtle)'}; border-color:${l.id === selectedLabId ? 'var(--primary)' : 'var(--border)'};">
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(l.name)}</div>
+                      <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(l.discShort)} &middot; ${esc(l.pic)} &middot; ${(l.experiments || []).length} exps</div>
+                    </div>
+                    <span class="badge ${labDetails[l.id] ? 'badge-success' : ''}" style="flex-shrink:0;">${labDetails[l.id] ? 'Cached' : 'Index'}</span>
+                  </button>
+                `).join('') || '<div style="padding:20px; color:var(--muted);">No labs match search.</div>'}
+                ${filteredLabs.length > 60 ? `<div style="font-size:12px; color:var(--muted); text-align:center; padding:8px;">Showing first 60 of ${filteredLabs.length} matching labs — refine search to filter.</div>` : ''}
+              </div>
+
+              <div id="mirrorInspectorPanel" class="card" style="padding:18px; background:var(--bg-subtle); min-height:360px;">Loading mirrored archive...</div>
             </div>
           </section>
         </div>
       `;
 
-      document.getElementById('zealRefreshBtn').addEventListener('click', renderDashboard);
-      document.getElementById('zealLogoutBtn').addEventListener('click', async () => { await ZCOER.auth.logout(); render(); });
-      document.getElementById('zealExportSyncBtn').addEventListener('click', () => {
-        const snap = ZCOER.auth.exportGovernanceSnapshot();
-        const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
-        const u = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = u; a.download = `ZCOER-Governance-Sync-${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
-      });
-      document.getElementById('zealImportSyncFile').addEventListener('change', (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          try { ZCOER.auth.importGovernanceSnapshot(r.result); renderDashboard(); }
-          catch (err) { alert(err.message || 'Invalid snapshot file.'); }
-        };
-        r.readAsText(f);
-        e.target.value = '';
-      });
-      const stuInp = document.getElementById('stuOversightSearch');
-      const stuBody = document.getElementById('stuOversightBody');
-      if (stuInp && stuBody) {
-        stuInp.addEventListener('input', (e) => {
-          const q = e.target.value.trim().toLowerCase();
-          const filtered = students.filter((s) => !q || s.zprn.toLowerCase().includes(q) || s.fullName.toLowerCase().includes(q) || s.department.toLowerCase().includes(q));
-          stuBody.innerHTML = filtered.slice(0, 30).map((s) => `<tr><td class="mono" style="font-weight:700;">${esc(s.zprn)}</td><td>${esc(s.fullName)}</td><td>${esc(s.department)}</td><td>${esc(s.division)}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No matching students.</td></tr>';
-        });
-      }
-      host.querySelectorAll('.adm-status-btn').forEach((btn) => {
+      document.getElementById('mirrorDiscSel').addEventListener('change', (e) => { mirrorDisc = e.target.value; renderMirrorTab(container); });
+      document.getElementById('mirrorSearchInp').addEventListener('input', (e) => { mirrorQuery = e.target.value; renderMirrorTab(container); });
+      container.querySelectorAll('.mirror-lab-pick').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          const z = btn.getAttribute('data-z');
-          const st = btn.getAttribute('data-st');
-          btn.disabled = true;
-          await ZCOER.auth.setTeacherStatus(z, st);
-          await renderDashboard();
+          selectedLabId = btn.getAttribute('data-lid');
+          await renderMirrorTab(container);
         });
       });
 
-      document.getElementById('admChangePassForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const msgEl = document.getElementById('admCpMsg');
-        const res = await ZCOER.auth.changeAdminPasscode(document.getElementById('admOldPass').value, document.getElementById('admNewPass').value);
-        msgEl.style.display = 'block';
-        msgEl.style.color = res.ok ? 'var(--success)' : 'var(--danger)';
-        msgEl.textContent = res.ok ? res.message : res.error;
-        if (res.ok) e.target.reset();
+      const insp = document.getElementById('mirrorInspectorPanel');
+      const labObj = allLabs.find((l) => l.id === selectedLabId);
+      if (!labObj) { insp.innerHTML = '<div style="color:var(--muted);">Select any lab on the left to inspect its offline JSON mirror.</div>'; return; }
+
+      const { labJson, expJson } = await loadMirroredLabJson(labObj.id);
+      const fallbackInfo = labDetails[labObj.id] || {};
+      const intro = (labJson && labJson.introduction) || fallbackInfo.intro || 'Metadata summary indexed from IITB portal.';
+      const objective = (labJson && labJson.objective) || fallbackInfo.objective || '';
+      const expItems = (expJson && expJson.experiments) || (labObj.experiments || []).map((ex) => {
+        const norm = String(ex.url || '').trim().replace(/\/+$/, '').toLowerCase();
+        const cached = expDetails[norm];
+        return { id: ex.id, name: ex.name, url: ex.url, summary: cached ? cached.summary : '', simId: ex.simId };
       });
 
-      const devHost = document.getElementById('zealDevLiveHost');
-      if (devHost && ZCOER.isStaticHosting && !ZCOER.isStaticHosting()) {
-        fetch('/api/developer/overview').then((r) => r.ok ? r.json() : null).then((data) => {
-          if (!data || !data.phases) return;
-          devHost.innerHTML = `<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">${data.phases.map((p) => `<span class="badge badge-success">P${p.phase}: ${esc(p.name)} (${esc(p.status)})</span>`).join('')}</div>`;
-        }).catch(() => {});
-      }
-      if (urlTab === 'developer') {
-        const el = document.getElementById('zealDevSection');
-        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-      }
+      insp.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:12px;">
+            <div>
+              <span class="badge badge-primary">${esc(labObj.discName)} &middot; ${esc(labObj.pic)}</span>
+              <h3 style="font-size:17px; font-weight:800; margin-top:6px;">${esc(labObj.name)}</h3>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a href="lab.html?exp=${encodeURIComponent(labObj.defaultSim)}&refLab=${encodeURIComponent(labObj.name)}&refLabId=${encodeURIComponent(labObj.id)}&refPic=${encodeURIComponent(labObj.pic)}&refDisc=${encodeURIComponent(labObj.discName)}&refUrl=${encodeURIComponent(labObj.labUrl)}" class="btn btn-primary btn-sm">Launch Workbench</a>
+              <a href="/offline-mirror/labs/${encodeURIComponent(labObj.id)}.json" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Lab JSON</a>
+              <a href="/offline-mirror/experiments/${encodeURIComponent(labObj.id)}.json" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Exps JSON</a>
+            </div>
+          </div>
+
+          <div style="font-size:13px; color:var(--ink-2); line-height:1.55;">
+            <strong style="color:var(--ink);">Mirrored Introduction:</strong> ${esc(intro)}
+          </div>
+          ${objective ? `<div style="font-size:13px; color:var(--ink-2); line-height:1.55;"><strong style="color:var(--ink);">Objective:</strong> ${esc(objective)}</div>` : ''}
+
+          <div>
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;">Downloaded Experiments (${expItems.length})</div>
+            <div style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;">
+              ${expItems.map((ex, i) => `
+                <div class="card" style="padding:10px 12px; background:var(--surface);">
+                  <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                    <strong style="font-size:13px;">${i + 1}. ${esc(ex.name)}</strong>
+                    <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source ${ZCOER.icon('externalLink', 12)}</a>
+                  </div>
+                  ${ex.summary ? `<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.45;">${esc(ex.summary.slice(0, 220))}${ex.summary.length > 220 ? '...' : ''}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
-    function render() {
-      const u = ZCOER.auth ? ZCOER.auth.getUser() : null;
-      if (u && u.role === 'admin') renderDashboard();
-      else renderGate(u);
+    function renderReposTab(container) {
+      const q = repoQuery.trim().toLowerCase();
+      const list = upstreamExps.filter((u) => !q || u.title.toLowerCase().includes(q) || u.repo.toLowerCase().includes(q) || u.institute.toLowerCase().includes(q) || u.deptId.toLowerCase().includes(q));
+      container.innerHTML = `
+        <section class="card" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            <div>
+              <h2 style="font-size:18px; font-weight:800;">All ${upstreamExps.length} Cloned MoE Experiment Repositories (<code class="mono">repos/experiments/</code>)</h2>
+              <p style="font-size:13px; color:var(--muted);">Full local HTML/JS Phase-3 repositories cloned straight from <code class="mono">github.com/virtual-labs</code> and runnable offline.</p>
+            </div>
+            <input id="repoSearchInp" class="input" style="max-width:280px;" type="search" value="${esc(repoQuery)}" placeholder="Search repo, topic, or IIT..." aria-label="Search cloned experiment repositories" />
+          </div>
+          <div class="grid-3" style="gap:14px;">
+            ${list.map((u) => `
+              <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span class="badge badge-primary">${esc(u.institute)}</span>
+                    <span class="badge mono">${esc(u.deptId.toUpperCase())}</span>
+                  </div>
+                  <h3 style="font-size:15px; font-weight:700; margin:10px 0 4px;">${esc(u.title)}</h3>
+                  <div class="mono" style="font-size:12px; color:var(--primary); margin-bottom:6px;">${esc(u.repo)}</div>
+                  <p class="line-clamp-2" style="font-size:12.5px; color:var(--muted); line-height:1.5;">${esc(u.aim)}</p>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
+                  <a href="lab.html?repo=${encodeURIComponent(u.repo)}" class="btn btn-primary btn-sm">Open Workbench</a>
+                  <a href="/${esc(u.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Direct Sim ${ZCOER.icon('externalLink', 12)}</a>
+                  <a href="${esc(u.repoUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+      document.getElementById('repoSearchInp').addEventListener('input', (e) => { repoQuery = e.target.value; renderReposTab(container); });
+    }
+
+    async function renderPlatformTab(container) {
+      let devStatusHtml = '<span class="badge badge-primary">Static / Offline CDN Mode — Run Start-ZCOER-Virtual-Labs.bat for local Express &amp; SQLite API.</span>';
+      if (ZCOER.isStaticHosting && !ZCOER.isStaticHosting()) {
+        try {
+          const r = await fetch('/api/developer/overview');
+          if (r.ok) {
+            const data = await r.json();
+            if (Array.isArray(data.phases)) {
+              devStatusHtml = data.phases.map((p) => `<span class="badge badge-success">P${p.phase}: ${esc(p.name)} (${esc(p.status)})</span>`).join('');
+            }
+          }
+        } catch (_) {}
+      }
+
+      container.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <section class="card" style="padding:20px;">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:6px;">MoE Platform Packages (<code class="mono">repos/platform/</code> &amp; <code class="mono">templates/</code>)</h2>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Official Virtual Labs scaffolding, style kits, GitHub Actions CI workflows, Ajv schema validator &amp; telemetry services integrated locally.</p>
+            <div class="grid-3" style="gap:12px;">
+              ${platformRepos.map((p) => `
+                <article class="card" style="padding:16px; background:var(--bg-subtle); display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; gap:8px;">
+                      <span class="badge badge-primary">${esc(p.lang)}</span>
+                      <span class="badge">${esc(p.license)}</span>
+                    </div>
+                    <h3 class="mono" style="font-size:14.5px; font-weight:700; margin:10px 0 4px;">${esc(p.name)}</h3>
+                    <div style="font-size:12.5px; font-weight:600; color:var(--ink-2); margin-bottom:4px;">${esc(p.role)}</div>
+                    <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">${esc(p.desc)}</p>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); gap:8px;">
+                    <span class="mono" style="font-size:12px; color:var(--muted);">${esc(p.localPath)}</span>
+                    <a href="${esc(p.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub ${ZCOER.icon('externalLink', 12)}</a>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="card" style="padding:20px;">
+            <h2 style="font-size:17px; font-weight:800; margin-bottom:10px;">Phase 1–5 Stack &amp; One-Click PC Batch Runners</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">${devStatusHtml}</div>
+            <div class="grid-3" style="gap:12px;">
+              <div class="kpi-box"><div class="kpi-label">PC Offline Launcher</div><div class="mono" style="font-size:13px; font-weight:700; margin-top:4px;">Start-ZCOER-Virtual-Labs.bat</div></div>
+              <div class="kpi-box"><div class="kpi-label">HTTP Catalog + Mirror Sync</div><div class="mono" style="font-size:13px; font-weight:700; margin-top:4px;">Sync-IITB-And-Launch.bat</div></div>
+              <div class="kpi-box"><div class="kpi-label">Chrome CDP Crawler + Mirror</div><div class="mono" style="font-size:13px; font-weight:700; margin-top:4px;">Scrape-Browser-All-Pages.bat</div></div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    async function renderAttendanceTab(container) {
+      const ov = ZCOER.auth && ZCOER.auth.getAdminOverview ? await ZCOER.auth.getAdminOverview() : { lectures: [], counts: {} };
+      const lectures = ov.lectures || [];
+      container.innerHTML = `
+        <section class="card" style="padding:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:18px; font-weight:800;">Open Lab Lectures &amp; Presenty Snapshot</h2>
+              <p style="font-size:13px; color:var(--muted);">No admin login required — view active lab sessions or jump straight into attendance sheets.</p>
+            </div>
+            <a href="login.html" class="btn btn-primary btn-sm">Open Full Attendance Sheet</a>
+          </div>
+          ${lectures.length ? `
+            <div class="grid-2" style="gap:12px;">
+              ${lectures.map((l) => `
+                <article class="card" style="padding:14px; background:var(--bg-subtle);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <strong>${esc(l.title)}</strong>
+                    <span class="badge badge-primary">${l.presentCount || 0} Present</span>
+                  </div>
+                  <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${esc(l.lectureDate)} &middot; ${esc(l.teacherName || 'Faculty')} (${esc(l.division)})</div>
+                </article>
+              `).join('')}
+            </div>
+          ` : '<div style="font-size:13px; color:var(--muted);">No lab sessions recorded yet. Open Progress &amp; Presenty to start a session.</div>'}
+        </section>
+      `;
     }
 
     render();

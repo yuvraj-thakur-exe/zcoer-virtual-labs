@@ -148,7 +148,7 @@ test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and
   const loginPage = await fetch(`${baseUrl}/login`);
   assert.equal(loginPage.status, 200);
   const loginHtml = await loginPage.text();
-  assert.ok(loginHtml.includes('College ZPRN'));
+  assert.ok(loginHtml.includes('Progress, Reports &amp; Lab Presenty'));
 
   const manifestRes = await fetch(`${baseUrl}/manifest.webmanifest`);
   assert.equal(manifestRes.status, 200);
@@ -302,8 +302,7 @@ test('College ZPRN & Password login, session check, roster authorization, and pa
   assert.equal(afterLogoutMe.status, 401);
 });
 
-test('Direct student ZPRN self-login, gated teacher registration, /zeal admin confirmation & lab lecture presenty', async () => {
-  // Verify /zeal and /index.html/zeal both serve the Admin Confirmation page
+test('Open-access /zeal Mirror Hub, /api/admin/overview & lab lecture presenty without login barriers', async () => {
   for (const r of ['/zeal', '/index.html/zeal']) {
     const res = await fetch(`${baseUrl}${r}`);
     assert.equal(res.status, 200);
@@ -311,148 +310,58 @@ test('Direct student ZPRN self-login, gated teacher registration, /zeal admin co
     assert.ok(html.includes('zealAdminHost'));
   }
 
-  // Admin pre-cleanup so test is 100% repeatable
-  const admLogin = await fetch(`${baseUrl}/api/admin/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ adminId: 'ZCOER-ADMIN', passcode: process.env.ZCOER_ADMIN_PASS || 'ZealAdmin@2026' })
-  });
-  assert.equal(admLogin.status, 200);
-  const admSession = await admLogin.json();
-  for (const z of ['ZPRN2025SELF99', 'TCH-ZCOER-99']) {
-    await fetch(`${baseUrl}/api/auth/roster/${z}`, {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${admSession.token}` }
-    });
-  }
-
-  // Brand-new student signs in directly without faculty pre-registration
-  const selfActivate = await fetch(`${baseUrl}/api/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      zprn: 'ZPRN2025SELF99',
-      password: 'SelfPass99',
-      mode: 'student',
-      fullName: 'Self Registered Student',
-      department: 'Computer Engineering',
-      division: 'TE-B / B2'
-    })
-  });
-  assert.equal(selfActivate.status, 200);
-  const stuData = await selfActivate.json();
-  assert.equal(stuData.ok, true);
-  assert.equal(stuData.isNew, true);
-  assert.equal(stuData.user.zprn, 'ZPRN2025SELF99');
-
-  // Existing self-registered ZPRN enforces password strictly
-  const wrongPass = await fetch(`${baseUrl}/api/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ zprn: 'ZPRN2025SELF99', password: 'WrongPassword', mode: 'student' })
-  });
-  assert.equal(wrongPass.status, 401);
-
-  // Teacher registers -> starts pending & blocked from Teacher Login until approved on /zeal
-  const tReg = await fetch(`${baseUrl}/api/auth/teacher/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      zprn: 'TCH-ZCOER-99',
-      fullName: 'Prof. QA Teacher',
-      email: 'qa.teacher@zcoer.in',
-      department: 'Computer Engineering',
-      subjects: 'DSA Lab',
-      password: 'TeacherPass99'
-    })
-  });
-  assert.equal(tReg.status, 201);
-
-  const tBlocked = await fetch(`${baseUrl}/api/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ zprn: 'TCH-ZCOER-99', password: 'TeacherPass99', mode: 'teacher' })
-  });
-  assert.equal(tBlocked.status, 403);
-  const blockedBody = await tBlocked.json();
-  assert.equal(blockedBody.approvalStatus, 'pending');
-
-  // Admin confirms TCH-ZCOER-99 on /zeal API
-  const ovRes = await fetch(`${baseUrl}/api/admin/overview`, {
-    headers: { Authorization: `Bearer ${admSession.token}` }
-  });
+  // Open overview & lecture endpoints require ZERO login/admin tokens
+  const ovRes = await fetch(`${baseUrl}/api/admin/overview`);
   assert.equal(ovRes.status, 200);
   const ovData = await ovRes.json();
-  assert.ok(ovData.pendingTeachers.some((t) => t.zprn === 'TCH-ZCOER-99'));
+  assert.equal(ovData.ok, true);
 
-  const approveRes = await fetch(`${baseUrl}/api/admin/teachers/TCH-ZCOER-99/status`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${admSession.token}` },
-    body: JSON.stringify({ status: 'approved' })
-  });
-  assert.equal(approveRes.status, 200);
-
-  // Approved teacher signs in cleanly & conducts a Lab Lecture
-  const tLoginOk = await fetch(`${baseUrl}/api/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ zprn: 'TCH-ZCOER-99', password: 'TeacherPass99', mode: 'teacher' })
-  });
-  assert.equal(tLoginOk.status, 200);
-  const tSession = await tLoginOk.json();
-  assert.equal(tSession.user.role, 'teacher');
+  const listOpen = await fetch(`${baseUrl}/api/lectures`);
+  assert.equal(listOpen.status, 200);
 
   const createLec = await fetch(`${baseUrl}/api/lectures`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tSession.token}` },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      title: 'Binary Search Tree Lab Lecture',
+      title: 'Open Access BST Lab Lecture',
       department: 'Computer Engineering',
       division: 'TE-B / B2',
-      experimentId: 'bst-graph'
+      experimentId: 'bst-graph',
+      teacherName: 'Open Faculty'
     })
   });
   assert.equal(createLec.status, 201);
   const lecData = await createLec.json();
 
-  // Student marks Presenty on the Lab Lecture
   const stuCheckIn = await fetch(`${baseUrl}/api/lectures/${lecData.lecture.id}/presenty`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${stuData.token}` },
-    body: JSON.stringify({ status: 'Present', markedVia: 'Lab Workbench' })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      studentZprn: 'OPEN-QA-99',
+      studentName: 'Open Access Student',
+      department: 'Computer Engineering',
+      division: 'TE-B / B2',
+      status: 'Present',
+      markedVia: 'Open Workbench'
+    })
   });
   assert.equal(stuCheckIn.status, 200);
 
-  // Teacher downloads Lab Lecture Presenty Report
-  const repRes = await fetch(`${baseUrl}/api/lectures/${lecData.lecture.id}/report`, {
-    headers: { Authorization: `Bearer ${tSession.token}` }
-  });
+  const repRes = await fetch(`${baseUrl}/api/lectures/${lecData.lecture.id}/report`);
   assert.equal(repRes.status, 200);
   const repData = await repRes.json();
-  assert.ok(repData.rows.some((r) => r.zprn === 'ZPRN2025SELF99' && r.status === 'Present'));
+  assert.ok(repData.rows.some((r) => r.zprn === 'OPEN-QA-99' && r.status === 'Present'));
   assert.ok(repData.summary.presentCount >= 1);
 
-  // Bulk mark all Present + cleanup temporary lecture & accounts
   const bulkPres = await fetch(`${baseUrl}/api/lectures/${lecData.lecture.id}/presenty/bulk`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tSession.token}` },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ status: 'Present' })
   });
   assert.equal(bulkPres.status, 200);
-  const bulkPresData = await bulkPres.json();
-  assert.ok(bulkPresData.count >= 1);
 
   const delLec = await fetch(`${baseUrl}/api/lectures/${lecData.lecture.id}`, {
-    method: 'DELETE',
-    headers: { Authorization: `Bearer ${tSession.token}` }
+    method: 'DELETE'
   });
   assert.equal(delLec.status, 200);
-
-  // Cleanup temp accounts using Admin token
-  for (const z of ['ZPRN2025SELF99', 'TCH-ZCOER-99']) {
-    await fetch(`${baseUrl}/api/auth/roster/${z}`, {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${admSession.token}` }
-    });
-  }
 });

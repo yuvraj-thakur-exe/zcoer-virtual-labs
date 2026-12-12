@@ -442,15 +442,12 @@
         mainEl.querySelector('#clrObs').addEventListener('click', () => { ZCOER.storage.clearObservations(exp.id); renderSidebar(); renderSection(); showToast('Cleared'); });
       } else if (activeSection === 'report') {
         const st = ZCOER.storage.getState(), note = ZCOER.storage.getNote(exp.id);
-        const activeZprnUser = ZCOER.auth && ZCOER.auth.getUser ? ZCOER.auth.getUser() : null;
         mainEl.innerHTML = `<div class="ws-prose">
           <span class="badge badge-success" style="margin-bottom:10px;">ZCOER Practical Submission</span>
           <h2>Lab Report Generator</h2>
           <div style="margin:10px 0 14px; padding:10px 14px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface-alt); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            ${activeZprnUser
-              ? `<span style="font-size:13px;">${ZCOER.icon('shieldCheck', 14)} Signed in with College ZPRN <strong class="mono">${esc(activeZprnUser.zprn)}</strong> (${esc(activeZprnUser.fullName)})</span><a href="login.html" class="btn btn-secondary btn-sm">Account</a>`
-              : `<span style="font-size:13px; color:var(--muted);">Guest Workspace &mdash; Sign in with your College ZPRN &amp; Password to keep reports and progress isolated per student.</span><a href="login.html" class="btn btn-primary btn-sm">ZPRN Login</a>`
-            }
+            <span style="font-size:13px; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;">${ZCOER.icon('shieldCheck', 14)} Open Report Builder &mdash; enter your Name &amp; Roll/PRN below (stored locally on your PC, zero login needed).</span>
+            <a href="login.html" class="btn btn-secondary btn-sm">My Progress &amp; Logbook</a>
           </div>
           <div class="grid-2" style="gap:12px; margin:14px 0;">
             <div><label for="repName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>

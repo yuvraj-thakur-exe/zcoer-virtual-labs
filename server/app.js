@@ -169,17 +169,11 @@ function createApp() {
     return res.json({ ok: true, ...authRes });
   });
 
-  app.get('/api/admin/overview', (req, res) => {
-    if (!req.zprnUser || req.zprnUser.role !== 'admin') {
-      return res.status(403).json({ ok: false, error: 'ZCOER Admin login required.' });
-    }
+  app.get('/api/admin/overview', (_req, res) => {
     return res.json({ ok: true, ...localDb.getAdminOverview() });
   });
 
   app.post('/api/admin/teachers/:zprn/status', writeLimiter, (req, res) => {
-    if (!req.zprnUser || req.zprnUser.role !== 'admin') {
-      return res.status(403).json({ ok: false, error: 'ZCOER Admin login required.' });
-    }
     try {
       const status = String((req.body && req.body.status) || 'approved').toLowerCase();
       const updated = localDb.setTeacherApprovalStatus(req.params.zprn, status);
@@ -204,10 +198,9 @@ function createApp() {
   });
 
   app.get('/api/lectures', (req, res) => {
-    if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Sign in required.' });
     const lectures = localDb.listLabLectures({ department: req.query.department || null });
     const myPresenty = {};
-    if (req.zprnUser.role === 'student') {
+    if (req.zprnUser) {
       lectures.forEach((l) => {
         const rep = localDb.getLecturePresentyReport(l.id);
         const match = rep && rep.rows.find((r) => r.zprn === req.zprnUser.zprn);
@@ -218,15 +211,14 @@ function createApp() {
   });
 
   app.post('/api/lectures', writeLimiter, (req, res) => {
-    if (!isFacultyOrTeacher(req.zprnUser)) {
-      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
-    }
     try {
       const body = req.body || {};
+      const actorZprn = (req.zprnUser && req.zprnUser.zprn) || body.teacherZprn || 'FAC-ZCOER-01';
+      const actorName = (req.zprnUser && req.zprnUser.fullName) || body.teacherName || 'ZCOER Faculty';
       const lecture = localDb.createLabLecture({
         ...body,
-        teacherZprn: req.zprnUser.zprn,
-        teacherName: req.zprnUser.fullName
+        teacherZprn: actorZprn,
+        teacherName: actorName
       });
       return res.status(201).json({ ok: true, lecture });
     } catch (err) {
@@ -235,21 +227,15 @@ function createApp() {
   });
 
   app.get('/api/lectures/:id/report', (req, res) => {
-    if (!isFacultyOrTeacher(req.zprnUser)) {
-      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
-    }
     const report = localDb.getLecturePresentyReport(req.params.id);
     if (!report) return res.status(404).json({ ok: false, error: 'Lecture session not found.' });
     return res.json({ ok: true, ...report });
   });
 
   app.post('/api/lectures/:id/presenty/bulk', writeLimiter, (req, res) => {
-    if (!isFacultyOrTeacher(req.zprnUser)) {
-      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
-    }
     try {
       const status = (req.body && req.body.status) === 'Absent' ? 'Absent' : 'Present';
-      const count = localDb.bulkMarkStudentPresenty(req.params.id, status, 'Teacher Bulk Roll Call');
+      const count = localDb.bulkMarkStudentPresenty(req.params.id, status, 'Faculty Roll Call');
       return res.json({ ok: true, count, status });
     } catch (err) {
       return res.status(400).json({ ok: false, error: err.message });
@@ -257,29 +243,25 @@ function createApp() {
   });
 
   app.delete('/api/lectures/:id', writeLimiter, (req, res) => {
-    if (!isFacultyOrTeacher(req.zprnUser)) {
-      return res.status(403).json({ ok: false, error: 'Approved Teacher/Faculty access required.' });
-    }
     const deleted = localDb.deleteLabLecture(req.params.id);
     return res.json({ ok: true, deleted });
   });
 
   app.post('/api/lectures/:id/presenty', writeLimiter, (req, res) => {
-    if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Sign in required.' });
     try {
       const body = req.body || {};
-      const isTeacher = isFacultyOrTeacher(req.zprnUser);
-      const studentZprn = isTeacher && body.studentZprn ? body.studentZprn : req.zprnUser.zprn;
+      const u = req.zprnUser || {};
+      const studentZprn = body.studentZprn || u.zprn || 'GUEST-STUDENT';
       const result = localDb.markStudentPresenty({
         lectureId: req.params.id,
         studentZprn,
-        studentName: isTeacher && body.studentName ? body.studentName : req.zprnUser.fullName,
-        department: isTeacher && body.department ? body.department : req.zprnUser.department,
-        division: isTeacher && body.division ? body.division : req.zprnUser.division,
-        status: isTeacher ? (body.status || 'Present') : 'Present',
+        studentName: body.studentName || u.fullName || 'Student',
+        department: body.department || u.department || 'General',
+        division: body.division || u.division || 'SE-A',
+        status: body.status || 'Present',
         experimentsCompleted: body.experimentsCompleted || 0,
         observationsLogged: body.observationsLogged || 0,
-        markedVia: isTeacher ? (body.markedVia || 'Teacher Register') : (body.markedVia || 'Student Check-In')
+        markedVia: body.markedVia || 'Open Workbench'
       });
       return res.json({ ok: true, record: result });
     } catch (err) {

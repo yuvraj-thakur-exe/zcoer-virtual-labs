@@ -15,16 +15,15 @@
   }
 
   function buildAuthPillHtml() {
-    const user = ZCOER.auth ? ZCOER.auth.getUser() : null;
-    return user
-      ? `<a href="login.html" class="pill-btn" style="border-color:color-mix(in srgb, var(--primary) 30%, transparent); background:var(--primary-soft); color:var(--primary); font-weight:600;" title="${escapeHtml(user.fullName)}">
-          ${ZCOER.icon('user', 15)}
-          <span class="mono" style="font-size:12px;">${escapeHtml(user.zprn)}</span>
-        </a>`
-      : `<a href="login.html" class="pill-btn" aria-label="Sign in with College ZPRN">
-          ${ZCOER.icon('user', 15)}
-          <span>Login</span>
-        </a>`;
+    let profileName = '';
+    try {
+      const st = ZCOER.storage ? ZCOER.storage.getState() : null;
+      profileName = st && st.profile && st.profile.name ? st.profile.name.trim() : '';
+    } catch (e) {}
+    return `<a href="login.html" class="pill-btn" aria-label="Open Portfolio and Lab Reports" title="Open Progress, Profile & Lab Attendance Log">
+      ${ZCOER.icon('fileText', 15)}
+      <span>${profileName ? escapeHtml(profileName.split(/\s+/)[0]) : 'Reports'}</span>
+    </a>`;
   }
 
   function renderHeader(activePage) {
@@ -34,7 +33,8 @@
     const links = [
       { id: 'home', href: 'index.html', label: 'Portal', icon: 'compass' },
       { id: 'labs', href: 'labs.html', label: 'Directory', icon: 'layers' },
-      { id: 'lab', href: 'lab.html', label: 'Workbench', icon: 'flask' }
+      { id: 'lab', href: 'lab.html', label: 'Workbench', icon: 'flask' },
+      { id: 'zeal', href: 'zeal.html', label: 'Repos & Mirror', icon: 'code' }
     ];
 
     headerEl.className = 'site-header';
@@ -84,10 +84,12 @@
 
     if (!global._zcoerShellAuthBound) {
       global._zcoerShellAuthBound = true;
-      global.addEventListener('zcoer-auth-change', () => {
+      const syncPill = () => {
         const authHost = document.getElementById('headerAuthHost');
         if (authHost) authHost.innerHTML = buildAuthPillHtml();
-      });
+      };
+      global.addEventListener('zcoer-auth-change', syncPill);
+      global.addEventListener('zcoer-profile-change', syncPill);
     }
   }
 
@@ -124,9 +126,9 @@
               <li><a href="index.html">Institute Portal</a></li>
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
               <li><a href="labs.html?source=native">17 Interactive Simulators</a></li>
-              <li><a href="labs.html?source=local-repo">16 Local MoE Repos</a></li>
-              <li><a href="login.html">Student ZPRN &amp; Teacher Login</a></li>
-              <li><a href="/index.html/zeal">Admin Confirmation (/zeal)</a></li>
+              <li><a href="labs.html?source=local-repo">17 Cloned MoE Repos</a></li>
+              <li><a href="zeal.html">Offline Mirror &amp; Repos Hub</a></li>
+              <li><a href="login.html">Progress, Reports &amp; Presenty</a></li>
             </ul>
           </div>
           <div>
@@ -185,6 +187,7 @@
       const q = (query || '').trim().toLowerCase();
       const experiments = Object.values(ZCOER.experiments || {});
       const upstream = ZCOER.upstreamExperiments || [];
+      const platform = ZCOER.upstreamPlatformRepos || [];
       const catalog = ZCOER.vlabCatalog || [];
 
       const expMatches = experiments
@@ -194,6 +197,10 @@
       const upstreamMatches = upstream
         .filter((u) => !q || u.title.toLowerCase().includes(q) || u.repo.toLowerCase().includes(q) || u.institute.toLowerCase().includes(q))
         .slice(0, 3);
+
+      const platformMatches = q
+        ? platform.filter((p) => p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)).slice(0, 2)
+        : [];
 
       const vlabMatches = [];
       const vlabLabMatches = [];
@@ -236,6 +243,11 @@
         rows.push(`<a class="cmd-item" href="lab.html?repo=${encodeURIComponent(u.repo)}">
           <div><div style="font-size:13.5px; font-weight:600;">${escapeHtml(u.title)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(u.institute)} &middot; ${escapeHtml(u.repo)}</div></div>
           <span class="badge badge-accent">Local MoE Repo</span></a>`);
+      });
+      platformMatches.forEach((p) => {
+        rows.push(`<a class="cmd-item" href="zeal.html?tab=platform">
+          <div><div style="font-size:13.5px; font-weight:600;" class="mono">${escapeHtml(p.name)}</div><div style="font-size:12px; color:var(--muted);">${escapeHtml(p.role)} &middot; repos/platform</div></div>
+          <span class="badge">Platform Repo</span></a>`);
       });
 
       resultsBox.innerHTML = rows.length

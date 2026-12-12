@@ -449,10 +449,10 @@
 
     getAdminOverview: async function () {
       const s = readSession();
-      if (!s || s.user.role !== 'admin') return { ok: false, error: 'Admin login required.' };
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      if (canCallApi()) {
         try {
-          const resp = await fetch('/api/admin/overview', { headers: { Authorization: `Bearer ${s.token}` } });
+          const hdrs = s && s.token && !String(s.token).startsWith('offline-') ? { Authorization: `Bearer ${s.token}` } : {};
+          const resp = await fetch('/api/admin/overview', { headers: hdrs });
           if (resp.ok) return await resp.json();
         } catch (e) {}
       }
@@ -487,12 +487,13 @@
 
     setTeacherStatus: async function (teacherZprn, status) {
       const s = readSession();
-      if (!s || s.user.role !== 'admin') return { ok: false, error: 'Admin login required.' };
       const clean = String(teacherZprn || '').trim().toUpperCase();
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      if (canCallApi()) {
         try {
+          const hdrs = { 'Content-Type': 'application/json' };
+          if (s && s.token && !String(s.token).startsWith('offline-')) hdrs.Authorization = `Bearer ${s.token}`;
           const resp = await fetch(`/api/admin/teachers/${encodeURIComponent(clean)}/status`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
+            method: 'POST', headers: hdrs,
             body: JSON.stringify({ status })
           });
           const data = await resp.json();
@@ -538,14 +539,33 @@
     }
   };
 
-  // ---------- Lab Lecture & Student Presenty Manager ----------
+  // ---------- Open Lab Lecture & Student Presenty Manager ----------
+  function getOpenProfile() {
+    const s = readSession();
+    if (s && s.user) return s.user;
+    try {
+      const st = ZCOER.storage ? ZCOER.storage.getState() : null;
+      const p = (st && st.profile) || {};
+      return {
+        zprn: String(p.prn || 'GUEST-PC').trim().toUpperCase() || 'GUEST-PC',
+        fullName: p.name || 'ZCOER Student',
+        department: p.department || 'Computer Engineering',
+        division: p.division || 'SE-A',
+        role: 'student'
+      };
+    } catch (e) {
+      return { zprn: 'GUEST-PC', fullName: 'ZCOER Student', department: 'Computer Engineering', division: 'SE-A', role: 'student' };
+    }
+  }
+
   ZCOER.lectures = {
     list: async function () {
       const s = readSession();
-      if (!s) return { ok: false, lectures: [], myPresenty: {} };
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      const actor = getOpenProfile();
+      if (canCallApi()) {
         try {
-          const resp = await fetch('/api/lectures', { headers: { Authorization: `Bearer ${s.token}` } });
+          const hdrs = s && s.token && !String(s.token).startsWith('offline-') ? { Authorization: `Bearer ${s.token}` } : {};
+          const resp = await fetch('/api/lectures', { headers: hdrs });
           if (resp.ok) return await resp.json();
         } catch (e) {}
       }
@@ -554,7 +574,7 @@
       const myPresenty = {};
       const enriched = lecs.map((l) => {
         const rows = pres.filter((p) => Number(p.lectureId) === Number(l.id));
-        const mine = rows.find((r) => r.studentZprn === s.user.zprn);
+        const mine = rows.find((r) => r.studentZprn === actor.zprn);
         if (mine) myPresenty[l.id] = mine.status;
         return Object.assign({}, l, {
           presentCount: rows.filter((r) => r.status === 'Present').length,
@@ -566,16 +586,13 @@
 
     create: async function (payload) {
       const s = readSession();
-      if (!s || (s.user.role !== 'faculty' && s.user.role !== 'teacher' && s.user.role !== 'admin')) {
-        return { ok: false, error: 'Approved teacher login required.' };
-      }
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      const actor = (s && s.user) || { zprn: payload.teacherZprn || 'FAC-ZCOER-01', fullName: payload.teacherName || 'ZCOER Faculty', department: 'Engineering' };
+      if (canCallApi()) {
         try {
-          const resp = await fetch('/api/lectures', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
-            body: JSON.stringify(payload)
-          });
-          return await resp.json();
+          const hdrs = { 'Content-Type': 'application/json' };
+          if (s && s.token && !String(s.token).startsWith('offline-')) hdrs.Authorization = `Bearer ${s.token}`;
+          const resp = await fetch('/api/lectures', { method: 'POST', headers: hdrs, body: JSON.stringify(payload) });
+          if (resp.ok) return await resp.json();
         } catch (e) {}
       }
       const lecs = ensureLocalLectures();
@@ -583,13 +600,13 @@
       const lec = {
         id: nextId,
         title: String(payload.title || 'Virtual Lab Practical').trim(),
-        department: String(payload.department || s.user.department).trim(),
+        department: String(payload.department || actor.department).trim(),
         division: String(payload.division || 'All Batches').trim(),
         experimentId: String(payload.experimentId || '').trim(),
         lectureDate: payload.lectureDate || new Date().toISOString().slice(0, 10),
         timeSlot: String(payload.timeSlot || '10:30 AM - 12:30 PM').trim(),
-        teacherZprn: s.user.zprn,
-        teacherName: s.user.fullName,
+        teacherZprn: actor.zprn,
+        teacherName: actor.fullName,
         attendanceCode: String(payload.attendanceCode || ('ZCR' + Math.floor(100 + Math.random() * 900))).toUpperCase(),
         createdAt: new Date().toISOString()
       };
@@ -600,12 +617,10 @@
 
     getReport: async function (lectureId) {
       const s = readSession();
-      if (!s) return { ok: false, error: 'Auth required.' };
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      if (canCallApi()) {
         try {
-          const resp = await fetch(`/api/lectures/${encodeURIComponent(lectureId)}/report`, {
-            headers: { Authorization: `Bearer ${s.token}` }
-          });
+          const hdrs = s && s.token && !String(s.token).startsWith('offline-') ? { Authorization: `Bearer ${s.token}` } : {};
+          const resp = await fetch(`/api/lectures/${encodeURIComponent(lectureId)}/report`, { headers: hdrs });
           if (resp.ok) return await resp.json();
         } catch (e) {}
       }
@@ -654,24 +669,26 @@
 
     markPresenty: async function (lectureId, payload) {
       const s = readSession();
-      if (!s) return { ok: false, error: 'Sign in first.' };
+      const actor = getOpenProfile();
       const p = payload || {};
-      const m = getStudentMetricsFromStorage(p.studentZprn || s.user.zprn);
+      const m = getStudentMetricsFromStorage(p.studentZprn || actor.zprn);
       const body = Object.assign({
-        studentZprn: s.user.zprn,
-        studentName: s.user.fullName,
-        department: s.user.department,
-        division: s.user.division,
+        studentZprn: actor.zprn,
+        studentName: actor.fullName,
+        department: actor.department,
+        division: actor.division,
         status: 'Present',
         experimentsCompleted: m.completed,
         observationsLogged: m.observations,
-        markedVia: 'Student Check-In'
+        markedVia: 'Open Workbench'
       }, p);
 
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      if (canCallApi()) {
         try {
+          const hdrs = { 'Content-Type': 'application/json' };
+          if (s && s.token && !String(s.token).startsWith('offline-')) hdrs.Authorization = `Bearer ${s.token}`;
           const resp = await fetch(`/api/lectures/${encodeURIComponent(lectureId)}/presenty`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
+            method: 'POST', headers: hdrs,
             body: JSON.stringify(body)
           });
           if (resp.ok) return await resp.json();
@@ -699,12 +716,13 @@
 
     markAllPresenty: async function (lectureId, status) {
       const s = readSession();
-      if (!s) return { ok: false };
       const norm = status === 'Absent' ? 'Absent' : 'Present';
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      if (canCallApi()) {
         try {
+          const hdrs = { 'Content-Type': 'application/json' };
+          if (s && s.token && !String(s.token).startsWith('offline-')) hdrs.Authorization = `Bearer ${s.token}`;
           const resp = await fetch(`/api/lectures/${encodeURIComponent(lectureId)}/presenty/bulk`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
+            method: 'POST', headers: hdrs,
             body: JSON.stringify({ status: norm })
           });
           if (resp.ok) return await resp.json();
@@ -723,11 +741,11 @@
 
     deleteLecture: async function (lectureId) {
       const s = readSession();
-      if (!s) return { ok: false };
-      if (canCallApi() && !String(s.token).startsWith('offline-')) {
+      if (canCallApi()) {
         try {
+          const hdrs = s && s.token && !String(s.token).startsWith('offline-') ? { Authorization: `Bearer ${s.token}` } : {};
           const resp = await fetch(`/api/lectures/${encodeURIComponent(lectureId)}`, {
-            method: 'DELETE', headers: { Authorization: `Bearer ${s.token}` }
+            method: 'DELETE', headers: hdrs
           });
           if (resp.ok) return await resp.json();
         } catch (e) {}
@@ -740,8 +758,8 @@
     },
 
     autoCheckInFromWorkbench: async function (expId) {
-      const s = readSession();
-      if (!s || s.user.role !== 'student') return;
+      const actor = getOpenProfile();
+      if (!actor || !actor.zprn || actor.zprn === 'GUEST-PC') return;
       const listRes = await this.list();
       if (!listRes.ok || !listRes.lectures.length) return;
       const today = new Date().toISOString().slice(0, 10);
