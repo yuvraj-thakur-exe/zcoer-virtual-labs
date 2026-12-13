@@ -79,7 +79,11 @@
       if (t.includes('reflect')) return { preset: 'reflect' };
       return { preset: 'scale' };
     },
-    kineticsThermo: (t) => ({ mode: (t.includes('buffer') || t.includes('ph ') || t.includes('acid') || t.includes('titrat')) ? 'buffer' : 'kinetics' }),
+    kineticsThermo: (t) => {
+      if (t.includes('buffer') || t.includes('ph ') || t.includes('acid') || t.includes('titrat')) return { mode: 'buffer' };
+      if (t.includes('heat') || t.includes('thermal') || t.includes('conduc') || t.includes('convect') || t.includes('emissiv') || t.includes('stefan') || t.includes('calorim') || t.includes('exchanger') || t.includes('cool') || t.includes('boiler')) return { mode: 'heat' };
+      return { mode: 'kinetics' };
+    },
     signalDsp: (t) => ({ mode: (t.includes('am ') || t.includes('fm ') || t.includes('bpsk') || t.includes('modulat') || t.includes('5g')) ? 'mod' : 'control' }),
     cryptoArch: (t) => ({ mode: (t.includes('ieee') || t.includes('float') || t.includes('binary') || t.includes('integer') || t.includes('architecture')) ? 'ieee' : 'rsa' }),
     biotechKinetics: (t) => ({ mode: (t.includes('growth') || t.includes('bacter') || t.includes('microb') || t.includes('population')) ? 'growth' : 'enzyme' }),
@@ -496,22 +500,56 @@
     return (ZCOER.vlabExpDetails && ZCOER.vlabExpDetails[norm]) || null;
   }
 
-  function findLabIdByRef(refMeta) {
-    if (refMeta && refMeta.labId) return refMeta.labId;
-    const normUrl = String((refMeta && refMeta.url) || '').trim().replace(/\/+$/, '').toLowerCase();
-    const labNameLower = String((refMeta && refMeta.lab) || '').trim().toLowerCase();
+  const RELATED_DEPT_GROUPS = {
+    comp: ['comp', 'it', 'aids', 'aiml'],
+    it: ['comp', 'it', 'aids', 'aiml'],
+    aids: ['aids', 'aiml', 'comp', 'it'],
+    aiml: ['aiml', 'aids', 'comp', 'it'],
+    cse: ['comp', 'it', 'aids', 'aiml'],
+    ece: ['ece', 'entc', 'elec'],
+    entc: ['entc', 'ece', 'elec'],
+    elec: ['elec', 'ece', 'entc'],
+    ee: ['elec', 'ece', 'entc'],
+    mech: ['mech', 'robo', 'civil'],
+    me: ['mech', 'robo', 'civil', 'chemeng'],
+    robo: ['robo', 'mech'],
+    civil: ['civil', 'mech'],
+    ce: ['civil', 'mech'],
+    chemeng: ['chemeng', 'chem', 'bio'],
+    chem: ['chem', 'chemeng', 'bio'],
+    chemsci: ['chem', 'chemeng', 'bio'],
+    bio: ['bio', 'chem', 'chemeng'],
+    biotech: ['bio', 'chem', 'chemeng'],
+    phys: ['entc', 'ece', 'mech'],
+    aero: ['mech', 'robo']
+  };
+
+  function findCatalogContext(refMeta) {
+    if (!refMeta || (!refMeta.labId && !refMeta.lab && !refMeta.url)) return null;
+    const normUrl = String(refMeta.url || '').trim().replace(/\/+$/, '').toLowerCase();
+    const labNameLower = String(refMeta.lab || '').trim().toLowerCase();
     const catalog = Array.isArray(ZCOER.vlabCatalog) ? ZCOER.vlabCatalog : [];
     for (const d of catalog) {
       for (const lab of (d.labs || [])) {
-        if (normUrl && (lab.experiments || []).some((e) => String(e.url || '').trim().replace(/\/+$/, '').toLowerCase() === normUrl)) {
-          return lab.id;
-        }
-        if (labNameLower && String(lab.name || '').trim().toLowerCase() === labNameLower) {
-          return lab.id;
+        const hitById = refMeta.labId && lab.id === refMeta.labId;
+        const hitByName = labNameLower && String(lab.name || '').trim().toLowerCase() === labNameLower;
+        const hitUrlIdx = normUrl ? (lab.experiments || []).findIndex((e) => String(e.url || '').trim().replace(/\/+$/, '').toLowerCase() === normUrl) : -1;
+        if (hitById || hitByName || hitUrlIdx >= 0) {
+          const normTitle = String(refMeta.title || '').trim().toLowerCase();
+          let expIdx = hitUrlIdx;
+          if (expIdx < 0 && normTitle) {
+            expIdx = (lab.experiments || []).findIndex((e) => String(e.name || '').trim().toLowerCase() === normTitle);
+          }
+          return { disc: d, lab, expIdx };
         }
       }
     }
-    return '';
+    return null;
+  }
+
+  function findLabIdByRef(refMeta) {
+    const ctx = findCatalogContext(refMeta);
+    return ctx && ctx.lab ? ctx.lab.id : '';
   }
 
   function buildTailoredTheoryHtml(baseExp, opts, escFn) {
@@ -1239,11 +1277,90 @@
       });
     }
 
+    let catSwitchMap = {};
+
     function populateSwitcher() {
       if (!expSwitcher) return;
-      const nOpts = nativeExps.map((e) => `<option value="exp:${esc(e.id)}" ${current.key === `exp:${e.id}` ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
-      const rOpts = Object.values(repoMap).map((r) => `<option value="repo:${esc(r.id)}" ${current.key === `repo:${r.id}` ? 'selected' : ''}>[${esc(r.institute)}] ${esc(r.title)}</option>`).join('');
-      expSwitcher.innerHTML = `<optgroup label="ZCOER Interactive Benches (${nativeExps.length})">${nOpts}</optgroup><optgroup label="Local Cloned MoE Repos (${Object.keys(repoMap).length})">${rOpts}</optgroup>`;
+      catSwitchMap = {};
+      const catCtx = findCatalogContext(refMeta);
+      const activeDept = current.exp.isLocalRepo
+        ? current.exp.deptId
+        : ((catCtx && catCtx.disc && catCtx.disc.id) || current.exp.deptId);
+      const allowedDepts = new Set(RELATED_DEPT_GROUPS[activeDept] || [activeDept].filter(Boolean));
+      if (current.exp && current.exp.deptId) allowedDepts.add(current.exp.deptId);
+
+      const relatedNative = nativeExps.filter((e) =>
+        allowedDepts.has(e.deptId)
+        || (!refMeta.title && `exp:${e.id}` === current.key)
+        || (current.exp.baseEngineExp && e.id === current.exp.baseEngineExp.id)
+      );
+      const relatedRepos = Object.values(repoMap).filter((r) =>
+        allowedDepts.has(r.deptId)
+        || (current.exp.isLocalRepo && `repo:${r.id}` === current.key)
+      );
+
+      const groups = [];
+      if (catCtx && catCtx.lab && Array.isArray(catCtx.lab.experiments) && catCtx.lab.experiments.length) {
+        const catOpts = catCtx.lab.experiments.map((ex, idx) => {
+          const optVal = `cat:${catCtx.lab.id}:${idx}`;
+          catSwitchMap[optVal] = {
+            simId: ex.simId || catCtx.lab.defaultSim || 'sorting-algo',
+            title: ex.name,
+            lab: catCtx.lab.name,
+            labId: catCtx.lab.id,
+            pic: catCtx.lab.pic || catCtx.disc.short || 'Virtual Labs',
+            disc: catCtx.disc.name,
+            url: ex.url || catCtx.lab.labUrl || ''
+          };
+          const isSel = catCtx.expIdx >= 0 ? idx === catCtx.expIdx : (idx === 0 && !refMeta.title);
+          return `<option value="${esc(optVal)}" ${isSel ? 'selected' : ''}>${esc(ex.name)}</option>`;
+        }).join('');
+        groups.push(`<optgroup label="${esc(catCtx.lab.name)} (${catCtx.lab.experiments.length})">${catOpts}</optgroup>`);
+
+        if (catCtx.lab.experiments.length <= 2) {
+          const sameDiscExps = [];
+          (catCtx.disc.labs || []).forEach((otherLab) => {
+            if (otherLab.id === catCtx.lab.id) return;
+            (otherLab.experiments || []).slice(0, 4).forEach((ex, idx) => {
+              if (sameDiscExps.length < 24) sameDiscExps.push({ lab: otherLab, ex, idx });
+            });
+          });
+          if (sameDiscExps.length) {
+            const discOpts = sameDiscExps.map(({ lab: ol, ex, idx }) => {
+              const optVal = `cat:${ol.id}:${idx}`;
+              catSwitchMap[optVal] = {
+                simId: ex.simId || ol.defaultSim || 'sorting-algo',
+                title: ex.name,
+                lab: ol.name,
+                labId: ol.id,
+                pic: ol.pic || catCtx.disc.short || 'Virtual Labs',
+                disc: catCtx.disc.name,
+                url: ex.url || ol.labUrl || ''
+              };
+              return `<option value="${esc(optVal)}">${esc(ex.name)} (${esc(ol.name)})</option>`;
+            }).join('');
+            groups.push(`<optgroup label="Related ${esc(catCtx.disc.short || catCtx.disc.name)} Labs (${sameDiscExps.length})">${discOpts}</optgroup>`);
+          }
+        }
+      }
+
+      if (relatedNative.length) {
+        const nOpts = relatedNative.map((e) => {
+          const sel = !catCtx && current.key === `exp:${e.id}`;
+          return `<option value="exp:${esc(e.id)}" ${sel ? 'selected' : ''}>${esc(e.title)}</option>`;
+        }).join('');
+        groups.push(`<optgroup label="Related ZCOER Benches (${relatedNative.length})">${nOpts}</optgroup>`);
+      }
+
+      if (relatedRepos.length) {
+        const rOpts = relatedRepos.map((r) => {
+          const sel = !catCtx && current.key === `repo:${r.id}`;
+          return `<option value="repo:${esc(r.id)}" ${sel ? 'selected' : ''}>[${esc(r.institute)}] ${esc(r.title)}</option>`;
+        }).join('');
+        groups.push(`<optgroup label="Related MoE Cloned Repos (${relatedRepos.length})">${rOpts}</optgroup>`);
+      }
+
+      expSwitcher.innerHTML = groups.join('');
     }
 
     function updateCompleteBtn() {
@@ -1983,12 +2100,42 @@
         ['exp', 'repo', 'refTitle', 'refLab', 'refLabId', 'refPic', 'refDisc', 'refUrl', 'sim', 'sub'].forEach((k) => u.searchParams.delete(k));
         refMeta.title = ''; refMeta.lab = ''; refMeta.labId = ''; refMeta.pic = ''; refMeta.disc = ''; refMeta.url = '';
         activeSubIdx = -1;
-        if (val.startsWith('repo:')) { const r = val.slice(5); current = { key: val, exp: repoMap[r], preset: {} }; u.searchParams.set('repo', r); }
-        else { const id = val.slice(4); current = { key: val, exp: ZCOER.experiments[id], preset: {} }; u.searchParams.set('exp', id); }
-        simMode = 'local';
-        userSelectedSimMode = true;
+        if (val.startsWith('cat:') && catSwitchMap[val]) {
+          const item = catSwitchMap[val];
+          refMeta.title = item.title;
+          refMeta.lab = item.lab;
+          refMeta.labId = item.labId;
+          refMeta.pic = item.pic;
+          refMeta.disc = item.disc;
+          refMeta.url = item.url;
+          const baseExp = ZCOER.experiments[item.simId] || nativeExps[0];
+          current = { key: `exp:${baseExp.id}`, ...resolveTailoredExp(baseExp, refMeta, esc) };
+          u.searchParams.set('exp', baseExp.id);
+          u.searchParams.set('refTitle', item.title);
+          u.searchParams.set('refLab', item.lab);
+          u.searchParams.set('refLabId', item.labId);
+          if (item.pic) u.searchParams.set('refPic', item.pic);
+          if (item.disc) u.searchParams.set('refDisc', item.disc);
+          if (item.url) u.searchParams.set('refUrl', item.url);
+          simMode = (userSelectedSimMode && simMode === 'local')
+            ? 'local'
+            : ((current.exp.hasOfficialSim && navigator.onLine !== false) ? 'official' : 'local');
+          userSelectedSimMode = simMode === 'local' ? userSelectedSimMode : false;
+        } else if (val.startsWith('repo:')) {
+          const r = val.slice(5);
+          current = { key: val, exp: repoMap[r], preset: {} };
+          u.searchParams.set('repo', r);
+          simMode = 'local';
+          userSelectedSimMode = true;
+        } else {
+          const id = val.slice(4);
+          current = { key: val, exp: ZCOER.experiments[id], preset: {} };
+          u.searchParams.set('exp', id);
+          simMode = 'local';
+          userSelectedSimMode = true;
+        }
         global.history.replaceState({}, '', u.toString());
-        renderSidebar(); renderSection(); recordVisit(); triggerAsyncHydration();
+        populateSwitcher(); renderSidebar(); renderSection(); recordVisit(); triggerAsyncHydration();
         if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
       });
     }

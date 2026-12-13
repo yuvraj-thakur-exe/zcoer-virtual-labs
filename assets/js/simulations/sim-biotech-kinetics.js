@@ -42,21 +42,83 @@
             <div class="tel-cell"><div id="bioT3L" class="tel-label">Km Anchor</div><div id="bioT3" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="bioT4L" class="tel-label">1 / V0</div><div id="bioT4" class="tel-val">0</div></div>
           </div>
+          <div id="bioTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head"><strong id="bioTitle" style="font-size:14px;">Michaelis-Menten Hyperbolic Saturation Curve V0 vs [S]</strong><span id="bioBadge" class="badge badge-primary">Biochemistry</span></div>
-            <canvas id="bioCanvas" class="sim-canvas" style="height:340px;"></canvas>
+            <canvas id="bioCanvas" class="sim-canvas" style="height:290px;"></canvas>
           </div>
         </div>
       </div>
     `;
 
     const canvas = container.querySelector('#bioCanvas');
+    const trainerHost = container.querySelector('#bioTrainerHost');
+    let trainer = null;
+
+    function buildBioTrainer() {
+      const svg = ZCOER.bench.svg;
+      const isEnz = mode === 'enzyme';
+      trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+        title: isEnz ? 'Quartz Cuvette, UV-Vis Spectrophotometer & Assay Stopwatch' : 'Shaker Incubator, OD600 Probe & Growth Stopwatch Bench',
+        hasStopwatch: true,
+        viewBox: '0 0 820 205',
+        maxHeight: 214,
+        instructions: [
+          'Click "1. Prepare Sample Quartz Cuvette" with substrate / bacterial inoculum.',
+          'Click "2. Blank & Zero UV-Vis Spectrophotometer" at 405nm / 600nm.',
+          'Click "3. Arm Incubation Stopwatch", then Verify Instruments -> Start Assay -> Take Reading.'
+        ],
+        instruments: [
+          { id: 'cuvette', label: isEnz ? 'Prepare Sample Cuvette' : 'Load Inoculum Bioreactor', hint: isEnz ? `[S]=${subS}mM` : `N0=${n0}, r=${rRate}/hr` },
+          { id: 'spectro', label: isEnz ? 'Zero 405nm Spectrophotometer' : 'Zero OD600 Colorimeter', hint: 'Calibrate optical blank (OD=0.00)' },
+          { id: 'timer', label: 'Assay Incubation Stopwatch', hint: 'Time reaction / doubling rate' }
+        ],
+        renderArt: (st) => {
+          const live = st.running;
+          const v0 = (vMax * subS) / (km + subS);
+          const dbl = Math.LN2 / rRate;
+          const aC = st.armed.has('cuvette'), aS = st.armed.has('spectro'), aT = st.armed.has('timer');
+          return `
+            <g data-bk-inst-toggle="cuvette" style="cursor:pointer;">
+              <rect x="48" y="54" width="136" height="92" rx="8" fill="${aC ? '#ecfdf5' : '#f8fafc'}" stroke="${aC ? '#059669' : '#94a3b8'}" stroke-width="2"/>
+              <text x="116" y="80" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">${isEnz ? 'QUARTZ CUVETTE' : 'BIOREACTOR'}</text>
+              <text x="116" y="102" text-anchor="middle" fill="#0f172a" font-size="10">${isEnz ? `[S] = ${subS} mM` : `N0=${n0}, K=${carryK}`}</text>
+              <text x="116" y="128" text-anchor="middle" fill="${aC ? '#047857' : '#64748b'}" font-size="9" font-weight="700">${aC ? 'SAMPLE LOADED' : 'CLICK TO LOAD'}</text>
+            </g>
+            <g data-bk-inst-toggle="spectro">
+              ${svg.profilerUnit(222, 54, 240, isEnz ? 'UV-VIS 405nm SPECTRO' : 'OD600 TURBIDITY SENSOR', live ? (isEnz ? `V0 = ${v0.toFixed(1)}` : `td = ${dbl.toFixed(2)} hr`) : (aS ? 'BLANK 0.000' : 'UNCALIBRATED'), isEnz ? `Km=${km}mM | Vmax=${vMax}` : `Growth r=${rRate}/hr`, aS, live)}
+            </g>
+            <g data-bk-inst-toggle="timer">
+              ${svg.stopwatch(512, 58, 'ASSAY TIMER', `${(st.elapsedSec || 0).toFixed(1)}s`, live && !st.timerHeld, aT)}
+            </g>
+            <rect x="646" y="56" width="138" height="82" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.6"/>
+            <text x="715" y="78" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">${isEnz ? '1 / V0 RECIPROCAL' : 'SATURATION'}</text>
+            <text x="715" y="106" text-anchor="middle" fill="${live ? '#34d399' : '#64748b'}" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800">${live ? (isEnz ? (1 / v0).toFixed(4) : `${((n0 / carryK) * 100).toFixed(1)}%`) : '---'}</text>
+            <text x="715" y="124" text-anchor="middle" fill="#cbd5e1" font-size="9">Wet-Lab Bench</text>
+          `;
+        },
+        tableTitle: isEnz ? 'Enzyme Substrate Velocity Observation Table' : 'Microbial Growth Doubling Observation Table',
+        columns: isEnz ? ['Vmax', 'Km (mM)', '[S] (mM)', 'Velocity V0', '1/V0'] : ['Rate r', 'Cap K', 'N0', 'Doubling td (hr)'],
+        readMeasurement: () => {
+          if (isEnz) {
+            const v0 = (vMax * subS) / (km + subS);
+            return { cells: [vMax, km, subS, v0.toFixed(2), (1 / v0).toFixed(4)], log: { Mode: 'Michaelis-Menten', Vmax: vMax, Km: km, Substrate_S: subS, V0: Number(v0.toFixed(2)) } };
+          }
+          const dbl = (Math.LN2 / rRate).toFixed(2);
+          return { cells: [rRate.toFixed(2), carryK, n0, dbl], log: { Mode: 'Logistic-Growth', r: rRate, Capacity_K: carryK, Inoculum_N0: n0, Doubling_hr: Number(dbl) } };
+        },
+        onLog,
+        onStateChange: () => render()
+      });
+    }
 
     function render() {
       const isEnz = mode === 'enzyme';
       container.querySelector('#enzCtrls').style.display = isEnz ? 'flex' : 'none';
       container.querySelector('#grwCtrls').style.display = isEnz ? 'none' : 'flex';
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 340);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 290);
+      if (trainer) trainer.updateArt();
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
 
@@ -121,7 +183,7 @@
       }
     }
 
-    container.querySelector('#bioMode').addEventListener('change', (e) => { mode = e.target.value; render(); });
+    container.querySelector('#bioMode').addEventListener('change', (e) => { mode = e.target.value; buildBioTrainer(); render(); });
     container.querySelector('#bioV').addEventListener('input', (e) => { vMax = Number(e.target.value); container.querySelector('#bioVVal').textContent = vMax; render(); });
     container.querySelector('#bioK').addEventListener('input', (e) => { km = Number(e.target.value); container.querySelector('#bioKVal').textContent = km; render(); });
     container.querySelector('#bioS').addEventListener('input', (e) => { subS = Number(e.target.value); container.querySelector('#bioSVal').textContent = subS; render(); });
@@ -129,15 +191,10 @@
     container.querySelector('#bioCap').addEventListener('input', (e) => { carryK = Number(e.target.value); container.querySelector('#bioCapVal').textContent = carryK; render(); });
     container.querySelector('#bioN').addEventListener('input', (e) => { n0 = Number(e.target.value); container.querySelector('#bioNVal').textContent = n0; render(); });
     container.querySelector('#bioLogBtn').addEventListener('click', () => {
-      if (!onLog) return;
-      if (mode === 'enzyme') {
-        const v0 = (vMax * subS) / (km + subS);
-        onLog({ Mode: 'Michaelis-Menten', Vmax: vMax, Km: km, Substrate_S: subS, V0: Number(v0.toFixed(2)) });
-      } else {
-        onLog({ Mode: 'Logistic-Growth', r: rRate, Capacity_K: carryK, Inoculum_N0: n0, Doubling_hr: Number((Math.LN2 / rRate).toFixed(2)) });
-      }
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
+    buildBioTrainer();
     render();
     return ZCOER.canvas.bindLifecycle(render);
   };

@@ -41,18 +41,79 @@
             <div class="tel-cell"><div class="tel-label">Pressure Drop</div><div id="flTelDp" class="tel-val">0 kPa</div></div>
             <div class="tel-cell"><div class="tel-label">Reynolds (Re)</div><div id="flTelRe" class="tel-val">0</div></div>
           </div>
+          <div id="flTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head">
               <strong style="font-size:14px;">Venturi Meter &amp; Piezometric Head Columns</strong>
               <span id="flBadge" class="badge badge-primary">Turbulent</span>
             </div>
-            <canvas id="flCanvas" class="sim-canvas" style="height:340px;"></canvas>
+            <canvas id="flCanvas" class="sim-canvas" style="height:290px;"></canvas>
           </div>
         </div>
       </div>
     `;
 
     const canvas = container.querySelector('#flCanvas');
+    const trainerHost = container.querySelector('#flTrainerHost');
+    let trainer = null;
+
+    const svg = ZCOER.bench.svg;
+    trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+      title: 'Venturi Hydraulics Bench, U-Tube Manometer & Collecting Tank Stopwatch',
+      hasStopwatch: true,
+      viewBox: '0 0 820 205',
+      maxHeight: 214,
+      instructions: [
+        'Click "1. Open Pump & Inlet Gate Valve" to flood Venturi pipe with working fluid.',
+        'Click "2. Bleed & Zero Differential U-Tube Manometer" to eliminate air bubbles across P1-P2 taps.',
+        'Click "3. Position Collecting Tank & Stopwatch" to measure discharge time & Q, then Verify & Start.'
+      ],
+      instruments: [
+        { id: 'valve', label: 'Open Pump & Gate Valve', hint: `Flood ${fluidKey} at ${v1.toFixed(1)} m/s` },
+        { id: 'manometer', label: 'Bleed U-Tube Manometer', hint: 'Zero differential pressure head' },
+        { id: 'timer', label: 'Collecting Tank Stopwatch', hint: 'Time volumetric discharge rate' }
+      ],
+      renderArt: (st) => {
+        const r = compute();
+        const live = st.running;
+        const armedV = st.armed.has('valve');
+        const armedM = st.armed.has('manometer');
+        const armedT = st.armed.has('timer');
+        return `
+          <g data-bk-inst-toggle="valve" style="cursor:pointer;">
+            <circle cx="84" cy="96" r="28" fill="${armedV ? '#eff6ff' : '#f8fafc'}" stroke="${armedV ? '#1d4ed8' : '#94a3b8'}" stroke-width="2.2"/>
+            <text x="84" y="93" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">PUMP</text>
+            <text x="84" y="108" text-anchor="middle" fill="#64748b" font-size="9">${v1.toFixed(1)} m/s</text>
+            <polygon points="154,70 250,70 292,84 344,70 404,70 404,120 344,120 292,106 250,120 154,120" fill="${armedV ? '#e0f2fe' : '#f1f5f9'}" stroke="${armedV ? '#0284c7' : '#94a3b8'}" stroke-width="2"/>
+            <text x="206" y="99" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">D1=${d1Mm}mm</text>
+            <text x="300" y="99" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="800">d2=${r.effD2}</text>
+          </g>
+          <g data-bk-inst-toggle="manometer">
+            ${svg.uManometer(444, 48, 'DIFF MANOMETER', live ? r.dpKpa * 0.7 : 0, live ? `${r.dpKpa.toFixed(2)} kPa` : (armedM ? '0.00 kPa' : 'AIR TRAP'), armedM)}
+          </g>
+          <g data-bk-inst-toggle="timer">
+            ${svg.stopwatch(592, 58, 'FLOW TIMER', `${(st.elapsedSec || 0).toFixed(1)}s`, live && !st.timerHeld, armedT)}
+          </g>
+          <rect x="702" y="54" width="96" height="84" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.6"/>
+          <text x="750" y="76" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">FLOW RATE Q</text>
+          <text x="750" y="104" text-anchor="middle" fill="${live ? '#34d399' : '#64748b'}" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800">${live ? `${r.qLs.toFixed(2)} L/s` : '--- L/s'}</text>
+          <text x="750" y="124" text-anchor="middle" fill="#cbd5e1" font-size="9">${r.regime}</text>
+        `;
+      },
+      tableTitle: 'Bernoulli Venturi & Manometer Observation Table',
+      columns: ['Fluid', 'D1/D2 (mm)', 'Inlet v1', 'Throat v2', 'Flow Q (L/s)', 'dP (kPa)', 'Re'],
+      readMeasurement: () => {
+        const r = compute();
+        return {
+          cells: [fluidKey.toUpperCase(), `${d1Mm}/${r.effD2}`, v1.toFixed(1), r.v2.toFixed(2), r.qLs.toFixed(2), r.dpKpa.toFixed(2), Math.round(r.re)],
+          log: { Fluid: fluidKey.toUpperCase(), D1_D2_mm: `${d1Mm}/${r.effD2}`, Q_Ls: Number(r.qLs.toFixed(2)), v2_ms: Number(r.v2.toFixed(2)), dP_kPa: Number(r.dpKpa.toFixed(2)), Re: Math.round(r.re), Regime: r.regime }
+        };
+      },
+      onTick: () => drawFrame(),
+      onLog,
+      onStateChange: () => { if (!running) drawFrame(); }
+    });
 
     function compute() {
       const f = FLUIDS[fluidKey];
@@ -151,7 +212,7 @@
     const playBtn = container.querySelector('#flPlayBtn');
     const unbind = ZCOER.canvas.bindLifecycle(() => { if (!running) drawFrame(); });
 
-    container.querySelector('#flFluid').addEventListener('change', (e) => { fluidKey = e.target.value; if (!running) drawFrame(); });
+    container.querySelector('#flFluid').addEventListener('change', (e) => { fluidKey = e.target.value; if (trainer) trainer.updateArt(); if (!running) drawFrame(); });
     container.querySelector('#flD1').addEventListener('input', (e) => {
       d1Mm = Number(e.target.value);
       container.querySelector('#flD1Val').textContent = `${d1Mm} mm`;
@@ -162,10 +223,11 @@
         d2Input.value = String(d2Mm);
         container.querySelector('#flD2Val').textContent = `${d2Mm} mm`;
       }
+      if (trainer) trainer.updateArt();
       if (!running) drawFrame();
     });
-    d2Input.addEventListener('input', (e) => { d2Mm = Number(e.target.value); container.querySelector('#flD2Val').textContent = `${d2Mm} mm`; if (!running) drawFrame(); });
-    container.querySelector('#flV1').addEventListener('input', (e) => { v1 = Number(e.target.value); container.querySelector('#flV1Val').textContent = `${v1.toFixed(1)} m/s`; if (!running) drawFrame(); });
+    d2Input.addEventListener('input', (e) => { d2Mm = Number(e.target.value); container.querySelector('#flD2Val').textContent = `${d2Mm} mm`; if (trainer) trainer.updateArt(); if (!running) drawFrame(); });
+    container.querySelector('#flV1').addEventListener('input', (e) => { v1 = Number(e.target.value); container.querySelector('#flV1Val').textContent = `${v1.toFixed(1)} m/s`; if (trainer) trainer.updateArt(); if (!running) drawFrame(); });
     playBtn.addEventListener('click', () => {
       running = !running;
       playBtn.innerHTML = `${ZCOER.icon(running ? 'pause' : 'play', 14)} ${running ? 'Pause Flow' : 'Resume Flow'}`;
@@ -173,8 +235,7 @@
       else if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     });
     container.querySelector('#flLogBtn').addEventListener('click', () => {
-      const r = compute();
-      if (onLog) onLog({ Fluid: fluidKey.toUpperCase(), D1_D2_mm: `${d1Mm}/${r.effD2}`, Q_Ls: Number(r.qLs.toFixed(2)), v2_ms: Number(r.v2.toFixed(2)), dP_kPa: Number(r.dpKpa.toFixed(2)), Re: Math.round(r.re), Regime: r.regime });
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     drawFrame();

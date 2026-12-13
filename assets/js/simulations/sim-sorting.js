@@ -232,6 +232,8 @@
             <div class="tel-cell"><div class="tel-label">Swaps / Writes</div><div id="telSwaps" class="tel-val">0</div></div>
             <div class="tel-cell"><div class="tel-label">Step</div><div id="telStep" class="tel-val">0 / 0</div></div>
           </div>
+          <div id="sortTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head">
               <span id="sortStatus" style="font-size:13px; color:var(--muted);">Ready</span>
@@ -260,6 +262,54 @@
 
     const barsEl = container.querySelector('#sortBars');
     const runBtn = container.querySelector('#sortRunBtn');
+    const trainerHost = container.querySelector('#sortTrainerHost');
+    const svg = ZCOER.bench.svg;
+
+    let trainer = null;
+    trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+      title: 'Algorithm Execution Profiler, Complexity Counter & Step Stopwatch',
+      tone: 'software',
+      hasStopwatch: true,
+      viewBox: '0 0 820 198',
+      maxHeight: 205,
+      instructions: [
+        'Click "1. Lock Input Array Dataset" to fix specimen n & element distribution.',
+        'Click "2. Arm Operation Counter" to instrument exact comparisons & write/swap operations.',
+        'Click "3. Zero Algorithm Stopwatch", then Verify Profiler -> Start -> Run & Take Reading.'
+      ],
+      instruments: [
+        { id: 'dataset', label: 'Lock Input Dataset', hint: `n=${baseArray.length} (${preset})` },
+        { id: 'opcounter', label: 'Arm Op Complexity Counter', hint: `${algo.toUpperCase()} cmp & swaps` },
+        { id: 'timer', label: 'Zero Execution Stopwatch', hint: 'Measure benchmark step timing' }
+      ],
+      renderArt: (st) => {
+        const s = steps[Math.min(stepIdx, steps.length - 1)];
+        const live = st.running;
+        const aD = st.armed.has('dataset'), aO = st.armed.has('opcounter'), aT = st.armed.has('timer');
+        return `
+          <g data-bk-inst-toggle="dataset">
+            ${svg.profilerUnit(46, 56, 210, 'ARRAY DATASET BUFFER', `A[${baseArray.length}]`, `Dist: ${preset.toUpperCase()}`, aD, live)}
+          </g>
+          <g data-bk-inst-toggle="opcounter">
+            ${svg.profilerUnit(282, 56, 240, `PROFILER: ${algo.toUpperCase()} SORT`, live ? `${s.comparisons} cmp / ${s.swaps} wr` : (aO ? 'COUNTERS ARMED' : 'CLICK TO ARM'), `Step ${stepIdx} / ${steps.length - 1}`, aO, live)}
+          </g>
+          <g data-bk-inst-toggle="timer">
+            ${svg.stopwatch(576, 56, 'EXEC TIMER', `${(st.elapsedSec || 0).toFixed(1)}s`, live && !st.timerHeld, aT)}
+          </g>
+        `;
+      },
+      tableTitle: 'Sorting Algorithm Complexity Observation Table',
+      columns: ['Algorithm', 'Input Dist', 'Array n', 'Comparisons', 'Swaps / Writes'],
+      readMeasurement: () => {
+        const fin = steps[steps.length - 1];
+        return {
+          cells: [algo.toUpperCase(), preset, baseArray.length, fin.comparisons, fin.swaps],
+          log: { Algorithm: algo.toUpperCase(), Distribution: preset, ArraySize: baseArray.length, Comparisons: fin.comparisons, SwapsOrWrites: fin.swaps }
+        };
+      },
+      onLog,
+      onStateChange: () => renderStep()
+    });
 
     function renderStep() {
       const s = steps[Math.min(stepIdx, steps.length - 1)];
@@ -282,6 +332,7 @@
       container.querySelector('#sortPseudoBox').innerHTML = codeLines
         .map((line, i) => `<div class="trace-line ${s.lineIdx === i ? 'active' : ''}">${line}</div>`)
         .join('');
+      if (trainer) trainer.updateArt();
     }
 
     function runBenchmark() {
@@ -349,8 +400,7 @@
     container.querySelector('#sortShuffleBtn').addEventListener('click', () => recompute(false));
     container.querySelector('#sortBenchBtn').addEventListener('click', runBenchmark);
     container.querySelector('#sortLogBtn').addEventListener('click', () => {
-      const fin = steps[steps.length - 1];
-      if (onLog) onLog({ Algorithm: algo.toUpperCase(), Distribution: preset, ArraySize: baseArray.length, Comparisons: fin.comparisons, SwapsOrWrites: fin.swaps });
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     renderStep();

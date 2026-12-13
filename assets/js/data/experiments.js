@@ -385,25 +385,25 @@
     },
     'kinetics-thermo': {
       id: 'kinetics-thermo',
-      title: 'Arrhenius Chemical Kinetics & Henderson-Hasselbalch Buffer Equilibrium',
+      title: 'Heat Transfer Conduction, Chemical Kinetics & Buffer Equilibrium',
       deptId: 'chemeng',
-      department: 'Chemical Engineering & Chemical Sciences',
-      labName: 'Reaction Engineering & Equilibrium Lab',
+      department: 'Mechanical, Chemical & Physical Engineering',
+      labName: 'Heat Transfer, Reaction Kinetics & Equilibrium Lab',
       simModule: 'kineticsThermo',
       difficulty: 'Intermediate',
       duration: '30 mins',
-      aim: 'To evaluate Arrhenius rate constants k(T), concentration decay across 0th/1st/2nd reaction orders, half-life t_1/2, and buffer pH stability across [A-]/[HA] ratios.',
+      aim: 'To measure steady/transient heat conduction (T1, T3, k, stopwatch time), evaluate Arrhenius rate constants k(T) with half-life t_1/2, and test Henderson-Hasselbalch buffer pH stability.',
       theory: `
-        <h3>Arrhenius Kinetics &amp; Buffer Equilibrium</h3>
+        <h3>Heat Conduction, Arrhenius Kinetics &amp; Buffer Equilibrium</h3>
         <div class="formula-box">
-          k = A &middot; e^(-Ea / RT) &nbsp;|&nbsp; First Order: [A](t) = [A]0 &middot; e^(-kt), &nbsp; t_1/2 = ln(2)/k<br/>
+          Fourier Conduction: Q = k &middot; A &middot; (T1 - T3) / L &nbsp;|&nbsp; Arrhenius: k = A &middot; e^(-Ea / RT), &nbsp; t_1/2 = ln(2)/k<br/>
           Henderson-Hasselbalch: pH = pKa + log10([A-] / [HA])
         </div>
       `,
       procedure: [
-        'Choose Arrhenius Reaction Kinetics or Buffer pH mode.',
-        'Vary Temperature T, Activation Energy Ea, and Reaction Order (0, 1, 2) to inspect [A](t) vs [B](t) decay.',
-        'Test strong acid/base perturbation inside the +/-1 pKa buffering zone and log readings.'
+        'Choose Heat Transfer Conduction, Arrhenius Reaction Kinetics, or Buffer pH mode.',
+        'Mount Thermocouples / Digital Thermometer & Digital Stopwatch (or Glass pH Electrode & Burette), then Verify Instruments & Start.',
+        'Measure hot/cold temperatures or concentration decay over time, Hold/Stop Timer, and Take Readings into the Observation Table.'
       ],
       references: [
         'Octave Levenspiel — Chemical Reaction Engineering.',

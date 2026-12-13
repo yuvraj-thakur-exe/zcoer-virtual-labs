@@ -46,15 +46,19 @@
             <div class="tel-cell"><div class="tel-label">Bending Stress</div><div id="telStress" class="tel-val">0 MPa</div></div>
             <div class="tel-cell"><div class="tel-label">Factor of Safety</div><div id="telFos" class="tel-val">0.00x</div></div>
           </div>
+          <div id="beamTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head"><strong style="font-size:14px;">Elastic Curve, Cross-Section, SFD &amp; BMD</strong><div style="display:flex; gap:6px; align-items:center;"><span id="telIxx" class="badge badge-primary">I = 0 cm^4</span><span id="beamSafeBadge" class="badge badge-success">SAFE</span></div></div>
-            <canvas id="beamCanvas" class="sim-canvas" style="height:360px;"></canvas>
+            <canvas id="beamCanvas" class="sim-canvas" style="height:310px;"></canvas>
           </div>
         </div>
       </div>
     `;
 
     const canvas = container.querySelector('#beamCanvas');
+    const trainerHost = container.querySelector('#beamTrainerHost');
+    let trainer = null;
 
     function compute() {
       const E = MATERIALS[matKey].E_GPa * 1e9, b = bMm / 1000, d = dMm / 1000;
@@ -208,25 +212,72 @@
       ctx.fillStyle = pal.fg; ctx.fillText(`Bending Moment Diagram (M_max = ${res.mMax.toFixed(0)} N.m)`, x0, bmdBase - 56);
     }
 
-    container.querySelector('#beamSupport').addEventListener('change', (e) => { support = e.target.value; draw(); });
-    container.querySelector('#beamMat').addEventListener('change', (e) => { matKey = e.target.value; draw(); });
-    container.querySelector('#beamL').addEventListener('input', (e) => { L = Number(e.target.value); container.querySelector('#beamLVal').textContent = `${L.toFixed(1)} m`; draw(); });
-    container.querySelector('#beamA').addEventListener('input', (e) => { loadRatio = Number(e.target.value); container.querySelector('#beamAVal').textContent = `${loadRatio.toFixed(2)} L`; draw(); });
-    container.querySelector('#beamP').addEventListener('input', (e) => { loadN = Number(e.target.value); container.querySelector('#beamPVal').textContent = `${loadN} N`; draw(); });
-    container.querySelector('#beamB').addEventListener('input', (e) => { bMm = Number(e.target.value); container.querySelector('#beamBVal').textContent = `${bMm} mm`; draw(); });
-    container.querySelector('#beamD').addEventListener('input', (e) => { dMm = Number(e.target.value); container.querySelector('#beamDVal').textContent = `${dMm} mm`; draw(); });
+    const svg = ZCOER.bench.svg;
+    trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+      title: 'Beam Mechanical Supports, Dead-Weight Hanger & Dial Deflection Gauge Rig',
+      viewBox: '0 0 820 205',
+      maxHeight: 214,
+      instructions: [
+        'Click "1. Clamp Beam Specimen" to secure beam & set span L on rigid supports.',
+        'Click "2. Hang Dead-Weight Load P" to mount loading pan at a/L.',
+        'Click "3. Zero & Mount Dial Indicator Gauge (0.01 mm)" under the tip, then Verify Instruments & Start.'
+      ],
+      instruments: [
+        { id: 'specimen', label: 'Clamp Beam Specimen', hint: `${support === 'cantilever' ? 'Fixed Wall' : 'Pin-Roller'} L=${L}m` },
+        { id: 'weight', label: 'Dead-Weight Hanger (P)', hint: `Mount ${loadN} N load pan` },
+        { id: 'dial', label: 'Zero Dial Deflection Gauge', hint: '0.01 mm micrometer indicator' }
+      ],
+      renderArt: (st) => {
+        const res = compute();
+        const live = st.running;
+        const armedDial = st.armed.has('dial');
+        const armedLoad = st.armed.has('weight');
+        const armedSpec = st.armed.has('specimen');
+        const needleDeg = live ? Math.min(310, res.deltaMm * 14) : 0;
+        return `
+          <g data-bk-inst-toggle="specimen" style="cursor:pointer;">
+            <rect x="46" y="42" width="76" height="86" rx="5" fill="${armedSpec ? '#cbd5e1' : '#f1f5f9'}" stroke="${armedSpec ? '#334155' : '#94a3b8'}" stroke-width="2"/>
+            <text x="84" y="88" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">${support === 'cantilever' ? 'FIXED WALL' : 'PIN SUPPORT'}</text>
+            <rect x="122" y="76" width="280" height="18" rx="3" fill="${armedSpec ? '#94a3b8' : '#e2e8f0'}" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="262" y="114" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">${matKey.toUpperCase()} (${bMm}x${dMm}mm, L=${L}m)</text>
+          </g>
+          <g data-bk-inst-toggle="weight" style="cursor:pointer;">
+            <line x1="360" y1="36" x2="360" y2="74" stroke="${armedLoad ? '#dc2626' : '#94a3b8'}" stroke-width="2.5"/>
+            <polygon points="353,66 367,66 360,76" fill="${armedLoad ? '#dc2626' : '#94a3b8'}"/>
+            <rect x="322" y="14" width="76" height="22" rx="4" fill="${armedLoad ? '#fef3c7' : '#f8fafc'}" stroke="${armedLoad ? '#d97706' : '#94a3b8'}"/>
+            <text x="360" y="29" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">${armedLoad ? `Load ${loadN}N` : 'ADD LOAD'}</text>
+          </g>
+          <g data-bk-inst-toggle="dial">
+            ${svg.dialGauge(446, 84, 'DIAL mm', live ? `${res.deltaMm.toFixed(2)}` : (armedDial ? '0.00' : 'OFF'), needleDeg, armedDial)}
+          </g>
+          <rect x="582" y="54" width="194" height="84" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.8"/>
+          <text x="679" y="76" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="800">STRESS &amp; SAFETY SCALE</text>
+          <text x="679" y="102" text-anchor="middle" fill="${live ? '#34d399' : '#64748b'}" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">${live ? `${res.sigmaMpa.toFixed(1)} MPa` : '--- MPa'}</text>
+          <text x="679" y="122" text-anchor="middle" fill="#cbd5e1" font-size="9.5">FoS = ${res.fos >= 99 ? '>99' : res.fos.toFixed(2)}x</text>
+        `;
+      },
+      tableTitle: 'Beam Bending & Deflection Observation Table',
+      columns: ['Support', 'Material', 'Span (m)', 'Load P (N)', 'Defl (mm)', 'Stress (MPa)', 'FoS'],
+      readMeasurement: () => {
+        const r = compute();
+        return {
+          cells: [support === 'cantilever' ? 'Cantilever' : 'Simply-Supp', matKey, L, loadN, r.deltaMm.toFixed(2), r.sigmaMpa.toFixed(2), r.fos.toFixed(2)],
+          log: { Beam: support === 'cantilever' ? 'Cantilever' : 'Simply-Supported', Material: matKey, Span_m: L, Load_N: loadN, MaxMom_Nm: Number(r.mMax.toFixed(0)), Deflection_mm: Number(r.deltaMm.toFixed(2)), Stress_MPa: Number(r.sigmaMpa.toFixed(2)), FactorOfSafety: Number(r.fos.toFixed(2)) }
+        };
+      },
+      onLog,
+      onStateChange: () => draw()
+    });
+
+    container.querySelector('#beamSupport').addEventListener('change', (e) => { support = e.target.value; draw(); if (trainer) trainer.updateArt(); });
+    container.querySelector('#beamMat').addEventListener('change', (e) => { matKey = e.target.value; draw(); if (trainer) trainer.updateArt(); });
+    container.querySelector('#beamL').addEventListener('input', (e) => { L = Number(e.target.value); container.querySelector('#beamLVal').textContent = `${L.toFixed(1)} m`; draw(); if (trainer) trainer.updateArt(); });
+    container.querySelector('#beamA').addEventListener('input', (e) => { loadRatio = Number(e.target.value); container.querySelector('#beamAVal').textContent = `${loadRatio.toFixed(2)} L`; draw(); if (trainer) trainer.updateArt(); });
+    container.querySelector('#beamP').addEventListener('input', (e) => { loadN = Number(e.target.value); container.querySelector('#beamPVal').textContent = `${loadN} N`; draw(); if (trainer) trainer.updateArt(); });
+    container.querySelector('#beamB').addEventListener('input', (e) => { bMm = Number(e.target.value); container.querySelector('#beamBVal').textContent = `${bMm} mm`; draw(); if (trainer) trainer.updateArt(); });
+    container.querySelector('#beamD').addEventListener('input', (e) => { dMm = Number(e.target.value); container.querySelector('#beamDVal').textContent = `${dMm} mm`; draw(); if (trainer) trainer.updateArt(); });
     container.querySelector('#beamLogBtn').addEventListener('click', () => {
-      const r = compute();
-      if (onLog) onLog({
-        Beam: support === 'cantilever' ? 'Cantilever' : 'Simply-Supported',
-        Material: matKey,
-        Span_m: L,
-        Load_N: loadN,
-        MaxMom_Nm: Number(r.mMax.toFixed(0)),
-        Deflection_mm: Number(r.deltaMm.toFixed(2)),
-        Stress_MPa: Number(r.sigmaMpa.toFixed(2)),
-        FactorOfSafety: Number(r.fos.toFixed(2))
-      });
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     draw();

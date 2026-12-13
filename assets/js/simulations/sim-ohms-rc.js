@@ -256,6 +256,9 @@
             <div id="wireBoardSvg" style="padding:10px 12px;"></div>
           </div>
 
+          <div id="rcTrainerHost" style="display:none; margin-bottom:12px;"></div>
+          <div id="elecReadingHost" style="margin-bottom:12px;"></div>
+
           <div class="sim-card">
             <div class="sim-card-head">
               <strong id="elecTitle" style="font-size:14px;">Series RLC Frequency Response &amp; AC Phasor</strong>
@@ -271,6 +274,112 @@
     `;
 
     const canvas = container.querySelector('#elecCanvas');
+    const rcTrainerHost = container.querySelector('#rcTrainerHost');
+    const readingHost = container.querySelector('#elecReadingHost');
+    let rcTrainer = null;
+    let wireReadingTbl = null;
+
+    function addBenchRow(m) {
+      if (mode === 'ohms-series-wire') {
+        const log = { SubTopic: 'Series Wire', Vs_V: vs, R1_Ohm: rOhm, R2_Ohm: r2Ohm, V1_V: Number(m.v1.toFixed(2)), V2_V: Number(m.v2.toFixed(2)), I_mA: Number(m.iMa.toFixed(2)) };
+        if (wireReadingTbl) wireReadingTbl.addRow([vs, rOhm, r2Ohm, m.v1.toFixed(2), m.v2.toFixed(2), m.iMa.toFixed(2)], log);
+        else if (onLog) onLog(log);
+      } else if (mode === 'ohms-parallel-wire') {
+        const log = { SubTopic: 'Parallel Wire', Vs_V: vs, R1_Ohm: rOhm, R2_Ohm: r2Ohm, Req_Ohm: Number(m.rEq.toFixed(1)), I_total_mA: Number(m.iMa.toFixed(2)) };
+        if (wireReadingTbl) wireReadingTbl.addRow([vs, rOhm, r2Ohm, m.rEq.toFixed(1), m.i1Ma.toFixed(1), m.i2Ma.toFixed(1), m.iMa.toFixed(2)], log);
+        else if (onLog) onLog(log);
+      } else {
+        const log = { SubTopic: 'Ohms Wire', Vs_V: vs, R_Ohm: rOhm, I_mA: Number(m.iMa.toFixed(2)) };
+        if (wireReadingTbl) wireReadingTbl.addRow([vs, rOhm, (circuitVerified ? vs : 0).toFixed(2), m.iMa.toFixed(2)], log);
+        else if (onLog) onLog(log);
+      }
+    }
+
+    function setupNonWireTrainer() {
+      if (isWireMode()) {
+        rcTrainer = null;
+        rcTrainerHost.style.display = 'none';
+        rcTrainerHost.innerHTML = '';
+        readingHost.style.display = 'block';
+        const cols = mode === 'ohms-series-wire'
+          ? ['Vs (V)', 'R1 (Ohm)', 'R2 (Ohm)', 'V1 (V)', 'V2 (V)', 'I (mA)']
+          : (mode === 'ohms-parallel-wire' ? ['Vs (V)', 'R1', 'R2', 'Req', 'I1 (mA)', 'I2 (mA)', 'I tot (mA)'] : ['Vs (V)', 'R (Ohm)', 'Volt V', 'Ammeter I (mA)']);
+        wireReadingTbl = ZCOER.bench.attachReadingTable(readingHost, {
+          title: 'Ohm\'s Law Bench Observation Table',
+          columns: cols,
+          canTake: () => circuitVerified,
+          onTake: () => {
+            const m = computeMetrics();
+            plottedPoints.push({ v: vs, iMa: m.iMa });
+            addBenchRow(m);
+            draw();
+          },
+          onLog
+        });
+        return;
+      }
+
+      wireReadingTbl = null;
+      readingHost.style.display = 'none';
+      readingHost.innerHTML = '';
+      rcTrainerHost.style.display = 'block';
+      const svg = ZCOER.bench.svg;
+      const isRlc = mode === 'rlc-series';
+      const isRc = mode === 'rc-charge' || mode === 'rc-discharge';
+      rcTrainer = ZCOER.bench.createTrainer(rcTrainerHost, {
+        title: `${SUBTOPICS.find((s) => s.id === mode).short} — Circuit & Probe Setup`,
+        viewBox: '0 0 820 210',
+        maxHeight: 220,
+        instructions: [
+          'Connect Function / DC Source (+) Pin 1 to Series R Input Pin 2.',
+          `Connect ${isRlc ? 'RLC Node Pin 3' : (isRc ? 'Capacitor Node Pin 3' : 'Resistor Node Pin 3')} to Oscilloscope / Voltmeter Probe (+) Pin 4.`,
+          'Connect Black Return Probe (-) Pin 5 to Common Ground Bus Pin 6, then Check Connections & Start.'
+        ],
+        autoWires: [['1', '2'], ['3', '4'], ['5', '6']],
+        required: [['1', '2'], ['3', '4'], ['5', '6']],
+        pins: [
+          { id: '1', x: 146, y: 74, color: '#dc2626', lx: 146, ly: 61 },
+          { id: '2', x: 214, y: 74, color: '#2563eb', lx: 214, ly: 61 },
+          { id: '3', x: 472, y: 74, color: '#059669', lx: 472, ly: 61 },
+          { id: '4', x: 642, y: 152, color: '#dc2626', lx: 656, ly: 146 },
+          { id: '5', x: 610, y: 152, color: '#0f172a', lx: 596, ly: 146 },
+          { id: '6', x: 472, y: 176, color: '#0f172a', lx: 472, ly: 196 }
+        ],
+        renderArt: (st) => {
+          const C = cUf * 1e-6, L = lMh * 1e-3, w = 2 * Math.PI * freqHz;
+          const z = Math.sqrt(rOhm * rOhm + Math.pow(w * L - 1 / (w * C), 2));
+          const iMa = isRlc ? (vs / z) * 1000 : (vs / rOhm) * 1000;
+          const live = st.running;
+          return `
+            ${svg.dcSource(128, 125, isRlc ? `${vs}V~ ${freqHz}Hz` : `${vs}V`)}
+            <line x1="128" y1="74" x2="146" y2="74" stroke="#111827" stroke-width="2.2"/>
+            <line x1="128" y1="74" x2="128" y2="110" stroke="#111827" stroke-width="2.2"/>
+            <line x1="128" y1="140" x2="128" y2="176" stroke="#111827" stroke-width="2.2"/>
+            <line x1="128" y1="176" x2="472" y2="176" stroke="#111827" stroke-width="2.2"/>
+            <line x1="214" y1="74" x2="472" y2="74" stroke="#111827" stroke-width="2.2"/>
+            ${svg.resistorH(296, 74, `R=${rOhm}Ω`, '')}
+            ${isRlc ? `<rect x="364" y="61" width="66" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7"/><text x="397" y="78" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="800">L=${lMh}mH</text>` : ''}
+            <line x1="472" y1="74" x2="472" y2="176" stroke="#111827" stroke-width="2.2"/>
+            ${(isRc || isRlc) ? `<rect x="442" y="106" width="60" height="30" rx="4" fill="#f0fdf4" stroke="#10b981"/><text x="472" y="125" text-anchor="middle" fill="#047857" font-size="10" font-weight="800">C=${cUf}uF</text>` : ''}
+            ${svg.dmm(582, 86, isRlc ? 'Ammeter |I|' : 'CRO Probe Vc', live ? (isRlc ? `${iMa.toFixed(1)}mA` : `${vs.toFixed(1)} V`) : '---', 610, 152, 642, 152)}
+          `;
+        },
+        tableTitle: `${SUBTOPICS.find((s) => s.id === mode).short} Observation Table`,
+        columns: isRlc ? ['Vs (V)', 'Freq (Hz)', 'R (Ohm)', 'Impedance Z', 'Current |I| (mA)'] : ['Mode', 'Vs (V)', 'R (Ohm)', 'C (uF)', 'Tau (ms)', 'I_peak (mA)'],
+        readMeasurement: () => {
+          const C = cUf * 1e-6, L = lMh * 1e-3, w = 2 * Math.PI * freqHz;
+          const z = Math.sqrt(rOhm * rOhm + Math.pow(w * L - 1 / (w * C), 2));
+          if (isRlc) {
+            const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C)), iVal = (vs / z) * 1000;
+            return { cells: [vs, freqHz, rOhm, z.toFixed(1), iVal.toFixed(2)], log: { Mode: 'RLC-AC', Vs_V: vs, R_Ohm: rOhm, f_Hz: freqHz, f0_Hz: Number(f0.toFixed(1)), Z_Ohm: Number(z.toFixed(1)), I_mA: Number(iVal.toFixed(2)) } };
+          }
+          const tauMs = (rOhm * C * 1000).toFixed(1), iPk = ((vs / rOhm) * 1000).toFixed(2);
+          return { cells: [mode, vs, rOhm, mode === 'ohms-dc' ? '-' : cUf, tauMs, iPk], log: { Mode: mode, Vs_V: vs, R_Ohm: rOhm, C_uF: mode === 'ohms-dc' ? '-' : cUf, Tau_ms: Number(tauMs), I_max_mA: Number(iPk) } };
+        },
+        onLog,
+        onStateChange: () => draw()
+      });
+    }
 
     function computeMetrics() {
       if (mode === 'ohms-series-wire') {
@@ -480,7 +589,7 @@
       container.querySelector('#fGroup').style.display = mode === 'rlc-series' ? 'flex' : 'none';
       container.querySelector('#wireControlsCard').style.display = wireMode ? 'block' : 'none';
       container.querySelector('#wireBenchCard').style.display = wireMode ? 'block' : 'none';
-      container.querySelector('#topoCard').style.display = wireMode ? 'none' : 'block';
+      container.querySelector('#topoCard').style.display = 'none';
       container.querySelector('#r1LabelText').textContent = (mode === 'ohms-series-wire' || mode === 'ohms-parallel-wire') ? 'Resistance R1' : 'Resistance (R)';
 
       container.querySelectorAll('[data-elec-sub]').forEach((btn) => {
@@ -491,6 +600,7 @@
 
       if (wireMode) {
         renderWireBoard();
+        if (wireReadingTbl) wireReadingTbl.refresh();
         container.querySelector('#tel1L').textContent = 'Ammeter I';
         container.querySelector('#tel1').textContent = circuitVerified ? `${m.iMa.toFixed(2)} mA` : 'Locked';
         container.querySelector('#tel2L').textContent = 'Equivalent R_eq';
@@ -504,17 +614,19 @@
         container.querySelector('#tel4L').textContent = 'Connection';
         container.querySelector('#tel4').textContent = circuitVerified ? 'Valid' : 'Pending';
       } else if (mode === 'rlc-series') {
+        const live = rcTrainer ? rcTrainer.isRunning() : false;
         container.querySelector('#tel1L').textContent = 'AC Current |I|';
-        container.querySelector('#tel1').textContent = `${iRmsMa.toFixed(2)} mA`;
+        container.querySelector('#tel1').textContent = live ? `${iRmsMa.toFixed(2)} mA` : '---';
         container.querySelector('#tel2L').textContent = 'Impedance |Z|';
-        container.querySelector('#tel2').textContent = `${z.toFixed(1)} Ohm`;
+        container.querySelector('#tel2').textContent = live ? `${z.toFixed(1)} Ohm` : '---';
         container.querySelector('#tel3L').textContent = 'Resonance f0';
         container.querySelector('#tel3').textContent = `${f0.toFixed(1)} Hz`;
         container.querySelector('#tel4L').textContent = 'Phase / Q';
-        container.querySelector('#tel4').textContent = `${phiDeg.toFixed(1)} deg | Q=${Q.toFixed(2)}`;
+        container.querySelector('#tel4').textContent = live ? `${phiDeg.toFixed(1)} deg | Q=${Q.toFixed(2)}` : 'Wire Probes';
       } else {
+        const live = rcTrainer ? rcTrainer.isRunning() : false;
         container.querySelector('#tel1L').textContent = 'Peak Current';
-        container.querySelector('#tel1').textContent = `${m.iMa.toFixed(2)} mA`;
+        container.querySelector('#tel1').textContent = live ? `${m.iMa.toFixed(2)} mA` : '---';
         container.querySelector('#tel2L').textContent = 'Time Constant (tau)';
         container.querySelector('#tel2').textContent = `${(tau * 1000).toFixed(1)} ms`;
         container.querySelector('#tel3L').textContent = '5-tau Settling';
@@ -645,6 +757,7 @@
         ctx.fillText('1 tau (63.2%)', xTau + 6, pad.t + 16);
         ctx.fillText('Time t (0 -> 5 tau)', pad.l, H - 10);
       }
+      if (rcTrainer) rcTrainer.updateArt();
     }
 
     const switchMode = (nextMode) => {
@@ -655,6 +768,7 @@
       plottedPoints = [];
       statusMsg = 'Click two numbered terminals (e.g., L1 then L3) to draw jumper wires, then press Check Connection.';
       statusKind = 'info';
+      setupNonWireTrainer();
       draw();
     };
 
@@ -709,31 +823,14 @@
           return;
         }
         plottedPoints.push({ v: vs, iMa: m.iMa });
+        addBenchRow(m);
         draw();
-        if (onLog) {
-          if (mode === 'ohms-series-wire') {
-            onLog({ SubTopic: 'Series Wire', Vs_V: vs, R1_Ohm: rOhm, R2_Ohm: r2Ohm, V1_V: Number(m.v1.toFixed(2)), V2_V: Number(m.v2.toFixed(2)), I_mA: Number(m.iMa.toFixed(2)) });
-          } else if (mode === 'ohms-parallel-wire') {
-            onLog({ SubTopic: 'Parallel Wire', Vs_V: vs, R1_Ohm: rOhm, R2_Ohm: r2Ohm, Req_Ohm: Number(m.rEq.toFixed(1)), I_total_mA: Number(m.iMa.toFixed(2)) });
-          } else {
-            onLog({ SubTopic: 'Ohms Wire', Vs_V: vs, R_Ohm: rOhm, I_mA: Number(m.iMa.toFixed(2)) });
-          }
-        }
         return;
       }
-
-      const C = cUf * 1e-6, L = lMh * 1e-3, w = 2 * Math.PI * freqHz;
-      const z = Math.sqrt(rOhm * rOhm + Math.pow(w * L - 1 / (w * C), 2));
-      if (onLog) {
-        if (mode === 'rlc-series') {
-          const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
-          onLog({ Mode: 'RLC-AC', Vs_V: vs, R_Ohm: rOhm, f_Hz: freqHz, f0_Hz: Number(f0.toFixed(1)), Z_Ohm: Number(z.toFixed(1)), I_mA: Number(((vs / z) * 1000).toFixed(2)) });
-        } else {
-          onLog({ Mode: mode, Vs_V: vs, R_Ohm: rOhm, C_uF: mode === 'ohms-dc' ? '-' : cUf, Tau_ms: Number((rOhm * C * 1000).toFixed(1)), I_max_mA: Number(((vs / rOhm) * 1000).toFixed(2)) });
-        }
-      }
+      if (rcTrainer && !rcTrainer.takeReading()) rcTrainer.renderAll();
     });
 
+    setupNonWireTrainer();
     draw();
     return ZCOER.canvas.bindLifecycle(draw);
   };

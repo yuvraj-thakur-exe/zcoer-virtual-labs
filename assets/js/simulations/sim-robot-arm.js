@@ -63,9 +63,11 @@
             <div class="tel-cell"><div id="robT3L" class="tel-label">det(J)</div><div id="telDetJ" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="robT4L" class="tel-label">Status</div><div id="telIK" class="tel-val">FK</div></div>
           </div>
+          <div id="robTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head"><strong id="robStageTitle" style="font-size:14px;">2-DOF Workspace &amp; Manipulator</strong><span id="robBadge" class="badge badge-primary">Reachable</span></div>
-            <canvas id="robCanvas" class="sim-canvas" style="height:380px; cursor:crosshair;"></canvas>
+            <canvas id="robCanvas" class="sim-canvas" style="height:310px; cursor:crosshair;"></canvas>
           </div>
         </div>
       </div>
@@ -74,6 +76,61 @@
     const canvas = container.querySelector('#robCanvas');
     const t1Slider = container.querySelector('#robT1');
     const t2Slider = container.querySelector('#robT2');
+    const trainerHost = container.querySelector('#robTrainerHost');
+    let trainer = null;
+
+    function buildRobTrainer() {
+      const svg = ZCOER.bench.svg;
+      const isArm = mechMode === 'arm2dof';
+      trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+        title: isArm ? 'Joint Rotary Encoders, Gripper Laser Target & Servo Kinematics Calibration' : '4-Bar Rotary Protractor Encoder & Grashof Crank Rig',
+        viewBox: '0 0 820 205',
+        maxHeight: 214,
+        instructions: [
+          'Click "1. Home Joint Optical Encoders" to zero angular datum axes (θ1 = 0°, θ2 = 0°).',
+          'Click "2. Calibrate End-Effector Laser Scale" to lock Cartesian coordinate frame (X, Y).',
+          'Click "3. Enable Servo Drive Motors", then Verify Instruments -> Start -> Take Reading.'
+        ],
+        instruments: [
+          { id: 'home', label: 'Home Optical Encoders', hint: isArm ? `θ1=${theta1Deg}°, θ2=${theta2Deg}°` : `Crank θ2=${crankDeg}°` },
+          { id: 'laser', label: 'Laser Tip Coordinate Target', hint: 'Calibrate XY workspace frame' },
+          { id: 'servo', label: 'Release Servo Holding Brake', hint: `Links ${isArm ? `${L1}/${L2}mm` : `${fGround}-${fCrank}`}` }
+        ],
+        renderArt: (st) => {
+          const live = st.running;
+          const k = fk();
+          const fb = solveFourBar(crankDeg);
+          const aH = st.armed.has('home'), aL = st.armed.has('laser'), aS = st.armed.has('servo');
+          return `
+            <g data-bk-inst-toggle="home">
+              ${svg.dialGauge(56, 48, isArm ? 'ENC θ1' : 'CRANK θ2', `${isArm ? theta1Deg : crankDeg}°`, isArm ? theta1Deg : crankDeg, aH)}
+              ${svg.dialGauge(164, 48, isArm ? 'ENC θ2' : 'ROCKER θ4', isArm ? `${theta2Deg}°` : (fb.valid ? `${fb.th4Deg.toFixed(0)}°` : 'Lock'), isArm ? theta2Deg : (fb.valid ? fb.th4Deg : 0), aH)}
+            </g>
+            <g data-bk-inst-toggle="servo" style="cursor:pointer;">
+              <rect x="284" y="56" width="176" height="90" rx="8" fill="#1e293b" stroke="${aS ? '#10b981' : '#64748b'}" stroke-width="2"/>
+              <text x="372" y="84" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">${isArm ? `2-DOF ARM (${L1}/${L2}mm)` : '4-BAR GRASHOF'}</text>
+              <text x="372" y="108" text-anchor="middle" fill="${live ? '#34d399' : '#94a3b8'}" font-size="10">${live ? 'SERVO ACTIVE' : (aS ? 'BRAKE RELEASED' : 'CLICK SERVO ENABLE')}</text>
+              <text x="372" y="128" text-anchor="middle" fill="#cbd5e1" font-size="9">${isArm ? `det(J) = ${k.detJ.toFixed(0)}` : (fb.grashof ? 'Grashof Class I' : 'Non-Grashof')}</text>
+            </g>
+            <g data-bk-inst-toggle="laser">
+              ${svg.profilerUnit(496, 56, 266, isArm ? 'LASER GRIPPER POSE (X, Y)' : 'ROCKER ANGLE READOUT', live ? (isArm ? `(${k.x2.toFixed(0)}, ${k.y2.toFixed(0)}) mm` : (fb.valid ? `${fb.th4Deg.toFixed(1)}°` : 'TOGGLE')) : (aL ? 'DATUM LOCKED' : 'ALIGN TARGET'), 'Kinematic Coordinate Scale', aL, live)}
+            </g>
+          `;
+        },
+        tableTitle: isArm ? '2-DOF Kinematics Position Observation Table' : '4-Bar Rocker Angle Observation Table',
+        columns: isArm ? ['L1/L2 (mm)', 'Theta1,2', 'End X (mm)', 'End Y (mm)', 'det(J)'] : ['Links', 'Crank th2', 'Rocker th4', 'Grashof'],
+        readMeasurement: () => {
+          if (isArm) {
+            const k = fk();
+            return { cells: [`${L1}/${L2}`, `${theta1Deg},${theta2Deg}`, k.x2.toFixed(1), k.y2.toFixed(1), Math.round(k.detJ)], log: { Mechanism: '2-DOF Arm', L1_L2: `${L1}/${L2}`, Theta1_2: `${theta1Deg}/${theta2Deg}`, EndX: Number(k.x2.toFixed(1)), EndY: Number(k.y2.toFixed(1)), detJ: Number(k.detJ.toFixed(0)) } };
+          }
+          const fb = solveFourBar(crankDeg);
+          return { cells: [`${fGround}-${fCrank}-${fCoupler}-${fRocker}`, crankDeg, fb.valid ? fb.th4Deg.toFixed(1) : 'Lock', fb.grashof ? 'Yes' : 'No'], log: { Mechanism: '4-Bar', Links: `${fGround}-${fCrank}-${fCoupler}-${fRocker}`, CrankDeg: crankDeg, RockerDeg: fb.valid ? Number(fb.th4Deg.toFixed(1)) : 'Lock', Grashof: fb.grashof ? 'Yes' : 'No' } };
+        },
+        onLog,
+        onStateChange: () => render()
+      });
+    }
 
     function fk() {
       const t1 = (theta1Deg * Math.PI) / 180, t2 = (theta2Deg * Math.PI) / 180;
@@ -244,20 +301,21 @@
     }
 
     function render() {
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 380);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 310);
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
       if (mechMode === 'arm2dof') renderArm(ctx, W, H, pal, isDark);
       else renderFourBar(ctx, W, H, pal);
+      if (trainer) trainer.updateArt();
     }
 
     canvas.addEventListener('click', (e) => {
       if (mechMode !== 'arm2dof') return;
       const rect = canvas.getBoundingClientRect();
       const px = ((e.clientX - rect.left) / rect.width) * 700;
-      const py = ((e.clientY - rect.top) / rect.height) * 380;
-      solveIK((px - 350) / 0.72, (202 - py) / 0.72);
+      const py = ((e.clientY - rect.top) / rect.height) * 310;
+      solveIK((px - 350) / 0.72, (167 - py) / 0.72);
     });
 
     container.querySelector('#mechMode').addEventListener('change', (e) => {
@@ -267,6 +325,7 @@
       container.querySelector('#armCtrls').style.display = isArm ? 'flex' : 'none';
       container.querySelector('#fbCtrls').style.display = isArm ? 'none' : 'flex';
       container.querySelector('#robStageTitle').textContent = isArm ? '2-DOF Workspace & Manipulator' : 'Grashof 4-Bar Linkage & Coupler Trace';
+      buildRobTrainer();
       render();
     });
 
@@ -298,14 +357,7 @@
 
     container.querySelector('#robClearTrace').addEventListener('click', () => { trace = []; fourBarTrace = []; targetCrosshair = null; render(); });
     container.querySelector('#robLogBtn').addEventListener('click', () => {
-      if (!onLog) return;
-      if (mechMode === 'arm2dof') {
-        const k = fk();
-        onLog({ Mechanism: '2-DOF Arm', L1_L2: `${L1}/${L2}`, Theta1_2: `${theta1Deg}/${theta2Deg}`, EndX: Number(k.x2.toFixed(1)), EndY: Number(k.y2.toFixed(1)), detJ: Number(k.detJ.toFixed(0)) });
-      } else {
-        const fb = solveFourBar(crankDeg);
-        onLog({ Mechanism: '4-Bar', Links: `${fGround}-${fCrank}-${fCoupler}-${fRocker}`, CrankDeg: crankDeg, RockerDeg: fb.valid ? Number(fb.th4Deg.toFixed(1)) : 'Lock', Grashof: fb.grashof ? 'Yes' : 'No' });
-      }
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     if (mechMode === 'fourbar') {
@@ -313,6 +365,7 @@
       container.querySelector('#fbCtrls').style.display = 'flex';
       container.querySelector('#robStageTitle').textContent = 'Grashof 4-Bar Linkage & Coupler Trace';
     }
+    buildRobTrainer();
     render();
     return ZCOER.canvas.bindLifecycle(render, stopDrive);
   };

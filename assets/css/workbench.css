@@ -640,9 +640,14 @@ body.fs-page {
   color: #ffffff;
 }
 .circuit-bench-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+.circuit-bench-header .badge,
+.circuit-bench-header button {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .btn-crimson {
   background: #dc2626;
@@ -663,5 +668,79 @@ body.fs-page {
   border: 1px solid #64748b;
   cursor: not-allowed;
   opacity: 0.72;
+}
+.bk-trainer-card {
+  padding: 0;
+  overflow: hidden;
+}
+.bk-reading-card {
+  padding: 0;
+  overflow: hidden;
+}
+.bk-reading-card .sim-card-head {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.bk-inst-header {
+  background: linear-gradient(90deg, #0f172a, #1e3a8a);
+}
+.bk-inst-header.is-thermal {
+  background: linear-gradient(90deg, #7c2d12, #c2410c);
+}
+.bk-inst-header.is-software {
+  background: linear-gradient(90deg, #1e1b4b, #312e81);
+}
+.bk-inst-dock {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  margin: 10px 12px 0;
+}
+.bk-inst-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 1.5px dashed var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+.bk-inst-pill:hover {
+  border-color: var(--primary);
+  background: var(--bg-subtle);
+}
+.bk-inst-pill.is-armed {
+  border-style: solid;
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.09);
+  color: var(--ink);
+}
+.bk-inst-pill-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.bk-inst-state {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.bk-inst-pill.is-armed .bk-inst-state {
+  background: #10b981;
+  color: #ffffff;
 }
 

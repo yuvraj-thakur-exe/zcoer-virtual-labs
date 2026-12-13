@@ -52,6 +52,8 @@
             <div class="tel-cell"><div class="tel-label">R^2 Score</div><div id="telR2" class="tel-val">0.000</div></div>
             <div class="tel-cell"><div class="tel-label">Hypothesis</div><div id="telEq" class="tel-val">0.00x + 0.50</div></div>
           </div>
+          <div id="mlTrainerHost"></div>
+
           <div class="grid-2" style="gap:14px;">
             <div class="sim-card">
               <div class="sim-card-head"><strong style="font-size:14px;">2D Hypothesis Space</strong><span id="mlPtsCount" class="badge">18 pts</span></div>
@@ -68,6 +70,53 @@
 
     const scatter = container.querySelector('#mlScatter');
     const lossCanvas = container.querySelector('#mlLossCanvas');
+    const trainerHost = container.querySelector('#mlTrainerHost');
+    const svg = ZCOER.bench.svg;
+
+    let trainer = null;
+    trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+      title: 'ML Dataset Validator, Gradient Optimizer & MSE Loss Monitor',
+      tone: 'software',
+      viewBox: '0 0 820 198',
+      maxHeight: 205,
+      instructions: [
+        'Click "1. Validate Training Dataset (X, y)" to lock current scatter points.',
+        'Click "2. Initialize Hypothesis Weights (w, b)" and learning rate alpha.',
+        'Click "3. Arm MSE Loss & R^2 Monitor", then Verify Instruments -> Start -> Train & Take Reading.'
+      ],
+      instruments: [
+        { id: 'dataset', label: 'Validate Training Samples', hint: `${points.length} (X, y) samples` },
+        { id: 'weights', label: 'Initialize Weights (w, b)', hint: `alpha = ${lr.toFixed(2)}` },
+        { id: 'lossmeter', label: 'Arm MSE & R^2 Loss Meter', hint: 'Monitor epoch convergence' }
+      ],
+      renderArt: (st) => {
+        const m = metrics();
+        const live = st.running;
+        const aD = st.armed.has('dataset'), aW = st.armed.has('weights'), aM = st.armed.has('lossmeter');
+        return `
+          <g data-bk-inst-toggle="dataset">
+            ${svg.profilerUnit(46, 56, 215, 'DATASET (X, Y)', `${points.length} pts`, `lr = ${lr.toFixed(2)}`, aD, live)}
+          </g>
+          <g data-bk-inst-toggle="weights">
+            ${svg.profilerUnit(292, 56, 232, 'GRADIENT DESCENT', `Epoch ${epoch}`, `y = ${w.toFixed(2)}x + ${b.toFixed(2)}`, aW, live)}
+          </g>
+          <g data-bk-inst-toggle="lossmeter">
+            ${svg.profilerUnit(554, 56, 218, 'LOSS & FIT EVALUATOR', live ? `R² = ${m.r2.toFixed(3)}` : (aM ? 'METER ARMED' : 'CLICK TO ARM'), `MSE = ${m.mse.toFixed(4)}`, aM, live)}
+          </g>
+        `;
+      },
+      tableTitle: 'Gradient Descent Convergence Observation Table',
+      columns: ['Points', 'Alpha', 'Epochs', 'Slope w', 'Intercept b', 'R^2', 'MSE'],
+      readMeasurement: () => {
+        const m = metrics();
+        return {
+          cells: [points.length, lr.toFixed(2), epoch, w.toFixed(3), b.toFixed(3), m.r2.toFixed(3), m.mse.toFixed(4)],
+          log: { Points: points.length, Alpha: lr.toFixed(2), Epochs: epoch, Slope_w: w.toFixed(3), Intercept_b: b.toFixed(3), R2: m.r2.toFixed(3), MSE: m.mse.toFixed(4) }
+        };
+      },
+      onLog,
+      onStateChange: () => render()
+    });
     const trainBtn = container.querySelector('#mlTrainBtn');
 
     function metrics() {
@@ -148,6 +197,7 @@
       }
       lCtx.fillStyle = pal.muted; lCtx.font = '11px Cascadia Mono, monospace';
       lCtx.fillText('Epochs ->', pad + pw / 2 - 28, lc.H - 10);
+      if (trainer) trainer.updateArt();
     }
 
     function stopTrain() { if (timer) { clearInterval(timer); timer = null; } trainBtn.innerHTML = `${ZCOER.icon('play', 14)} Train`; }
@@ -170,8 +220,7 @@
     container.querySelector('#mlResetBtn').addEventListener('click', resetModel);
     container.querySelector('#mlClearPts').addEventListener('click', () => { points = []; resetModel(); });
     container.querySelector('#mlLogBtn').addEventListener('click', () => {
-      const m = metrics();
-      if (onLog) onLog({ Points: points.length, Alpha: lr.toFixed(2), Epochs: epoch, Slope_w: w.toFixed(3), Intercept_b: b.toFixed(3), R2: m.r2.toFixed(3), MSE: m.mse.toFixed(4) });
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     lossHist = [metrics().mse];

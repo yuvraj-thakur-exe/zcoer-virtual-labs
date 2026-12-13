@@ -182,12 +182,14 @@
             <div class="tel-cell"><div id="dsT3L" class="tel-label">Cost to G</div><div id="dsT3" class="tel-val">INF</div></div>
             <div class="tel-cell"><div id="dsT4L" class="tel-label">Step</div><div id="dsT4" class="tel-val">0</div></div>
           </div>
+          <div id="dsTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head">
               <strong id="dsStageTitle" style="font-size:14px;">Weighted Graph Topology &amp; Shortest-Path Tree</strong>
               <span id="dsStatusBadge" class="badge badge-primary">Ready</span>
             </div>
-            <canvas id="dsCanvas" class="sim-canvas" style="height:330px;"></canvas>
+            <canvas id="dsCanvas" class="sim-canvas" style="height:280px;"></canvas>
           </div>
           <div class="sim-card">
             <div style="font-size:12.5px; color:var(--muted); font-weight:700; margin-bottom:4px;">LIVE TRACE / TRAVERSAL SEQUENCE</div>
@@ -198,6 +200,60 @@
     `;
 
     const canvas = container.querySelector('#dsCanvas');
+    const trainerHost = container.querySelector('#dsTrainerHost');
+    let trainer = null;
+
+    function buildDsTrainer() {
+      const svg = ZCOER.bench.svg;
+      const isGraph = mode === 'graph';
+      trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+        title: isGraph ? 'Graph Topology Validator, Queue/Stack Profiler & Shortest-Path Logger' : 'Binary Search Tree Pointer Inspector & Traversal Sequence Counter',
+        tone: 'software',
+        hasStopwatch: true,
+        viewBox: '0 0 820 198',
+        maxHeight: 205,
+        instructions: [
+          'Click "1. Lock Graph / BST Dataset" to verify vertices, weighted edges, or tree keys.',
+          'Click "2. Arm Traversal Queue / Stack Probe" for step tracing.',
+          'Click "3. Zero Trace Timer & Path Logger", then Verify Instruments -> Start -> Run & Take Reading.'
+        ],
+        instruments: [
+          { id: 'graph', label: isGraph ? 'Lock Weighted Topology' : 'Lock BST Node Keys', hint: isGraph ? `7 vertices | src ${srcNode}` : `${bstValues.length} nodes (root ${bstValues[0] || '-'})` },
+          { id: 'queue', label: isGraph ? `Arm ${graphAlgo.toUpperCase()} Frontier` : 'Arm Inorder Stack Tracer', hint: 'Trace visited order & costs' },
+          { id: 'timer', label: 'Zero Trace Stopwatch', hint: 'Measure algorithm run time' }
+        ],
+        renderArt: (st) => {
+          const live = st.running;
+          const s = steps[Math.min(stepIdx, Math.max(0, steps.length - 1))];
+          const costG = s && s.dist.G !== Infinity ? s.dist.G : 'INF';
+          const aG = st.armed.has('graph'), aQ = st.armed.has('queue'), aT = st.armed.has('timer');
+          return `
+            <g data-bk-inst-toggle="graph">
+              ${svg.profilerUnit(46, 56, 206, isGraph ? `GRAPH SRC = ${srcNode}` : `BST KEYS (${bstValues.length})`, isGraph ? graphAlgo.toUpperCase() : `Root = ${bstValues[0] || '-'}`, isGraph ? '7 Weighted Nodes' : 'Recursive Pointers', aG, live)}
+            </g>
+            <g data-bk-inst-toggle="queue">
+              ${svg.profilerUnit(282, 56, 240, isGraph ? 'COST & FRONTIER PROBE' : 'TRAVERSAL SEQUENCE', live ? (isGraph ? `dist(G) = ${costG}` : `${bstValues.length} Keys Ready`) : (aQ ? 'PROBE ARMED' : 'CLICK TO ARM'), isGraph ? `Visited: ${s ? s.visited.length : 0} / 7` : 'Pre / In / Post Order', aQ, live)}
+            </g>
+            <g data-bk-inst-toggle="timer">
+              ${svg.stopwatch(576, 56, 'TRACE TIMER', `${(st.elapsedSec || 0).toFixed(1)}s`, live && !st.timerHeld, aT)}
+            </g>
+          `;
+        },
+        tableTitle: isGraph ? 'Graph Traversal & Shortest-Path Table' : 'Binary Search Tree Traversal Table',
+        columns: isGraph ? ['Algo', 'Source', 'Visited Order', 'Cost to G'] : ['Nodes', 'Root', 'Inorder Traversal'],
+        readMeasurement: () => {
+          if (isGraph) {
+            const last = steps[steps.length - 1];
+            const distG = last.dist.G === Infinity ? 'INF' : last.dist.G;
+            return { cells: [graphAlgo.toUpperCase(), srcNode, last.visited.join('->'), distG], log: { Mode: graphAlgo.toUpperCase(), Source: srcNode, VisitedOrder: last.visited.join('->'), DistToG: distG } };
+          }
+          const inOrd = []; traverse(buildTree(), 'in', inOrd);
+          return { cells: [bstValues.length, bstValues[0] || '-', inOrd.join(',')], log: { Mode: 'BST', Nodes: bstValues.length, Root: bstValues[0], Inorder: inOrd.join(',') } };
+        },
+        onLog,
+        onStateChange: () => refresh()
+      });
+    }
 
     function stopPlay() {
       if (timer) { clearInterval(timer); timer = null; }
@@ -206,7 +262,7 @@
 
     function drawGraph() {
       const s = steps[Math.min(stepIdx, Math.max(0, steps.length - 1))];
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 330);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 280);
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
@@ -263,7 +319,7 @@
 
     function drawBst() {
       const root = buildTree();
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 330);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 280);
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
@@ -317,6 +373,7 @@
         ? 'Weighted Graph Topology & Shortest-Path Tree'
         : 'Interactive Binary Search Tree & Traversals';
       if (isGraph) drawGraph(); else drawBst();
+      if (trainer) trainer.updateArt();
     }
 
     function recomputeGraph() {
@@ -326,7 +383,7 @@
       refresh();
     }
 
-    container.querySelector('#dsMode').addEventListener('change', (e) => { stopPlay(); mode = e.target.value; refresh(); });
+    container.querySelector('#dsMode').addEventListener('change', (e) => { stopPlay(); mode = e.target.value; buildDsTrainer(); refresh(); });
     container.querySelector('#gAlgo').addEventListener('change', (e) => { graphAlgo = e.target.value; recomputeGraph(); });
     container.querySelector('#gSrc').addEventListener('change', (e) => { srcNode = e.target.value; recomputeGraph(); });
     container.querySelector('#gResetBtn').addEventListener('click', recomputeGraph);
@@ -362,17 +419,11 @@
     });
 
     container.querySelector('#dsLogBtn').addEventListener('click', () => {
-      if (!onLog) return;
-      if (mode === 'graph') {
-        const last = steps[steps.length - 1];
-        onLog({ Mode: graphAlgo.toUpperCase(), Source: srcNode, VisitedOrder: last.visited.join('->'), DistToG: last.dist.G === Infinity ? 'INF' : last.dist.G });
-      } else {
-        const inOrd = []; traverse(buildTree(), 'in', inOrd);
-        onLog({ Mode: 'BST', Nodes: bstValues.length, Root: bstValues[0], Inorder: inOrd.join(',') });
-      }
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     steps = computeGraphSteps(graphAlgo, srcNode);
+    buildDsTrainer();
     refresh();
     return ZCOER.canvas.bindLifecycle(refresh, stopPlay);
   };

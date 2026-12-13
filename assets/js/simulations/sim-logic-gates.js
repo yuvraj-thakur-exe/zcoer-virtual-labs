@@ -166,6 +166,8 @@
             <div class="tel-cell"><div class="tel-label" id="telOut2Label">Logic Probe DMM</div><div id="telOut2" class="tel-val">0.00 V</div></div>
           </div>
 
+          <div id="symTrainerHost"></div>
+
           <div id="icBreadboardCard" class="sim-card" style="display:none;">
             <div class="sim-card-head">
               <strong id="icTitle" style="font-size:14px;">14-Pin TTL Breadboard (Click Terminals to Wire)</strong>
@@ -190,6 +192,8 @@
             <div class="sim-card-head"><strong style="font-size:14px;">Digital Logic Timing Oscilloscope</strong><span class="badge badge-success">State History</span></div>
             <canvas id="gateWaveCanvas" class="sim-canvas" style="height:150px;"></canvas>
           </div>
+
+          <div id="gateReadingHost"></div>
         </div>
       </div>
     `;
@@ -198,7 +202,99 @@
     const toggleB = container.querySelector('#toggleB');
     const toggleC = container.querySelector('#toggleC');
     const waveCanvas = container.querySelector('#gateWaveCanvas');
+    const symTrainerHost = container.querySelector('#symTrainerHost');
+    const gateReadingHost = container.querySelector('#gateReadingHost');
     const wire = (b) => (b ? '#10b981' : 'var(--border-strong)');
+    let symTrainer = null;
+    let icReadingTbl = null;
+
+    function buildGateReadingRow() {
+      if (benchMode === 'ic-trainer') {
+        const chip = IC_CHIPS[icId], g = GATES[chip.gate];
+        const y = g.fn(inA, inB, 0)[0];
+        const log = { IC: chip.code, Gate: g.short, Inputs: g.inputs === 1 ? `A=${inA}` : `A=${inA}, B=${inB}`, Output_V: y ? '5.00 V (1)' : '0.00 V (0)' };
+        return { cells: [chip.code, log.Inputs, String(y), y ? '5.00 V' : '0.00 V'], log };
+      }
+      if (benchMode === 'combinational') {
+        const mid = GATES[combG1].fn(inA, inB, 0)[0], y = GATES[combG2].fn(mid, inB, 0)[0];
+        const log = { Cascade: `${combG1}->${combG2}`, A_B: `${inA},${inB}`, Mid: mid, Output_Y: y };
+        return { cells: [log.Cascade, `A=${inA}, B=${inB}`, `Mid=${mid}, Y=${y}`, y ? '5.00 V' : '0.00 V'], log };
+      }
+      const g = GATES[gateKey], outs = g.fn(inA, inB, inC);
+      const inpStr = g.inputs === 1 ? `A=${inA}` : (g.inputs === 2 ? `A=${inA}, B=${inB}` : `A=${inA}, B=${inB}, Cin=${inC}`);
+      const outStr = g.outLabels.length > 1 ? `S=${outs[0]}, C=${outs[1]}` : String(outs[0]);
+      return { cells: [gateKey, inpStr, outStr, outs[0] ? '5.00 V' : '0.00 V'], log: { Gate: gateKey, Inputs: inpStr, Output: outStr } };
+    }
+
+    function setupDigitalTrainer() {
+      const svg = ZCOER.bench.svg;
+      if (benchMode === 'ic-trainer') {
+        symTrainer = null;
+        symTrainerHost.style.display = 'none';
+        symTrainerHost.innerHTML = '';
+        icReadingTbl = ZCOER.bench.attachReadingTable(gateReadingHost, {
+          title: '74xx Breadboard Measured Truth Table',
+          columns: ['IC / Gate', 'Input Vector', 'Logic Out', 'Probe DMM'],
+          canTake: () => icVerified,
+          onTake: () => {
+            const m = buildGateReadingRow();
+            icReadingTbl.addRow(m.cells, m.log);
+          },
+          onLog
+        });
+        return;
+      }
+
+      icReadingTbl = null;
+      symTrainerHost.style.display = 'block';
+      gateReadingHost.innerHTML = '';
+      symTrainer = ZCOER.bench.createTrainer(symTrainerHost, {
+        title: benchMode === 'combinational' ? `2-Stage Cascade (${combG1} -> ${combG2}) Patch Bench` : `${GATES[gateKey].label} Test & Logic Probe Setup`,
+        viewBox: '0 0 820 198',
+        maxHeight: 205,
+        instructions: [
+          'Patch +5V Supply Pin 1 to Logic Unit VCC Terminal Pin 2.',
+          'Patch Logic Output Pin 3 to Digital Logic Probe DMM (+) Pin 4.',
+          'Patch Common Ground Pin 5 to Logic Probe GND (-) Pin 6, then Check Connections & Start.'
+        ],
+        autoWires: [['1', '2'], ['3', '4'], ['5', '6']],
+        required: [['1', '2'], ['3', '4'], ['5', '6']],
+        pins: [
+          { id: '1', x: 150, y: 66, color: '#dc2626', lx: 150, ly: 52 },
+          { id: '2', x: 268, y: 66, color: '#2563eb', lx: 268, ly: 52 },
+          { id: '3', x: 472, y: 98, color: '#059669', lx: 472, ly: 82 },
+          { id: '4', x: 642, y: 146, color: '#dc2626', lx: 656, ly: 140 },
+          { id: '5', x: 472, y: 156, color: '#0f172a', lx: 472, ly: 174 },
+          { id: '6', x: 610, y: 146, color: '#0f172a', lx: 596, ly: 140 }
+        ],
+        renderArt: (st) => {
+          const live = st.running;
+          const outs = benchMode === 'combinational'
+            ? [GATES[combG2].fn(GATES[combG1].fn(inA, inB, 0)[0], inB, 0)[0]]
+            : GATES[gateKey].fn(inA, inB, inC);
+          const yVal = outs[0];
+          const symLabel = benchMode === 'combinational' ? `${combG1}->${combG2}` : GATES[gateKey].short;
+          return `
+            <rect x="64" y="42" width="86" height="98" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="107" y="68" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">+5V VCC</text>
+            <text x="107" y="96" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">SW A = ${inA}</text>
+            <text x="107" y="116" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">SW B = ${inB}</text>
+            <rect x="268" y="48" width="204" height="108" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <text x="370" y="94" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">${symLabel}</text>
+            <text x="370" y="114" text-anchor="middle" fill="${live ? '#10b981' : '#94a3b8'}" font-size="11" font-weight="700">${live ? `OUT Y = ${yVal}` : 'POWER OFF'}</text>
+            ${svg.dmm(582, 74, 'Logic Probe DMM', live ? (yVal ? '5.00 V (1)' : '0.00 V (0)') : '--- V', 610, 146, 642, 146)}
+          `;
+        },
+        tableTitle: 'Digital Logic Bench Observation Table',
+        columns: ['Gate / Cascade', 'Input Vector', 'Logic Out', 'Probe DMM'],
+        readMeasurement: buildGateReadingRow,
+        onLog
+      });
+      if (gateReadingHost && symTrainerHost.querySelector('[data-bk-table-slot]')) {
+        const tblNode = symTrainerHost.querySelector('[data-bk-table-slot]');
+        gateReadingHost.appendChild(tblNode);
+      }
+    }
 
     function drawTimingWaveform() {
       const { ctx, W, H, isDark } = ZCOER.canvas.setup(waveCanvas, 700, 150);
@@ -538,6 +634,8 @@
       `;
 
       drawTimingWaveform();
+      if (symTrainer) symTrainer.updateArt();
+      if (icReadingTbl) icReadingTbl.refresh();
     }
 
     container.querySelectorAll('[data-dlg-mode]').forEach((btn) => {
@@ -546,6 +644,7 @@
         inA = 0; inB = 0; inC = 0;
         history.length = 0;
         pushWave();
+        setupDigitalTrainer();
         render();
       });
     });
@@ -592,23 +691,11 @@
     container.querySelector('#gateLogBtn').addEventListener('click', () => {
       if (benchMode === 'ic-trainer') {
         if (!icVerified) return;
-        const chip = IC_CHIPS[icId], g = GATES[chip.gate];
-        const y = g.fn(inA, inB, 0)[0];
-        if (onLog) onLog({ IC: chip.code, Gate: g.short, Inputs: g.inputs === 1 ? `A=${inA}` : `A=${inA}, B=${inB}`, Output_V: y ? '5.00 V (1)' : '0.00 V (0)' });
+        const m = buildGateReadingRow();
+        if (icReadingTbl) icReadingTbl.addRow(m.cells, m.log);
         return;
       }
-      if (benchMode === 'combinational') {
-        const mid = GATES[combG1].fn(inA, inB, 0)[0];
-        const y = GATES[combG2].fn(mid, inB, 0)[0];
-        if (onLog) onLog({ Cascade: `${combG1}->${combG2}`, A_B: `${inA},${inB}`, Mid: mid, Output_Y: y });
-        return;
-      }
-      const g = GATES[gateKey], outs = g.fn(inA, inB, inC);
-      if (onLog) onLog({
-        Gate: gateKey,
-        Inputs: g.inputs === 1 ? `A=${inA}` : (g.inputs === 2 ? `A=${inA}, B=${inB}` : `A=${inA}, B=${inB}, Cin=${inC}`),
-        Output: g.outLabels.length > 1 ? `S=${outs[0]}, C=${outs[1]}` : outs[0]
-      });
+      if (symTrainer && !symTrainer.takeReading()) symTrainer.renderAll();
     });
 
     container.querySelector('#gateLogAll').addEventListener('click', () => {
@@ -622,6 +709,7 @@
     });
 
     pushWave();
+    setupDigitalTrainer();
     render();
     return ZCOER.canvas.bindLifecycle(drawTimingWaveform);
   };

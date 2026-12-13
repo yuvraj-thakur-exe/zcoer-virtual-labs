@@ -48,15 +48,71 @@
             <div class="tel-cell"><div id="sgT3L" class="tel-label">Settling Time (2%)</div><div id="sgT3" class="tel-val">0 s</div></div>
             <div class="tel-cell"><div id="sgT4L" class="tel-label">Peak Time (tp)</div><div id="sgT4" class="tel-val">0 s</div></div>
           </div>
+          <div id="sigTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head"><strong id="sigTitle" style="font-size:14px;">Unit Step Response y(t)</strong><span id="sigBadge" class="badge badge-primary">Transfer Function</span></div>
-            <canvas id="sigCanvas" class="sim-canvas" style="height:340px;"></canvas>
+            <canvas id="sigCanvas" class="sim-canvas" style="height:290px;"></canvas>
           </div>
         </div>
       </div>
     `;
 
     const canvas = container.querySelector('#sigCanvas');
+    const trainerHost = container.querySelector('#sigTrainerHost');
+    let trainer = null;
+
+    function buildSigTrainer() {
+      const svg = ZCOER.bench.svg;
+      const isCtrl = mode === 'control';
+      trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+        title: isCtrl ? '2nd-Order Step Generator & Dual-Channel DSO Capture Bench' : `${modType} RF Modulator & Benchtop Spectrum DSO Monitor`,
+        viewBox: '0 0 820 205',
+        maxHeight: 214,
+        instructions: [
+          'Click "1. Arm Function / RF Signal Source" to initialize baseband / step stimulus.',
+          'Click "2. Calibrate DSO Timebase & Scale" on CH1/CH2 channels.',
+          'Click "3. Lock Edge Trigger Level", then Verify Instruments -> Start Capture -> Take Reading.'
+        ],
+        instruments: [
+          { id: 'gen', label: isCtrl ? 'Enable Step u(t) Generator' : `Set ${modType} Carrier Generator`, hint: isCtrl ? `wn=${wn}, zeta=${zeta}` : `fc=${fcHz}Hz, m=${modIndex}` },
+          { id: 'probe', label: 'Calibrate DSO Timebase', hint: 'Set 2 ms/div vertical probe gain' },
+          { id: 'trigger', label: 'Lock DSO Trigger Level', hint: 'Stabilize envelope / overshoot trace' }
+        ],
+        renderArt: (st) => {
+          const live = st.running;
+          const mp = zeta < 1 ? Math.exp((-Math.PI * zeta) / Math.sqrt(1 - zeta * zeta)) * 100 : 0;
+          const aG = st.armed.has('gen'), aP = st.armed.has('probe'), aT = st.armed.has('trigger');
+          return `
+            <g data-bk-inst-toggle="gen" style="cursor:pointer;">
+              <rect x="52" y="56" width="166" height="90" rx="8" fill="${aG ? '#eff6ff' : '#f8fafc'}" stroke="${aG ? '#1d4ed8' : '#94a3b8'}" stroke-width="2"/>
+              <text x="135" y="82" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">${isCtrl ? 'STEP STIMULUS u(t)' : `${modType} SYNTHESIZER`}</text>
+              <text x="135" y="104" text-anchor="middle" fill="#0f172a" font-size="10">${isCtrl ? `wn=${wn} rad/s, zeta=${zeta}` : `Carrier ${fcHz}Hz | m=${modIndex}`}</text>
+              <text x="135" y="128" text-anchor="middle" fill="${aG ? '#15803d' : '#64748b'}" font-size="9" font-weight="700">${aG ? 'SOURCE ARMED' : 'CLICK TO ARM'}</text>
+            </g>
+            <g data-bk-inst-toggle="probe">
+              ${svg.profilerUnit(264, 56, 206, 'DSO CHANNEL & TIMEBASE', aP ? 'CH1/CH2 2ms/div' : 'UNSET', '1x/10x Attenuator Calibrated', aP, live)}
+            </g>
+            <g data-bk-inst-toggle="trigger">
+              ${svg.profilerUnit(516, 56, 246, 'DIGITAL STORAGE OSCILLOSCOPE', live ? (isCtrl ? `%Mp = ${mp.toFixed(1)}%` : `${modType} LOCKED`) : (aT ? 'TRIG ARMED' : 'CLICK TRIGGER'), isCtrl ? `ts = ${(4 / (Math.min(zeta, 1.2) * wn)).toFixed(2)} s` : `Mod Index m = ${modIndex}`, aT, live)}
+            </g>
+          `;
+        },
+        tableTitle: isCtrl ? 'Control Step Response Observation Table' : 'Modulation & Carrier Observation Table',
+        columns: isCtrl ? ['Zeta', 'Omega_n (rad/s)', '%Mp Overshoot', 'Settling ts (s)'] : ['Scheme', 'Mod Index', 'Carrier fc (Hz)', 'Envelope'],
+        readMeasurement: () => {
+          if (isCtrl) {
+            const mp = zeta < 1 ? Math.exp((-Math.PI * zeta) / Math.sqrt(1 - zeta * zeta)) * 100 : 0;
+            const ts = (4 / (Math.min(zeta, 1.2) * wn)).toFixed(2);
+            return { cells: [zeta.toFixed(2), wn.toFixed(1), `${mp.toFixed(1)}%`, `${ts} s`], log: { Mode: '2nd-Order-Step', Zeta: zeta, Wn: wn, Overshoot_Pct: Number(mp.toFixed(1)), Settling_s: Number(ts) } };
+          }
+          const env = modType === 'AM' ? (modIndex > 1 ? 'Overmodulated' : 'Clean AM') : 'Constant Env';
+          return { cells: [modType, modIndex.toFixed(2), fcHz, env], log: { Mode: `Modulation-${modType}`, Index: modIndex, CarrierCycles: fcHz } };
+        },
+        onLog,
+        onStateChange: () => render()
+      });
+    }
 
     function stepValue(t) {
       if (t <= 0) return 0;
@@ -77,7 +133,8 @@
       const isCtrl = mode === 'control';
       container.querySelector('#ctrlGroup').style.display = isCtrl ? 'flex' : 'none';
       container.querySelector('#modGroup').style.display = isCtrl ? 'none' : 'flex';
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 340);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 290);
+      if (trainer) trainer.updateArt();
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
 
@@ -157,22 +214,17 @@
       }
     }
 
-    container.querySelector('#sigMode').addEventListener('change', (e) => { mode = e.target.value; render(); });
+    container.querySelector('#sigMode').addEventListener('change', (e) => { mode = e.target.value; buildSigTrainer(); render(); });
     container.querySelector('#sigZ').addEventListener('input', (e) => { zeta = Number(e.target.value); container.querySelector('#sigZVal').textContent = zeta.toFixed(2); render(); });
     container.querySelector('#sigW').addEventListener('input', (e) => { wn = Number(e.target.value); container.querySelector('#sigWVal').textContent = `${wn.toFixed(1)} rad/s`; render(); });
     container.querySelector('#sigModType').addEventListener('change', (e) => { modType = e.target.value; render(); });
     container.querySelector('#sigM').addEventListener('input', (e) => { modIndex = Number(e.target.value); container.querySelector('#sigMVal').textContent = modIndex.toFixed(2); render(); });
     container.querySelector('#sigFc').addEventListener('input', (e) => { fcHz = Number(e.target.value); container.querySelector('#sigFcVal').textContent = fcHz; render(); });
     container.querySelector('#sigLogBtn').addEventListener('click', () => {
-      if (!onLog) return;
-      if (mode === 'control') {
-        const mp = zeta < 1 ? Math.exp((-Math.PI * zeta) / Math.sqrt(1 - zeta * zeta)) * 100 : 0;
-        onLog({ Mode: '2nd-Order-Step', Zeta: zeta, Wn: wn, Overshoot_Pct: Number(mp.toFixed(1)), Settling_s: Number((4 / (Math.min(zeta, 1.2) * wn)).toFixed(2)) });
-      } else {
-        onLog({ Mode: `Modulation-${modType}`, Index: modIndex, CarrierCycles: fcHz });
-      }
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
+    buildSigTrainer();
     render();
     return ZCOER.canvas.bindLifecycle(render);
   };

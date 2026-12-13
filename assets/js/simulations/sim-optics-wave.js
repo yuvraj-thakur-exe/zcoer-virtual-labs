@@ -57,23 +57,91 @@
             <div class="tel-cell"><div id="optT3L" class="tel-label">Order (D/d)</div><div id="optT3" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="optT4L" class="tel-label">Visible Region</div><div id="optT4" class="tel-val">Green</div></div>
           </div>
+          <div id="optTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head"><strong id="optTitle" style="font-size:14px;">Interference Fringe Strip &amp; Intensity Profile I(y)</strong><span id="optBadge" class="badge badge-primary">Coherent Laser</span></div>
-            <canvas id="optCanvas" class="sim-canvas" style="height:340px;"></canvas>
+            <canvas id="optCanvas" class="sim-canvas" style="height:290px;"></canvas>
           </div>
         </div>
       </div>
     `;
 
     const canvas = container.querySelector('#optCanvas');
+    const trainerHost = container.querySelector('#optTrainerHost');
+    let trainer = null;
+
+    function buildOptTrainer() {
+      const svg = ZCOER.bench.svg;
+      const isSlit = mode === 'slit';
+      trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+        title: isSlit ? "Optical Rail, Double-Slit Slide & Travelling Micrometer Eyepiece" : 'Harmonic Synthesizer & Vernier Frequency Graticule',
+        viewBox: '0 0 820 205',
+        maxHeight: 214,
+        instructions: isSlit ? [
+          'Click "1. Align He-Ne Laser Collimator" on the optical rail.',
+          'Click "2. Mount Double-Slit Slide" at spacing d and set screen distance D.',
+          'Click "3. Zero Travelling Microscope Vernier" on crosswire before measuring fringe width beta.'
+        ] : [
+          'Select Fundamental Oscillator Bank frequency.',
+          'Select Harmonic Order Mask N and calibrate Vernier Scope Graticule.'
+        ],
+        instruments: isSlit ? [
+          { id: 'laser', label: 'Align He-Ne Laser Tube', hint: `${lambdaNm} nm coherent beam` },
+          { id: 'slit', label: 'Mount Double-Slit Stage', hint: `Slit d=${slitSepMm.toFixed(2)} mm` },
+          { id: 'microscope', label: 'Zero Micrometer Eyepiece', hint: '0.01 mm travelling vernier' }
+        ] : [
+          { id: 'laser', label: 'Enable Harmonic Oscillator', hint: `${freqHz}x fundamental` },
+          { id: 'slit', label: 'Lock Fourier Mode Mask', hint: `${waveform} wave (N=${harmonicsN})` },
+          { id: 'microscope', label: 'Calibrate Scope Graticule', hint: 'Zero phase & ring marker' }
+        ],
+        renderArt: (st) => {
+          const live = st.running;
+          const betaMm = ((lambdaNm * 1e-9) * screenM / (slitSepMm * 1e-3)) * 1000;
+          const hex = wavelengthToHex(lambdaNm);
+          const aL = st.armed.has('laser'), aS = st.armed.has('slit'), aM = st.armed.has('microscope');
+          return `
+            <g data-bk-inst-toggle="laser" style="cursor:pointer;">
+              <rect x="48" y="64" width="144" height="58" rx="6" fill="#1e293b" stroke="${aL ? '#3b82f6' : '#64748b'}" stroke-width="2"/>
+              <text x="120" y="88" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800">${isSlit ? 'He-Ne LASER' : 'OSC BANK'}</text>
+              <text x="120" y="108" text-anchor="middle" fill="${aL ? '#93c5fd' : '#94a3b8'}" font-size="9.5">${isSlit ? `${lambdaNm} nm BEAM` : `${freqHz}x BASE`}</text>
+            </g>
+            ${live ? `<line x1="192" y1="93" x2="360" y2="93" stroke="${isSlit ? hex : '#38bdf8'}" stroke-width="3.4"/>` : `<line x1="192" y1="93" x2="360" y2="93" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="2"/>`}
+            <g data-bk-inst-toggle="slit" style="cursor:pointer;">
+              <rect x="348" y="48" width="44" height="90" rx="5" fill="${aS ? '#e2e8f0' : '#f8fafc'}" stroke="${aS ? '#1d4ed8' : '#94a3b8'}" stroke-width="2"/>
+              <text x="370" y="154" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">${isSlit ? `d=${slitSepMm}mm` : waveform.toUpperCase()}</text>
+            </g>
+            <g data-bk-inst-toggle="microscope">
+              ${svg.profilerUnit(468, 52, 270, isSlit ? 'TRAVELLING MICROSCOPE VERNIER' : 'FOURIER HARMONIC ANALYZER', live ? (isSlit ? `beta = ${betaMm.toFixed(2)} mm` : `N = ${harmonicsN} terms`) : (aM ? 'ZEROED 0.00' : 'CLICK TO ZERO'), isSlit ? `Screen D = ${screenM.toFixed(1)} m | Crosswire Ready` : `${waveform.toUpperCase()} Synthesis`, aM, live)}
+            </g>
+          `;
+        },
+        tableTitle: isSlit ? "Double-Slit Fringe Width Observation Table" : 'Fourier Harmonic Synthesis Observation Table',
+        columns: isSlit ? ['Lambda (nm)', 'Slit d (mm)', 'Screen D (m)', 'Fringe Beta (mm)'] : ['Waveform', 'Harmonics N', 'Cycles'],
+        readMeasurement: () => {
+          if (isSlit) {
+            const beta = ((lambdaNm * 1e-9) * screenM / (slitSepMm * 1e-3)) * 1000;
+            return { cells: [lambdaNm, slitSepMm.toFixed(2), screenM.toFixed(1), beta.toFixed(2)], log: { Mode: 'Double-Slit', Wavelength_nm: lambdaNm, SlitSep_mm: slitSepMm, Screen_m: screenM, FringeWidth_mm: Number(beta.toFixed(2)) } };
+          }
+          return { cells: [waveform, harmonicsN, freqHz], log: { Mode: `Fourier-${waveform}`, Harmonics_N: harmonicsN, Cycles: freqHz } };
+        },
+        onLog,
+        onStateChange: () => render()
+      });
+    }
 
     function render() {
       const isSlit = mode === 'slit';
+      const live = trainer ? trainer.isRunning() : false;
       container.querySelector('#slitCtrls').style.display = isSlit ? 'flex' : 'none';
       container.querySelector('#fourCtrls').style.display = isSlit ? 'none' : 'flex';
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 340);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 290);
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+      if (trainer) trainer.updateArt();
+      if (!live) {
+        container.querySelector('#optBadge').textContent = 'Awaiting Start';
+      }
 
       if (isSlit) {
         const betaMm = ((lambdaNm * 1e-9) * screenM / (slitSepMm * 1e-3)) * 1000;
@@ -164,7 +232,7 @@
       }
     }
 
-    container.querySelector('#optMode').addEventListener('change', (e) => { mode = e.target.value; render(); });
+    container.querySelector('#optMode').addEventListener('change', (e) => { mode = e.target.value; buildOptTrainer(); render(); });
     container.querySelector('#optLam').addEventListener('input', (e) => { lambdaNm = Number(e.target.value); container.querySelector('#optLamVal').textContent = `${lambdaNm} nm`; render(); });
     container.querySelector('#optD').addEventListener('input', (e) => { slitSepMm = Number(e.target.value); container.querySelector('#optDVal').textContent = `${slitSepMm.toFixed(2)} mm`; render(); });
     container.querySelector('#optScr').addEventListener('input', (e) => { screenM = Number(e.target.value); container.querySelector('#optScrVal').textContent = `${screenM.toFixed(1)} m`; render(); });
@@ -172,15 +240,10 @@
     container.querySelector('#fourN').addEventListener('input', (e) => { harmonicsN = Number(e.target.value); container.querySelector('#fourNVal').textContent = harmonicsN; render(); });
     container.querySelector('#fourF').addEventListener('input', (e) => { freqHz = Number(e.target.value); container.querySelector('#fourFVal').textContent = freqHz; render(); });
     container.querySelector('#optLogBtn').addEventListener('click', () => {
-      if (!onLog) return;
-      if (mode === 'slit') {
-        const beta = ((lambdaNm * 1e-9) * screenM / (slitSepMm * 1e-3)) * 1000;
-        onLog({ Mode: 'Double-Slit', Wavelength_nm: lambdaNm, SlitSep_mm: slitSepMm, Screen_m: screenM, FringeWidth_mm: Number(beta.toFixed(2)) });
-      } else {
-        onLog({ Mode: `Fourier-${waveform}`, Harmonics_N: harmonicsN, Cycles: freqHz });
-      }
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
+    buildOptTrainer();
     render();
     return ZCOER.canvas.bindLifecycle(render);
   };

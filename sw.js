@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v47';
+const CACHE_NAME = 'zcoer-vlabs-pc-v49';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -56,6 +56,7 @@ const CORE_PRECACHE = [
   '/assets/js/core/theme.js',
   '/assets/js/core/icons.js',
   '/assets/js/core/canvas.js',
+  '/assets/js/core/bench-kit.js',
   '/assets/js/core/auth.js',
   '/assets/js/core/storage.js',
   '/assets/js/core/cloud-sync.js',

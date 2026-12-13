@@ -46,15 +46,63 @@
             <div class="tel-cell"><div class="tel-label">Eigenvalues</div><div id="matEig" class="tel-val">0</div></div>
             <div class="tel-cell"><div class="tel-label">Invertibility</div><div id="matInv" class="tel-val">Invertible</div></div>
           </div>
+          <div id="matTrainerHost"></div>
+
           <div class="sim-card">
             <div class="sim-card-head"><strong style="font-size:14px;">Transformed Unit Space, Basis (i', j') &amp; Eigenvectors</strong><span id="matBadge" class="badge badge-primary">Linear Map</span></div>
-            <canvas id="matCanvas" class="sim-canvas" style="height:350px;"></canvas>
+            <canvas id="matCanvas" class="sim-canvas" style="height:290px;"></canvas>
           </div>
         </div>
       </div>
     `;
 
     const canvas = container.querySelector('#matCanvas');
+    const trainerHost = container.querySelector('#matTrainerHost');
+    const svg = ZCOER.bench.svg;
+
+    let trainer = null;
+    trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
+      title: '2x2 Linear Map Basis Inspector & Eigen-Spectrum Analyzer',
+      tone: 'software',
+      viewBox: '0 0 820 198',
+      maxHeight: 205,
+      instructions: [
+        'Click "1. Lock Standard Unit Basis (e1, e2)" on the Euclidean grid.',
+        'Click "2. Load 2x2 Operator Matrix A" coefficients.',
+        'Click "3. Arm Determinant & Eigen Analyzer", then Verify Instruments -> Start -> Take Reading.'
+      ],
+      instruments: [
+        { id: 'basis', label: 'Lock Unit Basis (e1, e2)', hint: 'î=(1,0), ĵ=(0,1)' },
+        { id: 'matrix', label: 'Load 2x2 Matrix A', hint: `[${a.toFixed(1)}, ${b.toFixed(1)}; ${c.toFixed(1)}, ${d.toFixed(1)}]` },
+        { id: 'eigen', label: 'Arm det(A) & Eigen Probe', hint: 'Compute area scale & spectrum' }
+      ],
+      renderArt: (st) => {
+        const det = a * d - b * c;
+        const live = st.running;
+        const aB = st.armed.has('basis'), aM = st.armed.has('matrix'), aE = st.armed.has('eigen');
+        return `
+          <g data-bk-inst-toggle="basis">
+            ${svg.profilerUnit(46, 56, 200, 'STANDARD BASIS', '(1,0), (0,1)', 'Unit Square Area = 1', aB, live)}
+          </g>
+          <g data-bk-inst-toggle="matrix">
+            ${svg.profilerUnit(282, 56, 244, '2x2 MATRIX OPERATOR A', `[${a.toFixed(1)}, ${b.toFixed(1)}; ${c.toFixed(1)}, ${d.toFixed(1)}]`, `Trace tr(A) = ${(a + d).toFixed(2)}`, aM, live)}
+          </g>
+          <g data-bk-inst-toggle="eigen">
+            ${svg.profilerUnit(558, 56, 214, 'DETERMINANT & EIGEN METER', live ? `det(A) = ${det.toFixed(2)}` : (aE ? 'PROBE ARMED' : 'CLICK TO ARM'), Math.abs(det) < 0.05 ? 'Singular Space' : 'Invertible Rank 2', aE, live)}
+          </g>
+        `;
+      },
+      tableTitle: 'Matrix Transformation & Eigenvalue Observation Table',
+      columns: ['Matrix A', 'det(A)', 'Trace tr(A)', 'Eigenvalues', 'Rank'],
+      readMeasurement: () => {
+        const det = a * d - b * c, tr = a + d, disc = tr * tr - 4 * det;
+        const eig = disc >= 0 ? `${((tr + Math.sqrt(disc)) / 2).toFixed(2)}, ${((tr - Math.sqrt(disc)) / 2).toFixed(2)}` : 'Complex';
+        const rank = Math.abs(det) < 0.05 ? 'Rank<=1' : 'Rank 2';
+        return { cells: [`[${a.toFixed(1)},${b.toFixed(1)};${c.toFixed(1)},${d.toFixed(1)}]`, det.toFixed(2), tr.toFixed(2), eig, rank], log: { Matrix: `[${a},${b}; ${c},${d}]`, Det: Number(det.toFixed(2)), Trace: Number(tr.toFixed(2)), Rank: rank } };
+      },
+      onLog,
+      onStateChange: () => render()
+    });
 
     function drawArrow(ctx, x1, y1, x2, y2, color, width) {
       ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
@@ -85,7 +133,7 @@
       container.querySelector('#matEig').textContent = eigText;
       container.querySelector('#matInv').textContent = Math.abs(det) < 0.05 ? 'Singular (Rank<=1)' : 'Invertible (Rank 2)';
 
-      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 350);
+      const { ctx, W, H, isDark } = ZCOER.canvas.setup(canvas, 700, 290);
       const pal = ZCOER.canvas.palette(isDark);
       ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
 
@@ -115,6 +163,7 @@
       ctx.fillText(`j'(${b.toFixed(1)},${d.toFixed(1)})`, x01 + 6, y01);
       ctx.fillStyle = pal.muted;
       ctx.fillText(`Unit Area Scale = |det(A)| = ${Math.abs(det).toFixed(2)}`, 16, 26);
+      if (trainer) trainer.updateArt();
     }
 
     function syncInputs() {
@@ -134,8 +183,7 @@
     container.querySelector('#mC').addEventListener('input', (e) => { c = Number(e.target.value); syncInputs(); });
     container.querySelector('#mD').addEventListener('input', (e) => { d = Number(e.target.value); syncInputs(); });
     container.querySelector('#matLogBtn').addEventListener('click', () => {
-      const det = a * d - b * c, tr = a + d;
-      if (onLog) onLog({ Matrix: `[${a},${b}; ${c},${d}]`, Det: Number(det.toFixed(2)), Trace: Number(tr.toFixed(2)) });
+      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     render();
