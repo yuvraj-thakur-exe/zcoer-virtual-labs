@@ -12,6 +12,31 @@
   const SNIPPETS = {
     c: [
       {
+        id: 'c-sum-ab',
+        title: 'Add Two Integers (Interactive scanf a & b)',
+        desc: 'Prompts in terminal for two integers a and b via scanf and prints Sum.',
+        stdin: '',
+        code:
+`#include <stdio.h>
+
+int main() {
+    int a, b, sum = 0;
+
+    // Read two numbers from the user
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+
+    // Calculate the addition of a and b
+    // using '+' operator
+    sum = a + b;
+
+    printf("Sum: %d\\n", sum);
+
+    return 0;
+}
+`
+      },
+      {
         id: 'c-hello',
         title: 'Hello World + Interactive Input',
         desc: 'Standard C program with printf and scanf input verification.',
