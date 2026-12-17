@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
   <title>Page Not Found — ZCOER Virtual Labs</title>
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="icon" type="image/png" href="/assets/images/zes-logo.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="/assets/css/app.css" />
@@ -17,17 +18,18 @@
   <header id="site-header"></header>
 
   <main class="section bg-blueprint" style="display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 220px);">
-    <div class="container" style="max-width:640px;">
-      <section class="card" style="padding:36px; text-align:center;">
-        <span class="badge badge-primary" style="margin-bottom:14px;">HTTP 404 &middot; Route Not Found</span>
-        <h1 style="font-size:28px; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px;">Laboratory Module Not Found</h1>
-        <p style="font-size:14.5px; color:var(--muted); margin-bottom:22px;">
+    <div class="container" style="max-width:660px;">
+      <section class="card" style="padding:40px 32px; text-align:center;">
+        <span class="badge badge-crimson" style="margin-bottom:14px;"><span class="dot"></span> HTTP 404 &middot; Route Not Found</span>
+        <h1 style="font-size:30px; font-weight:800; letter-spacing:-0.025em; margin-bottom:10px;">Laboratory Module Not Found</h1>
+        <p style="font-size:15px; color:var(--muted); margin-bottom:24px; max-width:48ch; margin-inline:auto;">
           The requested path does not match an active page. Browse all 306 Virtual Labs or launch an interactive simulation workbench below.
         </p>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <a href="/index.html" class="btn btn-primary btn-sm">Portal Home</a>
           <a href="/labs.html" class="btn btn-secondary btn-sm">Explore 306 Labs</a>
           <a href="/aim.html" class="btn btn-secondary btn-sm">Open Workbench</a>
+          <a href="/compiler.html" class="btn btn-secondary btn-sm">Virtual Compiler</a>
         </div>
       </section>
     </div>
@@ -36,11 +38,11 @@
   <footer id="site-footer"></footer>
 
   <script src="/assets/js/core/icons.js"></script>
+  <script src="/assets/js/core/motion.js"></script>
   <script src="/assets/js/core/auth.js"></script>
   <script src="/assets/js/core/storage.js"></script>
   <script src="/assets/js/data/curriculum.js"></script>
   <script src="/assets/js/data/experiments.js"></script>
-  <script src="/assets/js/data/vlab-catalog.js"></script>
   <script src="/assets/js/core/shell.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {

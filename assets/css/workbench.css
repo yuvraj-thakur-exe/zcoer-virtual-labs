@@ -4,8 +4,11 @@
 
 .ws-band {
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  padding: 14px 0;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 16px 0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 .ws-band .container {
   max-width: 1440px;
@@ -30,11 +33,13 @@
 .ws-sidebar {
   position: sticky;
   top: calc(var(--header-h) + 16px);
-  background: var(--surface);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   padding: 16px;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -73,13 +78,16 @@
 .ws-nav-left { display: inline-flex; align-items: center; gap: 9px; }
 
 .ws-main {
-  background: var(--surface);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 20px;
+  padding: 22px;
   min-height: 640px;
   min-width: 0;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
+  view-transition-name: ws-main-stage;
 }
 
 .ws-prose {
@@ -93,7 +101,8 @@
   margin-bottom: 18px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  background: var(--bg-subtle);
+  background: var(--glass-subtle);
+  box-shadow: inset 0 1px 0 var(--glass-edge);
 }
 .ws-flow-step {
   display: flex;
@@ -160,13 +169,16 @@
 }
 
 .sim-controls {
-  background: var(--bg-subtle);
+  background: var(--glass-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  box-shadow: var(--shadow-xs);
 }
 
 .sim-group { display: flex; flex-direction: column; gap: 6px; }
@@ -200,13 +212,14 @@ input[type="range"] {
 }
 
 .tel-cell {
-  background: var(--bg-subtle);
+  background: var(--glass-subtle);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   padding: 10px 12px;
-  transition: border-color 150ms ease;
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+  transition: border-color 180ms ease, transform 200ms var(--ease-spring);
 }
-.tel-cell:hover { border-color: var(--border-strong); }
+.tel-cell:hover { border-color: var(--primary); transform: translateY(-1px); }
 
 .tel-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
 .tel-val {
@@ -216,10 +229,11 @@ input[type="range"] {
 }
 
 .sim-card {
-  background: var(--surface);
+  background: var(--glass-strong);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: 14px;
+  box-shadow: var(--shadow-xs);
 }
 
 .sim-card-head {
@@ -307,7 +321,8 @@ input[type="range"] {
   margin-bottom: 14px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  background: var(--bg-subtle);
+  background: var(--glass-subtle);
+  backdrop-filter: blur(12px);
 }
 .sim-mode-tabs {
   display: inline-flex;
@@ -372,6 +387,7 @@ input[type="range"] {
 
 @media (max-width: 600px) {
   .ws-main { padding: 14px; }
+  .ws-flow-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .repo-sim-iframe { height: 480px; }
 }
 
@@ -560,8 +576,9 @@ body.fs-page {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--header-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
 }

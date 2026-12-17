@@ -6,7 +6,7 @@
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
-  const CACHE_NAME = 'zcoer-vlabs-pc-v58';
+  const CACHE_NAME = 'zcoer-vlabs-pc-v60';
   const PACK_KEY = 'zcoer_pc_pack_version';
   const IDB_NAME = 'zcoer_vlabs_pc_db';
   const IDB_STORE = 'lab_packs';
@@ -38,7 +38,10 @@
   async function autoPreloadAllLabsToPC() {
     if (global.location.protocol === 'file:') return;
     if ('serviceWorker' in navigator) {
-      try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {}
+      try {
+        const reg = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+        if (reg && reg.update) reg.update().catch(() => {});
+      } catch (e) {}
     }
 
     // Already warmed up on this PC for current version -> skip redundant manifest work

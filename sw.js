@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v58';
+const CACHE_NAME = 'zcoer-vlabs-pc-v60';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -32,6 +32,10 @@ const CORE_PRECACHE = [
   '/offline-mirror/iitb/index.html',
   '/offline-mirror/iitb/beta_labs.html',
   '/offline-mirror/iitb/discipline.html',
+  '/offline-mirror/iitb/excel_to_json.json',
+  '/offline-mirror/iitb/excel_to_json_beta.json',
+  '/offline-mirror/iitb/assets/js/main_ts/discipline.js',
+  '/offline-mirror/iitb/assets/js/main_ts/beta_discipline.js',
   '/lab-descriptor.json',
   '/assets/css/app.css',
   '/assets/css/workbench.css',
@@ -78,6 +82,7 @@ const CORE_PRECACHE = [
   '/assets/vendor/codemirror/comment-fold.min.js',
   '/assets/js/core/theme.js',
   '/assets/js/core/icons.js',
+  '/assets/js/core/motion.js',
   '/assets/js/core/canvas.js',
   '/assets/js/core/bench-kit.js',
   '/assets/js/core/auth.js',
@@ -157,6 +162,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/sw.js') return;
 
   if (url.pathname.startsWith('/api/sim-telemetry')) {
     event.respondWith(
@@ -188,8 +194,37 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const isFreshCore =
+    req.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.startsWith('/assets/css/') ||
+    url.pathname.startsWith('/assets/js/core/') ||
+    url.pathname.startsWith('/assets/js/pages/') ||
+    url.pathname.startsWith('/assets/js/simulations/');
+
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
+      if (isFreshCore) {
+        try {
+          const networkResp = await fetch(req);
+          if (networkResp && networkResp.ok) {
+            const clean = await normalizeResponse(networkResp.clone());
+            cache.put(req, clean);
+            return networkResp.redirected && req.mode === 'navigate'
+              ? normalizeResponse(networkResp)
+              : networkResp;
+          }
+        } catch (err) { /* Fall through cleanly to offline cache below */ }
+        const cached = await cache.match(req, { ignoreSearch: url.pathname.endsWith('.html') || !url.pathname.includes('.') });
+        if (cached) return normalizeResponse(cached);
+        if (req.mode === 'navigate') {
+          const fallback = await cache.match('/');
+          if (fallback) return normalizeResponse(fallback);
+        }
+        return new Response('Offline cache missing for requested document.', { status: 503, statusText: 'Service Unavailable' });
+      }
+
       const cached = await cache.match(req, { ignoreSearch: url.pathname.endsWith('.html') || !url.pathname.includes('.') });
       if (cached) return normalizeResponse(cached);
       try {

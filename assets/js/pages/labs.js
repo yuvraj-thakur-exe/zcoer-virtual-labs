@@ -649,8 +649,9 @@
         btn.classList.add('active');
         activeSource = btn.getAttribute('data-src');
         currentPage = 1;
-        renderFilterPills();
-        render();
+        const doUpdate = () => { renderFilterPills(); render(); };
+        if (ZCOER.transition) ZCOER.transition(doUpdate);
+        else doUpdate();
       });
     });
 
@@ -660,7 +661,8 @@
         if (activeSource === 'vlab') vlabLayout = nextLayout;
         else flatLayout = nextLayout;
         currentPage = 1;
-        render();
+        if (ZCOER.transition) ZCOER.transition(render);
+        else render();
       });
     });
 

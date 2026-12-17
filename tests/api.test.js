@@ -157,6 +157,18 @@ test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and
   assert.equal(staticPackRes.status, 200);
   const staticPack = await staticPackRes.json();
   assert.ok(staticPack.files.includes('/404.html'));
+
+  const gsvRes = await fetch(`${baseUrl}/google6fe900e7443f16a1.html`);
+  assert.equal(gsvRes.status, 200);
+  assert.equal((await gsvRes.text()).trim(), 'google-site-verification: google6fe900e7443f16a1.html');
+
+  const robotsRes = await fetch(`${baseUrl}/robots.txt`);
+  assert.equal(robotsRes.status, 200);
+  assert.ok((await robotsRes.text()).includes('Sitemap: https://zcoer-virtual-labs.web.app/sitemap.xml'));
+
+  const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
+  assert.equal(sitemapRes.status, 200);
+  assert.ok((await sitemapRes.text()).includes('<urlset'));
 });
 
 test('College ZPRN & Password login, session check, roster authorization, and password change', async () => {

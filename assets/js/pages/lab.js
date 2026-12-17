@@ -1725,7 +1725,7 @@
             const resetScope = (isFullscreen && fsDynCtrls && !canShowOfficial) ? fsDynCtrls : mainEl;
             const resetBtn = resetScope.querySelector('#wsResetSimBtn');
             if (resetBtn) resetBtn.addEventListener('click', () => { renderSection(); showToast('Workbench parameters reset'); });
-            const fn = ZCOER.simulations[exp.simModule];
+            const fn = ZCOER.simulations && ZCOER.simulations[exp.simModule];
             if (typeof fn === 'function') {
               simCleanup = fn(mainEl.querySelector('#simMount'), (row) => {
                 const updated = ZCOER.storage.addObservation(exp.id, row);

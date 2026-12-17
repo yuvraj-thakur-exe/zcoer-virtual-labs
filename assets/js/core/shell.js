@@ -159,6 +159,7 @@
     if (themeBtn) themeBtn.addEventListener('click', () => ZCOER.theme.toggle());
 
     ZCOER.theme.init();
+    if (ZCOER.motion) ZCOER.motion.init();
     if (ZCOER.offlinePc) ZCOER.offlinePc.init();
   }
 
@@ -232,4 +233,7 @@
 
   ZCOER.escapeHtml = escapeHtml;
   ZCOER.shell = { init: (activePage) => { renderHeader(activePage); renderFooter(); } };
+  if (global.addEventListener) {
+    // Graceful support when pages don't bundle motion.js
+  }
 })(window);

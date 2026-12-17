@@ -117,8 +117,8 @@
       if (mode === 'kvl-kcl') {
         return {
           title: 'Kirchhoff KCL & KVL Dual-Loop Nodal Wiring Bench',
-          viewBox: '0 0 820 220',
-          maxHeight: 228,
+          viewBox: '0 0 820 242',
+          maxHeight: 248,
           instructions: [
             'Connect Left Source V_s1 output Pin 1 to Left Loop Ammeter Pin 2.',
             'Connect Center Node Voltmeter V_A Pin 3 to Node A Junction Pin 4.',
@@ -128,21 +128,22 @@
           autoWires: [['1', '2'], ['3', '4'], ['5', '6'], ['7', '8']],
           required: [['1', '2'], ['3', '4'], ['5', '6'], ['7', '8']],
           pins: [
-            { id: '1', x: 146, y: 84, color: '#dc2626', lx: 146, ly: 71 },
-            { id: '2', x: 214, y: 84, color: '#2563eb', lx: 214, ly: 71 },
-            { id: '3', x: 320, y: 150, color: '#dc2626', lx: 306, ly: 146 },
-            { id: '4', x: 408, y: 66, color: '#0f172a', lx: 392, ly: 60 },
-            { id: '5', x: 672, y: 84, color: '#dc2626', lx: 672, ly: 71 },
-            { id: '6', x: 604, y: 84, color: '#2563eb', lx: 604, ly: 71 },
-            { id: '7', x: 504, y: 186, color: '#059669', lx: 504, ly: 174 },
-            { id: '8', x: 568, y: 186, color: '#0f172a', lx: 568, ly: 174 }
+            { id: '1', x: 146, y: 84, color: '#dc2626', lx: 146, ly: 70 },
+            { id: '2', x: 214, y: 84, color: '#2563eb', lx: 214, ly: 70 },
+            { id: '3', x: 356, y: 148, color: '#dc2626', lx: 356, ly: 134 },
+            { id: '4', x: 408, y: 66, color: '#0f172a', lx: 394, ly: 58 },
+            { id: '5', x: 672, y: 84, color: '#dc2626', lx: 672, ly: 70 },
+            { id: '6', x: 604, y: 84, color: '#2563eb', lx: 604, ly: 70 },
+            { id: '7', x: 504, y: 186, color: '#059669', lx: 490, ly: 174 },
+            { id: '8', x: 568, y: 186, color: '#0f172a', lx: 576, ly: 174 }
           ],
           renderArt: (st) => {
             const s = solveKclKvl();
             const live = st.running;
             return `
               ${svg.dmm(20, 46, 'Ammeter I1', live ? `${(s.i1 * 1000).toFixed(1)}mA` : '--- mA', 50, 128, 82, 128).replace(/<line[\s\S]*$/m, '')}
-              ${svg.dcSource(134, 134, `Vs1=${vs1}V`)}
+              ${svg.dcSource(134, 134, '')}
+              <text x="155" y="138" fill="#1d4ed8" font-size="10.5" font-weight="700">Vs1=${vs1}V</text>
               <line x1="134" y1="84" x2="146" y2="84" stroke="#111827" stroke-width="2.2"/>
               <line x1="134" y1="84" x2="134" y2="119" stroke="#111827" stroke-width="2.2"/>
               <line x1="134" y1="149" x2="134" y2="186" stroke="#111827" stroke-width="2.2"/>
@@ -150,12 +151,14 @@
               <line x1="214" y1="84" x2="408" y2="84" stroke="#111827" stroke-width="2.2"/>
               ${svg.resistorH(312, 84, `R1=${r1}Ω`, 'Left Arm')}
               <circle cx="408" cy="84" r="5" fill="#1d4ed8"/><text x="422" y="76" fill="#1d4ed8" font-size="11" font-weight="800">Node A</text>
-              ${svg.dmm(338, 124, 'Node VA', live ? `${s.va.toFixed(2)} V` : '--- V', 366, 190, 398, 190).replace(/<line[\s\S]*$/m, '')}
+              ${svg.dmm(238, 120, 'Node VA', live ? `${s.va.toFixed(2)} V` : '--- V', 266, 186, 298, 186).replace(/<line[\s\S]*$/m, '')}
+              <line x1="330" y1="148" x2="356" y2="148" stroke="#dc2626" stroke-width="2"/>
               <line x1="504" y1="84" x2="504" y2="186" stroke="#111827" stroke-width="2.2"/>
               <rect x="472" y="114" width="64" height="24" rx="4" fill="#e6cfa3" stroke="#b49a6a"/><text x="504" y="130" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">R2=${r2}Ω</text>
               ${svg.resistorH(556, 84, `R3=${r3}Ω`, 'Right Arm')}
               <line x1="408" y1="84" x2="604" y2="84" stroke="#111827" stroke-width="2.2"/>
-              ${svg.dcSource(686, 134, `Vs2=${vs2}V`)}
+              ${svg.dcSource(686, 134, '')}
+              <text x="665" y="138" text-anchor="end" fill="#1d4ed8" font-size="10.5" font-weight="700">Vs2=${vs2}V</text>
               <line x1="672" y1="84" x2="686" y2="84" stroke="#111827" stroke-width="2.2"/>
               <line x1="686" y1="84" x2="686" y2="119" stroke="#111827" stroke-width="2.2"/>
               <line x1="686" y1="149" x2="686" y2="186" stroke="#111827" stroke-width="2.2"/>

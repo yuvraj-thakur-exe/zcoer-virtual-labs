@@ -5,35 +5,35 @@
    ========================================================================== */
 
 :root {
-  --vsc-bg: #FFFFFF;
-  --vsc-sidebar: #F3F3F3;
-  --vsc-activity: #ECEEF2;
-  --vsc-tabbar: #ECECEC;
-  --vsc-border: #D4D8E0;
+  --vsc-bg: rgba(255, 255, 255, 0.88);
+  --vsc-sidebar: rgba(243, 246, 252, 0.76);
+  --vsc-activity: rgba(235, 240, 248, 0.82);
+  --vsc-tabbar: rgba(238, 242, 248, 0.82);
+  --vsc-border: rgba(15, 23, 42, 0.14);
   --vsc-ink: #1F2328;
   --vsc-muted: #57606A;
   --vsc-accent: #0066B8;
-  --vsc-status-bg: #0066B8;
+  --vsc-status-bg: linear-gradient(90deg, #0066B8, #1D4ED8);
   --vsc-status-fg: #FFFFFF;
-  --vsc-tree-hover: #E6E9EF;
-  --vsc-tree-active: #DDE5F3;
-  --vsc-menu-bg: #FFFFFF;
+  --vsc-tree-hover: rgba(37, 99, 235, 0.09);
+  --vsc-tree-active: rgba(37, 99, 235, 0.16);
+  --vsc-menu-bg: rgba(255, 255, 255, 0.92);
 }
 
 [data-theme="dark"] {
-  --vsc-bg: #1E1E1E;
-  --vsc-sidebar: #252526;
-  --vsc-activity: #333333;
-  --vsc-tabbar: #2D2D2D;
-  --vsc-border: #383838;
-  --vsc-ink: #CCCCCC;
-  --vsc-muted: #8E95A0;
-  --vsc-accent: #007ACC;
-  --vsc-status-bg: #007ACC;
+  --vsc-bg: rgba(24, 27, 36, 0.88);
+  --vsc-sidebar: rgba(29, 33, 44, 0.78);
+  --vsc-activity: rgba(22, 26, 35, 0.84);
+  --vsc-tabbar: rgba(34, 38, 50, 0.82);
+  --vsc-border: rgba(148, 163, 184, 0.18);
+  --vsc-ink: #E2E8F0;
+  --vsc-muted: #94A3B8;
+  --vsc-accent: #38BDF8;
+  --vsc-status-bg: linear-gradient(90deg, #0B4F8C, #1D4ED8);
   --vsc-status-fg: #FFFFFF;
-  --vsc-tree-hover: #2A2D2E;
-  --vsc-tree-active: #37373D;
-  --vsc-menu-bg: #252526;
+  --vsc-tree-hover: rgba(56, 189, 248, 0.1);
+  --vsc-tree-active: rgba(56, 189, 248, 0.18);
+  --vsc-menu-bg: rgba(22, 26, 38, 0.92);
 }
 
 .cmp-wrap {
@@ -63,15 +63,17 @@
   cursor: pointer;
 }
 
-/* Unified VS Code Window Frame */
+/* Unified Liquid-Glass VS Code Window Frame */
 .cmp-vsc-window {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--vsc-border);
-  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
   overflow: hidden;
   background: var(--vsc-bg);
-  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Titlebar: Traffic Dots + Native Menu Bar + Command Center Search + Run */
@@ -132,11 +134,13 @@
   left: 0;
   z-index: 150;
   min-width: 245px;
-  margin-top: 3px;
+  margin-top: 4px;
   padding: 5px;
-  border-radius: 6px;
-  border: 1px solid var(--vsc-border);
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
   background: var(--vsc-menu-bg);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
   box-shadow: var(--shadow-lg);
 }
 .cmp-menu-item.open .cmp-menu-drop {
@@ -608,10 +612,12 @@
   z-index: 220;
   min-width: 210px;
   padding: 5px;
-  border-radius: 7px;
-  border: 1px solid var(--vsc-border);
-  background: var(--vsc-bg);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--vsc-menu-bg);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  box-shadow: var(--shadow-lg);
 }
 .cmp-ctx-item {
   display: flex;
@@ -1300,7 +1306,7 @@
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 4px 12px;
+  padding: 5px 12px;
   background: var(--vsc-status-bg);
   color: var(--vsc-status-fg);
   font-family: var(--font-mono);
@@ -1350,8 +1356,9 @@
   position: fixed;
   inset: 0;
   z-index: 160;
-  background: rgba(9, 14, 26, 0.55);
-  backdrop-filter: blur(4px);
+  background: rgba(6, 10, 20, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1362,11 +1369,13 @@
   width: min(760px, 100%);
   max-height: 86vh;
   overflow: auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  background: var(--glass-strong);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
   box-shadow: var(--shadow-lg);
-  padding: 20px 22px;
+  padding: 22px 24px;
 }
 .cmp-palette-dialog { width: min(680px, 100%); }
 .cmp-palette-list {

@@ -31,6 +31,131 @@
     const statExps = document.getElementById('statExpsVal');
     if (statExps) statExps.textContent = stats.experimentCount.toLocaleString();
 
+    // Morphing Interactive STEM Preview Deck in Hero
+    const deckTabsHost = document.getElementById('heroDeckTabs');
+    const deckStage = document.getElementById('heroDeckStage');
+    if (deckTabsHost && deckStage) {
+      let activeDeck = 'kcl';
+      let logicA = 1;
+      let logicB = 0;
+      const sortFrames = [
+        [34, 82, 26, 94, 52, 68, 44],
+        [34, 26, 82, 52, 94, 44, 68],
+        [26, 34, 52, 82, 44, 68, 94],
+        [26, 34, 44, 52, 68, 82, 94]
+      ];
+      let sortIdx = 0;
+
+      function renderHeroDeck() {
+        if (activeDeck === 'kcl') {
+          deckStage.innerHTML = `
+            <div class="hero-deck-visual" style="gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:11.5px; color:#93C5FD; font-weight:700;">NODAL BENCH // KCL &amp; KVL ANALYZER</span>
+                <span class="badge" style="background:rgba(16,185,129,0.18); color:#34D399; border-color:rgba(16,185,129,0.35);">Balanced</span>
+              </div>
+              <svg viewBox="0 0 360 110" width="100%" style="max-height:110px;">
+                <rect x="18" y="20" width="324" height="72" rx="10" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" />
+                <circle cx="18" cy="56" r="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+                <text x="18" y="60" text-anchor="middle" fill="#E0F2FE" font-size="11" font-family="monospace" font-weight="700">12V</text>
+                <rect x="92" y="10" width="66" height="20" rx="5" fill="#1E293B" stroke="#60A5FA" stroke-width="1.5"/>
+                <text x="125" y="24" text-anchor="middle" fill="#93C5FD" font-size="10" font-family="monospace">R1 100&#937;</text>
+                <rect x="206" y="10" width="66" height="20" rx="5" fill="#1E293B" stroke="#60A5FA" stroke-width="1.5"/>
+                <text x="239" y="24" text-anchor="middle" fill="#93C5FD" font-size="10" font-family="monospace">R2 200&#937;</text>
+                <circle cx="180" cy="20" r="5" fill="#34D399"/>
+                <line x1="180" y1="20" x2="180" y2="92" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="150" y="46" width="60" height="22" rx="5" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
+                <text x="180" y="61" text-anchor="middle" fill="#A7F3D0" font-size="10" font-family="monospace">Vn 8.0V</text>
+              </svg>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; font-family:var(--font-mono); font-size:11.5px;">
+                <div style="padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06);">Node Vn <strong style="display:block; color:#38BDF8;">8.00 V</strong></div>
+                <div style="padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06);">Loop &#931;V <strong style="display:block; color:#34D399;">0.00 V</strong></div>
+                <div style="padding:7px 9px; border-radius:7px; background:rgba(255,255,255,0.06);">Pin Test <strong style="display:block; color:#FBBF24;">Ready</strong></div>
+              </div>
+            </div>
+            <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+              <span style="font-size:12px; color:#94A3B8;">Interactive pin wiring &amp; multimeter</span>
+              <a href="aim.html?exp=kirchhoff-kcl-kvl" class="btn btn-primary btn-sm">Launch Bench ${ZCOER.icon('arrowRight', 13)}</a>
+            </div>
+          `;
+        } else if (activeDeck === 'sort') {
+          const vals = sortFrames[sortIdx % sortFrames.length];
+          deckStage.innerHTML = `
+            <div class="hero-deck-visual" style="gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:11.5px; color:#93C5FD; font-weight:700;">ALGORITHM TRACE // MERGE &amp; QUICK SORT</span>
+                <button type="button" id="heroSortStepBtn" class="btn btn-secondary btn-sm" style="height:26px; font-size:11px; color:#F8FAFC; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.2);">Step Trace</button>
+              </div>
+              <div class="hero-deck-bars">
+                ${vals.map((v, idx) => `<div class="hero-deck-bar ${sortIdx === 3 || idx < sortIdx ? 'is-accent' : (idx === sortIdx ? 'is-pivot' : '')}" style="height:${v}%;" title="${v}"></div>`).join('')}
+              </div>
+              <div class="mono" style="font-size:11.5px; color:#CBD5E1;">Array: [${vals.join(', ')}] &middot; Complexity: O(n log n)</div>
+            </div>
+            <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+              <span style="font-size:12px; color:#94A3B8;">Pseudocode line trace + 5 algorithms</span>
+              <a href="aim.html?exp=sorting-algo" class="btn btn-primary btn-sm">Launch Bench ${ZCOER.icon('arrowRight', 13)}</a>
+            </div>
+          `;
+          deckStage.querySelector('#heroSortStepBtn')?.addEventListener('click', () => {
+            sortIdx = (sortIdx + 1) % sortFrames.length;
+            renderHeroDeck();
+          });
+        } else if (activeDeck === 'logic') {
+          const outY = (logicA ^ logicB);
+          deckStage.innerHTML = `
+            <div class="hero-deck-visual" style="gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:11.5px; color:#93C5FD; font-weight:700;">DIGITAL IC 7486 // LIVE XOR BENCH</span>
+                <span class="mono" style="font-size:11.5px; color:${outY ? '#34D399' : '#94A3B8'};">Y = A &#8853; B = ${outY}</span>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; border-radius:10px; background:rgba(255,255,255,0.06);">
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <button type="button" id="heroGateA" class="btn btn-sm" style="height:28px; font-family:var(--font-mono); background:${logicA ? '#059669' : '#1E293B'}; color:#fff; border:1px solid rgba(255,255,255,0.2);">Input A = ${logicA}</button>
+                  <button type="button" id="heroGateB" class="btn btn-sm" style="height:28px; font-family:var(--font-mono); background:${logicB ? '#059669' : '#1E293B'}; color:#fff; border:1px solid rgba(255,255,255,0.2);">Input B = ${logicB}</button>
+                </div>
+                <span class="mono" style="font-size:13px; color:#93C5FD;">&#91;7486 XOR&#93; &rarr;</span>
+                <div class="mono" style="padding:10px 14px; border-radius:8px; background:${outY ? 'rgba(16,185,129,0.22)' : 'rgba(148,163,184,0.12)'}; border:1px solid ${outY ? '#34D399' : 'rgba(148,163,184,0.3)'}; font-weight:700; color:${outY ? '#34D399' : '#CBD5E1'};">LED Y = ${outY}</div>
+              </div>
+              <span style="font-size:11.5px; color:#94A3B8;">Click Input A or B above to toggle live signal propagation.</span>
+            </div>
+            <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+              <span style="font-size:12px; color:#94A3B8;">Gates, Adders, MUX &amp; timing waveforms</span>
+              <a href="aim.html?exp=logic-gates" class="btn btn-primary btn-sm">Launch Bench ${ZCOER.icon('arrowRight', 13)}</a>
+            </div>
+          `;
+          deckStage.querySelector('#heroGateA')?.addEventListener('click', () => { logicA = logicA ? 0 : 1; renderHeroDeck(); });
+          deckStage.querySelector('#heroGateB')?.addEventListener('click', () => { logicB = logicB ? 0 : 1; renderHeroDeck(); });
+        } else {
+          deckStage.innerHTML = `
+            <div class="hero-deck-visual" style="gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:11.5px; color:#93C5FD; font-weight:700;">CLOUD + WASM VS CODE COMPILER</span>
+                <span class="badge" style="background:rgba(56,189,248,0.18); color:#7DD3FC; border-color:rgba(56,189,248,0.35);">8 Runtimes</span>
+              </div>
+              <pre class="mono" style="margin:0; padding:11px 12px; border-radius:8px; background:rgba(0,0,0,0.42); border:1px solid rgba(255,255,255,0.08); font-size:11.5px; line-height:1.5; color:#E2E8F0; overflow:hidden;"><span style="color:#4ADE80;">student@zcoer-lab:~$</span> gcc main.c -o out &amp;&amp; ./out
+Enter two integers: <span style="color:#FBBF24;">17 25</span>
+<span style="color:#38BDF8;">Sum: 42</span>  <span style="color:#94A3B8;">[Exit 0 &middot; Redis Cached]</span></pre>
+              <div style="font-size:11.5px; color:#94A3B8;">Supports C, C++, Python 3, Java 21, JS, TS, SQL &amp; multi-file HTML Preview.</div>
+            </div>
+            <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+              <span style="font-size:12px; color:#94A3B8;">Zero install multi-file IDE &amp; Bash</span>
+              <a href="compiler.html" class="btn btn-primary btn-sm">Open Compiler ${ZCOER.icon('arrowRight', 13)}</a>
+            </div>
+          `;
+        }
+      }
+
+      deckTabsHost.querySelectorAll('[data-deck]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          deckTabsHost.querySelectorAll('[data-deck]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeDeck = btn.getAttribute('data-deck') || 'kcl';
+          renderHeroDeck();
+        });
+      });
+      renderHeroDeck();
+    }
+
     // Inline Hero Live Search Bar
     const heroForm = document.getElementById('heroSearchForm');
     const heroInput = document.getElementById('heroSearchInput');
@@ -146,102 +271,115 @@
       }
     }
 
-    // ZCOER Departments Directory Grid (clean 3-col cards with dynamic lab/exp counts & hover arrows)
-    const discGrid = document.getElementById('disciplinesGrid');
-    if (discGrid && ZCOER.departments) {
-      const catById = Object.fromEntries((ZCOER.vlabCatalog || []).map((c) => [c.id, c]));
-      const deptCards = ZCOER.departments.map((d) => {
-        const cat = catById[d.broadId];
-        const countLabel = cat ? `${cat.labCount} Labs · ${cat.expCount} Exps` : 'Interactive Workbench';
-        return `
-          <a href="labs.html?dept=${encodeURIComponent(d.id)}" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+    function renderDepartmentDirectories() {
+      const discGrid = document.getElementById('disciplinesGrid');
+      const curStats = ZCOER.vlabStats || stats;
+      if (discGrid && ZCOER.departments) {
+        const catById = Object.fromEntries((ZCOER.vlabCatalog || []).map((c) => [c.id, c]));
+        const deptCards = ZCOER.departments.map((d) => {
+          const cat = catById[d.broadId];
+          const countLabel = cat ? `${cat.labCount} Labs · ${cat.expCount} Exps` : 'Interactive Workbench';
+          return `
+            <a href="labs.html?dept=${encodeURIComponent(d.id)}" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+                <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                  <span class="disc-icon">${ZCOER.icon(d.icon, 20)}</span>
+                  <div style="min-width:0;">
+                    <h3 style="font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.25;">${esc(d.name)}</h3>
+                    <div style="font-size:12px; font-weight:600; color:var(--primary); margin-top:2px;">${esc(countLabel)}</div>
+                  </div>
+                </div>
+                <span class="dept-card-arrow">${ZCOER.icon('arrowRight', 16)}</span>
+              </div>
+              <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">${esc(d.desc)}</p>
+            </a>
+          `;
+        });
+
+        const phyCat = catById['phy-sci'];
+        const chemCat = catById['chem-sci'];
+        const feLabs = (phyCat ? phyCat.labCount : 0) + (chemCat ? chemCat.labCount : 0);
+        const feExps = (phyCat ? phyCat.expCount : 0) + (chemCat ? chemCat.expCount : 0);
+        const feLabel = feLabs ? `${feLabs} Labs &middot; ${feExps} Exps` : 'Physics &amp; Chemistry Track';
+        const feCard = `
+          <a href="labs.html?disc=phy-sci" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
               <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-                <span class="disc-icon">${ZCOER.icon(d.icon, 20)}</span>
+                <span class="disc-icon">${ZCOER.icon('atom', 20)}</span>
                 <div style="min-width:0;">
-                  <h3 style="font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.25;">${esc(d.name)}</h3>
-                  <div style="font-size:12px; font-weight:600; color:var(--primary); margin-top:2px;">${esc(countLabel)}</div>
+                  <h3 style="font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.25;">Engineering Sciences (FE)</h3>
+                  <div style="font-size:12px; font-weight:600; color:var(--primary); margin-top:2px;">${feLabel}</div>
                 </div>
               </div>
               <span class="dept-card-arrow">${ZCOER.icon('arrowRight', 16)}</span>
             </div>
-            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">${esc(d.desc)}</p>
+            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">First-year foundation labs covering Engineering Physics, Physical Optics, Solid State &amp; Applied Chemistry.</p>
           </a>
         `;
-      });
 
-      const phyCat = catById['phy-sci'];
-      const chemCat = catById['chem-sci'];
-      const feLabs = (phyCat ? phyCat.labCount : 0) + (chemCat ? chemCat.labCount : 0);
-      const feExps = (phyCat ? phyCat.expCount : 0) + (chemCat ? chemCat.expCount : 0);
-      const feCard = `
-        <a href="labs.html?disc=phy-sci" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
-            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-              <span class="disc-icon">${ZCOER.icon('atom', 20)}</span>
-              <div style="min-width:0;">
-                <h3 style="font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.25;">Engineering Sciences (FE)</h3>
-                <div style="font-size:12px; font-weight:600; color:var(--primary); margin-top:2px;">${feLabs} Labs &middot; ${feExps} Exps</div>
+        discGrid.innerHTML = [...deptCards, feCard].join('');
+      }
+
+      // All 11 National Virtual Labs Disciplines Grid + Full Matrix Summary Card
+      const broadGrid = document.getElementById('broadDisciplinesGrid');
+      if (broadGrid && ZCOER.vlabCatalog) {
+        const discCards = ZCOER.vlabCatalog.map((d) => `
+          <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+                <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="disc-icon" aria-label="${esc(d.name)}">
+                  ${ZCOER.icon(d.icon, 20)}
+                </a>
+                <div style="min-width:0;">
+                  <h3 style="font-size:15px; font-weight:700; line-height:1.25;">${esc(d.name)}</h3>
+                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(d.short)} Track</div>
+                </div>
               </div>
+              <span class="badge badge-primary tnum" style="flex-shrink:0;">${d.labCount} &middot; ${d.expCount}</span>
             </div>
-            <span class="dept-card-arrow">${ZCOER.icon('arrowRight', 16)}</span>
-          </div>
-          <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">First-year foundation labs covering Engineering Physics, Physical Optics, Solid State &amp; Applied Chemistry.</p>
-        </a>
-      `;
+            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(d.desc)}</p>
+            <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
+              <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="btn btn-primary btn-sm">Browse ${d.labCount} Labs</a>
+              <a href="aim.html?exp=${encodeURIComponent(d.defaultSim)}" class="btn btn-secondary btn-sm">Open Bench</a>
+            </div>
+          </article>
+        `).join('');
 
-      discGrid.innerHTML = [...deptCards, feCard].join('');
+        const summaryCard = `
+          <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; gap:10px; background:var(--glass-subtle); border-style:dashed;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+                <a href="labs.html" class="disc-icon" aria-label="Complete Directory">
+                  ${ZCOER.icon('layers', 20)}
+                </a>
+                <div style="min-width:0;">
+                  <h3 style="font-size:15px; font-weight:700; line-height:1.25;">Full Consortium Matrix</h3>
+                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">All ${curStats.disciplineCount} Disciplines &middot; National Catalog</div>
+                </div>
+              </div>
+              <span class="badge badge-success tnum" style="flex-shrink:0;">${curStats.labCount} &middot; ${curStats.experimentCount.toLocaleString()}</span>
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">Search across all ${curStats.experimentCount.toLocaleString()} experiments, ${simCount} HiDPI interactive benches &amp; ${repoCount} MoE institute simulators.</p>
+            <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
+              <a href="labs.html" class="btn btn-primary btn-sm">Open Experiments Table</a>
+              <a href="labs.html?source=local-repo" class="btn btn-secondary btn-sm">${repoCount} MoE Repos</a>
+            </div>
+          </article>
+        `;
+
+        broadGrid.innerHTML = discCards + summaryCard;
+      }
     }
 
-    // All 11 National Virtual Labs Disciplines Grid + Full Matrix Summary Card
-    const broadGrid = document.getElementById('broadDisciplinesGrid');
-    if (broadGrid && ZCOER.vlabCatalog) {
-      const discCards = ZCOER.vlabCatalog.map((d) => `
-        <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; gap:10px;">
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
-            <div style="display:flex; align-items:center; gap:11px; min-width:0;">
-              <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="disc-icon" aria-label="${esc(d.name)}">
-                ${ZCOER.icon(d.icon, 20)}
-              </a>
-              <div style="min-width:0;">
-                <h3 style="font-size:15px; font-weight:700; line-height:1.25;">${esc(d.name)}</h3>
-                <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(d.short)} Track</div>
-              </div>
-            </div>
-            <span class="badge badge-primary tnum" style="flex-shrink:0;">${d.labCount} &middot; ${d.expCount}</span>
-          </div>
-          <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">${esc(d.desc)}</p>
-          <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
-            <a href="labs.html?disc=${encodeURIComponent(d.id)}" class="btn btn-primary btn-sm">Browse ${d.labCount} Labs</a>
-            <a href="aim.html?exp=${encodeURIComponent(d.defaultSim)}" class="btn btn-secondary btn-sm">Open Bench</a>
-          </div>
-        </article>
-      `).join('');
-
-      const summaryCard = `
-        <article class="card card-hover" style="padding:16px; display:flex; flex-direction:column; gap:10px; background:var(--bg-subtle); border-style:dashed;">
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
-            <div style="display:flex; align-items:center; gap:11px; min-width:0;">
-              <a href="labs.html" class="disc-icon" aria-label="Complete Directory">
-                ${ZCOER.icon('layers', 20)}
-              </a>
-              <div style="min-width:0;">
-                <h3 style="font-size:15px; font-weight:700; line-height:1.25;">Full Consortium Matrix</h3>
-                <div style="font-size:12px; color:var(--muted); margin-top:2px;">All ${stats.disciplineCount} Disciplines &middot; National Catalog</div>
-              </div>
-            </div>
-            <span class="badge badge-success tnum" style="flex-shrink:0;">${stats.labCount} &middot; ${stats.experimentCount.toLocaleString()}</span>
-          </div>
-          <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">Search across all ${stats.experimentCount.toLocaleString()} experiments, ${simCount} HiDPI interactive benches &amp; ${repoCount} MoE institute simulators.</p>
-          <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
-            <a href="labs.html" class="btn btn-primary btn-sm">Open Experiments Table</a>
-            <a href="labs.html?source=local-repo" class="btn btn-secondary btn-sm">${repoCount} MoE Repos</a>
-          </div>
-        </article>
-      `;
-
-      broadGrid.innerHTML = discCards + summaryCard;
-    }
+    renderDepartmentDirectories();
+    ZCOER.onCatalogReady = function () {
+      const s = ZCOER.vlabStats || stats;
+      if (statExps) statExps.textContent = s.experimentCount.toLocaleString();
+      renderDepartmentDirectories();
+      if (heroInput && heroInput.value.trim() && heroResults) {
+        heroResults.innerHTML = buildHeroMatches(heroInput.value);
+      }
+    };
 
     // Filterable 17 Interactive Simulators Suite
     const featuredGrid = document.getElementById('featuredLabsGrid');
@@ -312,7 +450,8 @@
         document.querySelectorAll('#homeSimFilterPills [data-simgrp]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         activeSimGroup = btn.getAttribute('data-simgrp');
-        renderSimGrid();
+        if (ZCOER.transition) ZCOER.transition(renderSimGrid);
+        else renderSimGrid();
       });
     });
     renderSimGrid();

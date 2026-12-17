@@ -2,671 +2,243 @@
 <html lang="en">
 
 <head>
-   <meta charset="UTF-8" />
-   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>Virtual Labs</title>
-
-   <!-- Primary Meta Tags -->
-   <meta name="title" content="Virtual Labs IIT Bombay">
-
-   <!--====== Favicon Icon ======-->
-   <link rel="shortcut icon" href="assets/images/header_img/vlabs-favicon.jpg" type="image/svg" />
-
-   <!-- font awesome cdn link -->
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
-      crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-   <script src="./assets/js/template_js/axios.min.js"></script>
-
-   <!-- mapbox links -->
-   <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
-   <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
-
-   <!-- ===== All CSS files ===== -->
-   <link rel="stylesheet" href="./assets/css/template_css/bootstrap.min.css">
-   <link rel="stylesheet" href="./assets/css/custom_css/header.css">
-   <link rel="stylesheet" href="./assets/css/custom_css/footer.css">
-   <link rel="stylesheet" href="./assets/css/template_css/styles.css">
-   <link rel="stylesheet" href="./assets/css/custom_css/custom.css">
-
-   <!-- ====== Jquery link ====== -->
-   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <title>Virtual Labs IIT Bombay Mirror — ZCOER Virtual Labs</title>
+  <meta name="description" content="Offline-ready mirror of the IIT Bombay Ministry of Education Virtual Labs Consortium integrated with ZCOER Pune, featuring 9 disciplines and searchable directories." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zcoer-virtual-labs.web.app/offline-mirror/iitb/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IIT Bombay Virtual Labs Mirror — ZCOER Virtual Labs" />
+  <meta property="og:description" content="Browse 9 engineering disciplines and 1,239 IIT Bombay Virtual Labs experiments offline." />
+  <meta property="og:image" content="https://zcoer-virtual-labs.web.app/assets/images/iitb/home-img.jpeg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"IIT Bombay Virtual Labs Offline Mirror — Zeal Virtual Labs (ZCOER)","url":"https://zcoer-virtual-labs.web.app/offline-mirror/iitb/index.html"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="icon" type="image/png" href="../../assets/images/zes-logo.png" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+  <script src="../../assets/js/core/theme.js"></script>
 </head>
 
 <body>
-   <!-- ===== Header Start ===== -->
-   <div class="header">
-   </div>
-   <!-- ===== Header End ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="IIT Bombay Virtual Labs Mirror">
+        <span class="brand-crest-wrap">
+          <img src="assets/images/header_img/IITB_OP-logo.png" alt="IIT Bombay Virtual Labs" class="brand-crest-img" />
+          <img src="assets/images/header_img/vlabs-logo2.png" alt="MoE Virtual Labs" class="brand-crest-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">IITB Virtual Labs Mirror</span>
+          <span class="brand-subtitle">MoE Consortium &bull; Cached Offline on PC</span>
+        </span>
+      </a>
 
-   <!-- ====== Hero Start ====== -->
-   <!-- <section class="ud-hero" id="home">
+      <nav class="nav-links" aria-label="IITB Mirror Navigation">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="#disciplines">Disciplines</a>
+        <a class="nav-link" href="discipline.html">Directory Table</a>
+        <a class="nav-link" href="beta_labs.html">Beta Labs</a>
+        <a class="nav-link" href="../../index.html">ZCOER Portal &rarr;</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../../labs.html" class="btn btn-primary btn-sm iitb-top-cta">ZCOER 2,788 Exps</a>
+        <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-band bg-blueprint-fade">
       <div class="container">
-         <div class="row">
-            <div class="col-lg-12">
-               <div class="ud-hero-content wow fadeInUp" data-wow-delay=".2s">
-                  <h1 class="ud-hero-title">
-                     Welcome to Virtual Labs
-                  </h1>
-                  <div id="home-img" style="border-radius: 5px; border: transparent;">
-                     <img src="./assets/images/home-img.jpeg" alt="img" style="width: 100%; border-radius: 10px;">
-                  </div>
-               </div>
+        <div class="hero-split">
+          <div class="hero-inner">
+            <span class="badge badge-primary"><span class="dot"></span> NMEICT &bull; Ministry of Education Initiative</span>
+            <h1 class="hero-title">IIT Bombay <span>Virtual Labs</span> Archive</h1>
+            <p class="hero-sub">
+              Offline-cached mirror of the Indian Institute of Technology Bombay Virtual Labs portal, featuring all 9 national disciplines, searchable 1,239+ experiment tables, and nodal center resources.
+            </p>
+            <div class="hero-cta">
+              <a href="discipline.html" class="btn btn-primary btn-lg">Open Directory Table (1,239)</a>
+              <a href="beta_labs.html" class="btn btn-secondary btn-lg">Beta Labs (149)</a>
+              <a href="../../index.html" class="btn btn-navy btn-lg">&larr; ZCOER Main Portal</a>
             </div>
-         </div>
+          </div>
+
+          <div class="card" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary);">Consortium Showcase</span>
+              <div class="filter-pills" id="iitbMirrorMediaTabs">
+                <button type="button" class="filter-pill active" data-img="assets/images/main_img/home-img.jpeg">Lab Environment</button>
+                <button type="button" class="filter-pill" data-img="assets/images/main_img/map-screenshot.png">Nodal Centers Map</button>
+              </div>
+            </div>
+            <div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--border);">
+              <img id="iitbHeroImg" src="assets/images/main_img/home-img.jpeg" alt="IIT Bombay Virtual Labs Showcase" style="width:100%; height:235px; object-fit:cover; display:block;" />
+            </div>
+          </div>
+        </div>
       </div>
-   </section> -->
-   <!-- ====== Hero End ====== -->
+    </section>
 
-   <!--====== SLIDER PART START ======-->
-
-   <section id="home" class="slider_area">
-      <div id="carouselThree" class="carousel slide" data-ride="carousel">
-         <!-- <ol class="carousel-indicators">
-      <li data-target="#carouselThree" data-slide-to="0" class="active"></li>
-      <li data-target="#carouselThree" data-slide-to="1"></li>
-      <li data-target="#carouselThree" data-slide-to="2"></li>
-   </ol> -->
-
-         <div class="carousel-inner">
-            <div class="carousel-item active">
-               <div class="container">
-                  <div class="row">
-                     <div class="col-lg-6">
-                        <div class="slider-content">
-                           <h1 class="title">Welcome to Virtual Labs</h1>
-                        </div>
-                     </div>
-                  </div> <!-- row -->
-               </div> <!-- container -->
-               <div class="slider-image-box d-lg-flex align-items-center" style="width: 50%; ">
-                  <div class="slider-image">
-                     <img style="border-radius: 5px;" src="./assets/images/main_img/home-img.jpeg" alt="Hero">
-                  </div> <!-- slider-imgae -->
-               </div> <!-- slider-imgae box -->
-            </div> <!-- carousel-item -->
-
-            <div class="carousel-item ">
-               <div class="container">
-                  <div class="col-lg-2" style="right: 1%;"> <!--remove style from this line when map is added -->
-                     <div class="slider-content">
-                        <h1 class="title">Nodal Centers </h1>
-                     </div> <!-- slider-content -->
-                  </div>
-               </div> <!-- container -->
-
-               <!--remove section start(this section is to be removed when map is added)-->
-               <div class="slider-image-box d-lg-flex align-items-center" style="width: 50%; right: 5vw;">
-                  <div class="slider-image">
-                     <img style="border-radius: 5px;" src="./assets/images/main_img/map-screenshot.png" alt="Map">
-                  </div> <!-- slider-imgae -->
-               </div> <!-- slider-imgae box -->
-               <!--remove section end(this section is to be removed when map is added)-->
-               <!-- <div id="map-container">
-                  <div id="map">
-
-                  </div>
-               </div> -->
-            </div> <!-- carousel-item -->
-         </div>
-
-         <a class="carousel-control-prev" href="#carouselThree" role="button" data-slide="prev">
-            <i class="fa-solid fa-angle-left"></i>
-         </a>
-         <a class="carousel-control-next" href="#carouselThree" role="button" data-slide="next">
-            <i class="fa-solid fa-angle-right"></i>
-         </a>
-      </div>
-   </section>
-
-   <!--====== SLIDER PART ENDS ======-->
-
-   <!-- ====== Features Start ====== -->
-   <section id="features" class="ud-features">
+    <section class="section" style="padding-bottom:24px;" data-reveal>
       <div class="container">
-         <div class="row">
-            <div class="col-lg-12">
-               <div class="ud-section-title">
-                  <h2>Features of MoE VLabs</h2>
-               </div>
-            </div>
-         </div>
-         <div class="row">
-            <div class="col-xl-3 col-lg-3 col-sm-6">
-               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".1s">
-                  <div class="ud-feature-icon">
-                     <i class="fa-solid fa-laptop-file"></i>
-                  </div>
-                  <div class="ud-feature-content">
-                     <p class="ud-feature-desc">
-                        Remote-access to simulation-based Labs in various disciplines of Science and Engineering.
-                     </p>
-                  </div>
-               </div>
-            </div>
-            <div class="col-xl-3 col-lg-3 col-sm-6">
-               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".15s">
-                  <div class="ud-feature-icon">
-                     <i class="fa-solid fa-chalkboard-user"></i>
-                  </div>
-                  <div class="ud-feature-content">
-                     <p class="ud-feature-desc">
-                        Enthuse students to conduct experiments by arousing their curiosity. This would help them in
-                        learning basic and advanced concepts through remote experimentation.
-                     </p>
-                  </div>
-               </div>
-            </div>
-            <div class="col-xl-3 col-lg-3 col-sm-6">
-               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".25s">
-                  <div class="ud-feature-icon">
-                     <i class="fa-solid fa-microscope"></i>
-                  </div>
-                  <div class="ud-feature-content">
-                     <p class="ud-feature-desc">
-                        ~1000 Experiments hosted covering 9 Disciplines of Engineering and Science. Mapped onto AICTE
-                        and UGC curriculum.
-                     </p>
-                  </div>
-               </div>
-            </div>
-            <div class="col-xl-3 col-lg-3 col-sm-6">
-               <div class="ud-single-feature wow fadeInUp" data-wow-delay=".2s">
-                  <div class="ud-feature-icon">
-                     <i class="fa-solid fa-list-check"></i>
-                  </div>
-                  <div class="ud-feature-content">
-                     <p class="ud-feature-desc">
-                        A complete Learning Management System around the Virtual Labs where the students/ teachers can
-                        avail the various tools for learning, including additional web-resources, video-lectures,
-                        animated demonstrations and self-evaluation.
-                     </p>
-                  </div>
-               </div>
-            </div>
-         </div>
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">MoE Ecosystem</div>
+            <h2 class="section-title">Features of MoE Virtual Labs</h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          <article class="feature-card">
+            <div class="feature-icon" data-zicon="laptop"></div>
+            <h3 style="font-size:15px; font-weight:700;">Remote Experimentation</h3>
+            <p style="font-size:13px; color:var(--muted);">Remote-access to simulation-based Labs across all major disciplines of Science and Engineering.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" data-zicon="compass"></div>
+            <h3 style="font-size:15px; font-weight:700;">Curiosity-Driven Learning</h3>
+            <p style="font-size:13px; color:var(--muted);">Enthuse students to investigate fundamental and advanced concepts interactively at any time.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" data-zicon="layers"></div>
+            <h3 style="font-size:15px; font-weight:700;">AICTE &amp; UGC Aligned</h3>
+            <p style="font-size:13px; color:var(--muted);">Structured around national university syllabi spanning 9 core disciplines and partner institutes.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" data-zicon="bookOpen"></div>
+            <h3 style="font-size:15px; font-weight:700;">Complete LMS Toolkit</h3>
+            <p style="font-size:13px; color:var(--muted);">Combines physical theory, guided procedural steps, animated demonstrations, and report tools.</p>
+          </article>
+        </div>
       </div>
-   </section>
-   <!-- ====== Features End ====== -->
+    </section>
 
-   <!--====== DISCIPLINES START ======-->
-   <section id="disciplines" class="disciplines-area ">
+    <section id="disciplines" class="section-band" data-reveal>
       <div class="container">
-         <div class="row justify-content-center">
-            <div class="col-lg-6 col-md-10">
-               <div class="section-title text-center pb-25">
-                  <h2 class="title">Disciplines and Domains</h2>
-               </div> <!-- section title -->
-            </div>
-         </div> <!-- row -->
-         <div class="row justify-content-center">
-            <div class="discipline-card more-content col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-tower-cell fa-4x"></i>
-                  </div>
-                  <a href="./discipline.html?discipline=Electronics_%26_Communications">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Electronics & Communications</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card more-content col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-computer fa-4x"></i>
-                  </div><a href="./discipline.html?discipline=Computer_Science_%26_Engineering">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Computer Science & Engineering</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-regular fa-lightbulb fa-4x"></i>
-                  </div>
-
-                  <a href="./discipline.html?discipline=Electrical_Engineering">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Electrical Engineering</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-gears fa-4x"></i>
-                  </div>
-
-                  <a href="./discipline.html?discipline=Mechanical_Engineering">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Mechanical Engineering</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-flask-vial fa-4x"></i>
-                  </div>
-
-                  <a href="./discipline.html?discipline=Chemical_Engineering">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Chemical Engineering</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card more-content col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-dna fa-4x"></i>
-                  </div>
-
-                  <a href="./discipline.html?discipline=Biotechnology_and_Biomedical_Engineering">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Biotechnology & Biomedical Engineering</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-city fa-4x"></i>
-                  </div>
-
-                  <a href="./discipline.html?discipline=Civil_Engineering">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Civil Engineering</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-atom fa-4x"></i>
-                  </div>
-
-                  <a href="./discipline.html?discipline=Physical_Sciences">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Physical Sciences</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-            <div class="discipline-card col-lg-4 col-md-7 col-sm-9">
-               <div class="disciplines-style mt-30">
-                  <div class="disciplines-icon text-center">
-                     <i class="fa-solid fa-flask fa-4x"></i>
-                  </div>
-
-                  <a href="./discipline.html?discipline=Chemical_Sciences">
-                     <div class="disciplines-header text-center">
-                        <h5 class="sub-title">Chemical Sciences</h5>
-                     </div>
-                  </a>
-               </div> <!-- disciplines style one -->
-            </div>
-         </div> <!-- row -->
-      </div> <!-- container -->
-   </section>
-   <!--====== DISCIPLINES ENDS ======-->
-
-   <!-- ====== About Start ====== -->
-   <div id="about" class="ud-about">
-      <h2 id="about-title">About Us</h2>
-      <div class="container">
-         <div class="ud-about-wrapper wow fadeInUp" data-wow-delay=".2s">
-            <div class="ud-about-content-wrapper">
-               <div class="ud-about-content">
-                  <h2 class="tag">Virtual Labs</h2>
-                  <p>
-                     Virtual Labs will provide to the students the result of an experiment by one of the following
-                     methods (or possibly a combination). Modeling the physical phenomenon by a set of equations and
-                     carrying out simulations to yield the result of the particular experiment.
-                  </p>
-                  <div class="collapse" id="about-virtualLabs">
-                     <p>
-                        This can, at-the-best,
-                        provide an approximate version of the ‘real-world’ experiment. Providing measured data for
-                        virtual
-                        lab experiments corresponding to the data previously obtained by measurements on an actual
-                        system.
-                        Remotely triggering an experiment in an actual lab and providing the student the result of the
-                        experiment through the computer interface. This would entail carrying out the actual lab
-                        experiment
-                        remotely.
-                     </p>
-                  </div>
-                  <a href="javascript:void(0)" id="about-read-more" data-bs-toggle="collapse"
-                     data-bs-target="#about-virtualLabs" aria-expanded="false" aria-controls="about-virtualLabs"
-                     onclick="toggleReadMore(this)">Read
-                     more</a>
-               </div>
-            </div>
-            <div class="ud-about-content-wrapper">
-               <div class="ud-about-content">
-                  <h2 class="tag">Salient Features</h2>
-                  <p>
-                     Virtual Labs will be made more effective and realistic by providing additional inputs to the
-                     students like accompanying audio and video streaming of an actual lab experiment and equipment. For
-                     the ‘touch and feel’ part, the students can possibly visit an actual laboratory for a short
-                     duration.
-                  </p>
-               </div>
-            </div>
-
-
-         </div>
-         <div class="ud-about-wrapper wow fadeInUp" data-wow-delay=".2s">
-            <div class="ud-about-content-wrapper">
-               <div class="ud-about-content">
-                  <h2 class="tag">Objectives</h2>
-                  <p>
-                     To provide remote-access to Labs in various disciplines of Science and Engineering. These Virtual
-                     Labs would cater to students at the undergraduate level, post graduate level as well as to research
-                     scholars.
-                  </p>
-                  <div class="collapse" id="about-objectives">
-                     <p>
-                        To enthuse students to conduct experiments by the arousing their curiosity. This would help them
-                        in
-                        learning basic and advanced concepts through remote experimentation.
-                     </p>
-                     <p>
-                        To provide a complete Learning Management System around the Virtual Labs where the students can
-                        avail the various tools for learning, including additional web-resources, video-lectures,
-                        animated
-                        demonstrations and self evaluation.
-                     </p>
-                     <p>
-                        To share costly equipment and resources, which are otherwise available to limited number of
-                        users
-                        due to constraints on time and geographical distances.
-                     </p>
-                  </div>
-                  <a href="javascript:void(0)" id="about-read-more" data-bs-toggle="collapse"
-                     data-bs-target="#about-objectives" aria-expanded="false" aria-controls="about-objectives"
-                     onclick="toggleReadMore(this)">Read more</a>
-
-
-               </div>
-            </div>
-            <div class="ud-about-content-wrapper">
-               <div class="ud-about-content">
-                  <h2 class="tag">The Philosophy</h2>
-                  <p>
-                     Physical distances and the lack of resources make us unable to perform experiments, especially when
-                     they involve sophisticated instruments. Also, good teachers are always a scarce resource. Web-based
-                     and video-based courses address the issue of teaching to some extent.
-                  </p>
-
-                  <div class="collapse" id="about-philosophy">
-                     <p>
-                        Conducting joint experiments
-                        by two participating institutions and also sharing costly resources has always been a challenge.
-                        With the present day internet and computer technologies the above limitations can no more hamper
-                        students and researchers in enhancing their skills and knowledge. Also, in a country such as
-                        ours,
-                        costly instruments and equipment need to be shared with fellow researchers to the extent
-                        possible.
-                     </p>
-
-                     <p>
-                        Web enabled experiments can be designed for remote operation and viewing so as to enthuse the
-                        curiosity and innovation into students. This would help in learning basic and advanced concepts
-                        through remote experimentation.Today most equipment has a computer interface for control and
-                        data
-                        storage. It is possible to design good experiments around some of this equipment which would
-                        enhance the learning of a student.
-
-                     </p>
-                     <p>
-                        Internet-based experimentation further permits use of resources – knowledge, software, and data
-                        available on the web, apart from encouraging skillful experiments being simultaneously performed
-                        at
-                        points separated in space (and possibly, time).
-                     </p>
-                  </div>
-                  <a href="javascript:void(0)" id="about-read-more" style="margin-top:0px;" data-bs-toggle="collapse"
-                     data-bs-target="#about-philosophy" aria-expanded="false" aria-controls="about-philosophy"
-                     onclick="toggleReadMore(this)">Read
-                     more</a>
-               </div>
-            </div>
-
-         </div>
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">National Catalog</div>
+            <h2 class="section-title">Disciplines and Domains</h2>
+            <p class="section-desc">Select a domain to inspect its searchable experiment table offline.</p>
+          </div>
+          <a href="discipline.html" class="btn btn-primary btn-sm">View All Disciplines</a>
+        </div>
+        <div id="iitbDiscGrid" class="grid-3"></div>
       </div>
-   </div>
-   <!-- ====== About End ====== -->
+    </section>
 
-   <!-- ====== FAQ Start ====== -->
-   <!-- <section id="faq" class="ud-faq">
-      <div class="shape">
+    <section id="about" class="section" data-reveal>
+      <div class="container grid-2" style="align-items:start;">
+        <div class="card about-panel">
+          <div class="section-eyebrow">Philosophy &amp; Objectives</div>
+          <h2 style="font-size:20px; font-weight:700; margin-bottom:12px;">About Virtual Labs</h2>
+          <div id="iitbAboutTabs" class="filter-pills" style="margin-bottom:14px;">
+            <button type="button" class="filter-pill active" data-tab="vlabs">Virtual Labs</button>
+            <button type="button" class="filter-pill" data-tab="features">Salient Features</button>
+            <button type="button" class="filter-pill" data-tab="objectives">Objectives</button>
+            <button type="button" class="filter-pill" data-tab="philosophy">Philosophy</button>
+          </div>
+          <p id="iitbAboutBody" style="font-size:14px; color:var(--ink-2); line-height:1.7;">
+            Virtual Labs provide students with experimental results by modeling physical phenomena via governing equations, simulations, and measured apparatus datasets.
+          </p>
+        </div>
+
+        <div class="card" style="padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div class="section-eyebrow">Consortium Location &amp; Partners</div>
+          <h2 style="font-size:20px; font-weight:700;">Nodal Center Ecosystem</h2>
+          <p style="font-size:13.5px; color:var(--muted);">
+            <strong>Host Institute:</strong> Indian Institute of Technology Bombay, Powai, Mumbai 400076, India.<br />
+            <strong>Local ZCOER Nodal Mirror:</strong> Zeal College of Engineering &amp; Research, Narhe, Pune 411041.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://vlabsdev.in/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">VLabsDev Portal</a>
+            <a href="https://iitb.vlabs.co.in/outreachportal/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">IITB Outreach Portal</a>
+            <a href="../../aim.html" class="btn btn-primary btn-sm">Open ZCOER Workbench</a>
+          </div>
+        </div>
       </div>
-      <div class="container">
-         <div class="row">
-            <div class="col-lg-12">
-               <div class="ud-section-title text-center mx-auto">
-                  <span>FAQ</span>
-                  <h2>Any Questions? Answered</h2>
-                  <p>
-                     There are many variations of passages of Lorem Ipsum available
-                     but the majority have suffered alteration in some form.
-                  </p>
-               </div>
-            </div>
-         </div>
+    </section>
+  </main>
 
-         <div class="row">
-            <div class="col-lg-6">
-               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".1s">
-                  <div class="accordion">
-                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseOne">
-                        <span class="icon flex-shrink-0">
-                           <i class="lni lni-chevron-down"></i>
-                        </span>
-                        <span>How to use UIdeck?</span>
-                     </button>
-                     <div id="collapseOne" class="accordion-collapse collapse">
-                        <div class="ud-faq-body">
-                           Lorem Ipsum is simply dummy text of the printing and
-                           typesetting industry. Lorem Ipsum has been the industry's
-                           standard dummy text ever since the 1500s, when an unknown
-                           printer took a galley of type and scrambled it to make a
-                           type specimen book.
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".15s">
-                  <div class="accordion">
-                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
-                        <span class="icon flex-shrink-0">
-                           <i class="lni lni-chevron-down"></i>
-                        </span>
-                        <span>How to download icons from Lineicons?</span>
-                     </button>
-                     <div id="collapseTwo" class="accordion-collapse collapse">
-                        <div class="ud-faq-body">
-                           Lorem Ipsum is simply dummy text of the printing and
-                           typesetting industry. Lorem Ipsum has been the industry's
-                           standard dummy text ever since the 1500s, when an unknown
-                           printer took a galley of type and scrambled it to make a
-                           type specimen book.
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".2s">
-                  <div class="accordion">
-                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseThree">
-                        <span class="icon flex-shrink-0">
-                           <i class="lni lni-chevron-down"></i>
-                        </span>
-                        <span>Is GrayGrids part of UIdeck?</span>
-                     </button>
-                     <div id="collapseThree" class="accordion-collapse collapse">
-                        <div class="ud-faq-body">
-                           Lorem Ipsum is simply dummy text of the printing and
-                           typesetting industry. Lorem Ipsum has been the industry's
-                           standard dummy text ever since the 1500s, when an unknown
-                           printer took a galley of type and scrambled it to make a
-                           type specimen book.
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="col-lg-6">
-               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".1s">
-                  <div class="accordion">
-                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFour">
-                        <span class="icon flex-shrink-0">
-                           <i class="lni lni-chevron-down"></i>
-                        </span>
-                        <span>Can I use this template for commercial project?</span>
-                     </button>
-                     <div id="collapseFour" class="accordion-collapse collapse">
-                        <div class="ud-faq-body">
-                           Lorem Ipsum is simply dummy text of the printing and
-                           typesetting industry. Lorem Ipsum has been the industry's
-                           standard dummy text ever since the 1500s, when an unknown
-                           printer took a galley of type and scrambled it to make a
-                           type specimen book.
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".15s">
-                  <div class="accordion">
-                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFive">
-                        <span class="icon flex-shrink-0">
-                           <i class="lni lni-chevron-down"></i>
-                        </span>
-                        <span>Do you have plan releasing Play Pro?</span>
-                     </button>
-                     <div id="collapseFive" class="accordion-collapse collapse">
-                        <div class="ud-faq-body">
-                           Lorem Ipsum is simply dummy text of the printing and
-                           typesetting industry. Lorem Ipsum has been the industry's
-                           standard dummy text ever since the 1500s, when an unknown
-                           printer took a galley of type and scrambled it to make a
-                           type specimen book.
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <div class="ud-single-faq wow fadeInUp" data-wow-delay=".2s">
-                  <div class="accordion">
-                     <button class="ud-faq-btn collapsed" data-bs-toggle="collapse" data-bs-target="#collapseSix">
-                        <span class="icon flex-shrink-0">
-                           <i class="lni lni-chevron-down"></i>
-                        </span>
-                        <span>Where and how to host this template?</span>
-                     </button>
-                     <div id="collapseSix" class="accordion-collapse collapse">
-                        <div class="ud-faq-body">
-                           Lorem Ipsum is simply dummy text of the printing and
-                           typesetting industry. Lorem Ipsum has been the industry's
-                           standard dummy text ever since the 1500s, when an unknown
-                           printer took a galley of type and scrambled it to make a
-                           type specimen book.
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>IIT Bombay Virtual Labs Offline Mirror &mdash; Integrated inside ZCOER Virtual Labs</span>
+        <span><a href="../../index.html" style="color:var(--primary); font-weight:600;">Return to ZCOER Portal</a></span>
       </div>
-   </section> -->
-   <!-- ====== FAQ End ====== -->
+    </div>
+  </footer>
 
+  <script src="../../assets/js/core/icons.js"></script>
+  <script src="../../assets/js/core/motion.js"></script>
+  <script>
+    (function () {
+      const ZCOER = window.ZCOER_VL || {};
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (ZCOER.theme) ZCOER.theme.init();
+      if (themeBtn && ZCOER.theme) themeBtn.addEventListener('click', () => ZCOER.theme.toggle());
+      if (ZCOER.motion) ZCOER.motion.init();
 
-   <!-- ====== Contact Start ====== -->
-   <section id="contact" class="ud-contact">
-      <div class="container">
-         <div class="row align-items-center">
-            <div class="col-xl-7 col-lg-7">
-               <div class="ud-contact-content-wrapper">
-                  <div class="ud-contact-title">
-                     <span>CONTACT US</span>
-                     <h2>
-                        To establish a Nodal Centre at your <br />
-                        Institute
-                     </h2>
-                  </div>
-                  <div class="ud-contact-info-wrapper">
-                     <div class="ud-single-info">
-                        <div class="ud-info-icon">
-                           <i class="lni lni-map-marker"></i>
-                        </div>
-                        <div class="ud-info-meta">
-                           <h5>Our Location</h5>
-                           <p>Virtual Labs <br>Indian Institute of Technology Bombay Mumbai 76. India</p>
-                        </div>
-                     </div>
-                     <div class="ud-single-info">
-                        <div class="ud-info-icon">
-                           <i class="lni lni-envelope"></i>
-                        </div>
-                        <!-- <div class="ud-info-meta">
-                           <h5>How Can We Help?</h5>
-                           <p>info@yourdomain.com</p>
-                           <p>contact@yourdomain.com</p>
-                        </div> -->
-                     </div>
-                  </div>
-               </div>
+      document.querySelectorAll('[data-zicon]').forEach((el) => {
+        if (ZCOER.icon) el.innerHTML = ZCOER.icon(el.getAttribute('data-zicon'), 20);
+      });
+
+      const discs = [
+        { name: 'Electronics & Communications', q: 'Electronics_%26_Communications', icon: 'radio' },
+        { name: 'Computer Science & Engineering', q: 'Computer_Science_%26_Engineering', icon: 'code' },
+        { name: 'Electrical Engineering', q: 'Electrical_Engineering', icon: 'zap' },
+        { name: 'Mechanical Engineering', q: 'Mechanical_Engineering', icon: 'cog' },
+        { name: 'Chemical Engineering', q: 'Chemical_Engineering', icon: 'flask' },
+        { name: 'Biotechnology & Biomedical Engineering', q: 'Biotechnology_and_Biomedical_Engineering', icon: 'activity' },
+        { name: 'Civil Engineering', q: 'Civil_Engineering', icon: 'building' },
+        { name: 'Physical Sciences', q: 'Physical_Sciences', icon: 'atom' },
+        { name: 'Chemical Sciences', q: 'Chemical_Sciences', icon: 'flask' }
+      ];
+      const grid = document.getElementById('iitbDiscGrid');
+      if (grid) {
+        grid.innerHTML = discs.map((d) => `
+          <a href="./discipline.html?discipline=${d.q}" class="card card-hover" style="padding:18px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+              <span class="disc-icon">${ZCOER.icon ? ZCOER.icon(d.icon, 20) : ''}</span>
+              <div style="min-width:0;">
+                <h3 style="font-size:15px; font-weight:700; color:var(--ink);">${d.name}</h3>
+                <div style="font-size:12px; color:var(--muted);">Inspect offline experiment table</div>
+              </div>
             </div>
-            <div class="col-xl-5 col-lg-5">
-               <div class="ud-contact-form-wrapper wow fadeInUp" data-wow-delay=".2s">
-                  <h3 class="ud-contact-form-title">Send us a message to establish a Nodal Centre</h3>
-                  <form class="ud-contact-form">
-                     <iframe aria-label='VLabs-IITB-MoE-Landingpage-Form' frameborder="0"
-                        style="height:770px;width:100%;border:none;"
-                        src='https://forms.zohopublic.in/vlabsbootcamp/form/VLabsIITBMoELandingpageForm/formperma/_4Z1ooqTMo8dgp8_PR2UqBDtYcz1Cof38gFskMu2UFw'></iframe>
-                  </form>
-               </div>
-            </div>
-         </div>
-      </div>
-   </section>
-   <!-- ====== Contact End ====== -->
+            <span class="dept-card-arrow">${ZCOER.icon ? ZCOER.icon('arrowRight', 16) : '&rarr;'}</span>
+          </a>
+        `).join('');
+      }
 
-   <!-- ====== Footer Start ====== -->
-   <div class="ud-footer">
+      const heroImg = document.getElementById('iitbHeroImg');
+      document.querySelectorAll('#iitbMirrorMediaTabs [data-img]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#iitbMirrorMediaTabs [data-img]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          if (heroImg) heroImg.src = b.getAttribute('data-img');
+        });
+      });
 
-   </div>
-   <!-- ====== Footer End ====== -->
-
-   <!-- ====== Back To Top Start ====== -->
-   <a href="javascript:void(0)" class="back-to-top">
-      <i class="fa-solid fa-angle-up"></i>
-   </a>
-   <!-- ====== Back To Top End ====== -->
-
-   <!-- ====== All Javascript Files ====== -->
-   <!-- <script src="./assets/js/vendor/jquery-1.12.4.min.js"></script> -->
-   <script src="./assets/js/template_js/bootstrap.min.js"></script>
-   <script src="./assets/js/template_js/bootstrap.bundle.min.js"></script>
-
-   <script src="./assets/js/header_ts/header.js"></script>
-   <script src="./assets/js/footer_ts/footer.js"></script>
-   <!-- <script src="./assets/js/main_ts/map.js"></script> --> <!-- uncomment when map is added-->
-   <script src="./assets/js/template_js/main.js"></script>
-   <script src="./assets/js/main_ts/script.js"></script>
-
-
+      const copy = {
+        vlabs: 'Virtual Labs provide students the result of an experiment by modeling physical phenomena through governing equations, simulations, and measured datasets from real instruments.',
+        features: 'Virtual Labs become highly effective by combining audio/video equipment context, interactive parameter control, self-evaluation exercises, and open browser availability.',
+        objectives: 'Provide remote access to laboratories in Science and Engineering for UG, PG, and research scholars while sharing costly instrumentation without geographical constraints.',
+        philosophy: 'Physical distances and equipment limits should never restrict curiosity. Internet-enabled labs connect equations, software simulations, and empirical instrument measurements everywhere.'
+      };
+      const aboutBody = document.getElementById('iitbAboutBody');
+      document.querySelectorAll('#iitbAboutTabs [data-tab]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#iitbAboutTabs [data-tab]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          if (aboutBody) aboutBody.textContent = copy[b.getAttribute('data-tab')] || copy.vlabs;
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
