@@ -46,9 +46,6 @@
                   <button type="button" data-act="new-dir"><span>New Folder...</span></button>
                   <button type="button" data-act="save"><span>Download File</span><kbd>Ctrl+S</kbd></button>
                   <button type="button" data-act="clear-buf"><span>Clear Buffer</span></button>
-                  <hr />
-                  <button type="button" data-act="ws-export"><span>Export Workspace (.json)</span></button>
-                  <button type="button" data-act="ws-import"><span>Import Workspace (.json)...</span></button>
                 </div>
               </div>
               <div class="cmp-menu-item">
@@ -195,9 +192,9 @@
               <div id="cmpSidebarSnipList" class="cmp-explorer-tree"></div>
             </div>
 
-            <!-- Panel 4: IDE Settings & Experiment Log Export -->
+            <!-- Panel 4: IDE Settings -->
             <div class="cmp-side-panel" data-side-panel="settings">
-              <div class="cmp-explorer-head"><span>IDE SETTINGS &amp; LAB LOG</span></div>
+              <div class="cmp-explorer-head"><span>IDE SETTINGS</span></div>
               <div class="cmp-side-settings">
                 <label class="cmp-set-row">
                   <span>Font Size</span>
@@ -220,10 +217,6 @@
                   <span>Commands</span>
                   <button id="cmpPaletteBtn" type="button" class="cmp-vsc-tbtn">Ctrl+Shift+P</button>
                 </div>
-                <hr style="border:none; border-top:1px solid var(--vsc-border); margin:4px 0;" />
-                <div style="font-size:11px; font-weight:700; color:var(--vsc-muted); text-transform:uppercase;">Save Run to Lab Record</div>
-                <select id="cmpReportExpSelect" class="cmp-vsc-mini-select" style="width:100%;" aria-label="Target experiment for report attachment"></select>
-                <button id="cmpAttachReportBtn" type="button" class="btn btn-success btn-sm" style="width:100%;">Log Run to Experiment</button>
               </div>
             </div>
           </aside>

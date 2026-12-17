@@ -136,7 +136,7 @@
             <a class="mobile-drawer-link ${activePage === 'labs' ? 'active' : ''}" href="${labsHref}">${ZCOER.icon('layers', 16)}<span>All Labs Directory</span></a>
             <a class="mobile-drawer-link ${activePage === 'lab' ? 'active' : ''}" href="${wbHref}">${ZCOER.icon('flask', 16)}<span>Interactive Workbench</span></a>
             <a class="mobile-drawer-link ${activePage === 'compiler' ? 'active' : ''}" href="${cmpHref}">${ZCOER.icon('code', 16)}<span>Virtual Compiler IDE</span></a>
-            <a class="mobile-drawer-link ${activePage === 'zeal' ? 'active' : ''}" href="${isFile ? 'zeal.html?tab=developer' : '/zeal?tab=developer'}">${ZCOER.icon('layers', 16)}<span>Developer Studio &amp; Formulas</span></a>
+            <a class="mobile-drawer-link ${activePage === 'zeal' ? 'active' : ''}" href="${isFile ? 'zeal.html?tab=formulas' : '/zeal?tab=formulas'}">${ZCOER.icon('bookOpen', 16)}<span>Formulas &amp; Reference</span></a>
             <a class="mobile-drawer-link" href="${aboutHref}">${ZCOER.icon('award', 16)}<span>About Consortium</span></a>
           </nav>
           <div style="border-top:1px solid var(--border); padding-top:12px;">
@@ -210,7 +210,7 @@
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
               <li><a href="labs.html?source=native">17 Interactive Simulators</a></li>
               <li><a href="compiler.html">Virtual Code Compiler (C/C++/Py/Java)</a></li>
-              <li><a href="zeal.html?tab=developer">Developer Studio &amp; Formulas</a></li>
+              <li><a href="zeal.html?tab=formulas">Engineering Formulas &amp; Reference</a></li>
               <li><a href="aim.html">Experiment Workbench</a></li>
             </ul>
           </div>

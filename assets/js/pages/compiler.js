@@ -535,8 +535,6 @@ builtins.input = __zcoer_input
     const wrapEl = document.getElementById('cmpWrap');
     const toastEl = document.getElementById('cmpToast');
     const backExpLink = document.getElementById('cmpBackExpLink');
-    const reportExpSel = document.getElementById('cmpReportExpSelect');
-    const attachReportBtn = document.getElementById('cmpAttachReportBtn');
 
     let drafts = loadDrafts();
     const initialLangParam = String(params.get('lang') || '').toLowerCase();
@@ -2695,10 +2693,6 @@ builtins.input = __zcoer_input
       backExpLink.href = `simulation.html?exp=${encodeURIComponent(fromExp)}`;
       backExpLink.style.display = 'inline-flex';
     }
-    if (reportExpSel && ZCOER.experiments) {
-      const exps = Object.values(ZCOER.experiments);
-      reportExpSel.innerHTML = exps.map((e) => `<option value="${esc(e.id)}" ${e.id === fromExp ? 'selected' : ''}>${esc(e.title)}</option>`).join('');
-    }
 
     runBtn.innerHTML = `${ZCOER.icon('play', 13)} Run Code`;
     clearCodeBtn.textContent = 'Clear';
@@ -3062,7 +3056,7 @@ builtins.input = __zcoer_input
         { kind: 'Command', title: 'Open AI Study / Debug Prompt', hint: 'AI Tool', run: () => openAiModal(currentProblems.length ? 'debug' : 'explain') },
         { kind: 'Command', title: 'Export Workspace Backup (.json)', hint: 'Backup', run: () => exportWorkspaceJson() },
         { kind: 'Command', title: 'Switch Light / Dark IDE Theme', hint: 'Theme', run: () => document.getElementById('themeToggleBtn')?.click() },
-        { kind: 'Command', title: 'Open Developer Studio & Formula Reference', hint: '/developer', run: () => { global.location.href = 'zeal.html?tab=developer'; } }
+        { kind: 'Command', title: 'Open Engineering Formulas & Reference', hint: 'Reference', run: () => { global.location.href = 'zeal.html?tab=developer'; } }
       ];
       const snippetItems = (paletteFilterMode === 'snippet' || isCommandQuery)
         ? langSnippets.map((sn) => ({
@@ -3409,24 +3403,6 @@ builtins.input = __zcoer_input
       wideBtn.textContent = isWide ? 'Standard' : 'Wide View';
       if (cm) setTimeout(() => cm.refresh(), 50);
     });
-
-    if (attachReportBtn) {
-      attachReportBtn.addEventListener('click', () => {
-        const expId = reportExpSel ? reportExpSel.value : '';
-        if (!expId || !ZCOER.storage) return;
-        const meta = getLangMeta(activeLang);
-        const summaryOut = (lastOutputText || '').replace(/\s+/g, ' ').trim().slice(0, 140) || 'Executed cleanly';
-        const row = {
-          Language: meta.label,
-          Lines: getEditorCode().split('\n').length,
-          Output: summaryOut,
-          ExitCode: telExit.textContent || '0'
-        };
-        const updated = ZCOER.storage.addObservation(expId, row);
-        if (ZCOER.cloud) ZCOER.cloud.syncObservation(expId, row, ZCOER.storage.getState().profile);
-        showToast(`Logged compiler run to experiment (#${updated.length} rows)`);
-      });
-    }
 
     // Initialize CodeMirror 5 syntax highlighting, foldGutter, bracket matching & VS Code keybindings
     if (typeof global.CodeMirror === 'function') {
