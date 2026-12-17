@@ -13,6 +13,9 @@
   <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/vendor/codemirror/codemirror.min.css" />
+  <link rel="stylesheet" href="assets/vendor/codemirror/material-darker.min.css" />
+  <link rel="stylesheet" href="assets/vendor/codemirror/show-hint.min.css" />
   <link rel="stylesheet" href="assets/css/app.css" />
   <link rel="stylesheet" href="assets/css/workbench.css" />
   <link rel="stylesheet" href="assets/css/compiler.css" />
@@ -61,6 +64,9 @@
           </select>
           <button id="cmpFindBtn" type="button" class="btn btn-secondary btn-sm" title="Find in editor (Ctrl+F)">Find</button>
           <button id="cmpFormatBtn" type="button" class="btn btn-secondary btn-sm" title="Format Document (Alt+Shift+F)">Format</button>
+          <button id="cmpTemplatesBtn" type="button" class="btn btn-secondary btn-sm" title="Load optional engineering snippets or lab starters">Snippets</button>
+          <button id="cmpAiHelperBtn" type="button" class="btn btn-secondary btn-sm" title="Build AI debug/explain prompt for errors or code">AI Helper</button>
+          <button id="cmpPaletteBtn" type="button" class="btn btn-secondary btn-sm" title="Command Palette (Ctrl+Shift+P / F1)">Commands</button>
           <button id="cmpShortcutsBtn" type="button" class="btn btn-secondary btn-sm">Shortcuts</button>
           <button id="cmpClearCodeBtn" type="button" class="btn btn-secondary btn-sm">Clear Editor</button>
           <button id="cmpDownloadBtn" type="button" class="btn btn-secondary btn-sm">Download</button>
@@ -99,13 +105,26 @@
             <button id="cmpFindNextBtn" type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;">Next</button>
             <button id="cmpFindCloseBtn" type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;">Close</button>
           </div>
-          <div class="cmp-editor-wrap">
+          <div class="cmp-editor-wrap" id="cmpEditorWrap">
             <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
             <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Write your program here and click Run Code (Ctrl+Enter)..." aria-label="Source code editor"></textarea>
           </div>
+          <div id="cmpMobileKeys" class="cmp-mobile-keys" aria-label="Quick Mobile Coding Keys">
+            <button type="button" class="cmp-mkey" data-mkey="  ">Tab</button>
+            <button type="button" class="cmp-mkey" data-mkey="{}" data-back="1">{ }</button>
+            <button type="button" class="cmp-mkey" data-mkey="()" data-back="1">( )</button>
+            <button type="button" class="cmp-mkey" data-mkey=";" data-back="0">;</button>
+            <button type="button" class="cmp-mkey" data-mkey='""' data-back="1">" "</button>
+            <button type="button" class="cmp-mkey" data-mkey="#">#</button>
+            <button type="button" class="cmp-mkey" data-mkey="=">=</button>
+            <button type="button" class="cmp-mkey" data-mkey="<>" data-back="1">&lt; &gt;</button>
+            <button type="button" class="cmp-mkey" data-mkey="// ">//</button>
+            <button type="button" class="cmp-mkey cmp-mkey-accent" data-maction="hint">Auto</button>
+            <button type="button" class="cmp-mkey cmp-mkey-run" data-maction="run">Run</button>
+          </div>
           <div id="cmpEditorStatus" class="cmp-editor-footer">
             <span id="cmpCursorPos">Ln 1, Col 1</span>
-            <span>Spaces: 2 | UTF-8 | <kbd class="cmp-kbd">Ctrl+F</kbd> Find | <kbd class="cmp-kbd">Ctrl+B</kbd> Explorer | <kbd class="cmp-kbd">Ctrl+`</kbd> Terminal</span>
+            <span>Spaces: 2 | UTF-8 | <kbd class="cmp-kbd">Ctrl+Shift+P</kbd> Commands | <kbd class="cmp-kbd">Ctrl+Space</kbd> Suggest | <kbd class="cmp-kbd">Ctrl+F</kbd> Find | <kbd class="cmp-kbd">Ctrl+`</kbd> Terminal</span>
           </div>
         </section>
 
@@ -203,6 +222,8 @@
           <button id="cmpShortcutsCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
         </div>
         <div class="cmp-shortcuts-grid">
+          <div class="cmp-shortcut-row"><span>Command Palette</span><span><kbd class="cmp-kbd">Ctrl+Shift+P</kbd> / <kbd class="cmp-kbd">F1</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Autocomplete Hints</span><kbd class="cmp-kbd">Ctrl + Space</kbd></div>
           <div class="cmp-shortcut-row"><span>Run Active Program</span><span><kbd class="cmp-kbd">Ctrl+Enter</kbd> / <kbd class="cmp-kbd">F5</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Toggle / Leave Terminal</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Toggle File Explorer</span><kbd class="cmp-kbd">Ctrl + B</kbd></div>
@@ -218,6 +239,44 @@
         </div>
       </div>
     </div>
+
+    <!-- Command Palette & Snippets Modal -->
+    <div id="cmpPaletteModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpPaletteTitle">
+      <div class="cmp-shortcuts-dialog cmp-palette-dialog">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <h2 id="cmpPaletteTitle" style="font-size:16px; font-weight:700;">Command Palette &amp; Engineering Snippets</h2>
+          <button id="cmpPaletteCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <input id="cmpPaletteSearch" type="text" class="input" placeholder="Search commands, language snippets, or tools..." autocomplete="off" aria-label="Search Command Palette and Snippets" />
+        <div id="cmpPaletteList" class="cmp-palette-list"></div>
+      </div>
+    </div>
+
+    <!-- AI Debug & Study Helper Modal -->
+    <div id="cmpAiModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpAiTitle">
+      <div class="cmp-shortcuts-dialog">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <h2 id="cmpAiTitle" style="font-size:17px; font-weight:700;">AI Debug &amp; Study Prompt Builder</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Packages your active code, language, stdin, and diagnostics cleanly for ChatGPT, Gemini, or Claude.</p>
+          </div>
+          <button id="cmpAiCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 8px;">
+          <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="debug">Debug Error</button>
+          <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="explain">Explain Code &amp; Viva</button>
+          <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="optimize">Optimize &amp; Complexity</button>
+        </div>
+        <textarea id="cmpAiPromptBox" class="cmp-ai-box" readonly aria-label="Generated AI prompt"></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-top:10px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="cmpOpenChatGptBtn" href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open ChatGPT &nearr;</a>
+            <a id="cmpOpenGeminiBtn" href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Gemini &nearr;</a>
+          </div>
+          <button id="cmpAiCopyBtn" type="button" class="btn btn-primary btn-sm">Copy Prompt</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer id="site-footer"></footer>
@@ -227,9 +286,24 @@
   <script src="assets/js/core/storage.js"></script>
   <script src="assets/js/core/cloud-sync.js"></script>
   <script src="assets/js/core/offline-pc.js"></script>
+  <script src="assets/vendor/codemirror/codemirror.min.js"></script>
+  <script src="assets/vendor/codemirror/clike.min.js"></script>
+  <script src="assets/vendor/codemirror/python.min.js"></script>
+  <script src="assets/vendor/codemirror/javascript.min.js"></script>
+  <script src="assets/vendor/codemirror/sql.min.js"></script>
+  <script src="assets/vendor/codemirror/xml.min.js"></script>
+  <script src="assets/vendor/codemirror/css.min.js"></script>
+  <script src="assets/vendor/codemirror/htmlmixed.min.js"></script>
+  <script src="assets/vendor/codemirror/active-line.min.js"></script>
+  <script src="assets/vendor/codemirror/matchbrackets.min.js"></script>
+  <script src="assets/vendor/codemirror/closebrackets.min.js"></script>
+  <script src="assets/vendor/codemirror/comment.min.js"></script>
+  <script src="assets/vendor/codemirror/show-hint.min.js"></script>
+  <script src="assets/vendor/codemirror/searchcursor.min.js"></script>
   <script src="assets/js/data/curriculum.js"></script>
   <script src="assets/js/data/experiments.js"></script>
   <script src="assets/js/data/vlab-catalog.js"></script>
+  <script src="assets/js/data/snippets.js"></script>
   <script src="assets/js/core/shell.js"></script>
   <script src="assets/js/pages/compiler.js"></script>
 </body>

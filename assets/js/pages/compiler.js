@@ -431,8 +431,21 @@ builtins.input = __zcoer_input
     const langSel = document.getElementById('cmpLangSelect');
     const pyRuntimeBtn = document.getElementById('cmpPyRuntimeBtn');
     const fontSel = document.getElementById('cmpFontSelect');
+    const editorWrapEl = document.getElementById('cmpEditorWrap');
     const codeEl = document.getElementById('cmpCode');
     const gutterEl = document.getElementById('cmpGutter');
+    const templatesBtn = document.getElementById('cmpTemplatesBtn');
+    const aiHelperBtn = document.getElementById('cmpAiHelperBtn');
+    const paletteBtn = document.getElementById('cmpPaletteBtn');
+    const paletteModal = document.getElementById('cmpPaletteModal');
+    const paletteCloseBtn = document.getElementById('cmpPaletteCloseBtn');
+    const paletteSearch = document.getElementById('cmpPaletteSearch');
+    const paletteList = document.getElementById('cmpPaletteList');
+    const aiModal = document.getElementById('cmpAiModal');
+    const aiCloseBtn = document.getElementById('cmpAiCloseBtn');
+    const aiPromptBox = document.getElementById('cmpAiPromptBox');
+    const aiCopyBtn = document.getElementById('cmpAiCopyBtn');
+    const mobileKeysEl = document.getElementById('cmpMobileKeys');
     const stdinEl = document.getElementById('cmpStdin');
     const stdinCard = document.getElementById('cmpStdinCard');
     const shellEl = document.getElementById('cmpShell');
@@ -510,6 +523,73 @@ builtins.input = __zcoer_input
       toastEl._t = setTimeout(() => { toastEl.style.display = 'none'; }, 2600);
     };
 
+    const CM_MODES = {
+      c: 'text/x-csrc',
+      cpp: 'text/x-c++src',
+      python: 'python',
+      java: 'text/x-java',
+      javascript: 'javascript',
+      typescript: 'text/typescript',
+      sql: 'text/x-sql',
+      web: 'htmlmixed'
+    };
+
+    let cm = null;
+    let isSyncingCm = false;
+
+    const getEditorCode = () => (cm ? cm.getValue() : codeEl.value);
+
+    const setEditorCode = (text) => {
+      const next = String(text ?? '');
+      codeEl.value = next;
+      if (cm && cm.getValue() !== next) {
+        isSyncingCm = true;
+        cm.setValue(next);
+        isSyncingCm = false;
+      }
+      syncGutter();
+    };
+
+    const focusEditor = () => {
+      if (cm) cm.focus();
+      else codeEl.focus();
+    };
+
+    const jumpEditorToLine = (lineNum, matchStartIdx = null, matchLen = 0) => {
+      const ln = Math.max(1, Number(lineNum) || 1);
+      if (cm) {
+        cm.focus();
+        if (matchStartIdx !== null && matchStartIdx >= 0) {
+          const doc = cm.getDoc();
+          const from = doc.posFromIndex(matchStartIdx);
+          const to = doc.posFromIndex(matchStartIdx + matchLen);
+          doc.setSelection(from, to);
+          cm.scrollIntoView({ from, to }, 80);
+        } else {
+          const textLine = cm.getLine(ln - 1) || '';
+          cm.setSelection({ line: ln - 1, ch: 0 }, { line: ln - 1, ch: textLine.length });
+          cm.scrollIntoView({ line: ln - 1, ch: 0 }, 80);
+        }
+        updateCursorPos();
+        return;
+      }
+      const lines = codeEl.value.split('\n');
+      let offset = 0;
+      for (let k = 0; k < Math.min(ln - 1, lines.length); k++) offset += lines[k].length + 1;
+      const startIdx = matchStartIdx !== null ? matchStartIdx : offset;
+      const endIdx = matchStartIdx !== null ? startIdx + matchLen : offset + (lines[ln - 1] || '').length;
+      codeEl.focus();
+      codeEl.setSelectionRange(startIdx, endIdx);
+      codeEl.scrollTop = Math.max(0, (ln - 5) * 21);
+      updateCursorPos();
+    };
+
+    const syncCodeMirrorTheme = () => {
+      if (!cm) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      cm.setOption('theme', isDark ? 'material-darker' : 'default');
+    };
+
     const getLangMeta = (id) => LANGUAGES.find((l) => l.id === id) || LANGUAGES[0];
 
     const getActiveFileName = () => {
@@ -537,6 +617,14 @@ builtins.input = __zcoer_input
 
     const updateCursorPos = () => {
       if (!cursorPosEl) return;
+      if (cm) {
+        const cur = cm.getCursor();
+        const sel = cm.getSelection() || '';
+        cursorPosEl.textContent = sel.length
+          ? `Ln ${cur.line + 1}, Col ${cur.ch + 1} (${sel.length} selected)`
+          : `Ln ${cur.line + 1}, Col ${cur.ch + 1}`;
+        return;
+      }
       const pos = codeEl.selectionStart || 0;
       const before = codeEl.value.slice(0, pos);
       const lines = before.split('\n');
@@ -547,6 +635,10 @@ builtins.input = __zcoer_input
     };
 
     const syncGutter = () => {
+      if (cm) {
+        updateCursorPos();
+        return;
+      }
       const lines = Math.max(1, codeEl.value.split('\n').length);
       const arr = [];
       for (let i = 1; i <= lines; i++) arr.push(i);
@@ -556,11 +648,13 @@ builtins.input = __zcoer_input
     };
 
     const persistCurrentDraft = () => {
+      const val = getEditorCode();
+      codeEl.value = val;
       if (activeVfsPath) {
-        vfs.files[activeVfsPath] = codeEl.value;
+        vfs.files[activeVfsPath] = val;
         saveVfs();
       } else {
-        drafts[activeLang] = { code: codeEl.value, stdin: stdinEl.value };
+        drafts[activeLang] = { code: val, stdin: stdinEl.value };
         saveDrafts(drafts);
       }
     };
@@ -682,14 +776,19 @@ builtins.input = __zcoer_input
 
     const loadActiveContent = () => {
       const meta = getLangMeta(activeLang);
+      let nextVal = '';
       if (activeVfsPath) {
-        codeEl.value = typeof vfs.files[activeVfsPath] === 'string' ? vfs.files[activeVfsPath] : '';
+        nextVal = typeof vfs.files[activeVfsPath] === 'string' ? vfs.files[activeVfsPath] : '';
       } else {
         const saved = drafts[activeLang];
-        codeEl.value = (saved && typeof saved.code === 'string') ? saved.code : '';
+        nextVal = (saved && typeof saved.code === 'string') ? saved.code : '';
         stdinEl.value = (saved && typeof saved.stdin === 'string') ? saved.stdin : '';
       }
       codeEl.placeholder = meta.placeholder || 'Write your code here...';
+      if (cm) {
+        cm.setOption('mode', CM_MODES[activeLang] || 'text/x-csrc');
+      }
+      setEditorCode(nextVal);
       renderOpenTabs();
 
       runtimeBadge.textContent = meta.offline ? 'Offline Ready' : meta.runtimeLabel;
@@ -723,7 +822,7 @@ builtins.input = __zcoer_input
         loadActiveContent();
       }
       renderExplorerTree();
-      codeEl.focus();
+      focusEditor();
     }
 
     // ---------- Multi-Session Dark Terminal Engine ----------
@@ -766,15 +865,7 @@ builtins.input = __zcoer_input
       `).join('');
       problemsPane.querySelectorAll('[data-prob-line]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const lineNum = Math.max(1, Number(btn.getAttribute('data-prob-line')) || 1);
-          const lines = codeEl.value.split('\n');
-          let offset = 0;
-          for (let k = 0; k < Math.min(lineNum - 1, lines.length); k++) offset += lines[k].length + 1;
-          const lineLen = (lines[lineNum - 1] || '').length;
-          codeEl.focus();
-          codeEl.setSelectionRange(offset, offset + lineLen);
-          codeEl.scrollTop = Math.max(0, (lineNum - 5) * 21);
-          updateCursorPos();
+          jumpEditorToLine(Math.max(1, Number(btn.getAttribute('data-prob-line')) || 1));
         });
       });
     }
@@ -790,7 +881,7 @@ builtins.input = __zcoer_input
         termPromptEl.textContent = 'stdin>';
       } else if (sess.replMode === 'python') {
         termPromptEl.classList.add('is-repl');
-        termPromptEl.textContent = '>>>';
+        termPromptEl.textContent = (sess.pyPendingBlock && sess.pyPendingBlock.length) ? '...' : '>>>';
       } else if (sess.replMode === 'node') {
         termPromptEl.classList.add('is-repl');
         termPromptEl.textContent = '>';
@@ -811,6 +902,14 @@ builtins.input = __zcoer_input
       });
     }
 
+    const getSessionText = (sess) => {
+      if (!sess || !sess.logEl) return '';
+      return Array.from(sess.logEl.children)
+        .map((el) => el.textContent || '')
+        .filter((s) => s.length > 0)
+        .join('\n');
+    };
+
     function appendToSession(sess, text, cls = '') {
       if (!sess || !sess.logEl) return;
       const d = document.createElement('div');
@@ -818,7 +917,20 @@ builtins.input = __zcoer_input
       d.textContent = text;
       sess.logEl.appendChild(d);
       if (termViewport) termViewport.scrollTop = termViewport.scrollHeight;
-      if (sess.id === activeSessId) lastOutputText = sess.logEl.textContent || '';
+      if (sess.id === activeSessId) lastOutputText = getSessionText(sess);
+    }
+
+    function appendEmptyEditorAction(sess) {
+      if (!sess || !sess.logEl) return;
+      const meta = getLangMeta(activeLang);
+      const wrap = document.createElement('div');
+      wrap.className = 'cmp-term-inline-actions';
+      wrap.innerHTML = `
+        <button type="button" class="cmp-term-inline-btn" data-term-act="load-starter">+ Load ${esc(meta.label)} Starter Sample</button>
+        <button type="button" class="cmp-term-inline-btn" data-term-act="open-snippets">Browse Snippets &amp; Commands (Ctrl+Shift+P)</button>
+      `;
+      sess.logEl.appendChild(wrap);
+      if (termViewport) termViewport.scrollTop = termViewport.scrollHeight;
     }
 
     const appendTerm = (text, cls = '') => appendToSession(getActiveSession(), text, cls);
@@ -832,7 +944,7 @@ builtins.input = __zcoer_input
       });
       renderSessionTabs();
       updatePromptLabel(target);
-      lastOutputText = target.logEl ? (target.logEl.textContent || '') : '';
+      lastOutputText = getSessionText(target);
       if (termViewport) termViewport.scrollTop = termViewport.scrollHeight;
       termInputEl?.focus();
     }
@@ -852,6 +964,7 @@ builtins.input = __zcoer_input
         aliases: { ll: 'ls -la' },
         replMode: null,
         pyReplLines: [],
+        pyPendingBlock: [],
         jsWorker: null,
         stdinPending: null,
         heredocPending: null,
@@ -911,7 +1024,7 @@ builtins.input = __zcoer_input
         termPanel.style.display = 'none';
         termClosedBar.style.display = 'flex';
         termToggleBtn?.classList.remove('active');
-        codeEl.focus();
+        focusEditor();
       } else {
         setTermView('terminal');
         termInputEl?.focus();
@@ -919,7 +1032,7 @@ builtins.input = __zcoer_input
     }
 
     const runWebPreview = () => {
-      const src = codeEl.value.trim();
+      const src = getEditorCode().trim();
       if (!src) {
         webFrame.srcdoc = '';
         telEngine.textContent = 'Sandboxed Browser Frame';
@@ -944,7 +1057,7 @@ builtins.input = __zcoer_input
         <\/script>
       `;
       setTermView('preview');
-      webFrame.srcdoc = bridge + codeEl.value;
+      webFrame.srcdoc = bridge + getEditorCode();
       telEngine.textContent = 'Sandboxed Browser Frame';
       telStatus.textContent = 'Rendered Live';
       telStatus.style.color = 'var(--success)';
@@ -1002,10 +1115,12 @@ builtins.input = __zcoer_input
       if (isRunning) return;
       persistCurrentDraft();
       const targetSess = ensureTerminalVisible();
+      const srcCode = getEditorCode();
 
-      if (!codeEl.value.trim()) {
-        appendToSession(targetSess, 'Editor buffer is empty. Write code before running.', 'cmp-terminal-err');
-        codeEl.focus();
+      if (!srcCode.trim()) {
+        appendToSession(targetSess, 'Editor buffer is empty. Type your code or load a starter sample below:', 'cmp-terminal-err');
+        appendEmptyEditorAction(targetSess);
+        focusEditor();
         return;
       }
 
@@ -1024,7 +1139,7 @@ builtins.input = __zcoer_input
       appendToSession(targetSess, `${termPromptEl.textContent} run ${getActiveFileName()}`, 'cmp-term-cmd');
 
       try {
-        const res = await executeCode(activeLang, codeEl.value, stdinEl.value, pyMode);
+        const res = await executeCode(activeLang, srcCode, stdinEl.value, pyMode);
         renderOutput(res, targetSess);
       } catch (err) {
         renderOutput({
@@ -1089,19 +1204,19 @@ builtins.input = __zcoer_input
         const editorMeta = LANGUAGES.find((l) => l.file === fname);
         if (editorMeta) {
           const prev = (!activeVfsPath && editorMeta.id === activeLang)
-            ? codeEl.value
+            ? getEditorCode()
             : ((drafts[editorMeta.id] && drafts[editorMeta.id].code) || '');
           const next = append ? prev + content : content;
           drafts[editorMeta.id] = { code: next, stdin: (drafts[editorMeta.id] && drafts[editorMeta.id].stdin) || '' };
           saveDrafts(drafts);
-          if (!activeVfsPath && editorMeta.id === activeLang) { codeEl.value = next; syncGutter(); }
+          if (!activeVfsPath && editorMeta.id === activeLang) { setEditorCode(next); }
           renderExplorerTree();
           return { ok: true, vPath: vp };
         }
       }
       vfs.files[vp] = append ? ((vfs.files[vp] || '') + content) : content;
       saveVfs();
-      if (activeVfsPath === vp) { codeEl.value = vfs.files[vp]; syncGutter(); }
+      if (activeVfsPath === vp) { setEditorCode(vfs.files[vp]); }
       renderExplorerTree();
       return { ok: true, vPath: vp };
     };
@@ -1251,8 +1366,7 @@ builtins.input = __zcoer_input
     const runDirectCodeAndReport = async (sess, langId, sourceCode, stdinText) => {
       if (langId === 'web') {
         selectLanguage('web');
-        codeEl.value = sourceCode;
-        syncGutter();
+        setEditorCode(sourceCode);
         persistCurrentDraft();
         runWebPreview();
         return { stdout: '[HTML/CSS/JS live preview rendered]', stderr: '', exitCode: 0 };
@@ -1285,16 +1399,41 @@ builtins.input = __zcoer_input
     const handleReplInput = async (sess, line) => {
       const trimmed = line.trim();
       appendToSession(sess, `${termPromptEl.textContent} ${line}`, 'cmp-term-cmd');
-      if (trimmed === '.exit' || trimmed === 'exit()' || trimmed === 'quit()' || trimmed === 'exit' || trimmed === 'quit') {
+      if (trimmed === 'clear' || trimmed === 'cls') {
+        if (sess.logEl) sess.logEl.innerHTML = '';
+        lastOutputText = '';
+        updatePromptLabel(sess);
+        return;
+      }
+      if (trimmed === '.exit' || trimmed === 'exit()' || trimmed === 'quit()' || trimmed === 'exit' || trimmed === 'quit' || trimmed === '.bash' || trimmed === 'bash' || trimmed === 'sh') {
         if (sess.jsWorker) { sess.jsWorker.terminate(); sess.jsWorker = null; }
         sess.replMode = null;
         sess.pyReplLines = [];
+        sess.pyPendingBlock = [];
         appendToSession(sess, 'Exited REPL back to bash.', 'cmp-term-sys');
         renderSessionTabs();
         updatePromptLabel(sess);
         return;
       }
-      if (!trimmed) return;
+      if (sess.replMode === 'python') {
+        if (!Array.isArray(sess.pyPendingBlock)) sess.pyPendingBlock = [];
+        if (trimmed && (trimmed.endsWith(':') || (sess.pyPendingBlock.length > 0 && /^\s+/.test(line)))) {
+          sess.pyPendingBlock.push(line);
+          updatePromptLabel(sess);
+          return;
+        }
+        if (!trimmed && sess.pyPendingBlock.length > 0) {
+          line = sess.pyPendingBlock.join('\n');
+          sess.pyPendingBlock = [];
+          updatePromptLabel(sess);
+        } else if (sess.pyPendingBlock.length > 0) {
+          sess.pyPendingBlock.push(line);
+          line = sess.pyPendingBlock.join('\n');
+          sess.pyPendingBlock = [];
+          updatePromptLabel(sess);
+        }
+      }
+      if (!line.trim()) return;
       if (sess.replMode === 'node') {
         if (!sess.jsWorker) sess.jsWorker = createPersistentJsReplWorker();
         const res = await sess.jsWorker.evalLine(line);
@@ -1308,13 +1447,14 @@ builtins.input = __zcoer_input
             if (r.stderr) appendToSession(sess, r.stderr, 'cmp-terminal-err');
             return;
           }
-          // Cumulative expression-aware Python REPL over zero-install sandbox
-          const looksAssignment = /^[A-Za-z_]\w*\s*=[^=]|^(?:def |class |import |from |for |while |if |with |print\s*\()/.test(trimmed);
-          const candidateLine = looksAssignment ? trimmed : `print(repr(${trimmed}))`;
+          const tLine = line.trim();
+          const isBlock = line.includes('\n');
+          const looksAssignment = isBlock || /^[A-Za-z_]\w*\s*=[^=]|^(?:def |class |import |from |for |while |if |with |print\s*\()/.test(tLine);
+          const candidateLine = looksAssignment ? line : `print(repr(${tLine}))`;
           const script = [...sess.pyReplLines, candidateLine].join('\n');
           const r = await executeCode('python', script, '', pyMode);
           if (r.exitCode === 0) {
-            if (looksAssignment) sess.pyReplLines.push(trimmed);
+            if (looksAssignment) sess.pyReplLines.push(line);
             const allOut = (r.stdout || '').split('\n');
             const newOut = allOut.slice(sess._pyPrevLines || 0).join('\n');
             sess._pyPrevLines = looksAssignment ? allOut.length : (sess._pyPrevLines || 0);
@@ -1323,6 +1463,17 @@ builtins.input = __zcoer_input
             appendToSession(sess, r.stderr || 'Python REPL error', 'cmp-terminal-err');
           }
         } catch (err) {
+          // Graceful offline arithmetic / print fallback when cloud sandbox & WASM CDN are unreachable
+          const t = line.trim();
+          const printMatch = t.match(/^print\s*\(([\s\S]*)\)$/);
+          const exprCandidate = printMatch ? printMatch[1] : t;
+          if (/^[\d\s+\-*/().%'"a-zA-Z_,[\]]+$/.test(exprCandidate) && !/\b(window|document|fetch|eval|Function)\b/.test(exprCandidate)) {
+            try {
+              const out = Function(`"use strict"; return (${exprCandidate});`)();
+              appendToSession(sess, printMatch ? String(out) : JSON.stringify(out));
+              return;
+            } catch {}
+          }
           appendToSession(sess, String(err && err.message ? err.message : err), 'cmp-terminal-err');
         }
       }
@@ -1760,24 +1911,29 @@ builtins.input = __zcoer_input
           const meta = LANGUAGES.find((l) => l.id === targetArg || l.file.toLowerCase() === targetArg);
           if (meta && meta.id !== activeLang) selectLanguage(meta.id);
         }
-        if (!codeEl.value.trim()) { errText = 'Editor is empty. Write your code before running.'; exitCode = 1; }
-        else if (maybePromptInteractiveStdin(sess, activeLang, codeEl.value, stdinOverride)) { return 0; }
+        const liveSrc = getEditorCode();
+        if (!liveSrc.trim()) {
+          appendToSession(sess, 'Editor is empty. Write your code above or load an optional snippet:', 'cmp-terminal-err');
+          appendEmptyEditorAction(sess);
+          return 1;
+        } else if (maybePromptInteractiveStdin(sess, activeLang, liveSrc, stdinOverride)) { return 0; }
         else {
-          const res = await runDirectCodeAndReport(sess, activeLang, codeEl.value, stdinOverride);
+          const res = await runDirectCodeAndReport(sess, activeLang, liveSrc, stdinOverride);
           outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
         }
       } else if (binRaw.startsWith('./') || binRaw.startsWith('~/') || bin === 'a.out') {
         const normTarget = normalizeVfsPath(binRaw.startsWith('./') ? binRaw.slice(2) : binRaw, sess.cwd);
         const compiled = vfs.bins[normTarget];
+        const liveSrc = getEditorCode();
         if (compiled) {
           if (maybePromptInteractiveStdin(sess, compiled.langId, compiled.code, stdinOverride)) return 0;
           const res = await runDirectCodeAndReport(sess, compiled.langId, compiled.code, stdinOverride);
           outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
         } else if (bin === './a.out' || bin === 'a.out') {
-          if (!codeEl.value.trim()) { errText = 'bash: ./a.out: No binary found & editor is empty.'; exitCode = 127; }
-          else if (maybePromptInteractiveStdin(sess, activeLang, codeEl.value, stdinOverride)) return 0;
+          if (!liveSrc.trim()) { errText = 'bash: ./a.out: No binary found & editor is empty.'; exitCode = 127; }
+          else if (maybePromptInteractiveStdin(sess, activeLang, liveSrc, stdinOverride)) return 0;
           else {
-            const res = await runDirectCodeAndReport(sess, activeLang, codeEl.value, stdinOverride);
+            const res = await runDirectCodeAndReport(sess, activeLang, liveSrc, stdinOverride);
             outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
           }
         } else {
@@ -1870,16 +2026,50 @@ builtins.input = __zcoer_input
       return sess.queue;
     };
 
-    // Click anywhere inside dark terminal viewport focuses input cleanly
-    termViewport?.addEventListener('click', () => {
+    // Click anywhere inside dark terminal viewport focuses input cleanly & handles inline CTA buttons
+    termViewport?.addEventListener('click', (e) => {
+      const actBtn = e.target.closest('[data-term-act]');
+      if (actBtn) {
+        const act = actBtn.getAttribute('data-term-act');
+        if (act === 'load-starter') {
+          const list = (ZCOER.compilerExtras && ZCOER.compilerExtras.SNIPPETS && ZCOER.compilerExtras.SNIPPETS[activeLang]) || [];
+          if (list.length) loadSnippetItem(list[0]);
+        } else if (act === 'open-snippets') {
+          openPalette('snippet');
+        }
+        return;
+      }
       const sel = global.getSelection ? global.getSelection().toString() : '';
       if (!sel && termInputEl) termInputEl.focus();
     });
 
     document.querySelectorAll('[data-qcmd]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const qcmd = String(btn.getAttribute('data-qcmd') || '');
         const s = ensureTerminalVisible();
-        runShellCommand(btn.getAttribute('data-qcmd'), s);
+        if (qcmd === 'clear') {
+          if (s && s.logEl) s.logEl.innerHTML = '';
+          lastOutputText = '';
+          termInputEl?.focus();
+          return;
+        }
+        if (s && (s.replMode || s.stdinPending || s.heredocPending)) {
+          const prev = s.replMode;
+          if (s.jsWorker) { s.jsWorker.terminate(); s.jsWorker = null; }
+          s.replMode = null;
+          s.pyReplLines = [];
+          s.pyPendingBlock = [];
+          s.stdinPending = null;
+          s.heredocPending = null;
+          renderSessionTabs();
+          updatePromptLabel(s);
+          if (qcmd === 'exit') {
+            appendToSession(s, `Exited ${prev || 'interactive'} mode cleanly back to bash.`, 'cmp-term-sys');
+            termInputEl?.focus();
+            return;
+          }
+        }
+        runShellCommand(qcmd, s);
         termInputEl?.focus();
       });
     });
@@ -1959,6 +2149,7 @@ builtins.input = __zcoer_input
     explorerToggleBtn?.addEventListener('click', () => {
       shellEl.classList.toggle('no-explorer');
       explorerToggleBtn.classList.toggle('active', !shellEl.classList.contains('no-explorer'));
+      if (cm) setTimeout(() => cm.refresh(), 40);
     });
     termToggleBtn?.addEventListener('click', toggleTerminalPanel);
     reopenTermBtn?.addEventListener('click', () => spawnSession());
@@ -1994,26 +2185,25 @@ builtins.input = __zcoer_input
     const runFind = (backwards = false) => {
       const q = (findInput.value || '').trim();
       if (!q) { findCount.textContent = '0 matches'; return; }
-      const txt = codeEl.value.toLowerCase(), ql = q.toLowerCase();
+      const rawSrc = getEditorCode();
+      const txt = rawSrc.toLowerCase(), ql = q.toLowerCase();
       const positions = [];
       let p = txt.indexOf(ql);
       while (p !== -1) { positions.push(p); p = txt.indexOf(ql, p + ql.length); }
       findCount.textContent = `${positions.length} match${positions.length === 1 ? '' : 'es'}`;
       if (!positions.length) return;
-      const cur = codeEl.selectionStart || 0;
+      const curStart = cm ? cm.indexFromPos(cm.getCursor('from')) : (codeEl.selectionStart || 0);
+      const curEnd = cm ? cm.indexFromPos(cm.getCursor('to')) : (codeEl.selectionEnd || 0);
       let targetPos = positions[0];
       if (backwards) {
-        const prevs = positions.filter((pos) => pos < cur);
+        const prevs = positions.filter((pos) => pos < curStart);
         targetPos = prevs.length ? prevs[prevs.length - 1] : positions[positions.length - 1];
       } else {
-        const nexts = positions.filter((pos) => pos >= codeEl.selectionEnd);
+        const nexts = positions.filter((pos) => pos >= curEnd);
         targetPos = nexts.length ? nexts[0] : positions[0];
       }
-      codeEl.focus();
-      codeEl.setSelectionRange(targetPos, targetPos + ql.length);
-      const ln = codeEl.value.slice(0, targetPos).split('\n').length;
-      codeEl.scrollTop = Math.max(0, (ln - 5) * 21);
-      updateCursorPos();
+      const ln = rawSrc.slice(0, targetPos).split('\n').length;
+      jumpEditorToLine(ln, targetPos, ql.length);
     };
     const openFind = () => {
       findBar.style.display = 'flex';
@@ -2021,13 +2211,13 @@ builtins.input = __zcoer_input
       findInput.select();
     };
     findBtn?.addEventListener('click', openFind);
-    findCloseBtn?.addEventListener('click', () => { findBar.style.display = 'none'; codeEl.focus(); });
+    findCloseBtn?.addEventListener('click', () => { findBar.style.display = 'none'; focusEditor(); });
     findNextBtn?.addEventListener('click', () => runFind(false));
     findPrevBtn?.addEventListener('click', () => runFind(true));
     findInput?.addEventListener('input', () => runFind(false));
     findInput?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); runFind(e.shiftKey); }
-      else if (e.key === 'Escape') { findBar.style.display = 'none'; codeEl.focus(); }
+      else if (e.key === 'Escape') { findBar.style.display = 'none'; focusEditor(); }
     });
 
     // Workbench Back Link & Report Attachment
@@ -2049,7 +2239,15 @@ builtins.input = __zcoer_input
     clearCodeBtn.innerHTML = `${ZCOER.icon('trash', 14)} Clear Editor`;
     dlBtn.innerHTML = `${ZCOER.icon('download', 14)} Download File`;
 
-    codeEl.addEventListener('input', () => { syncGutter(); persistCurrentDraft(); });
+    codeEl.addEventListener('input', () => {
+      if (cm && !isSyncingCm && cm.getValue() !== codeEl.value) {
+        isSyncingCm = true;
+        cm.setValue(codeEl.value);
+        isSyncingCm = false;
+      }
+      syncGutter();
+      persistCurrentDraft();
+    });
     codeEl.addEventListener('scroll', () => { gutterEl.scrollTop = codeEl.scrollTop; });
     codeEl.addEventListener('keyup', updateCursorPos);
     codeEl.addEventListener('click', updateCursorPos);
@@ -2057,7 +2255,7 @@ builtins.input = __zcoer_input
 
     const downloadActiveFile = () => {
       const fname = getActiveFileName().split('/').pop();
-      const blob = new Blob([codeEl.value], { type: 'text/plain;charset=utf-8' });
+      const blob = new Blob([getEditorCode()], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = fname; a.click();
@@ -2214,7 +2412,7 @@ builtins.input = __zcoer_input
     };
 
     const formatDocument = () => {
-      const raw = codeEl.value;
+      const raw = getEditorCode();
       if (!raw.trim()) return;
       const lines = raw.replace(/\r/g, '').split('\n');
       let level = 0;
@@ -2231,8 +2429,8 @@ builtins.input = __zcoer_input
         }
         return line.replace(/\s+$/g, '');
       });
-      codeEl.value = formatted.join('\n');
-      syncGutter(); persistCurrentDraft();
+      setEditorCode(formatted.join('\n'));
+      persistCurrentDraft();
       showToast('Formatted document (Alt+Shift+F)');
     };
 
@@ -2307,20 +2505,175 @@ builtins.input = __zcoer_input
       pyRuntimeBtn.className = pyMode === 'wasm' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
       showToast(pyMode === 'wasm' ? 'Switched Python to Browser WASM (Pyodide)' : 'Switched Python to Instant Sandbox');
     });
-    fontSel.addEventListener('change', (e) => { document.documentElement.style.setProperty('--cmp-font', e.target.value); });
+    fontSel.addEventListener('change', (e) => {
+      document.documentElement.style.setProperty('--cmp-font', e.target.value);
+      if (cm) cm.refresh();
+    });
     runBtn.addEventListener('click', handleRun);
 
     clearCodeBtn.addEventListener('click', () => {
-      codeEl.value = '';
+      setEditorCode('');
       if (activeVfsPath) { vfs.files[activeVfsPath] = ''; saveVfs(); }
       else { stdinEl.value = ''; delete drafts[activeLang]; saveDrafts(drafts); }
-      syncGutter();
       if (activeLang === 'web') runWebPreview();
-      codeEl.focus();
+      focusEditor();
       showToast('Editor buffer cleared');
     });
 
     dlBtn.addEventListener('click', downloadActiveFile);
+
+    // Optional Snippets, Command Palette & AI Helper
+    const loadSnippetItem = (snip) => {
+      if (!snip) return;
+      setEditorCode(snip.code || '');
+      if (typeof snip.stdin === 'string' && !activeVfsPath) {
+        stdinEl.value = snip.stdin;
+      }
+      persistCurrentDraft();
+      if (activeLang === 'web') runWebPreview();
+      focusEditor();
+      showToast(`Loaded snippet: ${snip.title}`);
+    };
+
+    const openAiModal = (mode = 'debug') => {
+      if (!aiModal || !aiPromptBox) return;
+      const meta = getLangMeta(activeLang);
+      const extras = ZCOER.compilerExtras;
+      const targetErr = (currentProblems.length && currentProblems[0].message) || '';
+      const prompt = extras && extras.buildAiPrompt
+        ? extras.buildAiPrompt({
+            mode,
+            langLabel: meta.label,
+            fileName: getActiveFileName(),
+            code: getEditorCode(),
+            stdin: stdinEl.value,
+            stderr: targetErr,
+            problems: currentProblems
+          })
+        : getEditorCode();
+      aiPromptBox.value = prompt;
+      aiModal.querySelectorAll('.cmp-ai-mode').forEach((b) => {
+        b.classList.toggle('btn-primary', b.getAttribute('data-ai-mode') === mode);
+        b.classList.toggle('btn-secondary', b.getAttribute('data-ai-mode') !== mode);
+      });
+      aiModal.classList.add('open');
+    };
+
+    let paletteFilterMode = 'all';
+    const renderPaletteItems = (query = '') => {
+      if (!paletteList) return;
+      const q = String(query || '').trim().toLowerCase();
+      const extras = ZCOER.compilerExtras || {};
+      const langSnippets = (extras.SNIPPETS && extras.SNIPPETS[activeLang]) || [];
+      const commands = paletteFilterMode === 'snippet' ? [] : [
+        { kind: 'Command', title: 'Run Active Program', hint: 'Ctrl+Enter / F5', run: handleRun },
+        { kind: 'Command', title: 'Format Document', hint: 'Alt+Shift+F', run: formatDocument },
+        { kind: 'Command', title: 'Trigger Autocomplete Hints', hint: 'Ctrl+Space', run: () => triggerEditorAutocomplete() },
+        { kind: 'Command', title: 'Toggle Integrated Terminal', hint: 'Ctrl+`', run: toggleTerminalPanel },
+        { kind: 'Command', title: 'Spawn New Bash Terminal Tab', hint: 'New Tab', run: () => spawnSession() },
+        { kind: 'Command', title: 'Toggle File Explorer Sidebar', hint: 'Ctrl+B', run: () => explorerToggleBtn?.click() },
+        { kind: 'Command', title: 'Find in Active File', hint: 'Ctrl+F', run: openFind },
+        { kind: 'Command', title: 'Open AI Debug / Code Explainer Prompt', hint: 'AI Tool', run: () => openAiModal('debug') },
+        { kind: 'Command', title: 'Switch Light / Dark IDE Theme', hint: 'Theme', run: () => document.getElementById('themeToggleBtn')?.click() },
+        { kind: 'Command', title: 'Open Developer Studio & Formula Reference', hint: '/developer', run: () => { global.location.href = 'zeal.html?tab=developer'; } }
+      ];
+      const snippetItems = langSnippets.map((sn) => ({
+        kind: `${getLangMeta(activeLang).label} Snippet`,
+        title: sn.title,
+        hint: sn.desc,
+        run: () => loadSnippetItem(sn)
+      }));
+      const all = [...snippetItems, ...commands].filter((item) => !q || item.title.toLowerCase().includes(q) || item.kind.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q));
+      paletteList.innerHTML = all.length ? all.map((item, idx) => `
+        <button type="button" class="cmp-palette-item" data-pal-idx="${idx}">
+          <div>
+            <div style="font-size:13px; font-weight:700;">${esc(item.title)}</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(item.hint)}</div>
+          </div>
+          <span class="badge">${esc(item.kind)}</span>
+        </button>
+      `).join('') : '<div style="padding:14px; text-align:center; color:var(--muted); font-size:12.5px;">No matching command or snippet.</div>';
+      paletteList.querySelectorAll('[data-pal-idx]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const item = all[Number(b.getAttribute('data-pal-idx'))];
+          paletteModal?.classList.remove('open');
+          if (item && item.run) item.run();
+        });
+      });
+    };
+
+    const openPalette = (mode = 'all') => {
+      if (!paletteModal) return;
+      paletteFilterMode = mode;
+      if (paletteSearch) paletteSearch.value = '';
+      renderPaletteItems('');
+      paletteModal.classList.add('open');
+      paletteSearch?.focus();
+    };
+
+    const triggerEditorAutocomplete = () => {
+      if (!cm || typeof global.CodeMirror !== 'function' || typeof global.CodeMirror.showHint !== 'function') return;
+      const extras = ZCOER.compilerExtras;
+      const words = (extras && extras.HINTS && extras.HINTS[activeLang]) || [];
+      cm.showHint({
+        completeSingle: false,
+        hint: (editor) => {
+          const cur = editor.getCursor();
+          const tok = editor.getTokenAt(cur);
+          const curWord = tok.string.replace(/[^A-Za-z0-9_:#.]/g, '').toLowerCase();
+          const matches = words.filter((w) => !curWord || w.toLowerCase().includes(curWord));
+          const list = matches.length ? matches : words;
+          return {
+            list,
+            from: global.CodeMirror.Pos(cur.line, tok.start),
+            to: global.CodeMirror.Pos(cur.line, cur.ch)
+          };
+        }
+      });
+    };
+
+    templatesBtn?.addEventListener('click', () => openPalette('snippet'));
+    paletteBtn?.addEventListener('click', () => openPalette('all'));
+    paletteCloseBtn?.addEventListener('click', () => paletteModal?.classList.remove('open'));
+    paletteModal?.addEventListener('click', (e) => { if (e.target === paletteModal) paletteModal.classList.remove('open'); });
+    paletteSearch?.addEventListener('input', () => renderPaletteItems(paletteSearch.value));
+
+    aiHelperBtn?.addEventListener('click', () => openAiModal(currentProblems.length ? 'debug' : 'explain'));
+    aiCloseBtn?.addEventListener('click', () => aiModal?.classList.remove('open'));
+    aiModal?.addEventListener('click', (e) => { if (e.target === aiModal) aiModal.classList.remove('open'); });
+    aiModal?.querySelectorAll('.cmp-ai-mode').forEach((b) => {
+      b.addEventListener('click', () => openAiModal(b.getAttribute('data-ai-mode')));
+    });
+    aiCopyBtn?.addEventListener('click', () => {
+      if (!aiPromptBox || !aiPromptBox.value) return;
+      navigator.clipboard?.writeText(aiPromptBox.value).then(() => showToast('AI prompt copied to clipboard')).catch(() => {});
+    });
+
+    if (mobileKeysEl) {
+      mobileKeysEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mkey], [data-maction]');
+        if (!btn) return;
+        const mact = btn.getAttribute('data-maction');
+        if (mact === 'run') { handleRun(); return; }
+        if (mact === 'hint') { triggerEditorAutocomplete(); return; }
+        const text = btn.getAttribute('data-mkey') || '';
+        const back = Number(btn.getAttribute('data-back') || 0);
+        if (cm) {
+          cm.focus();
+          const doc = cm.getDoc();
+          const cur = doc.getCursor();
+          doc.replaceRange(text, cur);
+          if (back > 0) doc.setCursor({ line: cur.line, ch: cur.ch + text.length - back });
+          return;
+        }
+        const st = codeEl.selectionStart || 0, en = codeEl.selectionEnd || 0;
+        codeEl.value = codeEl.value.slice(0, st) + text + codeEl.value.slice(en);
+        const target = st + text.length - back;
+        codeEl.focus();
+        codeEl.setSelectionRange(target, target);
+        syncGutter(); persistCurrentDraft();
+      });
+    }
 
     if (shortcutsBtn && shortcutsModal) {
       shortcutsBtn.addEventListener('click', () => shortcutsModal.classList.add('open'));
@@ -2329,14 +2682,20 @@ builtins.input = __zcoer_input
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && shortcutsModal?.classList.contains('open')) {
-        shortcutsModal.classList.remove('open');
-      } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === '`' || e.code === 'Backquote' || String(e.key || '').toLowerCase() === 'j')) {
+      const mod = e.ctrlKey || e.metaKey;
+      if (e.key === 'Escape') {
+        shortcutsModal?.classList.remove('open');
+        paletteModal?.classList.remove('open');
+        aiModal?.classList.remove('open');
+      } else if (e.key === 'F1' || (mod && e.shiftKey && String(e.key || '').toLowerCase() === 'p')) {
+        e.preventDefault();
+        openPalette('all');
+      } else if (mod && !e.shiftKey && (e.key === '`' || e.code === 'Backquote' || String(e.key || '').toLowerCase() === 'j')) {
         if (document.activeElement !== codeEl && document.activeElement !== termInputEl) {
           e.preventDefault();
           toggleTerminalPanel();
         }
-      } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'b') {
+      } else if (mod && !e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'b') {
         if (document.activeElement !== codeEl) {
           e.preventDefault();
           explorerToggleBtn?.click();
@@ -2345,8 +2704,10 @@ builtins.input = __zcoer_input
     });
 
     copyOutBtn.addEventListener('click', () => {
-      if (!lastOutputText) return;
-      navigator.clipboard?.writeText(lastOutputText).then(() => showToast('Terminal output copied')).catch(() => {});
+      const activeSess = getActiveSession();
+      const txt = activeSess ? getSessionText(activeSess) : lastOutputText;
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => showToast('Terminal output copied')).catch(() => {});
     });
     clearOutBtn.addEventListener('click', () => {
       const s = getActiveSession();
@@ -2358,6 +2719,7 @@ builtins.input = __zcoer_input
       const isWide = wrapEl.classList.toggle('cmp-wide');
       wideBtn.className = isWide ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
       wideBtn.textContent = isWide ? 'Standard Width' : 'Wide View';
+      if (cm) setTimeout(() => cm.refresh(), 50);
     });
 
     if (attachReportBtn) {
@@ -2368,7 +2730,7 @@ builtins.input = __zcoer_input
         const summaryOut = (lastOutputText || '').replace(/\s+/g, ' ').trim().slice(0, 140) || 'Executed cleanly';
         const row = {
           Language: meta.label,
-          Lines: codeEl.value.split('\n').length,
+          Lines: getEditorCode().split('\n').length,
           Output: summaryOut,
           ExitCode: telExit.textContent || '0'
         };
@@ -2378,10 +2740,61 @@ builtins.input = __zcoer_input
       });
     }
 
+    // Initialize CodeMirror 5 syntax highlighting, bracket matching & VS Code keybindings
+    if (typeof global.CodeMirror === 'function') {
+      cm = global.CodeMirror.fromTextArea(codeEl, {
+        mode: CM_MODES[activeLang] || 'text/x-csrc',
+        theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'material-darker' : 'default',
+        lineNumbers: true,
+        styleActiveLine: true,
+        matchBrackets: true,
+        autoCloseBrackets: true,
+        indentUnit: 2,
+        tabSize: 2,
+        indentWithTabs: false,
+        extraKeys: {
+          'Ctrl-Enter': () => handleRun(),
+          'Cmd-Enter': () => handleRun(),
+          'F5': () => handleRun(),
+          'Ctrl-S': () => { persistCurrentDraft(); downloadActiveFile(); },
+          'Cmd-S': () => { persistCurrentDraft(); downloadActiveFile(); },
+          'Ctrl-F': () => openFind(),
+          'Cmd-F': () => openFind(),
+          'Ctrl-B': () => explorerToggleBtn?.click(),
+          'Cmd-B': () => explorerToggleBtn?.click(),
+          'Ctrl-/': (editor) => editor.toggleComment({ indent: true }),
+          'Cmd-/': (editor) => editor.toggleComment({ indent: true }),
+          'Alt-Shift-F': () => formatDocument(),
+          'Ctrl-Shift-K': (editor) => editor.execCommand('deleteLine'),
+          'Ctrl-Space': () => triggerEditorAutocomplete(),
+          'Ctrl-`': () => toggleTerminalPanel(),
+          'Ctrl-J': () => toggleTerminalPanel(),
+          'Ctrl-Shift-P': () => openPalette('all'),
+          'F1': () => openPalette('all')
+        }
+      });
+      if (editorWrapEl) editorWrapEl.classList.add('has-cm');
+      cm.on('change', () => {
+        if (isSyncingCm) return;
+        codeEl.value = cm.getValue();
+        updateCursorPos();
+        persistCurrentDraft();
+      });
+      cm.on('cursorActivity', updateCursorPos);
+      new MutationObserver(() => syncCodeMirrorTheme()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
+    if (global.innerWidth <= 980 && shellEl) {
+      shellEl.classList.add('no-explorer');
+      explorerToggleBtn?.classList.remove('active');
+    } else {
+      explorerToggleBtn?.classList.add('active');
+    }
+
     renderLangControls();
     loadActiveContent();
     renderExplorerTree();
     spawnSession();
-    if (activeLang === 'web' && codeEl.value.trim()) runWebPreview();
+    if (activeLang === 'web' && getEditorCode().trim()) runWebPreview();
   });
 })(window);

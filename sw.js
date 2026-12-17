@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v50';
+const CACHE_NAME = 'zcoer-vlabs-pc-v51';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -53,6 +53,23 @@ const CORE_PRECACHE = [
   '/assets/vendor/fontawesome.min.css',
   '/assets/vendor/driver.min.css',
   '/assets/vendor/driver.min.js',
+  '/assets/vendor/codemirror/codemirror.min.css',
+  '/assets/vendor/codemirror/material-darker.min.css',
+  '/assets/vendor/codemirror/show-hint.min.css',
+  '/assets/vendor/codemirror/codemirror.min.js',
+  '/assets/vendor/codemirror/clike.min.js',
+  '/assets/vendor/codemirror/python.min.js',
+  '/assets/vendor/codemirror/javascript.min.js',
+  '/assets/vendor/codemirror/sql.min.js',
+  '/assets/vendor/codemirror/xml.min.js',
+  '/assets/vendor/codemirror/css.min.js',
+  '/assets/vendor/codemirror/htmlmixed.min.js',
+  '/assets/vendor/codemirror/active-line.min.js',
+  '/assets/vendor/codemirror/matchbrackets.min.js',
+  '/assets/vendor/codemirror/closebrackets.min.js',
+  '/assets/vendor/codemirror/comment.min.js',
+  '/assets/vendor/codemirror/show-hint.min.js',
+  '/assets/vendor/codemirror/searchcursor.min.js',
   '/assets/js/core/theme.js',
   '/assets/js/core/icons.js',
   '/assets/js/core/canvas.js',
@@ -67,6 +84,7 @@ const CORE_PRECACHE = [
   '/assets/js/data/experiments.js',
   '/assets/js/data/vlab-catalog.js',
   '/assets/js/data/vlab-lab-details.js',
+  '/assets/js/data/snippets.js',
   '/assets/js/pages/home.js',
   '/assets/js/pages/labs.js',
   '/assets/js/pages/lab.js',

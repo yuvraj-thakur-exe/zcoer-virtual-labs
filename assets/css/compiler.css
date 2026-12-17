@@ -235,6 +235,74 @@
   background: var(--bg);
 }
 
+.cmp-editor-wrap.has-cm .cmp-gutter {
+  display: none;
+}
+
+.cmp-editor-wrap .CodeMirror {
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-height: 410px;
+  max-height: 520px;
+  font-family: var(--font-mono);
+  font-size: var(--cmp-font, 13.5px);
+  line-height: 1.6;
+  background: var(--surface);
+  color: var(--ink);
+}
+[data-theme="dark"] .cmp-editor-wrap .CodeMirror {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+.cmp-editor-wrap .CodeMirror-gutters {
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border);
+}
+[data-theme="dark"] .cmp-editor-wrap .CodeMirror-gutters {
+  background: #111827;
+  border-right: 1px solid #1e293b;
+}
+.CodeMirror-hints {
+  z-index: 160 !important;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  border-radius: 6px;
+}
+
+.cmp-mobile-keys {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 7px 10px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  -webkit-overflow-scrolling: touch;
+}
+.cmp-mkey {
+  flex-shrink: 0;
+  min-width: 38px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cmp-mkey-accent {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.cmp-mkey-run {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
 .cmp-gutter {
   width: 48px;
   flex-shrink: 0;
@@ -420,6 +488,32 @@
   color: #e2e8f0;
   white-space: pre-wrap;
   word-break: break-word;
+}
+.cmp-term-session-log > div {
+  display: block;
+  margin: 3px 0;
+}
+.cmp-term-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.cmp-term-inline-btn {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid #3b82f6;
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cmp-term-inline-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .cmp-term-cmd {
@@ -644,15 +738,64 @@
   .cmp-shell { grid-template-columns: 195px minmax(0, 1.25fr) minmax(0, 1fr); }
 }
 
+.cmp-palette-dialog {
+  width: min(680px, 100%);
+}
+.cmp-palette-list {
+  margin-top: 10px;
+  max-height: 55vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cmp-palette-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.cmp-palette-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.cmp-ai-box {
+  width: 100%;
+  min-height: 220px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
 @media (max-width: 980px) {
   .cmp-shell,
   .cmp-shell.no-explorer { grid-template-columns: minmax(0, 1fr); }
-  .cmp-explorer-pane { min-height: 180px; max-height: 220px; }
-  .cmp-editor-wrap { min-height: 340px; max-height: 440px; }
+  .cmp-explorer-pane { min-height: 150px; max-height: 200px; }
+  .cmp-editor-wrap,
+  .cmp-editor-wrap .CodeMirror { min-height: 300px; max-height: 410px; }
+  .cmp-mobile-keys { display: flex; }
   .cmp-telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
+  .cmp-wrap { padding: 10px 10px 32px; }
+  .cmp-toolbar { padding: 8px 10px; }
+  .cmp-shortcuts-grid { grid-template-columns: 1fr; }
   .cmp-gutter { width: 38px; padding: 12px 6px 12px 2px; }
   .cmp-textarea { padding: 12px; }
   .cmp-term-viewport { min-height: 210px; }
