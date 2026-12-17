@@ -4,7 +4,7 @@
  */
 (function (global) {
   'use strict';
-
+ 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
 
   const SECTIONS = [
@@ -1911,6 +1911,7 @@
             <p id="repPreviewResult" style="font-size:12.5px; color:var(--ink-2); margin-bottom:8px;${resultSummary ? '' : ' display:none;'}"></p>
             <p id="repPreviewNote" style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;${note ? '' : ' display:none;'}"></p>
             ${numericStats.length ? `<p style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;"><strong>Statistics:</strong> ${numericStats.map((s) => `${esc(formatCol(s.col))}: Mean ${esc(s.mean)} (Min ${esc(s.min)}, Max ${esc(s.max)})`).join(' &middot; ')}</p>` : ''}
+            ${ZCOER.report && ZCOER.report.buildObservationPlotSvg ? ZCOER.report.buildObservationPlotSvg(observations) : ''}
             ${renderObsTable(observations, false)}
           </div>
           ${renderUnitPagerHtml('report')}

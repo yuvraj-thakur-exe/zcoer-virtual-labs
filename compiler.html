@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
-  <title>Virtual Code Compiler — ZCOER Virtual Labs</title>
+  <title>Virtual Code Compiler &amp; Terminal — ZCOER Virtual Labs</title>
   <meta name="description"
-    content="Zero-install browser Virtual Code Compiler for ZCOER students — run C, C++, Python 3, Java, JavaScript, TypeScript, SQL, and HTML/CSS/JS directly without setup." />
+    content="Zero-install browser Virtual Code Compiler and interactive VS Code-style terminal for ZCOER students — run C, C++, Python 3, Java, JavaScript, TypeScript, SQL, and HTML/CSS/JS." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,9 +26,9 @@
       <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
         <div>
           <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Zero-Install Cloud &amp; Browser IDE</div>
-          <h1 id="cmpTitle" style="font-size:21px; font-weight:700; margin-top:2px;">Virtual Code Compiler</h1>
+          <h1 id="cmpTitle" style="font-size:21px; font-weight:700; margin-top:2px;">Virtual Code Compiler &amp; Interactive Terminal</h1>
           <div id="cmpSub" style="font-size:13px; color:var(--muted); margin-top:2px;">
-            Run C, C++ 17, Python 3 (Cloud &amp; Browser WASM), Java 21, JavaScript, TypeScript, SQL &amp; HTML/CSS/JS without installing any local SDK.
+            Run C, C++ 17, Python 3 (Live REPL &amp; WASM), Java 21, JavaScript, TypeScript, SQL &amp; Web labs with a VS Code workspace explorer and live terminal.
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -45,9 +45,9 @@
 
       <div class="cmp-toolbar">
         <div class="cmp-toolbar-group">
-          <label for="cmpLangSelect" style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Language</label>
-          <select id="cmpLangSelect" class="select" style="width:auto; min-width:175px;" aria-label="Select programming language"></select>
-
+          <button id="cmpExplorerToggleBtn" type="button" class="btn btn-secondary btn-sm" title="Toggle Workspace File Explorer (Ctrl+B)">Explorer</button>
+          <button id="cmpTermToggleBtn" type="button" class="btn btn-secondary btn-sm" title="Toggle Integrated Terminal Panel (Ctrl+`)">Terminal</button>
+          <select id="cmpLangSelect" class="select" style="width:auto; min-width:170px;" aria-label="Select programming language"></select>
           <button id="cmpPyRuntimeBtn" type="button" class="btn btn-secondary btn-sm" style="display:none;" title="Switch between Instant Sandbox and 100% Browser Python WebAssembly">
             Runtime: Instant Sandbox
           </button>
@@ -55,22 +55,49 @@
 
         <div class="cmp-toolbar-group">
           <select id="cmpFontSelect" class="select" style="width:auto;" aria-label="Editor font size">
-            <option value="12.5px">Font 12.5px</option>
-            <option value="13.5px" selected>Font 13.5px</option>
-            <option value="15px">Font 15px</option>
+            <option value="12.5px">12.5px</option>
+            <option value="13.5px" selected>13.5px</option>
+            <option value="15px">15px</option>
           </select>
+          <button id="cmpFindBtn" type="button" class="btn btn-secondary btn-sm" title="Find in editor (Ctrl+F)">Find</button>
+          <button id="cmpFormatBtn" type="button" class="btn btn-secondary btn-sm" title="Format Document (Alt+Shift+F)">Format</button>
           <button id="cmpShortcutsBtn" type="button" class="btn btn-secondary btn-sm">Shortcuts</button>
           <button id="cmpClearCodeBtn" type="button" class="btn btn-secondary btn-sm">Clear Editor</button>
-          <button id="cmpDownloadBtn" type="button" class="btn btn-secondary btn-sm">Download File</button>
+          <button id="cmpDownloadBtn" type="button" class="btn btn-secondary btn-sm">Download</button>
           <button id="cmpRunBtn" type="button" class="btn btn-primary btn-sm">Run Code (Ctrl+Enter)</button>
         </div>
       </div>
 
-      <div class="cmp-shell">
-        <section class="cmp-pane" aria-label="Source Code Editor">
+      <div id="cmpShell" class="cmp-shell">
+        <!-- Left Collapsible VS Code Workspace Explorer -->
+        <aside id="cmpExplorerPane" class="cmp-pane cmp-explorer-pane" aria-label="Workspace File Explorer">
           <div class="cmp-pane-head">
-            <span class="cmp-pane-title" id="cmpFileNameBadge">main.c</span>
+            <span class="cmp-pane-title" style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em;">Explorer</span>
+            <div style="display:flex; gap:4px;">
+              <button id="cmpNewFileBtn" type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:11.5px;" title="Create new workspace file">+ File</button>
+              <button id="cmpNewDirBtn" type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:11.5px;" title="Create new folder">+ Dir</button>
+            </div>
+          </div>
+          <div class="cmp-explorer-root">
+            <span style="font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0.04em;">~/PRACTICAL-WORKSPACE</span>
+          </div>
+          <div id="cmpExplorerTree" class="cmp-explorer-tree"></div>
+        </aside>
+
+        <!-- Center Code Editor -->
+        <section id="cmpEditorPane" class="cmp-pane" aria-label="Source Code Editor">
+          <div class="cmp-pane-head cmp-editor-tabs-head">
+            <div id="cmpOpenTabs" class="cmp-open-tabs">
+              <span class="cmp-pane-title" id="cmpFileNameBadge">main.c</span>
+            </div>
             <span id="cmpRuntimeBadge" class="badge badge-primary">Zero-Install Compiler</span>
+          </div>
+          <div id="cmpFindBar" class="cmp-find-bar" style="display:none;">
+            <input id="cmpFindInput" type="text" class="cmp-find-input" placeholder="Find in file (Enter for next)..." aria-label="Find in editor" />
+            <span id="cmpFindCount" class="mono" style="font-size:11px; color:var(--muted);">0 matches</span>
+            <button id="cmpFindPrevBtn" type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;">Prev</button>
+            <button id="cmpFindNextBtn" type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;">Next</button>
+            <button id="cmpFindCloseBtn" type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;">Close</button>
           </div>
           <div class="cmp-editor-wrap">
             <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
@@ -78,11 +105,12 @@
           </div>
           <div id="cmpEditorStatus" class="cmp-editor-footer">
             <span id="cmpCursorPos">Ln 1, Col 1</span>
-            <span>Spaces: 2 | UTF-8 | <kbd class="cmp-kbd">Ctrl+/</kbd> Comment | <kbd class="cmp-kbd">Alt+Up/Dn</kbd> Move | <kbd class="cmp-kbd">Ctrl+`</kbd> Terminal</span>
+            <span>Spaces: 2 | UTF-8 | <kbd class="cmp-kbd">Ctrl+F</kbd> Find | <kbd class="cmp-kbd">Ctrl+B</kbd> Explorer | <kbd class="cmp-kbd">Ctrl+`</kbd> Terminal</span>
           </div>
         </section>
 
-        <section class="cmp-io-pane" aria-label="Input and Execution Output">
+        <!-- Right Input & Real Integrated Terminal Panel -->
+        <section class="cmp-io-pane" aria-label="Input and Integrated Terminal">
           <div class="cmp-telemetry">
             <div class="tel-cell"><div class="tel-label">Engine</div><div id="cmpTelEngine" class="tel-val" style="font-size:13px;">Ready</div></div>
             <div class="tel-cell"><div class="tel-label">Status</div><div id="cmpTelStatus" class="tel-val" style="font-size:13px;">Idle</div></div>
@@ -93,24 +121,64 @@
           <div class="cmp-pane" id="cmpStdinCard">
             <div class="cmp-pane-head">
               <span class="cmp-pane-title">Standard Input (stdin)</span>
-              <span style="font-size:12px; color:var(--muted);">Passed line-by-line to input() / scanf / cin / Scanner</span>
+              <span style="font-size:11.5px; color:var(--muted);">Batch input (or leave empty to enter live in terminal)</span>
             </div>
-            <textarea id="cmpStdin" class="cmp-stdin-box" spellcheck="false" placeholder="Enter program input values here (one per line or space-separated)..." aria-label="Standard input values"></textarea>
+            <textarea id="cmpStdin" class="cmp-stdin-box" spellcheck="false" placeholder="Optional batch input values (or leave blank — terminal prompts interactively when scanf/input runs)..." aria-label="Standard input values"></textarea>
           </div>
 
-          <div class="cmp-pane" style="flex:1;">
-            <div class="cmp-pane-head">
-              <span class="cmp-pane-title" id="cmpOutHeading">Integrated Terminal</span>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button id="cmpCopyOutBtn" type="button" class="btn btn-ghost btn-sm">Copy</button>
-                <button id="cmpClearOutBtn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+          <!-- Closed / Left Terminal Restore Strip -->
+          <div id="cmpTermClosedBar" class="cmp-term-closed-bar" style="display:none;">
+            <span style="font-size:12.5px; color:var(--muted);">Terminal closed / left. Launch a fresh shell anytime.</span>
+            <button id="cmpReopenTermBtn" type="button" class="btn btn-primary btn-sm">Open New Terminal (Ctrl+`)</button>
+          </div>
+
+          <!-- Real VS Code-style Terminal + Problems Panel -->
+          <div id="cmpTermPanel" class="cmp-pane cmp-term-panel" style="flex:1;">
+            <div class="cmp-term-topbar">
+              <div class="cmp-term-view-tabs" role="tablist">
+                <button type="button" id="cmpTabTerminal" class="cmp-term-vtab active" data-term-view="terminal">TERMINAL</button>
+                <button type="button" id="cmpTabProblems" class="cmp-term-vtab" data-term-view="problems">PROBLEMS <span id="cmpProblemsBadge" class="cmp-prob-count">0</span></button>
+                <button type="button" id="cmpTabPreview" class="cmp-term-vtab" data-term-view="preview" style="display:none;">PREVIEW</button>
+              </div>
+              <div class="cmp-term-actions">
+                <div id="cmpSessionTabs" class="cmp-session-tabs"></div>
+                <button id="cmpNewTermBtn" type="button" class="cmp-term-icon-btn" title="New Terminal Tab">+</button>
+                <button id="cmpMaxTermBtn" type="button" class="cmp-term-icon-btn" title="Maximize / Restore Terminal">Max</button>
+                <button id="cmpCopyOutBtn" type="button" class="cmp-term-icon-btn" title="Copy terminal scrollback">Copy</button>
+                <button id="cmpClearOutBtn" type="button" class="cmp-term-icon-btn" title="Clear terminal (Ctrl+L)">Clear</button>
+                <button id="cmpKillTermBtn" type="button" class="cmp-term-icon-btn danger" title="Exit &amp; Leave Terminal (Ctrl+`)">Leave</button>
               </div>
             </div>
+
             <iframe id="cmpWebFrame" class="cmp-web-frame" sandbox="allow-scripts" title="Live HTML CSS JS Preview" style="display:none;"></iframe>
-            <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite">ZCOER Virtual Terminal ready. Run any manual command (e.g., help, gcc main.c -o app &amp;&amp; ./app, python -c "print(2+2)", node -e "console.log(42)", mkdir, ls).</div>
-            <div class="cmp-term-prompt-row">
-              <span id="cmpTermPrompt" class="cmp-term-prompt">student@zcoer-lab:~$</span>
-              <input id="cmpTermInput" type="text" class="cmp-term-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Run manual command (e.g., python -c &quot;print(1+1)&quot;, gcc main.c -o app && ./app, ls, cat)..." aria-label="Integrated terminal command input" />
+
+            <!-- Interactive XTerm Console Viewport -->
+            <div id="cmpTermViewport" class="cmp-term-viewport">
+              <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite"></div>
+              <div class="cmp-term-inline-prompt">
+                <span id="cmpTermPrompt" class="cmp-term-prompt">student@zcoer-lab:~$</span>
+                <input id="cmpTermInput" type="text" class="cmp-term-input" autocomplete="off" autocapitalize="off" spellcheck="false"
+                  placeholder="Type shell command (help, ls -la, gcc main.c -o app && ./app, python, node, exit)..."
+                  aria-label="Integrated terminal command input" />
+              </div>
+            </div>
+
+            <!-- Problems Panel -->
+            <div id="cmpProblemsPane" class="cmp-problems-pane" style="display:none;">
+              <div style="padding:18px; text-align:center; color:var(--muted); font-size:12.5px;">No compiler or runtime diagnostics reported.</div>
+            </div>
+
+            <!-- Quick Shell Chips Bar -->
+            <div class="cmp-term-quickbar">
+              <span style="font-size:10.5px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.05em;">Quick:</span>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="help">help</button>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="ls -la">ls -la</button>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="tree">tree</button>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="run">run</button>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="python">python REPL</button>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="node">node REPL</button>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="clear">clear</button>
+              <button type="button" class="cmp-quick-cmd" data-qcmd="exit">exit</button>
             </div>
           </div>
         </section>
@@ -129,24 +197,24 @@
       <div class="cmp-shortcuts-dialog">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
           <div>
-            <h2 id="cmpShortcutsTitle" style="font-size:17px; font-weight:700;">VS Code Editor Shortcuts</h2>
-            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Standard IDE keybindings active inside the ZCOER Virtual Compiler and Integrated Terminal.</p>
+            <h2 id="cmpShortcutsTitle" style="font-size:17px; font-weight:700;">VS Code Editor &amp; Terminal Shortcuts</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Standard IDE keybindings active inside ZCOER Virtual Compiler and Integrated Terminal.</p>
           </div>
           <button id="cmpShortcutsCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
         </div>
         <div class="cmp-shortcuts-grid">
           <div class="cmp-shortcut-row"><span>Run Active Program</span><span><kbd class="cmp-kbd">Ctrl+Enter</kbd> / <kbd class="cmp-kbd">F5</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Toggle / Leave Terminal</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Toggle File Explorer</span><kbd class="cmp-kbd">Ctrl + B</kbd></div>
+          <div class="cmp-shortcut-row"><span>Find in Editor</span><kbd class="cmp-kbd">Ctrl + F</kbd></div>
           <div class="cmp-shortcut-row"><span>Toggle Line Comment</span><kbd class="cmp-kbd">Ctrl + /</kbd></div>
           <div class="cmp-shortcut-row"><span>Move Line Up / Down</span><kbd class="cmp-kbd">Alt + Up / Down</kbd></div>
           <div class="cmp-shortcut-row"><span>Copy Line Up / Down</span><kbd class="cmp-kbd">Shift + Alt + Up / Down</kbd></div>
           <div class="cmp-shortcut-row"><span>Delete Line</span><kbd class="cmp-kbd">Ctrl + Shift + K</kbd></div>
           <div class="cmp-shortcut-row"><span>Select Word / Next Match</span><kbd class="cmp-kbd">Ctrl + D</kbd></div>
           <div class="cmp-shortcut-row"><span>Select Current Line</span><kbd class="cmp-kbd">Ctrl + L</kbd></div>
-          <div class="cmp-shortcut-row"><span>Format / Auto-Indent Document</span><kbd class="cmp-kbd">Alt + Shift + F</kbd></div>
-          <div class="cmp-shortcut-row"><span>Indent / Outdent Line</span><span><kbd class="cmp-kbd">Tab</kbd> / <kbd class="cmp-kbd">Ctrl+]</kbd> / <kbd class="cmp-kbd">Ctrl+[</kbd></span></div>
-          <div class="cmp-shortcut-row"><span>Save Draft &amp; Download File</span><kbd class="cmp-kbd">Ctrl + S</kbd></div>
-          <div class="cmp-shortcut-row"><span>Focus Terminal / Editor</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
-          <div class="cmp-shortcut-row"><span>Auto-Close Brackets &amp; Quotes</span><kbd class="cmp-kbd">() [] {} "" ''</kbd></div>
+          <div class="cmp-shortcut-row"><span>Format Document</span><kbd class="cmp-kbd">Alt + Shift + F</kbd></div>
+          <div class="cmp-shortcut-row"><span>Clear / Interrupt / Exit Terminal</span><span><kbd class="cmp-kbd">Ctrl+L</kbd> / <kbd class="cmp-kbd">Ctrl+C</kbd> / <kbd class="cmp-kbd">exit</kbd></span></div>
         </div>
       </div>
     </div>

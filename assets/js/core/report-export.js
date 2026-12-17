@@ -10,7 +10,45 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  function buildObservationPlotSvg(observations) {
+    if (!Array.isArray(observations) || observations.length < 2) return '';
+    const keys = Object.keys(observations[0]).filter((k) => k !== 'recordedAt');
+    const numCols = keys.filter((k) => observations.every((r) => !Number.isNaN(parseFloat(r[k])) && Number.isFinite(Number(r[k]))));
+    if (!numCols.length) return '';
+    const yCol = numCols[numCols.length - 1];
+    const xCol = numCols.length >= 2 ? numCols[0] : null;
+    const pts = observations.map((r, i) => ({ x: xCol ? Number(r[xCol]) : (i + 1), y: Number(r[yCol]) }));
+    const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const W = 560, H = 165, pad = { l: 48, r: 18, t: 18, b: 28 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    const px = (v) => pad.l + (maxX > minX ? ((v - minX) / (maxX - minX)) * pw : pw * 0.5);
+    const py = (v) => pad.t + ph - (maxY > minY ? ((v - minY) / (maxY - minY)) * ph : ph * 0.5);
+    const sortedPts = [...pts].sort((a, b) => a.x - b.x);
+    const pathD = sortedPts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${px(p.x).toFixed(1)} ${py(p.y).toFixed(1)}`).join(' ');
+    const fmtAxis = (c) => String(c || '').replace(/_/g, ' ').replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+    return `
+      <div style="margin:12px 0; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc;">
+        <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#475569; margin-bottom:6px;">
+          Observation Plot: ${esc(fmtAxis(yCol))} vs ${esc(xCol ? fmtAxis(xCol) : 'Trial #')}
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:165px; display:block;">
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="${pad.l}" y1="${pad.t + ph}" x2="${pad.l + pw}" y2="${pad.t + ph}" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="${pathD}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+          ${sortedPts.map((p) => `<circle cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>`).join('')}
+          <text x="${pad.l}" y="${H - 6}" font-size="10" fill="#64748b">${xCol ? minX : 'Trial 1'}</text>
+          <text x="${pad.l + pw}" y="${H - 6}" text-anchor="end" font-size="10" fill="#64748b">${xCol ? maxX : `Trial ${pts.length}`}</text>
+          <text x="6" y="${pad.t + 8}" font-size="10" fill="#64748b">${maxY.toFixed(2)}</text>
+          <text x="6" y="${pad.t + ph}" font-size="10" fill="#64748b">${minY.toFixed(2)}</text>
+        </svg>
+      </div>
+    `;
+  }
+
   ZCOER.report = {
+    buildObservationPlotSvg,
     downloadHtmlReport: function (exp, profile, observations, conclusionNote, isCompleted, extraOpts) {
       const opts = extraOpts || {};
       const includeDetails = opts.includeDetails !== false;
@@ -89,7 +127,7 @@
   <h2>1. Aim &amp; Objective</h2><p>${esc(exp.aim)}</p>
   ${objHtml}
   ${procHtml}
-  <h2>${nextIdx}. Simulation Observations</h2>${statsRows}${tableHtml}
+  <h2>${nextIdx}. Simulation Observations</h2>${statsRows}${buildObservationPlotSvg(observations)}${tableHtml}
   <h2>${nextIdx + 1}. Result, Inference &amp; Conclusion</h2>${resultHtml}<p>${esc(conclusionNote || 'Experiment completed and verified using ZCOER Virtual Labs workbench.')}</p>
   <div class="sign-grid">
     <div><div class="sign-line">Student Signature (${esc(profile.prn || 'ZPRN')})</div></div>
