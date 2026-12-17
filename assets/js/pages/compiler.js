@@ -1139,7 +1139,7 @@ builtins.input = __zcoer_input
         webFrame.srcdoc = '';
         telEngine.textContent = 'Sandboxed Browser Frame';
         telStatus.textContent = 'Ready';
-        telStatus.style.color = '';
+        telStatus.className = '';
         telTime.textContent = '-';
         telExit.textContent = '-';
         return;
@@ -1162,7 +1162,7 @@ builtins.input = __zcoer_input
       webFrame.srcdoc = bridge + getEditorCode();
       telEngine.textContent = 'Sandboxed Browser Frame';
       telStatus.textContent = 'Rendered Live';
-      telStatus.style.color = 'var(--success)';
+      telStatus.className = 'is-ok';
       telTime.textContent = `${Math.max(1, Math.round(performance.now() - t0))} ms`;
       telExit.textContent = '0';
       appendTerm('[Live HTML/CSS/JS Preview updated in PREVIEW tab]', 'cmp-term-ok');
@@ -1180,7 +1180,7 @@ builtins.input = __zcoer_input
       else {
         webFrame.srcdoc = '';
         telStatus.textContent = 'Ready';
-        telStatus.style.color = '';
+        telStatus.className = '';
         telTime.textContent = '-';
         telExit.textContent = '-';
       }
@@ -1193,7 +1193,7 @@ builtins.input = __zcoer_input
       telEngine.textContent = res.engine || '-';
       const ok = Number(res.exitCode) === 0;
       telStatus.textContent = ok ? 'Completed' : 'Error / Non-Zero';
-      telStatus.style.color = ok ? 'var(--success)' : 'var(--danger)';
+      telStatus.className = ok ? 'is-ok' : 'is-err';
       telTime.textContent = typeof res.elapsedMs === 'number' ? `${res.elapsedMs} ms` : '-';
       telExit.textContent = String(res.exitCode ?? '-');
 
@@ -1251,7 +1251,7 @@ builtins.input = __zcoer_input
       runBtn.disabled = true;
       runBtn.textContent = activeLang === 'python' && pyMode === 'wasm' ? 'Loading / Running Pyodide...' : 'Running...';
       telStatus.textContent = 'Running...';
-      telStatus.style.color = 'var(--primary)';
+      telStatus.className = '';
       telTime.textContent = '...';
       telExit.textContent = '-';
       appendToSession(targetSess, cmdHeader, 'cmp-term-cmd');
@@ -1490,14 +1490,14 @@ builtins.input = __zcoer_input
         return { stdout: '[HTML/CSS/JS live preview rendered]', stderr: '', exitCode: 0 };
       }
       telStatus.textContent = 'Running...';
-      telStatus.style.color = 'var(--primary)';
+      telStatus.className = '';
       telTime.textContent = '...';
       telExit.textContent = '-';
       const res = await executeCode(langId, sourceCode, stdinText, pyMode);
       telEngine.textContent = res.engine || langId;
       const ok = Number(res.exitCode) === 0;
       telStatus.textContent = ok ? 'Completed' : 'Error / Non-Zero';
-      telStatus.style.color = ok ? 'var(--success)' : 'var(--danger)';
+      telStatus.className = ok ? 'is-ok' : 'is-err';
       telTime.textContent = typeof res.elapsedMs === 'number' ? `${res.elapsedMs} ms` : '-';
       telExit.textContent = String(res.exitCode ?? '-');
       if (res.stderr) updateProblems(parseCompilerProblems(res.stderr, getActiveFileName()));

@@ -116,11 +116,15 @@
               <div style="display:flex; gap:4px;">
                 <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="New workspace file">+ File</button>
                 <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="New folder">+ Dir</button>
-                <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace backup (.json)">Export</button>
-                <label class="cmp-term-icon-btn" title="Import workspace backup (.json)" style="cursor:pointer;">Import<input id="cmpWsImportInput" type="file" accept="application/json" style="display:none;" /></label>
               </div>
             </div>
-            <div class="cmp-explorer-root">PRACTICAL-WORKSPACE</div>
+            <div class="cmp-explorer-root">
+              <span>PRACTICAL-WORKSPACE</span>
+              <span style="display:inline-flex; gap:4px;">
+                <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace backup (.json)">Export</button>
+                <label class="cmp-term-icon-btn" title="Import workspace backup (.json)" style="cursor:pointer;">Import<input id="cmpWsImportInput" type="file" accept="application/json" style="display:none;" /></label>
+              </span>
+            </div>
             <div id="cmpExplorerTree" class="cmp-explorer-tree"></div>
           </aside>
 

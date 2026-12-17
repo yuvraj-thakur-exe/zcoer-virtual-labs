@@ -266,13 +266,24 @@
   color: var(--vsc-muted);
 }
 .cmp-explorer-root {
-  padding: 4px 10px;
-  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--vsc-ink);
   border-top: 1px solid var(--vsc-border);
   border-bottom: 1px solid var(--vsc-border);
+}
+.cmp-explorer-root .cmp-term-icon-btn {
+  border-color: var(--vsc-border);
+  background: var(--vsc-bg);
+  color: var(--vsc-ink);
+  padding: 1px 6px;
+  font-size: 10px;
 }
 .cmp-explorer-tree {
   padding: 6px;
@@ -960,6 +971,20 @@
 }
 .cmp-status-btn:hover {
   background: rgba(255, 255, 255, 0.18);
+}
+#cmpTelStatus {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF !important;
+}
+#cmpTelStatus.is-err {
+  background: #DC2626;
+  color: #FFFFFF !important;
+}
+#cmpTelStatus.is-ok {
+  background: #047857;
+  color: #FFFFFF !important;
 }
 
 /* Modals & Report Strip */
