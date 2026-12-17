@@ -352,7 +352,7 @@
 }
 .cmp-shell.cmp-dock-side .cmp-workbench-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.15fr) 5px minmax(0, 0.95fr);
 }
 .cmp-shell.cmp-dock-side .cmp-editor-pane {
   border-right: 1px solid var(--vsc-border);
@@ -385,7 +385,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 6px 10px 6px 12px;
   border: none;
   border-right: 1px solid var(--vsc-border);
   border-top: 2px solid transparent;
@@ -401,6 +401,48 @@
   background: var(--vsc-bg);
   color: var(--vsc-ink);
   border-top-color: var(--vsc-accent);
+}
+.cmp-tab-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  padding: 0 3px;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cmp-tab-close:hover {
+  opacity: 1;
+  background: rgba(128, 128, 128, 0.22);
+}
+
+/* Drag Resizer Handle */
+.cmp-resizer {
+  height: 5px;
+  background: var(--vsc-border);
+  cursor: row-resize;
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+.cmp-resizer:hover,
+.cmp-resizer.is-dragging {
+  background: var(--vsc-accent);
+}
+.cmp-shell.cmp-dock-side .cmp-workbench-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 5px minmax(0, 0.95fr);
+}
+.cmp-shell.cmp-dock-side .cmp-resizer {
+  height: auto;
+  width: 5px;
+  cursor: col-resize;
+}
+
+.CodeMirror .cm-error-line {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-left: 3px solid #ef4444;
 }
 
 .cmp-find-bar {
@@ -832,6 +874,17 @@
   cursor: pointer;
 }
 .cmp-prob-item:hover { border-color: #3B82F6; background: #2A2D2E; }
+.cmp-prob-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: #202124;
+  border: 1px solid #303134;
+}
 
 .cmp-term-quickbar {
   display: flex;
@@ -895,6 +948,18 @@
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.18);
   font-family: var(--font-mono);
+}
+.cmp-status-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 1px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cmp-status-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 /* Modals & Report Strip */
@@ -1048,6 +1113,7 @@
     max-height: 360px;
   }
   .cmp-mobile-keys { display: flex; }
+  .cmp-resizer { display: none; }
   .cmp-status-hint { display: none; }
   #cmpLayoutBtn { display: none; }
 }

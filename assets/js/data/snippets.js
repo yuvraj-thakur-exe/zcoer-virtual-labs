@@ -99,6 +99,52 @@ int main(void) {
   return 0;
 }
 `
+      },
+      {
+        id: 'c-matrix',
+        title: '2x2 Matrix Multiplication',
+        desc: 'Compute product matrix C = A x B for engineering linear systems.',
+        stdin: '',
+        code:
+`#include <stdio.h>
+
+int main(void) {
+  int a[2][2] = {{1, 2}, {3, 4}};
+  int b[2][2] = {{5, 6}, {7, 8}};
+  int c[2][2] = {{0, 0}, {0, 0}};
+  for (int i = 0; i < 2; i++) {
+    for (int j = 0; j < 2; j++) {
+      for (int k = 0; k < 2; k++) c[i][j] += a[i][k] * b[k][j];
+      printf("%4d", c[i][j]);
+    }
+    printf("\\n");
+  }
+  return 0;
+}
+`
+      },
+      {
+        id: 'c-rec-ncr',
+        title: 'Factorial & Binomial nCr (Interactive)',
+        desc: 'Reads n and r in terminal and prints factorial and nCr.',
+        stdin: '',
+        code:
+`#include <stdio.h>
+
+long long fact(int n) {
+  return (n <= 1) ? 1 : n * fact(n - 1);
+}
+
+int main(void) {
+  int n = 0, r = 0;
+  printf("Enter n and r: ");
+  if (scanf("%d %d", &n, &r) == 2 && n >= r && r >= 0) {
+    long long ncr = fact(n) / (fact(r) * fact(n - r));
+    printf("%dC%d = %lld\\n", n, r, ncr);
+  }
+  return 0;
+}
+`
       }
     ],
     cpp: [
@@ -154,6 +200,19 @@ int main() {
     ],
     python: [
       {
+        id: 'py-ohm-interactive',
+        title: "Interactive Ohm's Law (input() in Terminal)",
+        desc: 'Prompts for voltage and resistance directly inside terminal.',
+        stdin: '',
+        code:
+`v = float(input("Enter voltage (V): "))
+r = float(input("Enter resistance (Ohm): "))
+i_ma = (v / r) * 1000.0 if r != 0 else 0.0
+p_mw = v * i_ma
+print(f"Current = {i_ma:.2f} mA | Power = {p_mw:.2f} mW")
+`
+      },
+      {
         id: 'py-regression',
         title: 'Linear Least Squares Fit (Pure Python)',
         desc: 'Compute slope m and intercept b for experimental sensor readings.',
@@ -192,6 +251,26 @@ print("BFS Order:", order)
       }
     ],
     java: [
+      {
+        id: 'java-scanner',
+        title: 'Interactive Scanner Sum + Average',
+        desc: 'Reads two integers using java.util.Scanner in terminal.',
+        stdin: '',
+        code:
+`import java.util.Scanner;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a: ");
+    int a = sc.nextInt();
+    System.out.print("Enter b: ");
+    int b = sc.nextInt();
+    System.out.printf("Sum = %d | Avg = %.2f%n", a + b, (a + b) / 2.0);
+  }
+}
+`
+      },
       {
         id: 'java-main',
         title: 'Java 21 OOP Practical Starter',

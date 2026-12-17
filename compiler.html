@@ -116,6 +116,8 @@
               <div style="display:flex; gap:4px;">
                 <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="New workspace file">+ File</button>
                 <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="New folder">+ Dir</button>
+                <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace backup (.json)">Export</button>
+                <label class="cmp-term-icon-btn" title="Import workspace backup (.json)" style="cursor:pointer;">Import<input id="cmpWsImportInput" type="file" accept="application/json" style="display:none;" /></label>
               </div>
             </div>
             <div class="cmp-explorer-root">PRACTICAL-WORKSPACE</div>
@@ -143,6 +145,14 @@
                 <button id="cmpReplaceOneBtn" type="button" class="cmp-term-icon-btn">Replace</button>
                 <button id="cmpReplaceAllBtn" type="button" class="cmp-term-icon-btn">All</button>
                 <button id="cmpFindCloseBtn" type="button" class="cmp-term-icon-btn">Close</button>
+              </div>
+
+              <!-- Go To Line Bar (Ctrl+G) -->
+              <div id="cmpGotoBar" class="cmp-find-bar" style="display:none;">
+                <span class="mono" style="font-size:12px; font-weight:700;">Go to Line:</span>
+                <input id="cmpGotoInput" type="number" min="1" class="cmp-find-input" style="max-width:140px;" placeholder="Line #..." aria-label="Go to line number" />
+                <button id="cmpGotoGoBtn" type="button" class="cmp-term-icon-btn">Jump</button>
+                <button id="cmpGotoCloseBtn" type="button" class="cmp-term-icon-btn">Close</button>
               </div>
 
               <div class="cmp-editor-wrap" id="cmpEditorWrap">
@@ -178,6 +188,9 @@
                 <button type="button" class="cmp-mkey cmp-mkey-run" data-maction="run">Run</button>
               </div>
             </section>
+
+            <!-- Draggable Split Resizer -->
+            <div id="cmpResizer" class="cmp-resizer" role="separator" aria-label="Drag to resize editor and terminal (double click to reset)" title="Drag to resize pane · Double-click to reset"></div>
 
             <!-- Closed Terminal Bar -->
             <div id="cmpTermClosedBar" class="cmp-term-closed-bar" style="display:none;">
@@ -258,10 +271,11 @@
             <span class="cmp-status-item">Exit: <span id="cmpTelExit">-</span></span>
           </div>
           <div class="cmp-status-right">
-            <span id="cmpCursorPos">Ln 1, Col 1</span>
+            <button type="button" id="cmpCursorPos" class="cmp-status-btn" title="Go to Line (Ctrl+G)">Ln 1, Col 1</button>
+            <button type="button" id="cmpWrapToggle" class="cmp-status-btn" title="Toggle Word Wrap (Alt+Z)">Wrap: Off</button>
             <span>Spaces: 2</span>
             <span>UTF-8</span>
-            <span class="cmp-status-hint"><kbd>Ctrl+Shift+P</kbd> Commands &middot; <kbd>Ctrl+Space</kbd> Suggest &middot; <kbd>Ctrl+`</kbd> Terminal</span>
+            <span class="cmp-status-hint"><kbd>Ctrl+Shift+P</kbd> Commands &middot; <kbd>Ctrl+G</kbd> Line &middot; <kbd>Alt+Z</kbd> Wrap &middot; <kbd>Ctrl+`</kbd> Terminal</span>
           </div>
         </footer>
       </div>
@@ -292,6 +306,8 @@
           <div class="cmp-shortcut-row"><span>Run Active Program</span><span><kbd class="cmp-kbd">Ctrl+Enter</kbd> / <kbd class="cmp-kbd">F5</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Toggle / Leave Terminal</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Toggle File Explorer</span><kbd class="cmp-kbd">Ctrl + B</kbd></div>
+          <div class="cmp-shortcut-row"><span>Go to Line Number</span><kbd class="cmp-kbd">Ctrl + G</kbd></div>
+          <div class="cmp-shortcut-row"><span>Toggle Word Wrap</span><kbd class="cmp-kbd">Alt + Z</kbd></div>
           <div class="cmp-shortcut-row"><span>Find &amp; Replace</span><kbd class="cmp-kbd">Ctrl + F</kbd></div>
           <div class="cmp-shortcut-row"><span>Toggle Line Comment</span><kbd class="cmp-kbd">Ctrl + /</kbd></div>
           <div class="cmp-shortcut-row"><span>Move Line Up / Down</span><kbd class="cmp-kbd">Alt + Up / Down</kbd></div>

@@ -477,6 +477,15 @@ builtins.input = __zcoer_input
     const replaceOneBtn = document.getElementById('cmpReplaceOneBtn');
     const replaceAllBtn = document.getElementById('cmpReplaceAllBtn');
     const findCloseBtn = document.getElementById('cmpFindCloseBtn');
+    const gotoBar = document.getElementById('cmpGotoBar');
+    const gotoInput = document.getElementById('cmpGotoInput');
+    const gotoGoBtn = document.getElementById('cmpGotoGoBtn');
+    const gotoCloseBtn = document.getElementById('cmpGotoCloseBtn');
+    const wrapToggleBtn = document.getElementById('cmpWrapToggle');
+    const resizerEl = document.getElementById('cmpResizer');
+    const workbenchSplitEl = document.getElementById('cmpWorkbenchSplit');
+    const wsExportBtn = document.getElementById('cmpWsExportBtn');
+    const wsImportInput = document.getElementById('cmpWsImportInput');
 
     const runtimeBadge = document.getElementById('cmpRuntimeBadge');
     const telEngine = document.getElementById('cmpTelEngine');
@@ -528,6 +537,9 @@ builtins.input = __zcoer_input
     let currentTermView = 'terminal'; // 'terminal' | 'problems' | 'preview'
     let terminalVisible = true;
     let currentProblems = [];
+    let openTabKeys = []; // e.g. 'lang:c', 'vfs:~/helper.c'
+    let wordWrapOn = false;
+    let errorLineHandles = [];
 
     const showToast = (msg) => {
       if (!toastEl) return;
@@ -679,21 +691,64 @@ builtins.input = __zcoer_input
       }
     };
 
+    const ensureOpenTab = (key) => {
+      if (!openTabKeys.includes(key)) openTabKeys.push(key);
+    };
+
     const renderOpenTabs = () => {
       if (!openTabsEl) return;
-      const meta = getLangMeta(activeLang);
-      const activeName = activeVfsPath ? activeVfsPath.split('/').pop() : meta.file;
-      const tabs = [];
-      tabs.push(`<button type="button" class="cmp-file-tab ${!activeVfsPath ? 'active' : ''}" data-open-lang="${esc(activeLang)}">${ZCOER.icon('fileText', 13)}<span>${esc(meta.file)}</span></button>`);
-      if (activeVfsPath) {
-        tabs.push(`<button type="button" class="cmp-file-tab active" data-open-vfs="${esc(activeVfsPath)}">${ZCOER.icon('fileText', 13)}<span>${esc(activeName)}</span></button>`);
-      }
-      openTabsEl.innerHTML = tabs.join('');
-      openTabsEl.querySelectorAll('[data-open-lang]').forEach((b) => {
-        b.addEventListener('click', () => {
-          activeVfsPath = null;
-          loadActiveContent();
-          renderExplorerTree();
+      const activeKey = activeVfsPath ? `vfs:${activeVfsPath}` : `lang:${activeLang}`;
+      ensureOpenTab(activeKey);
+      const EXT_SHORT = { c: 'C', cpp: 'C++', python: 'PY', java: 'JV', javascript: 'JS', typescript: 'TS', sql: 'SQL', web: 'WEB' };
+      openTabsEl.innerHTML = openTabKeys.map((k) => {
+        const isAct = k === activeKey;
+        let label = '', badge = 'TXT', hasCode = false;
+        if (k.startsWith('lang:')) {
+          const lid = k.slice(5);
+          const meta = getLangMeta(lid);
+          label = meta.file;
+          badge = EXT_SHORT[lid] || 'TXT';
+          hasCode = isAct ? Boolean(getEditorCode().trim()) : Boolean(drafts[lid] && drafts[lid].code && drafts[lid].code.trim());
+        } else {
+          const vp = k.slice(4);
+          label = vp.split('/').pop();
+          const det = detectLangFromFilename(label);
+          badge = EXT_SHORT[det] || 'TXT';
+          hasCode = Boolean((isAct ? getEditorCode() : (vfs.files[vp] || '')).trim());
+        }
+        return `<div class="cmp-file-tab ${isAct ? 'active' : ''}" data-tab-key="${esc(k)}">
+          <span class="cmp-ext-badge">${esc(badge)}</span>
+          <span>${esc(label)}${hasCode ? ' \u2022' : ''}</span>
+          ${openTabKeys.length > 1 ? `<button type="button" class="cmp-tab-close" data-tab-close="${esc(k)}" title="Close tab" aria-label="Close ${esc(label)}">&times;</button>` : ''}
+        </div>`;
+      }).join('');
+
+      openTabsEl.querySelectorAll('[data-tab-key]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-tab-close]')) return;
+          const k = el.getAttribute('data-tab-key');
+          if (k.startsWith('lang:')) {
+            const lid = k.slice(5);
+            if (lid !== activeLang) { activeVfsPath = null; selectLanguage(lid); }
+            else { activeVfsPath = null; loadActiveContent(); renderExplorerTree(); }
+          } else {
+            openFileInEditor(k.slice(4));
+          }
+        });
+      });
+
+      openTabsEl.querySelectorAll('[data-tab-close]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const k = btn.getAttribute('data-tab-close');
+          openTabKeys = openTabKeys.filter((x) => x !== k);
+          if (k === activeKey && openTabKeys.length) {
+            const nextK = openTabKeys[openTabKeys.length - 1];
+            if (nextK.startsWith('lang:')) { activeVfsPath = null; selectLanguage(nextK.slice(5)); }
+            else openFileInEditor(nextK.slice(4));
+          } else {
+            renderOpenTabs();
+          }
         });
       });
     };
@@ -872,8 +927,22 @@ builtins.input = __zcoer_input
     tabProblems?.addEventListener('click', () => setTermView('problems'));
     tabPreview?.addEventListener('click', () => setTermView('preview'));
 
+    const applyProblemMarkers = (list) => {
+      if (!cm) return;
+      errorLineHandles.forEach((h) => { try { cm.removeLineClass(h, 'background', 'cm-error-line'); } catch {} });
+      errorLineHandles = [];
+      (list || []).forEach((p) => {
+        const idx = Math.max(0, (Number(p.line) || 1) - 1);
+        if (idx < cm.lineCount()) {
+          const h = cm.addLineClass(idx, 'background', 'cm-error-line');
+          errorLineHandles.push(h);
+        }
+      });
+    };
+
     function updateProblems(list) {
       currentProblems = Array.isArray(list) ? list : [];
+      applyProblemMarkers(currentProblems);
       if (problemsBadge) {
         problemsBadge.textContent = String(currentProblems.length);
         problemsBadge.classList.toggle('has-errors', currentProblems.length > 0);
@@ -883,12 +952,19 @@ builtins.input = __zcoer_input
         problemsPane.innerHTML = '<div style="padding:18px; text-align:center; color:#94a3b8; font-size:12.5px;">No compiler or runtime diagnostics reported.</div>';
         return;
       }
-      problemsPane.innerHTML = currentProblems.map((p, i) => `
-        <button type="button" class="cmp-prob-item" data-prob-line="${p.line}" data-prob-idx="${i}">
-          <span><strong>${esc(p.severity.toUpperCase())}:</strong> ${esc(p.message)}</span>
-          <span style="color:#60a5fa; white-space:nowrap;">${esc(p.file)} : Ln ${p.line}</span>
-        </button>
-      `).join('');
+      problemsPane.innerHTML = `
+        <div class="cmp-prob-toolbar">
+          <span style="font-size:12px; color:#fca5a5; font-weight:700;">${currentProblems.length} Diagnostic${currentProblems.length === 1 ? '' : 's'} — click any issue to jump to line</span>
+          <button type="button" id="cmpProbAiFixBtn" class="cmp-term-inline-btn">Build AI Fix Prompt</button>
+        </div>
+        ${currentProblems.map((p, i) => `
+          <button type="button" class="cmp-prob-item" data-prob-line="${p.line}" data-prob-idx="${i}">
+            <span><strong>${esc(p.severity.toUpperCase())}:</strong> ${esc(p.message)}</span>
+            <span style="color:#60a5fa; white-space:nowrap;">${esc(p.file)} : Ln ${p.line}</span>
+          </button>
+        `).join('')}
+      `;
+      problemsPane.querySelector('#cmpProbAiFixBtn')?.addEventListener('click', () => openAiModal('debug'));
       problemsPane.querySelectorAll('[data-prob-line]').forEach((btn) => {
         btn.addEventListener('click', () => {
           jumpEditorToLine(Math.max(1, Number(btn.getAttribute('data-prob-line')) || 1));
@@ -1129,7 +1205,18 @@ builtins.input = __zcoer_input
       const targetSess = sess || ensureTerminalVisible();
       if (outStr) appendToSession(targetSess, outStr);
       else if (!errStr) appendToSession(targetSess, '(Process exited with code 0 — no stdout output)', 'cmp-term-sys');
-      if (errStr) appendToSession(targetSess, errStr, 'cmp-terminal-err');
+      if (errStr) {
+        appendToSession(targetSess, errStr, 'cmp-terminal-err');
+        if (targetSess && targetSess.logEl) {
+          const fixBar = document.createElement('div');
+          fixBar.className = 'cmp-term-inline-actions';
+          fixBar.innerHTML = `
+            <button type="button" class="cmp-term-inline-btn" data-term-act="ai-fix">Build AI Fix Prompt</button>
+            <button type="button" class="cmp-term-inline-btn" data-term-act="show-problems">View Problems (${currentProblems.length})</button>
+          `;
+          targetSess.logEl.appendChild(fixBar);
+        }
+      }
     };
 
     global.addEventListener('message', (ev) => {
@@ -1716,22 +1803,38 @@ builtins.input = __zcoer_input
 
       let outText = '', errText = '', exitCode = 0, suppressEmit = false;
 
-      if (bin === 'help') {
+      if (bin === 'help' || bin === 'man') {
         outText =
           'ZCOER VS Code Terminal — Live Shell, Interactive REPL & Compiler Toolchain:\n' +
           '  Interactive Languages & REPLs:\n' +
           '    python | python3            Start interactive Python REPL (>>>) or run python <file.py>\n' +
           '    node                        Start interactive JavaScript REPL (>) or run node <file.js>\n' +
-          '    gcc [file.c] [-o bin]       Compile C; chain && ./bin (supports live stdin> prompts!)\n' +
+          '    gcc [file.c] [-o bin]       Compile C; chain && ./bin (supports interactive scanf!)\n' +
           '    g++ [file.cpp] [-o bin]     Compile C++17; chain && ./bin\n' +
           '    javac / java / tsc / sqlite3 / run [file]\n' +
-          '  POSIX Filesystem & Editor (~ = /home/zcoer/practical-workspace):\n' +
+          '  Engineering & POSIX Shell Tools (~ = /home/zcoer/practical-workspace):\n' +
+          '    calc <expr>                 Scientific math (e.g. calc sqrt(3^2 + 4^2), sin(pi/6))\n' +
+          '    time <cmd>                  Measure wall-clock execution duration (e.g. time run main.c)\n' +
           '    ls [-la] | tree | find | cd <dir> | pwd | mkdir <d> | touch <f> | diff <a b>\n' +
           '    cat <f> | cat > <f> | head | tail | wc | grep | sort | cp | mv | rm [-rf]\n' +
-          '    nano/edit/open/code <f> | export K=V | alias ll="ls -la" | curl <url>\n' +
+          '    history [-c] | reset | nano/edit/open/code <f> | export K=V | curl <url>\n' +
           '  Session Control: exit (leave terminal), Ctrl+` (toggle), Ctrl+L (clear), Ctrl+D (EOF)';
         appendToSession(sess, outText, 'cmp-term-sys');
         return 0;
+      }
+      if (bin === 'reset') {
+        if (sess.logEl) sess.logEl.innerHTML = '';
+        updateProblems([]);
+        lastOutputText = '';
+        appendToSession(sess, 'Terminal and diagnostics reset.', 'cmp-term-sys');
+        return 0;
+      }
+      if (bin === 'time' && args.length) {
+        const t0 = performance.now();
+        const code = await execSingleStatement(sess, args.join(' '));
+        const ms = Math.round(performance.now() - t0);
+        appendToSession(sess, `\nreal\t${(ms / 1000).toFixed(3)}s (${ms} ms)`, 'cmp-term-sys');
+        return code;
       }
       if (bin === 'shortcuts') { shortcutsModal?.classList.add('open'); return 0; }
       if (bin === 'pwd') {
@@ -1740,7 +1843,10 @@ builtins.input = __zcoer_input
       else if (bin === 'id') { outText = 'uid=1000(student) gid=1000(zcoer-lab) groups=1000(zcoer-lab)'; }
       else if (bin === 'uname') { outText = args.includes('-a') ? 'Linux zcoer-ide 6.8.0-wasm #1 SMP x86_64 GNU/Linux' : 'Linux'; }
       else if (bin === 'date') { outText = new Date().toString(); }
-      else if (bin === 'history') { outText = sess.history.map((c, i) => `  ${String(i + 1).padStart(3, ' ')}  ${c}`).join('\n'); }
+      else if (bin === 'history') {
+        if (args[0] === '-c') { sess.history = []; sess.histPos = 0; suppressEmit = true; }
+        else outText = sess.history.map((c, i) => `  ${String(i + 1).padStart(3, ' ')}  ${c}`).join('\n');
+      }
       else if (bin === 'export') {
         const expr = args.join(' ');
         const eq = expr.indexOf('=');
@@ -1771,11 +1877,18 @@ builtins.input = __zcoer_input
         }));
         outText = expanded.join(bin === 'printf' ? '' : ' ');
       } else if (bin === 'calc' || bin === 'expr') {
-        const exprStr = args.join(' ').trim();
-        if (!exprStr || !/^[0-9+\-*/%().\s]+$/.test(exprStr)) { errText = `Invalid arithmetic expression: ${exprStr}`; exitCode = 1; }
-        else {
-          try { outText = String(Function(`"use strict"; return (${exprStr});`)()); }
-          catch (e) { errText = e.message; exitCode = 1; }
+        const rawExpr = args.join(' ').trim();
+        const normalized = rawExpr.replace(/\^/g, '**');
+        if (!normalized || !/^[0-9+\-*/%().,\s_a-zA-Z]+$/.test(normalized) || /\b(window|document|globalThis|fetch|eval|Function)\b/.test(normalized)) {
+          errText = `Invalid engineering expression: ${rawExpr}`;
+          exitCode = 1;
+        } else {
+          try {
+            const val = Function('sin', 'cos', 'tan', 'sqrt', 'log', 'log10', 'pow', 'abs', 'pi', 'e', `"use strict"; return (${normalized});`)(
+              Math.sin, Math.cos, Math.tan, Math.sqrt, Math.log, Math.log10, Math.pow, Math.abs, Math.PI, Math.E
+            );
+            outText = String(val);
+          } catch (e) { errText = e.message; exitCode = 1; }
         }
       } else if (bin === 'tree') {
         const dirTgt = normalizeVfsPath(args[0] || sess.cwd, sess.cwd);
@@ -2241,6 +2354,10 @@ builtins.input = __zcoer_input
           if (list.length) loadSnippetItem(list[0]);
         } else if (act === 'open-snippets') {
           openPalette('snippet');
+        } else if (act === 'ai-fix') {
+          openAiModal('debug');
+        } else if (act === 'show-problems') {
+          setTermView('problems');
         }
         return;
       }
@@ -2799,12 +2916,15 @@ builtins.input = __zcoer_input
       const commands = paletteFilterMode === 'snippet' ? [] : [
         { kind: 'Command', title: 'Run Active Program', hint: 'Ctrl+Enter / F5', run: handleRun },
         { kind: 'Command', title: 'Format Document', hint: 'Alt+Shift+F', run: formatDocument },
+        { kind: 'Command', title: 'Go to Line Number', hint: 'Ctrl+G', run: () => openGoto() },
+        { kind: 'Command', title: 'Toggle Word Wrap', hint: 'Alt+Z', run: () => toggleWordWrap() },
         { kind: 'Command', title: 'Trigger Autocomplete Hints', hint: 'Ctrl+Space', run: () => triggerEditorAutocomplete() },
         { kind: 'Command', title: 'Toggle Integrated Terminal', hint: 'Ctrl+`', run: toggleTerminalPanel },
         { kind: 'Command', title: 'Spawn New Bash Terminal Tab', hint: 'New Tab', run: () => spawnSession() },
         { kind: 'Command', title: 'Toggle File Explorer Sidebar', hint: 'Ctrl+B', run: () => explorerToggleBtn?.click() },
-        { kind: 'Command', title: 'Find in Active File', hint: 'Ctrl+F', run: openFind },
+        { kind: 'Command', title: 'Find & Replace in Active File', hint: 'Ctrl+F / Ctrl+H', run: openFind },
         { kind: 'Command', title: 'Open AI Debug / Code Explainer Prompt', hint: 'AI Tool', run: () => openAiModal('debug') },
+        { kind: 'Command', title: 'Export Workspace Backup (.json)', hint: 'Backup', run: () => exportWorkspaceJson() },
         { kind: 'Command', title: 'Switch Light / Dark IDE Theme', hint: 'Theme', run: () => document.getElementById('themeToggleBtn')?.click() },
         { kind: 'Command', title: 'Open Developer Studio & Formula Reference', hint: '/developer', run: () => { global.location.href = 'zeal.html?tab=developer'; } }
       ];
@@ -2877,6 +2997,7 @@ builtins.input = __zcoer_input
       if (!shellEl) return;
       const isSide = shellEl.classList.toggle('cmp-dock-side');
       shellEl.classList.toggle('cmp-dock-bottom', !isSide);
+      if (workbenchSplitEl) workbenchSplitEl.style.gridTemplateColumns = '';
       layoutBtn.textContent = isSide ? 'Dock: Side Split' : 'Dock: Bottom';
       if (cm) setTimeout(() => cm.refresh(), 50);
     });
@@ -2922,6 +3043,109 @@ builtins.input = __zcoer_input
       });
     }
 
+    // Go To Line (Ctrl+G), Word Wrap (Alt+Z), Resizer Drag, Workspace Export/Import
+    const openGoto = () => {
+      if (!gotoBar) return;
+      gotoBar.style.display = 'flex';
+      if (gotoInput) {
+        gotoInput.value = '';
+        gotoInput.max = String(getEditorCode().split('\n').length);
+        gotoInput.focus();
+      }
+    };
+    const executeGoto = () => {
+      const n = Math.max(1, parseInt(gotoInput?.value || '1', 10) || 1);
+      if (gotoBar) gotoBar.style.display = 'none';
+      jumpEditorToLine(n);
+    };
+    gotoGoBtn?.addEventListener('click', executeGoto);
+    gotoCloseBtn?.addEventListener('click', () => { if (gotoBar) gotoBar.style.display = 'none'; focusEditor(); });
+    gotoInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); executeGoto(); }
+      else if (e.key === 'Escape') { if (gotoBar) gotoBar.style.display = 'none'; focusEditor(); }
+    });
+    cursorPosEl?.addEventListener('click', openGoto);
+
+    const toggleWordWrap = () => {
+      wordWrapOn = !wordWrapOn;
+      if (cm) { cm.setOption('lineWrapping', wordWrapOn); cm.refresh(); }
+      else { codeEl.style.whiteSpace = wordWrapOn ? 'pre-wrap' : 'pre'; }
+      if (wrapToggleBtn) wrapToggleBtn.textContent = wordWrapOn ? 'Wrap: On' : 'Wrap: Off';
+      showToast(wordWrapOn ? 'Word Wrap enabled (Alt+Z)' : 'Word Wrap disabled (Alt+Z)');
+    };
+    wrapToggleBtn?.addEventListener('click', toggleWordWrap);
+
+    if (resizerEl && workbenchSplitEl) {
+      let dragging = false;
+      resizerEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        resizerEl.classList.add('is-dragging');
+        resizerEl.setPointerCapture?.(e.pointerId);
+        e.preventDefault();
+      });
+      global.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const rect = workbenchSplitEl.getBoundingClientRect();
+        if (shellEl.classList.contains('cmp-dock-side')) {
+          const leftPx = Math.max(240, Math.min(rect.width - 260, e.clientX - rect.left));
+          workbenchSplitEl.style.gridTemplateColumns = `${leftPx}px 5px minmax(0, 1fr)`;
+        } else {
+          const edPx = Math.max(150, Math.min(rect.height - 160, e.clientY - rect.top - 36));
+          if (editorWrapEl) { editorWrapEl.style.minHeight = `${edPx}px`; editorWrapEl.style.maxHeight = `${edPx}px`; }
+          const cmEl = editorWrapEl?.querySelector('.CodeMirror');
+          if (cmEl) { cmEl.style.minHeight = `${edPx}px`; cmEl.style.maxHeight = `${edPx}px`; cm?.refresh(); }
+        }
+      });
+      global.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        resizerEl.classList.remove('is-dragging');
+      });
+      resizerEl.addEventListener('dblclick', () => {
+        workbenchSplitEl.style.gridTemplateColumns = '';
+        if (editorWrapEl) { editorWrapEl.style.minHeight = ''; editorWrapEl.style.maxHeight = ''; }
+        const cmEl = editorWrapEl?.querySelector('.CodeMirror');
+        if (cmEl) { cmEl.style.minHeight = ''; cmEl.style.maxHeight = ''; cm?.refresh(); }
+      });
+    }
+
+    const exportWorkspaceJson = () => {
+      persistCurrentDraft();
+      const payload = { app: 'zcoer-ide-workspace', exportedAt: new Date().toISOString(), activeLang, drafts, vfs };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'zcoer-practical-workspace.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Exported complete workspace JSON');
+    };
+    wsExportBtn?.addEventListener('click', exportWorkspaceJson);
+    wsImportInput?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(String(reader.result || '{}'));
+          if (d.drafts && typeof d.drafts === 'object') { drafts = d.drafts; saveDrafts(drafts); }
+          if (d.vfs && typeof d.vfs === 'object') {
+            vfs.dirs = d.vfs.dirs || { '~': true };
+            vfs.files = d.vfs.files || {};
+            vfs.bins = d.vfs.bins || {};
+            saveVfs();
+          }
+          if (d.activeLang && LANGUAGES.some((l) => l.id === d.activeLang)) activeLang = d.activeLang;
+          activeVfsPath = null;
+          renderLangControls();
+          loadActiveContent();
+          renderExplorerTree();
+          showToast('Workspace restored cleanly');
+        } catch { showToast('Invalid workspace JSON file'); }
+      };
+      reader.readAsText(f);
+      wsImportInput.value = '';
+    });
+
     if (shortcutsBtn && shortcutsModal) {
       shortcutsBtn.addEventListener('click', () => shortcutsModal.classList.add('open'));
       shortcutsCloseBtn?.addEventListener('click', () => shortcutsModal.classList.remove('open'));
@@ -2937,6 +3161,12 @@ builtins.input = __zcoer_input
       } else if (e.key === 'F1' || (mod && e.shiftKey && String(e.key || '').toLowerCase() === 'p')) {
         e.preventDefault();
         openPalette('all');
+      } else if (mod && !e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'g') {
+        e.preventDefault();
+        openGoto();
+      } else if (e.altKey && !mod && String(e.key || '').toLowerCase() === 'z') {
+        e.preventDefault();
+        toggleWordWrap();
       } else if (mod && !e.shiftKey && (e.key === '`' || e.code === 'Backquote' || String(e.key || '').toLowerCase() === 'j')) {
         if (document.activeElement !== codeEl && document.activeElement !== termInputEl) {
           e.preventDefault();
@@ -3014,6 +3244,9 @@ builtins.input = __zcoer_input
           'Ctrl-/': (editor) => editor.toggleComment({ indent: true }),
           'Cmd-/': (editor) => editor.toggleComment({ indent: true }),
           'Alt-Shift-F': () => formatDocument(),
+          'Alt-Z': () => toggleWordWrap(),
+          'Ctrl-G': () => openGoto(),
+          'Cmd-G': () => openGoto(),
           'Ctrl-Shift-K': (editor) => editor.execCommand('deleteLine'),
           'Ctrl-Space': () => triggerEditorAutocomplete(),
           'Ctrl-`': () => toggleTerminalPanel(),
