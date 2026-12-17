@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0B1F3A" />
   <title>VS Code Virtual Compiler &amp; Interactive Terminal — ZCOER Virtual Labs</title>
   <meta name="description"
-    content="Zero-install browser VS Code IDE and live interactive terminal for ZCOER students — run C, C++, Python 3, Java 21, JavaScript, TypeScript, SQL, and Web labs on phone or laptop." />
+    content="Authentic browser VS Code IDE and live interactive terminal for ZCOER students — run C, C++, Python 3, Java 21, JavaScript, TypeScript, SQL, and Web labs zero-install." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,6 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="assets/vendor/codemirror/codemirror.min.css" />
   <link rel="stylesheet" href="assets/vendor/codemirror/show-hint.min.css" />
+  <link rel="stylesheet" href="assets/vendor/codemirror/foldgutter.min.css" />
   <link rel="stylesheet" href="assets/css/app.css" />
   <link rel="stylesheet" href="assets/css/workbench.css" />
   <link rel="stylesheet" href="assets/css/compiler.css" />
@@ -25,118 +26,230 @@
 
   <main>
     <div id="cmpWrap" class="container cmp-wrap">
-      <!-- Compact IDE Top Bar -->
-      <div class="cmp-ide-header">
-        <div class="cmp-ide-title-block">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="cmp-ide-kicker">ZCOER VS Code Web IDE</span>
-            <span id="cmpToast" class="badge badge-success" style="display:none;">Saved</span>
-          </div>
-          <h1 id="cmpTitle" class="cmp-ide-h1">Virtual Code Compiler &amp; Interactive Terminal</h1>
-          <div id="cmpSub" class="sr-only">Run C, C++, Python, Java, JS, TypeScript, SQL &amp; Web cleanly with live terminal stdin.</div>
-        </div>
+      <h1 id="cmpTitle" class="sr-only">Virtual Code Compiler &amp; Interactive Terminal</h1>
 
-        <div class="cmp-ide-top-actions">
-          <a id="cmpBackExpLink" href="labs.html" class="btn btn-secondary btn-sm" style="display:none;">Back to Workbench</a>
-          <select id="cmpLangSelect" class="select cmp-compact-select" aria-label="Select programming language"></select>
-          <button id="cmpPyRuntimeBtn" type="button" class="btn btn-secondary btn-sm" style="display:none;" title="Switch between Instant Sandbox and 100% Browser Python WebAssembly">
-            Runtime: Instant Sandbox
-          </button>
-          <button id="cmpLayoutBtn" type="button" class="btn btn-secondary btn-sm" title="Switch Terminal Dock (Bottom / Side Split)">Dock: Bottom</button>
-          <button id="cmpWideBtn" type="button" class="btn btn-secondary btn-sm">Wide View</button>
-          <a href="zeal.html?tab=developer" class="btn btn-ghost btn-sm">Formulas &amp; /developer</a>
-        </div>
-      </div>
-
-      <!-- Compact Language Selector Strip -->
-      <div id="cmpLangPills" class="cmp-lang-pills" role="tablist" aria-label="Programming Languages"></div>
-
-      <!-- Unified VS Code Workbench Chrome -->
+      <!-- Authentic Unified VS Code Workbench Window -->
       <div class="cmp-vsc-window" id="cmpVscWindow">
-        <!-- VS Code Title & Action Strip -->
+        <!-- VS Code Native Title Bar: Menu Bar + Command Center Search + Window Controls -->
         <div class="cmp-vsc-titlebar">
-          <div class="cmp-vsc-dots" aria-hidden="true">
-            <span class="cmp-dot red"></span>
-            <span class="cmp-dot amber"></span>
-            <span class="cmp-dot green"></span>
+          <div class="cmp-vsc-leftbar">
+            <div class="cmp-vsc-dots" aria-hidden="true">
+              <span class="cmp-dot red"></span>
+              <span class="cmp-dot amber"></span>
+              <span class="cmp-dot green"></span>
+            </div>
+            <nav class="cmp-menubar" id="cmpMenubar" aria-label="IDE Menu Bar">
+              <div class="cmp-menu-item">
+                <button type="button" class="cmp-menu-trigger" data-menu="file">File</button>
+                <div class="cmp-menu-drop" data-drop="file">
+                  <button type="button" data-act="new-file"><span>New File...</span><kbd>+</kbd></button>
+                  <button type="button" data-act="new-dir"><span>New Folder...</span></button>
+                  <button type="button" data-act="save"><span>Download File</span><kbd>Ctrl+S</kbd></button>
+                  <button type="button" data-act="clear-buf"><span>Clear Buffer</span></button>
+                  <hr />
+                  <button type="button" data-act="ws-export"><span>Export Workspace (.json)</span></button>
+                  <button type="button" data-act="ws-import"><span>Import Workspace (.json)...</span></button>
+                </div>
+              </div>
+              <div class="cmp-menu-item">
+                <button type="button" class="cmp-menu-trigger" data-menu="edit">Edit</button>
+                <div class="cmp-menu-drop" data-drop="edit">
+                  <button type="button" data-act="find"><span>Find &amp; Replace</span><kbd>Ctrl+F</kbd></button>
+                  <button type="button" data-act="search-files"><span>Find in Files</span><kbd>Ctrl+Shift+F</kbd></button>
+                  <button type="button" data-act="comment"><span>Toggle Line Comment</span><kbd>Ctrl+/</kbd></button>
+                  <button type="button" data-act="format"><span>Format Document</span><kbd>Alt+Shift+F</kbd></button>
+                  <button type="button" data-act="hint"><span>Autocomplete Suggest</span><kbd>Ctrl+Space</kbd></button>
+                </div>
+              </div>
+              <div class="cmp-menu-item">
+                <button type="button" class="cmp-menu-trigger" data-menu="view">View</button>
+                <div class="cmp-menu-drop" data-drop="view">
+                  <button type="button" data-act="palette"><span>Command Palette</span><kbd>Ctrl+Shift+P</kbd></button>
+                  <button type="button" data-act="quick-open"><span>Quick Open File</span><kbd>Ctrl+P</kbd></button>
+                  <hr />
+                  <button type="button" data-act="toggle-explorer"><span>Toggle Explorer</span><kbd>Ctrl+B</kbd></button>
+                  <button type="button" data-act="toggle-terminal"><span>Toggle Terminal</span><kbd>Ctrl+`</kbd></button>
+                  <button type="button" data-act="toggle-dock"><span>Switch Dock (Bottom / Side)</span></button>
+                  <button type="button" data-act="toggle-wrap"><span>Word Wrap</span><kbd>Alt+Z</kbd></button>
+                </div>
+              </div>
+              <div class="cmp-menu-item">
+                <button type="button" class="cmp-menu-trigger" data-menu="go">Go</button>
+                <div class="cmp-menu-drop" data-drop="go">
+                  <button type="button" data-act="quick-open"><span>Go to File...</span><kbd>Ctrl+P</kbd></button>
+                  <button type="button" data-act="goto-line"><span>Go to Line...</span><kbd>Ctrl+G</kbd></button>
+                  <button type="button" data-act="show-problems"><span>View Problems</span></button>
+                  <button type="button" data-act="open-dev"><span>Formulas &amp; /developer</span></button>
+                </div>
+              </div>
+              <div class="cmp-menu-item">
+                <button type="button" class="cmp-menu-trigger" data-menu="run">Run</button>
+                <div class="cmp-menu-drop" data-drop="run">
+                  <button type="button" data-act="run"><span>Run Active File</span><kbd>F5</kbd></button>
+                  <button type="button" data-act="snippets"><span>Browse Starters &amp; Snippets</span></button>
+                  <button type="button" data-act="open-stdin"><span>Edit Batch Input (stdin)</span></button>
+                </div>
+              </div>
+              <div class="cmp-menu-item">
+                <button type="button" class="cmp-menu-trigger" data-menu="terminal">Terminal</button>
+                <div class="cmp-menu-drop" data-drop="terminal">
+                  <button type="button" data-act="new-term"><span>New Bash Terminal</span></button>
+                  <button type="button" data-act="term-py"><span>Python 3 Interactive REPL</span></button>
+                  <button type="button" data-act="term-node"><span>Node.js Interactive REPL</span></button>
+                  <button type="button" data-act="term-clear"><span>Clear Terminal</span><kbd>Ctrl+L</kbd></button>
+                  <button type="button" data-act="term-kill"><span>Kill / Leave Terminal</span></button>
+                </div>
+              </div>
+              <div class="cmp-menu-item">
+                <button type="button" class="cmp-menu-trigger" data-menu="help">Help</button>
+                <div class="cmp-menu-drop" data-drop="help">
+                  <button type="button" data-act="ai-helper"><span>AI Study &amp; Debug Prompt</span></button>
+                  <button type="button" data-act="shortcuts"><span>Keyboard Shortcuts</span></button>
+                  <button type="button" data-act="open-dev"><span>Engineering Formula Reference</span></button>
+                </div>
+              </div>
+            </nav>
           </div>
-          <div class="cmp-vsc-crumb">
-            <span>practical-workspace</span>
-            <span>/</span>
-            <strong id="cmpBreadcrumbFile">main.c</strong>
-          </div>
+
+          <!-- Center VS Code Command Center Pill -->
+          <button type="button" id="cmpCmdCenterBtn" class="cmp-cmd-center" title="Quick Open File (Ctrl+P) or Command Palette (Ctrl+Shift+P)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span id="cmpBreadcrumbFile">practical-workspace — main.c</span>
+            <kbd class="cmp-cc-kbd">Ctrl+P</kbd>
+          </button>
+
+          <!-- Right Compact Window Actions -->
           <div class="cmp-vsc-toolbar">
-            <select id="cmpFontSelect" class="cmp-vsc-mini-select" aria-label="Editor font size">
-              <option value="12.5px">12.5px</option>
-              <option value="13.5px" selected>13.5px</option>
-              <option value="15px">15px</option>
-              <option value="16.5px">16.5px</option>
-            </select>
-            <button id="cmpFindBtn" type="button" class="cmp-vsc-tbtn" title="Find & Replace (Ctrl+F)">Find</button>
-            <button id="cmpFormatBtn" type="button" class="cmp-vsc-tbtn" title="Format Document (Alt+Shift+F)">Format</button>
-            <button id="cmpTemplatesBtn" type="button" class="cmp-vsc-tbtn" title="Snippets & Lab Programs">Snippets</button>
-            <button id="cmpAiHelperBtn" type="button" class="cmp-vsc-tbtn" title="AI Debug & Study Prompt Builder">AI Prompt</button>
-            <button id="cmpPaletteBtn" type="button" class="cmp-vsc-tbtn" title="Command Palette (Ctrl+Shift+P / F1)">Commands</button>
-            <button id="cmpShortcutsBtn" type="button" class="cmp-vsc-tbtn" title="VS Code Keyboard Shortcuts">Shortcuts</button>
-            <button id="cmpDownloadBtn" type="button" class="cmp-vsc-tbtn" title="Download File (Ctrl+S)">Save</button>
-            <button id="cmpClearCodeBtn" type="button" class="cmp-vsc-tbtn" title="Clear active buffer">Clear</button>
+            <span id="cmpToast" class="badge badge-success" style="display:none; font-size:11px; padding:2px 8px;">Saved</span>
+            <a id="cmpBackExpLink" href="labs.html" class="cmp-vsc-tbtn" style="display:none;">Workbench</a>
+            <button id="cmpPyRuntimeBtn" type="button" class="cmp-vsc-tbtn" style="display:none;" title="Switch between Instant Sandbox and Browser WASM Python">Py: Sandbox</button>
+            <button id="cmpLayoutBtn" type="button" class="cmp-vsc-tbtn" title="Toggle Bottom Panel / Side Split">Dock: Bottom</button>
             <button id="cmpRunBtn" type="button" class="cmp-vsc-runbtn" title="Run Code in Terminal (Ctrl+Enter / F5)">Run Code</button>
           </div>
         </div>
 
-        <!-- VS Code Main Body: Activity Bar + Explorer + Editor & Terminal Area -->
+        <!-- VS Code Main Body: Activity Bar + Multi-View Sidebar + Split Editor/Terminal -->
         <div id="cmpShell" class="cmp-shell cmp-dock-bottom">
-          <!-- Left Activity Bar -->
+          <!-- Left VS Code Activity Bar -->
           <nav class="cmp-activity-bar" aria-label="IDE Activity Bar">
-            <button id="cmpExplorerToggleBtn" type="button" class="cmp-act-btn active" title="Explorer (Ctrl+B)" aria-label="Toggle Workspace Explorer">
+            <button id="cmpExplorerToggleBtn" type="button" class="cmp-act-btn active" data-side-view="explorer" title="Explorer (Ctrl+B)" aria-label="Explorer Sidebar">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </button>
-            <button id="cmpActFindBtn" type="button" class="cmp-act-btn" title="Search & Replace (Ctrl+F)" aria-label="Open Find and Replace">
+            <button id="cmpActFindBtn" type="button" class="cmp-act-btn" data-side-view="search" title="Search Across Files (Ctrl+Shift+F)" aria-label="Search Across Workspace">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
-            <button id="cmpActSnipBtn" type="button" class="cmp-act-btn" title="Snippets & Templates" aria-label="Open Snippets and Templates">
+            <button id="cmpActSnipBtn" type="button" class="cmp-act-btn" data-side-view="snippets" title="Code Starters &amp; Snippets" aria-label="Code Starters and Snippets">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </button>
             <button id="cmpTermToggleBtn" type="button" class="cmp-act-btn active" title="Toggle Integrated Terminal (Ctrl+`)" aria-label="Toggle Integrated Terminal">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             </button>
-            <button id="cmpActAiBtn" type="button" class="cmp-act-btn" title="AI Prompt & Debugger" aria-label="Open AI Debug Prompt Helper">
+            <button id="cmpActAiBtn" type="button" class="cmp-act-btn" title="AI Study &amp; Debug Prompt Helper" aria-label="AI Study and Debug Helper">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
             </button>
             <div style="flex:1;"></div>
-            <button id="cmpActPalBtn" type="button" class="cmp-act-btn" title="Command Palette (Ctrl+Shift+P)" aria-label="Open Command Palette">
+            <button id="cmpActPalBtn" type="button" class="cmp-act-btn" data-side-view="settings" title="Settings, Lab Log &amp; Shortcuts" aria-label="Settings and Lab Export">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </button>
           </nav>
 
-          <!-- Collapsible Workspace File Explorer -->
-          <aside id="cmpExplorerPane" class="cmp-explorer-pane" aria-label="Workspace File Explorer">
-            <div class="cmp-explorer-head">
-              <span>EXPLORER</span>
-              <div style="display:flex; gap:4px;">
-                <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="New workspace file">+ File</button>
-                <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="New folder">+ Dir</button>
+          <!-- Multi-View Left Sidebar (Explorer / Search / Snippets / Settings) -->
+          <aside id="cmpExplorerPane" class="cmp-explorer-pane" aria-label="Workspace Sidebar">
+            <!-- Panel 1: Explorer -->
+            <div class="cmp-side-panel active" data-side-panel="explorer">
+              <div class="cmp-explorer-head">
+                <span>EXPLORER</span>
+                <div style="display:flex; gap:4px;">
+                  <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="Create inline new file">+ File</button>
+                  <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="Create inline new folder">+ Dir</button>
+                </div>
+              </div>
+              <div class="cmp-explorer-root">
+                <span>PRACTICAL-WORKSPACE</span>
+                <span style="display:inline-flex; gap:4px;">
+                  <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace JSON">Export</button>
+                  <label class="cmp-term-icon-btn" title="Import workspace JSON" style="cursor:pointer;">Import<input id="cmpWsImportInput" type="file" accept="application/json" style="display:none;" /></label>
+                </span>
+              </div>
+              <div id="cmpInlineCreateRow" class="cmp-inline-create" style="display:none;">
+                <input id="cmpInlineCreateInput" type="text" class="cmp-find-input" placeholder="filename.py (Enter to save, Esc to cancel)" autocomplete="off" />
+              </div>
+              <div id="cmpExplorerTree" class="cmp-explorer-tree"></div>
+            </div>
+
+            <!-- Panel 2: Search Across All Workspace Files -->
+            <div class="cmp-side-panel" data-side-panel="search">
+              <div class="cmp-explorer-head"><span>SEARCH IN FILES</span></div>
+              <div style="padding:8px;">
+                <input id="cmpGlobalSearchInput" type="search" class="cmp-find-input" style="width:100%;" placeholder="Search across all files (e.g. scanf, sum)..." aria-label="Search across all workspace files" />
+              </div>
+              <div id="cmpGlobalSearchResults" class="cmp-explorer-tree"></div>
+            </div>
+
+            <!-- Panel 3: Snippets & Lab Examples Browser -->
+            <div class="cmp-side-panel" data-side-panel="snippets">
+              <div class="cmp-explorer-head">
+                <span>CODE SNIPPETS</span>
+                <span id="cmpSnipLangTag" class="cmp-ext-badge">C</span>
+              </div>
+              <div id="cmpSidebarSnipList" class="cmp-explorer-tree"></div>
+            </div>
+
+            <!-- Panel 4: IDE Settings & Experiment Log Export -->
+            <div class="cmp-side-panel" data-side-panel="settings">
+              <div class="cmp-explorer-head"><span>IDE SETTINGS &amp; LAB LOG</span></div>
+              <div class="cmp-side-settings">
+                <label class="cmp-set-row">
+                  <span>Font Size</span>
+                  <select id="cmpFontSelect" class="cmp-vsc-mini-select" aria-label="Editor font size">
+                    <option value="12.5px">12.5px</option>
+                    <option value="13.5px" selected>13.5px</option>
+                    <option value="15px">15px</option>
+                    <option value="16.5px">16.5px</option>
+                  </select>
+                </label>
+                <label class="cmp-set-row">
+                  <span>Language</span>
+                  <select id="cmpLangSelect" class="cmp-vsc-mini-select" style="max-width:125px;" aria-label="Select programming language"></select>
+                </label>
+                <div class="cmp-set-row">
+                  <span>Shortcuts</span>
+                  <button id="cmpShortcutsBtn" type="button" class="cmp-vsc-tbtn">View Keys</button>
+                </div>
+                <div class="cmp-set-row">
+                  <span>Commands</span>
+                  <button id="cmpPaletteBtn" type="button" class="cmp-vsc-tbtn">Ctrl+Shift+P</button>
+                </div>
+                <hr style="border:none; border-top:1px solid var(--vsc-border); margin:4px 0;" />
+                <div style="font-size:11px; font-weight:700; color:var(--vsc-muted); text-transform:uppercase;">Save Run to Lab Record</div>
+                <select id="cmpReportExpSelect" class="cmp-vsc-mini-select" style="width:100%;" aria-label="Target experiment for report attachment"></select>
+                <button id="cmpAttachReportBtn" type="button" class="btn btn-success btn-sm" style="width:100%;">Log Run to Experiment</button>
               </div>
             </div>
-            <div class="cmp-explorer-root">
-              <span>PRACTICAL-WORKSPACE</span>
-              <span style="display:inline-flex; gap:4px;">
-                <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace backup (.json)">Export</button>
-                <label class="cmp-term-icon-btn" title="Import workspace backup (.json)" style="cursor:pointer;">Import<input id="cmpWsImportInput" type="file" accept="application/json" style="display:none;" /></label>
-              </span>
-            </div>
-            <div id="cmpExplorerTree" class="cmp-explorer-tree"></div>
           </aside>
 
-          <!-- Right Workspace Area (Editor Group + Docked Terminal Group) -->
+          <!-- Main Editor + Docked Terminal Split -->
           <div class="cmp-workbench-split" id="cmpWorkbenchSplit">
-            <!-- Editor Group -->
             <section id="cmpEditorPane" class="cmp-editor-pane" aria-label="Source Code Editor">
+              <!-- Editor Tab Bar + Right Compact Action Icons -->
               <div class="cmp-editor-tabs-head">
                 <div id="cmpOpenTabs" class="cmp-open-tabs">
                   <span class="cmp-pane-title" id="cmpFileNameBadge">main.c</span>
                 </div>
-                <span id="cmpRuntimeBadge" class="badge badge-primary" style="font-size:11px; padding:2px 8px;">Zero-Install Compiler</span>
+                <div class="cmp-tab-actions">
+                  <button id="cmpFindBtn" type="button" class="cmp-tab-actbtn" title="Find & Replace (Ctrl+F)">Find</button>
+                  <button id="cmpFormatBtn" type="button" class="cmp-tab-actbtn" title="Format Document (Alt+Shift+F)">Format</button>
+                  <button id="cmpTemplatesBtn" type="button" class="cmp-tab-actbtn" title="Load Starter Snippet">Snippets</button>
+                  <button id="cmpAiHelperBtn" type="button" class="cmp-tab-actbtn" title="AI Prompt Builder">AI</button>
+                  <button id="cmpDownloadBtn" type="button" class="cmp-tab-actbtn" title="Download Active File (Ctrl+S)">Save</button>
+                  <button id="cmpClearCodeBtn" type="button" class="cmp-tab-actbtn" title="Clear Active Buffer">Clear</button>
+                </div>
+              </div>
+
+              <!-- VS Code Breadcrumb Bar -->
+              <div class="cmp-editor-breadcrumb">
+                <span id="cmpEditorCrumb">practical-workspace &rsaquo; main.c</span>
+                <span id="cmpRuntimeBadge" class="cmp-crumb-badge">Cloud GCC 13</span>
               </div>
 
               <!-- Find & Replace Bar (Ctrl+F / Ctrl+H) -->
@@ -161,22 +274,21 @@
 
               <div class="cmp-editor-wrap" id="cmpEditorWrap">
                 <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
-                <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Write your program here and click Run Code (Ctrl+Enter)..." aria-label="Source code editor"></textarea>
+                <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type code here or press Ctrl+P to open files..." aria-label="Source code editor"></textarea>
 
-                <!-- Subtle VS Code Empty Buffer Action Watermark (leaves textarea empty!) -->
+                <!-- Non-blocking subtle Empty Hint (click ANYWHERE in editor to type freely!) -->
                 <div id="cmpEmptyOverlay" class="cmp-empty-overlay">
-                  <div class="cmp-empty-card">
-                    <div style="font-size:13px; font-weight:700; color:var(--vsc-ink);">Start typing code or load an example</div>
-                    <div style="font-size:12px; color:var(--vsc-muted); margin-top:4px;">Terminal prompts interactively for <code>scanf</code>, <code>cin</code>, <code>input()</code> &amp; <code>Scanner</code> just like VS Code.</div>
-                    <div class="cmp-empty-actions">
-                      <button type="button" id="cmpEmptyLoadBtn" class="btn btn-primary btn-sm">Load Starter Sample</button>
-                      <button type="button" id="cmpEmptyPalBtn" class="btn btn-secondary btn-sm">Command Palette (Ctrl+Shift+P)</button>
-                    </div>
+                  <div class="cmp-empty-inline">
+                    <span>Click anywhere to write code &middot; Terminal prompts live for <code>scanf</code>, <code>cin</code>, <code>input()</code></span>
+                    <span class="cmp-empty-links">
+                      <button type="button" id="cmpEmptyLoadBtn" class="cmp-empty-link">Load Starter Example</button>
+                      <button type="button" id="cmpEmptyPalBtn" class="cmp-empty-link">Quick Open (Ctrl+P)</button>
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <!-- Mobile Touch Coding Quick-Keys -->
+              <!-- Phone Touch Quick-Keys (<= 980px) -->
               <div id="cmpMobileKeys" class="cmp-mobile-keys" aria-label="Quick Mobile Coding Keys">
                 <button type="button" class="cmp-mkey" data-mkey="    ">Tab</button>
                 <button type="button" class="cmp-mkey" data-mkey="{}" data-back="1">{ }</button>
@@ -188,21 +300,21 @@
                 <button type="button" class="cmp-mkey" data-mkey="%d">%d</button>
                 <button type="button" class="cmp-mkey" data-mkey="=">=</button>
                 <button type="button" class="cmp-mkey" data-mkey="<>" data-back="1">&lt; &gt;</button>
-                <button type="button" class="cmp-mkey cmp-mkey-accent" data-maction="hint">Suggest</button>
+                <button type="button" class="cmp-mkey cmp-mkey-accent" data-maction="hint">Auto</button>
                 <button type="button" class="cmp-mkey cmp-mkey-run" data-maction="run">Run</button>
               </div>
             </section>
 
             <!-- Draggable Split Resizer -->
-            <div id="cmpResizer" class="cmp-resizer" role="separator" aria-label="Drag to resize editor and terminal (double click to reset)" title="Drag to resize pane · Double-click to reset"></div>
+            <div id="cmpResizer" class="cmp-resizer" role="separator" aria-label="Drag to resize editor and terminal" title="Drag to resize · Double-click to reset"></div>
 
-            <!-- Closed Terminal Bar -->
+            <!-- Closed Terminal Strip -->
             <div id="cmpTermClosedBar" class="cmp-term-closed-bar" style="display:none;">
-              <span style="font-size:12.5px; color:var(--vsc-muted);">Terminal closed / left. Launch a fresh bash / REPL terminal anytime.</span>
+              <span style="font-size:12.5px; color:var(--vsc-muted);">Terminal closed. Launch a fresh bash / REPL shell anytime.</span>
               <button id="cmpReopenTermBtn" type="button" class="btn btn-primary btn-sm">Open Terminal (Ctrl+`)</button>
             </div>
 
-            <!-- Docked VS Code Panel: TERMINAL | STDIN (BATCH) | PROBLEMS | PREVIEW -->
+            <!-- Docked VS Code Terminal / Stdin / Problems / Preview Panel -->
             <section id="cmpTermPanel" class="cmp-term-panel" aria-label="Integrated Terminal and Diagnostics">
               <div class="cmp-term-topbar">
                 <div class="cmp-term-view-tabs" role="tablist">
@@ -217,47 +329,41 @@
                   <button id="cmpMaxTermBtn" type="button" class="cmp-term-icon-btn" title="Maximize / Restore Terminal">Max</button>
                   <button id="cmpCopyOutBtn" type="button" class="cmp-term-icon-btn" title="Copy terminal output">Copy</button>
                   <button id="cmpClearOutBtn" type="button" class="cmp-term-icon-btn" title="Clear terminal (Ctrl+L)">Clear</button>
-                  <button id="cmpKillTermBtn" type="button" class="cmp-term-icon-btn danger" title="Exit &amp; Leave Terminal (Ctrl+`)">Leave</button>
+                  <button id="cmpKillTermBtn" type="button" class="cmp-term-icon-btn danger" title="Exit &amp; Leave Terminal (Ctrl+`)">Kill</button>
                 </div>
               </div>
 
-              <!-- Optional Batch Stdin Card (Docked Inside INPUT Tab) -->
+              <!-- Optional Batch Stdin Tab -->
               <div id="cmpStdinCard" class="cmp-stdin-tabpane" style="display:none;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
                   <strong style="font-size:12px; color:#cbd5e1;">Optional Pre-Filled Batch Standard Input (stdin)</strong>
-                  <span style="font-size:11.5px; color:#94a3b8;">Leave empty for interactive terminal prompts (just like VS Code!)</span>
+                  <span style="font-size:11.5px; color:#94a3b8;">Leave blank to enter values interactively right in Terminal when prompted.</span>
                 </div>
-                <textarea id="cmpStdin" class="cmp-stdin-box" spellcheck="false" placeholder="Optional batch stdin (e.g. 12 25). Leave blank to type live when terminal prompts..." aria-label="Standard input values"></textarea>
+                <textarea id="cmpStdin" class="cmp-stdin-box" spellcheck="false" placeholder="Optional batch stdin (e.g. 12 25)..." aria-label="Standard input values"></textarea>
               </div>
 
-              <!-- Live Web Frame Preview -->
               <iframe id="cmpWebFrame" class="cmp-web-frame" sandbox="allow-scripts" title="Live HTML CSS JS Preview" style="display:none;"></iframe>
 
-              <!-- Interactive Terminal Viewport -->
               <div id="cmpTermViewport" class="cmp-term-viewport">
                 <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite"></div>
                 <div class="cmp-term-inline-prompt">
                   <span id="cmpTermPrompt" class="cmp-term-prompt">student@zcoer-lab:~$</span>
                   <input id="cmpTermInput" type="text" class="cmp-term-input" autocomplete="off" autocapitalize="off" spellcheck="false"
-                    placeholder="Type shell command or program input (run, gcc, python, node, exit)..."
+                    placeholder="help, run, gcc, python, node, calc 2+2, exit..."
                     aria-label="Integrated terminal command and input field" />
                 </div>
               </div>
 
-              <!-- Problems Panel -->
               <div id="cmpProblemsPane" class="cmp-problems-pane" style="display:none;">
-                <div style="padding:18px; text-align:center; color:#94a3b8; font-size:12.5px;">No compiler or runtime diagnostics reported.</div>
+                <div style="padding:18px; text-align:center; color:#94a3b8; font-size:12.5px;">No problems detected in active workspace.</div>
               </div>
 
-              <!-- Quick Shell Chips Bar -->
               <div class="cmp-term-quickbar">
-                <span style="font-size:10.5px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.05em;">Quick:</span>
-                <button type="button" class="cmp-quick-cmd" data-qcmd="help">help</button>
-                <button type="button" class="cmp-quick-cmd" data-qcmd="ls -la">ls -la</button>
-                <button type="button" class="cmp-quick-cmd" data-qcmd="tree">tree</button>
                 <button type="button" class="cmp-quick-cmd" data-qcmd="run">run</button>
-                <button type="button" class="cmp-quick-cmd" data-qcmd="python">python REPL</button>
-                <button type="button" class="cmp-quick-cmd" data-qcmd="node">node REPL</button>
+                <button type="button" class="cmp-quick-cmd" data-qcmd="help">help</button>
+                <button type="button" class="cmp-quick-cmd" data-qcmd="ls -la">ls</button>
+                <button type="button" class="cmp-quick-cmd" data-qcmd="python">python3</button>
+                <button type="button" class="cmp-quick-cmd" data-qcmd="node">node</button>
                 <button type="button" class="cmp-quick-cmd" data-qcmd="clear">clear</button>
                 <button type="button" class="cmp-quick-cmd" data-qcmd="exit">exit</button>
               </div>
@@ -265,32 +371,24 @@
           </div>
         </div>
 
-        <!-- VS Code Bottom Status Bar -->
+        <!-- Authentic VS Code Status Bar -->
         <footer class="cmp-statusbar">
           <div class="cmp-status-left">
-            <span class="cmp-status-pill" id="cmpStatusLangPill">ZCOER IDE</span>
+            <span class="cmp-status-pill">ZCOER IDE</span>
+            <button type="button" id="cmpStatusProbBtn" class="cmp-status-btn" title="Toggle Problems Panel">0 Problems</button>
             <span class="cmp-status-item" id="cmpTelEngine">Cloud GCC 13</span>
-            <span class="cmp-status-item">Status: <strong id="cmpTelStatus" style="font-weight:700;">Idle</strong></span>
+            <span class="cmp-status-item"><strong id="cmpTelStatus" style="font-weight:700;">Idle</strong></span>
             <span class="cmp-status-item">Time: <span id="cmpTelTime">-</span></span>
             <span class="cmp-status-item">Exit: <span id="cmpTelExit">-</span></span>
           </div>
           <div class="cmp-status-right">
             <button type="button" id="cmpCursorPos" class="cmp-status-btn" title="Go to Line (Ctrl+G)">Ln 1, Col 1</button>
+            <button type="button" id="cmpTabSizeToggle" class="cmp-status-btn" title="Switch Indent Size (2 / 4 spaces)">Spaces: 2</button>
             <button type="button" id="cmpWrapToggle" class="cmp-status-btn" title="Toggle Word Wrap (Alt+Z)">Wrap: Off</button>
-            <span>Spaces: 2</span>
-            <span>UTF-8</span>
-            <span class="cmp-status-hint"><kbd>Ctrl+Shift+P</kbd> Commands &middot; <kbd>Ctrl+G</kbd> Line &middot; <kbd>Alt+Z</kbd> Wrap &middot; <kbd>Ctrl+`</kbd> Terminal</span>
+            <button type="button" id="cmpStatusLangPill" class="cmp-status-btn" title="Switch Language Mode (Quick Pick)">C (GCC 13)</button>
+            <button type="button" id="cmpWideBtn" class="cmp-status-btn" title="Toggle Full-Width IDE Mode">Wide View</button>
           </div>
         </footer>
-      </div>
-
-      <!-- Compact Practical Log Export Strip -->
-      <div class="cmp-report-bar">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:220px;">
-          <strong style="font-size:13px;">Log Run to Lab Record:</strong>
-          <select id="cmpReportExpSelect" class="select" style="width:auto; min-width:220px; max-width:100%;" aria-label="Target experiment for report attachment"></select>
-        </div>
-        <button id="cmpAttachReportBtn" type="button" class="btn btn-success btn-sm">Log Run to Experiment Observations</button>
       </div>
     </div>
 
@@ -300,63 +398,59 @@
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
           <div>
             <h2 id="cmpShortcutsTitle" style="font-size:17px; font-weight:700;">VS Code Editor &amp; Terminal Shortcuts</h2>
-            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Active inside ZCOER VS Code Web IDE across keyboard &amp; terminal.</p>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Standard IDE keybindings active across editor and terminal.</p>
           </div>
           <button id="cmpShortcutsCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
         </div>
         <div class="cmp-shortcuts-grid">
           <div class="cmp-shortcut-row"><span>Command Palette</span><span><kbd class="cmp-kbd">Ctrl+Shift+P</kbd> / <kbd class="cmp-kbd">F1</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Quick Open File</span><kbd class="cmp-kbd">Ctrl + P</kbd></div>
+          <div class="cmp-shortcut-row"><span>Search Across Files</span><kbd class="cmp-kbd">Ctrl + Shift + F</kbd></div>
           <div class="cmp-shortcut-row"><span>Autocomplete Hints</span><kbd class="cmp-kbd">Ctrl + Space</kbd></div>
           <div class="cmp-shortcut-row"><span>Run Active Program</span><span><kbd class="cmp-kbd">Ctrl+Enter</kbd> / <kbd class="cmp-kbd">F5</kbd></span></div>
-          <div class="cmp-shortcut-row"><span>Toggle / Leave Terminal</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
-          <div class="cmp-shortcut-row"><span>Toggle File Explorer</span><kbd class="cmp-kbd">Ctrl + B</kbd></div>
           <div class="cmp-shortcut-row"><span>Go to Line Number</span><kbd class="cmp-kbd">Ctrl + G</kbd></div>
           <div class="cmp-shortcut-row"><span>Toggle Word Wrap</span><kbd class="cmp-kbd">Alt + Z</kbd></div>
-          <div class="cmp-shortcut-row"><span>Find &amp; Replace</span><kbd class="cmp-kbd">Ctrl + F</kbd></div>
-          <div class="cmp-shortcut-row"><span>Toggle Line Comment</span><kbd class="cmp-kbd">Ctrl + /</kbd></div>
-          <div class="cmp-shortcut-row"><span>Move Line Up / Down</span><kbd class="cmp-kbd">Alt + Up / Down</kbd></div>
-          <div class="cmp-shortcut-row"><span>Copy Line Up / Down</span><kbd class="cmp-kbd">Shift + Alt + Up / Down</kbd></div>
-          <div class="cmp-shortcut-row"><span>Delete Line</span><kbd class="cmp-kbd">Ctrl + Shift + K</kbd></div>
-          <div class="cmp-shortcut-row"><span>Select Word / Next Match</span><kbd class="cmp-kbd">Ctrl + D</kbd></div>
-          <div class="cmp-shortcut-row"><span>Select Current Line</span><kbd class="cmp-kbd">Ctrl + L</kbd></div>
-          <div class="cmp-shortcut-row"><span>Format Document</span><kbd class="cmp-kbd">Alt + Shift + F</kbd></div>
-          <div class="cmp-shortcut-row"><span>Clear / Interrupt / Exit Terminal</span><span><kbd class="cmp-kbd">Ctrl+L</kbd> / <kbd class="cmp-kbd">Ctrl+C</kbd> / <kbd class="cmp-kbd">exit</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Find &amp; Replace</span><span><kbd class="cmp-kbd">Ctrl+F</kbd> / <kbd class="cmp-kbd">Ctrl+H</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Toggle / Leave Terminal</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Toggle Sidebar</span><kbd class="cmp-kbd">Ctrl + B</kbd></div>
+          <div class="cmp-shortcut-row"><span>Toggle Comment / Format</span><span><kbd class="cmp-kbd">Ctrl+/</kbd> / <kbd class="cmp-kbd">Alt+Shift+F</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Delete / Move Line</span><span><kbd class="cmp-kbd">Ctrl+Shift+K</kbd> / <kbd class="cmp-kbd">Alt+Up</kbd></span></div>
         </div>
       </div>
     </div>
 
-    <!-- Command Palette & Snippets Modal -->
+    <!-- Unified Quick Open (Ctrl+P) & Command Palette (Ctrl+Shift+P) -->
     <div id="cmpPaletteModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpPaletteTitle">
       <div class="cmp-shortcuts-dialog cmp-palette-dialog">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-          <h2 id="cmpPaletteTitle" style="font-size:16px; font-weight:700;">Command Palette &amp; Engineering Snippets</h2>
+          <h2 id="cmpPaletteTitle" style="font-size:15.5px; font-weight:700;">Quick Open &amp; Command Palette</h2>
           <button id="cmpPaletteCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
         </div>
-        <input id="cmpPaletteSearch" type="text" class="input" placeholder="Search commands, language snippets, or tools..." autocomplete="off" aria-label="Search Command Palette and Snippets" />
+        <input id="cmpPaletteSearch" type="text" class="input" placeholder="Type filename to open, or start with > for commands..." autocomplete="off" aria-label="Quick Open or Command Palette input" />
         <div id="cmpPaletteList" class="cmp-palette-list"></div>
       </div>
     </div>
 
-    <!-- AI Debug & Study Helper Modal -->
+    <!-- AI Study & Debug Prompt Modal -->
     <div id="cmpAiModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpAiTitle">
       <div class="cmp-shortcuts-dialog">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <div>
-            <h2 id="cmpAiTitle" style="font-size:17px; font-weight:700;">AI Debug &amp; Study Prompt Builder</h2>
-            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Packages your active code, language, stdin, and diagnostics cleanly for ChatGPT, Gemini, or Claude.</p>
+            <h2 id="cmpAiTitle" style="font-size:17px; font-weight:700;">AI Study &amp; Debug Prompt Builder</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Packages your active file, stdin, and diagnostics for ChatGPT or Gemini.</p>
           </div>
           <button id="cmpAiCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 8px;">
           <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="debug">Debug Error</button>
-          <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="explain">Explain Code &amp; Viva</button>
-          <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="optimize">Optimize &amp; Complexity</button>
+          <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="explain">Explain / Viva</button>
+          <button type="button" class="btn btn-secondary btn-sm cmp-ai-mode" data-ai-mode="optimize">Optimize</button>
         </div>
         <textarea id="cmpAiPromptBox" class="cmp-ai-box" readonly aria-label="Generated AI prompt"></textarea>
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-top:10px;">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a id="cmpOpenChatGptBtn" href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open ChatGPT &nearr;</a>
-            <a id="cmpOpenGeminiBtn" href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Gemini &nearr;</a>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open ChatGPT &nearr;</a>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Gemini &nearr;</a>
           </div>
           <button id="cmpAiCopyBtn" type="button" class="btn btn-primary btn-sm">Copy Prompt</button>
         </div>
@@ -385,6 +479,11 @@
   <script src="assets/vendor/codemirror/comment.min.js"></script>
   <script src="assets/vendor/codemirror/show-hint.min.js"></script>
   <script src="assets/vendor/codemirror/searchcursor.min.js"></script>
+  <script src="assets/vendor/codemirror/foldcode.min.js"></script>
+  <script src="assets/vendor/codemirror/foldgutter.min.js"></script>
+  <script src="assets/vendor/codemirror/brace-fold.min.js"></script>
+  <script src="assets/vendor/codemirror/indent-fold.min.js"></script>
+  <script src="assets/vendor/codemirror/comment-fold.min.js"></script>
   <script src="assets/js/data/curriculum.js"></script>
   <script src="assets/js/data/experiments.js"></script>
   <script src="assets/js/data/vlab-catalog.js"></script>

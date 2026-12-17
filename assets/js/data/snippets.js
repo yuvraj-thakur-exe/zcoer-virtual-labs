@@ -434,11 +434,11 @@ ORDER BY avg_score DESC;
     }
 
     return [
-      `Explain this ${langLabel} program line-by-line for an engineering viva exam, including time complexity and dry run:`,
+      src
+        ? `Explain this ${langLabel} program line-by-line for an engineering viva exam, including time complexity and dry run:`
+        : `Write a clean, well-commented ${langLabel} starter program (file: ${fileName || 'main'}) with interactive input/output suitable for an engineering lab practical:`,
       '',
-      '```',
-      src || '// Paste your code here',
-      '```'
+      src ? '```\n' + src + '\n```' : `Topic / Task: ${fileName || langLabel} basic practical program`
     ].join('\n');
   }
 

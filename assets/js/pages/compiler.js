@@ -486,6 +486,17 @@ builtins.input = __zcoer_input
     const workbenchSplitEl = document.getElementById('cmpWorkbenchSplit');
     const wsExportBtn = document.getElementById('cmpWsExportBtn');
     const wsImportInput = document.getElementById('cmpWsImportInput');
+    const menubarEl = document.getElementById('cmpMenubar');
+    const cmdCenterBtn = document.getElementById('cmpCmdCenterBtn');
+    const inlineCreateRow = document.getElementById('cmpInlineCreateRow');
+    const inlineCreateInput = document.getElementById('cmpInlineCreateInput');
+    const globalSearchInput = document.getElementById('cmpGlobalSearchInput');
+    const globalSearchResults = document.getElementById('cmpGlobalSearchResults');
+    const sidebarSnipList = document.getElementById('cmpSidebarSnipList');
+    const snipLangTag = document.getElementById('cmpSnipLangTag');
+    const editorCrumbEl = document.getElementById('cmpEditorCrumb');
+    const statusProbBtn = document.getElementById('cmpStatusProbBtn');
+    const tabSizeToggleBtn = document.getElementById('cmpTabSizeToggle');
 
     const runtimeBadge = document.getElementById('cmpRuntimeBadge');
     const telEngine = document.getElementById('cmpTelEngine');
@@ -539,6 +550,9 @@ builtins.input = __zcoer_input
     let currentProblems = [];
     let openTabKeys = []; // e.g. 'lang:c', 'vfs:~/helper.c'
     let wordWrapOn = false;
+    let tabIndentSize = 2;
+    let activeSideView = 'explorer';
+    let inlineCreateMode = 'file';
     let errorLineHandles = [];
 
     const showToast = (msg) => {
@@ -776,11 +790,15 @@ builtins.input = __zcoer_input
       });
       Object.keys(vfs.files).sort().forEach((fp) => {
         const label = fp.startsWith('~/') ? fp.slice(2) : fp;
+        const det = detectLangFromFilename(label);
+        const badge = EXT_BADGES[det] || (label.includes('.') ? label.split('.').pop().toUpperCase().slice(0, 3) : 'TXT');
         const isAct = activeVfsPath === fp;
         items.push(`
           <div class="cmp-tree-item ${isAct ? 'active' : ''}" data-tree-file="${esc(fp)}">
-            <span class="cmp-tree-label">${ZCOER.icon('fileText', 13)} ${esc(label)}</span>
-            <button type="button" class="cmp-tree-del" data-del-file="${esc(fp)}" title="Delete file">&times;</button>
+            <span class="cmp-tree-label"><span class="cmp-ext-badge">${esc(badge)}</span> ${esc(label)}</span>
+            <span class="cmp-tree-actions">
+              <button type="button" class="cmp-tree-del" data-del-file="${esc(fp)}" title="Delete file" aria-label="Delete ${esc(label)}">&times;</button>
+            </span>
           </div>
         `);
       });
@@ -813,7 +831,9 @@ builtins.input = __zcoer_input
           const fp = b.getAttribute('data-del-file');
           delete vfs.files[fp];
           saveVfs();
+          openTabKeys = openTabKeys.filter((k) => k !== `vfs:${fp}`);
           if (activeVfsPath === fp) { activeVfsPath = null; loadActiveContent(); }
+          else renderOpenTabs();
           renderExplorerTree();
         });
       });
@@ -836,18 +856,42 @@ builtins.input = __zcoer_input
       });
     };
 
-    const renderLangControls = () => {
-      pillsEl.innerHTML = LANGUAGE_PILLS_ORDER.map((id) => {
-        const meta = getLangMeta(id);
-        return `<button type="button" role="tab" aria-selected="${activeLang === id ? 'true' : 'false'}" class="cmp-lang-pill ${activeLang === id ? 'active' : ''}" data-lang="${meta.id}">
-          ${ZCOER.icon(meta.offline ? 'cpu' : 'code', 13)}
-          <span>${esc(meta.label)}</span>
-        </button>`;
-      }).join('');
-      langSel.innerHTML = LANGUAGES.map((l) => `<option value="${esc(l.id)}" ${l.id === activeLang ? 'selected' : ''}>${esc(l.label)}</option>`).join('');
-      pillsEl.querySelectorAll('[data-lang]').forEach((b) => {
-        b.addEventListener('click', () => selectLanguage(b.getAttribute('data-lang')));
+    const renderSidebarSnippets = () => {
+      if (!sidebarSnipList) return;
+      const EXT_TAGS = { c: 'C', cpp: 'C++', python: 'PY', java: 'JAVA', javascript: 'JS', typescript: 'TS', sql: 'SQL', web: 'HTML' };
+      if (snipLangTag) snipLangTag.textContent = EXT_TAGS[activeLang] || 'CODE';
+      const snips = (ZCOER.compilerExtras && ZCOER.compilerExtras.SNIPPETS && ZCOER.compilerExtras.SNIPPETS[activeLang]) || [];
+      sidebarSnipList.innerHTML = snips.length ? snips.map((s, idx) => `
+        <button type="button" class="cmp-snip-card" data-side-snip="${idx}">
+          <strong style="font-size:12px;">${esc(s.title)}</strong>
+          <span style="font-size:11px; color:var(--vsc-muted);">${esc(s.desc)}</span>
+        </button>
+      `).join('') : '<div style="padding:10px; font-size:12px; color:var(--vsc-muted);">No snippets for this language.</div>';
+      sidebarSnipList.querySelectorAll('[data-side-snip]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const item = snips[Number(b.getAttribute('data-side-snip'))];
+          if (item) loadSnippetItem(item);
+        });
       });
+    };
+
+    const renderLangControls = () => {
+      if (pillsEl) {
+        pillsEl.innerHTML = LANGUAGE_PILLS_ORDER.map((id) => {
+          const meta = getLangMeta(id);
+          return `<button type="button" role="tab" aria-selected="${activeLang === id ? 'true' : 'false'}" class="cmp-lang-pill ${activeLang === id ? 'active' : ''}" data-lang="${meta.id}">
+            ${ZCOER.icon(meta.offline ? 'cpu' : 'code', 13)}
+            <span>${esc(meta.label)}</span>
+          </button>`;
+        }).join('');
+        pillsEl.querySelectorAll('[data-lang]').forEach((b) => {
+          b.addEventListener('click', () => selectLanguage(b.getAttribute('data-lang')));
+        });
+      }
+      if (langSel) {
+        langSel.innerHTML = LANGUAGES.map((l) => `<option value="${esc(l.id)}" ${l.id === activeLang ? 'selected' : ''}>${esc(l.label)}</option>`).join('');
+      }
+      renderSidebarSnippets();
     };
 
     const loadActiveContent = () => {
@@ -869,7 +913,8 @@ builtins.input = __zcoer_input
 
       runtimeBadge.textContent = meta.offline ? 'Offline Ready' : meta.runtimeLabel;
       runtimeBadge.className = meta.offline ? 'badge badge-success' : 'badge badge-primary';
-      if (breadcrumbFileEl) breadcrumbFileEl.textContent = getActiveFileName();
+      if (breadcrumbFileEl) breadcrumbFileEl.textContent = `practical-workspace — ${getActiveFileName()}`;
+      if (editorCrumbEl) editorCrumbEl.textContent = `practical-workspace \u203A ${getActiveFileName()}`;
       if (statusLangPillEl) statusLangPillEl.textContent = meta.label;
       pyRuntimeBtn.style.display = activeLang === 'python' ? 'inline-flex' : 'none';
       pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Runtime: Browser Pyodide WASM' : 'Runtime: Instant Sandbox';
@@ -943,6 +988,9 @@ builtins.input = __zcoer_input
     function updateProblems(list) {
       currentProblems = Array.isArray(list) ? list : [];
       applyProblemMarkers(currentProblems);
+      if (statusProbBtn) {
+        statusProbBtn.textContent = `${currentProblems.length} Problem${currentProblems.length === 1 ? '' : 's'}`;
+      }
       if (problemsBadge) {
         problemsBadge.textContent = String(currentProblems.length);
         problemsBadge.classList.toggle('has-errors', currentProblems.length > 0);
@@ -2467,12 +2515,99 @@ builtins.input = __zcoer_input
       });
     }
 
-    // Explorer, Terminal Window Buttons & Find Bar
-    explorerToggleBtn?.addEventListener('click', () => {
-      shellEl.classList.toggle('no-explorer');
-      explorerToggleBtn.classList.toggle('active', !shellEl.classList.contains('no-explorer'));
+    // Explorer Sidebar Multi-View Switcher (Explorer / Global Search / Snippets / Settings)
+    const setSidebarView = (viewName, toggleIfSame = true) => {
+      if (toggleIfSame && activeSideView === viewName && !shellEl.classList.contains('no-explorer')) {
+        shellEl.classList.add('no-explorer');
+        document.querySelectorAll('[data-side-view]').forEach((b) => b.classList.remove('active'));
+        if (cm) setTimeout(() => cm.refresh(), 40);
+        return;
+      }
+      activeSideView = viewName;
+      shellEl.classList.remove('no-explorer');
+      document.querySelectorAll('[data-side-view]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-side-view') === viewName));
+      document.querySelectorAll('[data-side-panel]').forEach((p) => p.classList.toggle('active', p.getAttribute('data-side-panel') === viewName));
+      if (viewName === 'search') setTimeout(() => globalSearchInput?.focus(), 40);
+      if (viewName === 'snippets') renderSidebarSnippets();
       if (cm) setTimeout(() => cm.refresh(), 40);
+    };
+
+    document.querySelectorAll('[data-side-view]').forEach((btn) => {
+      btn.addEventListener('click', () => setSidebarView(btn.getAttribute('data-side-view'), true));
     });
+
+    const openInlineCreate = (mode = 'file') => {
+      setSidebarView('explorer', false);
+      inlineCreateMode = mode;
+      if (inlineCreateRow && inlineCreateInput) {
+        inlineCreateRow.style.display = 'block';
+        inlineCreateInput.value = '';
+        inlineCreateInput.placeholder = mode === 'dir' ? 'folder/name (Enter to save, Esc cancel)' : 'filename.c / notes.py (Enter to save)';
+        inlineCreateInput.focus();
+      }
+    };
+    const commitInlineCreate = () => {
+      const raw = (inlineCreateInput?.value || '').trim();
+      if (inlineCreateRow) inlineCreateRow.style.display = 'none';
+      if (!raw) return;
+      const vp = normalizeVfsPath(raw, '~');
+      if (inlineCreateMode === 'dir') {
+        vfs.dirs[vp] = true;
+        saveVfs();
+        renderExplorerTree();
+        showToast(`Created folder ${vp}/`);
+      } else {
+        const w = writeVfsFile(vp, '', false, '~');
+        if (!w.ok) showToast(w.error);
+        else openFileInEditor(vp);
+      }
+    };
+    newFileBtn?.addEventListener('click', () => openInlineCreate('file'));
+    newDirBtn?.addEventListener('click', () => openInlineCreate('dir'));
+    inlineCreateInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); commitInlineCreate(); }
+      else if (e.key === 'Escape') { if (inlineCreateRow) inlineCreateRow.style.display = 'none'; focusEditor(); }
+    });
+
+    const runWorkspaceSearch = () => {
+      if (!globalSearchResults) return;
+      const q = (globalSearchInput?.value || '').trim().toLowerCase();
+      if (!q) {
+        globalSearchResults.innerHTML = '<div style="padding:10px; font-size:12px; color:var(--vsc-muted);">Type text to search across all workspace files.</div>';
+        return;
+      }
+      const hits = [];
+      LANGUAGES.forEach((l) => {
+        const txt = (!activeVfsPath && l.id === activeLang) ? getEditorCode() : ((drafts[l.id] && drafts[l.id].code) || '');
+        txt.split('\n').forEach((lnText, i) => {
+          if (lnText.toLowerCase().includes(q)) hits.push({ label: l.file, langId: l.id, vPath: null, line: i + 1, text: lnText.trim() });
+        });
+      });
+      Object.keys(vfs.files).sort().forEach((vp) => {
+        const txt = (activeVfsPath === vp) ? getEditorCode() : (vfs.files[vp] || '');
+        txt.split('\n').forEach((lnText, i) => {
+          if (lnText.toLowerCase().includes(q)) hits.push({ label: vp.slice(2), langId: null, vPath: vp, line: i + 1, text: lnText.trim() });
+        });
+      });
+      globalSearchResults.innerHTML = hits.length ? hits.slice(0, 60).map((h, i) => `
+        <button type="button" class="cmp-snip-card" data-gsearch-idx="${i}">
+          <span style="display:flex; justify-content:space-between; font-size:11px; color:var(--vsc-accent); font-weight:700;">
+            <span>${esc(h.label)}</span><span>Ln ${h.line}</span>
+          </span>
+          <span class="mono" style="font-size:11px; color:var(--vsc-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(h.text.slice(0, 60))}</span>
+        </button>
+      `).join('') : '<div style="padding:10px; font-size:12px; color:var(--vsc-muted);">No matches found.</div>';
+      globalSearchResults.querySelectorAll('[data-gsearch-idx]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const h = hits[Number(b.getAttribute('data-gsearch-idx'))];
+          if (!h) return;
+          if (h.vPath) openFileInEditor(h.vPath);
+          else { activeVfsPath = null; if (h.langId !== activeLang) selectLanguage(h.langId); else loadActiveContent(); }
+          setTimeout(() => jumpEditorToLine(h.line), 30);
+        });
+      });
+    };
+    globalSearchInput?.addEventListener('input', runWorkspaceSearch);
     termToggleBtn?.addEventListener('click', toggleTerminalPanel);
     reopenTermBtn?.addEventListener('click', () => spawnSession());
     newTermBtn?.addEventListener('click', () => spawnSession());
@@ -2483,24 +2618,6 @@ builtins.input = __zcoer_input
     maxTermBtn?.addEventListener('click', () => {
       const isMax = termPanel.classList.toggle('is-maximized');
       maxTermBtn.textContent = isMax ? 'Restore' : 'Max';
-    });
-
-    newFileBtn?.addEventListener('click', () => {
-      const raw = global.prompt('New file path (relative to ~):', 'notes.py');
-      if (!raw || !raw.trim()) return;
-      const vp = normalizeVfsPath(raw.trim(), '~');
-      const w = writeVfsFile(vp, '', false, '~');
-      if (!w.ok) showToast(w.error);
-      else openFileInEditor(vp);
-    });
-    newDirBtn?.addEventListener('click', () => {
-      const raw = global.prompt('New folder name:', 'src');
-      if (!raw || !raw.trim()) return;
-      const vp = normalizeVfsPath(raw.trim(), '~');
-      vfs.dirs[vp] = true;
-      saveVfs();
-      renderExplorerTree();
-      showToast(`Created ${vp}/`);
     });
 
     // Editor Find Bar (Ctrl+F)
@@ -2910,31 +3027,55 @@ builtins.input = __zcoer_input
     let paletteFilterMode = 'all';
     const renderPaletteItems = (query = '') => {
       if (!paletteList) return;
-      const q = String(query || '').trim().toLowerCase();
+      const rawInput = String(query || '').trim();
+      const isCommandQuery = rawInput.startsWith('>') || paletteFilterMode === 'all';
+      const q = rawInput.replace(/^>\s*/, '').toLowerCase();
       const extras = ZCOER.compilerExtras || {};
       const langSnippets = (extras.SNIPPETS && extras.SNIPPETS[activeLang]) || [];
+      const fileItems = (paletteFilterMode === 'quickopen' || (paletteFilterMode !== 'snippet' && !rawInput.startsWith('>')))
+        ? [
+            ...LANGUAGES.map((l) => ({
+              kind: 'File',
+              title: l.file,
+              hint: l.label,
+              run: () => { activeVfsPath = null; if (l.id !== activeLang) selectLanguage(l.id); else loadActiveContent(); renderExplorerTree(); focusEditor(); }
+            })),
+            ...Object.keys(vfs.files).sort().map((fp) => ({
+              kind: 'Workspace File',
+              title: fp.slice(2),
+              hint: fp,
+              run: () => openFileInEditor(fp)
+            }))
+          ]
+        : [];
       const commands = paletteFilterMode === 'snippet' ? [] : [
         { kind: 'Command', title: 'Run Active Program', hint: 'Ctrl+Enter / F5', run: handleRun },
         { kind: 'Command', title: 'Format Document', hint: 'Alt+Shift+F', run: formatDocument },
         { kind: 'Command', title: 'Go to Line Number', hint: 'Ctrl+G', run: () => openGoto() },
         { kind: 'Command', title: 'Toggle Word Wrap', hint: 'Alt+Z', run: () => toggleWordWrap() },
+        { kind: 'Command', title: 'Search Across All Files', hint: 'Ctrl+Shift+F', run: () => setSidebarView('search', false) },
         { kind: 'Command', title: 'Trigger Autocomplete Hints', hint: 'Ctrl+Space', run: () => triggerEditorAutocomplete() },
         { kind: 'Command', title: 'Toggle Integrated Terminal', hint: 'Ctrl+`', run: toggleTerminalPanel },
         { kind: 'Command', title: 'Spawn New Bash Terminal Tab', hint: 'New Tab', run: () => spawnSession() },
-        { kind: 'Command', title: 'Toggle File Explorer Sidebar', hint: 'Ctrl+B', run: () => explorerToggleBtn?.click() },
+        { kind: 'Command', title: 'New File in Workspace', hint: 'Explorer', run: () => openInlineCreate('file') },
         { kind: 'Command', title: 'Find & Replace in Active File', hint: 'Ctrl+F / Ctrl+H', run: openFind },
-        { kind: 'Command', title: 'Open AI Debug / Code Explainer Prompt', hint: 'AI Tool', run: () => openAiModal('debug') },
+        { kind: 'Command', title: 'Open AI Study / Debug Prompt', hint: 'AI Tool', run: () => openAiModal(currentProblems.length ? 'debug' : 'explain') },
         { kind: 'Command', title: 'Export Workspace Backup (.json)', hint: 'Backup', run: () => exportWorkspaceJson() },
         { kind: 'Command', title: 'Switch Light / Dark IDE Theme', hint: 'Theme', run: () => document.getElementById('themeToggleBtn')?.click() },
         { kind: 'Command', title: 'Open Developer Studio & Formula Reference', hint: '/developer', run: () => { global.location.href = 'zeal.html?tab=developer'; } }
       ];
-      const snippetItems = langSnippets.map((sn) => ({
-        kind: `${getLangMeta(activeLang).label} Snippet`,
-        title: sn.title,
-        hint: sn.desc,
-        run: () => loadSnippetItem(sn)
-      }));
-      const all = [...snippetItems, ...commands].filter((item) => !q || item.title.toLowerCase().includes(q) || item.kind.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q));
+      const snippetItems = (paletteFilterMode === 'snippet' || isCommandQuery)
+        ? langSnippets.map((sn) => ({
+            kind: `${getLangMeta(activeLang).label} Snippet`,
+            title: sn.title,
+            hint: sn.desc,
+            run: () => loadSnippetItem(sn)
+          }))
+        : [];
+      const basePool = paletteFilterMode === 'quickopen' && !rawInput.startsWith('>')
+        ? [...fileItems, ...commands]
+        : (paletteFilterMode === 'snippet' ? snippetItems : [...commands, ...snippetItems, ...fileItems]);
+      const all = basePool.filter((item) => !q || item.title.toLowerCase().includes(q) || item.kind.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q));
       paletteList.innerHTML = all.length ? all.map((item, idx) => `
         <button type="button" class="cmp-palette-item" data-pal-idx="${idx}">
           <div>
@@ -2956,8 +3097,8 @@ builtins.input = __zcoer_input
     const openPalette = (mode = 'all') => {
       if (!paletteModal) return;
       paletteFilterMode = mode;
-      if (paletteSearch) paletteSearch.value = '';
-      renderPaletteItems('');
+      if (paletteSearch) paletteSearch.value = mode === 'all' ? '>' : '';
+      renderPaletteItems(paletteSearch ? paletteSearch.value : '');
       paletteModal.classList.add('open');
       paletteSearch?.focus();
     };
@@ -2984,15 +3125,79 @@ builtins.input = __zcoer_input
     };
 
     templatesBtn?.addEventListener('click', () => openPalette('snippet'));
-    actSnipBtn?.addEventListener('click', () => openPalette('snippet'));
-    actFindBtn?.addEventListener('click', openFind);
     actAiBtn?.addEventListener('click', () => openAiModal(currentProblems.length ? 'debug' : 'explain'));
-    actPalBtn?.addEventListener('click', () => openPalette('all'));
+    cmdCenterBtn?.addEventListener('click', () => openPalette('quickopen'));
+    statusLangPillEl?.addEventListener('click', () => openPalette('quickopen'));
+    statusProbBtn?.addEventListener('click', () => { ensureTerminalVisible(); setTermView('problems'); });
+    tabSizeToggleBtn?.addEventListener('click', () => {
+      tabIndentSize = tabIndentSize === 2 ? 4 : 2;
+      if (cm) { cm.setOption('indentUnit', tabIndentSize); cm.setOption('tabSize', tabIndentSize); }
+      tabSizeToggleBtn.textContent = `Spaces: ${tabIndentSize}`;
+      showToast(`Indent set to ${tabIndentSize} spaces`);
+    });
+
+    // Authentic VS Code Top Menu Bar Dropdowns
+    if (menubarEl) {
+      const closeAllMenus = () => menubarEl.querySelectorAll('.cmp-menu-item.open').forEach((m) => m.classList.remove('open'));
+      menubarEl.querySelectorAll('.cmp-menu-trigger').forEach((trig) => {
+        trig.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const parent = trig.closest('.cmp-menu-item');
+          const wasOpen = parent.classList.contains('open');
+          closeAllMenus();
+          if (!wasOpen) parent.classList.add('open');
+        });
+        trig.addEventListener('mouseenter', () => {
+          if (menubarEl.querySelector('.cmp-menu-item.open')) {
+            closeAllMenus();
+            trig.closest('.cmp-menu-item')?.classList.add('open');
+          }
+        });
+      });
+      document.addEventListener('click', (e) => { if (!menubarEl.contains(e.target)) closeAllMenus(); });
+      menubarEl.querySelectorAll('[data-act]').forEach((item) => {
+        item.addEventListener('click', () => {
+          const act = item.getAttribute('data-act');
+          closeAllMenus();
+          if (act === 'new-file') openInlineCreate('file');
+          else if (act === 'new-dir') openInlineCreate('dir');
+          else if (act === 'save') { persistCurrentDraft(); downloadActiveFile(); }
+          else if (act === 'clear-buf') clearCodeBtn?.click();
+          else if (act === 'ws-export') exportWorkspaceJson();
+          else if (act === 'ws-import') wsImportInput?.click();
+          else if (act === 'find') openFind();
+          else if (act === 'search-files') setSidebarView('search', false);
+          else if (act === 'comment') { if (cm) cm.toggleComment({ indent: true }); else toggleLineComment(); }
+          else if (act === 'format') formatDocument();
+          else if (act === 'hint') triggerEditorAutocomplete();
+          else if (act === 'palette') openPalette('all');
+          else if (act === 'quick-open') openPalette('quickopen');
+          else if (act === 'toggle-explorer') setSidebarView(activeSideView, true);
+          else if (act === 'toggle-terminal') toggleTerminalPanel();
+          else if (act === 'toggle-dock') layoutBtn?.click();
+          else if (act === 'toggle-wrap') toggleWordWrap();
+          else if (act === 'goto-line') openGoto();
+          else if (act === 'show-problems') { ensureTerminalVisible(); setTermView('problems'); }
+          else if (act === 'open-dev') { global.location.href = 'zeal.html?tab=developer'; }
+          else if (act === 'run') handleRun();
+          else if (act === 'snippets') setSidebarView('snippets', false);
+          else if (act === 'open-stdin') { ensureTerminalVisible(); setTermView('stdin'); stdinEl?.focus(); }
+          else if (act === 'new-term') spawnSession();
+          else if (act === 'term-py') { const s = ensureTerminalVisible(); runShellCommand('python', s); }
+          else if (act === 'term-node') { const s = ensureTerminalVisible(); runShellCommand('node', s); }
+          else if (act === 'term-clear') clearOutBtn?.click();
+          else if (act === 'term-kill') killTermBtn?.click();
+          else if (act === 'ai-helper') openAiModal(currentProblems.length ? 'debug' : 'explain');
+          else if (act === 'shortcuts') shortcutsModal?.classList.add('open');
+        });
+      });
+    }
+
     emptyLoadBtn?.addEventListener('click', () => {
       const list = (ZCOER.compilerExtras && ZCOER.compilerExtras.SNIPPETS && ZCOER.compilerExtras.SNIPPETS[activeLang]) || [];
       if (list.length) loadSnippetItem(list[0]);
     });
-    emptyPalBtn?.addEventListener('click', () => openPalette('all'));
+    emptyPalBtn?.addEventListener('click', () => openPalette('quickopen'));
     layoutBtn?.addEventListener('click', () => {
       if (!shellEl) return;
       const isSide = shellEl.classList.toggle('cmp-dock-side');
@@ -3158,9 +3363,16 @@ builtins.input = __zcoer_input
         shortcutsModal?.classList.remove('open');
         paletteModal?.classList.remove('open');
         aiModal?.classList.remove('open');
+        menubarEl?.querySelectorAll('.cmp-menu-item.open').forEach((m) => m.classList.remove('open'));
       } else if (e.key === 'F1' || (mod && e.shiftKey && String(e.key || '').toLowerCase() === 'p')) {
         e.preventDefault();
         openPalette('all');
+      } else if (mod && !e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'p') {
+        e.preventDefault();
+        openPalette('quickopen');
+      } else if (mod && e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'f') {
+        e.preventDefault();
+        setSidebarView('search', false);
       } else if (mod && !e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'g') {
         e.preventDefault();
         openGoto();
@@ -3175,7 +3387,7 @@ builtins.input = __zcoer_input
       } else if (mod && !e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'b') {
         if (document.activeElement !== codeEl) {
           e.preventDefault();
-          explorerToggleBtn?.click();
+          setSidebarView(activeSideView, true);
         }
       }
     });
@@ -3194,8 +3406,7 @@ builtins.input = __zcoer_input
 
     wideBtn.addEventListener('click', () => {
       const isWide = wrapEl.classList.toggle('cmp-wide');
-      wideBtn.className = isWide ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
-      wideBtn.textContent = isWide ? 'Standard Width' : 'Wide View';
+      wideBtn.textContent = isWide ? 'Standard' : 'Wide View';
       if (cm) setTimeout(() => cm.refresh(), 50);
     });
 
@@ -3217,12 +3428,14 @@ builtins.input = __zcoer_input
       });
     }
 
-    // Initialize CodeMirror 5 syntax highlighting, bracket matching & VS Code keybindings
+    // Initialize CodeMirror 5 syntax highlighting, foldGutter, bracket matching & VS Code keybindings
     if (typeof global.CodeMirror === 'function') {
       cm = global.CodeMirror.fromTextArea(codeEl, {
         mode: CM_MODES[activeLang] || 'text/x-csrc',
         theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'vscode-dark' : 'vscode-light',
         lineNumbers: true,
+        foldGutter: true,
+        gutters: ['CodeMirror-linenumbers', 'CodeMirror-foldgutter'],
         styleActiveLine: true,
         matchBrackets: true,
         autoCloseBrackets: true,
@@ -3237,16 +3450,20 @@ builtins.input = __zcoer_input
           'Cmd-S': () => { persistCurrentDraft(); downloadActiveFile(); },
           'Ctrl-F': () => openFind(),
           'Cmd-F': () => openFind(),
+          'Ctrl-Shift-F': () => setSidebarView('search', false),
+          'Cmd-Shift-F': () => setSidebarView('search', false),
           'Ctrl-H': () => { openFind(); replaceInput?.focus(); },
           'Cmd-H': () => { openFind(); replaceInput?.focus(); },
-          'Ctrl-B': () => explorerToggleBtn?.click(),
-          'Cmd-B': () => explorerToggleBtn?.click(),
+          'Ctrl-B': () => setSidebarView(activeSideView, true),
+          'Cmd-B': () => setSidebarView(activeSideView, true),
           'Ctrl-/': (editor) => editor.toggleComment({ indent: true }),
           'Cmd-/': (editor) => editor.toggleComment({ indent: true }),
           'Alt-Shift-F': () => formatDocument(),
           'Alt-Z': () => toggleWordWrap(),
           'Ctrl-G': () => openGoto(),
           'Cmd-G': () => openGoto(),
+          'Ctrl-P': () => openPalette('quickopen'),
+          'Cmd-P': () => openPalette('quickopen'),
           'Ctrl-Shift-K': (editor) => editor.execCommand('deleteLine'),
           'Ctrl-Space': () => triggerEditorAutocomplete(),
           'Ctrl-`': () => toggleTerminalPanel(),
