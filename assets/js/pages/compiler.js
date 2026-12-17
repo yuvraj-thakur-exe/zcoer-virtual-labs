@@ -47,15 +47,23 @@
 
   function detectLangFromFilename(fname) {
     const low = String(fname || '').toLowerCase();
-    if (low.endsWith('.cpp') || low.endsWith('.cc') || low.endsWith('.cxx')) return 'cpp';
+    if (low.endsWith('.cpp') || low.endsWith('.cc') || low.endsWith('.cxx') || low.endsWith('.hpp')) return 'cpp';
     if (low.endsWith('.c') || low.endsWith('.h')) return 'c';
     if (low.endsWith('.py')) return 'python';
     if (low.endsWith('.java')) return 'java';
-    if (low.endsWith('.ts')) return 'typescript';
-    if (low.endsWith('.js') || low.endsWith('.mjs')) return 'javascript';
+    if (low.endsWith('.ts') || low.endsWith('.tsx')) return 'typescript';
+    if (low.endsWith('.js') || low.endsWith('.mjs') || low.endsWith('.json')) return 'javascript';
     if (low.endsWith('.sql')) return 'sql';
-    if (low.endsWith('.html') || low.endsWith('.htm')) return 'web';
+    if (low.endsWith('.html') || low.endsWith('.htm') || low.endsWith('.css')) return 'web';
     return null;
+  }
+
+  function resolveCmMode(vPath, langId, CM_MODES) {
+    const low = String(vPath || '').toLowerCase();
+    if (low.endsWith('.css')) return 'css';
+    if (low.endsWith('.json')) return { name: 'javascript', json: true };
+    if (low.endsWith('.md') || low.endsWith('.txt')) return 'text/plain';
+    return CM_MODES[langId] || 'text/x-csrc';
   }
 
   function sourceReadsStdin(langId, src) {
@@ -143,34 +151,84 @@ builtins.input = __zcoer_input
     }
   }
 
-  function runJavaScriptWorker(code, stdin) {
+  function runJavaScriptWorker(code, stdin, localModules = {}, engineLabel = 'Browser ES23 Worker (Offline)') {
     return new Promise((resolve) => {
       const t0 = performance.now();
       const workerCode = `
         const lines = ${JSON.stringify(String(stdin || '').replace(/\r/g, '').split('\n'))};
+        const __modules = ${JSON.stringify(localModules || {})};
+        const __modCache = {};
         let lineCursor = 0;
         const out = [];
         const err = [];
-        const fmt = (args) => args.map((a) => {
-          if (typeof a === 'object' && a !== null) {
-            try { return JSON.stringify(a); } catch { return String(a); }
-          }
-          return String(a);
-        }).join(' ');
+        function fmtVal(v, seen) {
+          if (v === undefined) return 'undefined';
+          if (v === null) return 'null';
+          if (typeof v === 'bigint') return v.toString() + 'n';
+          if (typeof v === 'function') return '[Function: ' + (v.name || 'anonymous') + ']';
+          if (typeof v !== 'object') return String(v);
+          if (v instanceof Error) return v.name + ': ' + v.message;
+          if (v instanceof RegExp) return v.toString();
+          if (v instanceof Date) return isNaN(v) ? 'Invalid Date' : v.toISOString();
+          if (v instanceof Map) return 'Map(' + v.size + ') { ' + Array.from(v.entries()).map(([k, val]) => fmtVal(k, seen) + ' => ' + fmtVal(val, seen)).join(', ') + ' }';
+          if (v instanceof Set) return 'Set(' + v.size + ') { ' + Array.from(v.values()).map((x) => fmtVal(x, seen)).join(', ') + ' }';
+          if (seen.has(v)) return '[Circular]';
+          seen.add(v);
+          try {
+            if (Array.isArray(v)) return '[' + v.map((x) => typeof x === 'string' ? JSON.stringify(x) : fmtVal(x, seen)).join(', ') + ']';
+            const keys = Object.keys(v);
+            return '{ ' + keys.map((k) => k + ': ' + (typeof v[k] === 'string' ? JSON.stringify(v[k]) : fmtVal(v[k], seen))).join(', ') + ' }';
+          } catch { return String(v); }
+        }
+        const fmt = (args) => args.map((a) => typeof a === 'string' ? a : fmtVal(a, new WeakSet())).join(' ');
         self.console = {
           log: (...a) => out.push(fmt(a)),
           info: (...a) => out.push(fmt(a)),
+          debug: (...a) => out.push(fmt(a)),
           warn: (...a) => out.push('[warn] ' + fmt(a)),
           error: (...a) => err.push(fmt(a)),
-          table: (v) => out.push(fmt([v]))
+          table: (v) => out.push(fmtVal(v, new WeakSet()))
         };
         self.readline = () => (lineCursor < lines.length ? lines[lineCursor++] : '');
         self.prompt = (msg) => { if (msg) out.push(String(msg)); return self.readline(); };
-        self.onmessage = (ev) => {
+        self.alert = (msg) => { out.push('[alert] ' + fmt([msg])); };
+        self.confirm = (msg) => { if (msg) out.push('[confirm] ' + String(msg)); const a = self.readline().trim().toLowerCase(); return a !== 'false' && a !== 'no' && a !== '0' && a !== 'n'; };
+        self.require = (reqPath) => {
+          const clean = String(reqPath || '').replace(/^\\.\\//, '').replace(/^~\\//, '');
+          const keys = Object.keys(__modules);
+          const matchKey = keys.find((k) => k === '~/' + clean || k === '~/' + clean + '.js' || k.endsWith('/' + clean) || k.endsWith('/' + clean + '.js'));
+          if (!matchKey) throw new Error("Cannot find local module '" + reqPath + "'");
+          if (__modCache[matchKey]) return __modCache[matchKey].exports;
+          const mod = { exports: {} };
+          __modCache[matchKey] = mod;
+          const fn = new Function('exports', 'module', 'require', __modules[matchKey]);
+          fn(mod.exports, mod, self.require);
+          return mod.exports;
+        };
+        const __nativeSetTimeout = self.setTimeout.bind(self);
+        const __nativeClearTimeout = self.clearTimeout.bind(self);
+        const __activeTimers = new Set();
+        self.setTimeout = (cb, ms, ...rest) => {
+          const id = __nativeSetTimeout(() => {
+            __activeTimers.delete(id);
+            try { if (typeof cb === 'function') cb(...rest); }
+            catch (e) { err.push(e && e.stack ? e.stack.split('\\n').slice(0, 4).join('\\n') : String(e)); }
+          }, ms);
+          __activeTimers.add(id);
+          return id;
+        };
+        self.clearTimeout = (id) => { __activeTimers.delete(id); return __nativeClearTimeout(id); };
+        self.onmessage = async (ev) => {
           try {
-            const fn = new Function(ev.data.code);
-            fn();
-            self.postMessage({ ok: true, exitCode: 0, stdout: out.join('\\n'), stderr: err.join('\\n') });
+            const AsyncFn = Object.getPrototypeOf(async function(){}).constructor;
+            const fn = new AsyncFn(ev.data.code);
+            await fn();
+            let spins = 0;
+            while (__activeTimers.size > 0 && spins < 180) {
+              await new Promise((r) => __nativeSetTimeout(r, 15));
+              spins++;
+            }
+            self.postMessage({ ok: err.length === 0, exitCode: err.length && !out.length ? 1 : 0, stdout: out.join('\\n'), stderr: err.join('\\n') });
           } catch (e) {
             err.push(e && e.stack ? e.stack.split('\\n').slice(0, 4).join('\\n') : String(e));
             self.postMessage({ ok: false, exitCode: 1, stdout: out.join('\\n'), stderr: err.join('\\n') });
@@ -188,11 +246,11 @@ builtins.input = __zcoer_input
         worker.terminate();
         URL.revokeObjectURL(blobUrl);
         resolve({
-          engine: 'Browser Web Worker (Offline)',
+          engine: engineLabel,
           exitCode: 124,
           elapsedMs: Math.round(performance.now() - t0),
           stdout: '',
-          stderr: 'Execution timed out after 3,500 ms (check for infinite loops).'
+          stderr: 'Execution timed out after 3,500 ms (check for infinite loops or unresolved awaits).'
         });
       }, 3500);
 
@@ -203,7 +261,7 @@ builtins.input = __zcoer_input
         worker.terminate();
         URL.revokeObjectURL(blobUrl);
         resolve({
-          engine: 'Browser Web Worker (Offline)',
+          engine: engineLabel,
           exitCode: ev.data.exitCode,
           elapsedMs: Math.round(performance.now() - t0),
           stdout: ev.data.stdout || '',
@@ -218,7 +276,7 @@ builtins.input = __zcoer_input
         worker.terminate();
         URL.revokeObjectURL(blobUrl);
         resolve({
-          engine: 'Browser Web Worker (Offline)',
+          engine: engineLabel,
           exitCode: 1,
           elapsedMs: Math.round(performance.now() - t0),
           stdout: '',
@@ -228,6 +286,192 @@ builtins.input = __zcoer_input
 
       worker.postMessage({ code });
     });
+  }
+
+  // Zero-dependency TypeScript-to-JavaScript type stripper for instant offline TS execution
+  function stripTypeScriptTypes(code) {
+    const literals = [];
+    let clean = String(code || '').replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|`(?:\\[\s\S]|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')/g, (m) => {
+      if (m.startsWith('//') || m.startsWith('/*')) return m;
+      literals.push(m);
+      return `__TSLIT_${literals.length - 1}__`;
+    });
+    clean = clean
+      .replace(/^\s*(?:export\s+)?interface\s+[A-Za-z_$][\w$]*(?:\s*<[^>]+>)?(?:\s+extends\s+[^{]+)?\s*\{[\s\S]*?\n?\s*\}/gm, '')
+      .replace(/^\s*(?:export\s+)?type\s+[A-Za-z_$][\w$]*(?:\s*<[^>]+>)?\s*=\s*[^;]+;/gm, '')
+      .replace(/\b(?:public|private|protected|readonly|abstract|override)\s+/g, '')
+      .replace(/\bimplements\s+[A-Za-z_$][\w$.<>]*(?:\s*,\s*[A-Za-z_$][\w$.<>]*)*(?=\s*\{)/g, '')
+      .replace(/(<|\b)([A-Za-z_$][\w$]*)\s*<([A-Za-z_$][\w$,\s|&.?[\]]*)>\s*(?=\()/g, '$1$2')
+      .replace(/\)\s*:\s*[A-Za-z_$][\w$.[\]<>|&'\s{}()?,]*(?=\s*(?:=>|\{))/g, ')')
+      .replace(/(\b(?:let|const|var)\s+[A-Za-z_$][\w$]*)\s*:\s*[^=;\n]+(?=\s*(?:=|;|\n))/g, '$1')
+      .replace(/([,(]\s*(?:\.\.\.)?[A-Za-z_$][\w$]*)\??\s*:\s*[^=,)]+(?=[,)=])/g, '$1')
+      .replace(/\s+as\s+(?:const\b|[A-Za-z_$][\w$.<>[\]|&]*)/g, '');
+    return clean.replace(/__TSLIT_(\d+)__/g, (_, i) => literals[Number(i)]);
+  }
+
+  let tsCdnPromise = null;
+  function loadTsCompilerFast(timeoutMs = 1800) {
+    if (global.ts && typeof global.ts.transpileModule === 'function') return Promise.resolve(global.ts);
+    if (tsCdnPromise) return Promise.race([tsCdnPromise, new Promise((r) => setTimeout(() => r(null), timeoutMs))]);
+    tsCdnPromise = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/typescript@5.6.3/lib/typescript.min.js';
+      s.async = true;
+      s.onload = () => resolve(global.ts || null);
+      s.onerror = () => resolve(null);
+      document.head.appendChild(s);
+    });
+    return Promise.race([tsCdnPromise, new Promise((r) => setTimeout(() => r(null), timeoutMs))]);
+  }
+
+  async function runTypeScriptBrowser(code, stdin, localModules = {}) {
+    const tsObj = await loadTsCompilerFast();
+    let jsOut = '';
+    if (tsObj && typeof tsObj.transpileModule === 'function') {
+      const tr = tsObj.transpileModule(code, {
+        compilerOptions: { target: tsObj.ScriptTarget.ES2022, module: tsObj.ModuleKind.CommonJS },
+        reportDiagnostics: true
+      });
+      if (tr.diagnostics && tr.diagnostics.length) {
+        const msg = tr.diagnostics.map((d) => tsObj.flattenDiagnosticMessageText(d.messageText, '\n')).join('\n');
+        return { engine: 'TypeScript 5.6 (Browser)', exitCode: 1, elapsedMs: 4, stdout: '', stderr: msg };
+      }
+      jsOut = tr.outputText;
+      return runJavaScriptWorker(jsOut, stdin, localModules, 'TypeScript 5.6 -> ES23 Worker');
+    }
+    jsOut = stripTypeScriptTypes(code);
+    return runJavaScriptWorker(jsOut, stdin, localModules, 'TypeScript Offline Transpiler + Worker');
+  }
+
+  // Zero-install offline SQL engine fallback when SQLite cloud is unreachable
+  function runSqlOfflineFallback(sqlText) {
+    const t0 = performance.now();
+    const tables = {};
+    const outBlocks = [];
+    const stmts = String(sqlText || '')
+      .replace(/--[^\n]*/g, '')
+      .replace(/^\.[a-z]+[^\n]*\n?/gim, '')
+      .split(';')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const parseList = (str) => {
+      const items = [];
+      let cur = '', q = '', depth = 0;
+      for (const ch of str) {
+        if (q) { cur += ch; if (ch === q) q = ''; continue; }
+        if (ch === "'" || ch === '"') { q = ch; cur += ch; continue; }
+        if (ch === '(') depth++;
+        else if (ch === ')') depth = Math.max(0, depth - 1);
+        if (ch === ',' && depth === 0) { items.push(cur.trim()); cur = ''; continue; }
+        cur += ch;
+      }
+      if (cur.trim()) items.push(cur.trim());
+      return items;
+    };
+    const parseVal = (v) => {
+      const s = v.trim();
+      if (/^NULL$/i.test(s)) return null;
+      if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) return s.slice(1, -1);
+      const n = Number(s);
+      return (!Number.isNaN(n) && s !== '') ? n : s;
+    };
+    const evalAgg = (expr, rows) => {
+      const m = expr.match(/^([A-Z]+)\s*\(\s*([^)]*)\s*\)$/i);
+      if (!m) return null;
+      const fn = m[1].toUpperCase(), arg = m[2].trim();
+      if (fn === 'COUNT') return arg === '*' ? rows.length : rows.filter((r) => r[arg] !== null && r[arg] !== undefined).length;
+      if (fn === 'ROUND') {
+        const parts = parseList(arg);
+        const val = Number(parts[0].includes('(') ? evalAgg(parts[0], rows) : (rows[0]?.[parts[0]] || 0));
+        const dec = Number(parts[1] || 0);
+        return Number(val.toFixed(dec));
+      }
+      const nums = rows.map((r) => Number(r[arg])).filter((n) => !Number.isNaN(n));
+      if (!nums.length) return 0;
+      if (fn === 'SUM') return nums.reduce((a, b) => a + b, 0);
+      if (fn === 'AVG') return nums.reduce((a, b) => a + b, 0) / nums.length;
+      if (fn === 'MIN') return Math.min(...nums);
+      if (fn === 'MAX') return Math.max(...nums);
+      return null;
+    };
+    const formatTable = (cols, rows) => {
+      const widths = cols.map((c) => Math.max(c.length, ...rows.map((r) => String(r[c] ?? '').length)));
+      const hdr = cols.map((c, i) => c.padEnd(widths[i])).join('  ');
+      const sep = widths.map((w) => '-'.repeat(w)).join('  ');
+      const body = rows.map((r) => cols.map((c, i) => String(r[c] ?? '').padEnd(widths[i])).join('  '));
+      return [hdr, sep, ...body].join('\n');
+    };
+
+    try {
+      for (const st of stmts) {
+        let m;
+        if ((m = st.match(/^CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_]\w*)\s*\(([\s\S]+)\)$/i))) {
+          const cols = parseList(m[2]).filter((c) => !/^(?:PRIMARY|FOREIGN|UNIQUE|CHECK|CONSTRAINT)\b/i.test(c)).map((c) => c.split(/\s+/)[0].replace(/["`]/g, ''));
+          tables[m[1].toLowerCase()] = { cols, rows: [] };
+        } else if ((m = st.match(/^INSERT\s+INTO\s+([A-Za-z_]\w*)(?:\s*\(([^)]+)\))?\s*VALUES\s*([\s\S]+)$/i))) {
+          const tbl = tables[m[1].toLowerCase()];
+          if (!tbl) throw new Error(`no such table: ${m[1]}`);
+          const targetCols = m[2] ? parseList(m[2]).map((c) => c.replace(/["`]/g, '')) : tbl.cols;
+          const tupleMatches = m[3].match(/\([^)]+\)/g) || [];
+          for (const tup of tupleMatches) {
+            const vals = parseList(tup.slice(1, -1)).map(parseVal);
+            const row = {};
+            tbl.cols.forEach((c) => { row[c] = null; });
+            targetCols.forEach((c, idx) => { row[c] = vals[idx] ?? null; });
+            tbl.rows.push(row);
+          }
+        } else if ((m = st.match(/^SELECT\s+([\s\S]+?)(?:\s+FROM\s+([A-Za-z_]\w*))?(?:\s+WHERE\s+([\s\S]+?))?(?:\s+GROUP\s+BY\s+([A-Za-z_,\s\w]+?))?(?:\s+ORDER\s+BY\s+([\s\S]+?))?(?:\s+LIMIT\s+(\d+))?$/i))) {
+          const rawCols = parseList(m[1]);
+          const tbl = m[2] ? tables[m[2].toLowerCase()] : { cols: [], rows: [{}] };
+          if (!tbl) throw new Error(`no such table: ${m[2]}`);
+          let rows = tbl.rows.slice();
+          if (m[3]) {
+            const wM = m[3].match(/([A-Za-z_]\w*)\s*(=|!=|<>|>=|<=|>|<)\s*(.+)/);
+            if (wM) {
+              const col = wM[1], op = wM[2], rhs = parseVal(wM[3]);
+              rows = rows.filter((r) => op === '=' ? r[col] == rhs : (op === '!=' || op === '<>') ? r[col] != rhs : op === '>' ? r[col] > rhs : op === '<' ? r[col] < rhs : op === '>=' ? r[col] >= rhs : r[col] <= rhs);
+            }
+          }
+          const grpCol = m[4] ? m[4].trim().split(/\s*,\s*/)[0] : null;
+          const hasAgg = rawCols.some((c) => /\b(COUNT|SUM|AVG|MIN|MAX|ROUND)\s*\(/i.test(c));
+          const buckets = grpCol
+            ? Array.from(rows.reduce((map, r) => {
+                const k = String(r[grpCol]);
+                if (!map.has(k)) map.set(k, []);
+                map.get(k).push(r);
+                return map;
+              }, new Map()).values())
+            : (hasAgg ? [rows] : rows.map((r) => [r]));
+
+          const outCols = [];
+          const outRows = [];
+          const colSpecs = rawCols.length === 1 && rawCols[0] === '*' ? tbl.cols.map((c) => ({ expr: c, alias: c })) : rawCols.map((rc) => {
+            const asM = rc.match(/^([\s\S]+?)\s+AS\s+([A-Za-z_]\w*)$/i);
+            return asM ? { expr: asM[1].trim(), alias: asM[2].trim() } : { expr: rc.trim(), alias: rc.trim() };
+          });
+          colSpecs.forEach((cs) => outCols.push(cs.alias));
+          for (const bRows of buckets) {
+            const rec = {};
+            for (const cs of colSpecs) {
+              const agg = cs.expr.includes('(') ? evalAgg(cs.expr, bRows) : null;
+              rec[cs.alias] = agg !== null ? agg : (bRows[0] && bRows[0][cs.expr] !== undefined ? bRows[0][cs.expr] : parseVal(cs.expr));
+            }
+            outRows.push(rec);
+          }
+          if (m[5]) {
+            const oParts = m[5].trim().split(/\s+/);
+            const oCol = oParts[0], desc = /^DESC$/i.test(oParts[1] || '');
+            outRows.sort((a, b) => (a[oCol] > b[oCol] ? (desc ? -1 : 1) : (a[oCol] < b[oCol] ? (desc ? 1 : -1) : 0)));
+          }
+          const finalRows = m[6] ? outRows.slice(0, Number(m[6])) : outRows;
+          if (finalRows.length) outBlocks.push(formatTable(outCols, finalRows));
+        }
+      }
+      return { engine: 'SQLite Offline Browser Engine', exitCode: 0, elapsedMs: Math.round(performance.now() - t0), stdout: outBlocks.join('\n\n'), stderr: '' };
+    } catch (e) {
+      return { engine: 'SQLite Offline Browser Engine', exitCode: 1, elapsedMs: Math.round(performance.now() - t0), stdout: outBlocks.join('\n\n'), stderr: String(e.message || e) };
+    }
   }
 
   function createPersistentJsReplWorker() {
@@ -338,8 +582,10 @@ builtins.input = __zcoer_input
     };
   }
 
-  async function runDirectCloud(langId, code, stdin, pyMode) {
-    if (langId === 'javascript') return runJavaScriptWorker(code, stdin);
+  async function runDirectCloud(langId, code, stdin, pyMode, localModules = {}) {
+    if (langId === 'javascript') return runJavaScriptWorker(code, stdin, localModules);
+
+    if (langId === 'typescript') return runTypeScriptBrowser(code, stdin, localModules);
 
     if (langId === 'python') {
       if (pyMode === 'wasm' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
@@ -375,34 +621,50 @@ builtins.input = __zcoer_input
     if (langId === 'java') {
       const cleanJava = normalizeJavaClass(code);
       try {
-        return await runWandbox('openjdk-jdk-21+35', cleanJava, stdin);
+        return await runGodbolt('java2100', cleanJava, stdin);
       } catch {
-        return runGodbolt('java2100', cleanJava, stdin);
+        try {
+          return await runWandbox('openjdk-jdk-22+36', cleanJava, stdin);
+        } catch {
+          return runWandbox('openjdk-jdk-21+35', cleanJava, stdin);
+        }
       }
     }
 
-    if (langId === 'typescript') return runWandbox('typescript-5.6.2', code, stdin);
-    if (langId === 'sql') return runWandbox('sqlite-3.46.1', formatSqlInput(code), '');
+    if (langId === 'sql') {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return runSqlOfflineFallback(code);
+      }
+      try {
+        return await runWandbox('sqlite-3.46.1', formatSqlInput(code), '');
+      } catch {
+        return runSqlOfflineFallback(code);
+      }
+    }
 
     throw new Error(`Unsupported language: ${langId}`);
   }
 
-  async function executeCode(langId, code, stdin, pyMode, forceFresh = false) {
+  async function executeCode(langId, code, stdin, pyMode, forceFresh = false, extraCtx = {}) {
     const store = ZCOER.cacheStore;
-    if (!forceFresh && store && !(langId === 'python' && pyMode === 'wasm')) {
-      const localHit = store.getExec(langId, code, stdin);
+    const effectiveCode = extraCtx.resolvedCode || code;
+    const localModules = extraCtx.localModules || {};
+    const hasCustomModules = langId === 'javascript' && Object.keys(localModules).length > 0;
+
+    if (!forceFresh && store && !(langId === 'python' && pyMode === 'wasm') && !hasCustomModules) {
+      const localHit = store.getExec(langId, effectiveCode, stdin);
       if (localHit) return localHit;
     }
 
     let result = null;
-    if (store && langId !== 'javascript' && !(langId === 'python' && pyMode === 'wasm')) {
-      result = await store.executeViaRedis(langId, code, stdin, forceFresh);
+    if (store && langId !== 'javascript' && langId !== 'typescript' && !(langId === 'python' && pyMode === 'wasm')) {
+      result = await store.executeViaRedis(langId, effectiveCode, stdin, forceFresh);
     }
     if (!result) {
-      result = await runDirectCloud(langId, code, stdin, pyMode);
+      result = await runDirectCloud(langId, effectiveCode, stdin, pyMode, localModules);
     }
-    if (store && result && typeof result.exitCode === 'number') {
-      store.setExec(langId, code, stdin, result);
+    if (store && result && typeof result.exitCode === 'number' && !hasCustomModules) {
+      store.setExec(langId, effectiveCode, stdin, result);
     }
     return result;
   }
@@ -567,7 +829,16 @@ builtins.input = __zcoer_input
     const shortcutsBtn = document.getElementById('cmpShortcutsBtn');
     const shortcutsModal = document.getElementById('cmpShortcutsModal');
     const shortcutsCloseBtn = document.getElementById('cmpShortcutsCloseBtn');
-    const webFrame = document.getElementById('cmpWebFrame');
+    const previewPane = document.getElementById('cmpPreviewPane');
+    const previewUrlEl = document.getElementById('cmpPreviewUrl');
+    const autoPreviewBtn = document.getElementById('cmpAutoPreviewBtn');
+    const previewReloadBtn = document.getElementById('cmpPreviewReloadBtn');
+    const previewPopoutBtn = document.getElementById('cmpPreviewPopoutBtn');
+    const previewConToggleBtn = document.getElementById('cmpPreviewConToggleBtn');
+    const previewBody = document.getElementById('cmpPreviewBody');
+    const previewConsoleEl = document.getElementById('cmpPreviewConsole');
+    const previewConClearBtn = document.getElementById('cmpPreviewConClearBtn');
+    let webFrame = document.getElementById('cmpWebFrame');
     const runBtn = document.getElementById('cmpRunBtn');
     const clearCodeBtn = document.getElementById('cmpClearCodeBtn');
     const dlBtn = document.getElementById('cmpDownloadBtn');
@@ -611,6 +882,9 @@ builtins.input = __zcoer_input
     let splitActive = false;
     let splitTargetKey = '';
     let outlineExpanded = false;
+    let autoPreviewOn = true;
+    let autoPreviewTimer = null;
+    let lastPreviewBundleHtml = '';
     let userEditedLocally = false;
     let undoTimer = null;
     let lastDeletedSnapshot = null;
@@ -1441,7 +1715,7 @@ builtins.input = __zcoer_input
       }
       codeEl.placeholder = meta.placeholder || 'Write your code here...';
       if (cm) {
-        cm.setOption('mode', CM_MODES[activeLang] || 'text/x-csrc');
+        cm.setOption('mode', resolveCmMode(activeVfsPath, activeLang, CM_MODES));
       }
       setEditorCode(nextVal);
       renderOpenTabs();
@@ -1503,7 +1777,7 @@ builtins.input = __zcoer_input
       if (termViewport) termViewport.style.display = viewName === 'terminal' ? 'flex' : 'none';
       if (stdinCard) stdinCard.style.display = viewName === 'stdin' ? 'block' : 'none';
       if (problemsPane) problemsPane.style.display = viewName === 'problems' ? 'block' : 'none';
-      if (webFrame) webFrame.style.display = viewName === 'preview' ? 'block' : 'none';
+      if (previewPane) previewPane.style.display = viewName === 'preview' ? 'flex' : 'none';
     }
 
     tabTerminal?.addEventListener('click', () => { setTermView('terminal'); termInputEl?.focus(); });
@@ -1720,10 +1994,100 @@ builtins.input = __zcoer_input
       }
     }
 
-    const runWebPreview = () => {
-      const src = getEditorCode().trim();
-      if (!src) {
-        webFrame.srcdoc = '';
+    const collectJsModules = () => {
+      const mods = {};
+      if (!vfs.hiddenBuiltins.javascript && drafts.javascript && drafts.javascript.code) {
+        mods['~/main.js'] = drafts.javascript.code;
+      }
+      Object.entries(vfs.files).forEach(([vp, txt]) => {
+        if (/\.(?:js|mjs|json)$/i.test(vp)) {
+          mods[vp] = vp.toLowerCase().endsWith('.json') ? `module.exports = ${txt || 'null'};` : (txt || '');
+        }
+      });
+      return mods;
+    };
+
+    const resolveLocalIncludes = (langId, code, baseDir = '~') => {
+      if (langId !== 'c' && langId !== 'cpp') return code;
+      const seen = new Set();
+      const expand = (src, dir) => String(src || '').replace(/^\s*#\s*include\s+"([^"]+)"/gm, (full, rel) => {
+        const vp = normalizeVfsPath(rel, dir);
+        if (seen.has(vp)) return `/* already included: ${rel} */`;
+        const rf = readVfsFile(vp, dir);
+        if (!rf.exists) return full;
+        seen.add(vp);
+        return `/* --- ${vp.slice(2)} --- */\n${expand(rf.content, splitParentBase(vp).parent)}\n/* --- end ${vp.slice(2)} --- */`;
+      });
+      return expand(code, baseDir);
+    };
+
+    const getExecContext = (langId, code, baseDir = '~') => ({
+      localModules: (langId === 'javascript' || langId === 'typescript') ? collectJsModules() : {},
+      resolvedCode: (langId === 'c' || langId === 'cpp') ? resolveLocalIncludes(langId, code, baseDir) : code
+    });
+
+    const bundleHtmlProject = (rawHtml, baseDir = '~') => {
+      let html = String(rawHtml || '');
+      const lookupAsset = (href) => {
+        if (!href || /^(?:https?:|data:|blob:|\/\/)/i.test(href.trim())) return null;
+        const cleanHref = href.split('?')[0].split('#')[0].trim();
+        const rf = readVfsFile(cleanHref, baseDir);
+        return rf.exists ? rf.content : null;
+      };
+      html = html.replace(/<link\b[^>]*rel=["']?stylesheet["']?[^>]*href=["']([^"']+)["'][^>]*>/gi, (m, href) => {
+        const css = lookupAsset(href);
+        return css !== null ? `<style>/* ${href} */\n${css}\n</style>` : m;
+      });
+      html = html.replace(/<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']?stylesheet["']?[^>]*>/gi, (m, href) => {
+        const css = lookupAsset(href);
+        return css !== null ? `<style>/* ${href} */\n${css}\n</style>` : m;
+      });
+      html = html.replace(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi, (m, srcPath) => {
+        const js = lookupAsset(srcPath);
+        return js !== null ? `<script>/* ${srcPath} */\n${js.replace(/<\/script>/gi, '<\\/script>')}\n<\/script>` : m;
+      });
+      return html;
+    };
+
+    const appendPreviewConsoleLine = (text, lvl = 'log') => {
+      if (!previewConsoleEl) return;
+      const line = document.createElement('div');
+      line.className = `cmp-preview-con-line ${lvl === 'error' ? 'is-error' : (lvl === 'warn' ? 'is-warn' : '')}`;
+      line.textContent = text;
+      previewConsoleEl.appendChild(line);
+      previewConsoleEl.scrollTop = previewConsoleEl.scrollHeight;
+    };
+
+    const injectPreviewBridge = (html, bridge) => {
+      const s = String(html || '');
+      if (/<head\b[^>]*>/i.test(s)) return s.replace(/<head\b[^>]*>/i, (m) => `${m}\n${bridge}`);
+      if (/<!DOCTYPE\b[^>]*>/i.test(s)) return s.replace(/<!DOCTYPE\b[^>]*>/i, (m) => `${m}\n${bridge}`);
+      return `${bridge}\n${s}`;
+    };
+
+    const runWebPreview = (explicitPath = null) => {
+      clearTimeout(autoPreviewTimer);
+      persistCurrentDraft();
+      let targetPath = explicitPath || (activeVfsPath || `~/${getLangMeta(activeLang).file}`);
+      let baseDir = splitParentBase(targetPath).parent;
+      let htmlSrc = getEditorCode();
+      let labelName = targetPath.slice(2);
+
+      if (/\.css$/i.test(targetPath)) {
+        const indexFile = readVfsFile('~/index.html', '~');
+        if (indexFile.exists && indexFile.content.trim()) {
+          htmlSrc = indexFile.content;
+          targetPath = '~/index.html';
+          baseDir = '~';
+          labelName = 'index.html (live CSS)';
+        } else {
+          htmlSrc = `<!DOCTYPE html><html><head><style>${getEditorCode()}</style></head><body><div class="box card container"><h2>CSS Live Style Preview</h2><p>Create <code>index.html</code> linking <code>${esc(targetPath.slice(2))}</code> to preview your full page.</p><button>Sample Button</button></div></body></html>`;
+        }
+      }
+
+      if (!htmlSrc.trim()) {
+        if (webFrame) webFrame.srcdoc = '';
+        lastPreviewBundleHtml = '';
         telEngine.textContent = 'Sandboxed Browser Frame';
         telStatus.textContent = 'Ready';
         telStatus.className = '';
@@ -1731,29 +2095,71 @@ builtins.input = __zcoer_input
         telExit.textContent = '-';
         return;
       }
+
       const t0 = performance.now();
       const bridge = `
         <script>
           (function(){
             const send = (lvl, args) => {
-              try { parent.postMessage({ source: 'zcoer-web-cmp', lvl, text: Array.from(args).map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ') }, '*'); } catch(e) {}
+              try {
+                const txt = Array.from(args).map((a) => {
+                  if (a === undefined) return 'undefined';
+                  if (a === null) return 'null';
+                  if (typeof a === 'object') { try { return JSON.stringify(a); } catch(e) { return String(a); } }
+                  return String(a);
+                }).join(' ');
+                parent.postMessage({ source: 'zcoer-web-cmp', lvl, text: txt }, '*');
+              } catch(e) {}
             };
-            const origLog = console.log, origErr = console.error;
+            const origLog = console.log, origWarn = console.warn, origErr = console.error, origInfo = console.info;
             console.log = function(){ send('log', arguments); origLog.apply(console, arguments); };
+            console.info = function(){ send('log', arguments); origInfo.apply(console, arguments); };
+            console.warn = function(){ send('warn', arguments); origWarn.apply(console, arguments); };
             console.error = function(){ send('error', arguments); origErr.apply(console, arguments); };
+            window.alert = function(m){ send('log', ['[alert]', m]); };
             window.onerror = function(msg, _s, ln){ send('error', ['Line ' + ln + ': ' + msg]); };
+            window.addEventListener('unhandledrejection', function(ev){ send('error', ['Unhandled Promise:', ev.reason && ev.reason.message ? ev.reason.message : ev.reason]); });
           })();
         <\/script>
       `;
+      const bundled = bundleHtmlProject(htmlSrc, baseDir);
+      lastPreviewBundleHtml = bundled;
+      if (previewConsoleEl) previewConsoleEl.innerHTML = '';
+      if (previewUrlEl) previewUrlEl.textContent = `preview://${labelName}`;
       setTermView('preview');
-      webFrame.srcdoc = bridge + getEditorCode();
-      telEngine.textContent = 'Sandboxed Browser Frame';
+      if (webFrame) {
+        const freshFrame = webFrame.cloneNode(false);
+        freshFrame.srcdoc = injectPreviewBridge(bundled, bridge);
+        webFrame.replaceWith(freshFrame);
+        webFrame = freshFrame;
+      }
+      telEngine.textContent = 'Live HTML / CSS / JS Preview';
       telStatus.textContent = 'Rendered Live';
       telStatus.className = 'is-ok';
       telTime.textContent = `${Math.max(1, Math.round(performance.now() - t0))} ms`;
       telExit.textContent = '0';
-      appendTerm('[Live HTML/CSS/JS Preview updated in PREVIEW tab]', 'cmp-term-ok');
+      appendTerm(`[Live Preview rendered preview://${labelName}]`, 'cmp-term-ok');
     };
+
+    autoPreviewBtn?.addEventListener('click', () => {
+      autoPreviewOn = !autoPreviewOn;
+      autoPreviewBtn.textContent = autoPreviewOn ? 'Auto: On' : 'Auto: Off';
+      autoPreviewBtn.classList.toggle('is-on', autoPreviewOn);
+    });
+    previewReloadBtn?.addEventListener('click', () => runWebPreview());
+    previewConClearBtn?.addEventListener('click', () => { if (previewConsoleEl) previewConsoleEl.innerHTML = ''; });
+    previewConToggleBtn?.addEventListener('click', () => {
+      const hidden = previewBody?.classList.toggle('no-console');
+      previewConToggleBtn.classList.toggle('is-on', !hidden);
+    });
+    previewPopoutBtn?.addEventListener('click', () => {
+      if (!lastPreviewBundleHtml) runWebPreview();
+      if (!lastPreviewBundleHtml) return;
+      const blob = new Blob([lastPreviewBundleHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      global.open(url, '_blank', 'noopener');
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    });
 
     const selectLanguage = (nextLang) => {
       if (!LANGUAGES.some((l) => l.id === nextLang) || nextLang === activeLang) return;
@@ -1813,7 +2219,8 @@ builtins.input = __zcoer_input
 
     global.addEventListener('message', (ev) => {
       if (!ev.data || ev.data.source !== 'zcoer-web-cmp' || activeLang !== 'web') return;
-      appendTerm(ev.data.text, ev.data.lvl === 'error' ? 'cmp-terminal-err' : '');
+      appendPreviewConsoleLine(ev.data.text, ev.data.lvl || 'log');
+      appendTerm(`[preview] ${ev.data.text}`, ev.data.lvl === 'error' ? 'cmp-terminal-err' : '');
     });
 
     const handleRun = async (forceFresh = false) => {
@@ -1849,7 +2256,8 @@ builtins.input = __zcoer_input
       appendToSession(targetSess, cmdHeader, 'cmp-term-cmd');
 
       try {
-        const res = await executeCode(activeLang, srcCode, stdinEl.value, pyMode, forceFresh);
+        const curDir = activeVfsPath ? splitParentBase(activeVfsPath).parent : '~';
+        const res = await executeCode(activeLang, srcCode, stdinEl.value, pyMode, forceFresh, getExecContext(activeLang, srcCode, curDir));
         renderOutput(res, targetSess);
       } catch (err) {
         renderOutput({
@@ -1965,7 +2373,7 @@ builtins.input = __zcoer_input
     };
 
     const SHELL_CMDS = [
-      'help', 'run', 'gcc', 'g++', 'python', 'python3', 'py', 'javac', 'java', 'node', 'tsc', 'sqlite3',
+      'help', 'run', 'preview', 'gcc', 'g++', 'python', 'python3', 'py', 'javac', 'java', 'node', 'tsc', 'sqlite3',
       'ls', 'cd', 'pwd', 'mkdir', 'rmdir', 'touch', 'cat', 'echo', 'printf', 'cp', 'mv', 'rm', 'head', 'tail',
       'wc', 'grep', 'sort', 'tree', 'find', 'diff', 'nano', 'edit', 'open', 'code', 'lang', 'calc', 'expr',
       'export', 'unset', 'alias', 'curl', 'which', 'uname', 'whoami', 'id', 'env', 'date', 'history', 'shortcuts',
@@ -2074,11 +2482,13 @@ builtins.input = __zcoer_input
       return { out: '', err: `pipe '${bin}' unsupported (use grep, wc, head, tail, sort)`, exit: 127 };
     };
 
-    const runDirectCodeAndReport = async (sess, langId, sourceCode, stdinText) => {
+    const runDirectCodeAndReport = async (sess, langId, sourceCode, stdinText, baseDir = '~') => {
       if (langId === 'web') {
-        selectLanguage('web');
-        setEditorCode(sourceCode);
-        persistCurrentDraft();
+        if (!activeVfsPath && activeLang !== 'web') selectLanguage('web');
+        if (sourceCode !== getEditorCode()) {
+          setEditorCode(sourceCode);
+          persistCurrentDraft();
+        }
         runWebPreview();
         return { stdout: '[HTML/CSS/JS live preview rendered]', stderr: '', exitCode: 0 };
       }
@@ -2086,7 +2496,7 @@ builtins.input = __zcoer_input
       telStatus.className = '';
       telTime.textContent = '...';
       telExit.textContent = '-';
-      const res = await executeCode(langId, sourceCode, stdinText, pyMode);
+      const res = await executeCode(langId, sourceCode, stdinText, pyMode, false, getExecContext(langId, sourceCode, baseDir));
       telEngine.textContent = res.engine || langId;
       const ok = Number(res.exitCode) === 0;
       telStatus.textContent = ok ? 'Completed' : 'Error / Non-Zero';
@@ -2112,7 +2522,7 @@ builtins.input = __zcoer_input
         /(?:printf|fprintf)\s*\(\s*(?:stderr\s*,\s*)?"((?:[^"\\]|\\.)*)"/g,
         /cout\s*<<\s*"((?:[^"\\]|\\.)*)"/g,
         /System\.out\.print(?:ln)?\s*\(\s*"((?:[^"\\]|\\.)*)"/g,
-        /(?:print|input)\s*\(\s*["']((?:[^"'\\]|\\.)*)["']/g
+        /(?:print|input|prompt)\s*\(\s*["']((?:[^"'\\]|\\.)*)["']/g
       ];
       const matches = [];
       for (const re of reList) {
@@ -2173,7 +2583,12 @@ builtins.input = __zcoer_input
             takeLine = /\.nextLine\s*\(/.test(line);
           }
         } else if (langId === 'javascript' || langId === 'typescript') {
-          if (/\b(?:readline|prompt)\s*\(/.test(line)) {
+          const jsPrompt = line.match(/\bprompt\s*\(\s*(?:["']((?:[^"'\\]|\\.)*)["'])?\s*\)/);
+          if (jsPrompt) {
+            matched = true;
+            takeLine = true;
+            inlinePrompt = unescapeCString(jsPrompt[1] || '');
+          } else if (/\breadline\s*\(/.test(line)) {
             matched = true;
             takeLine = true;
           }
@@ -2783,21 +3198,43 @@ builtins.input = __zcoer_input
           const res = await runDirectCodeAndReport(sess, 'sql', sqlText, '');
           outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
         }
-      } else if (bin === 'run') {
-        const targetArg = args[0] ? args[0].toLowerCase() : '';
-        if (targetArg) {
-          const meta = LANGUAGES.find((l) => l.id === targetArg || l.file.toLowerCase() === targetArg);
-          if (meta && meta.id !== activeLang) selectLanguage(meta.id);
+      } else if (bin === 'run' || bin === 'preview') {
+        const rawTarget = args[0] || '';
+        let targetLang = activeLang;
+        let runSrc = getEditorCode();
+        let targetBaseDir = activeVfsPath ? splitParentBase(activeVfsPath).parent : '~';
+        if (rawTarget) {
+          const rf = readVfsFile(rawTarget, sess.cwd);
+          const metaByLang = LANGUAGES.find((l) => l.id === rawTarget.toLowerCase());
+          if (rf.exists) {
+            openFileInEditor(rf.vPath);
+            runSrc = rf.content;
+            targetLang = detectLangFromFilename(rf.vPath) || activeLang;
+            targetBaseDir = splitParentBase(rf.vPath).parent;
+          } else if (metaByLang) {
+            selectLanguage(metaByLang.id);
+            targetLang = metaByLang.id;
+            runSrc = getEditorCode();
+            targetBaseDir = '~';
+          } else {
+            errText = `${bin}: cannot find '${rawTarget}' in workspace.`;
+            exitCode = 1;
+          }
         }
-        const liveSrc = getEditorCode();
-        if (!liveSrc.trim()) {
-          appendToSession(sess, 'Editor is empty. Write your code above or load an optional snippet:', 'cmp-terminal-err');
-          appendEmptyEditorAction(sess);
-          return 1;
-        } else if (maybePromptInteractiveStdin(sess, activeLang, liveSrc, stdinOverride)) { return 0; }
-        else {
-          const res = await runDirectCodeAndReport(sess, activeLang, liveSrc, stdinOverride);
-          outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+        if (exitCode === 0) {
+          if (bin === 'preview' || targetLang === 'web') {
+            runWebPreview(rawTarget ? normalizeVfsPath(rawTarget, sess.cwd) : null);
+            suppressEmit = true;
+          } else if (!runSrc.trim()) {
+            appendToSession(sess, 'Editor is empty. Write your code above or load an optional snippet:', 'cmp-terminal-err');
+            appendEmptyEditorAction(sess);
+            return 1;
+          } else if (maybePromptInteractiveStdin(sess, targetLang, runSrc, stdinOverride)) {
+            return 0;
+          } else {
+            const res = await runDirectCodeAndReport(sess, targetLang, runSrc, stdinOverride, targetBaseDir);
+            outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+          }
         }
       } else if (binRaw.startsWith('./') || binRaw.startsWith('~/') || bin === 'a.out') {
         const normTarget = normalizeVfsPath(binRaw.startsWith('./') ? binRaw.slice(2) : binRaw, sess.cwd);
@@ -4380,6 +4817,10 @@ builtins.input = __zcoer_input
           if (splitTargetKey === curK && splitCodeEl && splitCodeEl.value !== codeEl.value) {
             splitCodeEl.value = codeEl.value;
           }
+        }
+        if (autoPreviewOn && activeLang === 'web' && currentTermView === 'preview') {
+          clearTimeout(autoPreviewTimer);
+          autoPreviewTimer = setTimeout(() => runWebPreview(), 380);
         }
       });
       cm.on('cursorActivity', updateCursorPos);

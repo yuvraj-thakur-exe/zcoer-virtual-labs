@@ -81,7 +81,7 @@ function buildOfflineManifest() {
   }
 
   return {
-    version: 'zcoer-vlabs-pc-v57',
+    version: 'zcoer-vlabs-pc-v58',
     generatedAt: new Date().toISOString(),
     fileCount: unique.length,
     totalMB: Number((totalBytes / (1024 * 1024)).toFixed(2)),

@@ -371,7 +371,27 @@
                 <textarea id="cmpStdin" class="cmp-stdin-box" spellcheck="false" placeholder="Optional batch stdin (e.g. 12 25)..." aria-label="Standard input values"></textarea>
               </div>
 
-              <iframe id="cmpWebFrame" class="cmp-web-frame" sandbox="allow-scripts" title="Live HTML CSS JS Preview" style="display:none;"></iframe>
+              <div id="cmpPreviewPane" class="cmp-preview-pane" style="display:none;">
+                <div class="cmp-preview-bar">
+                  <span id="cmpPreviewUrl" class="cmp-preview-url">preview://index.html</span>
+                  <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                    <button id="cmpAutoPreviewBtn" type="button" class="cmp-term-icon-btn is-on" title="Auto-update HTML/CSS preview while typing">Auto: On</button>
+                    <button id="cmpPreviewReloadBtn" type="button" class="cmp-term-icon-btn" title="Refresh Preview">Reload</button>
+                    <button id="cmpPreviewPopoutBtn" type="button" class="cmp-term-icon-btn" title="Open Live App in New Browser Tab">Popout</button>
+                    <button id="cmpPreviewConToggleBtn" type="button" class="cmp-term-icon-btn is-on" title="Toggle DOM & Console Output Drawer">Console</button>
+                  </div>
+                </div>
+                <div class="cmp-preview-body" id="cmpPreviewBody">
+                  <iframe id="cmpWebFrame" class="cmp-web-frame" sandbox="allow-scripts" title="Live HTML CSS JS Preview"></iframe>
+                  <div id="cmpPreviewConsoleWrap" class="cmp-preview-console-wrap">
+                    <div class="cmp-preview-console-head">
+                      <span>WEB CONSOLE</span>
+                      <button id="cmpPreviewConClearBtn" type="button" class="cmp-term-icon-btn">Clear</button>
+                    </div>
+                    <div id="cmpPreviewConsole" class="cmp-preview-console" role="log"></div>
+                  </div>
+                </div>
+              </div>
 
               <div id="cmpTermViewport" class="cmp-term-viewport">
                 <div id="cmpTerminal" class="cmp-terminal" role="log" aria-live="polite"></div>

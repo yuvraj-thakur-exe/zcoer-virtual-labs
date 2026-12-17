@@ -358,7 +358,7 @@ function createApp() {
     c: { wb: 'gcc-13.2.0-c', extra: { 'compiler-option-raw': '-O2\n-lm' }, gb: 'cg142', gbArgs: '-O2 -lm' },
     cpp: { wb: 'gcc-13.2.0', extra: { 'compiler-option-raw': '-O2\n-std=c++17' }, gb: 'g142', gbArgs: '-O2 -std=c++17' },
     python: { wb: 'cpython-3.15.2', extra: {}, gb: 'python312', gbArgs: '' },
-    java: { wb: 'openjdk-jdk-21+35', extra: {}, gb: 'java2100', gbArgs: '', javaNorm: true },
+    java: { preferGb: true, wb: 'openjdk-jdk-22+36', extra: {}, gb: 'java2100', gbArgs: '', javaNorm: true },
     typescript: { wb: 'typescript-5.6.2', extra: {}, gb: null, gbArgs: '' },
     sql: { wb: 'sqlite-3.46.1', extra: {}, gb: null, gbArgs: '', sqlNorm: true }
   };
@@ -386,57 +386,64 @@ function createApp() {
       : (cfg.sqlNorm && !/^\.(headers|mode|separator)/im.test(code.trim()) ? `.headers on\n.mode column\n${code.trim()}` : code);
 
     const t0 = Date.now();
-    try {
+    const callWb = async () => {
       const wbRes = await fetch('https://wandbox.org/api/compile.json', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ compiler: cfg.wb, code: src, stdin: cleanStdin, ...cfg.extra }),
-        signal: AbortSignal.timeout(20000)
+        signal: AbortSignal.timeout(cfg.preferGb ? 12000 : 18000)
       });
       if (!wbRes.ok) throw new Error(`HTTP ${wbRes.status}`);
       const d = await wbRes.json();
       const stderr = [d.compiler_error, d.program_error].filter(Boolean).join('\n').trim();
       const stdout = [d.compiler_output, d.program_output].filter(Boolean).join('');
-      const result = {
+      return {
         engine: `Cloud ${cfg.wb}`,
         exitCode: Number(d.status ?? (stderr ? 1 : 0)),
         elapsedMs: Date.now() - t0,
         stdout,
         stderr
       };
+    };
+    const callGb = async () => {
+      if (!cfg.gb) throw new Error('No fallback compiler');
+      const gbRes = await fetch(`https://godbolt.org/api/compiler/${encodeURIComponent(cfg.gb)}/compile`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          source: src,
+          options: { userArguments: cfg.gbArgs, executeParameters: { args: '', stdin: cleanStdin }, compilerOptions: { executorRequest: true } },
+          allowStoreCodeDebug: true
+        }),
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!gbRes.ok) throw new Error(`HTTP ${gbRes.status}`);
+      const d = await gbRes.json();
+      const buildErr = (d.buildResult && Array.isArray(d.buildResult.stderr)) ? d.buildResult.stderr.map((x) => x.text).join('\n') : '';
+      const runErr = Array.isArray(d.stderr) ? d.stderr.map((x) => x.text).join('\n') : '';
+      const stdout = Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '';
+      return {
+        engine: `Cloud CE-${cfg.gb}`,
+        exitCode: Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0),
+        elapsedMs: Date.now() - t0,
+        stdout,
+        stderr: [buildErr, runErr].filter(Boolean).join('\n').trim()
+      };
+    };
+
+    try {
+      const result = cfg.preferGb ? await callGb() : await callWb();
       await cache.set(cacheKey, result, 1800);
       res.setHeader('X-Cache', 'MISS');
       return res.json({ ...result, cached: false, cacheSource: cache.getStatus().mode });
     } catch (err) {
-      if (!cfg.gb) return res.status(502).json({ ok: false, error: err.message });
       try {
-        const gbRes = await fetch(`https://godbolt.org/api/compiler/${encodeURIComponent(cfg.gb)}/compile`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            source: src,
-            options: { userArguments: cfg.gbArgs, executeParameters: { args: '', stdin: cleanStdin }, compilerOptions: { executorRequest: true } },
-            allowStoreCodeDebug: true
-          }),
-          signal: AbortSignal.timeout(20000)
-        });
-        if (!gbRes.ok) throw new Error(`HTTP ${gbRes.status}`);
-        const d = await gbRes.json();
-        const buildErr = (d.buildResult && Array.isArray(d.buildResult.stderr)) ? d.buildResult.stderr.map((x) => x.text).join('\n') : '';
-        const runErr = Array.isArray(d.stderr) ? d.stderr.map((x) => x.text).join('\n') : '';
-        const stdout = Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '';
-        const result = {
-          engine: `Cloud CE-${cfg.gb}`,
-          exitCode: Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0),
-          elapsedMs: Date.now() - t0,
-          stdout,
-          stderr: [buildErr, runErr].filter(Boolean).join('\n').trim()
-        };
-        await cache.set(cacheKey, result, 1800);
+        const fallback = cfg.preferGb ? await callWb() : await callGb();
+        await cache.set(cacheKey, fallback, 1800);
         res.setHeader('X-Cache', 'MISS');
-        return res.json({ ...result, cached: false, cacheSource: cache.getStatus().mode });
+        return res.json({ ...fallback, cached: false, cacheSource: cache.getStatus().mode });
       } catch (e2) {
-        return res.status(502).json({ ok: false, error: e2.message });
+        return res.status(502).json({ ok: false, error: e2.message || err.message });
       }
     }
   });
