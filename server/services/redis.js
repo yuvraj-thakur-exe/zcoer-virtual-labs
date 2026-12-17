@@ -108,6 +108,19 @@ class CacheService {
     return true;
   }
 
+  async del(key) {
+    this.memoryStore.delete(key);
+    localDb.deleteCache(key);
+    if (this.client && this.mode === 'redis-connected') {
+      try {
+        await this.client.del(key);
+      } catch (err) {
+        this.lastError = err.message;
+      }
+    }
+    return true;
+  }
+
   async flush() {
     this.stats.flushes++;
     this.memoryStore.clear();

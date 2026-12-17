@@ -705,6 +705,10 @@ class LocalDatabase {
     `).run(key, JSON.stringify(value), expiresAt);
   }
 
+  deleteCache(key) {
+    this.db.prepare('DELETE FROM pc_cache_entries WHERE cache_key = ?').run(key);
+  }
+
   flushCache() {
     this.db.exec('DELETE FROM pc_cache_entries');
   }

@@ -352,6 +352,14 @@
       modal.classList.add('open');
       renderResults('');
       setTimeout(() => input.focus(), 20);
+      if (!ZCOER.vlabCatalog && ZCOER.cacheStore && ZCOER.cacheStore.ensureScriptsLoaded) {
+        const needed = [];
+        if (!ZCOER.experiments) needed.push('assets/js/data/experiments.js');
+        needed.push('assets/js/data/vlab-catalog.js');
+        ZCOER.cacheStore.ensureScriptsLoaded(needed).then(() => {
+          if (modal.classList.contains('open')) renderResults(input.value);
+        });
+      }
     }
     function closeModal() { modal.classList.remove('open'); input.value = ''; }
 

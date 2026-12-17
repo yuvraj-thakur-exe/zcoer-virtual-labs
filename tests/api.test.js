@@ -363,3 +363,44 @@ test('Open-access /zeal Mirror Hub, /api/admin/overview & lab lecture presenty w
   });
   assert.equal(delLec.status, 200);
 });
+
+test('IDE Workspace Redis/SQLite sync (MISS -> PUT -> HIT -> DELETE) and execute validation', async () => {
+  const wsId = `test-ws-${Date.now()}`;
+  const missRes = await fetch(`${baseUrl}/api/ide/workspace/${wsId}`);
+  assert.equal(missRes.status, 200);
+  assert.equal(missRes.headers.get('x-cache'), 'MISS');
+  assert.equal((await missRes.json()).cached, false);
+
+  const putRes = await fetch(`${baseUrl}/api/ide/workspace/${wsId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'dsa-lab',
+      activeLang: 'c',
+      drafts: { c: { code: 'int main(){return 0;}', stdin: '' } },
+      vfs: { dirs: { '~': true, '~/src': true }, files: { '~/src/util.c': '// util' }, bins: {} },
+      updatedAt: 1799999999999
+    })
+  });
+  assert.equal(putRes.status, 200);
+  assert.equal((await putRes.json()).ok, true);
+
+  const hitRes = await fetch(`${baseUrl}/api/ide/workspace/${wsId}`);
+  assert.equal(hitRes.status, 200);
+  assert.equal(hitRes.headers.get('x-cache'), 'HIT');
+  const hitBody = await hitRes.json();
+  assert.equal(hitBody.workspace.name, 'dsa-lab');
+  assert.equal(hitBody.workspace.vfs.files['~/src/util.c'], '// util');
+
+  const delRes = await fetch(`${baseUrl}/api/ide/workspace/${wsId}`, { method: 'DELETE' });
+  assert.equal(delRes.status, 200);
+  const afterDel = await fetch(`${baseUrl}/api/ide/workspace/${wsId}`);
+  assert.equal(afterDel.headers.get('x-cache'), 'MISS');
+
+  const badExec = await fetch(`${baseUrl}/api/ide/execute`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ langId: 'c', code: '   ' })
+  });
+  assert.equal(badExec.status, 400);
+});

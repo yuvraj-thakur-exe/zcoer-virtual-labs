@@ -338,7 +338,7 @@ builtins.input = __zcoer_input
     };
   }
 
-  async function executeCode(langId, code, stdin, pyMode) {
+  async function runDirectCloud(langId, code, stdin, pyMode) {
     if (langId === 'javascript') return runJavaScriptWorker(code, stdin);
 
     if (langId === 'python') {
@@ -385,6 +385,26 @@ builtins.input = __zcoer_input
     if (langId === 'sql') return runWandbox('sqlite-3.46.1', formatSqlInput(code), '');
 
     throw new Error(`Unsupported language: ${langId}`);
+  }
+
+  async function executeCode(langId, code, stdin, pyMode, forceFresh = false) {
+    const store = ZCOER.cacheStore;
+    if (!forceFresh && store && !(langId === 'python' && pyMode === 'wasm')) {
+      const localHit = store.getExec(langId, code, stdin);
+      if (localHit) return localHit;
+    }
+
+    let result = null;
+    if (store && langId !== 'javascript' && !(langId === 'python' && pyMode === 'wasm')) {
+      result = await store.executeViaRedis(langId, code, stdin, forceFresh);
+    }
+    if (!result) {
+      result = await runDirectCloud(langId, code, stdin, pyMode);
+    }
+    if (store && result && typeof result.exitCode === 'number') {
+      store.setExec(langId, code, stdin, result);
+    }
+    return result;
   }
 
   function parseCompilerProblems(errStr, fileLabel) {
@@ -487,6 +507,28 @@ builtins.input = __zcoer_input
     const wsExportBtn = document.getElementById('cmpWsExportBtn');
     const wsImportInput = document.getElementById('cmpWsImportInput');
     const menubarEl = document.getElementById('cmpMenubar');
+    const wsSwitchBtn = document.getElementById('cmpWsSwitchBtn');
+    const wsNameLabel = document.getElementById('cmpWsNameLabel');
+    const collapseAllBtn = document.getElementById('cmpCollapseAllBtn');
+    const explorerRootHeader = document.getElementById('cmpExplorerRootHeader');
+    const explorerPaneEl = document.getElementById('cmpExplorerPane');
+    const inlineTargetLabel = document.getElementById('cmpInlineCreateTargetLabel');
+    const outlineToggleBtn = document.getElementById('cmpOutlineToggleBtn');
+    const outlineCountEl = document.getElementById('cmpOutlineCount');
+    const outlineListEl = document.getElementById('cmpOutlineList');
+    const splitBtn = document.getElementById('cmpSplitBtn');
+    const editorsRowEl = document.getElementById('cmpEditorsRow');
+    const splitPaneEl = document.getElementById('cmpSplitPane');
+    const splitFileSelectEl = document.getElementById('cmpSplitFileSelect');
+    const splitCodeEl = document.getElementById('cmpSplitCode');
+    const splitCloseBtn = document.getElementById('cmpSplitCloseBtn');
+    const statusWsBtn = document.getElementById('cmpStatusWsBtn');
+    const statusCachePill = document.getElementById('cmpStatusCachePill');
+    const ctxMenuEl = document.getElementById('cmpCtxMenu');
+    const undoToastEl = document.getElementById('cmpUndoToast');
+    const undoMsgEl = document.getElementById('cmpUndoMsg');
+    const undoBtnEl = document.getElementById('cmpUndoBtn');
+    const undoDismissEl = document.getElementById('cmpUndoDismissBtn');
     const cmdCenterBtn = document.getElementById('cmpCmdCenterBtn');
     const inlineCreateRow = document.getElementById('cmpInlineCreateRow');
     const inlineCreateInput = document.getElementById('cmpInlineCreateInput');
@@ -536,22 +578,42 @@ builtins.input = __zcoer_input
     const toastEl = document.getElementById('cmpToast');
     const backExpLink = document.getElementById('cmpBackExpLink');
 
-    let drafts = loadDrafts();
+    const store = ZCOER.cacheStore;
+    const requestedWs = params.get('ws') ? String(params.get('ws')) : '';
+    let activeWsId = requestedWs
+      ? requestedWs.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 48) || 'default'
+      : (store ? store.getActiveWorkspaceId() : 'default');
+    if (store && requestedWs) store.setActiveWorkspaceId(activeWsId);
+
+    const initialWs = store ? store.loadWorkspace(activeWsId) : null;
+    let wsName = (initialWs && initialWs.name) || 'practical-workspace';
+    let drafts = (initialWs && initialWs.drafts) || loadDrafts();
     const initialLangParam = String(params.get('lang') || '').toLowerCase();
-    let activeLang = LANGUAGES.some((l) => l.id === initialLangParam) ? initialLangParam : 'c';
-    let activeVfsPath = null; // e.g. '~/src/helper.py' when editing custom file
+    let activeLang = LANGUAGES.some((l) => l.id === initialLangParam)
+      ? initialLangParam
+      : ((initialWs && LANGUAGES.some((l) => l.id === initialWs.activeLang)) ? initialWs.activeLang : 'c');
+    let activeVfsPath = initialLangParam ? null : ((initialWs && initialWs.activeVfsPath) || null);
     let pyMode = 'cloud';
     let lastOutputText = '';
     let isRunning = false;
     let currentTermView = 'terminal'; // 'terminal' | 'problems' | 'preview'
     let terminalVisible = true;
     let currentProblems = [];
-    let openTabKeys = []; // e.g. 'lang:c', 'vfs:~/helper.c'
-    let wordWrapOn = false;
-    let tabIndentSize = 2;
+    let openTabKeys = (initialWs && Array.isArray(initialWs.openTabKeys)) ? [...initialWs.openTabKeys] : [];
+    let wordWrapOn = Boolean(initialWs && initialWs.settings && initialWs.settings.wordWrap);
+    let tabIndentSize = (initialWs && initialWs.settings && initialWs.settings.tabSize === 4) ? 4 : 2;
     let activeSideView = 'explorer';
     let inlineCreateMode = 'file';
+    let inlineCreateBaseDir = '~';
     let errorLineHandles = [];
+    let focusedTreeKey = null;
+    let renamingTree = null; // { kind: 'dir'|'file'|'builtin', vPath, langId }
+    let splitActive = false;
+    let splitTargetKey = '';
+    let outlineExpanded = false;
+    let userEditedLocally = false;
+    let undoTimer = null;
+    let lastDeletedSnapshot = null;
 
     const showToast = (msg) => {
       if (!toastEl) return;
@@ -640,23 +702,40 @@ builtins.input = __zcoer_input
       return getLangMeta(activeLang).file;
     };
 
-    // Virtual Filesystem State (~ = /home/zcoer/practical-workspace)
-    function loadVfs() {
-      try {
-        const raw = global.localStorage.getItem(VFS_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          return {
-            dirs: p.dirs && typeof p.dirs === 'object' ? p.dirs : { '~': true },
-            files: p.files && typeof p.files === 'object' ? p.files : {},
-            bins: p.bins && typeof p.bins === 'object' ? p.bins : {}
-          };
-        }
-      } catch {}
-      return { dirs: { '~': true }, files: {}, bins: {} };
-    }
-    const vfs = loadVfs();
-    const saveVfs = () => { try { global.localStorage.setItem(VFS_KEY, JSON.stringify(vfs)); } catch {} };
+    // Virtual Filesystem State (~ = /home/zcoer/<workspace>)
+    const vfs = (initialWs && initialWs.vfs) ? initialWs.vfs : {
+      dirs: { '~': true },
+      files: {},
+      bins: {},
+      collapsed: {},
+      hiddenBuiltins: {}
+    };
+    if (!vfs.dirs || typeof vfs.dirs !== 'object') vfs.dirs = { '~': true };
+    vfs.dirs['~'] = true;
+    if (!vfs.files || typeof vfs.files !== 'object') vfs.files = {};
+    if (!vfs.bins || typeof vfs.bins !== 'object') vfs.bins = {};
+    if (!vfs.collapsed || typeof vfs.collapsed !== 'object') vfs.collapsed = {};
+    if (!vfs.hiddenBuiltins || typeof vfs.hiddenBuiltins !== 'object') vfs.hiddenBuiltins = {};
+
+    const persistWorkspace = () => {
+      if (store) {
+        store.saveWorkspace(activeWsId, {
+          name: wsName,
+          activeLang,
+          activeVfsPath,
+          openTabKeys,
+          drafts,
+          vfs,
+          settings: { tabSize: tabIndentSize, wordWrap: wordWrapOn }
+        });
+      } else {
+        saveDrafts(drafts);
+        try { global.localStorage.setItem(VFS_KEY, JSON.stringify(vfs)); } catch {}
+      }
+      if (wsNameLabel) wsNameLabel.textContent = wsName.toUpperCase();
+      if (statusWsBtn) statusWsBtn.textContent = wsName;
+    };
+    const saveVfs = () => persistWorkspace();
 
     const updateCursorPos = () => {
       if (!cursorPosEl) return;
@@ -691,26 +770,100 @@ builtins.input = __zcoer_input
       updateCursorPos();
     };
 
+    let outlineTimer = null;
+    const parseDocumentSymbols = (langId, code) => {
+      const syms = [];
+      const lines = String(code || '').split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const l = raw.trim();
+        if (!l || l.startsWith('//') || l.startsWith('#!') || l.startsWith('/*') || l.startsWith('*')) continue;
+        let m = null;
+        if (langId === 'python') {
+          m = l.match(/^(?:async\s+)?(def|class)\s+([A-Za-z_]\w*)/);
+          if (m) syms.push({ kind: m[1] === 'class' ? 'CLS' : 'FN', name: m[2], line: i + 1 });
+        } else if (langId === 'sql') {
+          m = l.match(/^CREATE\s+(?:OR\s+REPLACE\s+)?(TABLE|VIEW|INDEX|TRIGGER|FUNCTION)\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_][\w"`.\[\]]*)/i);
+          if (m) syms.push({ kind: m[1].toUpperCase().slice(0, 3), name: m[2], line: i + 1 });
+        } else if (langId === 'web') {
+          m = l.match(/<(?:h[1-3]|section|header|main|nav|form|script)\b[^>]*id=["']([^"']+)["']/i) || l.match(/function\s+([A-Za-z_$][\w$]*)\s*\(/);
+          if (m) syms.push({ kind: 'DOM', name: m[1], line: i + 1 });
+        } else if (langId === 'javascript' || langId === 'typescript') {
+          m = l.match(/^(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)|^(?:export\s+)?class\s+([A-Za-z_$][\w$]*)|^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>|^(?:interface|type|enum)\s+([A-Za-z_$][\w$]*)/);
+          const nm = m && (m[1] || m[2] || m[3] || m[4]);
+          if (nm) syms.push({ kind: m[2] ? 'CLS' : (m[4] ? 'TYP' : 'FN'), name: nm, line: i + 1 });
+        } else {
+          m = l.match(/^(?:public|private|protected|static|\s)*(?:class|struct|interface|enum)\s+([A-Za-z_][\w$]*)/);
+          if (m) { syms.push({ kind: 'CLS', name: m[1], line: i + 1 }); continue; }
+          if (!/^(?:if|for|while|switch|catch|else|return)\b/.test(l)) {
+            m = l.match(/^(?:[A-Za-z_:<>\[\]*&\s]+?)\s+([A-Za-z_~][\w$]*)\s*\([^;]*\)\s*(?:\{|const|$)/);
+            if (m && m[1]) syms.push({ kind: 'FN', name: m[1], line: i + 1 });
+          }
+        }
+      }
+      return syms.slice(0, 60);
+    };
+
+    const renderOutlineNow = () => {
+      if (!outlineListEl || !outlineCountEl) return;
+      const syms = parseDocumentSymbols(activeLang, getEditorCode());
+      outlineCountEl.textContent = String(syms.length);
+      if (!outlineExpanded) return;
+      outlineListEl.innerHTML = syms.length
+        ? syms.map((s) => `
+          <button type="button" class="cmp-outline-item" data-out-line="${s.line}">
+            <span style="display:inline-flex; align-items:center; gap:6px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <span class="cmp-ext-badge">${esc(s.kind)}</span>
+              <span>${esc(s.name)}</span>
+            </span>
+            <span style="opacity:0.65;">:${s.line}</span>
+          </button>
+        `).join('')
+        : '<div style="padding:6px 8px; font-size:11px; color:var(--vsc-muted);">No functions or symbols found.</div>';
+      outlineListEl.querySelectorAll('[data-out-line]').forEach((b) => {
+        b.addEventListener('click', () => jumpEditorToLine(Number(b.getAttribute('data-out-line'))));
+      });
+    };
+
+    const scheduleOutlineRender = () => {
+      clearTimeout(outlineTimer);
+      outlineTimer = setTimeout(renderOutlineNow, 180);
+    };
+
     const persistCurrentDraft = () => {
       const val = getEditorCode();
       codeEl.value = val;
       if (activeVfsPath) {
         vfs.files[activeVfsPath] = val;
-        saveVfs();
       } else {
         drafts[activeLang] = { code: val, stdin: stdinEl.value };
-        saveDrafts(drafts);
       }
+      persistWorkspace();
+      scheduleOutlineRender();
     };
 
     const ensureOpenTab = (key) => {
       if (!openTabKeys.includes(key)) openTabKeys.push(key);
     };
 
+    const listVisibleBuiltins = () => LANGUAGES.filter((l) => !vfs.hiddenBuiltins[l.id]);
+
+    const getFallbackTarget = () => {
+      const vis = listVisibleBuiltins();
+      if (vis.length) return { type: 'lang', langId: vis[0].id };
+      const firstFile = Object.keys(vfs.files).sort()[0];
+      if (firstFile) return { type: 'vfs', vPath: firstFile };
+      return null;
+    };
+
     const renderOpenTabs = () => {
       if (!openTabsEl) return;
-      const activeKey = activeVfsPath ? `vfs:${activeVfsPath}` : `lang:${activeLang}`;
-      ensureOpenTab(activeKey);
+      const activeKey = activeVfsPath ? `vfs:${activeVfsPath}` : (!vfs.hiddenBuiltins[activeLang] ? `lang:${activeLang}` : null);
+      if (activeKey) ensureOpenTab(activeKey);
+      openTabKeys = openTabKeys.filter((k) => {
+        if (k.startsWith('lang:')) return !vfs.hiddenBuiltins[k.slice(5)];
+        return Object.prototype.hasOwnProperty.call(vfs.files, k.slice(4));
+      });
       const EXT_SHORT = { c: 'C', cpp: 'C++', python: 'PY', java: 'JV', javascript: 'JS', typescript: 'TS', sql: 'SQL', web: 'WEB' };
       openTabsEl.innerHTML = openTabKeys.map((k) => {
         const isAct = k === activeKey;
@@ -728,7 +881,7 @@ builtins.input = __zcoer_input
           badge = EXT_SHORT[det] || 'TXT';
           hasCode = Boolean((isAct ? getEditorCode() : (vfs.files[vp] || '')).trim());
         }
-        return `<div class="cmp-file-tab ${isAct ? 'active' : ''}" data-tab-key="${esc(k)}">
+        return `<div class="cmp-file-tab ${isAct ? 'active' : ''}" data-tab-key="${esc(k)}" title="${esc(k.startsWith('vfs:') ? k.slice(6) : label)}">
           <span class="cmp-ext-badge">${esc(badge)}</span>
           <span>${esc(label)}${hasCode ? ' \u2022' : ''}</span>
           ${openTabKeys.length > 1 ? `<button type="button" class="cmp-tab-close" data-tab-close="${esc(k)}" title="Close tab" aria-label="Close ${esc(label)}">&times;</button>` : ''}
@@ -760,91 +913,470 @@ builtins.input = __zcoer_input
             else openFileInEditor(nextK.slice(4));
           } else {
             renderOpenTabs();
+            persistWorkspace();
           }
         });
       });
     };
 
+    const ensureParentDirs = (vp) => {
+      const parts = String(vp || '~').split('/');
+      let cur = parts[0] || '~';
+      vfs.dirs['~'] = true;
+      for (let i = 1; i < parts.length - 1; i++) {
+        cur += '/' + parts[i];
+        vfs.dirs[cur] = true;
+      }
+    };
+
+    const TREE_ICONS = {
+      chev: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+      folder: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+      newFile: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>',
+      newDir: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>',
+      rename: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>',
+      copy: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      trash: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
+    };
+
+    const showUndoToast = (label, snapshot) => {
+      lastDeletedSnapshot = snapshot;
+      if (!undoToastEl || !undoMsgEl) return;
+      undoMsgEl.textContent = `Deleted ${label}`;
+      undoToastEl.style.display = 'flex';
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => { undoToastEl.style.display = 'none'; lastDeletedSnapshot = null; }, 6500);
+    };
+
+    const restoreLastDeleted = () => {
+      if (!lastDeletedSnapshot) return;
+      const snap = lastDeletedSnapshot;
+      lastDeletedSnapshot = null;
+      clearTimeout(undoTimer);
+      if (undoToastEl) undoToastEl.style.display = 'none';
+      Object.assign(vfs.dirs, snap.dirs || {});
+      Object.assign(vfs.files, snap.files || {});
+      Object.assign(vfs.bins, snap.bins || {});
+      Object.entries(snap.hiddenBuiltins || {}).forEach(([k, v]) => { vfs.hiddenBuiltins[k] = v; });
+      if (snap.drafts) Object.entries(snap.drafts).forEach(([k, v]) => { drafts[k] = v; });
+      if (snap.openTabKeys) snap.openTabKeys.forEach((k) => ensureOpenTab(k));
+      if (snap.activeVfsPath) activeVfsPath = snap.activeVfsPath;
+      else if (snap.activeLang) { activeVfsPath = null; activeLang = snap.activeLang; }
+      persistWorkspace();
+      renderLangControls();
+      loadActiveContent();
+      renderExplorerTree();
+      showToast(`Restored ${snap.label}`);
+    };
+
+    const deleteVfsDir = (dirPath) => {
+      if (!dirPath || dirPath === '~' || !vfs.dirs[dirPath]) return;
+      const prefix = dirPath + '/';
+      const snapDirs = {}, snapFiles = {}, snapBins = {};
+      Object.keys(vfs.dirs).forEach((d) => {
+        if (d === dirPath || d.startsWith(prefix)) { snapDirs[d] = true; delete vfs.dirs[d]; delete vfs.collapsed[d]; }
+      });
+      Object.keys(vfs.files).forEach((f) => {
+        if (f.startsWith(prefix)) { snapFiles[f] = vfs.files[f]; delete vfs.files[f]; }
+      });
+      Object.keys(vfs.bins).forEach((b) => {
+        if (b.startsWith(prefix)) { snapBins[b] = vfs.bins[b]; delete vfs.bins[b]; }
+      });
+      const prevOpen = [...openTabKeys];
+      const prevActiveVfs = activeVfsPath;
+      openTabKeys = openTabKeys.filter((k) => !k.startsWith('vfs:') || (!k.slice(4).startsWith(prefix) && k.slice(4) !== dirPath));
+      if (activeVfsPath && activeVfsPath.startsWith(prefix)) {
+        const fb = getFallbackTarget();
+        if (fb && fb.type === 'vfs') activeVfsPath = fb.vPath;
+        else if (fb) { activeVfsPath = null; activeLang = fb.langId; }
+        else activeVfsPath = null;
+      }
+      termSessions.forEach((s) => {
+        if (s.cwd === dirPath || s.cwd.startsWith(prefix)) { s.cwd = '~'; updatePromptLabel(s); }
+      });
+      persistWorkspace();
+      renderLangControls();
+      loadActiveContent();
+      renderExplorerTree();
+      showUndoToast(dirPath.slice(2) + '/', { label: dirPath.slice(2) + '/', dirs: snapDirs, files: snapFiles, bins: snapBins, openTabKeys: prevOpen, activeVfsPath: prevActiveVfs });
+    };
+
+    const deleteVfsFile = (fp, builtinLangId = null) => {
+      if (builtinLangId) {
+        const meta = getLangMeta(builtinLangId);
+        const snapDraft = drafts[builtinLangId] ? Object.assign({}, drafts[builtinLangId]) : null;
+        const prevOpen = [...openTabKeys];
+        const wasAct = !activeVfsPath && activeLang === builtinLangId;
+        vfs.hiddenBuiltins[builtinLangId] = true;
+        openTabKeys = openTabKeys.filter((k) => k !== `lang:${builtinLangId}`);
+        if (wasAct) {
+          const fb = getFallbackTarget();
+          if (fb && fb.type === 'vfs') activeVfsPath = fb.vPath;
+          else if (fb) { activeVfsPath = null; activeLang = fb.langId; }
+        }
+        persistWorkspace();
+        renderLangControls();
+        loadActiveContent();
+        renderExplorerTree();
+        showUndoToast(meta.file, { label: meta.file, hiddenBuiltins: { [builtinLangId]: false }, drafts: snapDraft ? { [builtinLangId]: snapDraft } : null, openTabKeys: prevOpen, activeLang: wasAct ? builtinLangId : null });
+        return;
+      }
+      if (!Object.prototype.hasOwnProperty.call(vfs.files, fp)) return;
+      const prevContent = vfs.files[fp];
+      const prevOpen = [...openTabKeys];
+      const wasAct = activeVfsPath === fp;
+      delete vfs.files[fp];
+      openTabKeys = openTabKeys.filter((k) => k !== `vfs:${fp}`);
+      if (wasAct) {
+        const fb = getFallbackTarget();
+        if (fb && fb.type === 'vfs') activeVfsPath = fb.vPath;
+        else if (fb) { activeVfsPath = null; activeLang = fb.langId; }
+        else activeVfsPath = null;
+      }
+      persistWorkspace();
+      renderLangControls();
+      loadActiveContent();
+      renderExplorerTree();
+      showUndoToast(fp.slice(2), { label: fp.slice(2), files: { [fp]: prevContent }, openTabKeys: prevOpen, activeVfsPath: wasAct ? fp : null });
+    };
+
+    const renameVfsDir = (oldDir, rawTarget) => {
+      if (!oldDir || oldDir === '~' || !vfs.dirs[oldDir]) return false;
+      const cleanRaw = String(rawTarget || '').trim().replace(/\/+$/, '');
+      if (!cleanRaw || cleanRaw === '.' || cleanRaw === '..' || cleanRaw === '~') return false;
+      const parentDir = splitParentBase(oldDir).parent;
+      const nextDir = cleanRaw.startsWith('~/')
+        ? normalizeVfsPath(cleanRaw, '~')
+        : (cleanRaw.includes('/') ? normalizeVfsPath(cleanRaw, '~') : normalizeVfsPath(cleanRaw, parentDir));
+      if (!nextDir || nextDir === '~' || nextDir === oldDir) return false;
+      if (nextDir.startsWith(oldDir + '/')) { showToast('Cannot move a folder into itself'); return false; }
+      if (vfs.dirs[nextDir]) { showToast(`Folder ${nextDir.slice(2)} already exists`); return false; }
+
+      ensureParentDirs(nextDir);
+      const oldPrefix = oldDir + '/';
+      const nextDirs = { ...vfs.dirs };
+      Object.keys(vfs.dirs).forEach((d) => {
+        if (d === oldDir || d.startsWith(oldPrefix)) {
+          const moved = nextDir + d.slice(oldDir.length);
+          delete nextDirs[d];
+          nextDirs[moved] = true;
+          if (vfs.collapsed[d]) { delete vfs.collapsed[d]; vfs.collapsed[moved] = true; }
+        }
+      });
+      vfs.dirs = nextDirs;
+
+      const nextFiles = {};
+      Object.entries(vfs.files).forEach(([f, content]) => {
+        if (f.startsWith(oldPrefix)) nextFiles[nextDir + f.slice(oldDir.length)] = content;
+        else nextFiles[f] = content;
+      });
+      vfs.files = nextFiles;
+
+      const nextBins = {};
+      Object.entries(vfs.bins).forEach(([b, meta]) => {
+        if (b.startsWith(oldPrefix)) nextBins[nextDir + b.slice(oldDir.length)] = meta;
+        else nextBins[b] = meta;
+      });
+      vfs.bins = nextBins;
+
+      openTabKeys = openTabKeys.map((k) => {
+        if (!k.startsWith('vfs:')) return k;
+        const p = k.slice(4);
+        return p.startsWith(oldPrefix) ? `vfs:${nextDir}${p.slice(oldDir.length)}` : k;
+      });
+      if (activeVfsPath && activeVfsPath.startsWith(oldPrefix)) {
+        activeVfsPath = nextDir + activeVfsPath.slice(oldDir.length);
+      }
+      termSessions.forEach((s) => {
+        if (s.cwd === oldDir || s.cwd.startsWith(oldPrefix)) {
+          s.cwd = nextDir + s.cwd.slice(oldDir.length);
+          updatePromptLabel(s);
+        }
+      });
+      persistWorkspace();
+      loadActiveContent();
+      renderExplorerTree();
+      showToast(`Renamed folder to ${nextDir.slice(2)}/`);
+      return true;
+    };
+
+    const renameVfsFile = (oldPath, rawTarget, builtinLangId = null) => {
+      const cleanRaw = String(rawTarget || '').trim().replace(/^\/+|\/+$/g, '');
+      if (!cleanRaw || cleanRaw === '.' || cleanRaw === '..') return false;
+      const baseParent = builtinLangId ? '~' : splitParentBase(oldPath).parent;
+      const newPath = cleanRaw.startsWith('~/')
+        ? normalizeVfsPath(cleanRaw, '~')
+        : (cleanRaw.includes('/') ? normalizeVfsPath(cleanRaw, '~') : normalizeVfsPath(cleanRaw, baseParent));
+      if (!newPath || newPath === '~') return false;
+      if (!builtinLangId && newPath === oldPath) return false;
+      if (vfs.files[newPath] !== undefined) { showToast(`File ${newPath.slice(2)} already exists`); return false; }
+
+      const existingBuiltinCollision = LANGUAGES.find((l) => !vfs.hiddenBuiltins[l.id] && `~/${l.file}` === newPath);
+      if (existingBuiltinCollision) { showToast(`File ${existingBuiltinCollision.file} already exists`); return false; }
+
+      ensureParentDirs(newPath);
+      let content = '';
+      let wasActive = false;
+      if (builtinLangId) {
+        wasActive = !activeVfsPath && activeLang === builtinLangId;
+        content = wasActive ? getEditorCode() : ((drafts[builtinLangId] && drafts[builtinLangId].code) || '');
+        vfs.hiddenBuiltins[builtinLangId] = true;
+        const oldTabKey = `lang:${builtinLangId}`;
+        const tIdx = openTabKeys.indexOf(oldTabKey);
+        if (tIdx >= 0) openTabKeys[tIdx] = `vfs:${newPath}`;
+      } else {
+        wasActive = activeVfsPath === oldPath;
+        content = wasActive ? getEditorCode() : (vfs.files[oldPath] || '');
+        delete vfs.files[oldPath];
+        const tIdx = openTabKeys.indexOf(`vfs:${oldPath}`);
+        if (tIdx >= 0) openTabKeys[tIdx] = `vfs:${newPath}`;
+      }
+
+      vfs.files[newPath] = content;
+      const det = detectLangFromFilename(newPath);
+      if (wasActive || builtinLangId) {
+        activeVfsPath = newPath;
+        if (det && det !== activeLang) { activeLang = det; renderLangControls(); }
+      }
+      persistWorkspace();
+      loadActiveContent();
+      renderExplorerTree();
+      showToast(`Renamed to ${newPath.slice(2)}`);
+      return true;
+    };
+
+    const duplicateExplorerFile = (fp, builtinLangId = null) => {
+      const srcPath = builtinLangId ? `~/${getLangMeta(builtinLangId).file}` : fp;
+      const content = builtinLangId
+        ? ((!activeVfsPath && activeLang === builtinLangId) ? getEditorCode() : ((drafts[builtinLangId] && drafts[builtinLangId].code) || ''))
+        : ((activeVfsPath === fp) ? getEditorCode() : (vfs.files[fp] || ''));
+      const { parent, name } = splitParentBase(srcPath);
+      const dot = name.lastIndexOf('.');
+      const stem = dot > 0 ? name.slice(0, dot) : name;
+      const ext = dot > 0 ? name.slice(dot) : '';
+      let n = 1;
+      let candidate = `${parent}/${stem}_copy${ext}`;
+      while (vfs.files[candidate] !== undefined) { n++; candidate = `${parent}/${stem}_copy${n}${ext}`; }
+      vfs.files[candidate] = content;
+      persistWorkspace();
+      openFileInEditor(candidate);
+      showToast(`Duplicated as ${candidate.slice(2)}`);
+    };
+
+    const startInlineRename = (target) => {
+      renamingTree = target;
+      renderExplorerTree();
+    };
+
     const renderExplorerTree = () => {
       if (!explorerTreeEl) return;
-      const items = [];
-      const sortedDirs = Object.keys(vfs.dirs).filter((d) => d !== '~').sort();
-      sortedDirs.forEach((d) => {
-        items.push(`
-          <div class="cmp-tree-item" data-tree-dir="${esc(d)}">
-            <span class="cmp-tree-label">${ZCOER.icon('layers', 13)} ${esc(d.slice(2))}/</span>
-            <button type="button" class="cmp-tree-del" data-del-dir="${esc(d)}" title="Delete empty folder">&times;</button>
-          </div>
-        `);
-      });
       const EXT_BADGES = { c: 'C', cpp: 'C++', python: 'PY', java: 'JV', javascript: 'JS', typescript: 'TS', sql: 'SQL', web: 'WEB' };
-      LANGUAGES.forEach((l) => {
-        const isAct = !activeVfsPath && l.id === activeLang;
-        items.push(`
-          <button type="button" class="cmp-tree-item ${isAct ? 'active' : ''}" data-tree-lang="${esc(l.id)}">
-            <span class="cmp-tree-label"><span class="cmp-ext-badge">${EXT_BADGES[l.id] || 'TXT'}</span> ${esc(l.file)}</span>
-          </button>
-        `);
-      });
-      Object.keys(vfs.files).sort().forEach((fp) => {
-        const label = fp.startsWith('~/') ? fp.slice(2) : fp;
-        const det = detectLangFromFilename(label);
-        const badge = EXT_BADGES[det] || (label.includes('.') ? label.split('.').pop().toUpperCase().slice(0, 3) : 'TXT');
-        const isAct = activeVfsPath === fp;
-        items.push(`
-          <div class="cmp-tree-item ${isAct ? 'active' : ''}" data-tree-file="${esc(fp)}">
-            <span class="cmp-tree-label"><span class="cmp-ext-badge">${esc(badge)}</span> ${esc(label)}</span>
-            <span class="cmp-tree-actions">
-              <button type="button" class="cmp-tree-del" data-del-file="${esc(fp)}" title="Delete file" aria-label="Delete ${esc(label)}">&times;</button>
-            </span>
+      const allBuiltins = listVisibleBuiltins();
+      const rows = [];
+
+      const renderDirChildren = (dirPath, depth) => {
+        const subDirs = Object.keys(vfs.dirs).filter((d) => d !== '~' && d !== dirPath && splitParentBase(d).parent === dirPath).sort();
+        subDirs.forEach((dp) => {
+          const dName = splitParentBase(dp).name;
+          const expanded = !vfs.collapsed[dp];
+          const isRenaming = renamingTree && renamingTree.kind === 'dir' && renamingTree.vPath === dp;
+          const isFocused = focusedTreeKey === `dir:${dp}`;
+          const pad = 8 + depth * 13;
+          rows.push(`
+            <div class="cmp-tree-item cmp-tree-dir ${expanded ? 'is-expanded' : ''} ${isFocused ? 'is-focused' : ''}"
+                 style="padding-left:${pad}px;" draggable="true" data-drag-kind="dir" data-drag-path="${esc(dp)}"
+                 data-tree-dir="${esc(dp)}">
+              ${isRenaming
+                ? `<input type="text" class="cmp-tree-rename-input" data-rename-input="1" value="${esc(dName)}" aria-label="Rename folder ${esc(dName)}" />`
+                : `<span class="cmp-tree-label"><span class="cmp-tree-chev">${TREE_ICONS.chev}</span>${TREE_ICONS.folder}<span>${esc(dName)}</span></span>
+                   <span class="cmp-tree-actions">
+                     <button type="button" class="cmp-tree-action-btn" data-dir-addfile="${esc(dp)}" title="New File Inside">${TREE_ICONS.newFile}</button>
+                     <button type="button" class="cmp-tree-action-btn" data-dir-adddir="${esc(dp)}" title="New Subfolder">${TREE_ICONS.newDir}</button>
+                     <button type="button" class="cmp-tree-action-btn" data-rename-dir="${esc(dp)}" title="Rename Folder (F2)">${TREE_ICONS.rename}</button>
+                     <button type="button" class="cmp-tree-del" data-del-dir="${esc(dp)}" title="Delete Folder">${TREE_ICONS.trash}</button>
+                   </span>`}
+            </div>
+          `);
+          if (expanded) renderDirChildren(dp, depth + 1);
+        });
+
+        const fileNodes = [];
+        if (dirPath === '~') {
+          allBuiltins.forEach((l) => {
+            fileNodes.push({ kind: 'builtin', langId: l.id, vPath: `~/${l.file}`, name: l.file, badge: EXT_BADGES[l.id] || 'TXT', active: !activeVfsPath && l.id === activeLang });
+          });
+        }
+        Object.keys(vfs.files).sort().forEach((fp) => {
+          if (splitParentBase(fp).parent !== dirPath) return;
+          const nm = splitParentBase(fp).name;
+          const det = detectLangFromFilename(nm);
+          const badge = EXT_BADGES[det] || (nm.includes('.') ? nm.split('.').pop().toUpperCase().slice(0, 3) : 'TXT');
+          fileNodes.push({ kind: 'file', langId: null, vPath: fp, name: nm, badge, active: activeVfsPath === fp });
+        });
+
+        fileNodes.forEach((fn) => {
+          const isRenaming = renamingTree && ((fn.kind === 'builtin' && renamingTree.kind === 'builtin' && renamingTree.langId === fn.langId) || (fn.kind === 'file' && renamingTree.kind === 'file' && renamingTree.vPath === fn.vPath));
+          const focusId = fn.kind === 'builtin' ? `lang:${fn.langId}` : `file:${fn.vPath}`;
+          const isFocused = focusedTreeKey === focusId;
+          const pad = 10 + depth * 13;
+          const attrs = fn.kind === 'builtin'
+            ? `data-tree-lang="${esc(fn.langId)}" data-builtin-path="${esc(fn.vPath)}"`
+            : `data-tree-file="${esc(fn.vPath)}"`;
+          rows.push(`
+            <div class="cmp-tree-item ${fn.active ? 'active' : ''} ${isFocused ? 'is-focused' : ''}"
+                 style="padding-left:${pad}px;" draggable="true" data-drag-kind="${fn.kind}" data-drag-path="${esc(fn.vPath)}" data-drag-lang="${esc(fn.langId || '')}"
+                 ${attrs}>
+              ${isRenaming
+                ? `<input type="text" class="cmp-tree-rename-input" data-rename-input="1" value="${esc(fn.name)}" aria-label="Rename ${esc(fn.name)}" />`
+                : `<span class="cmp-tree-label"><span class="cmp-ext-badge">${esc(fn.badge)}</span><span>${esc(fn.name)}</span></span>
+                   <span class="cmp-tree-actions">
+                     <button type="button" class="cmp-tree-action-btn" data-rename-file="${esc(fn.vPath)}" data-rename-lang="${esc(fn.langId || '')}" title="Rename (F2)">${TREE_ICONS.rename}</button>
+                     <button type="button" class="cmp-tree-action-btn" data-dup-file="${esc(fn.vPath)}" data-dup-lang="${esc(fn.langId || '')}" title="Duplicate">${TREE_ICONS.copy}</button>
+                     <button type="button" class="cmp-tree-del" data-del-file="${esc(fn.vPath)}" data-del-lang="${esc(fn.langId || '')}" title="Delete">${TREE_ICONS.trash}</button>
+                   </span>`}
+            </div>
+          `);
+        });
+
+        Object.keys(vfs.bins).sort().forEach((bp) => {
+          if (splitParentBase(bp).parent !== dirPath) return;
+          const nm = splitParentBase(bp).name;
+          rows.push(`
+            <button type="button" class="cmp-tree-item" style="padding-left:${10 + depth * 13}px; color:#10b981;" data-tree-bin="${esc(bp)}" title="Click to execute ./${esc(bp.slice(2))} in terminal">
+              <span class="cmp-tree-label">${ZCOER.icon('play', 12)} ${esc(nm)}*</span>
+            </button>
+          `);
+        });
+      };
+
+      renderDirChildren('~', 0);
+      if (!rows.length) {
+        rows.push(`
+          <div style="padding:14px 10px; text-align:center; font-size:12px; color:var(--vsc-muted);">
+            <div>Workspace has no files.</div>
+            <button type="button" id="cmpRestoreDefaultsBtn" class="cmp-empty-link" style="margin-top:6px;">Restore Starter Files</button>
           </div>
         `);
-      });
-      Object.keys(vfs.bins).sort().forEach((bp) => {
-        const label = bp.startsWith('~/') ? bp.slice(2) : bp;
-        items.push(`
-          <button type="button" class="cmp-tree-item" data-tree-bin="${esc(bp)}" style="color:#10b981;" title="Click to execute ./${esc(label)} in terminal">
-            <span class="cmp-tree-label">${ZCOER.icon('play', 12)} ${esc(label)}*</span>
-          </button>
-        `);
-      });
-      explorerTreeEl.innerHTML = items.join('');
+      }
+      explorerTreeEl.innerHTML = rows.join('');
 
-      explorerTreeEl.querySelectorAll('[data-tree-lang]').forEach((b) => {
-        b.addEventListener('click', () => {
+      // Inline rename commitment
+      const renameInput = explorerTreeEl.querySelector('[data-rename-input]');
+      if (renameInput && renamingTree) {
+        const snap = { ...renamingTree };
+        renameInput.focus();
+        const dotIdx = snap.kind !== 'dir' ? renameInput.value.lastIndexOf('.') : -1;
+        renameInput.setSelectionRange(0, dotIdx > 0 ? dotIdx : renameInput.value.length);
+        let handled = false;
+        const commit = () => {
+          if (handled) return;
+          handled = true;
+          const nextName = renameInput.value;
+          renamingTree = null;
+          if (snap.kind === 'dir') { if (!renameVfsDir(snap.vPath, nextName)) renderExplorerTree(); }
+          else { if (!renameVfsFile(snap.vPath, nextName, snap.langId)) renderExplorerTree(); }
+        };
+        renameInput.addEventListener('keydown', (e) => {
+          e.stopPropagation();
+          if (e.key === 'Enter') { e.preventDefault(); commit(); }
+          else if (e.key === 'Escape') { e.preventDefault(); handled = true; renamingTree = null; renderExplorerTree(); }
+        });
+        renameInput.addEventListener('blur', commit);
+        return;
+      }
+
+      explorerTreeEl.querySelector('#cmpRestoreDefaultsBtn')?.addEventListener('click', () => {
+        vfs.hiddenBuiltins = {};
+        persistWorkspace();
+        renderExplorerTree();
+        loadActiveContent();
+        showToast('Restored starter files');
+      });
+
+      explorerTreeEl.querySelectorAll('[data-tree-dir]').forEach((el) => {
+        const dp = el.getAttribute('data-tree-dir');
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          focusedTreeKey = `dir:${dp}`;
+          vfs.collapsed[dp] = !vfs.collapsed[dp];
+          persistWorkspace();
+          renderExplorerTree();
+        });
+        el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('is-drag-over'); });
+        el.addEventListener('dragleave', () => el.classList.remove('is-drag-over'));
+        el.addEventListener('drop', (e) => {
+          e.preventDefault(); e.stopPropagation();
+          el.classList.remove('is-drag-over');
+          const dKind = e.dataTransfer?.getData('text/zcoer-kind');
+          const dPath = e.dataTransfer?.getData('text/zcoer-path');
+          const dLang = e.dataTransfer?.getData('text/zcoer-lang') || null;
+          if (dKind === 'dir' && dPath && dPath !== dp) {
+            renameVfsDir(dPath, `${dp}/${splitParentBase(dPath).name}`);
+          } else if ((dKind === 'file' || dKind === 'builtin') && dPath) {
+            renameVfsFile(dPath, `${dp}/${splitParentBase(dPath).name}`, dLang);
+          }
+        });
+      });
+
+      explorerTreeEl.querySelectorAll('[data-dir-addfile]').forEach((b) => {
+        b.addEventListener('click', (e) => { e.stopPropagation(); const d = b.getAttribute('data-dir-addfile'); vfs.collapsed[d] = false; openInlineCreate('file', d); });
+      });
+      explorerTreeEl.querySelectorAll('[data-dir-adddir]').forEach((b) => {
+        b.addEventListener('click', (e) => { e.stopPropagation(); const d = b.getAttribute('data-dir-adddir'); vfs.collapsed[d] = false; openInlineCreate('dir', d); });
+      });
+      explorerTreeEl.querySelectorAll('[data-rename-dir]').forEach((b) => {
+        b.addEventListener('click', (e) => { e.stopPropagation(); startInlineRename({ kind: 'dir', vPath: b.getAttribute('data-rename-dir') }); });
+      });
+      explorerTreeEl.querySelectorAll('[data-del-dir]').forEach((b) => {
+        b.addEventListener('click', (e) => { e.stopPropagation(); deleteVfsDir(b.getAttribute('data-del-dir')); });
+      });
+
+      explorerTreeEl.querySelectorAll('[data-tree-lang]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          const lid = el.getAttribute('data-tree-lang');
+          focusedTreeKey = `lang:${lid}`;
           activeVfsPath = null;
-          if (b.getAttribute('data-tree-lang') === activeLang) { loadActiveContent(); renderExplorerTree(); }
-          else selectLanguage(b.getAttribute('data-tree-lang'));
+          if (lid === activeLang) { loadActiveContent(); renderExplorerTree(); }
+          else selectLanguage(lid);
         });
       });
       explorerTreeEl.querySelectorAll('[data-tree-file]').forEach((el) => {
         el.addEventListener('click', (e) => {
-          if (e.target.closest('[data-del-file]')) return;
-          openFileInEditor(el.getAttribute('data-tree-file'));
+          if (e.target.closest('button')) return;
+          const fp = el.getAttribute('data-tree-file');
+          focusedTreeKey = `file:${fp}`;
+          openFileInEditor(fp);
+        });
+      });
+      explorerTreeEl.querySelectorAll('[data-rename-file]').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const lid = b.getAttribute('data-rename-lang') || null;
+          startInlineRename({ kind: lid ? 'builtin' : 'file', vPath: b.getAttribute('data-rename-file'), langId: lid });
+        });
+      });
+      explorerTreeEl.querySelectorAll('[data-dup-file]').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          duplicateExplorerFile(b.getAttribute('data-dup-file'), b.getAttribute('data-dup-lang') || null);
         });
       });
       explorerTreeEl.querySelectorAll('[data-del-file]').forEach((b) => {
         b.addEventListener('click', (e) => {
           e.stopPropagation();
-          const fp = b.getAttribute('data-del-file');
-          delete vfs.files[fp];
-          saveVfs();
-          openTabKeys = openTabKeys.filter((k) => k !== `vfs:${fp}`);
-          if (activeVfsPath === fp) { activeVfsPath = null; loadActiveContent(); }
-          else renderOpenTabs();
-          renderExplorerTree();
+          deleteVfsFile(b.getAttribute('data-del-file'), b.getAttribute('data-del-lang') || null);
         });
       });
-      explorerTreeEl.querySelectorAll('[data-del-dir]').forEach((b) => {
-        b.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const dp = b.getAttribute('data-del-dir');
-          Object.keys(vfs.files).forEach((k) => { if (k.startsWith(dp + '/')) delete vfs.files[k]; });
-          delete vfs.dirs[dp];
-          saveVfs();
-          renderExplorerTree();
+
+      explorerTreeEl.querySelectorAll('[draggable="true"]').forEach((el) => {
+        el.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/zcoer-kind', el.getAttribute('data-drag-kind') || '');
+          e.dataTransfer.setData('text/zcoer-path', el.getAttribute('data-drag-path') || '');
+          e.dataTransfer.setData('text/zcoer-lang', el.getAttribute('data-drag-lang') || '');
         });
       });
+
       explorerTreeEl.querySelectorAll('[data-tree-bin]').forEach((b) => {
         b.addEventListener('click', () => {
           const bp = b.getAttribute('data-tree-bin').replace(/^~\//, '');
@@ -893,11 +1425,16 @@ builtins.input = __zcoer_input
     };
 
     const loadActiveContent = () => {
+      if (!activeVfsPath && vfs.hiddenBuiltins[activeLang]) {
+        const fb = getFallbackTarget();
+        if (fb && fb.type === 'vfs') activeVfsPath = fb.vPath;
+        else if (fb) activeLang = fb.langId;
+      }
       const meta = getLangMeta(activeLang);
       let nextVal = '';
       if (activeVfsPath) {
         nextVal = typeof vfs.files[activeVfsPath] === 'string' ? vfs.files[activeVfsPath] : '';
-      } else {
+      } else if (!vfs.hiddenBuiltins[activeLang]) {
         const saved = drafts[activeLang];
         nextVal = (saved && typeof saved.code === 'string') ? saved.code : '';
         stdinEl.value = (saved && typeof saved.stdin === 'string') ? saved.stdin : '';
@@ -908,11 +1445,14 @@ builtins.input = __zcoer_input
       }
       setEditorCode(nextVal);
       renderOpenTabs();
+      renderOutlineNow();
+      if (wsNameLabel) wsNameLabel.textContent = wsName.toUpperCase();
+      if (statusWsBtn) statusWsBtn.textContent = wsName;
 
       runtimeBadge.textContent = meta.offline ? 'Offline Ready' : meta.runtimeLabel;
       runtimeBadge.className = meta.offline ? 'badge badge-success' : 'badge badge-primary';
-      if (breadcrumbFileEl) breadcrumbFileEl.textContent = `practical-workspace — ${getActiveFileName()}`;
-      if (editorCrumbEl) editorCrumbEl.textContent = `practical-workspace \u203A ${getActiveFileName()}`;
+      if (breadcrumbFileEl) breadcrumbFileEl.textContent = `${wsName} — ${getActiveFileName()}`;
+      if (editorCrumbEl) editorCrumbEl.textContent = `${wsName} \u203A ${getActiveFileName()}`;
       if (statusLangPillEl) statusLangPillEl.textContent = meta.label;
       pyRuntimeBtn.style.display = activeLang === 'python' ? 'inline-flex' : 'none';
       pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Runtime: Browser Pyodide WASM' : 'Runtime: Instant Sandbox';
@@ -926,14 +1466,15 @@ builtins.input = __zcoer_input
     function openFileInEditor(vPath) {
       const norm = vPath.startsWith('~/') ? vPath : `~/${vPath.replace(/^\/+/, '')}`;
       const fname = norm.split('/').pop();
-      const builtin = LANGUAGES.find((l) => l.file.toLowerCase() === fname.toLowerCase() && norm === `~/${l.file}`);
-      if (builtin) {
+      const builtin = LANGUAGES.find((l) => !vfs.hiddenBuiltins[l.id] && l.file.toLowerCase() === fname.toLowerCase() && norm === `~/${l.file}`);
+      if (builtin && !Object.prototype.hasOwnProperty.call(vfs.files, norm)) {
         activeVfsPath = null;
         if (builtin.id !== activeLang) selectLanguage(builtin.id);
         else loadActiveContent();
       } else {
         persistCurrentDraft();
-        if (vfs.files[norm] === undefined) { vfs.files[norm] = ''; saveVfs(); }
+        ensureParentDirs(norm);
+        if (vfs.files[norm] === undefined) { vfs.files[norm] = ''; persistWorkspace(); }
         activeVfsPath = norm;
         const det = detectLangFromFilename(fname);
         if (det && det !== activeLang) {
@@ -1236,12 +1777,17 @@ builtins.input = __zcoer_input
     };
 
     const renderOutput = (res, sess = getActiveSession()) => {
-      telEngine.textContent = res.engine || '-';
+      const cacheTag = res.cached ? ` · Cached (${res.cacheSource || 'Instant'})` : '';
+      telEngine.textContent = (res.engine || '-') + cacheTag;
       const ok = Number(res.exitCode) === 0;
-      telStatus.textContent = ok ? 'Completed' : 'Error / Non-Zero';
+      telStatus.textContent = ok ? (res.cached ? 'Completed (Cached)' : 'Completed') : 'Error / Non-Zero';
       telStatus.className = ok ? 'is-ok' : 'is-err';
       telTime.textContent = typeof res.elapsedMs === 'number' ? `${res.elapsedMs} ms` : '-';
       telExit.textContent = String(res.exitCode ?? '-');
+      if (statusCachePill && store) {
+        const cnt = store.getExecCount();
+        statusCachePill.textContent = res.cached ? `Cache: HIT (${cnt})` : `Cache: ${cnt} saved`;
+      }
 
       const outStr = res.stdout || '';
       const errStr = res.stderr || '';
@@ -1270,7 +1816,7 @@ builtins.input = __zcoer_input
       appendTerm(ev.data.text, ev.data.lvl === 'error' ? 'cmp-terminal-err' : '');
     });
 
-    const handleRun = async () => {
+    const handleRun = async (forceFresh = false) => {
       if (isRunning) return;
       persistCurrentDraft();
       const targetSess = ensureTerminalVisible();
@@ -1288,7 +1834,7 @@ builtins.input = __zcoer_input
         return;
       }
 
-      const cmdHeader = `${termPromptEl.textContent} run ${getActiveFileName()}`;
+      const cmdHeader = `${termPromptEl.textContent} run ${getActiveFileName()}${forceFresh ? ' --fresh' : ''}`;
       if (!stdinEl.value.trim() && maybePromptInteractiveStdin(targetSess, activeLang, srcCode, stdinEl.value, cmdHeader)) {
         return;
       }
@@ -1303,7 +1849,7 @@ builtins.input = __zcoer_input
       appendToSession(targetSess, cmdHeader, 'cmp-term-cmd');
 
       try {
-        const res = await executeCode(activeLang, srcCode, stdinEl.value, pyMode);
+        const res = await executeCode(activeLang, srcCode, stdinEl.value, pyMode, forceFresh);
         renderOutput(res, targetSess);
       } catch (err) {
         renderOutput({
@@ -1345,10 +1891,10 @@ builtins.input = __zcoer_input
       const vp = normalizeVfsPath(rawPath, baseCwd);
       if (vp.startsWith('~/') && vp.lastIndexOf('/') === 1) {
         const fname = vp.slice(2);
-        const editorMeta = LANGUAGES.find((l) => l.file === fname);
+        const editorMeta = LANGUAGES.find((l) => !vfs.hiddenBuiltins[l.id] && l.file === fname);
         if (editorMeta) {
           const curVal = (!activeVfsPath && editorMeta.id === activeLang)
-            ? codeEl.value
+            ? getEditorCode()
             : ((drafts[editorMeta.id] && drafts[editorMeta.id].code) || '');
           return { exists: true, vPath: vp, editorMeta, content: curVal };
         }
@@ -1367,19 +1913,20 @@ builtins.input = __zcoer_input
         const fname = vp.slice(2);
         const editorMeta = LANGUAGES.find((l) => l.file === fname);
         if (editorMeta) {
+          vfs.hiddenBuiltins[editorMeta.id] = false;
           const prev = (!activeVfsPath && editorMeta.id === activeLang)
             ? getEditorCode()
             : ((drafts[editorMeta.id] && drafts[editorMeta.id].code) || '');
           const next = append ? prev + content : content;
           drafts[editorMeta.id] = { code: next, stdin: (drafts[editorMeta.id] && drafts[editorMeta.id].stdin) || '' };
-          saveDrafts(drafts);
+          persistWorkspace();
           if (!activeVfsPath && editorMeta.id === activeLang) { setEditorCode(next); }
           renderExplorerTree();
           return { ok: true, vPath: vp };
         }
       }
       vfs.files[vp] = append ? ((vfs.files[vp] || '') + content) : content;
-      saveVfs();
+      persistWorkspace();
       if (activeVfsPath === vp) { setEditorCode(vfs.files[vp]); }
       renderExplorerTree();
       return { ok: true, vPath: vp };
@@ -1393,7 +1940,7 @@ builtins.input = __zcoer_input
         if (d !== dp && splitParentBase(d).parent === dp) items.push({ name: splitParentBase(d).name + '/', type: 'dir', vPath: d });
       });
       if (dp === '~') {
-        LANGUAGES.forEach((l) => items.push({ name: l.file, type: 'editor', lang: l.id, active: !activeVfsPath && l.id === activeLang, vPath: `~/${l.file}` }));
+        listVisibleBuiltins().forEach((l) => items.push({ name: l.file, type: 'editor', lang: l.id, active: !activeVfsPath && l.id === activeLang, vPath: `~/${l.file}` }));
       }
       Object.keys(vfs.files).forEach((f) => {
         if (splitParentBase(f).parent === dp) items.push({ name: splitParentBase(f).name, type: 'file', active: activeVfsPath === f, vPath: f });
@@ -2051,13 +2598,23 @@ builtins.input = __zcoer_input
       } else if (bin === 'cp' || bin === 'mv') {
         if (args.length < 2) { errText = `usage: ${bin} <source> <dest>`; exitCode = 1; }
         else {
-          const src = readVfsFile(args[0], sess.cwd);
-          if (!src.exists) { errText = `${bin}: cannot stat '${args[0]}': No such file`; exitCode = 1; }
-          else {
-            const wr = writeVfsFile(args[1], src.content, false, sess.cwd);
-            if (!wr.ok) { errText = wr.error; exitCode = 1; }
-            else if (bin === 'mv' && !src.editorMeta) { delete vfs.files[src.vPath]; saveVfs(); renderExplorerTree(); suppressEmit = true; }
+          const srcVp = normalizeVfsPath(args[0], sess.cwd);
+          const dstVp = normalizeVfsPath(args[1], sess.cwd);
+          if (bin === 'mv' && vfs.dirs[srcVp]) {
+            if (!renameVfsDir(srcVp, dstVp)) { errText = `mv: cannot rename '${args[0]}' to '${args[1]}'`; exitCode = 1; }
             else suppressEmit = true;
+          } else {
+            const src = readVfsFile(args[0], sess.cwd);
+            if (!src.exists) { errText = `${bin}: cannot stat '${args[0]}': No such file`; exitCode = 1; }
+            else if (bin === 'mv') {
+              if (!renameVfsFile(src.vPath, dstVp, src.editorMeta ? src.editorMeta.id : null)) {
+                errText = `mv: cannot move '${args[0]}' to '${args[1]}'`; exitCode = 1;
+              } else suppressEmit = true;
+            } else {
+              const wr = writeVfsFile(args[1], src.content, false, sess.cwd);
+              if (!wr.ok) { errText = wr.error; exitCode = 1; }
+              else suppressEmit = true;
+            }
           }
         }
       } else if (bin === 'rm') {
@@ -2065,14 +2622,15 @@ builtins.input = __zcoer_input
         if (!targets.length) { errText = 'rm: missing operand'; exitCode = 1; }
         for (const t of targets) {
           const vp = normalizeVfsPath(t, sess.cwd);
-          if (vfs.files[vp] !== undefined) { delete vfs.files[vp]; saveVfs(); }
-          else if (vfs.bins[vp]) { delete vfs.bins[vp]; saveVfs(); }
+          if (vfs.files[vp] !== undefined) { deleteVfsFile(vp, null); }
+          else if (vp.startsWith('~/') && vp.lastIndexOf('/') === 1 && LANGUAGES.some((l) => !vfs.hiddenBuiltins[l.id] && `~/${l.file}` === vp)) {
+            const m = LANGUAGES.find((l) => `~/${l.file}` === vp);
+            deleteVfsFile(vp, m.id);
+          } else if (vfs.bins[vp]) { delete vfs.bins[vp]; persistWorkspace(); }
           else if (vfs.dirs[vp] && vp !== '~' && args.some((a) => a.includes('r'))) {
-            Object.keys(vfs.files).forEach((k) => { if (k.startsWith(vp + '/')) delete vfs.files[k]; });
-            Object.keys(vfs.dirs).forEach((k) => { if (k === vp || k.startsWith(vp + '/')) delete vfs.dirs[k]; });
-            saveVfs();
+            deleteVfsDir(vp);
           } else {
-            errText = `rm: cannot remove '${t}': No such user file`; exitCode = 1; break;
+            errText = `rm: cannot remove '${t}': No such file or directory`; exitCode = 1; break;
           }
         }
         renderExplorerTree();
@@ -2534,9 +3092,18 @@ builtins.input = __zcoer_input
       btn.addEventListener('click', () => setSidebarView(btn.getAttribute('data-side-view'), true));
     });
 
-    const openInlineCreate = (mode = 'file') => {
+    const openInlineCreate = (mode = 'file', baseDir = '~') => {
       setSidebarView('explorer', false);
       inlineCreateMode = mode;
+      inlineCreateBaseDir = (baseDir && vfs.dirs[baseDir]) ? baseDir : '~';
+      if (inlineTargetLabel) {
+        if (inlineCreateBaseDir !== '~') {
+          inlineTargetLabel.textContent = `Inside ${inlineCreateBaseDir.slice(2)}/`;
+          inlineTargetLabel.style.display = 'block';
+        } else {
+          inlineTargetLabel.style.display = 'none';
+        }
+      }
       if (inlineCreateRow && inlineCreateInput) {
         inlineCreateRow.style.display = 'block';
         inlineCreateInput.value = '';
@@ -2546,26 +3113,154 @@ builtins.input = __zcoer_input
     };
     const commitInlineCreate = () => {
       const raw = (inlineCreateInput?.value || '').trim();
+      const baseDir = inlineCreateBaseDir || '~';
+      inlineCreateBaseDir = '~';
       if (inlineCreateRow) inlineCreateRow.style.display = 'none';
       if (!raw) return;
-      const vp = normalizeVfsPath(raw, '~');
+      const vp = normalizeVfsPath(raw, baseDir);
+      ensureParentDirs(vp);
       if (inlineCreateMode === 'dir') {
         vfs.dirs[vp] = true;
-        saveVfs();
+        vfs.collapsed[baseDir] = false;
+        persistWorkspace();
         renderExplorerTree();
         showToast(`Created folder ${vp}/`);
       } else {
-        const w = writeVfsFile(vp, '', false, '~');
+        vfs.collapsed[baseDir] = false;
+        const w = writeVfsFile(vp, '', false, baseDir);
         if (!w.ok) showToast(w.error);
         else openFileInEditor(vp);
       }
     };
-    newFileBtn?.addEventListener('click', () => openInlineCreate('file'));
-    newDirBtn?.addEventListener('click', () => openInlineCreate('dir'));
+    newFileBtn?.addEventListener('click', () => openInlineCreate('file', '~'));
+    newDirBtn?.addEventListener('click', () => openInlineCreate('dir', '~'));
+    collapseAllBtn?.addEventListener('click', () => {
+      Object.keys(vfs.dirs).forEach((d) => { if (d !== '~') vfs.collapsed[d] = true; });
+      persistWorkspace();
+      renderExplorerTree();
+    });
     inlineCreateInput?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); commitInlineCreate(); }
-      else if (e.key === 'Escape') { if (inlineCreateRow) inlineCreateRow.style.display = 'none'; focusEditor(); }
+      else if (e.key === 'Escape') { inlineCreateBaseDir = '~'; if (inlineCreateRow) inlineCreateRow.style.display = 'none'; focusEditor(); }
     });
+
+    outlineToggleBtn?.addEventListener('click', () => {
+      outlineExpanded = !outlineExpanded;
+      outlineToggleBtn.setAttribute('aria-expanded', outlineExpanded ? 'true' : 'false');
+      const labelSpan = outlineToggleBtn.querySelector('span');
+      if (labelSpan) labelSpan.textContent = `${outlineExpanded ? '\u25BE' : '\u25B8'} OUTLINE`;
+      if (outlineListEl) outlineListEl.style.display = outlineExpanded ? 'block' : 'none';
+      if (outlineExpanded) renderOutlineNow();
+    });
+
+    undoBtnEl?.addEventListener('click', restoreLastDeleted);
+    undoDismissEl?.addEventListener('click', () => { if (undoToastEl) undoToastEl.style.display = 'none'; });
+
+    // Explorer Context Menu (Right-click Rename / New / Duplicate / Copy Path / Delete)
+    const closeContextMenu = () => { if (ctxMenuEl) ctxMenuEl.style.display = 'none'; };
+    const openContextMenu = (x, y, items) => {
+      if (!ctxMenuEl) return;
+      ctxMenuEl.innerHTML = items.map((it, idx) => it === 'sep'
+        ? '<div class="cmp-ctx-sep"></div>'
+        : `<button type="button" class="cmp-ctx-item ${it.danger ? 'is-danger' : ''}" data-ctx-idx="${idx}"><span>${esc(it.label)}</span>${it.kbd ? `<kbd>${esc(it.kbd)}</kbd>` : ''}</button>`
+      ).join('');
+      ctxMenuEl.style.display = 'block';
+      const maxLeft = Math.max(8, global.innerWidth - 225);
+      const maxTop = Math.max(8, global.innerHeight - ctxMenuEl.offsetHeight - 12);
+      ctxMenuEl.style.left = `${Math.min(x, maxLeft)}px`;
+      ctxMenuEl.style.top = `${Math.min(y, maxTop)}px`;
+      ctxMenuEl.querySelectorAll('[data-ctx-idx]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const act = items[Number(b.getAttribute('data-ctx-idx'))];
+          closeContextMenu();
+          if (act && act.run) act.run();
+        });
+      });
+    };
+    document.addEventListener('click', (e) => { if (ctxMenuEl && !ctxMenuEl.contains(e.target)) closeContextMenu(); });
+
+    explorerTreeEl?.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      const dirEl = e.target.closest('[data-tree-dir]');
+      const fileEl = e.target.closest('[data-tree-file]');
+      const langEl = e.target.closest('[data-tree-lang]');
+      if (dirEl) {
+        const dp = dirEl.getAttribute('data-tree-dir');
+        focusedTreeKey = `dir:${dp}`;
+        openContextMenu(e.clientX, e.clientY, [
+          { label: 'New File Inside...', kbd: '+', run: () => { vfs.collapsed[dp] = false; openInlineCreate('file', dp); } },
+          { label: 'New Subfolder...', run: () => { vfs.collapsed[dp] = false; openInlineCreate('dir', dp); } },
+          'sep',
+          { label: 'Rename Folder', kbd: 'F2', run: () => startInlineRename({ kind: 'dir', vPath: dp }) },
+          { label: 'Copy Folder Path', run: () => navigator.clipboard?.writeText(dp).then(() => showToast(`Copied ${dp}`)) },
+          { label: 'Open in Terminal (cd)', run: () => { const s = ensureTerminalVisible(); runShellCommand(`cd "${dp}"`, s); } },
+          'sep',
+          { label: 'Delete Folder', kbd: 'Del', danger: true, run: () => deleteVfsDir(dp) }
+        ]);
+      } else if (fileEl || langEl) {
+        const lid = langEl ? langEl.getAttribute('data-tree-lang') : null;
+        const fp = fileEl ? fileEl.getAttribute('data-tree-file') : langEl.getAttribute('data-builtin-path');
+        focusedTreeKey = lid ? `lang:${lid}` : `file:${fp}`;
+        openContextMenu(e.clientX, e.clientY, [
+          { label: 'Rename File', kbd: 'F2', run: () => startInlineRename({ kind: lid ? 'builtin' : 'file', vPath: fp, langId: lid }) },
+          { label: 'Duplicate File', run: () => duplicateExplorerFile(fp, lid) },
+          { label: 'Open in Split Editor', kbd: 'Ctrl+\\', run: () => openInSplitPane(lid ? `lang:${lid}` : `vfs:${fp}`) },
+          { label: 'Copy Path', run: () => navigator.clipboard?.writeText(fp).then(() => showToast(`Copied ${fp}`)) },
+          'sep',
+          { label: 'Delete File', kbd: 'Del', danger: true, run: () => deleteVfsFile(fp, lid) }
+        ]);
+      } else {
+        openContextMenu(e.clientX, e.clientY, [
+          { label: 'New File...', run: () => openInlineCreate('file', '~') },
+          { label: 'New Folder...', run: () => openInlineCreate('dir', '~') },
+          { label: 'Collapse All Folders', run: () => collapseAllBtn?.click() },
+          'sep',
+          { label: 'Restore Starter Files', run: () => { vfs.hiddenBuiltins = {}; persistWorkspace(); renderExplorerTree(); loadActiveContent(); showToast('Restored starter files'); } }
+        ]);
+      }
+    });
+
+    // Root header drag target (drop to move file/folder back to root ~) & PC file drop upload
+    explorerRootHeader?.addEventListener('dragover', (e) => { e.preventDefault(); explorerRootHeader.classList.add('is-drag-over'); });
+    explorerRootHeader?.addEventListener('dragleave', () => explorerRootHeader.classList.remove('is-drag-over'));
+    explorerRootHeader?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      explorerRootHeader.classList.remove('is-drag-over');
+      const dKind = e.dataTransfer?.getData('text/zcoer-kind');
+      const dPath = e.dataTransfer?.getData('text/zcoer-path');
+      const dLang = e.dataTransfer?.getData('text/zcoer-lang') || null;
+      if (dKind === 'dir' && dPath) renameVfsDir(dPath, `~/${splitParentBase(dPath).name}`);
+      else if ((dKind === 'file' || dKind === 'builtin') && dPath) renameVfsFile(dPath, `~/${splitParentBase(dPath).name}`, dLang);
+    });
+
+    const handleExternalFileDrop = (dropZoneEl) => {
+      if (!dropZoneEl) return;
+      dropZoneEl.addEventListener('dragover', (e) => {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+          e.preventDefault();
+          dropZoneEl.classList.add('is-file-drop');
+        }
+      });
+      dropZoneEl.addEventListener('dragleave', () => dropZoneEl.classList.remove('is-file-drop'));
+      dropZoneEl.addEventListener('drop', async (e) => {
+        dropZoneEl.classList.remove('is-file-drop');
+        const files = e.dataTransfer?.files;
+        if (!files || !files.length) return;
+        e.preventDefault();
+        for (const f of Array.from(files).slice(0, 8)) {
+          if (f.size > 400000) continue;
+          const text = await f.text();
+          const targetPath = `~/${f.name.replace(/[^\w.-]/g, '_')}`;
+          vfs.files[targetPath] = text;
+          openFileInEditor(targetPath);
+        }
+        persistWorkspace();
+        renderExplorerTree();
+        showToast(`Imported ${files.length} file(s) from PC`);
+      });
+    };
+    handleExternalFileDrop(explorerPaneEl);
+    handleExternalFileDrop(editorWrapEl);
 
     const runWorkspaceSearch = () => {
       if (!globalSearchResults) return;
@@ -2968,18 +3663,126 @@ builtins.input = __zcoer_input
       document.documentElement.style.setProperty('--cmp-font', e.target.value);
       if (cm) cm.refresh();
     });
-    runBtn.addEventListener('click', handleRun);
+    runBtn.addEventListener('click', (e) => handleRun(Boolean(e && e.shiftKey)));
 
     clearCodeBtn.addEventListener('click', () => {
       setEditorCode('');
-      if (activeVfsPath) { vfs.files[activeVfsPath] = ''; saveVfs(); }
-      else { stdinEl.value = ''; delete drafts[activeLang]; saveDrafts(drafts); }
+      if (activeVfsPath) { vfs.files[activeVfsPath] = ''; persistWorkspace(); }
+      else { stdinEl.value = ''; delete drafts[activeLang]; persistWorkspace(); }
       if (activeLang === 'web') runWebPreview();
       focusEditor();
       showToast('Editor buffer cleared');
     });
 
     dlBtn.addEventListener('click', downloadActiveFile);
+
+    // Side-by-Side Split Editor (Ctrl+\) & Workspace Instance Switcher (Alt+W)
+    const getAllEditableEntries = () => {
+      const out = [];
+      listVisibleBuiltins().forEach((l) => out.push({ key: `lang:${l.id}`, label: l.file, path: `~/${l.file}`, langId: l.id }));
+      Object.keys(vfs.files).sort().forEach((fp) => out.push({ key: `vfs:${fp}`, label: fp.slice(2), path: fp, langId: null }));
+      return out;
+    };
+
+    const readSplitContent = (k) => {
+      if (!k) return '';
+      if (k.startsWith('lang:')) {
+        const lid = k.slice(5);
+        return (!activeVfsPath && lid === activeLang) ? getEditorCode() : ((drafts[lid] && drafts[lid].code) || '');
+      }
+      const fp = k.slice(4);
+      return activeVfsPath === fp ? getEditorCode() : (vfs.files[fp] || '');
+    };
+
+    const syncSplitSelect = () => {
+      if (!splitFileSelectEl || !splitCodeEl) return;
+      const items = getAllEditableEntries();
+      if (!items.length) return;
+      if (!splitTargetKey || !items.some((x) => x.key === splitTargetKey)) {
+        const activeK = activeVfsPath ? `vfs:${activeVfsPath}` : `lang:${activeLang}`;
+        const other = items.find((x) => x.key !== activeK) || items[0];
+        splitTargetKey = other.key;
+      }
+      splitFileSelectEl.innerHTML = items.map((x) => `<option value="${esc(x.key)}" ${x.key === splitTargetKey ? 'selected' : ''}>${esc(x.label)}</option>`).join('');
+      splitCodeEl.value = readSplitContent(splitTargetKey);
+    };
+
+    const openInSplitPane = (targetKey = null) => {
+      if (targetKey) splitTargetKey = targetKey;
+      splitActive = true;
+      editorsRowEl?.classList.add('is-split');
+      if (splitPaneEl) splitPaneEl.style.display = 'flex';
+      splitBtn?.classList.add('is-active');
+      syncSplitSelect();
+      if (cm) setTimeout(() => cm.refresh(), 40);
+    };
+
+    const closeSplitPane = () => {
+      splitActive = false;
+      editorsRowEl?.classList.remove('is-split');
+      if (splitPaneEl) splitPaneEl.style.display = 'none';
+      splitBtn?.classList.remove('is-active');
+      if (cm) setTimeout(() => cm.refresh(), 40);
+    };
+
+    const toggleSplitEditor = () => {
+      if (splitActive) closeSplitPane();
+      else openInSplitPane();
+    };
+
+    splitBtn?.addEventListener('click', toggleSplitEditor);
+    splitCloseBtn?.addEventListener('click', closeSplitPane);
+    splitFileSelectEl?.addEventListener('change', (e) => {
+      splitTargetKey = e.target.value;
+      if (splitCodeEl) splitCodeEl.value = readSplitContent(splitTargetKey);
+    });
+    splitCodeEl?.addEventListener('input', () => {
+      if (!splitTargetKey) return;
+      const val = splitCodeEl.value;
+      if (splitTargetKey.startsWith('lang:')) {
+        const lid = splitTargetKey.slice(5);
+        drafts[lid] = { code: val, stdin: (drafts[lid] && drafts[lid].stdin) || '' };
+        if (!activeVfsPath && activeLang === lid) setEditorCode(val);
+      } else {
+        const fp = splitTargetKey.slice(4);
+        vfs.files[fp] = val;
+        if (activeVfsPath === fp) setEditorCode(val);
+      }
+      persistWorkspace();
+    });
+
+    const switchWorkspaceInstance = (nextWsId) => {
+      if (!store || !nextWsId) return;
+      persistCurrentDraft();
+      const loaded = store.loadWorkspace(nextWsId);
+      store.setActiveWorkspaceId(loaded.id);
+      activeWsId = loaded.id;
+      wsName = loaded.name || loaded.id;
+      drafts = loaded.drafts || {};
+      vfs.dirs = loaded.vfs.dirs || { '~': true };
+      vfs.files = loaded.vfs.files || {};
+      vfs.bins = loaded.vfs.bins || {};
+      vfs.collapsed = loaded.vfs.collapsed || {};
+      vfs.hiddenBuiltins = loaded.vfs.hiddenBuiltins || {};
+      openTabKeys = Array.isArray(loaded.openTabKeys) ? [...loaded.openTabKeys] : [];
+      activeLang = LANGUAGES.some((l) => l.id === loaded.activeLang) ? loaded.activeLang : 'c';
+      activeVfsPath = loaded.activeVfsPath || null;
+      const u = new URL(global.location.href);
+      u.searchParams.set('ws', activeWsId);
+      global.history.replaceState({}, '', u.toString());
+      renderLangControls();
+      loadActiveContent();
+      renderExplorerTree();
+      if (splitActive) syncSplitSelect();
+      showToast(`Switched workspace: ${wsName}`);
+    };
+
+    const openNewWsWindow = (targetId) => {
+      const id = targetId || (store ? store.createWorkspace(`workspace-${(store.listWorkspaces().length + 1)}`).id : 'default');
+      const u = new URL(global.location.href);
+      u.searchParams.set('ws', id);
+      global.open(u.toString(), '_blank', 'noopener');
+    };
 
     // Optional Snippets, Command Palette & AI Helper
     const loadSnippetItem = (snip) => {
@@ -3022,13 +3825,73 @@ builtins.input = __zcoer_input
     const renderPaletteItems = (query = '') => {
       if (!paletteList) return;
       const rawInput = String(query || '').trim();
+      if (paletteFilterMode === 'workspaces' && store) {
+        const qClean = rawInput.replace(/^>\s*/, '');
+        const qLow = qClean.toLowerCase();
+        const wsRows = store.listWorkspaces().map((w) => ({
+          kind: w.id === activeWsId ? 'Active Instance' : 'Switch Instance',
+          title: w.name,
+          hint: `ID: ${w.id} · Updated ${new Date(w.updatedAt || Date.now()).toLocaleTimeString()}`,
+          run: () => switchWorkspaceInstance(w.id)
+        }));
+        const actions = [];
+        if (qClean) {
+          actions.push({
+            kind: '+ Create Workspace',
+            title: `Create new workspace "${qClean}"`,
+            hint: 'Instant isolated LocalStorage + Redis workspace instance',
+            run: () => { const cw = store.createWorkspace(qClean); switchWorkspaceInstance(cw.id); }
+          });
+          if (qClean !== wsName) {
+            actions.push({
+              kind: 'Rename Current',
+              title: `Rename "${wsName}" to "${qClean}"`,
+              hint: 'Update active workspace label',
+              run: () => { store.renameWorkspace(activeWsId, qClean); wsName = qClean; persistWorkspace(); loadActiveContent(); showToast(`Renamed workspace to ${qClean}`); }
+            });
+          }
+        } else {
+          actions.push({
+            kind: 'New Window',
+            title: 'Open New VS Code Workspace Window',
+            hint: 'Launch an independent workspace instance in a new browser tab',
+            run: () => openNewWsWindow()
+          });
+          if (activeWsId !== 'default') {
+            actions.push({
+              kind: 'Delete Current',
+              title: `Delete workspace "${wsName}"`,
+              hint: 'Remove this custom workspace and return to default',
+              run: () => { const delId = activeWsId; switchWorkspaceInstance('default'); store.deleteWorkspace(delId); showToast(`Deleted workspace ${delId}`); }
+            });
+          }
+        }
+        const combined = [...actions, ...wsRows.filter((item) => !qLow || item.title.toLowerCase().includes(qLow) || item.hint.toLowerCase().includes(qLow))];
+        paletteList.innerHTML = combined.map((item, idx) => `
+          <button type="button" class="cmp-palette-item" data-pal-idx="${idx}">
+            <div>
+              <div style="font-size:13px; font-weight:700;">${esc(item.title)}</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(item.hint)}</div>
+            </div>
+            <span class="badge">${esc(item.kind)}</span>
+          </button>
+        `).join('');
+        paletteList.querySelectorAll('[data-pal-idx]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const item = combined[Number(b.getAttribute('data-pal-idx'))];
+            paletteModal?.classList.remove('open');
+            if (item && item.run) item.run();
+          });
+        });
+        return;
+      }
       const isCommandQuery = rawInput.startsWith('>') || paletteFilterMode === 'all';
       const q = rawInput.replace(/^>\s*/, '').toLowerCase();
       const extras = ZCOER.compilerExtras || {};
       const langSnippets = (extras.SNIPPETS && extras.SNIPPETS[activeLang]) || [];
       const fileItems = (paletteFilterMode === 'quickopen' || (paletteFilterMode !== 'snippet' && !rawInput.startsWith('>')))
         ? [
-            ...LANGUAGES.map((l) => ({
+            ...listVisibleBuiltins().map((l) => ({
               kind: 'File',
               title: l.file,
               hint: l.label,
@@ -3043,7 +3906,11 @@ builtins.input = __zcoer_input
           ]
         : [];
       const commands = paletteFilterMode === 'snippet' ? [] : [
-        { kind: 'Command', title: 'Run Active Program', hint: 'Ctrl+Enter / F5', run: handleRun },
+        { kind: 'Command', title: 'Run Active Program (Cached)', hint: 'Ctrl+Enter / F5', run: () => handleRun(false) },
+        { kind: 'Command', title: 'Force Fresh Run (Bypass Cache)', hint: 'Ctrl+Shift+Enter', run: () => handleRun(true) },
+        { kind: 'Command', title: 'Switch / Manage Workspace Instances', hint: 'Alt+W', run: () => openPalette('workspaces') },
+        { kind: 'Command', title: 'Split Editor Right', hint: 'Ctrl+\\', run: toggleSplitEditor },
+        { kind: 'Command', title: 'Rename Active File', hint: 'F2', run: () => startInlineRename({ kind: activeVfsPath ? 'file' : 'builtin', vPath: activeVfsPath || `~/${getLangMeta(activeLang).file}`, langId: activeVfsPath ? null : activeLang }) },
         { kind: 'Command', title: 'Format Document', hint: 'Alt+Shift+F', run: formatDocument },
         { kind: 'Command', title: 'Go to Line Number', hint: 'Ctrl+G', run: () => openGoto() },
         { kind: 'Command', title: 'Toggle Word Wrap', hint: 'Alt+Z', run: () => toggleWordWrap() },
@@ -3052,8 +3919,10 @@ builtins.input = __zcoer_input
         { kind: 'Command', title: 'Toggle Integrated Terminal', hint: 'Ctrl+`', run: toggleTerminalPanel },
         { kind: 'Command', title: 'Spawn New Bash Terminal Tab', hint: 'New Tab', run: () => spawnSession() },
         { kind: 'Command', title: 'New File in Workspace', hint: 'Explorer', run: () => openInlineCreate('file') },
+        { kind: 'Command', title: 'New Folder in Workspace', hint: 'Explorer', run: () => openInlineCreate('dir') },
         { kind: 'Command', title: 'Find & Replace in Active File', hint: 'Ctrl+F / Ctrl+H', run: openFind },
         { kind: 'Command', title: 'Open AI Study / Debug Prompt', hint: 'AI Tool', run: () => openAiModal(currentProblems.length ? 'debug' : 'explain') },
+        { kind: 'Command', title: 'Clear Compile Result Cache', hint: 'LocalStorage', run: () => { store?.clearExec(); if (statusCachePill) statusCachePill.textContent = 'Cache: 0 saved'; showToast('Cleared compile result cache'); } },
         { kind: 'Command', title: 'Export Workspace Backup (.json)', hint: 'Backup', run: () => exportWorkspaceJson() },
         { kind: 'Command', title: 'Switch Light / Dark IDE Theme', hint: 'Theme', run: () => document.getElementById('themeToggleBtn')?.click() },
         { kind: 'Command', title: 'Open Engineering Formulas & Reference', hint: 'Reference', run: () => { global.location.href = 'zeal.html?tab=developer'; } }
@@ -3091,7 +3960,12 @@ builtins.input = __zcoer_input
     const openPalette = (mode = 'all') => {
       if (!paletteModal) return;
       paletteFilterMode = mode;
-      if (paletteSearch) paletteSearch.value = mode === 'all' ? '>' : '';
+      if (paletteSearch) {
+        paletteSearch.placeholder = mode === 'workspaces'
+          ? 'Type a new workspace name to create/rename, or click an instance...'
+          : 'Type filename to open, or start with > for commands...';
+        paletteSearch.value = mode === 'all' ? '>' : '';
+      }
       renderPaletteItems(paletteSearch ? paletteSearch.value : '');
       paletteModal.classList.add('open');
       paletteSearch?.focus();
@@ -3118,6 +3992,14 @@ builtins.input = __zcoer_input
       });
     };
 
+    wsSwitchBtn?.addEventListener('click', () => openPalette('workspaces'));
+    statusWsBtn?.addEventListener('click', () => openPalette('workspaces'));
+    statusCachePill?.addEventListener('click', () => {
+      if (!store) return;
+      store.clearExec();
+      statusCachePill.textContent = 'Cache: 0 saved';
+      showToast('Cleared compile result cache');
+    });
     templatesBtn?.addEventListener('click', () => openPalette('snippet'));
     actAiBtn?.addEventListener('click', () => openAiModal(currentProblems.length ? 'debug' : 'explain'));
     cmdCenterBtn?.addEventListener('click', () => openPalette('quickopen'));
@@ -3127,6 +4009,7 @@ builtins.input = __zcoer_input
       tabIndentSize = tabIndentSize === 2 ? 4 : 2;
       if (cm) { cm.setOption('indentUnit', tabIndentSize); cm.setOption('tabSize', tabIndentSize); }
       tabSizeToggleBtn.textContent = `Spaces: ${tabIndentSize}`;
+      persistWorkspace();
       showToast(`Indent set to ${tabIndentSize} spaces`);
     });
 
@@ -3155,6 +4038,9 @@ builtins.input = __zcoer_input
           closeAllMenus();
           if (act === 'new-file') openInlineCreate('file');
           else if (act === 'new-dir') openInlineCreate('dir');
+          else if (act === 'rename-active') startInlineRename({ kind: activeVfsPath ? 'file' : 'builtin', vPath: activeVfsPath || `~/${getLangMeta(activeLang).file}`, langId: activeVfsPath ? null : activeLang });
+          else if (act === 'switch-ws') openPalette('workspaces');
+          else if (act === 'new-ws-window') openNewWsWindow();
           else if (act === 'save') { persistCurrentDraft(); downloadActiveFile(); }
           else if (act === 'clear-buf') clearCodeBtn?.click();
           else if (act === 'ws-export') exportWorkspaceJson();
@@ -3167,13 +4053,16 @@ builtins.input = __zcoer_input
           else if (act === 'palette') openPalette('all');
           else if (act === 'quick-open') openPalette('quickopen');
           else if (act === 'toggle-explorer') setSidebarView(activeSideView, true);
+          else if (act === 'toggle-split') toggleSplitEditor();
           else if (act === 'toggle-terminal') toggleTerminalPanel();
           else if (act === 'toggle-dock') layoutBtn?.click();
           else if (act === 'toggle-wrap') toggleWordWrap();
           else if (act === 'goto-line') openGoto();
           else if (act === 'show-problems') { ensureTerminalVisible(); setTermView('problems'); }
           else if (act === 'open-dev') { global.location.href = 'zeal.html?tab=developer'; }
-          else if (act === 'run') handleRun();
+          else if (act === 'run') handleRun(false);
+          else if (act === 'run-fresh') handleRun(true);
+          else if (act === 'clear-cache') { store?.clearExec(); if (statusCachePill) statusCachePill.textContent = 'Cache: 0 saved'; showToast('Cleared compile cache'); }
           else if (act === 'snippets') setSidebarView('snippets', false);
           else if (act === 'open-stdin') { ensureTerminalVisible(); setTermView('stdin'); stdinEl?.focus(); }
           else if (act === 'new-term') spawnSession();
@@ -3326,15 +4215,17 @@ builtins.input = __zcoer_input
       reader.onload = () => {
         try {
           const d = JSON.parse(String(reader.result || '{}'));
-          if (d.drafts && typeof d.drafts === 'object') { drafts = d.drafts; saveDrafts(drafts); }
+          if (d.drafts && typeof d.drafts === 'object') { drafts = d.drafts; }
           if (d.vfs && typeof d.vfs === 'object') {
             vfs.dirs = d.vfs.dirs || { '~': true };
             vfs.files = d.vfs.files || {};
             vfs.bins = d.vfs.bins || {};
-            saveVfs();
+            vfs.collapsed = d.vfs.collapsed || {};
+            vfs.hiddenBuiltins = d.vfs.hiddenBuiltins || {};
           }
           if (d.activeLang && LANGUAGES.some((l) => l.id === d.activeLang)) activeLang = d.activeLang;
           activeVfsPath = null;
+          persistWorkspace();
           renderLangControls();
           loadActiveContent();
           renderExplorerTree();
@@ -3353,7 +4244,9 @@ builtins.input = __zcoer_input
 
     document.addEventListener('keydown', (e) => {
       const mod = e.ctrlKey || e.metaKey;
+      const inEditable = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || (typeof e.target.closest === 'function' && e.target.closest('.CodeMirror')));
       if (e.key === 'Escape') {
+        closeContextMenu();
         shortcutsModal?.classList.remove('open');
         paletteModal?.classList.remove('open');
         aiModal?.classList.remove('open');
@@ -3364,6 +4257,28 @@ builtins.input = __zcoer_input
       } else if (mod && !e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'p') {
         e.preventDefault();
         openPalette('quickopen');
+      } else if (e.altKey && !mod && String(e.key || '').toLowerCase() === 'w') {
+        e.preventDefault();
+        openPalette('workspaces');
+      } else if (mod && !e.shiftKey && !e.altKey && (e.key === '\\' || e.code === 'Backslash')) {
+        e.preventDefault();
+        toggleSplitEditor();
+      } else if (e.key === 'F2' && !inEditable && focusedTreeKey) {
+        e.preventDefault();
+        if (focusedTreeKey.startsWith('dir:')) startInlineRename({ kind: 'dir', vPath: focusedTreeKey.slice(4) });
+        else if (focusedTreeKey.startsWith('file:')) startInlineRename({ kind: 'file', vPath: focusedTreeKey.slice(5) });
+        else if (focusedTreeKey.startsWith('lang:')) {
+          const lid = focusedTreeKey.slice(5);
+          startInlineRename({ kind: 'builtin', vPath: `~/${getLangMeta(lid).file}`, langId: lid });
+        }
+      } else if (e.key === 'Delete' && !inEditable && focusedTreeKey) {
+        e.preventDefault();
+        if (focusedTreeKey.startsWith('dir:')) deleteVfsDir(focusedTreeKey.slice(4));
+        else if (focusedTreeKey.startsWith('file:')) deleteVfsFile(focusedTreeKey.slice(5), null);
+        else if (focusedTreeKey.startsWith('lang:')) {
+          const lid = focusedTreeKey.slice(5);
+          deleteVfsFile(`~/${getLangMeta(lid).file}`, lid);
+        }
       } else if (mod && e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'f') {
         e.preventDefault();
         setSidebarView('search', false);
@@ -3415,13 +4330,15 @@ builtins.input = __zcoer_input
         styleActiveLine: true,
         matchBrackets: true,
         autoCloseBrackets: true,
-        indentUnit: 2,
-        tabSize: 2,
+        indentUnit: tabIndentSize,
+        tabSize: tabIndentSize,
+        lineWrapping: wordWrapOn,
         indentWithTabs: false,
         extraKeys: {
-          'Ctrl-Enter': () => handleRun(),
-          'Cmd-Enter': () => handleRun(),
-          'F5': () => handleRun(),
+          'Ctrl-Enter': () => handleRun(false),
+          'Cmd-Enter': () => handleRun(false),
+          'Ctrl-Shift-Enter': () => handleRun(true),
+          'F5': () => handleRun(false),
           'Ctrl-S': () => { persistCurrentDraft(); downloadActiveFile(); },
           'Cmd-S': () => { persistCurrentDraft(); downloadActiveFile(); },
           'Ctrl-F': () => openFind(),
@@ -3432,6 +4349,8 @@ builtins.input = __zcoer_input
           'Cmd-H': () => { openFind(); replaceInput?.focus(); },
           'Ctrl-B': () => setSidebarView(activeSideView, true),
           'Cmd-B': () => setSidebarView(activeSideView, true),
+          'Ctrl-\\': () => toggleSplitEditor(),
+          'Alt-W': () => openPalette('workspaces'),
           'Ctrl-/': (editor) => editor.toggleComment({ indent: true }),
           'Cmd-/': (editor) => editor.toggleComment({ indent: true }),
           'Alt-Shift-F': () => formatDocument(),
@@ -3451,13 +4370,27 @@ builtins.input = __zcoer_input
       if (editorWrapEl) editorWrapEl.classList.add('has-cm');
       cm.on('change', () => {
         if (isSyncingCm) return;
+        userEditedLocally = true;
         codeEl.value = cm.getValue();
         updateEmptyOverlay();
         updateCursorPos();
         persistCurrentDraft();
+        if (splitActive && splitTargetKey) {
+          const curK = activeVfsPath ? `vfs:${activeVfsPath}` : `lang:${activeLang}`;
+          if (splitTargetKey === curK && splitCodeEl && splitCodeEl.value !== codeEl.value) {
+            splitCodeEl.value = codeEl.value;
+          }
+        }
       });
       cm.on('cursorActivity', updateCursorPos);
       new MutationObserver(() => syncCodeMirrorTheme()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
+    if (tabSizeToggleBtn) tabSizeToggleBtn.textContent = `Spaces: ${tabIndentSize}`;
+    if (wrapToggleBtn) wrapToggleBtn.textContent = wordWrapOn ? 'Wrap: On' : 'Wrap: Off';
+    if (statusCachePill && store) {
+      const cnt = store.getExecCount();
+      statusCachePill.textContent = cnt ? `Cache: ${cnt} saved` : 'Cache: Instant';
     }
 
     if (global.innerWidth <= 980 && shellEl) {
@@ -3473,5 +4406,26 @@ builtins.input = __zcoer_input
     renderExplorerTree();
     spawnSession();
     if (activeLang === 'web' && getEditorCode().trim()) runWebPreview();
+
+    if (store) {
+      store.syncWorkspaceFromRedis(activeWsId, (remote) => {
+        if (userEditedLocally) return;
+        wsName = remote.name || wsName;
+        drafts = remote.drafts || drafts;
+        vfs.dirs = remote.vfs.dirs || vfs.dirs;
+        vfs.files = remote.vfs.files || vfs.files;
+        vfs.bins = remote.vfs.bins || vfs.bins;
+        vfs.collapsed = remote.vfs.collapsed || vfs.collapsed;
+        vfs.hiddenBuiltins = remote.vfs.hiddenBuiltins || vfs.hiddenBuiltins;
+        if (Array.isArray(remote.openTabKeys)) openTabKeys = remote.openTabKeys;
+        loadActiveContent();
+        renderExplorerTree();
+        if (statusCachePill) statusCachePill.textContent = 'Redis + LS Synced';
+      }).then((syncInfo) => {
+        if (syncInfo && statusCachePill && syncInfo.source) {
+          statusCachePill.title = `Storage Sync: ${syncInfo.source} + LocalStorage`;
+        }
+      });
+    }
   });
 })(window);

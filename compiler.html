@@ -9,7 +9,7 @@
     content="Authentic browser VS Code IDE and live interactive terminal for ZCOER students — run C, C++, Python 3, Java 21, JavaScript, TypeScript, SQL, and Web labs zero-install." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -44,7 +44,13 @@
                 <div class="cmp-menu-drop" data-drop="file">
                   <button type="button" data-act="new-file"><span>New File...</span><kbd>+</kbd></button>
                   <button type="button" data-act="new-dir"><span>New Folder...</span></button>
+                  <button type="button" data-act="rename-active"><span>Rename Active File</span><kbd>F2</kbd></button>
+                  <hr />
+                  <button type="button" data-act="switch-ws"><span>Switch Workspace Instance...</span><kbd>Alt+W</kbd></button>
+                  <button type="button" data-act="new-ws-window"><span>New VS Code Window</span></button>
+                  <hr />
                   <button type="button" data-act="save"><span>Download File</span><kbd>Ctrl+S</kbd></button>
+                  <button type="button" data-act="ws-export"><span>Export Workspace (.json)</span></button>
                   <button type="button" data-act="clear-buf"><span>Clear Buffer</span></button>
                 </div>
               </div>
@@ -65,6 +71,7 @@
                   <button type="button" data-act="quick-open"><span>Quick Open File</span><kbd>Ctrl+P</kbd></button>
                   <hr />
                   <button type="button" data-act="toggle-explorer"><span>Toggle Explorer</span><kbd>Ctrl+B</kbd></button>
+                  <button type="button" data-act="toggle-split"><span>Split Editor Right</span><kbd>Ctrl+\</kbd></button>
                   <button type="button" data-act="toggle-terminal"><span>Toggle Terminal</span><kbd>Ctrl+`</kbd></button>
                   <button type="button" data-act="toggle-dock"><span>Switch Dock (Bottom / Side)</span></button>
                   <button type="button" data-act="toggle-wrap"><span>Word Wrap</span><kbd>Alt+Z</kbd></button>
@@ -82,7 +89,10 @@
               <div class="cmp-menu-item">
                 <button type="button" class="cmp-menu-trigger" data-menu="run">Run</button>
                 <div class="cmp-menu-drop" data-drop="run">
-                  <button type="button" data-act="run"><span>Run Active File</span><kbd>F5</kbd></button>
+                  <button type="button" data-act="run"><span>Run Active File (Cached)</span><kbd>F5</kbd></button>
+                  <button type="button" data-act="run-fresh"><span>Force Fresh Run (No Cache)</span><kbd>Ctrl+Shift+Enter</kbd></button>
+                  <button type="button" data-act="clear-cache"><span>Clear Compile Cache</span></button>
+                  <hr />
                   <button type="button" data-act="snippets"><span>Browse Starters &amp; Snippets</span></button>
                   <button type="button" data-act="open-stdin"><span>Edit Batch Input (stdin)</span></button>
                 </div>
@@ -156,22 +166,36 @@
             <div class="cmp-side-panel active" data-side-panel="explorer">
               <div class="cmp-explorer-head">
                 <span>EXPLORER</span>
-                <div style="display:flex; gap:4px;">
-                  <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="Create inline new file">+ File</button>
-                  <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="Create inline new folder">+ Dir</button>
+                <div style="display:flex; gap:3px; align-items:center;">
+                  <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="New File">+ File</button>
+                  <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="New Folder">+ Dir</button>
+                  <button id="cmpCollapseAllBtn" type="button" class="cmp-term-icon-btn" title="Collapse All Folders" aria-label="Collapse All Folders">&#8722;</button>
                 </div>
               </div>
-              <div class="cmp-explorer-root">
-                <span>PRACTICAL-WORKSPACE</span>
-                <span style="display:inline-flex; gap:4px;">
+              <div id="cmpExplorerRootHeader" class="cmp-explorer-root">
+                <button id="cmpWsSwitchBtn" type="button" class="cmp-ws-switch-btn" title="Switch, Create, Rename or Delete Workspace Instances">
+                  <span id="cmpWsNameLabel">PRACTICAL-WORKSPACE</span>
+                  <span style="opacity:0.7;">&#9662;</span>
+                </button>
+                <span style="display:inline-flex; gap:3px; flex-shrink:0;">
                   <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace JSON">Export</button>
                   <label class="cmp-term-icon-btn" title="Import workspace JSON" style="cursor:pointer;">Import<input id="cmpWsImportInput" type="file" accept="application/json" style="display:none;" /></label>
                 </span>
               </div>
               <div id="cmpInlineCreateRow" class="cmp-inline-create" style="display:none;">
+                <div id="cmpInlineCreateTargetLabel" class="cmp-inline-target" style="display:none;"></div>
                 <input id="cmpInlineCreateInput" type="text" class="cmp-find-input" placeholder="filename.py (Enter to save, Esc to cancel)" autocomplete="off" />
               </div>
               <div id="cmpExplorerTree" class="cmp-explorer-tree"></div>
+
+              <!-- Collapsible Symbol Outline Section -->
+              <div id="cmpOutlineSection" class="cmp-outline-section">
+                <button id="cmpOutlineToggleBtn" type="button" class="cmp-outline-head" aria-expanded="false">
+                  <span>&#9656; OUTLINE</span>
+                  <span id="cmpOutlineCount" class="cmp-outline-badge">0</span>
+                </button>
+                <div id="cmpOutlineList" class="cmp-outline-list" style="display:none;"></div>
+              </div>
             </div>
 
             <!-- Panel 2: Search Across All Workspace Files -->
@@ -230,6 +254,7 @@
                   <span class="cmp-pane-title" id="cmpFileNameBadge">main.c</span>
                 </div>
                 <div class="cmp-tab-actions">
+                  <button id="cmpSplitBtn" type="button" class="cmp-tab-actbtn" title="Split Editor Right (Ctrl+\)">Split</button>
                   <button id="cmpFindBtn" type="button" class="cmp-tab-actbtn" title="Find & Replace (Ctrl+F)">Find</button>
                   <button id="cmpFormatBtn" type="button" class="cmp-tab-actbtn" title="Format Document (Alt+Shift+F)">Format</button>
                   <button id="cmpTemplatesBtn" type="button" class="cmp-tab-actbtn" title="Load Starter Snippet">Snippets</button>
@@ -265,19 +290,30 @@
                 <button id="cmpGotoCloseBtn" type="button" class="cmp-term-icon-btn">Close</button>
               </div>
 
-              <div class="cmp-editor-wrap" id="cmpEditorWrap">
-                <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
-                <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type code here or press Ctrl+P to open files..." aria-label="Source code editor"></textarea>
+              <div id="cmpEditorsRow" class="cmp-editors-row">
+                <div class="cmp-editor-wrap" id="cmpEditorWrap">
+                  <div id="cmpGutter" class="cmp-gutter" aria-hidden="true">1</div>
+                  <textarea id="cmpCode" class="cmp-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type code here or press Ctrl+P to open files..." aria-label="Source code editor"></textarea>
 
-                <!-- Non-blocking subtle Empty Hint (click ANYWHERE in editor to type freely!) -->
-                <div id="cmpEmptyOverlay" class="cmp-empty-overlay">
-                  <div class="cmp-empty-inline">
-                    <span>Click anywhere to write code &middot; Terminal prompts live for <code>scanf</code>, <code>cin</code>, <code>input()</code></span>
-                    <span class="cmp-empty-links">
-                      <button type="button" id="cmpEmptyLoadBtn" class="cmp-empty-link">Load Starter Example</button>
-                      <button type="button" id="cmpEmptyPalBtn" class="cmp-empty-link">Quick Open (Ctrl+P)</button>
-                    </span>
+                  <!-- Non-blocking subtle Empty Hint (click ANYWHERE in editor to type freely!) -->
+                  <div id="cmpEmptyOverlay" class="cmp-empty-overlay">
+                    <div class="cmp-empty-inline">
+                      <span>Click anywhere to write code &middot; Terminal prompts live for <code>scanf</code>, <code>cin</code>, <code>input()</code></span>
+                      <span class="cmp-empty-links">
+                        <button type="button" id="cmpEmptyLoadBtn" class="cmp-empty-link">Load Starter Example</button>
+                        <button type="button" id="cmpEmptyPalBtn" class="cmp-empty-link">Quick Open (Ctrl+P)</button>
+                      </span>
+                    </div>
                   </div>
+                </div>
+
+                <!-- Optional Side-by-Side Split Editor Pane (Ctrl+\) -->
+                <div id="cmpSplitPane" class="cmp-split-pane" style="display:none;">
+                  <div class="cmp-split-head">
+                    <select id="cmpSplitFileSelect" class="cmp-vsc-mini-select" aria-label="Split pane file"></select>
+                    <button id="cmpSplitCloseBtn" type="button" class="cmp-tab-close" title="Close Split Editor" aria-label="Close Split Editor">&times;</button>
+                  </div>
+                  <textarea id="cmpSplitCode" class="cmp-split-textarea" spellcheck="false" autocomplete="off" placeholder="Select any file to compare or edit side-by-side..." aria-label="Secondary split editor"></textarea>
                 </div>
               </div>
 
@@ -367,12 +403,13 @@
         <!-- Authentic VS Code Status Bar -->
         <footer class="cmp-statusbar">
           <div class="cmp-status-left">
-            <span class="cmp-status-pill">ZCOER IDE</span>
+            <button type="button" id="cmpStatusWsBtn" class="cmp-status-btn cmp-status-pill" title="Switch or Manage Workspace Instances">ZCOER IDE</button>
             <button type="button" id="cmpStatusProbBtn" class="cmp-status-btn" title="Toggle Problems Panel">0 Problems</button>
             <span class="cmp-status-item" id="cmpTelEngine">Cloud GCC 13</span>
             <span class="cmp-status-item"><strong id="cmpTelStatus" style="font-weight:700;">Idle</strong></span>
             <span class="cmp-status-item">Time: <span id="cmpTelTime">-</span></span>
             <span class="cmp-status-item">Exit: <span id="cmpTelExit">-</span></span>
+            <button type="button" id="cmpStatusCachePill" class="cmp-status-btn" title="LocalStorage + Redis cache status (click to clear compile cache)">Cache: Instant</button>
           </div>
           <div class="cmp-status-right">
             <button type="button" id="cmpCursorPos" class="cmp-status-btn" title="Go to Line (Ctrl+G)">Ln 1, Col 1</button>
@@ -383,6 +420,16 @@
           </div>
         </footer>
       </div>
+    </div>
+
+    <!-- Explorer Right-Click Context Menu -->
+    <div id="cmpCtxMenu" class="cmp-ctx-menu" role="menu" aria-label="Explorer File and Folder Actions" style="display:none;"></div>
+
+    <!-- Undo Delete Floating Toast -->
+    <div id="cmpUndoToast" class="cmp-undo-toast" style="display:none;" role="status" aria-live="polite">
+      <span id="cmpUndoMsg">Deleted item</span>
+      <button type="button" id="cmpUndoBtn" class="cmp-undo-btn">Undo</button>
+      <button type="button" id="cmpUndoDismissBtn" class="cmp-tab-close" aria-label="Dismiss">&times;</button>
     </div>
 
     <!-- Shortcuts Modal -->
@@ -407,6 +454,8 @@
           <div class="cmp-shortcut-row"><span>Toggle / Leave Terminal</span><span><kbd class="cmp-kbd">Ctrl + `</kbd> / <kbd class="cmp-kbd">Ctrl + J</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Toggle Sidebar</span><kbd class="cmp-kbd">Ctrl + B</kbd></div>
           <div class="cmp-shortcut-row"><span>Toggle Comment / Format</span><span><kbd class="cmp-kbd">Ctrl+/</kbd> / <kbd class="cmp-kbd">Alt+Shift+F</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Rename File / Folder</span><kbd class="cmp-kbd">F2</kbd></div>
+          <div class="cmp-shortcut-row"><span>Split Editor / Workspaces</span><span><kbd class="cmp-kbd">Ctrl+\</kbd> / <kbd class="cmp-kbd">Alt+W</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Delete / Move Line</span><span><kbd class="cmp-kbd">Ctrl+Shift+K</kbd> / <kbd class="cmp-kbd">Alt+Up</kbd></span></div>
         </div>
       </div>
@@ -456,6 +505,7 @@
   <script src="assets/js/core/icons.js"></script>
   <script src="assets/js/core/auth.js"></script>
   <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/cache-store.js"></script>
   <script src="assets/js/core/cloud-sync.js"></script>
   <script src="assets/js/core/offline-pc.js"></script>
   <script src="assets/vendor/codemirror/codemirror.min.js"></script>
@@ -478,8 +528,6 @@
   <script src="assets/vendor/codemirror/indent-fold.min.js"></script>
   <script src="assets/vendor/codemirror/comment-fold.min.js"></script>
   <script src="assets/js/data/curriculum.js"></script>
-  <script src="assets/js/data/experiments.js"></script>
-  <script src="assets/js/data/vlab-catalog.js"></script>
   <script src="assets/js/data/snippets.js"></script>
   <script src="assets/js/core/shell.js"></script>
   <script src="assets/js/pages/compiler.js"></script>

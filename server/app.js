@@ -2,6 +2,7 @@
  * ZCOER Virtual Labs — Express Full-Stack Application
  * Combines static & cloned virtual-labs repos with Redis, Supabase, Firebase & /developer APIs.
  */
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
@@ -308,6 +309,136 @@ function createApp() {
       },
       timestamp: new Date().toISOString()
     });
+  });
+
+  // ---------- VS Code IDE Workspace Instance & Compile Cache APIs (Redis + SQLite) ----------
+  function cleanWsId(raw) {
+    return String(raw || 'default').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 48) || 'default';
+  }
+
+  app.get('/api/ide/workspace/:wsId', async (req, res) => {
+    const wsId = cleanWsId(req.params.wsId);
+    const cacheKey = `ide:ws:${wsId}`;
+    const saved = await cache.get(cacheKey);
+    if (saved) {
+      res.setHeader('X-Cache', 'HIT');
+      return res.json({ ok: true, wsId, cached: true, workspace: saved });
+    }
+    res.setHeader('X-Cache', 'MISS');
+    return res.json({ ok: true, wsId, cached: false, workspace: null });
+  });
+
+  app.put('/api/ide/workspace/:wsId', writeLimiter, async (req, res) => {
+    const wsId = cleanWsId(req.params.wsId);
+    const body = req.body;
+    if (!body || typeof body !== 'object') {
+      return res.status(400).json({ ok: false, error: 'Workspace JSON payload is required.' });
+    }
+    const snapshot = {
+      wsId,
+      name: String(body.name || wsId).slice(0, 64),
+      activeLang: String(body.activeLang || 'c'),
+      activeVfsPath: body.activeVfsPath ? String(body.activeVfsPath) : null,
+      openTabKeys: Array.isArray(body.openTabKeys) ? body.openTabKeys.slice(0, 40) : [],
+      drafts: body.drafts && typeof body.drafts === 'object' ? body.drafts : {},
+      vfs: body.vfs && typeof body.vfs === 'object' ? body.vfs : { dirs: { '~': true }, files: {}, bins: {} },
+      updatedAt: Number(body.updatedAt) || Date.now()
+    };
+    await cache.set(`ide:ws:${wsId}`, snapshot, 604800);
+    return res.json({ ok: true, wsId, updatedAt: snapshot.updatedAt, mode: cache.getStatus().mode });
+  });
+
+  app.delete('/api/ide/workspace/:wsId', writeLimiter, async (req, res) => {
+    const wsId = cleanWsId(req.params.wsId);
+    await cache.del(`ide:ws:${wsId}`);
+    return res.json({ ok: true, wsId, deleted: true });
+  });
+
+  const IDE_COMPILERS = {
+    c: { wb: 'gcc-13.2.0-c', extra: { 'compiler-option-raw': '-O2\n-lm' }, gb: 'cg142', gbArgs: '-O2 -lm' },
+    cpp: { wb: 'gcc-13.2.0', extra: { 'compiler-option-raw': '-O2\n-std=c++17' }, gb: 'g142', gbArgs: '-O2 -std=c++17' },
+    python: { wb: 'cpython-3.15.2', extra: {}, gb: 'python312', gbArgs: '' },
+    java: { wb: 'openjdk-jdk-21+35', extra: {}, gb: 'java2100', gbArgs: '', javaNorm: true },
+    typescript: { wb: 'typescript-5.6.2', extra: {}, gb: null, gbArgs: '' },
+    sql: { wb: 'sqlite-3.46.1', extra: {}, gb: null, gbArgs: '', sqlNorm: true }
+  };
+
+  app.post('/api/ide/execute', writeLimiter, async (req, res) => {
+    const { langId, code, stdin = '', force = false } = req.body || {};
+    const cfg = IDE_COMPILERS[String(langId || '').toLowerCase()];
+    if (!cfg || typeof code !== 'string' || !code.trim()) {
+      return res.status(400).json({ ok: false, error: 'Valid langId and non-empty code are required.' });
+    }
+    const cleanStdin = cfg.sqlNorm ? '' : String(stdin || '');
+    const execHash = crypto.createHash('sha256').update(`${langId}\0${code}\0${cleanStdin}`).digest('hex').slice(0, 32);
+    const cacheKey = `ide:exec:${execHash}`;
+
+    if (!force) {
+      const hit = await cache.get(cacheKey);
+      if (hit) {
+        res.setHeader('X-Cache', 'HIT');
+        return res.json({ ...hit, cached: true, cacheSource: cache.getStatus().mode, elapsedMs: 2 });
+      }
+    }
+
+    const src = cfg.javaNorm
+      ? code.replace(/\bpublic\s+(class|interface|record|enum)\s+([A-Za-z_$][\w$]*)/g, '$1 $2')
+      : (cfg.sqlNorm && !/^\.(headers|mode|separator)/im.test(code.trim()) ? `.headers on\n.mode column\n${code.trim()}` : code);
+
+    const t0 = Date.now();
+    try {
+      const wbRes = await fetch('https://wandbox.org/api/compile.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ compiler: cfg.wb, code: src, stdin: cleanStdin, ...cfg.extra }),
+        signal: AbortSignal.timeout(20000)
+      });
+      if (!wbRes.ok) throw new Error(`HTTP ${wbRes.status}`);
+      const d = await wbRes.json();
+      const stderr = [d.compiler_error, d.program_error].filter(Boolean).join('\n').trim();
+      const stdout = [d.compiler_output, d.program_output].filter(Boolean).join('');
+      const result = {
+        engine: `Cloud ${cfg.wb}`,
+        exitCode: Number(d.status ?? (stderr ? 1 : 0)),
+        elapsedMs: Date.now() - t0,
+        stdout,
+        stderr
+      };
+      await cache.set(cacheKey, result, 1800);
+      res.setHeader('X-Cache', 'MISS');
+      return res.json({ ...result, cached: false, cacheSource: cache.getStatus().mode });
+    } catch (err) {
+      if (!cfg.gb) return res.status(502).json({ ok: false, error: err.message });
+      try {
+        const gbRes = await fetch(`https://godbolt.org/api/compiler/${encodeURIComponent(cfg.gb)}/compile`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            source: src,
+            options: { userArguments: cfg.gbArgs, executeParameters: { args: '', stdin: cleanStdin }, compilerOptions: { executorRequest: true } },
+            allowStoreCodeDebug: true
+          }),
+          signal: AbortSignal.timeout(20000)
+        });
+        if (!gbRes.ok) throw new Error(`HTTP ${gbRes.status}`);
+        const d = await gbRes.json();
+        const buildErr = (d.buildResult && Array.isArray(d.buildResult.stderr)) ? d.buildResult.stderr.map((x) => x.text).join('\n') : '';
+        const runErr = Array.isArray(d.stderr) ? d.stderr.map((x) => x.text).join('\n') : '';
+        const stdout = Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '';
+        const result = {
+          engine: `Cloud CE-${cfg.gb}`,
+          exitCode: Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0),
+          elapsedMs: Date.now() - t0,
+          stdout,
+          stderr: [buildErr, runErr].filter(Boolean).join('\n').trim()
+        };
+        await cache.set(cacheKey, result, 1800);
+        res.setHeader('X-Cache', 'MISS');
+        return res.json({ ...result, cached: false, cacheSource: cache.getStatus().mode });
+      } catch (e2) {
+        return res.status(502).json({ ok: false, error: e2.message });
+      }
+    }
   });
 
   // ---------- PC Offline Preload & Local Backup APIs ----------
