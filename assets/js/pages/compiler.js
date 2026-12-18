@@ -558,13 +558,13 @@ builtins.input = __zcoer_input
           reject(new Error('sql.js loader unavailable'));
           return;
         }
-        global.initSqlJs({ locateFile: (file) => `assets/vendor/sqljs/${file}` })
+        global.initSqlJs({ locateFile: (file) => `/assets/vendor/sqljs/${file}` })
           .then((SQL) => { global._zcoerSqlJs = SQL; resolve(SQL); })
           .catch((e) => { sqlWasmPromise = null; reject(e); });
       };
       if (typeof global.initSqlJs === 'function') { initFactory(); return; }
       const s = document.createElement('script');
-      s.src = 'assets/vendor/sqljs/sql-wasm.js';
+      s.src = '/assets/vendor/sqljs/sql-wasm.js';
       s.async = true;
       s.onload = initFactory;
       s.onerror = () => { sqlWasmPromise = null; reject(new Error('sql-wasm.js failed to load')); };
@@ -573,9 +573,12 @@ builtins.input = __zcoer_input
     return sqlWasmPromise;
   }
 
-  async function runSqlWasm(sqlText) {
+  async function runSqlWasm(sqlText, maxWaitMs = 3500) {
     const t0 = performance.now();
-    const SQL = await ensureSqlWasm();
+    const SQL = await Promise.race([
+      ensureSqlWasm(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('SQLite WASM warming up')), maxWaitMs))
+    ]);
     const db = new SQL.Database();
     try {
       const cleanSql = String(sqlText || '').replace(/^\.[a-z]+[^\n]*$/gim, '').trim();
@@ -952,6 +955,22 @@ builtins.input = __zcoer_input
 
     if (langId === 'typescript') return runTypeScriptBrowser(code, stdin, localModules, userSignal);
 
+    const langMeta = LANGUAGES.find((l) => l.id === langId);
+    if (langMeta && langMeta.toolMode === 'json') {
+      const t0 = performance.now();
+      try {
+        const parsed = JSON.parse(code);
+        const pretty = JSON.stringify(parsed, null, 2);
+        const keys = parsed && typeof parsed === 'object' ? Object.keys(parsed).length : 0;
+        return { engine: 'JSON Validator · Offline', exitCode: 0, elapsedMs: Math.max(1, Math.round(performance.now() - t0)), stdout: `${pretty}\n\n[Valid JSON · ${pretty.length} bytes · ${keys} top-level key(s)]`, stderr: '' };
+      } catch (e) {
+        return { engine: 'JSON Validator · Offline', exitCode: 1, elapsedMs: Math.max(1, Math.round(performance.now() - t0)), stdout: '', stderr: `JSON Syntax Error: ${e.message}` };
+      }
+    }
+    if (langMeta && langMeta.toolMode === 'worker') {
+      return runJavaScriptWorker(code, stdin, localModules, `${langMeta.label} (Offline)`, userSignal);
+    }
+
     if (langId === 'python') {
       if (pyMode === 'wasm' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
         return runPyodide(code, stdin, false);
@@ -1005,7 +1024,7 @@ builtins.input = __zcoer_input
       );
     }
 
-    if (langId === 'sql') {
+    if (langId === 'sql' || (langMeta && langMeta.sqlMode)) {
       try {
         return await runSqlWasm(code);
       } catch {
@@ -2124,9 +2143,9 @@ builtins.input = __zcoer_input
       pyRuntimeBtn.classList.toggle('is-on', pyMode === 'wasm');
       if (activeLang === 'sql') { ensureSqlWasm().catch(() => {}); }
       if (activeLang === 'typescript') { preloadTsCompiler(); }
-      if (tabStdin) tabStdin.style.display = (activeLang === 'web' || activeLang === 'sql') ? 'none' : 'inline-block';
-      if (tabPreview) tabPreview.style.display = activeLang === 'web' ? 'inline-block' : 'none';
-      if (activeLang !== 'web' && currentTermView === 'preview') setTermView('terminal');
+      if (tabStdin) tabStdin.style.display = (activeLang === 'web' || activeLang === 'sql' || meta.previewMode || meta.sqlMode || meta.toolMode === 'json') ? 'none' : 'inline-block';
+      if (tabPreview) tabPreview.style.display = (activeLang === 'web' || meta.previewMode) ? 'inline-block' : 'none';
+      if (activeLang !== 'web' && !meta.previewMode && currentTermView === 'preview') setTermView('terminal');
       telEngine.textContent = meta.runtimeLabel;
       syncGutter();
     };
@@ -2440,6 +2459,10 @@ builtins.input = __zcoer_input
         const js = lookupAsset(srcPath);
         return js !== null ? `<script>/* ${srcPath} */\n${js.replace(/<\/script>/gi, '<\\/script>')}\n<\/script>` : m;
       });
+      // Rewrite root-relative local asset URLs (/assets/...) to absolute origin so sandboxed srcdoc iframes resolve them cleanly
+      if (global.location && global.location.origin && global.location.origin !== 'null') {
+        html = html.replace(/\b(src|href)=["'](\/assets\/[^"']+)["']/gi, (_, attr, p) => `${attr}="${global.location.origin}${p}"`);
+      }
       return html;
     };
 
@@ -2667,7 +2690,8 @@ builtins.input = __zcoer_input
     stopBtn?.addEventListener('click', stopActiveExecution);
 
     global.addEventListener('message', (ev) => {
-      if (!ev.data || ev.data.source !== 'zcoer-web-cmp' || activeLang !== 'web') return;
+      const mMeta = getLangMeta(activeLang);
+      if (!ev.data || ev.data.source !== 'zcoer-web-cmp' || (activeLang !== 'web' && !mMeta.previewMode)) return;
       appendPreviewConsoleLine(ev.data.text, ev.data.lvl || 'log');
       appendTerm(`[preview] ${ev.data.text}`, ev.data.lvl === 'error' ? 'cmp-terminal-err' : '');
     });
@@ -2685,7 +2709,7 @@ builtins.input = __zcoer_input
         return;
       }
 
-      if (activeLang === 'web') {
+      if (activeLang === 'web' || getLangMeta(activeLang).previewMode) {
         runWebPreview();
         return;
       }
@@ -4993,7 +5017,54 @@ builtins.input = __zcoer_input
 
     // Authentic VS Code Top Menu Bar Dropdowns
     const allLangsBtn = document.getElementById('cmpAllLangsBtn');
+    const shareBtn = document.getElementById('cmpShareBtn');
     const langModal = document.getElementById('cmpLangModal');
+
+    shareBtn?.addEventListener('click', () => {
+      try {
+        persistCurrentDraft();
+        const payload = JSON.stringify({ lang: activeLang, file: getActiveFileName(), code: getEditorCode() });
+        const bytes = new TextEncoder().encode(payload);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        const shareUrl = `${global.location.origin}/ide#code=${b64}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => showToast('Shareable link copied to clipboard!')).catch(() => showToast('Link generated in address bar'));
+        }
+        global.history.replaceState({}, '', `#code=${b64}`);
+        showToast('Shareable code link ready!');
+      } catch {
+        showToast('Could not encode share link (code too large)');
+      }
+    });
+
+    const tryRestoreSharedHash = () => {
+      const h = String(global.location.hash || '');
+      if (!h.startsWith('#code=')) return false;
+      try {
+        const b64 = h.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const data = JSON.parse(new TextDecoder().decode(bytes));
+        if (!data || typeof data.code !== 'string') return false;
+        const meta = getLangMeta(data.lang || 'c');
+        if (meta.core !== false) {
+          activeVfsPath = null;
+          activeLang = meta.id;
+          drafts[meta.id] = { code: data.code, stdin: '' };
+        } else {
+          const vp = `~/${String(data.file || meta.file).replace(/^~\/|^\/+/, '')}`;
+          activeVfsPath = vp;
+          activeLang = meta.id;
+          vfs.files[vp] = data.code;
+        }
+        persistWorkspace();
+        return true;
+      } catch { return false; }
+    };
+    const restoredFromShare = tryRestoreSharedHash();
     const langCloseBtn = document.getElementById('cmpLangCloseBtn');
     const langSearchInput = document.getElementById('cmpLangSearch');
     const langCatsEl = document.getElementById('cmpLangCats');
@@ -5048,6 +5119,7 @@ builtins.input = __zcoer_input
             setEditorCode(meta.starter);
             persistCurrentDraft();
           }
+          if (meta.previewMode || meta.id === 'web') runWebPreview();
           showToast(`Loaded ${meta.label}`);
           focusEditor();
         });
@@ -5572,6 +5644,12 @@ builtins.input = __zcoer_input
     updateEmptyOverlay();
     renderExplorerTree();
     spawnSession();
+    if (restoredFromShare) {
+      loadActiveContent();
+      renderExplorerTree();
+      if (activeLang === 'web' || getLangMeta(activeLang).previewMode) runWebPreview();
+      showToast(`Loaded shared ${getLangMeta(activeLang).label} snippet`);
+    }
     if (activeLang === 'web' && getEditorCode().trim()) runWebPreview();
 
     if (store) {

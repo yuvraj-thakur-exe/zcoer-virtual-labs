@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
-  <title>ZCOER CodeSpace IDE — 43-Language Compiler &amp; OpenVSCode Bridge</title>
+  <title>ZCOER CodeSpace IDE — 57 Languages, UI Frameworks &amp; Dev Tools</title>
   <meta name="description"
-    content="Free zero-install ZCOER CodeSpace IDE &amp; Virtual Compiler — run C, C++, Python 3, Java, JS, TypeScript, SQLite WASM, Go, Rust, PHP, Kotlin, R, Assembly &amp; 43 languages." />
+    content="Free zero-install ZCOER CodeSpace IDE — run C, C++, Python, Java, JS, TypeScript, SQLite WASM, Go, Rust, PHP, Kotlin, R, Assembly, React, Vue, Tailwind, Plotly &amp; 57 environments." />
   <meta name="keywords" content="Zeal Virtual Labs Compiler, ZCOER Online Compiler, Free C C++ Compiler Online, Browser Python IDE, Java SQL VS Code Web, Student Coding Lab Zero Install" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://zcoer-virtual-labs.web.app/compiler.html" />
@@ -84,7 +84,7 @@
                   <hr />
                   <button type="button" data-act="switch-ws"><span>Switch Workspace Instance...</span><kbd>Alt+W</kbd></button>
                   <button type="button" data-act="new-ws-window"><span>New VS Code Window</span></button>
-                  <button type="button" data-act="all-langs"><span>Browse All Languages (43)...</span><kbd>Ctrl+Shift+L</kbd></button>
+                  <button type="button" data-act="all-langs"><span>Browse All Languages &amp; Kits (57)...</span><kbd>Ctrl+Shift+L</kbd></button>
                   <button type="button" data-act="remote-ide"><span>Connect OpenVSCode / code-server...</span></button>
                   <hr />
                   <button type="button" data-act="save"><span>Download File</span><kbd>Ctrl+S</kbd></button>
@@ -114,7 +114,7 @@
                   <button type="button" data-act="toggle-dock"><span>Switch Dock (Bottom / Side)</span></button>
                   <button type="button" data-act="toggle-wrap"><span>Word Wrap</span><kbd>Alt+Z</kbd></button>
                   <hr />
-                  <button type="button" data-act="all-langs"><span>All Languages (43)...</span><kbd>Ctrl+Shift+L</kbd></button>
+                  <button type="button" data-act="all-langs"><span>All Languages &amp; Kits (57)...</span><kbd>Ctrl+Shift+L</kbd></button>
                   <button type="button" data-act="remote-ide"><span>OpenVSCode / code-server Bridge</span></button>
                 </div>
               </div>
@@ -171,7 +171,8 @@
             <span id="cmpToast" class="badge badge-success" style="display:none; font-size:11px; padding:2px 8px;">Saved</span>
             <a id="cmpBackExpLink" href="labs.html" class="cmp-vsc-tbtn" style="display:none;">Workbench</a>
             <button id="cmpPyRuntimeBtn" type="button" class="cmp-vsc-tbtn" style="display:none;" title="Switch between Fast Cloud Python and Browser WASM (Pyodide)">Py: Fast Cloud</button>
-            <button id="cmpAllLangsBtn" type="button" class="cmp-vsc-tbtn" title="Open 43-Language Picker &amp; OpenVSCode Server Bridge (Ctrl+Shift+L)">43 Langs</button>
+            <button id="cmpAllLangsBtn" type="button" class="cmp-vsc-tbtn" title="Open 57-Environment Picker (Languages, React/Vue/Tailwind, SQLite, Dev Tools)">57 Langs</button>
+            <button id="cmpShareBtn" type="button" class="cmp-vsc-tbtn" title="Copy Shareable Code Link (#code=...)">Share</button>
             <button id="cmpLayoutBtn" type="button" class="cmp-vsc-tbtn" title="Toggle Bottom Panel / Side Split">Dock: Bottom</button>
             <button id="cmpStopBtn" type="button" class="cmp-vsc-stopbtn" style="display:none;" title="Stop Running Program (Shift+F5)" aria-label="Stop Running Program">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
@@ -525,18 +526,18 @@
           <div class="cmp-shortcut-row"><span>Split Editor / Workspaces</span><span><kbd class="cmp-kbd">Ctrl+\</kbd> / <kbd class="cmp-kbd">Alt+W</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Move / Duplicate Line</span><span><kbd class="cmp-kbd">Alt+Up/Down</kbd> / <kbd class="cmp-kbd">Shift+Alt+Down</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Delete / Select Word / Line</span><span><kbd class="cmp-kbd">Ctrl+Shift+K</kbd> / <kbd class="cmp-kbd">Ctrl+D</kbd> / <kbd class="cmp-kbd">Ctrl+L</kbd></span></div>
-          <div class="cmp-shortcut-row"><span>All 43 Languages Picker</span><kbd class="cmp-kbd">Ctrl+Shift+L</kbd></div>
+          <div class="cmp-shortcut-row"><span>All 57 Languages &amp; Kits Picker</span><kbd class="cmp-kbd">Ctrl+Shift+L</kbd></div>
         </div>
       </div>
     </div>
 
-    <!-- Universal 43-Language Picker Modal (Judge0 CE + Local WASM/Workers) -->
+    <!-- Universal 57-Environment Picker Modal (Languages, Web Frameworks, SQLite WASM & Dev Tools) -->
     <div id="cmpLangModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpLangModalTitle">
       <div class="cmp-shortcuts-dialog cmp-lang-dialog">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
           <div>
-            <h2 id="cmpLangModalTitle" style="font-size:17px; font-weight:700;">All Languages — ZCOER CodeSpace (43 Runtimes)</h2>
-            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Instant browser WASM/Workers + Godbolt &amp; Judge0 CE sandboxed compilers.</p>
+            <h2 id="cmpLangModalTitle" style="font-size:17px; font-weight:700;">All Languages &amp; Kits — ZCOER CodeSpace (57 Environments)</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Browser WASM/Workers + React/Vue/Tailwind/Plotly live previews + Godbolt &amp; Judge0 CE sandboxes.</p>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
             <button id="cmpOpenRemoteFromLangBtn" type="button" class="btn btn-secondary btn-sm">OpenVSCode Bridge</button>
