@@ -49,7 +49,7 @@
             <div class="nav-mega" role="menu" aria-label="ZCOER Engineering Departments">
               <div class="nav-mega-head">
                 <span>ZCOER Academic Departments</span>
-                <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All 10 Disciplines &rarr;</a>
+                <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All 2,469 Labs &rarr;</a>
               </div>
               <div class="nav-mega-grid">
                 ${depts.map((d) => `
@@ -203,11 +203,12 @@
             <h4 class="footer-head">Portal Navigation</h4>
             <ul class="footer-links">
               <li><a href="index.html">Portal Home</a></li>
-              <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
-              <li><a href="labs.html?source=native">${simCount} Interactive Simulators</a></li>
+              <li><a href="labs.html">All 2,469 Virtual Labs</a></li>
+              <li><a href="labs.html?source=native">Interactive Labs (${simCount})</a></li>
+              <li><a href="labs.html?source=local-repo">Institute Simulators (17)</a></li>
               <li><a href="compiler.html">Web Code IDE (57 Environments)</a></li>
               <li><a href="zeal.html?tab=formulas">Engineering Formulas &amp; Reference</a></li>
-              <li><a href="aim.html">Experiment Workbench</a></li>
+              <li><a href="aim.html">Lab Workbench</a></li>
             </ul>
           </div>
           <div>
@@ -234,7 +235,7 @@
         </div>
         <div class="footer-bottom">
           <span>&copy; 2026 Zeal College of Engineering &amp; Research (ZCOER), Pune &mdash; Open Engineering Laboratories</span>
-          <span>${stats.experimentCount.toLocaleString()} Experiments &middot; Aligned with MoE Virtual Labs Phase-3</span>
+          <span>2,469 Virtual Labs &middot; Aligned with MoE Virtual Labs Phase-3</span>
         </div>
       </div>
     `;

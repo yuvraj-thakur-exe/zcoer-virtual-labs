@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
-  <title>271 Virtual Labs &amp; 2,436 Experiments — Zeal Virtual Labs (ZCOER)</title>
-  <meta name="description" content="Explore 271 organized National Virtual Labs and 2,436 experiments grouped by ZCOER engineering branch, discipline, and subject category." />
-  <meta name="keywords" content="Zeal Virtual Labs Directory, ZCOER Virtual Labs, 271 Virtual Labs, 2436 Engineering Experiments, Computer Engineering Lab, ECE Virtual Lab, Electrical Mechanical Virtual Labs" />
+  <title>All 2,469 Virtual Labs — Zeal Virtual Labs (ZCOER)</title>
+  <meta name="description" content="Explore all 2,469 organized ZCOER Virtual Labs across 12 engineering branches and 43 categories — including interactive simulators, institute labs, and consortium suites." />
+  <meta name="keywords" content="Zeal Virtual Labs Directory, ZCOER Virtual Labs, 2469 Virtual Labs, Computer Engineering Lab, ECE Virtual Lab, Electrical Mechanical Civil Virtual Labs" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://zcoer-virtual-labs.web.app/labs.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ZCOER Virtual Labs" />
-  <meta property="og:title" content="All 271 Virtual Labs &amp; 2,436 Experiments — ZCOER Directory" />
-  <meta property="og:description" content="Browse 10 engineering &amp; science disciplines, 16 interactive browser simulators, and 17 institute lab simulators directly online." />
+  <meta property="og:title" content="All 2,469 Virtual Labs — ZCOER Directory" />
+  <meta property="og:description" content="Unified directory of 2,469 engineering and science labs organized by ZCOER branch and subject category." />
   <meta property="og:url" content="https://zcoer-virtual-labs.web.app/labs.html" />
   <meta property="og:image" content="https://zcoer-virtual-labs.web.app/assets/images/icon-512.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,15 +22,15 @@
     "@graph": [
       {
         "@type": "CollectionPage",
-        "name": "ZCOER 271 Labs & 2,436 Experiments Directory",
+        "name": "ZCOER Unified Virtual Labs Directory",
         "url": "https://zcoer-virtual-labs.web.app/labs.html",
-        "description": "Searchable directory of 271 engineering and science virtual labs and 2,436 real experiments organized by branch and category."
+        "description": "Searchable unified directory of 2,469 engineering and science virtual labs organized by branch and subject category."
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zcoer-virtual-labs.web.app/" },
-          { "@type": "ListItem", "position": 2, "name": "All Labs Directory", "item": "https://zcoer-virtual-labs.web.app/labs.html" }
+          { "@type": "ListItem", "position": 2, "name": "All Labs", "item": "https://zcoer-virtual-labs.web.app/labs.html" }
         ]
       }
     ]
@@ -53,18 +53,15 @@
       <div class="section-header" style="margin-bottom:20px;">
         <div>
           <nav id="labsBreadcrumb" class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">All Labs Directory</span>
+            <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">All Labs</span>
           </nav>
-          <div class="section-eyebrow">Complete National Virtual Labs &amp; ZCOER Catalog</div>
-          <h1 id="labsHeading" class="section-title">271 Labs &amp; 2,436 Experiments</h1>
-          <p id="labsDesc" class="section-desc">Explore 10 engineering &amp; science disciplines organized by ZCOER branch and subject category, with full Aim, Theory &amp; Procedure data.</p>
+          <div class="section-eyebrow">Unified ZCOER &amp; National Virtual Labs Directory</div>
+          <h1 id="labsHeading" class="section-title">All 2,469 Virtual Labs</h1>
+          <p id="labsDesc" class="section-desc">All interactive labs, institute simulators, and consortium labs combined in one section — organized by branch and subject category.</p>
         </div>
-        <div class="filter-pills" role="tablist" aria-label="Source Switcher">
-          <button type="button" class="filter-pill active" data-src="vlab">All 271 Labs (2,436)</button>
-          <button type="button" class="filter-pill" data-src="native">Interactive Benches (16)</button>
-          <button type="button" class="filter-pill" data-src="local-repo">Institute Simulators (17)</button>
-          <button type="button" class="filter-pill" data-src="bookmarks">Bookmarked</button>
-          <button type="button" class="filter-pill" data-src="github-live">Live GitHub Search</button>
+        <div class="filter-pills" role="tablist" aria-label="Labs View">
+          <button type="button" class="filter-pill active" data-tab="all">All Labs (2,469)</button>
+          <button type="button" class="filter-pill" data-tab="bookmarks">Bookmarked (0)</button>
         </div>
       </div>
 
@@ -74,7 +71,7 @@
             <span class="input-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </span>
-            <input id="labsSearchInput" class="input input-pad" type="text" placeholder="Search 2,436 experiments, 271 labs, branch, or category..." aria-label="Search 2,436 experiments, 271 labs, branch, or category" />
+            <input id="labsSearchInput" class="input input-pad" type="text" placeholder="Search all 2,469 labs by name, branch, category, or institute..." aria-label="Search all labs" />
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <select id="branchFilterSelect" class="select" style="width:auto; min-width:155px;" aria-label="Filter by ZCOER Branch">
@@ -95,8 +92,15 @@
             <select id="catFilterSelect" class="select" style="width:auto; min-width:190px; max-width:260px;" aria-label="Filter by Subject Category">
               <option value="all">All Categories</option>
             </select>
+            <select id="typeFilterSelect" class="select" style="width:auto; min-width:165px;" aria-label="Filter by Lab Type">
+              <option value="all">All Lab Types</option>
+              <option value="interactive">Interactive Labs (16)</option>
+              <option value="institute">Institute Simulators (17)</option>
+              <option value="consortium">Consortium Labs (2,436)</option>
+            </select>
             <select id="instFilterSelect" class="select" style="width:auto; min-width:155px;" aria-label="Filter by Coordinating Institute">
-              <option value="all">All Institutes (11)</option>
+              <option value="all">All Institutes (12)</option>
+              <option value="ZCOER Pune">ZCOER Pune</option>
               <option value="IIT Bombay">IIT Bombay</option>
               <option value="IIIT Hyderabad">IIIT Hyderabad</option>
               <option value="IIT Delhi">IIT Delhi</option>
@@ -109,29 +113,13 @@
               <option value="Dayalbagh">DEI Agra</option>
               <option value="Amrita">Amrita Vishwa</option>
             </select>
-            <div class="filter-pills" id="yearFilterWrap" style="display:none;" aria-label="Filter by Year">
-              <button type="button" class="filter-pill active" data-year="all">All Years</button>
-              <button type="button" class="filter-pill" data-year="SE">SE (Sem III–IV)</button>
-              <button type="button" class="filter-pill" data-year="TE">TE (Sem V–VI)</button>
-            </div>
-            <div class="filter-pills" id="statusFilterWrap" style="display:none;" aria-label="Progress filter">
-              <button type="button" class="filter-pill active" data-status="all">All Status</button>
-              <button type="button" class="filter-pill" data-status="completed">Completed</button>
-              <button type="button" class="filter-pill" data-status="pending">Remaining</button>
-            </div>
             <span id="labsCountBadge" class="badge badge-primary">Loading...</span>
             <a href="compiler.html" class="btn btn-secondary btn-sm" title="Open 57-Environment Web Compiler IDE">Open Web IDE</a>
-            <div class="filter-pills" id="layoutSwitchWrap" style="display:none;">
-              <button type="button" class="filter-pill active" data-layout="cards">Cards View</button>
-              <button type="button" class="filter-pill" data-layout="table">Table View</button>
+            <div class="filter-pills" id="layoutSwitchWrap">
+              <button type="button" class="filter-pill active" data-layout="cards">Grouped by Category</button>
+              <button type="button" class="filter-pill" data-layout="table">All Labs Table</button>
             </div>
           </div>
-        </div>
-
-        <div id="liveGithubRow" style="display:none; gap:10px; align-items:center; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
-          <input id="liveGithubInput" class="input" style="max-width:360px;" type="text" value="ph3-exp" placeholder="Query github.com/virtual-labs..." aria-label="GitHub repository query" />
-          <button id="liveGithubBtn" type="button" class="btn btn-primary btn-sm">Query GitHub API</button>
-          <span style="font-size:12px; color:var(--muted);">Searches public repositories under org:virtual-labs</span>
         </div>
 
         <div id="deptPills" class="filter-pills"></div>
@@ -151,6 +139,7 @@
   <script src="assets/js/data/experiments.js"></script>
   <script src="assets/js/data/vlab-catalog.js"></script>
   <script src="assets/js/data/vlab-lab-details.js"></script>
+  <script src="assets/js/data/unified-labs.js"></script>
   <script src="assets/js/core/motion.js"></script>
   <script src="assets/js/core/shell.js"></script>
   <script src="assets/js/pages/labs.js"></script>
