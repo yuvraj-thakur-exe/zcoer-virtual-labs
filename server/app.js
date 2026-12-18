@@ -355,13 +355,17 @@ function createApp() {
   });
 
   const IDE_COMPILERS = {
-    c: { wb: 'gcc-13.2.0-c', extra: { 'compiler-option-raw': '-O2\n-lm' }, gb: 'cg142', gbArgs: '-O2 -lm' },
-    cpp: { wb: 'gcc-13.2.0', extra: { 'compiler-option-raw': '-O2\n-std=c++17' }, gb: 'g142', gbArgs: '-O2 -std=c++17' },
-    python: { wb: 'cpython-3.15.2', extra: {}, gb: 'python312', gbArgs: '' },
-    java: { preferGb: true, wb: 'openjdk-jdk-22+36', extra: {}, gb: 'java2100', gbArgs: '', javaNorm: true },
-    typescript: { wb: 'typescript-5.6.2', extra: {}, gb: null, gbArgs: '' },
-    sql: { wb: 'sqlite-3.46.1', extra: {}, gb: null, gbArgs: '', sqlNorm: true }
+    c: { primary: 'gb', gb: 'cg142', gbArgs: '-O0 -lm', j0: 103, j0Opts: '-O0 -lm', label: 'GCC 14' },
+    cpp: { primary: 'gb', gb: 'g142', gbArgs: '-O0 -std=c++17', j0: 105, j0Opts: '-O0 -std=c++17', label: 'G++ 14' },
+    python: { primary: 'gb', gb: 'python312', gbArgs: '', j0: 109, j0Opts: '', label: 'Python 3' },
+    java: { primary: 'j0', gb: 'java2100', gbArgs: '', j0: 91, j0Opts: '', javaNormGb: true, label: 'Java' },
+    typescript: { primary: 'j0', gb: null, gbArgs: '', j0: 101, j0Opts: '', label: 'TypeScript 5.6' },
+    sql: { primary: 'j0', gb: null, gbArgs: '', j0: 82, j0Opts: '', sqlNorm: true, label: 'SQLite 3' }
   };
+
+  function isInfraCrashText(text) {
+    return /OCI runtime error|crun:\s*clone:|Resource temporarily unavailable/i.test(String(text || ''));
+  }
 
   app.post('/api/ide/execute', writeLimiter, async (req, res) => {
     const { langId, code, stdin = '', force = false } = req.body || {};
@@ -377,74 +381,124 @@ function createApp() {
       const hit = await cache.get(cacheKey);
       if (hit) {
         res.setHeader('X-Cache', 'HIT');
-        return res.json({ ...hit, cached: true, cacheSource: cache.getStatus().mode, elapsedMs: 2 });
+        return res.json({ ...hit, cached: true, cacheSource: cache.getStatus().mode, elapsedMs: 1 });
       }
     }
 
-    const src = cfg.javaNorm
-      ? code.replace(/\bpublic\s+(class|interface|record|enum)\s+([A-Za-z_$][\w$]*)/g, '$1 $2')
-      : (cfg.sqlNorm && !/^\.(headers|mode|separator)/im.test(code.trim()) ? `.headers on\n.mode column\n${code.trim()}` : code);
-
     const t0 = Date.now();
-    const callWb = async () => {
-      const wbRes = await fetch('https://wandbox.org/api/compile.json', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ compiler: cfg.wb, code: src, stdin: cleanStdin, ...cfg.extra }),
-        signal: AbortSignal.timeout(cfg.preferGb ? 12000 : 18000)
-      });
-      if (!wbRes.ok) throw new Error(`HTTP ${wbRes.status}`);
-      const d = await wbRes.json();
-      const stderr = [d.compiler_error, d.program_error].filter(Boolean).join('\n').trim();
-      const stdout = [d.compiler_output, d.program_output].filter(Boolean).join('');
-      return {
-        engine: `Cloud ${cfg.wb}`,
-        exitCode: Number(d.status ?? (stderr ? 1 : 0)),
-        elapsedMs: Date.now() - t0,
-        stdout,
-        stderr
-      };
-    };
-    const callGb = async () => {
-      if (!cfg.gb) throw new Error('No fallback compiler');
+    const callGb = async (sig) => {
+      if (!cfg.gb) throw new Error('No Godbolt compiler for this language');
+      const gbSrc = cfg.javaNormGb
+        ? code.replace(/\bpublic\s+(class|interface|record|enum)\s+([A-Za-z_$][\w$]*)/g, '$1 $2')
+        : code;
       const gbRes = await fetch(`https://godbolt.org/api/compiler/${encodeURIComponent(cfg.gb)}/compile`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          source: src,
+          source: gbSrc,
           options: { userArguments: cfg.gbArgs, executeParameters: { args: '', stdin: cleanStdin }, compilerOptions: { executorRequest: true } },
           allowStoreCodeDebug: true
         }),
-        signal: AbortSignal.timeout(15000)
+        signal: sig
       });
-      if (!gbRes.ok) throw new Error(`HTTP ${gbRes.status}`);
+      if (!gbRes.ok) throw new Error(`Godbolt HTTP ${gbRes.status}`);
       const d = await gbRes.json();
       const buildErr = (d.buildResult && Array.isArray(d.buildResult.stderr)) ? d.buildResult.stderr.map((x) => x.text).join('\n') : '';
       const runErr = Array.isArray(d.stderr) ? d.stderr.map((x) => x.text).join('\n') : '';
       const stdout = Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '';
+      const stderr = [buildErr, runErr].filter(Boolean).join('\n').trim();
+      if (isInfraCrashText(stderr)) throw new Error('Godbolt sandbox busy');
       return {
         engine: `Cloud CE-${cfg.gb}`,
         exitCode: Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0),
         elapsedMs: Date.now() - t0,
         stdout,
-        stderr: [buildErr, runErr].filter(Boolean).join('\n').trim()
+        stderr
       };
     };
 
+    const callJ0 = async (sig) => {
+      if (!cfg.j0) throw new Error('No Judge0 compiler for this language');
+      const payload = { language_id: cfg.j0, source_code: code, stdin: cleanStdin };
+      if (cfg.j0Opts) payload.compiler_options = cfg.j0Opts;
+      const j0Res = await fetch('https://ce.judge0.com/submissions?base64_encoded=false&wait=true', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: sig
+      });
+      if (!j0Res.ok) throw new Error(`Judge0 HTTP ${j0Res.status}`);
+      const d = await j0Res.json();
+      const stderr = [d.compile_output, d.stderr, d.message].filter(Boolean).join('\n').trim();
+      if (isInfraCrashText(stderr) || (d.status && d.status.id === 13)) throw new Error(d.status?.description || 'Judge0 internal error');
+      const ok = d.status && d.status.id === 3;
+      return {
+        engine: `Cloud Judge0-${cfg.label}`,
+        exitCode: ok ? 0 : (Number(d.exit_code) || 1),
+        elapsedMs: Date.now() - t0,
+        stdout: d.stdout || '',
+        stderr
+      };
+    };
+
+    const runHedged = async () => {
+      const c1 = new AbortController();
+      const c2 = new AbortController();
+      const t1 = setTimeout(() => c1.abort(), 11000);
+      const t2 = setTimeout(() => c2.abort(), 11000);
+      const firstFn = cfg.primary === 'j0' ? callJ0 : callGb;
+      const backupFn = cfg.primary === 'j0' ? callGb : callJ0;
+      const hasBackup = cfg.primary === 'j0' ? Boolean(cfg.gb) : Boolean(cfg.j0);
+
+      if (!hasBackup) {
+        try { return await firstFn(c1.signal); }
+        finally { clearTimeout(t1); clearTimeout(t2); }
+      }
+
+      let hedgeTimer = null;
+      try {
+        return await new Promise((resolve, reject) => {
+          let settled = false;
+          let failures = 0;
+          let lastErr = null;
+          let backupStarted = false;
+          const finish = (val) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(hedgeTimer); clearTimeout(t1); clearTimeout(t2);
+            c1.abort(); c2.abort();
+            resolve(val);
+          };
+          const fail = (err) => {
+            lastErr = err;
+            failures++;
+            if (!backupStarted) { startBackup(); return; }
+            if (failures >= 2 && !settled) {
+              settled = true;
+              clearTimeout(hedgeTimer); clearTimeout(t1); clearTimeout(t2);
+              reject(lastErr || new Error('All cloud compilers failed'));
+            }
+          };
+          const startBackup = () => {
+            if (backupStarted || settled) return;
+            backupStarted = true;
+            backupFn(c2.signal).then(finish, fail);
+          };
+          firstFn(c1.signal).then(finish, fail);
+          hedgeTimer = setTimeout(startBackup, cfg.primary === 'j0' ? 2000 : 1800);
+        });
+      } finally {
+        clearTimeout(hedgeTimer); clearTimeout(t1); clearTimeout(t2);
+      }
+    };
+
     try {
-      const result = cfg.preferGb ? await callGb() : await callWb();
+      const result = await runHedged();
       await cache.set(cacheKey, result, 1800);
       res.setHeader('X-Cache', 'MISS');
       return res.json({ ...result, cached: false, cacheSource: cache.getStatus().mode });
     } catch (err) {
-      try {
-        const fallback = cfg.preferGb ? await callWb() : await callGb();
-        await cache.set(cacheKey, fallback, 1800);
-        res.setHeader('X-Cache', 'MISS');
-        return res.json({ ...fallback, cached: false, cacheSource: cache.getStatus().mode });
-      } catch (e2) {
-        return res.status(502).json({ ok: false, error: e2.message || err.message });
-      }
+      return res.status(502).json({ ok: false, error: err.message || 'Compiler execution failed' });
     }
   });
 

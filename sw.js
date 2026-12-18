@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v60';
+const CACHE_NAME = 'zcoer-vlabs-pc-v61';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -80,6 +80,8 @@ const CORE_PRECACHE = [
   '/assets/vendor/codemirror/brace-fold.min.js',
   '/assets/vendor/codemirror/indent-fold.min.js',
   '/assets/vendor/codemirror/comment-fold.min.js',
+  '/assets/vendor/sqljs/sql-wasm.js',
+  '/assets/vendor/sqljs/sql-wasm.wasm',
   '/assets/js/core/theme.js',
   '/assets/js/core/icons.js',
   '/assets/js/core/motion.js',

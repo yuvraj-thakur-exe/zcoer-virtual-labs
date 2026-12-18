@@ -41,6 +41,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://godbolt.org" crossorigin />
+  <link rel="preconnect" href="https://ce.judge0.com" crossorigin />
+  <link rel="dns-prefetch" href="https://godbolt.org" />
+  <link rel="dns-prefetch" href="https://ce.judge0.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="icon" type="image/png" href="assets/images/zes-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
@@ -161,8 +165,12 @@
           <div class="cmp-vsc-toolbar">
             <span id="cmpToast" class="badge badge-success" style="display:none; font-size:11px; padding:2px 8px;">Saved</span>
             <a id="cmpBackExpLink" href="labs.html" class="cmp-vsc-tbtn" style="display:none;">Workbench</a>
-            <button id="cmpPyRuntimeBtn" type="button" class="cmp-vsc-tbtn" style="display:none;" title="Switch between Instant Sandbox and Browser WASM Python">Py: Sandbox</button>
+            <button id="cmpPyRuntimeBtn" type="button" class="cmp-vsc-tbtn" style="display:none;" title="Switch between Fast Cloud Python and Browser WASM (Pyodide)">Py: Fast Cloud</button>
             <button id="cmpLayoutBtn" type="button" class="cmp-vsc-tbtn" title="Toggle Bottom Panel / Side Split">Dock: Bottom</button>
+            <button id="cmpStopBtn" type="button" class="cmp-vsc-stopbtn" style="display:none;" title="Stop Running Program (Shift+F5)" aria-label="Stop Running Program">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+              <span>Stop</span>
+            </button>
             <button id="cmpRunBtn" type="button" class="cmp-vsc-runbtn" title="Run Code in Terminal (Ctrl+Enter / F5)">Run Code</button>
           </div>
         </div>
@@ -299,7 +307,7 @@
               <!-- VS Code Breadcrumb Bar -->
               <div class="cmp-editor-breadcrumb">
                 <span id="cmpEditorCrumb">practical-workspace &rsaquo; main.c</span>
-                <span id="cmpRuntimeBadge" class="cmp-crumb-badge">Cloud GCC 13</span>
+                <span id="cmpRuntimeBadge" class="cmp-crumb-badge">GCC 14 (Fast Cloud)</span>
               </div>
 
               <!-- Find & Replace Bar (Ctrl+F / Ctrl+H) -->
@@ -457,7 +465,7 @@
           <div class="cmp-status-left">
             <button type="button" id="cmpStatusWsBtn" class="cmp-status-btn cmp-status-pill" title="Switch or Manage Workspace Instances">ZCOER IDE</button>
             <button type="button" id="cmpStatusProbBtn" class="cmp-status-btn" title="Toggle Problems Panel">0 Problems</button>
-            <span class="cmp-status-item" id="cmpTelEngine">Cloud GCC 13</span>
+            <span class="cmp-status-item" id="cmpTelEngine">GCC 14 (Fast Cloud)</span>
             <span class="cmp-status-item"><strong id="cmpTelStatus" style="font-weight:700;">Idle</strong></span>
             <span class="cmp-status-item">Time: <span id="cmpTelTime">-</span></span>
             <span class="cmp-status-item">Exit: <span id="cmpTelExit">-</span></span>
@@ -467,7 +475,7 @@
             <button type="button" id="cmpCursorPos" class="cmp-status-btn" title="Go to Line (Ctrl+G)">Ln 1, Col 1</button>
             <button type="button" id="cmpTabSizeToggle" class="cmp-status-btn" title="Switch Indent Size (2 / 4 spaces)">Spaces: 2</button>
             <button type="button" id="cmpWrapToggle" class="cmp-status-btn" title="Toggle Word Wrap (Alt+Z)">Wrap: Off</button>
-            <button type="button" id="cmpStatusLangPill" class="cmp-status-btn" title="Switch Language Mode (Quick Pick)">C (GCC 13)</button>
+            <button type="button" id="cmpStatusLangPill" class="cmp-status-btn" title="Switch Language Mode (Quick Pick)">C (GCC 14)</button>
             <button type="button" id="cmpWideBtn" class="cmp-status-btn" title="Toggle Full-Width IDE Mode">Wide View</button>
           </div>
         </footer>
@@ -500,6 +508,7 @@
           <div class="cmp-shortcut-row"><span>Search Across Files</span><kbd class="cmp-kbd">Ctrl + Shift + F</kbd></div>
           <div class="cmp-shortcut-row"><span>Autocomplete Hints</span><kbd class="cmp-kbd">Ctrl + Space</kbd></div>
           <div class="cmp-shortcut-row"><span>Run Active Program</span><span><kbd class="cmp-kbd">Ctrl+Enter</kbd> / <kbd class="cmp-kbd">F5</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Stop Running / Fresh Run</span><span><kbd class="cmp-kbd">Shift+F5</kbd> / <kbd class="cmp-kbd">Ctrl+Shift+Enter</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Go to Line Number</span><kbd class="cmp-kbd">Ctrl + G</kbd></div>
           <div class="cmp-shortcut-row"><span>Toggle Word Wrap</span><kbd class="cmp-kbd">Alt + Z</kbd></div>
           <div class="cmp-shortcut-row"><span>Find &amp; Replace</span><span><kbd class="cmp-kbd">Ctrl+F</kbd> / <kbd class="cmp-kbd">Ctrl+H</kbd></span></div>
@@ -508,7 +517,8 @@
           <div class="cmp-shortcut-row"><span>Toggle Comment / Format</span><span><kbd class="cmp-kbd">Ctrl+/</kbd> / <kbd class="cmp-kbd">Alt+Shift+F</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Rename File / Folder</span><kbd class="cmp-kbd">F2</kbd></div>
           <div class="cmp-shortcut-row"><span>Split Editor / Workspaces</span><span><kbd class="cmp-kbd">Ctrl+\</kbd> / <kbd class="cmp-kbd">Alt+W</kbd></span></div>
-          <div class="cmp-shortcut-row"><span>Delete / Move Line</span><span><kbd class="cmp-kbd">Ctrl+Shift+K</kbd> / <kbd class="cmp-kbd">Alt+Up</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Move / Duplicate Line</span><span><kbd class="cmp-kbd">Alt+Up/Down</kbd> / <kbd class="cmp-kbd">Shift+Alt+Down</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>Delete / Select Word / Line</span><span><kbd class="cmp-kbd">Ctrl+Shift+K</kbd> / <kbd class="cmp-kbd">Ctrl+D</kbd> / <kbd class="cmp-kbd">Ctrl+L</kbd></span></div>
         </div>
       </div>
     </div>

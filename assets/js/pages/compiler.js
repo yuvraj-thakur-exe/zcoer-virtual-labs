@@ -12,14 +12,14 @@
   const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
 
   const LANGUAGES = [
-    { id: 'c', label: 'C (GCC 13)', ext: '.c', file: 'main.c', comment: '//', runtimeLabel: 'Cloud GCC 13 (-lm)', offline: false, placeholder: 'Write your C program here (e.g., #include <stdio.h>\nint main() { ... })' },
-    { id: 'cpp', label: 'C++ 17 (G++)', ext: '.cpp', file: 'main.cpp', comment: '//', runtimeLabel: 'Cloud G++ 13 (STL)', offline: false, placeholder: 'Write your C++17 program here (e.g., #include <iostream>\nint main() { ... })' },
-    { id: 'python', label: 'Python 3', ext: '.py', file: 'main.py', comment: '#', runtimeLabel: 'Python 3.15 / Browser WASM', offline: true, placeholder: 'Write your Python 3 program here...' },
-    { id: 'java', label: 'Java 21', ext: '.java', file: 'Main.java', comment: '//', runtimeLabel: 'OpenJDK 21 Sandbox', offline: false, placeholder: 'Write your Java program here (e.g., public class Main { public static void main(String[] args) { ... } })' },
-    { id: 'javascript', label: 'JavaScript (ES23)', ext: '.js', file: 'main.js', comment: '//', runtimeLabel: 'Browser Web Worker (Offline)', offline: true, placeholder: 'Write JavaScript here (use console.log(...) and readline() for stdin)...' },
-    { id: 'typescript', label: 'TypeScript 5.6', ext: '.ts', file: 'main.ts', comment: '//', runtimeLabel: 'Cloud TypeScript 5.6', offline: false, placeholder: 'Write your TypeScript program here...' },
-    { id: 'sql', label: 'SQL (SQLite 3)', ext: '.sql', file: 'query.sql', comment: '--', runtimeLabel: 'SQLite 3.46 Engine', offline: false, placeholder: 'Write SQL statements here (CREATE TABLE, INSERT, SELECT)...' },
-    { id: 'web', label: 'HTML / CSS / JS', ext: '.html', file: 'index.html', comment: '//', runtimeLabel: 'Sandboxed Live Preview (Offline)', offline: true, placeholder: 'Write HTML, <style> CSS, and <script> JS here and click Run Code to preview...' }
+    { id: 'c', label: 'C (GCC 14)', ext: '.c', file: 'main.c', comment: '//', runtimeLabel: 'GCC 14 · Cloud', offline: false, placeholder: 'Write your C program here (e.g., #include <stdio.h>\nint main() { ... })' },
+    { id: 'cpp', label: 'C++ 17 (G++ 14)', ext: '.cpp', file: 'main.cpp', comment: '//', runtimeLabel: 'G++ 14 · C++17', offline: false, placeholder: 'Write your C++17 program here (e.g., #include <iostream>\nint main() { ... })' },
+    { id: 'python', label: 'Python 3', ext: '.py', file: 'main.py', comment: '#', runtimeLabel: 'Python 3 · Cloud/WASM', offline: true, placeholder: 'Write your Python 3 program here...' },
+    { id: 'java', label: 'Java 17 / 21', ext: '.java', file: 'Main.java', comment: '//', runtimeLabel: 'JDK 17/21 · Cloud', offline: false, placeholder: 'Write your Java program here (e.g., public class Main { public static void main(String[] args) { ... } })' },
+    { id: 'javascript', label: 'JavaScript (ES23)', ext: '.js', file: 'main.js', comment: '//', runtimeLabel: 'ES23 Worker · Offline', offline: true, placeholder: 'Write JavaScript here (use console.log(...) and readline() for stdin)...' },
+    { id: 'typescript', label: 'TypeScript 5.6', ext: '.ts', file: 'main.ts', comment: '//', runtimeLabel: 'TS 5.6 · Offline', offline: true, placeholder: 'Write your TypeScript program here...' },
+    { id: 'sql', label: 'SQL (SQLite 3)', ext: '.sql', file: 'query.sql', comment: '--', runtimeLabel: 'SQLite 3 WASM', offline: true, placeholder: 'Write SQL statements here (CREATE TABLE, INSERT, SELECT)...' },
+    { id: 'web', label: 'HTML / CSS / JS', ext: '.html', file: 'index.html', comment: '//', runtimeLabel: 'Live Preview', offline: true, placeholder: 'Write HTML, <style> CSS, and <script> JS here and click Run Code to preview...' }
   ];
 
   const LANGUAGE_PILLS_ORDER = ['c', 'cpp', 'python', 'java', 'javascript', 'typescript', 'sql', 'web'];
@@ -104,7 +104,47 @@
     return pyodideReadyPromise;
   }
 
-  async function runPyodide(code, stdin) {
+  function isInfraCrashText(text) {
+    return /OCI runtime error|crun:\s*clone:|Resource temporarily unavailable/i.test(String(text || ''));
+  }
+
+  function makeAbortError() {
+    const e = new Error('Execution stopped by user.');
+    e.name = 'AbortError';
+    return e;
+  }
+
+  function linkAbortSignal(userSignal, timeoutMs) {
+    const ctrl = new AbortController();
+    const timer = timeoutMs ? setTimeout(() => ctrl.abort(new Error(`Timed out after ${timeoutMs} ms`)), timeoutMs) : null;
+    const onAbort = () => ctrl.abort(userSignal.reason || makeAbortError());
+    if (userSignal) {
+      if (userSignal.aborted) onAbort();
+      else userSignal.addEventListener('abort', onAbort, { once: true });
+    }
+    return {
+      signal: ctrl.signal,
+      abort: () => ctrl.abort(),
+      cleanup: () => {
+        if (timer) clearTimeout(timer);
+        if (userSignal) userSignal.removeEventListener('abort', onAbort);
+      }
+    };
+  }
+
+  const providerHealth = {
+    godbolt: { failUntil: 0 },
+    judge0: { failUntil: 0 }
+  };
+  const markProviderFail = (name, ms = 45000) => {
+    if (providerHealth[name]) providerHealth[name].failUntil = Date.now() + ms;
+  };
+  const markProviderOk = (name) => {
+    if (providerHealth[name]) providerHealth[name].failUntil = 0;
+  };
+  const isProviderHealthy = (name) => !providerHealth[name] || Date.now() >= providerHealth[name].failUntil;
+
+  async function runPyodide(code, stdin, persistNs = false) {
     const t0 = performance.now();
     const py = await ensurePyodide();
     const outChunks = [];
@@ -128,7 +168,11 @@ builtins.input = __zcoer_input
 `);
 
     try {
-      const resVal = await py.runPythonAsync(code);
+      const targetOpts = persistNs ? undefined : { globals: py.globals.get('dict')() };
+      const resVal = targetOpts ? await py.runPythonAsync(code, targetOpts) : await py.runPythonAsync(code);
+      if (targetOpts && targetOpts.globals && typeof targetOpts.globals.destroy === 'function') {
+        try { targetOpts.globals.destroy(); } catch {}
+      }
       if (!outChunks.length && resVal !== undefined && resVal !== null) {
         const s = String(resVal);
         if (s && s !== 'None') outChunks.push(s);
@@ -151,8 +195,12 @@ builtins.input = __zcoer_input
     }
   }
 
-  function runJavaScriptWorker(code, stdin, localModules = {}, engineLabel = 'Browser ES23 Worker (Offline)') {
+  function runJavaScriptWorker(code, stdin, localModules = {}, engineLabel = 'Browser ES23 Worker (Offline)', userSignal = null) {
     return new Promise((resolve) => {
+      if (userSignal && userSignal.aborted) {
+        resolve({ engine: engineLabel, exitCode: 130, elapsedMs: 0, stdout: '', stderr: 'Execution stopped by user.', aborted: true });
+        return;
+      }
       const t0 = performance.now();
       const workerCode = `
         const lines = ${JSON.stringify(String(stdin || '').replace(/\r/g, '').split('\n'))};
@@ -161,6 +209,7 @@ builtins.input = __zcoer_input
         let lineCursor = 0;
         const out = [];
         const err = [];
+        let threw = false;
         function fmtVal(v, seen) {
           if (v === undefined) return 'undefined';
           if (v === null) return 'null';
@@ -212,7 +261,7 @@ builtins.input = __zcoer_input
           const id = __nativeSetTimeout(() => {
             __activeTimers.delete(id);
             try { if (typeof cb === 'function') cb(...rest); }
-            catch (e) { err.push(e && e.stack ? e.stack.split('\\n').slice(0, 4).join('\\n') : String(e)); }
+            catch (e) { threw = true; err.push(e && e.stack ? e.stack.split('\\n').slice(0, 4).join('\\n') : String(e)); }
           }, ms);
           __activeTimers.add(id);
           return id;
@@ -228,8 +277,10 @@ builtins.input = __zcoer_input
               await new Promise((r) => __nativeSetTimeout(r, 15));
               spins++;
             }
-            self.postMessage({ ok: err.length === 0, exitCode: err.length && !out.length ? 1 : 0, stdout: out.join('\\n'), stderr: err.join('\\n') });
+            if (__activeTimers.size > 0) out.push('[note] Stopped pending background timers after 2.7s');
+            self.postMessage({ ok: !threw && err.length === 0, exitCode: threw ? 1 : (err.length ? 1 : 0), stdout: out.join('\\n'), stderr: err.join('\\n') });
           } catch (e) {
+            threw = true;
             err.push(e && e.stack ? e.stack.split('\\n').slice(0, 4).join('\\n') : String(e));
             self.postMessage({ ok: false, exitCode: 1, stdout: out.join('\\n'), stderr: err.join('\\n') });
           }
@@ -240,12 +291,30 @@ builtins.input = __zcoer_input
       const worker = new Worker(blobUrl);
       let settled = false;
 
-      const timer = setTimeout(() => {
+      const finish = (payload) => {
         if (settled) return;
         settled = true;
+        clearTimeout(timer);
+        if (userSignal) userSignal.removeEventListener('abort', onUserAbort);
         worker.terminate();
         URL.revokeObjectURL(blobUrl);
-        resolve({
+        resolve(payload);
+      };
+
+      const onUserAbort = () => {
+        finish({
+          engine: engineLabel,
+          exitCode: 130,
+          elapsedMs: Math.round(performance.now() - t0),
+          stdout: '',
+          stderr: 'Execution stopped by user.',
+          aborted: true
+        });
+      };
+      if (userSignal) userSignal.addEventListener('abort', onUserAbort, { once: true });
+
+      const timer = setTimeout(() => {
+        finish({
           engine: engineLabel,
           exitCode: 124,
           elapsedMs: Math.round(performance.now() - t0),
@@ -255,12 +324,7 @@ builtins.input = __zcoer_input
       }, 3500);
 
       worker.onmessage = (ev) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        worker.terminate();
-        URL.revokeObjectURL(blobUrl);
-        resolve({
+        finish({
           engine: engineLabel,
           exitCode: ev.data.exitCode,
           elapsedMs: Math.round(performance.now() - t0),
@@ -270,12 +334,7 @@ builtins.input = __zcoer_input
       };
 
       worker.onerror = (ev) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        worker.terminate();
-        URL.revokeObjectURL(blobUrl);
-        resolve({
+        finish({
           engine: engineLabel,
           exitCode: 1,
           elapsedMs: Math.round(performance.now() - t0),
@@ -288,59 +347,254 @@ builtins.input = __zcoer_input
     });
   }
 
-  // Zero-dependency TypeScript-to-JavaScript type stripper for instant offline TS execution
+  // Brace- and string-aware TypeScript-to-JavaScript type stripper for instant offline TS execution
   function stripTypeScriptTypes(code) {
     const literals = [];
-    let clean = String(code || '').replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|`(?:\\[\s\S]|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')/g, (m) => {
+    let s = String(code || '').replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|`(?:\\[\s\S]|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')/g, (m) => {
       if (m.startsWith('//') || m.startsWith('/*')) return m;
       literals.push(m);
       return `__TSLIT_${literals.length - 1}__`;
     });
-    clean = clean
-      .replace(/^\s*(?:export\s+)?interface\s+[A-Za-z_$][\w$]*(?:\s*<[^>]+>)?(?:\s+extends\s+[^{]+)?\s*\{[\s\S]*?\n?\s*\}/gm, '')
-      .replace(/^\s*(?:export\s+)?type\s+[A-Za-z_$][\w$]*(?:\s*<[^>]+>)?\s*=\s*[^;]+;/gm, '')
+
+    const matchClose = (str, start, openCh, closeCh) => {
+      let d = 0;
+      for (let i = start; i < str.length; i++) {
+        if (str[i] === openCh) d++;
+        else if (str[i] === closeCh) { d--; if (d === 0) return i; }
+      }
+      return -1;
+    };
+
+    const stripBalancedDecl = (input, headerRe, stopAtSemicolon) => {
+      let out = '';
+      let pos = 0;
+      while (pos < input.length) {
+        headerRe.lastIndex = pos;
+        const m = headerRe.exec(input);
+        if (!m) { out += input.slice(pos); break; }
+        out += input.slice(pos, m.index);
+        let cur = m.index + m[0].length;
+        if (!stopAtSemicolon) {
+          // Balanced { ... } for interface
+          const braceIdx = input.indexOf('{', cur - 1);
+          const closeIdx = braceIdx >= 0 ? matchClose(input, braceIdx, '{', '}') : -1;
+          pos = closeIdx >= 0 ? closeIdx + 1 : cur;
+          if (input[pos] === ';') pos++;
+        } else {
+          // Balanced type alias until top-level ';' or newline boundary
+          let bd = 0, pd = 0, kd = 0, ad = 0;
+          let i = cur;
+          for (; i < input.length; i++) {
+            const c = input[i];
+            if (c === '{') bd++;
+            else if (c === '}') bd = Math.max(0, bd - 1);
+            else if (c === '(') pd++;
+            else if (c === ')') pd = Math.max(0, pd - 1);
+            else if (c === '[') kd++;
+            else if (c === ']') kd = Math.max(0, kd - 1);
+            else if (c === '<') ad++;
+            else if (c === '>' && input[i - 1] !== '=') ad = Math.max(0, ad - 1);
+            else if (c === ';' && bd === 0 && pd === 0 && kd === 0 && ad === 0) { i++; break; }
+            else if (c === '\n' && bd === 0 && pd === 0 && kd === 0 && ad === 0 && !/[|&=<,]$/.test(input.slice(cur, i).trim()) && !/^\s*[|&]/.test(input.slice(i + 1))) { break; }
+          }
+          pos = i;
+        }
+      }
+      return out;
+    };
+
+    const stripParamTypes = (paramList) => {
+      const parts = [];
+      let cur = '', bd = 0, pd = 0, kd = 0, ad = 0;
+      for (let i = 0; i < paramList.length; i++) {
+        const c = paramList[i];
+        if (c === '{') bd++; else if (c === '}') bd = Math.max(0, bd - 1);
+        else if (c === '(') pd++; else if (c === ')') pd = Math.max(0, pd - 1);
+        else if (c === '[') kd++; else if (c === ']') kd = Math.max(0, kd - 1);
+        else if (c === '<') ad++; else if (c === '>' && paramList[i - 1] !== '=') ad = Math.max(0, ad - 1);
+        if (c === ',' && bd === 0 && pd === 0 && kd === 0 && ad === 0) { parts.push(cur); cur = ''; continue; }
+        cur += c;
+      }
+      if (cur) parts.push(cur);
+      return parts.map((p) => {
+        const trimmed = p.replace(/\b(?:public|private|protected|readonly|override)\s+/g, '');
+        let dB = 0, dP = 0, dK = 0, colon = -1, eq = -1;
+        for (let i = 0; i < trimmed.length; i++) {
+          const ch = trimmed[i];
+          if (ch === '{') dB++; else if (ch === '}') dB = Math.max(0, dB - 1);
+          else if (ch === '(') dP++; else if (ch === ')') dP = Math.max(0, dP - 1);
+          else if (ch === '[') dK++; else if (ch === ']') dK = Math.max(0, dK - 1);
+          else if (dB === 0 && dP === 0 && dK === 0) {
+            if (ch === ':' && colon < 0) colon = i;
+            if (ch === '=' && eq < 0 && trimmed[i + 1] !== '>') eq = i;
+          }
+        }
+        if (colon < 0) return trimmed;
+        const left = trimmed.slice(0, colon).replace(/\?\s*$/, '');
+        return eq > colon ? `${left} ${trimmed.slice(eq)}` : left;
+      }).join(',');
+    };
+
+    // 1. Convert enum declarations cleanly before any type stripping
+    s = s.replace(/(?:^|\n)\s*(?:export\s+)?(?:const\s+)?enum\s+([A-Za-z_$][\w$]*)\s*\{([^}]*)\}/g, (_, name, body) => {
+      let auto = 0;
+      const pairs = body.split(',').map((it) => it.trim()).filter(Boolean).map((entry) => {
+        const eq = entry.indexOf('=');
+        if (eq >= 0) {
+          const k = entry.slice(0, eq).trim();
+          const v = entry.slice(eq + 1).trim();
+          if (/^-?\d+$/.test(v)) auto = Number(v) + 1;
+          return `${k}: ${v}`;
+        }
+        return `${entry}: ${auto++}`;
+      });
+      return `\nconst ${name} = { ${pairs.join(', ')} };`;
+    });
+
+    // 2. Remove interface & type declarations with balanced brace/delimiter tracking
+    s = stripBalancedDecl(s, /(?:^|\n)\s*(?:export\s+)?interface\s+[A-Za-z_$][\w$]*(?:\s*<[^>]*>)?(?:\s+extends\s+[^{]+)?\s*\{/g, false);
+    s = stripBalancedDecl(s, /(?:^|\n)\s*(?:export\s+)?type\s+[A-Za-z_$][\w$]*(?:\s*<[^>]*>)?\s*=/g, true);
+
+    // 3. Remove class/method modifiers, implements, and explicit generic type args on calls/functions
+    s = s
       .replace(/\b(?:public|private|protected|readonly|abstract|override)\s+/g, '')
       .replace(/\bimplements\s+[A-Za-z_$][\w$.<>]*(?:\s*,\s*[A-Za-z_$][\w$.<>]*)*(?=\s*\{)/g, '')
-      .replace(/(<|\b)([A-Za-z_$][\w$]*)\s*<([A-Za-z_$][\w$,\s|&.?[\]]*)>\s*(?=\()/g, '$1$2')
-      .replace(/\)\s*:\s*[A-Za-z_$][\w$.[\]<>|&'\s{}()?,]*(?=\s*(?:=>|\{))/g, ')')
-      .replace(/(\b(?:let|const|var)\s+[A-Za-z_$][\w$]*)\s*:\s*[^=;\n]+(?=\s*(?:=|;|\n))/g, '$1')
-      .replace(/([,(]\s*(?:\.\.\.)?[A-Za-z_$][\w$]*)\??\s*:\s*[^=,)]+(?=[,)=])/g, '$1')
-      .replace(/\s+as\s+(?:const\b|[A-Za-z_$][\w$.<>[\]|&]*)/g, '');
-    return clean.replace(/__TSLIT_(\d+)__/g, (_, i) => literals[Number(i)]);
+      .replace(/\b(function\s+[A-Za-z_$][\w$]*)\s*<[^>()]+>(?=\s*\()/g, '$1')
+      .replace(/([A-Za-z_$][\w$]*)\s*<[A-Za-z_$][\w$,\s|&.?[\]]*>(?=\s*\()/g, '$1');
+
+    // 4. Strip type annotations on variable declarations: let/const/var x: Type = ...
+    s = s.replace(/(\b(?:let|const|var)\s+[A-Za-z_$][\w$]*)\s*:\s*[^=;\n]+(?=\s*(?:=|;|\n))/g, '$1 ');
+
+    // 5. Strip function / arrow parameter annotations & return types ONLY inside matched parens followed by => or {
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '(') {
+        const prev = s.slice(Math.max(0, i - 18), i);
+        const close = matchClose(s, i, '(', ')');
+        if (close > i) {
+          const after = s.slice(close + 1);
+          const retMatch = after.match(/^(\s*:\s*[^={;\n]+?)?(\s*(?:=>|\{))/);
+          if (retMatch && (retMatch[1] || /\b(?:function|async|constructor)\b/.test(prev) || /^\s*=>/.test(after) || /=\s*(?:async\s*)?$/.test(prev))) {
+            const inner = s.slice(i + 1, close);
+            const cleanedInner = (inner.includes(':') && !/^\s*\{/.test(inner)) ? stripParamTypes(inner) : inner;
+            out += `(${cleanedInner})${retMatch[2]}`;
+            i = close + retMatch[0].length;
+            continue;
+          }
+        }
+      }
+      out += s[i];
+    }
+    s = out;
+
+    // 6. Strip `as Type`, `satisfies Type`, and postfix non-null `!`
+    s = s
+      .replace(/\s+(?:as|satisfies)\s+(?:const\b|[A-Za-z_$][\w$.<>[\]|&]*)/g, '')
+      .replace(/([A-Za-z_$][\w$)\]])!(?=[.\[;,)\s])/g, '$1')
+      .replace(/__TSLIT_(\d+)__/g, (_, idx) => literals[Number(idx)]);
+
+    return s;
   }
 
   let tsCdnPromise = null;
-  function loadTsCompilerFast(timeoutMs = 1800) {
+  function preloadTsCompiler() {
     if (global.ts && typeof global.ts.transpileModule === 'function') return Promise.resolve(global.ts);
-    if (tsCdnPromise) return Promise.race([tsCdnPromise, new Promise((r) => setTimeout(() => r(null), timeoutMs))]);
+    if (tsCdnPromise) return tsCdnPromise;
     tsCdnPromise = new Promise((resolve) => {
       const s = document.createElement('script');
       s.src = 'https://cdn.jsdelivr.net/npm/typescript@5.6.3/lib/typescript.min.js';
       s.async = true;
       s.onload = () => resolve(global.ts || null);
-      s.onerror = () => resolve(null);
+      s.onerror = () => { tsCdnPromise = null; resolve(null); };
       document.head.appendChild(s);
     });
-    return Promise.race([tsCdnPromise, new Promise((r) => setTimeout(() => r(null), timeoutMs))]);
+    return tsCdnPromise;
   }
 
-  async function runTypeScriptBrowser(code, stdin, localModules = {}) {
-    const tsObj = await loadTsCompilerFast();
-    let jsOut = '';
-    if (tsObj && typeof tsObj.transpileModule === 'function') {
+  async function runTypeScriptBrowser(code, stdin, localModules = {}, userSignal = null) {
+    // Instant execution: use real TS compiler if already warm, otherwise strip types in <2ms and warm TS in background!
+    const tsObj = (global.ts && typeof global.ts.transpileModule === 'function') ? global.ts : null;
+    if (tsObj) {
       const tr = tsObj.transpileModule(code, {
         compilerOptions: { target: tsObj.ScriptTarget.ES2022, module: tsObj.ModuleKind.CommonJS },
         reportDiagnostics: true
       });
       if (tr.diagnostics && tr.diagnostics.length) {
         const msg = tr.diagnostics.map((d) => tsObj.flattenDiagnosticMessageText(d.messageText, '\n')).join('\n');
-        return { engine: 'TypeScript 5.6 (Browser)', exitCode: 1, elapsedMs: 4, stdout: '', stderr: msg };
+        return { engine: 'TypeScript 5.6 (Instant Local)', exitCode: 1, elapsedMs: 2, stdout: '', stderr: msg };
       }
-      jsOut = tr.outputText;
-      return runJavaScriptWorker(jsOut, stdin, localModules, 'TypeScript 5.6 -> ES23 Worker');
+      return runJavaScriptWorker(tr.outputText, stdin, localModules, 'TypeScript 5.6 -> ES23 Worker', userSignal);
     }
-    jsOut = stripTypeScriptTypes(code);
-    return runJavaScriptWorker(jsOut, stdin, localModules, 'TypeScript Offline Transpiler + Worker');
+    preloadTsCompiler();
+    const jsOut = stripTypeScriptTypes(code);
+    return runJavaScriptWorker(jsOut, stdin, localModules, 'TypeScript Instant Transpiler + Worker', userSignal);
+  }
+
+  // Genuine Offline SQLite 3 WASM (sql.js) bundled in assets/vendor/sqljs/
+  let sqlWasmPromise = null;
+  function ensureSqlWasm() {
+    if (global._zcoerSqlJs) return Promise.resolve(global._zcoerSqlJs);
+    if (sqlWasmPromise) return sqlWasmPromise;
+    sqlWasmPromise = new Promise((resolve, reject) => {
+      const initFactory = () => {
+        if (typeof global.initSqlJs !== 'function') {
+          sqlWasmPromise = null;
+          reject(new Error('sql.js loader unavailable'));
+          return;
+        }
+        global.initSqlJs({ locateFile: (file) => `assets/vendor/sqljs/${file}` })
+          .then((SQL) => { global._zcoerSqlJs = SQL; resolve(SQL); })
+          .catch((e) => { sqlWasmPromise = null; reject(e); });
+      };
+      if (typeof global.initSqlJs === 'function') { initFactory(); return; }
+      const s = document.createElement('script');
+      s.src = 'assets/vendor/sqljs/sql-wasm.js';
+      s.async = true;
+      s.onload = initFactory;
+      s.onerror = () => { sqlWasmPromise = null; reject(new Error('sql-wasm.js failed to load')); };
+      document.head.appendChild(s);
+    });
+    return sqlWasmPromise;
+  }
+
+  async function runSqlWasm(sqlText) {
+    const t0 = performance.now();
+    const SQL = await ensureSqlWasm();
+    const db = new SQL.Database();
+    try {
+      const cleanSql = String(sqlText || '').replace(/^\.[a-z]+[^\n]*$/gim, '').trim();
+      if (!cleanSql) {
+        return { engine: 'SQLite 3 WASM (Offline)', exitCode: 0, elapsedMs: Math.round(performance.now() - t0), stdout: '', stderr: '' };
+      }
+      const results = db.exec(cleanSql);
+      const formatRes = (res) => {
+        const cols = res.columns || [];
+        const rows = res.values || [];
+        const widths = cols.map((c, i) => Math.max(String(c).length, ...rows.map((r) => String(r[i] ?? 'NULL').length)));
+        const hdr = cols.map((c, i) => String(c).padEnd(widths[i])).join('  ');
+        const sep = widths.map((w) => '-'.repeat(w)).join('  ');
+        const body = rows.map((r) => cols.map((_, i) => String(r[i] ?? 'NULL').padEnd(widths[i])).join('  '));
+        return [hdr, sep, ...body].join('\n');
+      };
+      const stdout = results.map(formatRes).join('\n\n');
+      return {
+        engine: 'SQLite 3 WASM (Offline)',
+        exitCode: 0,
+        elapsedMs: Math.max(1, Math.round(performance.now() - t0)),
+        stdout,
+        stderr: ''
+      };
+    } catch (e) {
+      return {
+        engine: 'SQLite 3 WASM (Offline)',
+        exitCode: 1,
+        elapsedMs: Math.max(1, Math.round(performance.now() - t0)),
+        stdout: '',
+        stderr: String(e && e.message ? e.message : e)
+      };
+    } finally {
+      try { db.close(); } catch {}
+    }
   }
 
   // Zero-install offline SQL engine fallback when SQLite cloud is unreachable
@@ -529,115 +783,223 @@ builtins.input = __zcoer_input
     };
   }
 
-  async function runWandbox(compiler, code, stdin, extra = {}) {
+  async function runGodbolt(compilerId, source, stdin, userArguments = '', userSignal = null) {
     const t0 = performance.now();
-    const res = await fetch('https://wandbox.org/api/compile.json', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ compiler, code, stdin: String(stdin || ''), ...extra }),
-      signal: AbortSignal.timeout(20000)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const stderr = [data.compiler_error, data.program_error].filter(Boolean).join('\n').trim();
-    const stdout = [data.compiler_output, data.program_output].filter(Boolean).join('');
-    return {
-      engine: `Cloud ${compiler}`,
-      exitCode: Number(data.status ?? (stderr ? 1 : 0)),
-      elapsedMs: Math.round(performance.now() - t0),
-      stdout,
-      stderr
-    };
+    const linked = linkAbortSignal(userSignal, 11000);
+    try {
+      const res = await fetch(`https://godbolt.org/api/compiler/${encodeURIComponent(compilerId)}/compile`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          source,
+          options: {
+            userArguments,
+            executeParameters: { args: '', stdin: String(stdin || '') },
+            compilerOptions: { executorRequest: true }
+          },
+          allowStoreCodeDebug: true
+        }),
+        signal: linked.signal
+      });
+      if (!res.ok) throw new Error(`Godbolt HTTP ${res.status}`);
+      const d = await res.json();
+      const buildErr = (d.buildResult && Array.isArray(d.buildResult.stderr))
+        ? d.buildResult.stderr.map((x) => x.text).join('\n')
+        : '';
+      const runErr = Array.isArray(d.stderr) ? d.stderr.map((x) => x.text).join('\n') : '';
+      const stdout = Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '';
+      const stderr = [buildErr, runErr].filter(Boolean).join('\n').trim();
+      if (isInfraCrashText(stderr)) {
+        markProviderFail('godbolt');
+        throw new Error('Godbolt sandbox busy');
+      }
+      markProviderOk('godbolt');
+      return {
+        engine: `Cloud CE-${compilerId}`,
+        exitCode: Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0),
+        elapsedMs: Math.round(performance.now() - t0),
+        stdout,
+        stderr
+      };
+    } catch (err) {
+      if (userSignal && userSignal.aborted) throw makeAbortError();
+      markProviderFail('godbolt', 30000);
+      throw err;
+    } finally {
+      linked.cleanup();
+    }
   }
 
-  async function runGodbolt(compilerId, source, stdin, userArguments = '') {
+  async function runJudge0(languageId, label, source, stdin, compilerOptions = '', userSignal = null) {
     const t0 = performance.now();
-    const res = await fetch(`https://godbolt.org/api/compiler/${encodeURIComponent(compilerId)}/compile`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        source,
-        options: {
-          userArguments,
-          executeParameters: { args: '', stdin: String(stdin || '') },
-          compilerOptions: { executorRequest: true }
-        },
-        allowStoreCodeDebug: true
-      }),
-      signal: AbortSignal.timeout(20000)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const d = await res.json();
-    const buildErr = (d.buildResult && Array.isArray(d.buildResult.stderr))
-      ? d.buildResult.stderr.map((x) => x.text).join('\n')
-      : '';
-    const runErr = Array.isArray(d.stderr) ? d.stderr.map((x) => x.text).join('\n') : '';
-    const stdout = Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '';
-    return {
-      engine: `Cloud CE-${compilerId}`,
-      exitCode: Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0),
-      elapsedMs: Math.round(performance.now() - t0),
-      stdout,
-      stderr: [buildErr, runErr].filter(Boolean).join('\n').trim()
-    };
+    const linked = linkAbortSignal(userSignal, 11000);
+    try {
+      const payload = {
+        language_id: languageId,
+        source_code: source,
+        stdin: String(stdin || '')
+      };
+      if (compilerOptions) payload.compiler_options = compilerOptions;
+      const res = await fetch('https://ce.judge0.com/submissions?base64_encoded=false&wait=true', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: linked.signal
+      });
+      if (!res.ok) throw new Error(`Judge0 HTTP ${res.status}`);
+      const d = await res.json();
+      const stderr = [d.compile_output, d.stderr, d.message].filter(Boolean).join('\n').trim();
+      if (isInfraCrashText(stderr) || (d.status && d.status.id === 13)) {
+        markProviderFail('judge0');
+        throw new Error(d.status?.description || 'Judge0 internal error');
+      }
+      markProviderOk('judge0');
+      const ok = d.status && d.status.id === 3;
+      return {
+        engine: `Cloud Judge0-${label}`,
+        exitCode: ok ? 0 : (Number(d.exit_code) || 1),
+        elapsedMs: Math.round(performance.now() - t0),
+        stdout: d.stdout || '',
+        stderr
+      };
+    } catch (err) {
+      if (userSignal && userSignal.aborted) throw makeAbortError();
+      markProviderFail('judge0', 30000);
+      throw err;
+    } finally {
+      linked.cleanup();
+    }
   }
 
-  async function runDirectCloud(langId, code, stdin, pyMode, localModules = {}) {
-    if (langId === 'javascript') return runJavaScriptWorker(code, stdin, localModules);
+  async function runHedgedCloud(primaryName, primaryFn, backupName, backupFn, hedgeMs, userSignal) {
+    if (userSignal && userSignal.aborted) throw makeAbortError();
+    const pHealthy = isProviderHealthy(primaryName);
+    const bHealthy = backupFn && isProviderHealthy(backupName);
+    const first = (!pHealthy && bHealthy) ? { fn: backupFn } : { fn: primaryFn };
+    const second = (!pHealthy && bHealthy) ? { fn: primaryFn } : (backupFn ? { fn: backupFn } : null);
 
-    if (langId === 'typescript') return runTypeScriptBrowser(code, stdin, localModules);
+    const c1 = new AbortController();
+    const c2 = new AbortController();
+    const abortAll = () => { c1.abort(); c2.abort(); };
+    if (userSignal) userSignal.addEventListener('abort', abortAll, { once: true });
+
+    if (!second) {
+      try { return await first.fn(c1.signal); }
+      finally { if (userSignal) userSignal.removeEventListener('abort', abortAll); }
+    }
+
+    let hedgeTimer = null;
+    try {
+      return await new Promise((resolve, reject) => {
+        let settled = false;
+        let failures = 0;
+        let lastErr = null;
+        let secondStarted = false;
+
+        const done = (res) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(hedgeTimer);
+          c1.abort(); c2.abort();
+          resolve(res);
+        };
+        const fail = (err) => {
+          if (userSignal && userSignal.aborted) {
+            if (!settled) { settled = true; clearTimeout(hedgeTimer); c1.abort(); c2.abort(); reject(makeAbortError()); }
+            return;
+          }
+          lastErr = err;
+          failures++;
+          if (!secondStarted) { startSecond(); return; }
+          if (failures >= 2 && !settled) {
+            settled = true;
+            clearTimeout(hedgeTimer);
+            reject(lastErr || new Error('All cloud compilers failed'));
+          }
+        };
+        const startSecond = () => {
+          if (secondStarted || settled || (userSignal && userSignal.aborted)) return;
+          secondStarted = true;
+          second.fn(c2.signal).then(done, fail);
+        };
+        first.fn(c1.signal).then(done, fail);
+        hedgeTimer = setTimeout(startSecond, hedgeMs);
+      });
+    } finally {
+      clearTimeout(hedgeTimer);
+      if (userSignal) userSignal.removeEventListener('abort', abortAll);
+    }
+  }
+
+  async function runDirectCloud(langId, code, stdin, pyMode, localModules = {}, userSignal = null) {
+    if (langId === 'javascript') return runJavaScriptWorker(code, stdin, localModules, 'Browser ES23 Worker (Offline)', userSignal);
+
+    if (langId === 'typescript') return runTypeScriptBrowser(code, stdin, localModules, userSignal);
 
     if (langId === 'python') {
       if (pyMode === 'wasm' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-        return runPyodide(code, stdin);
+        return runPyodide(code, stdin, false);
       }
       try {
-        return await runWandbox('cpython-3.15.2', code, stdin);
-      } catch {
-        try {
-          return await runGodbolt('python312', code, stdin);
-        } catch {
-          return runPyodide(code, stdin);
-        }
+        return await runHedgedCloud(
+          'godbolt',
+          (sig) => runGodbolt('python312', code, stdin, '', sig),
+          'judge0',
+          (sig) => runJudge0(109, 'Py3.13', code, stdin, '', sig),
+          1800,
+          userSignal
+        );
+      } catch (err) {
+        if (userSignal && userSignal.aborted) throw err;
+        return runPyodide(code, stdin, false);
       }
     }
 
     if (langId === 'c') {
-      try {
-        return await runWandbox('gcc-13.2.0-c', code, stdin, { 'compiler-option-raw': '-O2\n-lm' });
-      } catch {
-        return runGodbolt('cg142', code, stdin, '-O2 -lm');
-      }
+      return runHedgedCloud(
+        'godbolt',
+        (sig) => runGodbolt('cg142', code, stdin, '-O0 -lm', sig),
+        'judge0',
+        (sig) => runJudge0(103, 'GCC14', code, stdin, '-O0 -lm', sig),
+        1800,
+        userSignal
+      );
     }
 
     if (langId === 'cpp') {
-      try {
-        return await runWandbox('gcc-13.2.0', code, stdin, { 'compiler-option-raw': '-O2\n-std=c++17' });
-      } catch {
-        return runGodbolt('g142', code, stdin, '-O2 -std=c++17');
-      }
+      return runHedgedCloud(
+        'godbolt',
+        (sig) => runGodbolt('g142', code, stdin, '-O0 -std=c++17', sig),
+        'judge0',
+        (sig) => runJudge0(105, 'G++14', code, stdin, '-O0 -std=c++17', sig),
+        1800,
+        userSignal
+      );
     }
 
     if (langId === 'java') {
       const cleanJava = normalizeJavaClass(code);
-      try {
-        return await runGodbolt('java2100', cleanJava, stdin);
-      } catch {
-        try {
-          return await runWandbox('openjdk-jdk-22+36', cleanJava, stdin);
-        } catch {
-          return runWandbox('openjdk-jdk-21+35', cleanJava, stdin);
-        }
-      }
+      return runHedgedCloud(
+        'judge0',
+        (sig) => runJudge0(91, 'JDK17', code, stdin, '', sig),
+        'godbolt',
+        (sig) => runGodbolt('java2100', cleanJava, stdin, '', sig),
+        2000,
+        userSignal
+      );
     }
 
     if (langId === 'sql') {
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        return runSqlOfflineFallback(code);
-      }
       try {
-        return await runWandbox('sqlite-3.46.1', formatSqlInput(code), '');
+        return await runSqlWasm(code);
       } catch {
+        if (typeof navigator !== 'undefined' && navigator.onLine !== false) {
+          try {
+            return await runJudge0(82, 'SQLite3', code, '', '', userSignal);
+          } catch (err) {
+            if (userSignal && userSignal.aborted) throw err;
+          }
+        }
         return runSqlOfflineFallback(code);
       }
     }
@@ -649,6 +1011,7 @@ builtins.input = __zcoer_input
     const store = ZCOER.cacheStore;
     const effectiveCode = extraCtx.resolvedCode || code;
     const localModules = extraCtx.localModules || {};
+    const userSignal = extraCtx.signal || null;
     const hasCustomModules = langId === 'javascript' && Object.keys(localModules).length > 0;
 
     if (!forceFresh && store && !(langId === 'python' && pyMode === 'wasm') && !hasCustomModules) {
@@ -657,13 +1020,13 @@ builtins.input = __zcoer_input
     }
 
     let result = null;
-    if (store && langId !== 'javascript' && langId !== 'typescript' && !(langId === 'python' && pyMode === 'wasm')) {
-      result = await store.executeViaRedis(langId, effectiveCode, stdin, forceFresh);
+    if (store && langId !== 'javascript' && langId !== 'typescript' && langId !== 'sql' && !(langId === 'python' && pyMode === 'wasm')) {
+      result = await store.executeViaRedis(langId, effectiveCode, stdin, forceFresh, userSignal);
     }
     if (!result) {
-      result = await runDirectCloud(langId, effectiveCode, stdin, pyMode, localModules);
+      result = await runDirectCloud(langId, effectiveCode, stdin, pyMode, localModules, userSignal);
     }
-    if (store && result && typeof result.exitCode === 'number' && !hasCustomModules) {
+    if (store && result && typeof result.exitCode === 'number' && !result.aborted && !hasCustomModules) {
       store.setExec(langId, effectiveCode, stdin, result);
     }
     return result;
@@ -840,6 +1203,7 @@ builtins.input = __zcoer_input
     const previewConClearBtn = document.getElementById('cmpPreviewConClearBtn');
     let webFrame = document.getElementById('cmpWebFrame');
     const runBtn = document.getElementById('cmpRunBtn');
+    const stopBtn = document.getElementById('cmpStopBtn');
     const clearCodeBtn = document.getElementById('cmpClearCodeBtn');
     const dlBtn = document.getElementById('cmpDownloadBtn');
     const copyOutBtn = document.getElementById('cmpCopyOutBtn');
@@ -867,6 +1231,9 @@ builtins.input = __zcoer_input
     let pyMode = 'cloud';
     let lastOutputText = '';
     let isRunning = false;
+    let activeRunAbort = null;
+    let runTickTimer = null;
+    let runStartedAt = 0;
     let currentTermView = 'terminal'; // 'terminal' | 'problems' | 'preview'
     let terminalVisible = true;
     let currentProblems = [];
@@ -1729,7 +2096,10 @@ builtins.input = __zcoer_input
       if (editorCrumbEl) editorCrumbEl.textContent = `${wsName} \u203A ${getActiveFileName()}`;
       if (statusLangPillEl) statusLangPillEl.textContent = meta.label;
       pyRuntimeBtn.style.display = activeLang === 'python' ? 'inline-flex' : 'none';
-      pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Runtime: Browser Pyodide WASM' : 'Runtime: Instant Sandbox';
+      pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Py: WASM (0ms)' : 'Py: Fast Cloud';
+      pyRuntimeBtn.classList.toggle('is-on', pyMode === 'wasm');
+      if (activeLang === 'sql') { ensureSqlWasm().catch(() => {}); }
+      if (activeLang === 'typescript') { preloadTsCompiler(); }
       if (tabStdin) tabStdin.style.display = (activeLang === 'web' || activeLang === 'sql') ? 'none' : 'inline-block';
       if (tabPreview) tabPreview.style.display = activeLang === 'web' ? 'inline-block' : 'none';
       if (activeLang !== 'web' && currentTermView === 'preview') setTermView('terminal');
@@ -2071,6 +2441,10 @@ builtins.input = __zcoer_input
       let targetPath = explicitPath || (activeVfsPath || `~/${getLangMeta(activeLang).file}`);
       let baseDir = splitParentBase(targetPath).parent;
       let htmlSrc = getEditorCode();
+      if (explicitPath && explicitPath !== (activeVfsPath || `~/${getLangMeta(activeLang).file}`)) {
+        const expFile = readVfsFile(explicitPath, '~');
+        if (expFile.exists) htmlSrc = expFile.content;
+      }
       let labelName = targetPath.slice(2);
 
       if (/\.css$/i.test(targetPath)) {
@@ -2164,6 +2538,8 @@ builtins.input = __zcoer_input
     const selectLanguage = (nextLang) => {
       if (!LANGUAGES.some((l) => l.id === nextLang) || nextLang === activeLang) return;
       persistCurrentDraft();
+      const s = getActiveSession();
+      if (s && s.stdinPending) { s.stdinPending = null; updatePromptLabel(s); }
       activeVfsPath = null;
       activeLang = nextLang;
       renderLangControls();
@@ -2185,9 +2561,10 @@ builtins.input = __zcoer_input
     const renderOutput = (res, sess = getActiveSession()) => {
       const cacheTag = res.cached ? ` · Cached (${res.cacheSource || 'Instant'})` : '';
       telEngine.textContent = (res.engine || '-') + cacheTag;
-      const ok = Number(res.exitCode) === 0;
-      telStatus.textContent = ok ? (res.cached ? 'Completed (Cached)' : 'Completed') : 'Error / Non-Zero';
-      telStatus.className = ok ? 'is-ok' : 'is-err';
+      const aborted = Boolean(res.aborted);
+      const ok = !aborted && Number(res.exitCode) === 0;
+      telStatus.textContent = aborted ? 'Stopped' : (ok ? (res.cached ? 'Completed (Cached)' : 'Completed') : 'Error / Non-Zero');
+      telStatus.className = aborted ? '' : (ok ? 'is-ok' : 'is-err');
       telTime.textContent = typeof res.elapsedMs === 'number' ? `${res.elapsedMs} ms` : '-';
       telExit.textContent = String(res.exitCode ?? '-');
       if (statusCachePill && store) {
@@ -2197,15 +2574,15 @@ builtins.input = __zcoer_input
 
       const outStr = res.stdout || '';
       const errStr = res.stderr || '';
-      if (errStr) updateProblems(parseCompilerProblems(errStr, getActiveFileName()));
+      if (errStr && !aborted) updateProblems(parseCompilerProblems(errStr, getActiveFileName()));
       else if (ok) updateProblems([]);
 
       const targetSess = sess || ensureTerminalVisible();
       if (outStr) appendToSession(targetSess, outStr);
-      else if (!errStr) appendToSession(targetSess, '(Process exited with code 0 — no stdout output)', 'cmp-term-sys');
+      else if (!errStr && ok) appendToSession(targetSess, '(Process exited with code 0 — no stdout output)', 'cmp-term-sys');
       if (errStr) {
         appendToSession(targetSess, errStr, 'cmp-terminal-err');
-        if (targetSess && targetSess.logEl) {
+        if (!aborted && targetSess && targetSess.logEl) {
           const fixBar = document.createElement('div');
           fixBar.className = 'cmp-term-inline-actions';
           fixBar.innerHTML = `
@@ -2215,7 +2592,55 @@ builtins.input = __zcoer_input
           targetSess.logEl.appendChild(fixBar);
         }
       }
+      const metaLabel = `[${res.engine || getLangMeta(activeLang).runtimeLabel}${res.cached ? ' · HIT' : ''} · ${typeof res.elapsedMs === 'number' ? res.elapsedMs + ' ms' : '-'} · exit ${res.exitCode ?? '-'}]`;
+      appendToSession(targetSess, metaLabel, `cmp-term-meta${res.cached ? ' is-cached' : (ok ? '' : ' is-err')}`);
     };
+
+    const beginRunState = (label = 'Running...') => {
+      isRunning = true;
+      activeRunAbort = new AbortController();
+      runStartedAt = performance.now();
+      if (runBtn) { runBtn.disabled = true; runBtn.textContent = label; }
+      if (stopBtn) stopBtn.style.display = 'inline-flex';
+      telStatus.textContent = 'Running...';
+      telStatus.className = '';
+      telTime.textContent = '0 ms';
+      telExit.textContent = '-';
+      clearInterval(runTickTimer);
+      runTickTimer = setInterval(() => {
+        if (!isRunning) { clearInterval(runTickTimer); return; }
+        const sec = ((performance.now() - runStartedAt) / 1000).toFixed(1);
+        telTime.textContent = `${sec} s`;
+        if (runBtn && !runBtn.textContent.includes('Pyodide')) runBtn.textContent = `Running ${sec}s...`;
+      }, 150);
+      return activeRunAbort.signal;
+    };
+
+    const endRunState = () => {
+      isRunning = false;
+      activeRunAbort = null;
+      clearInterval(runTickTimer);
+      runTickTimer = null;
+      if (stopBtn) stopBtn.style.display = 'none';
+      if (runBtn) {
+        runBtn.disabled = false;
+        runBtn.innerHTML = `${ZCOER.icon('play', 13)} Run Code`;
+      }
+    };
+
+    const stopActiveExecution = () => {
+      if (activeRunAbort) {
+        try { activeRunAbort.abort(makeAbortError()); } catch {}
+        showToast('Stopped running program');
+      }
+      const s = getActiveSession();
+      if (s && s.stdinPending) {
+        s.stdinPending = null;
+        updatePromptLabel(s);
+        appendToSession(s, '^C (input cancelled)', 'cmp-term-sys');
+      }
+    };
+    stopBtn?.addEventListener('click', stopActiveExecution);
 
     global.addEventListener('message', (ev) => {
       if (!ev.data || ev.data.source !== 'zcoer-web-cmp' || activeLang !== 'web') return;
@@ -2242,35 +2667,33 @@ builtins.input = __zcoer_input
       }
 
       const cmdHeader = `${termPromptEl.textContent} run ${getActiveFileName()}${forceFresh ? ' --fresh' : ''}`;
-      if (!stdinEl.value.trim() && maybePromptInteractiveStdin(targetSess, activeLang, srcCode, stdinEl.value, cmdHeader)) {
+      const curDir = activeVfsPath ? splitParentBase(activeVfsPath).parent : '~';
+      if (!stdinEl.value.trim() && maybePromptInteractiveStdin(targetSess, activeLang, srcCode, stdinEl.value, cmdHeader, curDir)) {
         return;
       }
 
-      isRunning = true;
-      runBtn.disabled = true;
-      runBtn.textContent = activeLang === 'python' && pyMode === 'wasm' ? 'Loading / Running Pyodide...' : 'Running...';
-      telStatus.textContent = 'Running...';
-      telStatus.className = '';
-      telTime.textContent = '...';
-      telExit.textContent = '-';
+      const sig = beginRunState(activeLang === 'python' && pyMode === 'wasm' ? 'Loading Pyodide...' : 'Running...');
       appendToSession(targetSess, cmdHeader, 'cmp-term-cmd');
 
       try {
-        const curDir = activeVfsPath ? splitParentBase(activeVfsPath).parent : '~';
-        const res = await executeCode(activeLang, srcCode, stdinEl.value, pyMode, forceFresh, getExecContext(activeLang, srcCode, curDir));
+        const ctx = getExecContext(activeLang, srcCode, curDir);
+        ctx.signal = sig;
+        const res = await executeCode(activeLang, srcCode, stdinEl.value, pyMode, forceFresh, ctx);
         renderOutput(res, targetSess);
       } catch (err) {
-        renderOutput({
-          engine: getLangMeta(activeLang).runtimeLabel,
-          exitCode: 1,
-          elapsedMs: 0,
-          stdout: '',
-          stderr: `${err && err.message ? err.message : 'Execution failed'}. Check internet for cloud compilers or switch to JavaScript / HTML / Python WASM.`
-        }, targetSess);
+        if (err && err.name === 'AbortError') {
+          renderOutput({ engine: getLangMeta(activeLang).runtimeLabel, exitCode: 130, elapsedMs: Math.round(performance.now() - runStartedAt), stdout: '', stderr: 'Execution stopped by user.', aborted: true }, targetSess);
+        } else {
+          renderOutput({
+            engine: getLangMeta(activeLang).runtimeLabel,
+            exitCode: 1,
+            elapsedMs: Math.round(performance.now() - runStartedAt),
+            stdout: '',
+            stderr: `${err && err.message ? err.message : 'Execution failed'}. Check internet for cloud compilers or switch to JavaScript / TypeScript / SQL WASM / HTML / Python WASM.`
+          }, targetSess);
+        }
       } finally {
-        isRunning = false;
-        runBtn.disabled = false;
-        runBtn.innerHTML = `${ZCOER.icon('play', 14)} Run Code`;
+        endRunState();
       }
     };
 
@@ -2492,20 +2915,35 @@ builtins.input = __zcoer_input
         runWebPreview();
         return { stdout: '[HTML/CSS/JS live preview rendered]', stderr: '', exitCode: 0 };
       }
-      telStatus.textContent = 'Running...';
-      telStatus.className = '';
-      telTime.textContent = '...';
-      telExit.textContent = '-';
-      const res = await executeCode(langId, sourceCode, stdinText, pyMode, false, getExecContext(langId, sourceCode, baseDir));
-      telEngine.textContent = res.engine || langId;
-      const ok = Number(res.exitCode) === 0;
-      telStatus.textContent = ok ? 'Completed' : 'Error / Non-Zero';
-      telStatus.className = ok ? 'is-ok' : 'is-err';
-      telTime.textContent = typeof res.elapsedMs === 'number' ? `${res.elapsedMs} ms` : '-';
-      telExit.textContent = String(res.exitCode ?? '-');
-      if (res.stderr) updateProblems(parseCompilerProblems(res.stderr, getActiveFileName()));
-      else if (ok) updateProblems([]);
-      return res;
+      const sig = beginRunState(langId === 'python' && pyMode === 'wasm' ? 'Loading Pyodide...' : 'Running...');
+      try {
+        const ctx = getExecContext(langId, sourceCode, baseDir);
+        ctx.signal = sig;
+        const res = await executeCode(langId, sourceCode, stdinText, pyMode, false, ctx);
+        const ok = !res.aborted && Number(res.exitCode) === 0;
+        telEngine.textContent = (res.engine || langId) + (res.cached ? ` · Cached (${res.cacheSource || 'Instant'})` : '');
+        telStatus.textContent = res.aborted ? 'Stopped' : (ok ? (res.cached ? 'Completed (Cached)' : 'Completed') : 'Error / Non-Zero');
+        telStatus.className = res.aborted ? '' : (ok ? 'is-ok' : 'is-err');
+        telTime.textContent = typeof res.elapsedMs === 'number' ? `${res.elapsedMs} ms` : '-';
+        telExit.textContent = String(res.exitCode ?? '-');
+        if (res.stderr && !res.aborted) updateProblems(parseCompilerProblems(res.stderr, getActiveFileName()));
+        else if (ok) updateProblems([]);
+        if (statusCachePill && store) {
+          const cnt = store.getExecCount();
+          statusCachePill.textContent = res.cached ? `Cache: HIT (${cnt})` : `Cache: ${cnt} saved`;
+        }
+        return res;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          telStatus.textContent = 'Stopped';
+          telStatus.className = '';
+          telExit.textContent = '130';
+          return { engine: langId, stdout: '', stderr: 'Execution stopped by user.', exitCode: 130, elapsedMs: Math.round(performance.now() - runStartedAt), aborted: true };
+        }
+        throw err;
+      } finally {
+        endRunState();
+      }
     };
 
     const unescapeCString = (s) => String(s || '')
@@ -2536,79 +2974,122 @@ builtins.input = __zcoer_input
       return literals.join('');
     };
 
+    const isOffsetInsideLoop = (langId, stripped, offset) => {
+      if (langId === 'python') {
+        const before = stripped.slice(0, offset);
+        const lines = before.split('\n');
+        const curLine = lines[lines.length - 1] || '';
+        const curIndent = (curLine.match(/^(\s*)/) || ['', ''])[1].length;
+        for (let j = lines.length - 2; j >= 0; j--) {
+          const raw = lines[j];
+          if (!raw.trim()) continue;
+          const ind = (raw.match(/^(\s*)/) || ['', ''])[1].length;
+          if (ind < curIndent && /^(?:for|while)\b.*:/.test(raw.trim())) return true;
+          if (ind === 0) break;
+        }
+        return false;
+      }
+      // Track brace depth + active loop blocks up to character `offset` (works for 1-line & multi-line code!)
+      let depth = 0;
+      const loopDepths = [];
+      let singleStmtLoopDepth = -1;
+      for (let i = 0; i < offset; i++) {
+        const ch = stripped[i];
+        if (ch === '"' || ch === "'") {
+          const q = ch; i++;
+          while (i < offset && stripped[i] !== q) { if (stripped[i] === '\\') i++; i++; }
+          continue;
+        }
+        if ((ch === 'f' || ch === 'w') && /\b(?:for|while)\s*\(/.test(stripped.slice(i, i + 12)) && !/\w/.test(stripped[i - 1] || '')) {
+          let p = stripped.indexOf('(', i);
+          let pd = 0;
+          if (p >= 0) {
+            for (; p < stripped.length; p++) {
+              if (stripped[p] === '(') pd++;
+              else if (stripped[p] === ')') { pd--; if (pd === 0) break; }
+            }
+            if (p < offset) {
+              let k = p + 1;
+              while (k < stripped.length && /\s/.test(stripped[k])) k++;
+              if (stripped[k] === '{') loopDepths.push(depth + 1);
+              else if (stripped[k] !== ';') singleStmtLoopDepth = depth;
+              i = p;
+              continue;
+            }
+          }
+        }
+        if (ch === '{') depth++;
+        else if (ch === '}') {
+          depth = Math.max(0, depth - 1);
+          while (loopDepths.length && depth < loopDepths[loopDepths.length - 1]) loopDepths.pop();
+        } else if (ch === ';' && singleStmtLoopDepth === depth) {
+          singleStmtLoopDepth = -1;
+        }
+      }
+      return loopDepths.length > 0 || singleStmtLoopDepth === depth;
+    };
+
     const extractInteractiveSteps = (langId, src) => {
       const stripped = String(src || '')
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/\/\/[^\n]*/g, '')
         .replace(/#[^\n]*/g, (m) => (/^\s*#\s*(?:include|define|ifdef|pragma)/.test(m) ? m : ''));
-      const lines = stripped.split('\n');
-      const hasLoop = /\b(?:for|while)\s*\(/.test(stripped) || /^\s*(?:for|while)\b.*:/m.test(stripped);
       const steps = [];
-      let lastInputLine = -1;
+      let inputRe;
+      if (langId === 'c' || langId === 'cpp') {
+        inputRe = /\bscanf\s*\(\s*"((?:[^"\\]|\\.)*)"|\bcin\s*((?:\s*>>[^;]+)+)|\b(?:fgets|getline|gets|getchar)\s*\(/g;
+      } else if (langId === 'python') {
+        inputRe = /\binput\s*\(\s*(?:["']((?:[^"'\\]|\\.)*)["'])?\s*\)|sys\.stdin/g;
+      } else if (langId === 'java') {
+        inputRe = /\.\s*next(Int|Double|Float|Long|Line|Short|Byte)?\s*\(\s*\)/g;
+      } else if (langId === 'javascript' || langId === 'typescript') {
+        inputRe = /\bprompt\s*\(\s*(?:["']((?:[^"'\\]|\\.)*)["'])?\s*\)|\breadline\s*\(/g;
+      } else {
+        return { hasLoop: false, steps: [] };
+      }
 
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        let matched = false;
+      let lastOffset = 0;
+      let hasLoop = false;
+      let m;
+      while ((m = inputRe.exec(stripped)) !== null) {
+        const hitText = m[0];
         let expectedTokens = 1;
         let takeLine = false;
         let inlinePrompt = '';
-
         if (langId === 'c' || langId === 'cpp') {
-          const scanfM = line.match(/\bscanf\s*\(\s*"((?:[^"\\]|\\.)*)"/);
-          if (scanfM) {
-            matched = true;
-            const fmt = scanfM[1].replace(/%%/g, '');
+          if (m[1] !== undefined) {
+            const fmt = m[1].replace(/%%/g, '');
             const specs = fmt.match(/%(?!\*)[-+#0 .*\dhlLjzt]*[diuoxXfFeEgGaAcspn]/g) || [];
             expectedTokens = Math.max(1, specs.length);
-          } else if (/\bcin\s*>>/.test(line)) {
-            matched = true;
-            expectedTokens = Math.max(1, (line.match(/>>/g) || []).length);
-          } else if (/\b(?:fgets|getline|gets|getchar)\s*\(/.test(line)) {
-            matched = true;
+          } else if (m[2] !== undefined) {
+            expectedTokens = Math.max(1, (m[2].match(/>>/g) || []).length);
+          } else {
             takeLine = true;
           }
         } else if (langId === 'python') {
-          const pyIn = line.match(/\binput\s*\(\s*(?:["']((?:[^"'\\]|\\.)*)["'])?\s*\)/);
-          if (pyIn) {
-            matched = true;
-            takeLine = true;
-            inlinePrompt = unescapeCString(pyIn[1] || '');
-          } else if (/sys\.stdin/.test(line)) {
-            matched = true;
-            takeLine = true;
-          }
+          takeLine = true;
+          inlinePrompt = unescapeCString(m[1] || '');
         } else if (langId === 'java') {
-          if (/\.\s*next(?:Int|Double|Float|Long|Line|Short|Byte)?\s*\(\s*\)/.test(line)) {
-            matched = true;
-            takeLine = /\.nextLine\s*\(/.test(line);
-          }
-        } else if (langId === 'javascript' || langId === 'typescript') {
-          const jsPrompt = line.match(/\bprompt\s*\(\s*(?:["']((?:[^"'\\]|\\.)*)["'])?\s*\)/);
-          if (jsPrompt) {
-            matched = true;
-            takeLine = true;
-            inlinePrompt = unescapeCString(jsPrompt[1] || '');
-          } else if (/\breadline\s*\(/.test(line)) {
-            matched = true;
-            takeLine = true;
-          }
+          takeLine = m[1] === 'Line';
+        } else {
+          takeLine = true;
+          inlinePrompt = unescapeCString(m[1] || '');
         }
 
-        if (matched) {
-          const lookbackStart = Math.max(lastInputLine + 1, i - 6);
-          const precedingRaw = inlinePrompt || extractPromptStringFromLines(lines.slice(lookbackStart, i + 1));
-          const splitIdx = precedingRaw.lastIndexOf('\n');
-          const prefixBlock = splitIdx >= 0 ? precedingRaw.slice(0, splitIdx + 1) : '';
-          const inlineLine = splitIdx >= 0 ? precedingRaw.slice(splitIdx + 1) : precedingRaw;
-          steps.push({
-            expectedTokens,
-            takeLine,
-            precedingBlock: prefixBlock,
-            prompt: inlineLine || 'stdin>',
-            rawShown: precedingRaw
-          });
-          lastInputLine = i;
-        }
+        const beforeSlice = stripped.slice(lastOffset, m.index);
+        const precedingRaw = inlinePrompt || extractPromptStringFromLines([beforeSlice]);
+        const splitIdx = precedingRaw.lastIndexOf('\n');
+        const prefixBlock = splitIdx >= 0 ? precedingRaw.slice(0, splitIdx + 1) : '';
+        const inlineLine = splitIdx >= 0 ? precedingRaw.slice(splitIdx + 1) : precedingRaw;
+        if (isOffsetInsideLoop(langId, stripped, m.index)) hasLoop = true;
+        steps.push({
+          expectedTokens,
+          takeLine,
+          precedingBlock: prefixBlock,
+          prompt: inlineLine || 'stdin>',
+          rawShown: precedingRaw
+        });
+        lastOffset = m.index + hitText.length;
       }
       return { hasLoop, steps };
     };
@@ -2623,7 +3104,7 @@ builtins.input = __zcoer_input
       return out.replace(/^\r?\n/, '');
     };
 
-    const maybePromptInteractiveStdin = (sess, langId, src, existingStdin, cmdHeader = null) => {
+    const maybePromptInteractiveStdin = (sess, langId, src, existingStdin, cmdHeader = null, baseDir = '~') => {
       if (existingStdin && String(existingStdin).length > 0) return false;
       if (!sourceReadsStdin(langId, src)) return false;
       const plan = extractInteractiveSteps(langId, src);
@@ -2638,6 +3119,7 @@ builtins.input = __zcoer_input
       sess.stdinPending = {
         langId,
         src,
+        baseDir: baseDir || '~',
         hasLoop: plan.hasLoop,
         steps: plan.steps,
         stepIdx: 0,
@@ -2697,8 +3179,8 @@ builtins.input = __zcoer_input
         if (res.stderr) appendToSession(sess, res.stderr, 'cmp-terminal-err');
       } else if (sess.replMode === 'python') {
         try {
-          if (pyMode === 'wasm' && typeof global.loadPyodide === 'function') {
-            const r = await runPyodide(line, '');
+          if (pyMode === 'wasm') {
+            const r = await runPyodide(line, '', true);
             if (r.stdout) appendToSession(sess, r.stdout);
             if (r.stderr) appendToSession(sess, r.stderr, 'cmp-terminal-err');
             return;
@@ -3096,9 +3578,9 @@ builtins.input = __zcoer_input
           const rf = readVfsFile(fname, sess.cwd);
           if (!rf.exists) { errText = `python: can't open file '${fname}'`; exitCode = 2; }
           else if (!rf.content.trim()) { errText = `python: '${fname}' is empty`; exitCode = 1; }
-          else if (maybePromptInteractiveStdin(sess, 'python', rf.content, stdinOverride)) { return 0; }
+          else if (maybePromptInteractiveStdin(sess, 'python', rf.content, stdinOverride, null, splitParentBase(rf.vPath).parent)) { return 0; }
           else {
-            const res = await runDirectCodeAndReport(sess, 'python', rf.content, stdinOverride);
+            const res = await runDirectCodeAndReport(sess, 'python', rf.content, stdinOverride, splitParentBase(rf.vPath).parent);
             outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
           }
         }
@@ -3140,16 +3622,20 @@ builtins.input = __zcoer_input
         if (!rf.exists) { errText = `${bin}: error: ${srcFile}: No such file or directory`; exitCode = 1; }
         else if (!rf.content.trim()) { errText = `${bin}: fatal error: ${srcFile} is empty`; exitCode = 1; }
         else {
-          const res = await runDirectCodeAndReport(sess, langId, rf.content, stdinOverride);
+          const fileDir = splitParentBase(rf.vPath).parent;
+          const compileStdin = explicitCompile && sourceReadsStdin(langId, rf.content) && !stdinOverride ? '0 0 0 0 0\n' : stdinOverride;
+          const res = await runDirectCodeAndReport(sess, langId, rf.content, compileStdin, fileDir);
           exitCode = Number(res.exitCode ?? 0);
-          if (exitCode !== 0) {
+          if (exitCode !== 0 && !res.aborted) {
             errText = res.stderr || `${bin}: compilation failed`;
+          } else if (res.aborted) {
+            errText = res.stderr || 'Compilation stopped.';
           } else {
             const binVPath = normalizeVfsPath(outName, sess.cwd);
-            vfs.bins[binVPath] = { langId, srcFile, code: rf.content, updatedAt: Date.now() };
+            vfs.bins[binVPath] = { langId, srcFile, baseDir: fileDir, code: rf.content, updatedAt: Date.now() };
             saveVfs();
             renderExplorerTree();
-            if (explicitCompile) outText = `Compiled ${srcFile} -> ${outName} (run ./${outName.replace(/^\.\//, '')})`;
+            if (explicitCompile) outText = `Compiled ${srcFile} -> ${outName} (${res.elapsedMs || 0} ms) · run ./${outName.replace(/^\.\//, '')}`;
             else outText = res.stdout || '';
             if (res.stderr) errText = res.stderr;
           }
@@ -3159,26 +3645,30 @@ builtins.input = __zcoer_input
         const rf = readVfsFile(srcFile, sess.cwd);
         if (!rf.exists || !rf.content.trim()) { errText = `javac: file not found or empty: ${srcFile}`; exitCode = 1; }
         else {
-          const res = await runDirectCodeAndReport(sess, 'java', rf.content, stdinOverride);
+          const compileStdin = sourceReadsStdin('java', rf.content) && !stdinOverride ? '0 0 0 0 0\n' : stdinOverride;
+          const res = await runDirectCodeAndReport(sess, 'java', rf.content, compileStdin, splitParentBase(rf.vPath).parent);
           exitCode = Number(res.exitCode ?? 0);
           if (exitCode !== 0) errText = res.stderr || 'javac: compilation failed';
           else {
             const clsMatch = rf.content.match(/\b(?:public\s+)?class\s+([A-Za-z_$][\w$]*)/);
             const clsName = clsMatch ? clsMatch[1] : 'Main';
-            vfs.bins[normalizeVfsPath(clsName, sess.cwd)] = { langId: 'java', srcFile, code: rf.content, updatedAt: Date.now() };
+            vfs.bins[normalizeVfsPath(clsName, sess.cwd)] = { langId: 'java', srcFile, baseDir: splitParentBase(rf.vPath).parent, code: rf.content, updatedAt: Date.now() };
             saveVfs();
             renderExplorerTree();
-            outText = `Compiled ${srcFile} -> ${clsName}.class (run: java ${clsName})`;
+            outText = `Compiled ${srcFile} -> ${clsName}.class (${res.elapsedMs || 0} ms) · run: java ${clsName}`;
           }
         }
       } else if (bin === 'java') {
         const clsName = (args[0] || 'Main').replace(/\.class$/i, '');
         const binEntry = vfs.bins[normalizeVfsPath(clsName, sess.cwd)];
-        const javaCode = binEntry ? binEntry.code : readVfsFile('Main.java', sess.cwd).content;
+        const clsFile = readVfsFile(`${clsName}.java`, sess.cwd);
+        const mainFile = readVfsFile('Main.java', sess.cwd);
+        const javaCode = binEntry ? binEntry.code : (clsFile.exists ? clsFile.content : mainFile.content);
+        const javaDir = binEntry ? (binEntry.baseDir || sess.cwd) : (clsFile.exists ? splitParentBase(clsFile.vPath).parent : sess.cwd);
         if (!javaCode.trim()) { errText = `Error: Could not find or load main class ${clsName}`; exitCode = 1; }
-        else if (maybePromptInteractiveStdin(sess, 'java', javaCode, stdinOverride)) { return 0; }
+        else if (maybePromptInteractiveStdin(sess, 'java', javaCode, stdinOverride, null, javaDir)) { return 0; }
         else {
-          const res = await runDirectCodeAndReport(sess, 'java', javaCode, stdinOverride);
+          const res = await runDirectCodeAndReport(sess, 'java', javaCode, stdinOverride, javaDir);
           outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
         }
       } else if (bin === 'tsc' || bin === 'ts-node') {
@@ -3226,10 +3716,10 @@ builtins.input = __zcoer_input
             runWebPreview(rawTarget ? normalizeVfsPath(rawTarget, sess.cwd) : null);
             suppressEmit = true;
           } else if (!runSrc.trim()) {
-            appendToSession(sess, 'Editor is empty. Write your code above or load an optional snippet:', 'cmp-terminal-err');
+            appendToSession(sess, rawTarget ? `File '${rawTarget}' is empty. Write your code above or load an optional snippet:` : 'Editor is empty. Write your code above or load an optional snippet:', 'cmp-terminal-err');
             appendEmptyEditorAction(sess);
             return 1;
-          } else if (maybePromptInteractiveStdin(sess, targetLang, runSrc, stdinOverride)) {
+          } else if (maybePromptInteractiveStdin(sess, targetLang, runSrc, stdinOverride, null, targetBaseDir)) {
             return 0;
           } else {
             const res = await runDirectCodeAndReport(sess, targetLang, runSrc, stdinOverride, targetBaseDir);
@@ -3241,14 +3731,15 @@ builtins.input = __zcoer_input
         const compiled = vfs.bins[normTarget];
         const liveSrc = getEditorCode();
         if (compiled) {
-          if (maybePromptInteractiveStdin(sess, compiled.langId, compiled.code, stdinOverride)) return 0;
-          const res = await runDirectCodeAndReport(sess, compiled.langId, compiled.code, stdinOverride);
+          const binDir = compiled.baseDir || sess.cwd;
+          if (maybePromptInteractiveStdin(sess, compiled.langId, compiled.code, stdinOverride, null, binDir)) return 0;
+          const res = await runDirectCodeAndReport(sess, compiled.langId, compiled.code, stdinOverride, binDir);
           outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
         } else if (bin === './a.out' || bin === 'a.out') {
           if (!liveSrc.trim()) { errText = 'bash: ./a.out: No binary found & editor is empty.'; exitCode = 127; }
-          else if (maybePromptInteractiveStdin(sess, activeLang, liveSrc, stdinOverride)) return 0;
+          else if (maybePromptInteractiveStdin(sess, activeLang, liveSrc, stdinOverride, null, sess.cwd)) return 0;
           else {
-            const res = await runDirectCodeAndReport(sess, activeLang, liveSrc, stdinOverride);
+            const res = await runDirectCodeAndReport(sess, activeLang, liveSrc, stdinOverride, sess.cwd);
             outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
           }
         } else {
@@ -3307,20 +3798,18 @@ builtins.input = __zcoer_input
           const sp = sess.stdinPending;
           const finishInteractiveRun = async () => {
             sess.stdinPending = null;
-            isRunning = true;
-            if (runBtn) { runBtn.disabled = true; runBtn.textContent = 'Running...'; }
             if (termPromptEl) { termPromptEl.className = 'cmp-term-prompt is-stdin'; termPromptEl.textContent = ''; }
             try {
-              const res = await runDirectCodeAndReport(sess, sp.langId, sp.src, sp.collectedLines.join('\n'));
+              const res = await runDirectCodeAndReport(sess, sp.langId, sp.src, sp.collectedLines.join('\n'), sp.baseDir || '~');
               const cleanOut = stripPrintedPrompts(res.stdout || '', sp.shownPrompts);
               if (cleanOut) appendToSession(sess, cleanOut);
-              else if (!res.stderr) appendToSession(sess, '(Process exited cleanly)', 'cmp-term-sys');
+              else if (!res.stderr && !res.aborted) appendToSession(sess, '(Process exited cleanly)', 'cmp-term-sys');
               if (res.stderr) appendToSession(sess, res.stderr, 'cmp-terminal-err');
+              const ok = !res.aborted && Number(res.exitCode) === 0;
+              appendToSession(sess, `[${res.engine || sp.langId}${res.cached ? ' · HIT' : ''} · ${typeof res.elapsedMs === 'number' ? res.elapsedMs + ' ms' : '-'} · exit ${res.exitCode ?? '-'}]`, `cmp-term-meta${res.cached ? ' is-cached' : (ok ? '' : ' is-err')}`);
             } catch (err) {
               appendToSession(sess, String(err && err.message ? err.message : err), 'cmp-terminal-err');
             } finally {
-              isRunning = false;
-              if (runBtn) { runBtn.disabled = false; runBtn.innerHTML = `${ZCOER.icon('play', 13)} Run Code`; }
               updatePromptLabel(sess);
               termInputEl?.focus();
             }
@@ -4005,14 +4494,17 @@ builtins.input = __zcoer_input
     const formatDocument = () => {
       const raw = getEditorCode();
       if (!raw.trim()) return;
+      const savedCur = cm ? cm.getCursor() : null;
+      const savedScroll = cm ? cm.getScrollInfo() : null;
       const lines = raw.replace(/\r/g, '').split('\n');
+      const unit = ' '.repeat(tabIndentSize || 2);
       let level = 0;
       const formatted = lines.map((line) => {
         const trimmed = line.trim();
         if (!trimmed) return '';
         if (['c', 'cpp', 'java', 'javascript', 'typescript'].includes(activeLang)) {
           if (/^[}\])]/.test(trimmed)) level = Math.max(0, level - 1);
-          const out = '  '.repeat(level) + trimmed;
+          const out = unit.repeat(level) + trimmed;
           const opens = (trimmed.match(/{/g) || []).length;
           const closes = (trimmed.match(/}/g) || []).length;
           level = Math.max(0, level + opens - (trimmed.startsWith('}') ? Math.max(0, closes - 1) : closes));
@@ -4021,6 +4513,10 @@ builtins.input = __zcoer_input
         return line.replace(/\s+$/g, '');
       });
       setEditorCode(formatted.join('\n'));
+      if (cm && savedCur) {
+        cm.setCursor({ line: Math.min(savedCur.line, cm.lineCount() - 1), ch: savedCur.ch });
+        if (savedScroll) cm.scrollTo(savedScroll.left, savedScroll.top);
+      }
       persistCurrentDraft();
       showToast('Formatted document (Alt+Shift+F)');
     };
@@ -4092,9 +4588,14 @@ builtins.input = __zcoer_input
     langSel.addEventListener('change', (e) => selectLanguage(e.target.value));
     pyRuntimeBtn.addEventListener('click', () => {
       pyMode = pyMode === 'cloud' ? 'wasm' : 'cloud';
-      pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Runtime: Browser Pyodide WASM' : 'Runtime: Instant Sandbox';
-      pyRuntimeBtn.className = pyMode === 'wasm' ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
-      showToast(pyMode === 'wasm' ? 'Switched Python to Browser WASM (Pyodide)' : 'Switched Python to Instant Sandbox');
+      pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Py: WASM (0ms)' : 'Py: Fast Cloud';
+      pyRuntimeBtn.classList.toggle('is-on', pyMode === 'wasm');
+      if (pyMode === 'wasm') {
+        ensurePyodide().then(() => showToast('Pyodide WASM ready — instant offline Python!')).catch(() => {});
+        showToast('Loading Browser Python WASM (Pyodide)...');
+      } else {
+        showToast('Switched Python to Fast Cloud (Godbolt + Judge0)');
+      }
     });
     fontSel.addEventListener('change', (e) => {
       document.documentElement.style.setProperty('--cmp-font', e.target.value);
@@ -4259,6 +4760,17 @@ builtins.input = __zcoer_input
     };
 
     let paletteFilterMode = 'all';
+    let paletteItemsCache = [];
+    let paletteSelIdx = 0;
+
+    const updatePaletteHighlight = () => {
+      if (!paletteList) return;
+      const btns = Array.from(paletteList.querySelectorAll('[data-pal-idx]'));
+      btns.forEach((b, i) => {
+        b.classList.toggle('is-selected', i === paletteSelIdx);
+        if (i === paletteSelIdx && typeof b.scrollIntoView === 'function') b.scrollIntoView({ block: 'nearest' });
+      });
+    };
     const renderPaletteItems = (query = '') => {
       if (!paletteList) return;
       const rawInput = String(query || '').trim();
@@ -4345,6 +4857,7 @@ builtins.input = __zcoer_input
       const commands = paletteFilterMode === 'snippet' ? [] : [
         { kind: 'Command', title: 'Run Active Program (Cached)', hint: 'Ctrl+Enter / F5', run: () => handleRun(false) },
         { kind: 'Command', title: 'Force Fresh Run (Bypass Cache)', hint: 'Ctrl+Shift+Enter', run: () => handleRun(true) },
+        { kind: 'Command', title: 'Stop Running Program', hint: 'Shift+F5', run: () => stopActiveExecution() },
         { kind: 'Command', title: 'Switch / Manage Workspace Instances', hint: 'Alt+W', run: () => openPalette('workspaces') },
         { kind: 'Command', title: 'Split Editor Right', hint: 'Ctrl+\\', run: toggleSplitEditor },
         { kind: 'Command', title: 'Rename Active File', hint: 'F2', run: () => startInlineRename({ kind: activeVfsPath ? 'file' : 'builtin', vPath: activeVfsPath || `~/${getLangMeta(activeLang).file}`, langId: activeVfsPath ? null : activeLang }) },
@@ -4376,8 +4889,10 @@ builtins.input = __zcoer_input
         ? [...fileItems, ...commands]
         : (paletteFilterMode === 'snippet' ? snippetItems : [...commands, ...snippetItems, ...fileItems]);
       const all = basePool.filter((item) => !q || item.title.toLowerCase().includes(q) || item.kind.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q));
+      paletteItemsCache = all;
+      paletteSelIdx = 0;
       paletteList.innerHTML = all.length ? all.map((item, idx) => `
-        <button type="button" class="cmp-palette-item" data-pal-idx="${idx}">
+        <button type="button" class="cmp-palette-item ${idx === 0 ? 'is-selected' : ''}" data-pal-idx="${idx}">
           <div>
             <div style="font-size:13px; font-weight:700;">${esc(item.title)}</div>
             <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(item.hint)}</div>
@@ -4530,6 +5045,22 @@ builtins.input = __zcoer_input
     paletteCloseBtn?.addEventListener('click', () => paletteModal?.classList.remove('open'));
     paletteModal?.addEventListener('click', (e) => { if (e.target === paletteModal) paletteModal.classList.remove('open'); });
     paletteSearch?.addEventListener('input', () => renderPaletteItems(paletteSearch.value));
+    paletteSearch?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (paletteItemsCache.length) { paletteSelIdx = (paletteSelIdx + 1) % paletteItemsCache.length; updatePaletteHighlight(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (paletteItemsCache.length) { paletteSelIdx = (paletteSelIdx - 1 + paletteItemsCache.length) % paletteItemsCache.length; updatePaletteHighlight(); }
+      } else if (e.key === 'Enter') {
+        const picked = paletteItemsCache[paletteSelIdx] || paletteItemsCache[0];
+        if (picked && picked.run) {
+          e.preventDefault();
+          paletteModal?.classList.remove('open');
+          picked.run();
+        }
+      }
+    });
 
     aiHelperBtn?.addEventListener('click', () => openAiModal(currentProblems.length ? 'debug' : 'explain'));
     aiCloseBtn?.addEventListener('click', () => aiModal?.classList.remove('open'));
@@ -4682,6 +5213,11 @@ builtins.input = __zcoer_input
     document.addEventListener('keydown', (e) => {
       const mod = e.ctrlKey || e.metaKey;
       const inEditable = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || (typeof e.target.closest === 'function' && e.target.closest('.CodeMirror')));
+      if (e.key === 'F5' && e.shiftKey) {
+        e.preventDefault();
+        stopActiveExecution();
+        return;
+      }
       if (e.key === 'Escape') {
         closeContextMenu();
         shortcutsModal?.classList.remove('open');
@@ -4747,6 +5283,11 @@ builtins.input = __zcoer_input
     clearOutBtn.addEventListener('click', () => {
       const s = getActiveSession();
       if (s && s.logEl) s.logEl.innerHTML = '';
+      if (s && (s.stdinPending || s.heredocPending)) {
+        s.stdinPending = null;
+        s.heredocPending = null;
+        updatePromptLabel(s);
+      }
       lastOutputText = '';
     });
 
@@ -4776,6 +5317,7 @@ builtins.input = __zcoer_input
           'Cmd-Enter': () => handleRun(false),
           'Ctrl-Shift-Enter': () => handleRun(true),
           'F5': () => handleRun(false),
+          'Shift-F5': () => stopActiveExecution(),
           'Ctrl-S': () => { persistCurrentDraft(); downloadActiveFile(); },
           'Cmd-S': () => { persistCurrentDraft(); downloadActiveFile(); },
           'Ctrl-F': () => openFind(),
@@ -4792,6 +5334,57 @@ builtins.input = __zcoer_input
           'Cmd-/': (editor) => editor.toggleComment({ indent: true }),
           'Alt-Shift-F': () => formatDocument(),
           'Alt-Z': () => toggleWordWrap(),
+          'Alt-Up': (editor) => {
+            const cur = editor.getCursor();
+            if (cur.line <= 0) return;
+            const prev = editor.getLine(cur.line - 1);
+            const mine = editor.getLine(cur.line);
+            editor.replaceRange(mine + '\n' + prev, { line: cur.line - 1, ch: 0 }, { line: cur.line, ch: mine.length });
+            editor.setCursor({ line: cur.line - 1, ch: cur.ch });
+          },
+          'Alt-Down': (editor) => {
+            const cur = editor.getCursor();
+            if (cur.line >= editor.lineCount() - 1) return;
+            const mine = editor.getLine(cur.line);
+            const nxt = editor.getLine(cur.line + 1);
+            editor.replaceRange(nxt + '\n' + mine, { line: cur.line, ch: 0 }, { line: cur.line + 1, ch: nxt.length });
+            editor.setCursor({ line: cur.line + 1, ch: cur.ch });
+          },
+          'Shift-Alt-Down': (editor) => {
+            const cur = editor.getCursor();
+            const mine = editor.getLine(cur.line);
+            editor.replaceRange('\n' + mine, { line: cur.line, ch: mine.length });
+            editor.setCursor({ line: cur.line + 1, ch: cur.ch });
+          },
+          'Shift-Alt-Up': (editor) => {
+            const cur = editor.getCursor();
+            const mine = editor.getLine(cur.line);
+            editor.replaceRange(mine + '\n', { line: cur.line, ch: 0 });
+            editor.setCursor({ line: cur.line, ch: cur.ch });
+          },
+          'Ctrl-L': (editor) => {
+            const cur = editor.getCursor();
+            const lineTxt = editor.getLine(cur.line) || '';
+            if (cur.line < editor.lineCount() - 1) editor.setSelection({ line: cur.line, ch: 0 }, { line: cur.line + 1, ch: 0 });
+            else editor.setSelection({ line: cur.line, ch: 0 }, { line: cur.line, ch: lineTxt.length });
+          },
+          'Ctrl-D': (editor) => {
+            const sel = editor.getSelection();
+            if (!sel) {
+              const w = editor.findWordAt(editor.getCursor());
+              editor.setSelection(w.anchor, w.head);
+            } else {
+              const src = editor.getValue();
+              const endIdx = editor.indexFromPos(editor.getCursor('to'));
+              let nextIdx = src.indexOf(sel, endIdx);
+              if (nextIdx === -1) nextIdx = src.indexOf(sel, 0);
+              if (nextIdx >= 0) {
+                const f = editor.posFromIndex(nextIdx), t = editor.posFromIndex(nextIdx + sel.length);
+                editor.setSelection(f, t);
+                editor.scrollIntoView({ from: f, to: t }, 60);
+              }
+            }
+          },
           'Ctrl-G': () => openGoto(),
           'Cmd-G': () => openGoto(),
           'Ctrl-P': () => openPalette('quickopen'),
@@ -4818,9 +5411,10 @@ builtins.input = __zcoer_input
             splitCodeEl.value = codeEl.value;
           }
         }
-        if (autoPreviewOn && activeLang === 'web' && currentTermView === 'preview') {
+        const isLinkedWebFile = activeVfsPath && /\.(css|js|html|htm)$/i.test(activeVfsPath);
+        if (autoPreviewOn && currentTermView === 'preview' && (activeLang === 'web' || isLinkedWebFile)) {
           clearTimeout(autoPreviewTimer);
-          autoPreviewTimer = setTimeout(() => runWebPreview(), 380);
+          autoPreviewTimer = setTimeout(() => runWebPreview(activeLang === 'web' ? null : '~/index.html'), 380);
         }
       });
       cm.on('cursorActivity', updateCursorPos);

@@ -149,18 +149,23 @@
       return Object.keys(readJson(EXEC_CACHE_KEY, {})).length;
     },
 
-    async executeViaRedis(langId, code, stdin, force = false) {
+    async executeViaRedis(langId, code, stdin, force = false, userSignal = null) {
       if (!hasBackend()) return null;
+      const timeoutSig = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(12000) : null;
+      const sig = userSignal && timeoutSig && typeof AbortSignal.any === 'function'
+        ? AbortSignal.any([userSignal, timeoutSig])
+        : (userSignal || timeoutSig || undefined);
       try {
         const res = await fetch('/api/ide/execute', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ langId, code, stdin, force }),
-          signal: AbortSignal.timeout(22000)
+          signal: sig
         });
         if (!res.ok) return null;
         return await res.json();
-      } catch {
+      } catch (err) {
+        if (userSignal && userSignal.aborted) throw err;
         return null;
       }
     },

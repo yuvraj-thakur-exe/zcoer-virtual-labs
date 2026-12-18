@@ -8,7 +8,7 @@ const path = require('path');
 const config = require('../config');
 
 const ALLOWED_EXT = new Set([
-  '.html', '.htm', '.css', '.js', '.json', '.png', '.jpg', '.jpeg', '.svg',
+  '.html', '.htm', '.css', '.js', '.json', '.wasm', '.png', '.jpg', '.jpeg', '.svg',
   '.gif', '.webp', '.woff', '.woff2', '.ttf', '.eot', '.ico'
 ]);
 
@@ -81,7 +81,7 @@ function buildOfflineManifest() {
   }
 
   return {
-    version: 'zcoer-vlabs-pc-v60',
+    version: 'zcoer-vlabs-pc-v61',
     generatedAt: new Date().toISOString(),
     fileCount: unique.length,
     totalMB: Number((totalBytes / (1024 * 1024)).toFixed(2)),

@@ -123,6 +123,15 @@
         ]
       },
       {
+        "source": "**/*.wasm",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/wasm"
+          }
+        ]
+      },
+      {
         "source": "/assets/@(css|js)/**",
         "headers": [
           {

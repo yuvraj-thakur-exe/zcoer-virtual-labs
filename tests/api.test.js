@@ -157,6 +157,10 @@ test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and
   assert.equal(staticPackRes.status, 200);
   const staticPack = await staticPackRes.json();
   assert.ok(staticPack.files.includes('/404.html'));
+  assert.ok(staticPack.files.includes('/assets/vendor/sqljs/sql-wasm.wasm'));
+
+  const wasmRes = await fetch(`${baseUrl}/assets/vendor/sqljs/sql-wasm.wasm`);
+  assert.equal(wasmRes.status, 200);
 
   const gsvRes = await fetch(`${baseUrl}/google6fe900e7443f16a1.html`);
   assert.equal(gsvRes.status, 200);
