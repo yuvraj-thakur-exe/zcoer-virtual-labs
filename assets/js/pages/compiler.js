@@ -2988,7 +2988,11 @@ builtins.input = __zcoer_input
           telExit.textContent = '130';
           return { engine: langId, stdout: '', stderr: 'Execution stopped by user.', exitCode: 130, elapsedMs: Math.round(performance.now() - runStartedAt), aborted: true };
         }
-        throw err;
+        const msg = String((err && err.message) || err || 'Execution failed');
+        telStatus.textContent = 'Error / Non-Zero';
+        telStatus.className = 'is-err';
+        telExit.textContent = '1';
+        return { engine: langId, stdout: '', stderr: msg, exitCode: 1, elapsedMs: Math.round(performance.now() - runStartedAt) };
       } finally {
         endRunState();
       }

@@ -10,9 +10,18 @@
   const LEGACY_VFS_KEY = 'zcoer_compiler_vfs_v1';
   const WS_INDEX_KEY = 'zcoer_ide_ws_index_v1';
   const WS_DATA_PREFIX = 'zcoer_ide_ws_data_';
-  const EXEC_CACHE_KEY = 'zcoer_cmp_exec_cache_v1';
+  const EXEC_CACHE_KEY = 'zcoer_cmp_exec_cache_v2';
+  const EXEC_CACHE_LEGACY = 'zcoer_cmp_exec_cache_v1';
   const EXEC_TTL_MS = 60 * 60 * 1000;
   const EXEC_MAX_ENTRIES = 40;
+  try { global.localStorage.removeItem(EXEC_CACHE_LEGACY); } catch {}
+
+  function isPoisonedExec(res) {
+    if (!res || typeof res !== 'object') return true;
+    const err = String(res.stderr || '');
+    const eng = String(res.engine || '');
+    return /OCI runtime error|crun:\s*clone:|Resource temporarily unavailable/i.test(err) || /wandbox/i.test(eng) || res.aborted;
+  }
 
   const syncTimers = new Map();
   const scriptPromises = new Map();
@@ -102,7 +111,7 @@
       const k = hashKey(langId, code, stdin);
       const entry = store[k];
       if (!entry) return null;
-      if (Date.now() - entry.ts > EXEC_TTL_MS) {
+      if (Date.now() - entry.ts > EXEC_TTL_MS || isPoisonedExec(entry.res)) {
         delete store[k];
         writeJson(EXEC_CACHE_KEY, store);
         return null;
@@ -117,7 +126,7 @@
     },
 
     setExec(langId, code, stdin, res) {
-      if (!res || typeof res !== 'object') return;
+      if (!res || typeof res !== 'object' || isPoisonedExec(res)) return;
       const store = readJson(EXEC_CACHE_KEY, {});
       const k = hashKey(langId, code, stdin);
       store[k] = {

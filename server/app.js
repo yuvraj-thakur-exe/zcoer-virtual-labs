@@ -440,10 +440,11 @@ function createApp() {
 
     if (!force) {
       const hit = await cache.get(cacheKey);
-      if (hit) {
+      if (hit && !isInfraCrashText(hit.stderr) && !/wandbox/i.test(String(hit.engine || ''))) {
         res.setHeader('X-Cache', 'HIT');
         return res.json({ ...hit, cached: true, cacheSource: cache.getStatus().mode, elapsedMs: 1 });
       }
+      if (hit) await cache.del(cacheKey);
     }
 
     const t0 = Date.now();
