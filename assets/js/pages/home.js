@@ -10,7 +10,7 @@
     ZCOER.shell.init('home');
     const esc = ZCOER.escapeHtml;
 
-    const stats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 272, experimentCount: 2446 };
+    const stats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 271, experimentCount: 2436 };
     const simCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
 
@@ -275,10 +275,14 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
       const discGrid = document.getElementById('disciplinesGrid');
       const curStats = ZCOER.vlabStats || stats;
       if (discGrid && ZCOER.departments) {
-        const catById = Object.fromEntries((ZCOER.vlabCatalog || []).map((c) => [c.id, c]));
+        const allLabs = (ZCOER.vlabCatalog || []).flatMap((c) => c.labs || []);
+        const countByBranch = (branchId) => {
+          const matched = allLabs.filter((l) => Array.isArray(l.branches) && l.branches.includes(branchId));
+          return { labs: matched.length, exps: matched.reduce((s, l) => s + (l.experiments?.length || 0), 0) };
+        };
         const deptCards = ZCOER.departments.map((d) => {
-          const cat = catById[d.broadId];
-          const countLabel = cat ? `${cat.labCount} Labs · ${cat.expCount} Exps` : 'Interactive Workbench';
+          const bc = countByBranch(d.id);
+          const countLabel = bc.labs ? `${bc.labs} Labs · ${bc.exps.toLocaleString()} Exps` : 'Interactive Workbench';
           return `
             <a href="labs.html?dept=${encodeURIComponent(d.id)}" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
               <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
@@ -296,13 +300,28 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
           `;
         });
 
-        const phyCat = catById['phys'];
-        const chemCat = catById['chemsci'];
-        const feLabs = (phyCat ? phyCat.labCount : 0) + (chemCat ? chemCat.labCount : 0);
-        const feExps = (phyCat ? phyCat.expCount : 0) + (chemCat ? chemCat.expCount : 0);
-        const feLabel = feLabs ? `${feLabs} Labs &middot; ${feExps} Exps` : 'Physics &amp; Chemistry Track';
+        const chemCount = countByBranch('chem');
+        const chemLabel = chemCount.labs ? `${chemCount.labs} Labs &middot; ${chemCount.exps.toLocaleString()} Exps` : 'Chemical &amp; Process Labs';
+        const chemCard = `
+          <a href="labs.html?dept=chem" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                <span class="disc-icon">${ZCOER.icon('flask', 20)}</span>
+                <div style="min-width:0;">
+                  <h3 style="font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.25;">Chemical Engineering</h3>
+                  <div style="font-size:12px; font-weight:600; color:var(--primary); margin-top:2px;">${chemLabel}</div>
+                </div>
+              </div>
+              <span class="dept-card-arrow">${ZCOER.icon('arrowRight', 16)}</span>
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">Process control, mass &amp; heat transfer, thermodynamics, fluid mechanics, and applied chemistry labs.</p>
+          </a>
+        `;
+
+        const feCount = countByBranch('fe');
+        const feLabel = feCount.labs ? `${feCount.labs} Labs &middot; ${feCount.exps.toLocaleString()} Exps` : 'Physics, Chemistry &amp; FE Math';
         const feCard = `
-          <a href="labs.html?disc=phys" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <a href="labs.html?dept=fe" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
               <div style="display:flex; align-items:center; gap:12px; min-width:0;">
                 <span class="disc-icon">${ZCOER.icon('atom', 20)}</span>
@@ -313,11 +332,11 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
               </div>
               <span class="dept-card-arrow">${ZCOER.icon('arrowRight', 16)}</span>
             </div>
-            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">First-year foundation labs covering Engineering Physics, Physical Optics, Solid State &amp; Applied Chemistry.</p>
+            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.55;">First-year foundation labs covering Engineering Physics, Mathematics, Optics, Solid State &amp; Applied Chemistry.</p>
           </a>
         `;
 
-        discGrid.innerHTML = [...deptCards, feCard].join('');
+        discGrid.innerHTML = [...deptCards, chemCard, feCard].join('');
       }
 
       // All 10 Active National Virtual Labs Disciplines Grid + Full Matrix Summary Card
@@ -461,7 +480,7 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
     const aboutCopy = {
       overview: secInfo.overview || 'Virtual Labs deliver physical modeling, interactive apparatus simulations, and measured engineering behaviors directly on student workstations without equipment scarcity or setup overhead.',
       features: secInfo.features || 'Each workbench pairs governing equations and structured step-by-step procedures with calibrated live telemetry readouts, offline persistence, local PC backup/restore, and printable HTML/PDF lab reports.',
-      objectives: secInfo.objectives || 'Provide structured practical simulation access across 10 engineering and science disciplines for UG and PG courses with instant web search across 272 national labs.',
+      objectives: secInfo.objectives || 'Provide structured practical simulation access across 10 engineering and science disciplines for UG and PG courses with instant web search across 271 organized national labs.',
       philosophy: secInfo.philosophy || 'Hardware limits or remote campus constraints should never block experimentation. Interactive simulation models convert mathematical equations into observable visual intuition at zero equipment risk.'
     };
     const aboutBody = document.getElementById('aboutTabBody');

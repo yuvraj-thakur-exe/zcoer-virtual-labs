@@ -1,7 +1,6 @@
 /**
- * ZCOER Virtual Labs — 272 Labs & 2,446 Experiments Directory (labs.html)
- * Supports IITB-style Paginated National Experiments Table (Show 10/25/50/100)
- * AND Grouped Collapsible Labs View, Native Interactive Benches, MoE Repos & Bookmarks.
+ * ZCOER Virtual Labs — 271 Labs & 2,436 Experiments Directory (labs.html)
+ * Organized by ZCOER Branch, Discipline, Subject Category & Institute.
  */
 (function (global) {
   'use strict';
@@ -15,15 +14,15 @@
     const params = new URLSearchParams(global.location.search);
     let activeDisc = params.get('disc') || 'all';
     let activeDept = params.get('dept') || '';
-    if (activeDept) {
-      const deptObj = (ZCOER.departments || []).find((d) => d.id === activeDept);
-      if (deptObj && deptObj.broadId) activeDisc = deptObj.broadId;
-    }
+    let activeBranch = params.get('branch') || activeDept || 'all';
+    let activeCat = params.get('cat') || 'all';
 
-    let activeSource = params.get('source') || (activeDept ? 'native' : 'vlab');
+    let activeSource = params.get('source') || 'vlab';
     if (activeSource === 'iitb') activeSource = 'vlab';
     let activeInst = 'all';
-    let vlabLayout = params.get('layout') === 'cards' ? 'cards' : 'table';
+    let vlabLayout = params.get('layout')
+      ? (params.get('layout') === 'cards' ? 'cards' : 'table')
+      : ((activeBranch !== 'all' || activeCat !== 'all') ? 'cards' : 'table');
     let flatLayout = params.get('layout') === 'table' ? 'table' : 'cards';
     let activeStatus = 'all';
     let activeYear = 'all';
@@ -31,7 +30,25 @@
     let pageSize = 25;
     let currentPage = 1;
 
+    const BRANCH_META = {
+      comp: { short: 'COMP', name: 'Computer Engineering', desc: 'Data structures, algorithms, AI/ML, OS, databases, computer architecture, networks & cybersecurity labs.' },
+      it: { short: 'IT', name: 'Information Technology', desc: 'Software systems, databases, web/cloud engineering, networks, security & algorithms labs.' },
+      aids: { short: 'AI&DS', name: 'AI & Data Science', desc: 'Machine learning, deep learning, NLP, probability, statistics, queuing, linear algebra & data science labs.' },
+      aiml: { short: 'AI&ML', name: 'AI & Machine Learning', desc: 'Neural networks, pattern recognition, soft computing, ML/DL, NLP & statistical modeling labs.' },
+      entc: { short: 'E&TC', name: 'E&TC Engineering', desc: 'Digital & analog electronics, VLSI, embedded systems, DSP, communications, 5G & microwave labs.' },
+      ece: { short: 'E&CE', name: 'Electronics & Computer', desc: 'Analog/digital ICs, microcontrollers, VLSI, computer architecture, OS & embedded interfacing labs.' },
+      elec: { short: 'ELEC', name: 'Electrical Engineering', desc: 'Circuits, KCL/KVL, measurements, electrical machines, drives, power electronics, power systems & control labs.' },
+      mech: { short: 'MECH', name: 'Mechanical Engineering', desc: 'Mechanics, vibrations, CAD/CAM, fluid mechanics, thermodynamics, manufacturing & metallurgy labs.' },
+      robo: { short: 'ROBO', name: 'Robotics & Automation', desc: 'Kinematics, dynamics, control systems, sensors, PLCs, mechatronics, drones & automation labs.' },
+      civil: { short: 'CIVIL', name: 'Civil Engineering', desc: 'Structural analysis, concrete, geotechnical, surveying, GIS, hydraulics, environmental & transport labs.' },
+      chem: { short: 'CHEM', name: 'Chemical Engineering', desc: 'Process control, reaction engineering, mass/heat transfer, unit operations & applied chemistry labs.' },
+      fe: { short: 'FE', name: 'Engineering Sciences (FE)', desc: 'First-year foundation labs in Engineering Physics, Chemistry, Mathematics, Basic Electrical & Prototyping.' }
+    };
+    const branchShort = (b) => (BRANCH_META[b] ? BRANCH_META[b].short : String(b || '').toUpperCase());
+
     const deptPills = document.getElementById('deptPills');
+    const branchSelect = document.getElementById('branchFilterSelect');
+    const catSelect = document.getElementById('catFilterSelect');
     const instSelect = document.getElementById('instFilterSelect');
     const yearWrap = document.getElementById('yearFilterWrap');
     const statusWrap = document.getElementById('statusFilterWrap');
@@ -46,10 +63,64 @@
     const layoutWrap = document.getElementById('layoutSwitchWrap');
 
     if (searchTerm && searchInput) searchInput.value = searchTerm;
+    if (branchSelect) branchSelect.value = activeBranch;
 
     const nativeCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
-    const vlabStats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 272, experimentCount: 2446 };
+    const vlabStats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 271, experimentCount: 2436 };
+
+    function labMatchesBranch(lab) {
+      return activeBranch === 'all' || (Array.isArray(lab.branches) && lab.branches.includes(activeBranch));
+    }
+
+    function labMatchesInst(lab, instQ) {
+      return !instQ || (lab.pic || '').toLowerCase().includes(instQ);
+    }
+
+    function populateCategorySelect() {
+      if (!catSelect) return;
+      const instQ = activeInst === 'all' ? '' : activeInst.toLowerCase();
+      const counts = new Map();
+      (ZCOER.vlabCatalog || []).forEach((disc) => {
+        if (activeDisc !== 'all' && disc.id !== activeDisc) return;
+        (disc.labs || []).forEach((lab) => {
+          if (!labMatchesBranch(lab) || !labMatchesInst(lab, instQ)) return;
+          const cat = lab.category || 'General';
+          counts.set(cat, (counts.get(cat) || 0) + 1);
+        });
+      });
+      if (activeCat !== 'all' && !counts.has(activeCat)) activeCat = 'all';
+      const sorted = Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+      const totalLabs = sorted.reduce((s, [, c]) => s + c, 0);
+      catSelect.innerHTML = `<option value="all">All Categories (${totalLabs})</option>` +
+        sorted.map(([cat, cnt]) => `<option value="${esc(cat)}">${esc(cat)} (${cnt})</option>`).join('');
+      catSelect.value = activeCat;
+    }
+
+    function renderBranchChips(branches, limit) {
+      if (!Array.isArray(branches) || !branches.length) return '';
+      const max = limit || 4;
+      const shown = branches.slice(0, max);
+      const extra = branches.length - shown.length;
+      return shown.map((b) => `<span style="font-size:10.5px; font-weight:600; padding:1px 6px; border-radius:4px; border:1px solid var(--border); background:var(--bg-subtle); color:var(--ink-2); white-space:nowrap;">${esc(branchShort(b))}</span>`).join('') +
+        (extra > 0 ? `<span style="font-size:10.5px; font-weight:600; padding:1px 5px; border-radius:4px; color:var(--muted); white-space:nowrap;" title="${esc(branches.slice(max).map(branchShort).join(', '))}">+${extra}</span>` : '');
+    }
+
+    function resetAllVlabFilters() {
+      activeDisc = 'all';
+      activeBranch = 'all';
+      activeDept = '';
+      activeCat = 'all';
+      activeInst = 'all';
+      searchTerm = '';
+      currentPage = 1;
+      if (searchInput) searchInput.value = '';
+      if (branchSelect) branchSelect.value = 'all';
+      if (instSelect) instSelect.value = 'all';
+      populateCategorySelect();
+      renderFilterPills();
+      render();
+    }
 
     function updateHeaderMeta(crumbTitle, descText) {
       if (crumbEl) {
@@ -85,8 +156,22 @@
 
     function renderFilterPills() {
       if (activeSource === 'vlab') {
-        const discs = [{ id: 'all', label: `All ${vlabStats.disciplineCount} Disciplines (${vlabStats.labCount})` }].concat(
-          (ZCOER.vlabCatalog || []).map((d) => ({ id: d.id, label: `${d.short} (${d.labCount} · ${d.expCount})` }))
+        const instQ = activeInst === 'all' ? '' : activeInst.toLowerCase();
+        const discSlices = (ZCOER.vlabCatalog || []).map((d) => {
+          const matchingLabs = (d.labs || []).filter((lab) => labMatchesBranch(lab) && labMatchesInst(lab, instQ));
+          const expSum = matchingLabs.reduce((s, l) => s + (l.experiments?.length || 0), 0);
+          return { id: d.id, short: d.short, labs: matchingLabs.length, exps: expSum };
+        }).filter((d) => (activeBranch === 'all' && !instQ) || d.labs > 0);
+
+        if (activeDisc !== 'all' && !discSlices.some((d) => d.id === activeDisc)) {
+          activeDisc = 'all';
+        }
+        const totalLabs = discSlices.reduce((s, d) => s + d.labs, 0);
+        const allLabel = (activeBranch === 'all' && !instQ)
+          ? `All ${vlabStats.disciplineCount} Disciplines (${vlabStats.labCount})`
+          : `All Matching (${totalLabs})`;
+        const discs = [{ id: 'all', label: allLabel }].concat(
+          discSlices.map((d) => ({ id: d.id, label: `${d.short} (${d.labs} · ${d.exps})` }))
         );
         deptPills.innerHTML = discs
           .map((p) => `<button type="button" class="filter-pill ${activeDisc === p.id ? 'active' : ''}" data-disc="${esc(p.id)}">${esc(p.label)}</button>`)
@@ -95,6 +180,7 @@
           b.addEventListener('click', () => {
             activeDisc = b.getAttribute('data-disc');
             currentPage = 1;
+            populateCategorySelect();
             renderFilterPills();
             render();
           });
@@ -109,6 +195,8 @@
           b.addEventListener('click', () => {
             const v = b.getAttribute('data-dept');
             activeDept = v === 'all' ? '' : v;
+            activeBranch = activeDept || 'all';
+            if (branchSelect) branchSelect.value = activeBranch;
             renderFilterPills();
             render();
           });
@@ -142,7 +230,10 @@
         : '';
       return `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-          <span style="font-size:12.5px; color:var(--muted);">PIC: <strong style="color:var(--ink);">${esc(lab.pic)}</strong> &middot; Launch inside the ZCOER web workbench or open the official institute portal.</span>
+          <div style="display:flex; flex-direction:column; gap:5px; min-width:0;">
+            <span style="font-size:12.5px; color:var(--muted);">PIC: <strong style="color:var(--ink);">${esc(lab.pic)}</strong> &middot; Category: <strong style="color:var(--ink);">${esc(lab.category || 'General')}</strong></span>
+            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">${renderBranchChips(lab.branches, 8)}</div>
+          </div>
           <div style="display:flex; gap:8px;">
             <a href="aim.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
             <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Nodal Site ${ZCOER.icon('externalLink', 13)}</a>
@@ -208,24 +299,42 @@
       const catalog = (ZCOER.vlabCatalog || []).filter((d) => activeDisc === 'all' || d.id === activeDisc);
 
       const discTitleObj = (ZCOER.vlabCatalog || []).find((d) => d.id === activeDisc);
-      const deptTitleObj = (ZCOER.departments || []).find((d) => d.id === activeDept);
-      heading.textContent = deptTitleObj
-        ? `${deptTitleObj.name} — Virtual Labs`
-        : (discTitleObj
-          ? `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)`
-          : `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`);
-      updateHeaderMeta(
-        deptTitleObj ? deptTitleObj.name : (discTitleObj ? discTitleObj.name : `All ${vlabStats.disciplineCount} Disciplines`),
-        deptTitleObj ? deptTitleObj.desc : (discTitleObj ? discTitleObj.desc : `Browse all ${vlabStats.disciplineCount} active disciplines, ${nativeCount} HiDPI benches, and ${repoCount} institute simulators directly online.`)
-      );
+      const branchTitleObj = activeBranch !== 'all' ? BRANCH_META[activeBranch] : null;
+      if (branchTitleObj && discTitleObj) {
+        heading.textContent = `${branchTitleObj.name} — ${discTitleObj.short}`;
+        updateHeaderMeta(`${branchTitleObj.short} / ${discTitleObj.name}`, branchTitleObj.desc);
+      } else if (branchTitleObj) {
+        heading.textContent = `${branchTitleObj.name} — Virtual Labs`;
+        updateHeaderMeta(branchTitleObj.name, branchTitleObj.desc);
+      } else if (discTitleObj) {
+        heading.textContent = `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)`;
+        updateHeaderMeta(discTitleObj.name, discTitleObj.desc);
+      } else if (activeCat !== 'all') {
+        heading.textContent = `${activeCat} — Virtual Labs`;
+        updateHeaderMeta(activeCat, `Curated engineering & science virtual labs under ${activeCat}.`);
+      } else {
+        heading.textContent = `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`;
+        updateHeaderMeta(`All ${vlabStats.disciplineCount} Disciplines`, `Browse all ${vlabStats.disciplineCount} active disciplines organized by ZCOER branch and subject category, with ${nativeCount} HiDPI benches and ${repoCount} institute simulators.`);
+      }
+
+      const matchesLabQuery = (disc, lab) => {
+        if (!q) return true;
+        if (lab.name.toLowerCase().includes(q)) return true;
+        if ((lab.pic || '').toLowerCase().includes(q)) return true;
+        if ((disc.name || '').toLowerCase().includes(q)) return true;
+        if ((lab.category || '').toLowerCase().includes(q)) return true;
+        if (Array.isArray(lab.branches) && lab.branches.some((b) => b.toLowerCase().includes(q) || branchShort(b).toLowerCase().includes(q))) return true;
+        return false;
+      };
 
       if (vlabLayout === 'table') {
         const flatExps = [];
         const matchedLabSet = new Set();
         for (const disc of catalog) {
           for (const lab of disc.labs) {
-            if (instQ && !lab.pic.toLowerCase().includes(instQ)) continue;
-            const labOrPicMatches = !q || lab.name.toLowerCase().includes(q) || lab.pic.toLowerCase().includes(q) || disc.name.toLowerCase().includes(q);
+            if (!labMatchesBranch(lab) || !labMatchesInst(lab, instQ)) continue;
+            if (activeCat !== 'all' && (lab.category || 'General') !== activeCat) continue;
+            const labOrPicMatches = matchesLabQuery(disc, lab);
             for (const ex of lab.experiments) {
               if (labOrPicMatches || ex.name.toLowerCase().includes(q)) {
                 matchedLabSet.add(lab.id);
@@ -239,11 +348,11 @@
 
         if (!flatExps.length) {
           outputHost.innerHTML = `<div class="card" style="padding:28px; text-align:center; color:var(--muted);">
-            <p style="margin-bottom:12px;">No labs or experiments match the active search or institute filter.</p>
+            <p style="margin-bottom:12px;">No labs or experiments match the active branch, category, search, or institute filter.</p>
             <button id="resetVlabFiltersBtn" type="button" class="btn btn-secondary btn-sm">Reset Filters</button>
           </div>`;
           const rst = document.getElementById('resetVlabFiltersBtn');
-          if (rst) rst.addEventListener('click', () => { activeDisc = 'all'; activeInst = 'all'; searchTerm = ''; currentPage = 1; if (searchInput) searchInput.value = ''; if (instSelect) instSelect.value = 'all'; renderFilterPills(); render(); });
+          if (rst) rst.addEventListener('click', resetAllVlabFilters);
           return;
         }
 
@@ -273,10 +382,10 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th style="width:17%;">Discipline</th>
-                    <th style="width:23%;">Lab</th>
-                    <th style="width:33%;">Experiment</th>
-                    <th style="width:13%;">PIC</th>
+                    <th style="width:19%;">Discipline / Category</th>
+                    <th style="width:24%;">Lab / Branches</th>
+                    <th style="width:31%;">Experiment</th>
+                    <th style="width:12%;">PIC</th>
                     <th style="width:14%;">Workbench</th>
                   </tr>
                 </thead>
@@ -290,10 +399,14 @@
                       <tr>
                         <td>
                           <a href="labs.html?disc=${encodeURIComponent(disc.id)}" class="badge badge-primary" style="white-space:normal; text-align:left; line-height:1.3;">${esc(disc.name)}</a>
+                          <div style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.3;">${esc(lab.category || 'General')}</div>
                         </td>
                         <td>
                           <div style="font-weight:600; color:var(--ink);">${esc(lab.name)}</div>
-                          <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" style="font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:3px; margin-top:2px;">Official Lab ${ZCOER.icon('externalLink', 11)}</a>
+                          <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:5px;">
+                            ${renderBranchChips(lab.branches, 4)}
+                            <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" style="font-size:11px; color:var(--muted); display:inline-flex; align-items:center; gap:2px; margin-left:3px;">Site ${ZCOER.icon('externalLink', 10)}</a>
+                          </div>
                         </td>
                         <td>
                           <a href="${wbHref}" style="font-weight:600; color:var(--primary); display:inline-block; line-height:1.4;">${esc(ex.name)}</a>
@@ -351,27 +464,32 @@
       let totalMatchedExps = 0;
 
       const sectionsHtml = catalog.map((disc) => {
-        const labCards = disc.labs.map((lab) => {
-          if (instQ && !lab.pic.toLowerCase().includes(instQ)) return '';
-          const labMatches = !q || lab.name.toLowerCase().includes(q) || lab.pic.toLowerCase().includes(q);
+        const byCategory = new Map();
+        let discLabTotal = 0;
+        for (const lab of disc.labs) {
+          if (!labMatchesBranch(lab) || !labMatchesInst(lab, instQ)) continue;
+          if (activeCat !== 'all' && (lab.category || 'General') !== activeCat) continue;
+          const labMatches = matchesLabQuery(disc, lab);
           const matchingExps = lab.experiments.filter((ex) => labMatches || ex.name.toLowerCase().includes(q));
-          if (!matchingExps.length) return '';
+          if (!matchingExps.length) continue;
 
           totalMatchedLabs++;
+          discLabTotal++;
           totalMatchedExps += matchingExps.length;
 
           const startOpen = Boolean(q) && totalMatchedLabs <= 6;
           labRegistry.set(lab.id, { disc, lab, matchingExps, rendered: startOpen });
 
-          return `
+          const cardHtml = `
             <article class="card lab-accordion ${startOpen ? 'open' : ''}" data-lab-id="${esc(lab.id)}">
               <button type="button" class="lab-acc-head" aria-expanded="${startOpen ? 'true' : 'false'}">
                 <div style="display:flex; align-items:center; gap:12px; min-width:0;">
                   <span class="lab-acc-chev">${ZCOER.icon('chevronRight', 18)}</span>
                   <div style="min-width:0;">
                     <div style="font-size:14.5px; font-weight:700; color:var(--ink);">${esc(lab.name)}</div>
-                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                      Coordinator: <strong>${esc(lab.pic)}</strong> &middot; ${matchingExps.length} of ${lab.experiments.length} experiments
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:3px;">
+                      <span>Coordinator: <strong>${esc(lab.pic)}</strong> &middot; ${matchingExps.length} of ${lab.experiments.length} experiments</span>
+                      ${renderBranchChips(lab.branches, 4)}
                     </div>
                   </div>
                 </div>
@@ -383,21 +501,38 @@
               <div class="lab-acc-body">${startOpen ? buildLabBodyHtml(disc, lab, matchingExps) : ''}</div>
             </article>
           `;
-        }).filter(Boolean);
+          const catName = lab.category || 'General';
+          if (!byCategory.has(catName)) byCategory.set(catName, { exps: 0, cards: [] });
+          const grp = byCategory.get(catName);
+          grp.exps += matchingExps.length;
+          grp.cards.push(cardHtml);
+        }
 
-        if (!labCards.length) return '';
+        if (!discLabTotal) return '';
+        const catGroupsHtml = Array.from(byCategory.entries())
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([catName, grp]) => `
+            <div style="margin-bottom:14px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; margin-bottom:8px; border-left:3px solid var(--primary); background:var(--bg-subtle); border-radius:0 var(--r-sm) var(--r-sm) 0;">
+                <span style="font-size:12.5px; font-weight:700; color:var(--ink); letter-spacing:0.01em;">${esc(catName)}</span>
+                <span class="tnum" style="font-size:11.5px; font-weight:600; color:var(--muted);">${grp.cards.length} lab${grp.cards.length === 1 ? '' : 's'} &middot; ${grp.exps} exp${grp.exps === 1 ? '' : 's'}</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${grp.cards.join('')}
+              </div>
+            </div>
+          `).join('');
+
         return `
-          <section style="margin-bottom:26px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; flex-wrap:wrap;">
+          <section style="margin-bottom:28px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
               <div style="display:flex; align-items:center; gap:10px;">
                 <span class="badge badge-primary">${ZCOER.icon(disc.icon, 14)} ${esc(disc.name)}</span>
-                <span style="font-size:13px; color:var(--muted);">${labCards.length} labs shown</span>
+                <span style="font-size:13px; color:var(--muted);">${discLabTotal} lab${discLabTotal === 1 ? '' : 's'} &middot; ${byCategory.size} categor${byCategory.size === 1 ? 'y' : 'ies'}</span>
               </div>
               <a href="${esc(disc.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Discipline Reference ${ZCOER.icon('externalLink', 13)}</a>
             </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              ${labCards.join('')}
-            </div>
+            ${catGroupsHtml}
           </section>
         `;
       }).filter(Boolean).join('');
@@ -406,11 +541,11 @@
 
       if (!sectionsHtml) {
         outputHost.innerHTML = `<div class="card" style="padding:28px; text-align:center; color:var(--muted);">
-          <p style="margin-bottom:12px;">No labs or experiments match the active search or institute filter.</p>
+          <p style="margin-bottom:12px;">No labs or experiments match the active branch, category, search, or institute filter.</p>
           <button id="resetVlabFiltersBtn" type="button" class="btn btn-secondary btn-sm">Reset Filters</button>
         </div>`;
         const rst = document.getElementById('resetVlabFiltersBtn');
-        if (rst) rst.addEventListener('click', () => { activeDisc = 'all'; activeInst = 'all'; searchTerm = ''; if (searchInput) searchInput.value = ''; if (instSelect) instSelect.value = 'all'; renderFilterPills(); render(); });
+        if (rst) rst.addEventListener('click', resetAllVlabFilters);
         return;
       }
 
@@ -559,6 +694,8 @@
       updateTabLabels();
       syncLayoutButtons();
       liveRow.style.display = activeSource === 'github-live' ? 'flex' : 'none';
+      if (branchSelect) branchSelect.style.display = activeSource === 'vlab' ? 'inline-block' : 'none';
+      if (catSelect) catSelect.style.display = activeSource === 'vlab' ? 'inline-block' : 'none';
       if (instSelect) instSelect.style.display = activeSource === 'vlab' ? 'inline-block' : 'none';
       if (yearWrap) yearWrap.style.display = activeSource === 'native' ? 'flex' : 'none';
       if (statusWrap) statusWrap.style.display = activeSource === 'native' ? 'flex' : 'none';
@@ -684,12 +821,38 @@
       });
     });
 
-    if (instSelect) instSelect.addEventListener('change', (e) => { activeInst = e.target.value; currentPage = 1; render(); });
+    if (branchSelect) {
+      branchSelect.addEventListener('change', (e) => {
+        activeBranch = e.target.value;
+        activeDept = activeBranch === 'all' ? '' : activeBranch;
+        currentPage = 1;
+        renderFilterPills();
+        populateCategorySelect();
+        render();
+      });
+    }
+    if (catSelect) {
+      catSelect.addEventListener('change', (e) => {
+        activeCat = e.target.value;
+        currentPage = 1;
+        render();
+      });
+    }
+    if (instSelect) {
+      instSelect.addEventListener('change', (e) => {
+        activeInst = e.target.value;
+        currentPage = 1;
+        renderFilterPills();
+        populateCategorySelect();
+        render();
+      });
+    }
     searchInput.addEventListener('input', (e) => { searchTerm = e.target.value; currentPage = 1; render(); });
     document.getElementById('liveGithubBtn').addEventListener('click', runLiveGithubSearch);
     liveInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runLiveGithubSearch(); });
 
     renderFilterPills();
+    populateCategorySelect();
     render();
   });
 })(window);

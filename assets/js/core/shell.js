@@ -61,11 +61,18 @@
                     </div>
                   </a>
                 `).join('')}
-                <a href="labs.html?disc=phys" class="nav-mega-item" role="menuitem">
+                <a href="labs.html?dept=chem" class="nav-mega-item" role="menuitem">
+                  <span class="nav-mega-icon">${ZCOER.icon('flask', 15)}</span>
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:700; color:var(--ink);">Chemical Engineering</div>
+                    <div style="font-size:11.5px; color:var(--muted);">Process &amp; Thermal Labs</div>
+                  </div>
+                </a>
+                <a href="labs.html?dept=fe" class="nav-mega-item" role="menuitem">
                   <span class="nav-mega-icon">${ZCOER.icon('atom', 15)}</span>
                   <div style="min-width:0;">
                     <div style="font-size:13px; font-weight:700; color:var(--ink);">Engineering Sciences (FE)</div>
-                    <div style="font-size:11.5px; color:var(--muted);">Physics &amp; Chemistry Labs</div>
+                    <div style="font-size:11.5px; color:var(--muted);">Physics, Chem &amp; Math</div>
                   </div>
                 </a>
               </div>
@@ -131,7 +138,8 @@
             <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">Departments</div>
             <div style="display:flex; flex-direction:column; gap:2px;">
               ${depts.map((d) => `<a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=${encodeURIComponent(d.id)}">${ZCOER.icon(d.icon, 14)}<span>${escapeHtml(d.name)}</span></a>`).join('')}
-              <a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?disc=phys">${ZCOER.icon('atom', 14)}<span>Engineering Sciences (FE)</span></a>
+              <a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=chem">${ZCOER.icon('flask', 14)}<span>Chemical Engineering</span></a>
+              <a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=fe">${ZCOER.icon('atom', 14)}<span>Engineering Sciences (FE)</span></a>
             </div>
           </div>
         </aside>
@@ -167,7 +175,7 @@
     const footerEl = document.getElementById('site-footer');
     if (!footerEl) return;
 
-    const stats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 272, experimentCount: 2446 };
+    const stats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 271, experimentCount: 2436 };
     const simCount = Object.keys(ZCOER.experiments || {}).length || 16;
 
     footerEl.className = 'site-footer';
@@ -216,7 +224,7 @@
             <h4 class="footer-head">Consortium &amp; Resources</h4>
             <ul class="footer-links">
               <li><a href="labs.html?source=local-repo">Institute Simulators</a></li>
-              <li><a href="labs.html?disc=phys">Physical Sciences (FE)</a></li>
+              <li><a href="labs.html?dept=fe">Engineering Sciences (FE)</a></li>
               <li><a href="labs.html?disc=math">Mathematics Labs</a></li>
               <li><a href="https://github.com/virtual-labs" target="_blank" rel="noopener">MoE Virtual Labs GitHub</a></li>
               <li><a href="https://iitb.vlabs.co.in/" target="_blank" rel="noopener">IIT Bombay Virtual Labs</a></li>
