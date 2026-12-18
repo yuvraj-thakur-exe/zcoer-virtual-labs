@@ -1865,7 +1865,7 @@ builtins.input = __zcoer_input
 
     const renderExplorerTree = () => {
       if (!explorerTreeEl) return;
-      const EXT_BADGES = { c: 'C', cpp: 'C++', python: 'PY', java: 'JV', javascript: 'JS', typescript: 'TS', sql: 'SQL', web: 'WEB' };
+      const EXT_BADGES = { c: 'C', cpp: 'C++', clang: 'C', python: 'PY', python2: 'PY2', py314: 'PY', java: 'JV', javascript: 'JS', typescript: 'TS', sql: 'SQL', web: 'WEB', 'json-tool': 'JSON', 'regex-tool': 'JS', 'base64-tool': 'JS', go: 'GO', rust: 'RS', php: 'PHP', ruby: 'RB', kotlin: 'KT', swift: 'SW', dart: 'DRT', bash: 'SH', csharp: 'C#' };
       const allBuiltins = listVisibleBuiltins();
       const rows = [];
 
@@ -4956,7 +4956,7 @@ builtins.input = __zcoer_input
         { kind: 'Command', title: 'Force Fresh Run (Bypass Cache)', hint: 'Ctrl+Shift+Enter', run: () => handleRun(true) },
         { kind: 'Command', title: 'Stop Running Program', hint: 'Shift+F5', run: () => stopActiveExecution() },
         { kind: 'Command', title: 'Browse All 57 Languages & Kits (Go, Rust, React, Vue, Plotly...)', hint: 'Ctrl+Shift+L', run: () => openLangModal() },
-        { kind: 'Command', title: 'Connect OpenVSCode Server / code-server', hint: 'Docker Bridge', run: () => openRemoteModal() },
+        { kind: 'Command', title: 'Test Case Checker (Run & Diff Expected Output)', hint: 'Alt+T', run: () => openTestModal() },
         { kind: 'Command', title: 'Switch / Manage Workspace Instances', hint: 'Alt+W', run: () => openPalette('workspaces') },
         { kind: 'Command', title: 'Split Editor Right', hint: 'Ctrl+\\', run: toggleSplitEditor },
         { kind: 'Command', title: 'Rename Active File', hint: 'F2', run: () => startInlineRename({ kind: activeVfsPath ? 'file' : 'builtin', vPath: activeVfsPath || `~/${getLangMeta(activeLang).file}`, langId: activeVfsPath ? null : activeLang }) },
@@ -5118,12 +5118,14 @@ builtins.input = __zcoer_input
     const langSearchInput = document.getElementById('cmpLangSearch');
     const langCatsEl = document.getElementById('cmpLangCats');
     const langGridEl = document.getElementById('cmpLangGrid');
-    const openRemoteFromLangBtn = document.getElementById('cmpOpenRemoteFromLangBtn');
+    const openTestFromLangBtn = document.getElementById('cmpOpenTestFromLangBtn');
+    const testBtn = document.getElementById('cmpTestBtn');
     const remoteModal = document.getElementById('cmpRemoteModal');
     const remoteCloseBtn = document.getElementById('cmpRemoteCloseBtn');
-    const remoteUrlInput = document.getElementById('cmpRemoteUrlInput');
-    const remoteCheckBtn = document.getElementById('cmpRemoteCheckBtn');
-    const remoteOpenLink = document.getElementById('cmpRemoteOpenLink');
+    const testStdinEl = document.getElementById('cmpTestStdin');
+    const testExpectedEl = document.getElementById('cmpTestExpected');
+    const testLoadSampleBtn = document.getElementById('cmpTestLoadSampleBtn');
+    const testRunBtn = document.getElementById('cmpTestRunBtn');
     const remoteStatusEl = document.getElementById('cmpRemoteStatus');
 
     let langModalCat = 'All';
@@ -5180,35 +5182,55 @@ builtins.input = __zcoer_input
     langModal?.addEventListener('click', (e) => { if (e.target === langModal) langModal.classList.remove('open'); });
     langSearchInput?.addEventListener('input', renderLangModal);
 
-    const openRemoteModal = () => {
-      try {
-        const saved = localStorage.getItem('zcoer_codespace_remote_url');
-        if (saved && remoteUrlInput) {
-          remoteUrlInput.value = saved;
-          if (remoteOpenLink) remoteOpenLink.href = saved;
-        }
-      } catch {}
+    const openTestModal = () => {
+      if (testStdinEl && !testStdinEl.value && stdinEl?.value) testStdinEl.value = stdinEl.value;
       remoteModal?.classList.add('open');
+      testExpectedEl?.focus();
     };
-    openRemoteFromLangBtn?.addEventListener('click', () => { langModal?.classList.remove('open'); openRemoteModal(); });
+    testBtn?.addEventListener('click', openTestModal);
+    openTestFromLangBtn?.addEventListener('click', () => { langModal?.classList.remove('open'); openTestModal(); });
     remoteCloseBtn?.addEventListener('click', () => remoteModal?.classList.remove('open'));
     remoteModal?.addEventListener('click', (e) => { if (e.target === remoteModal) remoteModal.classList.remove('open'); });
-    remoteCheckBtn?.addEventListener('click', async () => {
-      const url = (remoteUrlInput?.value || 'http://localhost:3000').trim().replace(/\/+$/, '');
-      try { localStorage.setItem('zcoer_codespace_remote_url', url); } catch {}
-      if (remoteOpenLink) remoteOpenLink.href = url;
-      if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status'; remoteStatusEl.textContent = `Probing ${url} ...`; }
+    testLoadSampleBtn?.addEventListener('click', () => { if (testStdinEl) testStdinEl.value = stdinEl?.value || ''; });
+    testRunBtn?.addEventListener('click', async () => {
+      const code = getEditorCode();
+      if (!code.trim()) {
+        if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status is-err'; remoteStatusEl.textContent = 'Editor is empty. Write your program first before running a test case.'; }
+        return;
+      }
+      const norm = (s) => String(s || '').replace(/\r/g, '').trimEnd();
+      const tIn = testStdinEl?.value || '';
+      const expected = norm(testExpectedEl?.value || '');
+      if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status'; remoteStatusEl.textContent = `Running ${getActiveFileName()} against test input...`; }
       try {
-        await fetch(url, { mode: 'no-cors', signal: AbortSignal.timeout(2500) });
-        if (remoteStatusEl) {
-          remoteStatusEl.className = 'cmp-remote-status is-ok';
-          remoteStatusEl.textContent = `Reachable! OpenVSCode / code-server responded at ${url} — click "Open Tab" to launch full Linux VS Code.`;
+        const curDir = activeVfsPath ? splitParentBase(activeVfsPath).parent : '~';
+        const ctx = getExecContext(activeLang, code, curDir);
+        const res = await executeCode(activeLang, code, tIn, pyMode, false, ctx);
+        const actual = norm(res.stdout || '');
+        if (Number(res.exitCode) !== 0) {
+          if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status is-err'; remoteStatusEl.textContent = `ERROR (exit ${res.exitCode}, ${res.elapsedMs || 0} ms):\n${res.stderr || 'Non-zero exit code'}`; }
+          return;
         }
-      } catch {
-        if (remoteStatusEl) {
-          remoteStatusEl.className = 'cmp-remote-status is-err';
-          remoteStatusEl.textContent = `No server detected at ${url}. Start Docker with "codespace/start-codespace.bat" or keep using the 57-environment browser IDE here.`;
+        if (!expected) {
+          if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status is-ok'; remoteStatusEl.textContent = `Ran cleanly (${res.elapsedMs || 0} ms, ${res.engine || activeLang}):\n${actual || '(no stdout)'}`; }
+          return;
         }
+        if (actual === expected) {
+          if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status is-ok'; remoteStatusEl.textContent = `PASS (${res.elapsedMs || 0} ms · exact match via ${res.engine || activeLang})`; }
+        } else {
+          const eLines = expected.split('\n');
+          const aLines = actual.split('\n');
+          const maxL = Math.max(eLines.length, aLines.length);
+          const diff = [];
+          for (let i = 0; i < maxL; i++) {
+            if (eLines[i] !== aLines[i]) {
+              diff.push(`Line ${i + 1}:\n  Expected: ${eLines[i] ?? '(missing)'}\n  Actual:   ${aLines[i] ?? '(missing)'}`);
+            }
+          }
+          if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status is-err'; remoteStatusEl.textContent = `DIFF MISMATCH (${res.elapsedMs || 0} ms)\n${diff.slice(0, 6).join('\n')}`; }
+        }
+      } catch (err) {
+        if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status is-err'; remoteStatusEl.textContent = `Test failed: ${err && err.message ? err.message : err}`; }
       }
     });
 
@@ -5240,7 +5262,7 @@ builtins.input = __zcoer_input
           else if (act === 'switch-ws') openPalette('workspaces');
           else if (act === 'new-ws-window') openNewWsWindow();
           else if (act === 'all-langs') openLangModal();
-          else if (act === 'remote-ide') openRemoteModal();
+          else if (act === 'test-runner') openTestModal();
           else if (act === 'save') { persistCurrentDraft(); downloadActiveFile(); }
           else if (act === 'clear-buf') clearCodeBtn?.click();
           else if (act === 'ws-export') exportWorkspaceJson();
@@ -5486,6 +5508,9 @@ builtins.input = __zcoer_input
       } else if (e.altKey && !mod && String(e.key || '').toLowerCase() === 'w') {
         e.preventDefault();
         openPalette('workspaces');
+      } else if (e.altKey && !mod && String(e.key || '').toLowerCase() === 't') {
+        e.preventDefault();
+        openTestModal();
       } else if (mod && !e.shiftKey && !e.altKey && (e.key === '\\' || e.code === 'Backslash')) {
         e.preventDefault();
         toggleSplitEditor();
@@ -5700,6 +5725,15 @@ builtins.input = __zcoer_input
       renderExplorerTree();
       if (activeLang === 'web' || getLangMeta(activeLang).previewMode) runWebPreview();
       showToast(`Loaded shared ${getLangMeta(activeLang).label} snippet`);
+    } else if ((fromExp || fromRepo) && !getEditorCode().trim()) {
+      const snips = (ZCOER.compilerExtras && ZCOER.compilerExtras.SNIPPETS && ZCOER.compilerExtras.SNIPPETS[activeLang]) || [];
+      const refSlug = String(fromExp || fromRepo).toLowerCase();
+      const matched = snips.find((s) => refSlug.includes('sort') && /sort/i.test(s.title))
+        || snips.find((s) => (refSlug.includes('bst') || refSlug.includes('graph') || refSlug.includes('list')) && /(tree|graph|list|search)/i.test(s.title))
+        || snips.find((s) => refSlug.includes('sql') && /join|select/i.test(s.title))
+        || snips[0];
+      if (matched) loadSnippetItem(matched);
+      else if (getLangMeta(activeLang).starter) { setEditorCode(getLangMeta(activeLang).starter); persistCurrentDraft(); }
     }
     if ((activeLang === 'web' || getLangMeta(activeLang).previewMode) && getEditorCode().trim()) runWebPreview();
 

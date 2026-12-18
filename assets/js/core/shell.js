@@ -49,7 +49,7 @@
             <div class="nav-mega" role="menu" aria-label="ZCOER Engineering Departments">
               <div class="nav-mega-head">
                 <span>ZCOER Academic Departments</span>
-                <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All 11 Disciplines &rarr;</a>
+                <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All 10 Disciplines &rarr;</a>
               </div>
               <div class="nav-mega-grid">
                 ${depts.map((d) => `
@@ -61,7 +61,7 @@
                     </div>
                   </a>
                 `).join('')}
-                <a href="labs.html?disc=phy-sci" class="nav-mega-item" role="menuitem">
+                <a href="labs.html?disc=phys" class="nav-mega-item" role="menuitem">
                   <span class="nav-mega-icon">${ZCOER.icon('atom', 15)}</span>
                   <div style="min-width:0;">
                     <div style="font-size:13px; font-weight:700; color:var(--ink);">Engineering Sciences (FE)</div>
@@ -131,7 +131,7 @@
             <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">Departments</div>
             <div style="display:flex; flex-direction:column; gap:2px;">
               ${depts.map((d) => `<a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=${encodeURIComponent(d.id)}">${ZCOER.icon(d.icon, 14)}<span>${escapeHtml(d.name)}</span></a>`).join('')}
-              <a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?disc=phy-sci">${ZCOER.icon('atom', 14)}<span>Engineering Sciences (FE)</span></a>
+              <a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?disc=phys">${ZCOER.icon('atom', 14)}<span>Engineering Sciences (FE)</span></a>
             </div>
           </div>
         </aside>
@@ -167,7 +167,8 @@
     const footerEl = document.getElementById('site-footer');
     if (!footerEl) return;
 
-    const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
+    const stats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 272, experimentCount: 2446 };
+    const simCount = Object.keys(ZCOER.experiments || {}).length || 16;
 
     footerEl.className = 'site-footer';
     footerEl.innerHTML = `
@@ -195,8 +196,8 @@
             <ul class="footer-links">
               <li><a href="index.html">Portal Home</a></li>
               <li><a href="labs.html">${stats.labCount} Labs (${stats.experimentCount.toLocaleString()} Exps)</a></li>
-              <li><a href="labs.html?source=native">17 Interactive Simulators</a></li>
-              <li><a href="compiler.html">Virtual Code Compiler (C/C++/Py/Java)</a></li>
+              <li><a href="labs.html?source=native">${simCount} Interactive Simulators</a></li>
+              <li><a href="compiler.html">Web Code IDE (57 Environments)</a></li>
               <li><a href="zeal.html?tab=formulas">Engineering Formulas &amp; Reference</a></li>
               <li><a href="aim.html">Experiment Workbench</a></li>
             </ul>
@@ -212,11 +213,11 @@
             </ul>
           </div>
           <div>
-            <h4 class="footer-head">Ecosystem &amp; Mirrors</h4>
+            <h4 class="footer-head">Consortium &amp; Resources</h4>
             <ul class="footer-links">
-              <li><a href="offline-mirror/iitb/index.html">IITB VLab Clone (Offline)</a></li>
-              <li><a href="offline-mirror/iitb/discipline.html">IITB Directory Table Clone</a></li>
-              <li><a href="offline-mirror/iitb/beta_labs.html">IITB Beta Labs Table</a></li>
+              <li><a href="labs.html?source=local-repo">Institute Simulators</a></li>
+              <li><a href="labs.html?disc=phys">Physical Sciences (FE)</a></li>
+              <li><a href="labs.html?disc=math">Mathematics Labs</a></li>
               <li><a href="https://github.com/virtual-labs" target="_blank" rel="noopener">MoE Virtual Labs GitHub</a></li>
               <li><a href="https://iitb.vlabs.co.in/" target="_blank" rel="noopener">IIT Bombay Virtual Labs</a></li>
               <li><a href="https://zcoer.in/" target="_blank" rel="noopener">ZCOER Official Website</a></li>

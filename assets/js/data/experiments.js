@@ -473,35 +473,6 @@
         { name: 'Dept. of Computer Engineering', role: 'Security & Architecture', institute: 'ZCOER Pune' }
       ]
     },
-    'biotech-kinetics': {
-      id: 'biotech-kinetics',
-      title: 'Michaelis-Menten Enzyme Kinetics & Microbial Logistic Growth',
-      deptId: 'bio',
-      department: 'Biotechnology & Biomedical Engineering',
-      labName: 'Biochemistry & Bioprocess Simulation Lab',
-      simModule: 'biotechKinetics',
-      difficulty: 'Beginner to Intermediate',
-      duration: '30 mins',
-      aim: 'To evaluate catalytic enzyme saturation velocity V0 across substrate [S], verify Michaelis constant Km = [S] at Vmax/2, and model sigmoid logistic microbial population dynamics.',
-      theory: `
-        <h3>Michaelis-Menten &amp; Logistic Equations</h3>
-        <div class="formula-box">
-          V_0 = (V_max &middot; [S]) / (K_m + [S]) &nbsp;|&nbsp; N(t) = K / (1 + ((K-N_0)/N_0)e^(-rt))
-        </div>
-      `,
-      procedure: [
-        'Adjust V_max, K_m, and Substrate [S] to observe saturation behavior and Lineweaver-Burk 1/V0 values.',
-        'Switch to Microbial Growth Curve to vary intrinsic rate r, inoculum N0, and carrying capacity K.',
-        'Record reaction rates and doubling times directly into your lab report.'
-      ],
-      references: [
-        'Lehninger Principles of Biochemistry.',
-        'Amrita Vishwa Vidyapeetham & IIT Roorkee Biotech Virtual Labs.'
-      ],
-      contributors: [
-        { name: 'Biotechnology Virtual Labs Consortium', role: 'Bioprocess Simulation', institute: 'ZCOER Pune' }
-      ]
-    },
     'kirchhoff-kcl-kvl': {
       id: 'kirchhoff-kcl-kvl',
       title: "Kirchhoff's Laws (KCL & KVL), Wheatstone Bridge & Thevenin Lab",

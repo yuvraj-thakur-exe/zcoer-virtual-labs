@@ -10,7 +10,7 @@
     ZCOER.shell.init('home');
     const esc = ZCOER.escapeHtml;
 
-    const stats = ZCOER.vlabStats || { disciplineCount: 11, labCount: 306, experimentCount: 2788 };
+    const stats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 272, experimentCount: 2446 };
     const simCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
 
@@ -130,7 +130,7 @@
             <div class="hero-deck-visual" style="gap:10px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span class="mono" style="font-size:11.5px; color:#93C5FD; font-weight:700;">CLOUD + WASM VS CODE COMPILER</span>
-                <span class="badge" style="background:rgba(56,189,248,0.18); color:#7DD3FC; border-color:rgba(56,189,248,0.35);">8 Runtimes</span>
+                <span class="badge" style="background:rgba(56,189,248,0.18); color:#7DD3FC; border-color:rgba(56,189,248,0.35);">57 Environments</span>
               </div>
               <pre class="mono" style="margin:0; padding:11px 12px; border-radius:8px; background:rgba(0,0,0,0.42); border:1px solid rgba(255,255,255,0.08); font-size:11.5px; line-height:1.5; color:#E2E8F0; overflow:hidden;"><span style="color:#4ADE80;">student@zcoer-lab:~$</span> gcc main.c -o out &amp;&amp; ./out
 Enter two integers: <span style="color:#FBBF24;">17 25</span>
@@ -182,8 +182,8 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
         if (hits.length < 5 && (u.title.toLowerCase().includes(q) || u.institute.toLowerCase().includes(q))) {
           hits.push({
             title: u.title,
-            sub: `${u.institute} · Cloned MoE Repository`,
-            badge: 'Repo',
+            sub: `${u.institute} · Institute Simulator`,
+            badge: 'Sim',
             badgeCls: 'badge-accent',
             href: `aim.html?repo=${encodeURIComponent(u.repo)}`
           });
@@ -212,7 +212,7 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
       }
 
       if (!hits.length) {
-        return `<div style="padding:14px 12px; font-size:13px; color:var(--muted);">No quick matches for "${esc(qRaw)}". Press Enter to search full 2,788-experiment directory.</div>`;
+        return `<div style="padding:14px 12px; font-size:13px; color:var(--muted);">No quick matches for "${esc(qRaw)}". Press Enter to search full ${stats.experimentCount.toLocaleString()}-experiment directory.</div>`;
       }
 
       return hits.map((h) => `
@@ -296,13 +296,13 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
           `;
         });
 
-        const phyCat = catById['phy-sci'];
-        const chemCat = catById['chem-sci'];
+        const phyCat = catById['phys'];
+        const chemCat = catById['chemsci'];
         const feLabs = (phyCat ? phyCat.labCount : 0) + (chemCat ? chemCat.labCount : 0);
         const feExps = (phyCat ? phyCat.expCount : 0) + (chemCat ? chemCat.expCount : 0);
         const feLabel = feLabs ? `${feLabs} Labs &middot; ${feExps} Exps` : 'Physics &amp; Chemistry Track';
         const feCard = `
-          <a href="labs.html?disc=phy-sci" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <a href="labs.html?disc=phys" class="card card-hover" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
               <div style="display:flex; align-items:center; gap:12px; min-width:0;">
                 <span class="disc-icon">${ZCOER.icon('atom', 20)}</span>
@@ -320,7 +320,7 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
         discGrid.innerHTML = [...deptCards, feCard].join('');
       }
 
-      // All 11 National Virtual Labs Disciplines Grid + Full Matrix Summary Card
+      // All 10 Active National Virtual Labs Disciplines Grid + Full Matrix Summary Card
       const broadGrid = document.getElementById('broadDisciplinesGrid');
       if (broadGrid && ZCOER.vlabCatalog) {
         const discCards = ZCOER.vlabCatalog.map((d) => `
@@ -359,10 +359,10 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
               </div>
               <span class="badge badge-success tnum" style="flex-shrink:0;">${curStats.labCount} &middot; ${curStats.experimentCount.toLocaleString()}</span>
             </div>
-            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">Search across all ${curStats.experimentCount.toLocaleString()} experiments, ${simCount} HiDPI interactive benches &amp; ${repoCount} MoE institute simulators.</p>
+            <p class="line-clamp-2" style="font-size:13px; color:var(--muted); line-height:1.5;">Search across all ${curStats.experimentCount.toLocaleString()} experiments, ${simCount} HiDPI interactive benches &amp; ${repoCount} institute simulators.</p>
             <div style="display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap;">
               <a href="labs.html" class="btn btn-primary btn-sm">Open Experiments Table</a>
-              <a href="labs.html?source=local-repo" class="btn btn-secondary btn-sm">${repoCount} MoE Repos</a>
+              <a href="labs.html?source=local-repo" class="btn btn-secondary btn-sm">${repoCount} Institute Sims</a>
             </div>
           </article>
         `;
@@ -461,7 +461,7 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
     const aboutCopy = {
       overview: secInfo.overview || 'Virtual Labs deliver physical modeling, interactive apparatus simulations, and measured engineering behaviors directly on student workstations without equipment scarcity or setup overhead.',
       features: secInfo.features || 'Each workbench pairs governing equations and structured step-by-step procedures with calibrated live telemetry readouts, offline persistence, local PC backup/restore, and printable HTML/PDF lab reports.',
-      objectives: secInfo.objectives || 'Provide structured practical simulation access across all 11 engineering and science disciplines for UG and PG courses with rapid offline search across 306 national labs.',
+      objectives: secInfo.objectives || 'Provide structured practical simulation access across 10 engineering and science disciplines for UG and PG courses with instant web search across 272 national labs.',
       philosophy: secInfo.philosophy || 'Hardware limits or remote campus constraints should never block experimentation. Interactive simulation models convert mathematical equations into observable visual intuition at zero equipment risk.'
     };
     const aboutBody = document.getElementById('aboutTabBody');

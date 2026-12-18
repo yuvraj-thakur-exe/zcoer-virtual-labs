@@ -62,6 +62,5 @@ function copyDirClean(srcDir, destDir) {
 
 copyDirClean(path.join(rootDir, 'assets'), path.join(distDir, 'assets'));
 copyDirClean(path.join(rootDir, 'repos'), path.join(distDir, 'repos'));
-copyDirClean(path.join(rootDir, 'offline-mirror'), path.join(distDir, 'offline-mirror'));
 
-console.log('[OK] Firebase static bundle staged cleanly at dist/ (including assets, repos & offline-mirror)');
+console.log('[OK] Firebase static bundle staged cleanly at dist/ (assets + web lab data + institute sims; offline-mirror removed)');

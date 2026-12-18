@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v65';
+const CACHE_NAME = 'zcoer-vlabs-pc-v66';
 const CORE_PRECACHE = [
   '/',
   '/ide',
@@ -31,14 +31,6 @@ const CORE_PRECACHE = [
   '/favicon.ico',
   '/manifest.webmanifest',
   '/offline-manifest.json',
-  '/offline-mirror/manifest.json',
-  '/offline-mirror/iitb/index.html',
-  '/offline-mirror/iitb/beta_labs.html',
-  '/offline-mirror/iitb/discipline.html',
-  '/offline-mirror/iitb/excel_to_json.json',
-  '/offline-mirror/iitb/excel_to_json_beta.json',
-  '/offline-mirror/iitb/assets/js/main_ts/discipline.js',
-  '/offline-mirror/iitb/assets/js/main_ts/beta_discipline.js',
   '/lab-descriptor.json',
   '/assets/css/app.css',
   '/assets/css/workbench.css',
@@ -121,7 +113,6 @@ const CORE_PRECACHE = [
   '/assets/js/simulations/sim-kinetics-thermo.js',
   '/assets/js/simulations/sim-signal-dsp.js',
   '/assets/js/simulations/sim-crypto-arch.js',
-  '/assets/js/simulations/sim-biotech-kinetics.js',
   '/assets/js/simulations/sim-kirchhoff-circuits.js'
 ];
 

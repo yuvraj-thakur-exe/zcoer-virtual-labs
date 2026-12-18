@@ -1,5 +1,5 @@
 /**
- * ZCOER Virtual Labs — 306 Labs & 2,770 Experiments Directory (labs.html)
+ * ZCOER Virtual Labs — 272 Labs & 2,446 Experiments Directory (labs.html)
  * Supports IITB-style Paginated National Experiments Table (Show 10/25/50/100)
  * AND Grouped Collapsible Labs View, Native Interactive Benches, MoE Repos & Bookmarks.
  */
@@ -49,7 +49,7 @@
 
     const nativeCount = Object.keys(ZCOER.experiments || {}).length;
     const repoCount = (ZCOER.upstreamExperiments || []).length;
-    const vlabStats = ZCOER.vlabStats || { labCount: 306, experimentCount: 2788 };
+    const vlabStats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 272, experimentCount: 2446 };
 
     function updateHeaderMeta(crumbTitle, descText) {
       if (crumbEl) {
@@ -64,7 +64,7 @@
         const s = btn.getAttribute('data-src');
         if (s === 'vlab') btn.textContent = `All ${vlabStats.labCount} Labs (${vlabStats.experimentCount.toLocaleString()})`;
         else if (s === 'native') btn.textContent = `Interactive Benches (${nativeCount})`;
-        else if (s === 'local-repo') btn.textContent = `Cloned MoE Repos (${repoCount})`;
+        else if (s === 'local-repo') btn.textContent = `Institute Simulators (${repoCount})`;
         else if (s === 'bookmarks') btn.textContent = `Bookmarked (${bmCount})`;
       });
     }
@@ -85,7 +85,7 @@
 
     function renderFilterPills() {
       if (activeSource === 'vlab') {
-        const discs = [{ id: 'all', label: `All 11 Disciplines (${vlabStats.labCount})` }].concat(
+        const discs = [{ id: 'all', label: `All ${vlabStats.disciplineCount} Disciplines (${vlabStats.labCount})` }].concat(
           (ZCOER.vlabCatalog || []).map((d) => ({ id: d.id, label: `${d.short} (${d.labCount} · ${d.expCount})` }))
         );
         deptPills.innerHTML = discs
@@ -142,7 +142,7 @@
         : '';
       return `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-          <span style="font-size:12.5px; color:var(--muted);">PIC: <strong style="color:var(--ink);">${esc(lab.pic)}</strong> &middot; Launch inside ZCOER interactive workbench (offline-ready) or open official portal.</span>
+          <span style="font-size:12.5px; color:var(--muted);">PIC: <strong style="color:var(--ink);">${esc(lab.pic)}</strong> &middot; Launch inside the ZCOER web workbench or open the official institute portal.</span>
           <div style="display:flex; gap:8px;">
             <a href="aim.html?exp=${encodeURIComponent(lab.defaultSim)}&refLab=${encodeURIComponent(lab.name)}&refLabId=${encodeURIComponent(lab.id)}&refPic=${encodeURIComponent(lab.pic)}&refDisc=${encodeURIComponent(disc.name)}&refUrl=${encodeURIComponent(lab.labUrl)}" class="btn btn-primary btn-sm">Launch Lab Workbench</a>
             <a href="${esc(lab.labUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Nodal Site ${ZCOER.icon('externalLink', 13)}</a>
@@ -163,7 +163,7 @@
                     <span class="mono" style="color:var(--muted); margin-right:6px;">${idx + 1}.</span>${esc(ex.name)}
                   </div>
                   <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                    Sim Workbench: <span style="color:var(--primary); font-weight:600;">${esc(simObj ? simObj.title : ex.simId)}</span>${hasSummary ? ' &middot; <span style="color:var(--success); font-weight:600;">Offline Summary Cached</span>' : ''}
+                    Sim Workbench: <span style="color:var(--primary); font-weight:600;">${esc(simObj ? simObj.title : ex.simId)}</span>${hasSummary ? ' &middot; <span style="color:var(--success); font-weight:600;">Full Aim &amp; Theory</span>' : ''}
                   </div>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; flex-shrink:0; align-items:center;">
@@ -171,7 +171,7 @@
                     data-pin-id="${esc(ex.id)}" data-pin-title="${esc(ex.name)}" data-pin-sub="${esc(lab.name + ' · ' + lab.pic)}" data-pin-href="${esc(wbHref)}" title="Bookmark experiment" aria-label="Bookmark experiment">
                     ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 14)}
                   </button>
-                  ${ex.localRepo ? `<a href="aim.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Local MoE</a>` : ''}
+                  ${ex.localRepo ? `<a href="aim.html?repo=${encodeURIComponent(ex.localRepo)}" class="btn btn-secondary btn-sm">Interactive Sim</a>` : ''}
                   <a href="${wbHref}" class="btn btn-primary btn-sm">Start Experiment ${ZCOER.icon('arrowRight', 13)}</a>
                   <a href="${esc(ex.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Official Virtual Labs Page" aria-label="Official Virtual Labs Page">${ZCOER.icon('externalLink', 13)}</a>
                 </div>
@@ -215,8 +215,8 @@
           ? `${discTitleObj.name} (${discTitleObj.labCount} Labs · ${discTitleObj.expCount} Exps)`
           : `${vlabStats.labCount} Labs & ${vlabStats.experimentCount.toLocaleString()} Experiments`);
       updateHeaderMeta(
-        deptTitleObj ? deptTitleObj.name : (discTitleObj ? discTitleObj.name : 'All 11 Disciplines'),
-        deptTitleObj ? deptTitleObj.desc : (discTitleObj ? discTitleObj.desc : 'Browse all 11 National Virtual Labs disciplines, 17 HiDPI benches, and 17 local institute repositories.')
+        deptTitleObj ? deptTitleObj.name : (discTitleObj ? discTitleObj.name : `All ${vlabStats.disciplineCount} Disciplines`),
+        deptTitleObj ? deptTitleObj.desc : (discTitleObj ? discTitleObj.desc : `Browse all ${vlabStats.disciplineCount} active disciplines, ${nativeCount} HiDPI benches, and ${repoCount} institute simulators directly online.`)
       );
 
       if (vlabLayout === 'table') {
@@ -569,10 +569,10 @@
       if (activeSource === 'bookmarks') { updateHeaderMeta('Bookmarked Experiments', 'Saved virtual experiments pinned on this workstation.'); renderBookmarks(); return; }
 
       const dObj = ZCOER.departments.find((d) => d.id === activeDept);
-      heading.textContent = dObj ? `${dObj.name} — Virtual Labs` : (activeSource === 'native' ? `ZCOER Interactive Benches (${nativeCount})` : `Cloned MoE Repositories (${repoCount})`);
+      heading.textContent = dObj ? `${dObj.name} — Virtual Labs` : (activeSource === 'native' ? `ZCOER Interactive Benches (${nativeCount})` : `Institute Simulators (${repoCount})`);
       updateHeaderMeta(
-        dObj ? dObj.name : (activeSource === 'native' ? 'Interactive Benches' : 'Cloned MoE Repos'),
-        dObj ? dObj.desc : (activeSource === 'native' ? 'Offline-capable interactive hardware, circuit, mechanics, and algorithm benches.' : 'Local Phase-3 simulation repositories cloned directly from MoE Virtual Labs.')
+        dObj ? dObj.name : (activeSource === 'native' ? 'Interactive Benches' : 'Institute Simulators'),
+        dObj ? dObj.desc : (activeSource === 'native' ? 'Interactive hardware, circuit, mechanics, and algorithm workbenches.' : 'Integrated Phase-3 institute simulation modules from partner IITs and IIITs.')
       );
 
       const rows = filterFlatRows();

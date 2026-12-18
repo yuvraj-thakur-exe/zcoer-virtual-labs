@@ -83,11 +83,11 @@
       },
       {
         "source": "/api/sim-telemetry",
-        "destination": "/offline-mirror/manifest.json"
+        "destination": "/lab-descriptor.json"
       },
       {
         "source": "/api/sim-telemetry/**",
-        "destination": "/offline-mirror/manifest.json"
+        "destination": "/lab-descriptor.json"
       },
       {
         "source": "/index.html/zeal",

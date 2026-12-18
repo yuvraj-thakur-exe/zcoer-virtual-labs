@@ -1,6 +1,6 @@
 /**
  * ZCOER Virtual Labs — Phase-3 Studio Workbench Controller (lab.html)
- * Strictly quiz-free; supports Native HiDPI Simulators, Cloned MoE Repos, and Mirrored Labs.
+ * Strictly quiz-free; supports Native HiDPI Simulators, Institute Simulators, and Real Web Lab Data.
  */
 (function (global) {
   'use strict';
@@ -567,13 +567,13 @@
 
     const officialTheoryHtml = mirroredTheory
       ? `<div style="margin:12px 0; padding:16px 18px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);">
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); margin-bottom:8px;">Downloaded Experiment Theory (${safe(pic)})</div>
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); margin-bottom:8px;">Official Experiment Theory (${safe(pic)})</div>
           ${formatProseToHtml(mirroredTheory, safe, ctx)}
         </div>`
       : '';
     const officialExpHtml = !mirroredTheory && expSummary
       ? `<div style="margin:12px 0; padding:14px 16px; border:1px solid var(--primary); border-left:4px solid var(--primary); border-radius:var(--r-sm); background:var(--surface);">
-          <strong style="color:var(--ink);">Downloaded Experiment Overview (${safe(pic)}):</strong>
+          <strong style="color:var(--ink);">Official Experiment Overview (${safe(pic)}):</strong>
           ${formatProseToHtml(expSummary, safe, ctx)}
         </div>`
       : '';
@@ -597,7 +597,7 @@
       <div class="formula-box" style="margin-top:0;">
         <strong>Subject Module:</strong> ${safe(displayTitle)}<br/>
         <strong>Laboratory:</strong> ${safe(lab)} (${safe(pic)})${discName ? ` &middot; ${safe(discName)}` : ''}<br/>
-        <strong>Offline Analytical Engine:</strong> ${safe(baseExp.title)}
+        <strong>Interactive Simulation Engine:</strong> ${safe(baseExp.title)}
       </div>
       ${officialTheoryHtml}
       ${officialExpHtml}
@@ -666,7 +666,7 @@
         theory: buildTailoredTheoryHtml(baseExp, theoryOpts, escFn),
         procedure: [
           `Review the theoretical background and parameters for "${displayTitle}" (${pic}).`,
-          `Operate the Official Interactive Simulation or Offline PC Bench across 3+ trials.`,
+          `Operate the Official Interactive Simulation or Web Bench across 3+ trials.`,
           'Record measured inputs & outputs in the Observation Log and export your Lab Report.'
         ],
         references: [
@@ -684,7 +684,7 @@
     const lid = findLabIdByRef(refMeta);
     if (!lid) return;
     try {
-      const res = await fetch(`/offline-mirror/experiments/${encodeURIComponent(lid)}.json`);
+      const res = await fetch(`/assets/data/experiments/${encodeURIComponent(lid)}.json`);
       if (!res.ok) return;
       const data = await res.json();
       const exps = Array.isArray(data.experiments) ? data.experiments : [];
@@ -1357,7 +1357,7 @@
           const sel = !catCtx && current.key === `repo:${r.id}`;
           return `<option value="repo:${esc(r.id)}" ${sel ? 'selected' : ''}>[${esc(r.institute)}] ${esc(r.title)}</option>`;
         }).join('');
-        groups.push(`<optgroup label="Related MoE Cloned Repos (${relatedRepos.length})">${rOpts}</optgroup>`);
+        groups.push(`<optgroup label="Related Institute Simulators (${relatedRepos.length})">${rOpts}</optgroup>`);
       }
 
       expSwitcher.innerHTML = groups.join('');
@@ -1479,8 +1479,8 @@
         const objectives = deriveObjectives(exp);
         const apparatus = deriveApparatus(exp);
         const modeLabel = exp.isLocalRepo
-          ? `Cloned MoE Lab (${exp.institute})`
-          : (exp.hasOfficialSim ? 'Official Sim + Offline Bench' : '100% Offline HiDPI Bench');
+          ? `Institute Simulator (${exp.institute})`
+          : (exp.hasOfficialSim ? 'Official Sim + Web Bench' : 'Interactive Web Bench');
 
         mainEl.innerHTML = `<div class="ws-prose">
           ${renderStageStepperHtml('aim')}
@@ -1570,7 +1570,7 @@
             ${isFullscreen ? '' : renderStageStepperHtml('simulation')}
             ${isFullscreen ? '' : `<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
               <div>
-                <span class="badge badge-accent" style="margin-bottom:6px;">Local Cloned MoE Repository &middot; ${esc(exp.institute)}</span>
+                <span class="badge badge-accent" style="margin-bottom:6px;">Institute Simulator &middot; ${esc(exp.institute)}</span>
                 <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1603,10 +1603,10 @@
               <div>
                 <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Verified Subject Workbench &middot; ${esc(refMeta.pic || 'Virtual Labs')}${refMeta.disc ? ` &middot; ${esc(refMeta.disc)}` : ''}</div>
                 <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(refMeta.title || refMeta.lab)}</div>
-                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}${current.exp.matchedEngineTitle ? ` &middot; Offline Engine: ${esc(current.exp.matchedEngineTitle)}` : ''}</div>` : ''}
+                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}${current.exp.matchedEngineTitle ? ` &middot; Interactive Engine: ${esc(current.exp.matchedEngineTitle)}` : ''}</div>` : ''}
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <span class="badge ${useOfficial ? 'badge-primary' : 'badge-success'}"><span class="dot"></span> ${useOfficial ? 'Official Simulation Live' : 'Running 100% Offline'}</span>
+                <span class="badge ${useOfficial ? 'badge-primary' : 'badge-success'}"><span class="dot"></span> ${useOfficial ? 'Official Simulation Live' : 'Interactive Bench Live'}</span>
                 ${refMeta.url ? `<a href="${esc(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Official Portal ${ZCOER.icon('externalLink', 13)}</a>` : ''}
               </div>
             </div>

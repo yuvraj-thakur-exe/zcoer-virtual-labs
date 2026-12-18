@@ -85,7 +85,7 @@
                   <button type="button" data-act="switch-ws"><span>Switch Workspace Instance...</span><kbd>Alt+W</kbd></button>
                   <button type="button" data-act="new-ws-window"><span>New VS Code Window</span></button>
                   <button type="button" data-act="all-langs"><span>Browse All Languages &amp; Kits (57)...</span><kbd>Ctrl+Shift+L</kbd></button>
-                  <button type="button" data-act="remote-ide"><span>Connect OpenVSCode / code-server...</span></button>
+                  <button type="button" data-act="test-runner"><span>Test Case Checker (Run &amp; Diff)...</span><kbd>Alt+T</kbd></button>
                   <hr />
                   <button type="button" data-act="save"><span>Download File</span><kbd>Ctrl+S</kbd></button>
                   <button type="button" data-act="ws-export"><span>Export Workspace (.json)</span></button>
@@ -115,7 +115,7 @@
                   <button type="button" data-act="toggle-wrap"><span>Word Wrap</span><kbd>Alt+Z</kbd></button>
                   <hr />
                   <button type="button" data-act="all-langs"><span>All Languages &amp; Kits (57)...</span><kbd>Ctrl+Shift+L</kbd></button>
-                  <button type="button" data-act="remote-ide"><span>OpenVSCode / code-server Bridge</span></button>
+                  <button type="button" data-act="test-runner"><span>Test Case Checker (Run &amp; Diff)</span><kbd>Alt+T</kbd></button>
                 </div>
               </div>
               <div class="cmp-menu-item">
@@ -172,6 +172,7 @@
             <a id="cmpBackExpLink" href="labs.html" class="cmp-vsc-tbtn" style="display:none;">Workbench</a>
             <button id="cmpPyRuntimeBtn" type="button" class="cmp-vsc-tbtn" style="display:none;" title="Switch between Fast Cloud Python and Browser WASM (Pyodide)">Py: Fast Cloud</button>
             <button id="cmpAllLangsBtn" type="button" class="cmp-vsc-tbtn" title="Open 57-Environment Picker (Languages, React/Vue/Tailwind, SQLite, Dev Tools)">57 Langs</button>
+            <button id="cmpTestBtn" type="button" class="cmp-vsc-tbtn" title="Run &amp; Verify Expected Output Test Case (Alt+T)">Test</button>
             <button id="cmpShareBtn" type="button" class="cmp-vsc-tbtn" title="Copy Shareable Code Link (#code=...)">Share</button>
             <button id="cmpLayoutBtn" type="button" class="cmp-vsc-tbtn" title="Toggle Bottom Panel / Side Split">Dock: Bottom</button>
             <button id="cmpStopBtn" type="button" class="cmp-vsc-stopbtn" style="display:none;" title="Stop Running Program (Shift+F5)" aria-label="Stop Running Program">
@@ -540,7 +541,7 @@
             <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Browser WASM/Workers + React/Vue/Tailwind/Plotly live previews + Godbolt &amp; Judge0 CE sandboxes.</p>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button id="cmpOpenRemoteFromLangBtn" type="button" class="btn btn-secondary btn-sm">OpenVSCode Bridge</button>
+            <button id="cmpOpenTestFromLangBtn" type="button" class="btn btn-secondary btn-sm">Test Case Checker</button>
             <button id="cmpLangCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
           </div>
         </div>
@@ -552,30 +553,31 @@
       </div>
     </div>
 
-    <!-- Remote OpenVSCode Server / code-server Bridge Modal -->
+    <!-- Integrated Automated Test Case Checker & Output Diff Modal -->
     <div id="cmpRemoteModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpRemoteTitle">
-      <div class="cmp-shortcuts-dialog" style="width:min(700px, 100%);">
+      <div class="cmp-shortcuts-dialog" style="width:min(720px, 100%);">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
           <div>
-            <h2 id="cmpRemoteTitle" style="font-size:17px; font-weight:700;">OpenVSCode Server &amp; code-server Bridge</h2>
-            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Connect a full Linux VS Code container (<code>codespace/docker-compose.yml</code>) when running locally or on a campus server.</p>
+            <h2 id="cmpRemoteTitle" style="font-size:17px; font-weight:700;">Test Case Checker (Run &amp; Diff)</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Verify your active code directly in-browser against custom standard input and expected output.</p>
           </div>
           <button id="cmpRemoteCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
         </div>
-        <div class="cmp-remote-note">
-          Firebase Hosting serves the static 57-environment CodeSpace IDE directly in the browser. For full Linux shell &amp; VS Code extensions, launch <code>codespace/start-codespace.bat</code> (or <code>docker compose up -d</code>) with Docker Desktop or on a Linux VPS.
+        <div class="grid-2" style="gap:10px; margin-top:12px;">
+          <div>
+            <label for="cmpTestStdin" style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Test Input (stdin)</label>
+            <textarea id="cmpTestStdin" class="cmp-ai-box" style="min-height:110px;" placeholder="e.g. 17 25"></textarea>
+          </div>
+          <div>
+            <label for="cmpTestExpected" style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Expected Output</label>
+            <textarea id="cmpTestExpected" class="cmp-ai-box" style="min-height:110px;" placeholder="e.g. Sum: 42"></textarea>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <input id="cmpRemoteUrlInput" type="url" class="input" style="flex:1; min-width:220px;" placeholder="http://localhost:3000" value="http://localhost:3000" aria-label="OpenVSCode Server URL" />
-          <button id="cmpRemoteCheckBtn" type="button" class="btn btn-primary btn-sm">Check &amp; Connect</button>
-          <a id="cmpRemoteOpenLink" href="http://localhost:3000" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Tab &nearr;</a>
+        <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:10px;">
+          <button id="cmpTestLoadSampleBtn" type="button" class="btn btn-secondary btn-sm">Use Current Stdin</button>
+          <button id="cmpTestRunBtn" type="button" class="btn btn-primary btn-sm">Run &amp; Verify Output</button>
         </div>
-        <div id="cmpRemoteStatus" class="cmp-remote-status">Not checked yet. Click "Check &amp; Connect" to probe your OpenVSCode Server / code-server endpoint.</div>
-        <pre class="cmp-remote-cmd">cd codespace
-cp .env.example .env
-docker compose up -d --build zcoer-openvscode
-# Optional profiles: --profile code-server | --profile piston</pre>
-        <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">Open-source credits: <code>gitpod-io/openvscode-server</code> (MIT), <code>coder/code-server</code> (MIT), <code>judge0/judge0</code> v1.13.1 (GPL-3.0), <code>engineer-man/piston</code> (MIT).</p>
+        <div id="cmpRemoteStatus" class="cmp-remote-status" style="white-space:pre-wrap;">Enter test input and expected output, then click "Run &amp; Verify Output".</div>
       </div>
     </div>
 
