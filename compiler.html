@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ZCOER Virtual Labs" />
   <meta property="og:title" content="Browser VS Code Virtual Compiler &amp; Terminal — ZCOER" />
-  <meta property="og:description" content="Zero-install browser code compiler for C, C++ 17, Python 3 (Cloud + WASM), Java 21, JS, TS, SQL, and live HTML/CSS/JS workspace previews." />
+  <meta property="og:description" content="Zero-install browser code compiler for C, C++ 17, Python 3, Java, JS, TS, SQLite WASM, Go, Rust, React, Vue, Plotly &amp; 57 environments." />
   <meta property="og:url" content="https://zcoer-virtual-labs.web.app/compiler.html" />
   <meta property="og:image" content="https://zcoer-virtual-labs.web.app/assets/images/icon-512.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -216,7 +216,7 @@
                 <div style="display:flex; gap:3px; align-items:center;">
                   <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="New File">+ File</button>
                   <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="New Folder">+ Dir</button>
-                  <button id="cmpCollapseAllBtn" type="button" class="cmp-term-icon-btn" title="Collapse All Folders" aria-label="Collapse All Folders">&#8722;</button>
+                  <button id="cmpCollapseAllBtn" type="button" class="cmp-term-icon-btn" title="Collapse All Folders" aria-label="Collapse All Folders"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg></button>
                 </div>
               </div>
               <div id="cmpExplorerRootHeader" class="cmp-explorer-root">
@@ -226,7 +226,7 @@
                 </button>
                 <span style="display:inline-flex; gap:3px; flex-shrink:0;">
                   <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace JSON">Export</button>
-                  <label class="cmp-term-icon-btn" title="Import workspace JSON" style="cursor:pointer;">Import<input id="cmpWsImportInput" type="file" accept="application/json" style="display:none;" /></label>
+                  <label class="cmp-term-icon-btn" title="Import workspace JSON" style="cursor:pointer;">Import<input id="cmpWsImportInput" name="ws-import" type="file" accept="application/json" style="display:none;" /></label>
                 </span>
               </div>
               <div id="cmpInlineCreateRow" class="cmp-inline-create" style="display:none;">
@@ -454,7 +454,7 @@
                 <div style="padding:18px; text-align:center; color:#94a3b8; font-size:12.5px;">No problems detected in active workspace.</div>
               </div>
 
-              <div class="cmp-term-quickbar">
+              <div id="cmpTermQuickbar" class="cmp-term-quickbar">
                 <button type="button" class="cmp-quick-cmd" data-qcmd="run">run</button>
                 <button type="button" class="cmp-quick-cmd" data-qcmd="help">help</button>
                 <button type="button" class="cmp-quick-cmd" data-qcmd="ls -la">ls</button>
@@ -563,7 +563,7 @@
           <button id="cmpRemoteCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
         </div>
         <div class="cmp-remote-note">
-          Firebase Hosting serves the static 43-language CodeSpace IDE directly in the browser. For full Linux shell &amp; VS Code extensions, launch <code>codespace/start-codespace.bat</code> (or <code>docker compose up -d</code>) with Docker Desktop or on a Linux VPS.
+          Firebase Hosting serves the static 57-environment CodeSpace IDE directly in the browser. For full Linux shell &amp; VS Code extensions, launch <code>codespace/start-codespace.bat</code> (or <code>docker compose up -d</code>) with Docker Desktop or on a Linux VPS.
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
           <input id="cmpRemoteUrlInput" type="url" class="input" style="flex:1; min-width:220px;" placeholder="http://localhost:3000" value="http://localhost:3000" aria-label="OpenVSCode Server URL" />

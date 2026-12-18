@@ -1,5 +1,5 @@
 /**
- * ZCOER CodeSpace IDE — Universal 42-Language Catalog (Verified Judge0 CE IDs + Local WASM/Workers)
+ * ZCOER CodeSpace IDE — Universal 57-Environment Catalog (Verified Judge0 CE IDs + Local WASM/Workers + UI Kits)
  * Powers compiler.html / /ide language switcher, extension detection, syntax highlighting, and starters.
  * Offline-instant runtimes: JavaScript (Worker), TypeScript (Stripper + Worker), SQLite 3 (sql.js WASM),
  * HTML/CSS/JS (Sandboxed Live Preview), Python 3 (optional Pyodide WASM).
@@ -83,7 +83,7 @@
     '.py': 'python', '.py2': 'python2',
     '.java': 'java',
     '.ts': 'typescript', '.tsx': 'typescript',
-    '.js': 'javascript', '.mjs': 'javascript', '.json': 'javascript',
+    '.js': 'javascript', '.mjs': 'javascript', '.json': 'json-tool',
     '.sql': 'sql',
     '.html': 'web', '.htm': 'web', '.css': 'web',
     '.go': 'go', '.rs': 'rust', '.php': 'php', '.cs': 'csharp',
@@ -97,9 +97,11 @@
     '.d': 'dlang', '.vb': 'vb', '.bas': 'basic', '.txt': 'plaintext', '.md': 'plaintext'
   };
 
+  const SORTED_EXT_ENTRIES = Object.entries(EXT_TO_LANG).sort((a, b) => b[0].length - a[0].length);
+
   function detectLang(fname) {
     const low = String(fname || '').toLowerCase();
-    for (const [ext, langId] of Object.entries(EXT_TO_LANG)) {
+    for (const [ext, langId] of SORTED_EXT_ENTRIES) {
       if (low.endsWith(ext)) return langId;
     }
     return null;

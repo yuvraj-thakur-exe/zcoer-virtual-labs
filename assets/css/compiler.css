@@ -38,7 +38,7 @@
 
 .cmp-wrap {
   max-width: 1520px;
-  padding: 10px 16px 26px;
+  padding: 6px 14px 18px;
 }
 .cmp-wrap.cmp-wide {
   max-width: 100%;
@@ -281,8 +281,8 @@
 /* Main Shell: Activity Bar + Sidebar + Split */
 .cmp-shell {
   display: grid;
-  grid-template-columns: 46px 252px minmax(0, 1fr);
-  min-height: 600px;
+  grid-template-columns: 46px 282px minmax(0, 1fr);
+  min-height: 520px;
 }
 .cmp-shell.no-explorer {
   grid-template-columns: 46px minmax(0, 1fr);
@@ -356,8 +356,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 5px 8px;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -490,18 +490,24 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  flex: 1;
   min-width: 0;
-  max-width: 132px;
   border: none;
   border-radius: 3px;
-  padding: 2px 5px;
+  padding: 2px 4px;
   background: transparent;
   color: var(--vsc-ink);
   font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   cursor: pointer;
+}
+.cmp-tree-bin {
+  color: #047857;
+}
+[data-theme="dark"] .cmp-tree-bin {
+  color: #34D399;
 }
 .cmp-ws-switch-btn span:first-child {
   overflow: hidden;
@@ -600,8 +606,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 5px 8px;
   background: var(--vsc-tabbar);
   border-bottom: 1px solid var(--vsc-border);
 }
@@ -761,8 +767,12 @@
   align-items: center;
   overflow-x: auto;
   min-width: 0;
+  flex: 1;
   scrollbar-width: thin;
   scrollbar-color: var(--vsc-border) transparent;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent 100%);
+  padding-right: 14px;
 }
 .cmp-open-tabs::-webkit-scrollbar { height: 4px; }
 .cmp-open-tabs::-webkit-scrollbar-thumb { background: var(--vsc-border); border-radius: 99px; }
@@ -781,6 +791,7 @@
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .cmp-file-tab.active {
   background: var(--vsc-bg);
@@ -879,8 +890,8 @@
   position: relative;
   display: flex;
   flex: 1;
-  min-height: 295px;
-  max-height: 390px;
+  min-height: 255px;
+  max-height: 360px;
   background: var(--vsc-bg);
 }
 .cmp-shell.cmp-dock-side .cmp-editor-wrap {
@@ -926,8 +937,8 @@
   flex: 1;
   width: 100%;
   height: auto;
-  min-height: 295px;
-  max-height: 390px;
+  min-height: 255px;
+  max-height: 360px;
   font-family: var(--font-mono);
   font-size: var(--cmp-font, 13.5px);
   line-height: 1.6;
@@ -1260,6 +1271,8 @@
   gap: 8px;
   flex-wrap: wrap;
   margin-top: 6px;
+  white-space: normal;
+  text-indent: 0;
 }
 .cmp-term-inline-btn {
   padding: 4px 10px;
@@ -1615,6 +1628,9 @@
   .cmp-empty-overlay { left: 10px; right: 10px; bottom: 8px; }
   .cmp-mobile-keys { display: flex; }
   .cmp-resizer { display: none; }
+  .cmp-preview-body { grid-template-columns: minmax(0, 1fr); }
+  .cmp-preview-console-wrap { border-left: none; border-top: 1px solid #303134; }
+  .cmp-preview-console { max-height: 160px; }
   .cmp-editors-row.is-split { grid-template-columns: minmax(0, 1fr); }
   .cmp-split-pane { border-left: none; border-top: 1px solid var(--vsc-border); }
 }
@@ -1626,7 +1642,7 @@
   .cmp-term-viewport { min-height: 185px; }
 }
 
-/* 44-Language Picker & OpenVSCode Server Bridge Modal */
+/* 57-Environment Picker & OpenVSCode Server Bridge Modal */
 .cmp-lang-dialog { width: min(860px, 100%); }
 .cmp-lang-cats {
   display: flex;

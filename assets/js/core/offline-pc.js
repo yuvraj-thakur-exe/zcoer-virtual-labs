@@ -6,7 +6,7 @@
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
-  const CACHE_NAME = 'zcoer-vlabs-pc-v64';
+  const CACHE_NAME = 'zcoer-vlabs-pc-v65';
   const PACK_KEY = 'zcoer_pc_pack_version';
   const IDB_NAME = 'zcoer_vlabs_pc_db';
   const IDB_STORE = 'lab_packs';
@@ -43,6 +43,10 @@
         if (reg && reg.update) reg.update().catch(() => {});
       } catch (e) {}
     }
+
+    // Keep /ide & /compiler snappy by letting sw.js precache only core IDE assets instead of 995 unrelated lab files
+    const p = String((global.location && global.location.pathname) || '').toLowerCase();
+    if (p === '/ide' || p === '/ide.html' || p === '/compiler' || p === '/compiler.html') return;
 
     // Already warmed up on this PC for current version -> skip redundant manifest work
     try {

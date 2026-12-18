@@ -57,7 +57,8 @@
     if (low.endsWith('.py')) return 'python';
     if (low.endsWith('.java')) return 'java';
     if (low.endsWith('.ts') || low.endsWith('.tsx')) return 'typescript';
-    if (low.endsWith('.js') || low.endsWith('.mjs') || low.endsWith('.json')) return 'javascript';
+    if (low.endsWith('.json')) return 'json-tool';
+    if (low.endsWith('.js') || low.endsWith('.mjs')) return 'javascript';
     if (low.endsWith('.sql')) return 'sql';
     if (low.endsWith('.html') || low.endsWith('.htm') || low.endsWith('.css')) return 'web';
     return null;
@@ -297,7 +298,7 @@ builtins.input = __zcoer_input
             self.postMessage({ ok: !threw && err.length === 0, exitCode: threw ? 1 : (err.length ? 1 : 0), stdout: out.join('\\n'), stderr: err.join('\\n') });
           } catch (e) {
             threw = true;
-            err.push(e && e.stack ? e.stack.split('\\n').slice(0, 4).join('\\n') : String(e));
+            err.push(e && e.stack ? e.stack.split('\\n').slice(0, 4).join('\\n').replace(/<anonymous(?:_script)?>:(\\d+):(\\d+)/g, (_, ln, col) => 'script.js:' + Math.max(1, Number(ln) - 2) + ':' + col) : String(e));
             self.postMessage({ ok: false, exitCode: 1, stdout: out.join('\\n'), stderr: err.join('\\n') });
           }
         };
@@ -1081,6 +1082,8 @@ builtins.input = __zcoer_input
     const cStyleRe = /(?:^|[\w./-]+):(\d+):(?:\d+:)?\s*(?:fatal\s+)?(error|warning|note):\s*(.+)$/i;
     const pyLineRe = /line\s+(\d+)/i;
     const jsLineRe = /Line\s+(\d+):\s*(.+)|(?:<anonymous>|\((\d+),(\d+)\)):\s*(.+)/i;
+    const v8AnonRe = /(?:<anonymous(?:_script)?>|script\.js):(\d+)(?::(\d+))?/;
+    const isOffsetLine = (raw) => /<anonymous(?:_script)?>:/.test(raw);
 
     for (let i = 0; i < lines.length; i++) {
       const l = lines[i].trim();
@@ -1088,6 +1091,13 @@ builtins.input = __zcoer_input
       let m = l.match(cStyleRe);
       if (m) {
         out.push({ file: fileLabel, line: Number(m[1]), severity: m[2].toLowerCase(), message: m[3].trim() });
+        continue;
+      }
+      m = l.match(v8AnonRe);
+      if (m) {
+        const userLine = isOffsetLine(l) ? Math.max(1, Number(m[1]) - 2) : Math.max(1, Number(m[1]));
+        const topMsg = lines.find((x) => /(?:Error|Exception):/.test(x)) || l;
+        out.push({ file: fileLabel, line: userLine, severity: 'error', message: topMsg.trim() });
         continue;
       }
       m = l.match(jsLineRe);
@@ -1179,6 +1189,7 @@ builtins.input = __zcoer_input
     const wsNameLabel = document.getElementById('cmpWsNameLabel');
     const collapseAllBtn = document.getElementById('cmpCollapseAllBtn');
     const explorerRootHeader = document.getElementById('cmpExplorerRootHeader');
+    const termQuickbarEl = document.getElementById('cmpTermQuickbar');
     const explorerPaneEl = document.getElementById('cmpExplorerPane');
     const inlineTargetLabel = document.getElementById('cmpInlineCreateTargetLabel');
     const outlineToggleBtn = document.getElementById('cmpOutlineToggleBtn');
@@ -1548,7 +1559,7 @@ builtins.input = __zcoer_input
         if (k.startsWith('lang:')) return !vfs.hiddenBuiltins[k.slice(5)];
         return Object.prototype.hasOwnProperty.call(vfs.files, k.slice(4));
       });
-      const EXT_SHORT = { c: 'C', cpp: 'C++', python: 'PY', java: 'JV', javascript: 'JS', typescript: 'TS', sql: 'SQL', web: 'WEB' };
+      const EXT_SHORT = { c: 'C', cpp: 'C++', clang: 'C', python: 'PY', python2: 'PY2', py314: 'PY', java: 'JV', javascript: 'JS', typescript: 'TS', sql: 'SQL', 'sqlite-joins': 'SQL', 'sqlite-trigger': 'SQL', web: 'WEB', 'json-tool': 'JSON', 'regex-tool': 'JS', 'base64-tool': 'JS', go: 'GO', rust: 'RS', php: 'PHP', ruby: 'RB', kotlin: 'KT', swift: 'SW', dart: 'DRT', bash: 'SH', csharp: 'C#', scala: 'SC', r: 'R' };
       openTabsEl.innerHTML = openTabKeys.map((k) => {
         const isAct = k === activeKey;
         let label = '', badge = 'TXT', hasCode = false;
@@ -1556,21 +1567,21 @@ builtins.input = __zcoer_input
           const lid = k.slice(5);
           const meta = getLangMeta(lid);
           label = meta.file;
-          badge = EXT_SHORT[lid] || 'TXT';
+          badge = EXT_SHORT[lid] || (label.includes('.') ? label.split('.').pop().toUpperCase().slice(0, 4) : 'TXT');
           hasCode = isAct ? Boolean(getEditorCode().trim()) : Boolean(drafts[lid] && drafts[lid].code && drafts[lid].code.trim());
         } else {
           const vp = k.slice(4);
           label = vp.split('/').pop();
           const det = detectLangFromFilename(label);
-          badge = EXT_SHORT[det] || 'TXT';
+          badge = EXT_SHORT[det] || (label.includes('.') ? label.split('.').pop().toUpperCase().slice(0, 4) : 'TXT');
           hasCode = Boolean((isAct ? getEditorCode() : (vfs.files[vp] || '')).trim());
         }
-        return `<div class="cmp-file-tab ${isAct ? 'active' : ''}" data-tab-key="${esc(k)}" title="${esc(k.startsWith('vfs:') ? k.slice(6) : label)}">
-          <span class="cmp-ext-badge">${esc(badge)}</span>
-          <span>${esc(label)}${hasCode ? ' \u2022' : ''}</span>
-          ${openTabKeys.length > 1 ? `<button type="button" class="cmp-tab-close" data-tab-close="${esc(k)}" title="Close tab" aria-label="Close ${esc(label)}">&times;</button>` : ''}
-        </div>`;
+        return `<div class="cmp-file-tab ${isAct ? 'active' : ''}" data-tab-key="${esc(k)}" title="${esc(k.startsWith('vfs:') ? k.slice(6) : label)}"><span class="cmp-ext-badge">${esc(badge)}</span><span>${esc(label)}</span>${openTabKeys.length > 1 ? `<button type="button" class="cmp-tab-close" data-tab-close="${esc(k)}" title="Close tab" aria-label="Close ${esc(label)}">&times;</button>` : ''}</div>`;
       }).join('');
+      const actTabNode = openTabsEl.querySelector('.cmp-file-tab.active');
+      if (actTabNode && typeof actTabNode.scrollIntoView === 'function') {
+        actTabNode.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
 
       openTabsEl.querySelectorAll('[data-tab-key]').forEach((el) => {
         el.addEventListener('click', (e) => {
@@ -1926,7 +1937,7 @@ builtins.input = __zcoer_input
           if (splitParentBase(bp).parent !== dirPath) return;
           const nm = splitParentBase(bp).name;
           rows.push(`
-            <button type="button" class="cmp-tree-item" style="padding-left:${10 + depth * 13}px; color:#10b981;" data-tree-bin="${esc(bp)}" title="Click to execute ./${esc(bp.slice(2))} in terminal">
+            <button type="button" class="cmp-tree-item cmp-tree-bin" style="padding-left:${10 + depth * 13}px;" data-tree-bin="${esc(bp)}" title="Click to execute ./${esc(bp.slice(2))} in terminal">
               <span class="cmp-tree-label">${ZCOER.icon('play', 12)} ${esc(nm)}*</span>
             </button>
           `);
@@ -2133,10 +2144,15 @@ builtins.input = __zcoer_input
       if (wsNameLabel) wsNameLabel.textContent = wsName.toUpperCase();
       if (statusWsBtn) statusWsBtn.textContent = wsName;
 
-      runtimeBadge.textContent = meta.offline ? 'Offline Ready' : meta.runtimeLabel;
-      runtimeBadge.className = meta.offline ? 'badge badge-success' : 'badge badge-primary';
-      if (breadcrumbFileEl) breadcrumbFileEl.textContent = `${wsName} — ${getActiveFileName()}`;
-      if (editorCrumbEl) editorCrumbEl.textContent = `${wsName} \u203A ${getActiveFileName()}`;
+      const badgeLabel = activeLang === 'python'
+        ? (pyMode === 'wasm' ? 'Pyodide WASM · Offline' : 'Py 3 · Fast Cloud')
+        : (meta.offline ? 'Offline Ready' : meta.runtimeLabel);
+      runtimeBadge.textContent = badgeLabel;
+      runtimeBadge.className = (meta.offline && (activeLang !== 'python' || pyMode === 'wasm')) ? 'badge badge-success' : 'badge badge-primary';
+      const hasNoFiles = !activeVfsPath && Boolean(vfs.hiddenBuiltins[activeLang]) && !getFallbackTarget();
+      const dispFile = hasNoFiles ? 'No file open' : getActiveFileName();
+      if (breadcrumbFileEl) breadcrumbFileEl.textContent = `${wsName} — ${dispFile}`;
+      if (editorCrumbEl) editorCrumbEl.textContent = `${wsName} \u203A ${dispFile}`;
       if (statusLangPillEl) statusLangPillEl.textContent = meta.label;
       pyRuntimeBtn.style.display = activeLang === 'python' ? 'inline-flex' : 'none';
       pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Py: WASM (0ms)' : 'Py: Fast Cloud';
@@ -2150,7 +2166,7 @@ builtins.input = __zcoer_input
       syncGutter();
     };
 
-    function openFileInEditor(vPath) {
+    function openFileInEditor(vPath, shouldFocus = true) {
       const norm = vPath.startsWith('~/') ? vPath : `~/${vPath.replace(/^\/+/, '')}`;
       const fname = norm.split('/').pop();
       const builtin = LANGUAGES.find((l) => !vfs.hiddenBuiltins[l.id] && l.file.toLowerCase() === fname.toLowerCase() && norm === `~/${l.file}`);
@@ -2171,7 +2187,7 @@ builtins.input = __zcoer_input
         loadActiveContent();
       }
       renderExplorerTree();
-      focusEditor();
+      if (shouldFocus) focusEditor();
     }
 
     // ---------- Multi-Session Dark Terminal Engine ----------
@@ -2191,6 +2207,7 @@ builtins.input = __zcoer_input
       if (stdinCard) stdinCard.style.display = viewName === 'stdin' ? 'block' : 'none';
       if (problemsPane) problemsPane.style.display = viewName === 'problems' ? 'block' : 'none';
       if (previewPane) previewPane.style.display = viewName === 'preview' ? 'flex' : 'none';
+      if (termQuickbarEl) termQuickbarEl.style.display = (viewName === 'terminal' && !getActiveSession()?.stdinPending) ? 'flex' : 'none';
     }
 
     tabTerminal?.addEventListener('click', () => { setTermView('terminal'); termInputEl?.focus(); });
@@ -2252,17 +2269,28 @@ builtins.input = __zcoer_input
       if (sess.heredocPending) {
         termPromptEl.classList.add('is-stdin');
         termPromptEl.textContent = 'heredoc>';
+        if (termInputEl) termInputEl.placeholder = 'Enter file content line (EOF to save)...';
+        if (termQuickbarEl) termQuickbarEl.style.display = 'none';
       } else if (sess.stdinPending) {
         termPromptEl.classList.add('is-stdin');
-        termPromptEl.textContent = sess.stdinPending.currentPrompt !== undefined ? sess.stdinPending.currentPrompt : 'stdin>';
+        const pLabel = sess.stdinPending.currentPrompt !== undefined ? sess.stdinPending.currentPrompt : 'stdin>';
+        termPromptEl.textContent = pLabel ? `[stdin] ${pLabel}` : '[stdin]';
+        if (termInputEl) termInputEl.placeholder = sess.stdinPending.hasLoop ? 'Enter input line (blank line or Ctrl+D to run)...' : 'Type input value(s) and press Enter...';
+        if (termQuickbarEl) termQuickbarEl.style.display = 'none';
       } else if (sess.replMode === 'python') {
         termPromptEl.classList.add('is-repl');
         termPromptEl.textContent = (sess.pyPendingBlock && sess.pyPendingBlock.length) ? '...' : '>>>';
+        if (termInputEl) termInputEl.placeholder = 'Python expression or statement (exit() to leave)...';
+        if (termQuickbarEl) termQuickbarEl.style.display = currentTermView === 'terminal' ? 'flex' : 'none';
       } else if (sess.replMode === 'node') {
         termPromptEl.classList.add('is-repl');
         termPromptEl.textContent = '>';
+        if (termInputEl) termInputEl.placeholder = 'JavaScript expression (exit or .exit to leave)...';
+        if (termQuickbarEl) termQuickbarEl.style.display = currentTermView === 'terminal' ? 'flex' : 'none';
       } else {
         termPromptEl.textContent = `student@zcoer-lab:${sess.cwd}$`;
+        if (termInputEl) termInputEl.placeholder = 'help, run, gcc, python, node, calc 2+2, exit...';
+        if (termQuickbarEl) termQuickbarEl.style.display = currentTermView === 'terminal' ? 'flex' : 'none';
       }
     }
 
@@ -2301,10 +2329,7 @@ builtins.input = __zcoer_input
       const meta = getLangMeta(activeLang);
       const wrap = document.createElement('div');
       wrap.className = 'cmp-term-inline-actions';
-      wrap.innerHTML = `
-        <button type="button" class="cmp-term-inline-btn" data-term-act="load-starter">+ Load ${esc(meta.label)} Starter Sample</button>
-        <button type="button" class="cmp-term-inline-btn" data-term-act="open-snippets">Browse Snippets &amp; Commands (Ctrl+Shift+P)</button>
-      `;
+      wrap.innerHTML = `<button type="button" class="cmp-term-inline-btn" data-term-act="load-starter">+ Load ${esc(meta.label)} Starter Sample</button><button type="button" class="cmp-term-inline-btn" data-term-act="open-snippets">Browse Snippets &amp; Commands (Ctrl+Shift+P)</button>`;
       sess.logEl.appendChild(wrap);
       if (termViewport) termViewport.scrollTop = termViewport.scrollHeight;
     }
@@ -2547,6 +2572,7 @@ builtins.input = __zcoer_input
       lastPreviewBundleHtml = bundled;
       if (previewConsoleEl) previewConsoleEl.innerHTML = '';
       if (previewUrlEl) previewUrlEl.textContent = `preview://${labelName}`;
+      updateProblems([]);
       setTermView('preview');
       if (webFrame) {
         const freshFrame = webFrame.cloneNode(false);
@@ -2632,10 +2658,7 @@ builtins.input = __zcoer_input
         if (!aborted && targetSess && targetSess.logEl) {
           const fixBar = document.createElement('div');
           fixBar.className = 'cmp-term-inline-actions';
-          fixBar.innerHTML = `
-            <button type="button" class="cmp-term-inline-btn" data-term-act="ai-fix">Build AI Fix Prompt</button>
-            <button type="button" class="cmp-term-inline-btn" data-term-act="show-problems">View Problems (${currentProblems.length})</button>
-          `;
+          fixBar.innerHTML = `<button type="button" class="cmp-term-inline-btn" data-term-act="ai-fix">Build AI Fix Prompt</button><button type="button" class="cmp-term-inline-btn" data-term-act="show-problems">View Problems (${currentProblems.length})</button>`;
           targetSess.logEl.appendChild(fixBar);
         }
       }
@@ -2714,7 +2737,8 @@ builtins.input = __zcoer_input
         return;
       }
 
-      const cmdHeader = `${termPromptEl.textContent} run ${getActiveFileName()}${forceFresh ? ' --fresh' : ''}`;
+      if (targetSess.stdinPending) { targetSess.stdinPending = null; updatePromptLabel(targetSess); }
+      const cmdHeader = `student@zcoer-lab:${targetSess.cwd}$ run ${getActiveFileName()}${forceFresh ? ' --fresh' : ''}`;
       const curDir = activeVfsPath ? splitParentBase(activeVfsPath).parent : '~';
       if (!stdinEl.value.trim() && maybePromptInteractiveStdin(targetSess, activeLang, srcCode, stdinEl.value, cmdHeader, curDir)) {
         return;
@@ -3082,16 +3106,20 @@ builtins.input = __zcoer_input
     };
 
     const extractInteractiveSteps = (langId, src) => {
-      const stripped = String(src || '')
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/\/\/[^\n]*/g, '')
-        .replace(/#[^\n]*/g, (m) => (/^\s*#\s*(?:include|define|ifdef|pragma)/.test(m) ? m : ''));
+      let stripped = String(src || '');
+      if (langId === 'python' || langId === 'python2' || langId === 'py314') {
+        stripped = stripped.replace(/#[^\n]*/g, '');
+      } else {
+        stripped = stripped
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/\/\/[^\n]*/g, '');
+      }
       const steps = [];
       let inputRe;
-      if (langId === 'c' || langId === 'cpp') {
+      if (langId === 'c' || langId === 'cpp' || langId === 'clang' || langId === 'objc') {
         inputRe = /\bscanf\s*\(\s*"((?:[^"\\]|\\.)*)"|\bcin\s*((?:\s*>>[^;]+)+)|\b(?:fgets|getline|gets|getchar)\s*\(/g;
-      } else if (langId === 'python') {
-        inputRe = /\binput\s*\(\s*(?:["']((?:[^"'\\]|\\.)*)["'])?\s*\)|sys\.stdin/g;
+      } else if (langId === 'python' || langId === 'python2' || langId === 'py314') {
+        inputRe = /\b(?:raw_)?input\s*\(\s*(?:["']((?:[^"'\\]|\\.)*)["'])?\s*\)|sys\.stdin/g;
       } else if (langId === 'java') {
         inputRe = /\.\s*next(Int|Double|Float|Long|Line|Short|Byte)?\s*\(\s*\)/g;
       } else if (langId === 'javascript' || langId === 'typescript') {
@@ -3108,7 +3136,7 @@ builtins.input = __zcoer_input
         let expectedTokens = 1;
         let takeLine = false;
         let inlinePrompt = '';
-        if (langId === 'c' || langId === 'cpp') {
+        if (langId === 'c' || langId === 'cpp' || langId === 'clang' || langId === 'objc') {
           if (m[1] !== undefined) {
             const fmt = m[1].replace(/%%/g, '');
             const specs = fmt.match(/%(?!\*)[-+#0 .*\dhlLjzt]*[diuoxXfFeEgGaAcspn]/g) || [];
@@ -3118,7 +3146,7 @@ builtins.input = __zcoer_input
           } else {
             takeLine = true;
           }
-        } else if (langId === 'python') {
+        } else if (langId === 'python' || langId === 'python2' || langId === 'py314') {
           takeLine = true;
           inlinePrompt = unescapeCString(m[1] || '');
         } else if (langId === 'java') {
@@ -3181,6 +3209,10 @@ builtins.input = __zcoer_input
         currentPrompt: (first.prompt || 'stdin>').trimEnd() || 'stdin>'
       };
       setTermView('terminal');
+      telStatus.textContent = 'Waiting for input';
+      telStatus.className = '';
+      telTime.textContent = '-';
+      telExit.textContent = '-';
       updatePromptLabel(sess);
       termInputEl?.focus();
       return true;
@@ -3749,7 +3781,7 @@ builtins.input = __zcoer_input
           const rf = readVfsFile(rawTarget, sess.cwd);
           const metaByLang = LANGUAGES.find((l) => l.id === rawTarget.toLowerCase());
           if (rf.exists) {
-            openFileInEditor(rf.vPath);
+            openFileInEditor(rf.vPath, false);
             runSrc = rf.content;
             targetLang = detectLangFromFilename(rf.vPath) || activeLang;
             targetBaseDir = splitParentBase(rf.vPath).parent;
@@ -3775,7 +3807,18 @@ builtins.input = __zcoer_input
             return 0;
           } else {
             const res = await runDirectCodeAndReport(sess, targetLang, runSrc, stdinOverride, targetBaseDir);
-            outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+            if (segments.length > 1 || outFile) {
+              outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
+            } else {
+              if (res.stdout) appendToSession(sess, res.stdout);
+              else if (!res.stderr && !res.aborted) appendToSession(sess, '(Process exited cleanly)', 'cmp-term-sys');
+              if (res.stderr) appendToSession(sess, res.stderr, 'cmp-terminal-err');
+              const runOk = !res.aborted && Number(res.exitCode) === 0;
+              appendToSession(sess, `[${res.engine || targetLang}${res.cached ? ' · HIT' : ''} · ${typeof res.elapsedMs === 'number' ? res.elapsedMs + ' ms' : '-'} · exit ${res.exitCode ?? '-'}]`, `cmp-term-meta${res.cached ? ' is-cached' : (runOk ? '' : ' is-err')}`);
+              suppressEmit = true;
+              exitCode = Number(res.exitCode ?? 0);
+              termInputEl?.focus();
+            }
           }
         }
       } else if (binRaw.startsWith('./') || binRaw.startsWith('~/') || bin === 'a.out') {
@@ -4642,6 +4685,8 @@ builtins.input = __zcoer_input
       pyMode = pyMode === 'cloud' ? 'wasm' : 'cloud';
       pyRuntimeBtn.textContent = pyMode === 'wasm' ? 'Py: WASM (0ms)' : 'Py: Fast Cloud';
       pyRuntimeBtn.classList.toggle('is-on', pyMode === 'wasm');
+      runtimeBadge.textContent = pyMode === 'wasm' ? 'Pyodide WASM · Offline' : 'Py 3 · Fast Cloud';
+      runtimeBadge.className = pyMode === 'wasm' ? 'badge badge-success' : 'badge badge-primary';
       if (pyMode === 'wasm') {
         ensurePyodide().then(() => showToast('Pyodide WASM ready — instant offline Python!')).catch(() => {});
         showToast('Loading Browser Python WASM (Pyodide)...');
@@ -4910,7 +4955,7 @@ builtins.input = __zcoer_input
         { kind: 'Command', title: 'Run Active Program (Cached)', hint: 'Ctrl+Enter / F5', run: () => handleRun(false) },
         { kind: 'Command', title: 'Force Fresh Run (Bypass Cache)', hint: 'Ctrl+Shift+Enter', run: () => handleRun(true) },
         { kind: 'Command', title: 'Stop Running Program', hint: 'Shift+F5', run: () => stopActiveExecution() },
-        { kind: 'Command', title: 'Browse All 43 Languages (Go, Rust, PHP, R, COBOL...)', hint: 'Ctrl+Shift+L', run: () => openLangModal() },
+        { kind: 'Command', title: 'Browse All 57 Languages & Kits (Go, Rust, React, Vue, Plotly...)', hint: 'Ctrl+Shift+L', run: () => openLangModal() },
         { kind: 'Command', title: 'Connect OpenVSCode Server / code-server', hint: 'Docker Bridge', run: () => openRemoteModal() },
         { kind: 'Command', title: 'Switch / Manage Workspace Instances', hint: 'Alt+W', run: () => openPalette('workspaces') },
         { kind: 'Command', title: 'Split Editor Right', hint: 'Ctrl+\\', run: toggleSplitEditor },
@@ -5162,7 +5207,7 @@ builtins.input = __zcoer_input
       } catch {
         if (remoteStatusEl) {
           remoteStatusEl.className = 'cmp-remote-status is-err';
-          remoteStatusEl.textContent = `No server detected at ${url}. Start Docker with "codespace/start-codespace.bat" or keep using the 43-language browser IDE here.`;
+          remoteStatusEl.textContent = `No server detected at ${url}. Start Docker with "codespace/start-codespace.bat" or keep using the 57-environment browser IDE here.`;
         }
       }
     });
@@ -5606,6 +5651,7 @@ builtins.input = __zcoer_input
         }
       });
       if (editorWrapEl) editorWrapEl.classList.add('has-cm');
+      try { const cmInp = cm.getInputField(); if (cmInp && !cmInp.id && !cmInp.name) cmInp.setAttribute('name', 'cm-source-input'); } catch {}
       cm.on('change', () => {
         if (isSyncingCm) return;
         userEditedLocally = true;
@@ -5619,10 +5665,11 @@ builtins.input = __zcoer_input
             splitCodeEl.value = codeEl.value;
           }
         }
+        const isHtmlLike = activeLang === 'web' || Boolean(getLangMeta(activeLang).previewMode) || Boolean(activeVfsPath && /\.html?$/i.test(activeVfsPath));
         const isLinkedWebFile = activeVfsPath && /\.(css|js|html|htm)$/i.test(activeVfsPath);
-        if (autoPreviewOn && currentTermView === 'preview' && (activeLang === 'web' || isLinkedWebFile)) {
+        if (autoPreviewOn && currentTermView === 'preview' && (isHtmlLike || isLinkedWebFile)) {
           clearTimeout(autoPreviewTimer);
-          autoPreviewTimer = setTimeout(() => runWebPreview(activeLang === 'web' ? null : '~/index.html'), 380);
+          autoPreviewTimer = setTimeout(() => runWebPreview(isHtmlLike ? null : '~/index.html'), 380);
         }
       });
       cm.on('cursorActivity', updateCursorPos);
@@ -5654,7 +5701,7 @@ builtins.input = __zcoer_input
       if (activeLang === 'web' || getLangMeta(activeLang).previewMode) runWebPreview();
       showToast(`Loaded shared ${getLangMeta(activeLang).label} snippet`);
     }
-    if (activeLang === 'web' && getEditorCode().trim()) runWebPreview();
+    if ((activeLang === 'web' || getLangMeta(activeLang).previewMode) && getEditorCode().trim()) runWebPreview();
 
     if (store) {
       store.syncWorkspaceFromRedis(activeWsId, (remote) => {

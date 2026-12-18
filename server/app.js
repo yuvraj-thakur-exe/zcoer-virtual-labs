@@ -556,7 +556,7 @@ function createApp() {
 
     try {
       const result = await runHedged();
-      await cache.set(cacheKey, result, 1800);
+      if (!isInfraCrashText(result.stderr)) await cache.set(cacheKey, result, 1800);
       res.setHeader('X-Cache', 'MISS');
       return res.json({ ...result, cached: false, cacheSource: cache.getStatus().mode });
     } catch (err) {

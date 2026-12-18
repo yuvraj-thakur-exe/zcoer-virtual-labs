@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v64';
+const CACHE_NAME = 'zcoer-vlabs-pc-v65';
 const CORE_PRECACHE = [
   '/',
   '/ide',
@@ -22,10 +22,6 @@ const CORE_PRECACHE = [
   '/procedure.html',
   '/report.html',
   '/references.html',
-  '/compiler',
-  '/compiler.html',
-  '/ide',
-  '/ide.html',
   '/zeal',
   '/zeal.html',
   '/repos',
@@ -208,6 +204,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.html') ||
     url.pathname.startsWith('/assets/css/') ||
     url.pathname.startsWith('/assets/js/core/') ||
+    url.pathname.startsWith('/assets/js/data/') ||
     url.pathname.startsWith('/assets/js/pages/') ||
     url.pathname.startsWith('/assets/js/simulations/');
 
