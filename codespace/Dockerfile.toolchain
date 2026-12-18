@@ -1,0 +1,18 @@
+# ZCOER CodeSpace Full Toolchain Image
+# Built on top of official gitpod/openvscode-server (MIT License)
+FROM gitpod/openvscode-server:latest
+
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential gcc g++ gdb cmake make \
+      python3 python3-pip python3-venv \
+      default-jdk-headless \
+      nodejs npm \
+      golang-go \
+      php-cli ruby sqlite3 lua5.3 perl gfortran \
+      git curl unzip vim nano \
+    && rm -rf /var/lib/apt/lists/*
+
+USER openvscode-server
+WORKDIR /home/workspace
+EXPOSE 3000

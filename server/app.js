@@ -360,16 +360,76 @@ function createApp() {
     python: { primary: 'gb', gb: 'python312', gbArgs: '', j0: 109, j0Opts: '', label: 'Python 3' },
     java: { primary: 'j0', gb: 'java2100', gbArgs: '', j0: 91, j0Opts: '', javaNormGb: true, label: 'Java' },
     typescript: { primary: 'j0', gb: null, gbArgs: '', j0: 101, j0Opts: '', label: 'TypeScript 5.6' },
-    sql: { primary: 'j0', gb: null, gbArgs: '', j0: 82, j0Opts: '', sqlNorm: true, label: 'SQLite 3' }
+    javascript: { primary: 'j0', gb: null, gbArgs: '', j0: 102, j0Opts: '', label: 'Node 22' },
+    sql: { primary: 'j0', gb: null, gbArgs: '', j0: 82, j0Opts: '', sqlNorm: true, label: 'SQLite 3' },
+    go: { primary: 'j0', j0: 107, label: 'Go 1.23' },
+    rust: { primary: 'j0', j0: 108, label: 'Rust 1.85' },
+    php: { primary: 'j0', j0: 98, label: 'PHP 8.3' },
+    csharp: { primary: 'j0', j0: 51, label: 'C# Mono' },
+    kotlin: { primary: 'j0', j0: 111, label: 'Kotlin 2.1' },
+    swift: { primary: 'j0', j0: 83, label: 'Swift 5.2' },
+    dart: { primary: 'j0', j0: 90, label: 'Dart 2.19' },
+    scala: { primary: 'j0', j0: 112, label: 'Scala 3.4' },
+    ruby: { primary: 'j0', j0: 72, label: 'Ruby' },
+    r: { primary: 'j0', j0: 99, label: 'R 4.4' },
+    bash: { primary: 'j0', j0: 46, label: 'Bash 5' },
+    lua: { primary: 'j0', j0: 64, label: 'Lua 5.3' },
+    perl: { primary: 'j0', j0: 85, label: 'Perl 5' },
+    clang: { primary: 'j0', j0: 110, j0Opts: '-O0 -lm', label: 'Clang 19' },
+    haskell: { primary: 'j0', j0: 61, label: 'Haskell' },
+    elixir: { primary: 'j0', j0: 57, label: 'Elixir' },
+    erlang: { primary: 'j0', j0: 58, label: 'Erlang' },
+    clojure: { primary: 'j0', j0: 86, label: 'Clojure' },
+    lisp: { primary: 'j0', j0: 55, label: 'Common Lisp' },
+    ocaml: { primary: 'j0', j0: 65, label: 'OCaml' },
+    octave: { primary: 'j0', j0: 66, label: 'Octave' },
+    prolog: { primary: 'j0', j0: 69, label: 'Prolog' },
+    asm: { primary: 'j0', j0: 45, label: 'NASM x86_64' },
+    fortran: { primary: 'j0', j0: 59, label: 'Fortran' },
+    pascal: { primary: 'j0', j0: 67, label: 'Pascal' },
+    cobol: { primary: 'j0', j0: 77, label: 'COBOL' },
+    fsharp: { primary: 'j0', j0: 87, label: 'F#' },
+    groovy: { primary: 'j0', j0: 88, label: 'Groovy' },
+    objc: { primary: 'j0', j0: 79, label: 'Objective-C' },
+    dlang: { primary: 'j0', j0: 56, label: 'D' },
+    vb: { primary: 'j0', j0: 84, label: 'VB.NET' },
+    basic: { primary: 'j0', j0: 47, label: 'BASIC' },
+    python2: { primary: 'j0', j0: 70, label: 'Python 2.7' },
+    py314: { primary: 'j0', j0: 113, label: 'Python 3.14' },
+    plaintext: { primary: 'j0', j0: 43, label: 'Plain Text' }
   };
+
+  const JUDGE0_BASE = (process.env.CODESPACE_JUDGE0_URL || 'https://ce.judge0.com').replace(/\/+$/, '');
+
+  app.get('/api/ide/languages', (_req, res) => {
+    const items = Object.entries(IDE_COMPILERS).map(([id, cfg]) => ({ id, label: cfg.label, judge0Id: cfg.j0 }));
+    return res.json({ ok: true, count: items.length, judge0Base: JUDGE0_BASE, languages: items });
+  });
+
+  app.get('/api/codespace/status', async (_req, res) => {
+    const openVsCodeUrl = process.env.CODESPACE_OPENVSCODE_URL || '';
+    const codeServerUrl = process.env.CODESPACE_CODE_SERVER_URL || '';
+    const pistonUrl = process.env.CODESPACE_PISTON_URL || '';
+    const ping = async (u) => {
+      if (!u) return { configured: false, reachable: false, url: null };
+      try {
+        const r = await fetch(u, { signal: AbortSignal.timeout(1500) });
+        return { configured: true, reachable: r.ok || r.status < 500, url: u };
+      } catch {
+        return { configured: true, reachable: false, url: u };
+      }
+    };
+    const [ov, cs, pi] = await Promise.all([ping(openVsCodeUrl), ping(codeServerUrl), ping(pistonUrl)]);
+    return res.json({ ok: true, openvscode: ov, codeServer: cs, piston: pi, judge0: { url: JUDGE0_BASE } });
+  });
 
   function isInfraCrashText(text) {
     return /OCI runtime error|crun:\s*clone:|Resource temporarily unavailable/i.test(String(text || ''));
   }
 
   app.post('/api/ide/execute', writeLimiter, async (req, res) => {
-    const { langId, code, stdin = '', force = false } = req.body || {};
-    const cfg = IDE_COMPILERS[String(langId || '').toLowerCase()];
+    const { langId, code, stdin = '', force = false, judge0Id = null } = req.body || {};
+    const cfg = IDE_COMPILERS[String(langId || '').toLowerCase()] || (Number.isInteger(Number(judge0Id)) && Number(judge0Id) > 0 ? { primary: 'j0', j0: Number(judge0Id), label: `Judge0-${judge0Id}` } : null);
     if (!cfg || typeof code !== 'string' || !code.trim()) {
       return res.status(400).json({ ok: false, error: 'Valid langId and non-empty code are required.' });
     }
@@ -421,7 +481,7 @@ function createApp() {
       if (!cfg.j0) throw new Error('No Judge0 compiler for this language');
       const payload = { language_id: cfg.j0, source_code: code, stdin: cleanStdin };
       if (cfg.j0Opts) payload.compiler_options = cfg.j0Opts;
-      const j0Res = await fetch('https://ce.judge0.com/submissions?base64_encoded=false&wait=true', {
+      const j0Res = await fetch(`${JUDGE0_BASE}/submissions?base64_encoded=false&wait=true`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -730,6 +790,8 @@ function createApp() {
     '/report': 'report.html',
     '/references': 'references.html',
     '/compiler': 'compiler.html',
+    '/ide': 'compiler.html',
+    '/ide.html': 'compiler.html',
     '/zeal': 'zeal.html',
     '/zeal.html': 'zeal.html',
     '/repos': 'zeal.html',

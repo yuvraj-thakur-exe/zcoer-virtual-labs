@@ -11,16 +11,18 @@
   const VFS_KEY = 'zcoer_compiler_vfs_v1';
   const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
 
-  const LANGUAGES = [
-    { id: 'c', label: 'C (GCC 14)', ext: '.c', file: 'main.c', comment: '//', runtimeLabel: 'GCC 14 · Cloud', offline: false, placeholder: 'Write your C program here (e.g., #include <stdio.h>\nint main() { ... })' },
-    { id: 'cpp', label: 'C++ 17 (G++ 14)', ext: '.cpp', file: 'main.cpp', comment: '//', runtimeLabel: 'G++ 14 · C++17', offline: false, placeholder: 'Write your C++17 program here (e.g., #include <iostream>\nint main() { ... })' },
-    { id: 'python', label: 'Python 3', ext: '.py', file: 'main.py', comment: '#', runtimeLabel: 'Python 3 · Cloud/WASM', offline: true, placeholder: 'Write your Python 3 program here...' },
-    { id: 'java', label: 'Java 17 / 21', ext: '.java', file: 'Main.java', comment: '//', runtimeLabel: 'JDK 17/21 · Cloud', offline: false, placeholder: 'Write your Java program here (e.g., public class Main { public static void main(String[] args) { ... } })' },
-    { id: 'javascript', label: 'JavaScript (ES23)', ext: '.js', file: 'main.js', comment: '//', runtimeLabel: 'ES23 Worker · Offline', offline: true, placeholder: 'Write JavaScript here (use console.log(...) and readline() for stdin)...' },
-    { id: 'typescript', label: 'TypeScript 5.6', ext: '.ts', file: 'main.ts', comment: '//', runtimeLabel: 'TS 5.6 · Offline', offline: true, placeholder: 'Write your TypeScript program here...' },
-    { id: 'sql', label: 'SQL (SQLite 3)', ext: '.sql', file: 'query.sql', comment: '--', runtimeLabel: 'SQLite 3 WASM', offline: true, placeholder: 'Write SQL statements here (CREATE TABLE, INSERT, SELECT)...' },
-    { id: 'web', label: 'HTML / CSS / JS', ext: '.html', file: 'index.html', comment: '//', runtimeLabel: 'Live Preview', offline: true, placeholder: 'Write HTML, <style> CSS, and <script> JS here and click Run Code to preview...' }
-  ];
+  const LANGUAGES = (ZCOER.ideCatalog && Array.isArray(ZCOER.ideCatalog.ALL_LANGUAGES) && ZCOER.ideCatalog.ALL_LANGUAGES.length)
+    ? ZCOER.ideCatalog.ALL_LANGUAGES
+    : [
+        { id: 'c', label: 'C (GCC 14)', ext: '.c', file: 'main.c', comment: '//', mode: 'text/x-csrc', category: 'Systems', core: true, offline: false, j0: 103, gb: 'cg142', gbArgs: '-O0 -lm', j0Opts: '-O0 -lm', runtimeLabel: 'GCC 14 · Cloud' },
+        { id: 'cpp', label: 'C++ 17 (G++ 14)', ext: '.cpp', file: 'main.cpp', comment: '//', mode: 'text/x-c++src', category: 'Systems', core: true, offline: false, j0: 105, gb: 'g142', gbArgs: '-O0 -std=c++17', j0Opts: '-O0 -std=c++17', runtimeLabel: 'G++ 14 · C++17' },
+        { id: 'python', label: 'Python 3', ext: '.py', file: 'main.py', comment: '#', mode: 'python', category: 'Scripting', core: true, offline: true, j0: 109, gb: 'python312', gbArgs: '', j0Opts: '', runtimeLabel: 'Py 3 · Cloud/WASM' },
+        { id: 'java', label: 'Java 17 / 21', ext: '.java', file: 'Main.java', comment: '//', mode: 'text/x-java', category: 'JVM & Mobile', core: true, offline: false, j0: 91, gb: 'java2100', gbArgs: '', j0Opts: '', javaNormGb: true, runtimeLabel: 'JDK 17/21 · Cloud' },
+        { id: 'javascript', label: 'JavaScript (ES23)', ext: '.js', file: 'main.js', comment: '//', mode: 'javascript', category: 'Web & Scripting', core: true, offline: true, j0: 102, runtimeLabel: 'ES23 · Offline' },
+        { id: 'typescript', label: 'TypeScript 5.6', ext: '.ts', file: 'main.ts', comment: '//', mode: 'text/typescript', category: 'Web & Scripting', core: true, offline: true, j0: 101, runtimeLabel: 'TS 5.6 · Offline' },
+        { id: 'sql', label: 'SQL (SQLite 3)', ext: '.sql', file: 'query.sql', comment: '--', mode: 'text/x-sql', category: 'Data & Academic', core: true, offline: true, j0: 82, runtimeLabel: 'SQLite 3 WASM' },
+        { id: 'web', label: 'HTML / CSS / JS', ext: '.html', file: 'index.html', comment: '//', mode: 'htmlmixed', category: 'Web & Scripting', core: true, offline: true, runtimeLabel: 'Live Preview' }
+      ];
 
   const LANGUAGE_PILLS_ORDER = ['c', 'cpp', 'python', 'java', 'javascript', 'typescript', 'sql', 'web'];
 
@@ -46,6 +48,9 @@
   }
 
   function detectLangFromFilename(fname) {
+    if (ZCOER.ideCatalog && typeof ZCOER.ideCatalog.detectLang === 'function') {
+      return ZCOER.ideCatalog.detectLang(fname);
+    }
     const low = String(fname || '').toLowerCase();
     if (low.endsWith('.cpp') || low.endsWith('.cc') || low.endsWith('.cxx') || low.endsWith('.hpp')) return 'cpp';
     if (low.endsWith('.c') || low.endsWith('.h')) return 'c';
@@ -63,15 +68,26 @@
     if (low.endsWith('.css')) return 'css';
     if (low.endsWith('.json')) return { name: 'javascript', json: true };
     if (low.endsWith('.md') || low.endsWith('.txt')) return 'text/plain';
+    const meta = LANGUAGES.find((l) => l.id === langId);
+    if (meta && meta.mode) return meta.mode;
     return CM_MODES[langId] || 'text/x-csrc';
   }
 
   function sourceReadsStdin(langId, src) {
     const s = String(src || '');
-    if (langId === 'c' || langId === 'cpp') return /\b(?:scanf|gets|fgets\s*\([^)]*stdin|getchar|getline\s*\(|std::cin\b|cin\s*>>)/.test(s);
-    if (langId === 'python') return /\binput\s*\(|sys\.stdin/.test(s);
+    if (langId === 'c' || langId === 'cpp' || langId === 'clang' || langId === 'objc') return /\b(?:scanf|gets|fgets\s*\([^)]*stdin|getchar|getline\s*\(|std::cin\b|cin\s*>>)/.test(s);
+    if (langId === 'python' || langId === 'python2' || langId === 'py314') return /\binput\s*\(|\braw_input\s*\(|sys\.stdin/.test(s);
     if (langId === 'java') return /\bScanner\b|\bBufferedReader\b|System\.in/.test(s);
     if (langId === 'javascript' || langId === 'typescript') return /\breadline\s*\(|\bprompt\s*\(/.test(s);
+    if (langId === 'go') return /\bfmt\.Scan/.test(s);
+    if (langId === 'rust') return /io::stdin\(\)/.test(s);
+    if (langId === 'csharp') return /Console\.Read(?:Line)?\s*\(/.test(s);
+    if (langId === 'php') return /\b(?:readline|fgets\s*\(\s*STDIN)\b/.test(s);
+    if (langId === 'ruby') return /\b(?:gets|STDIN\.read)\b/.test(s);
+    if (langId === 'kotlin') return /\breadln(?:OrNull)?\s*\(|\breadLine\s*\(/.test(s);
+    if (langId === 'swift') return /\breadLine\s*\(/.test(s);
+    if (langId === 'dart') return /stdin\.readLineSync/.test(s);
+    if (langId === 'bash') return /\bread\s+(?:-[a-zA-Z]+\s+)*\w+/.test(s);
     return false;
   }
 
@@ -1004,6 +1020,14 @@ builtins.input = __zcoer_input
       }
     }
 
+    const meta = LANGUAGES.find((l) => l.id === langId);
+    if (meta && meta.j0) {
+      if (langId === 'plaintext') {
+        return { engine: 'Plain Text Viewer', exitCode: 0, elapsedMs: 1, stdout: code, stderr: '' };
+      }
+      return runJudge0(meta.j0, meta.label.split(' ')[0], code, stdin, meta.j0Opts || '', userSignal);
+    }
+
     throw new Error(`Unsupported language: ${langId}`);
   }
 
@@ -1487,7 +1511,7 @@ builtins.input = __zcoer_input
       if (!openTabKeys.includes(key)) openTabKeys.push(key);
     };
 
-    const listVisibleBuiltins = () => LANGUAGES.filter((l) => !vfs.hiddenBuiltins[l.id]);
+    const listVisibleBuiltins = () => LANGUAGES.filter((l) => l.core !== false && !vfs.hiddenBuiltins[l.id]);
 
     const getFallbackTarget = () => {
       const vis = listVisibleBuiltins();
@@ -4858,6 +4882,8 @@ builtins.input = __zcoer_input
         { kind: 'Command', title: 'Run Active Program (Cached)', hint: 'Ctrl+Enter / F5', run: () => handleRun(false) },
         { kind: 'Command', title: 'Force Fresh Run (Bypass Cache)', hint: 'Ctrl+Shift+Enter', run: () => handleRun(true) },
         { kind: 'Command', title: 'Stop Running Program', hint: 'Shift+F5', run: () => stopActiveExecution() },
+        { kind: 'Command', title: 'Browse All 43 Languages (Go, Rust, PHP, R, COBOL...)', hint: 'Ctrl+Shift+L', run: () => openLangModal() },
+        { kind: 'Command', title: 'Connect OpenVSCode Server / code-server', hint: 'Docker Bridge', run: () => openRemoteModal() },
         { kind: 'Command', title: 'Switch / Manage Workspace Instances', hint: 'Alt+W', run: () => openPalette('workspaces') },
         { kind: 'Command', title: 'Split Editor Right', hint: 'Ctrl+\\', run: toggleSplitEditor },
         { kind: 'Command', title: 'Rename Active File', hint: 'F2', run: () => startInlineRename({ kind: activeVfsPath ? 'file' : 'builtin', vPath: activeVfsPath || `~/${getLangMeta(activeLang).file}`, langId: activeVfsPath ? null : activeLang }) },
@@ -4966,6 +4992,105 @@ builtins.input = __zcoer_input
     });
 
     // Authentic VS Code Top Menu Bar Dropdowns
+    const allLangsBtn = document.getElementById('cmpAllLangsBtn');
+    const langModal = document.getElementById('cmpLangModal');
+    const langCloseBtn = document.getElementById('cmpLangCloseBtn');
+    const langSearchInput = document.getElementById('cmpLangSearch');
+    const langCatsEl = document.getElementById('cmpLangCats');
+    const langGridEl = document.getElementById('cmpLangGrid');
+    const openRemoteFromLangBtn = document.getElementById('cmpOpenRemoteFromLangBtn');
+    const remoteModal = document.getElementById('cmpRemoteModal');
+    const remoteCloseBtn = document.getElementById('cmpRemoteCloseBtn');
+    const remoteUrlInput = document.getElementById('cmpRemoteUrlInput');
+    const remoteCheckBtn = document.getElementById('cmpRemoteCheckBtn');
+    const remoteOpenLink = document.getElementById('cmpRemoteOpenLink');
+    const remoteStatusEl = document.getElementById('cmpRemoteStatus');
+
+    let langModalCat = 'All';
+    const renderLangModal = () => {
+      if (!langGridEl || !langCatsEl) return;
+      const cats = (ZCOER.ideCatalog && ZCOER.ideCatalog.CATEGORIES) || ['All', 'Offline Instant', 'Systems', 'Web & Scripting', 'JVM & Mobile', 'Scripting', 'Data & Academic'];
+      langCatsEl.innerHTML = cats.map((c) => `<button type="button" class="cmp-lang-cat ${langModalCat === c ? 'active' : ''}" data-lcat="${esc(c)}">${esc(c)}</button>`).join('');
+      langCatsEl.querySelectorAll('[data-lcat]').forEach((b) => {
+        b.addEventListener('click', () => { langModalCat = b.getAttribute('data-lcat'); renderLangModal(); });
+      });
+      const q = (langSearchInput?.value || '').trim().toLowerCase();
+      const filtered = LANGUAGES.filter((l) => {
+        if (langModalCat === 'Offline Instant' && !l.offline) return false;
+        if (langModalCat !== 'All' && langModalCat !== 'Offline Instant' && l.category !== langModalCat) return false;
+        return !q || l.label.toLowerCase().includes(q) || l.ext.toLowerCase().includes(q) || l.id.toLowerCase().includes(q) || (l.category || '').toLowerCase().includes(q);
+      });
+      langGridEl.innerHTML = filtered.length ? filtered.map((l) => `
+        <button type="button" class="cmp-lang-card ${l.id === activeLang ? 'is-active' : ''}" data-pick-lang="${esc(l.id)}">
+          <span class="cmp-lang-card-top">
+            <strong>${esc(l.label)}</strong>
+            <span class="cmp-ext-badge">${esc((l.ext || '').replace('.', '').toUpperCase() || 'TXT')}</span>
+          </span>
+          <small>${esc(l.offline ? 'Offline Ready' : l.runtimeLabel)}</small>
+        </button>
+      `).join('') : '<div style="padding:18px; color:var(--muted); font-size:12.5px;">No matching languages.</div>';
+      langGridEl.querySelectorAll('[data-pick-lang]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-pick-lang');
+          const meta = getLangMeta(id);
+          langModal?.classList.remove('open');
+          if (meta.core !== false) {
+            activeVfsPath = null;
+            selectLanguage(id);
+          } else {
+            const vp = `~/${meta.file}`;
+            if (vfs.files[vp] === undefined && meta.starter) vfs.files[vp] = meta.starter;
+            persistWorkspace();
+            openFileInEditor(vp);
+            if (activeLang !== id) { activeLang = id; loadActiveContent(); }
+          }
+          if (!getEditorCode().trim() && meta.starter) {
+            setEditorCode(meta.starter);
+            persistCurrentDraft();
+          }
+          showToast(`Loaded ${meta.label}`);
+          focusEditor();
+        });
+      });
+    };
+    const openLangModal = () => { renderLangModal(); langModal?.classList.add('open'); langSearchInput?.focus(); };
+    allLangsBtn?.addEventListener('click', openLangModal);
+    langCloseBtn?.addEventListener('click', () => langModal?.classList.remove('open'));
+    langModal?.addEventListener('click', (e) => { if (e.target === langModal) langModal.classList.remove('open'); });
+    langSearchInput?.addEventListener('input', renderLangModal);
+
+    const openRemoteModal = () => {
+      try {
+        const saved = localStorage.getItem('zcoer_codespace_remote_url');
+        if (saved && remoteUrlInput) {
+          remoteUrlInput.value = saved;
+          if (remoteOpenLink) remoteOpenLink.href = saved;
+        }
+      } catch {}
+      remoteModal?.classList.add('open');
+    };
+    openRemoteFromLangBtn?.addEventListener('click', () => { langModal?.classList.remove('open'); openRemoteModal(); });
+    remoteCloseBtn?.addEventListener('click', () => remoteModal?.classList.remove('open'));
+    remoteModal?.addEventListener('click', (e) => { if (e.target === remoteModal) remoteModal.classList.remove('open'); });
+    remoteCheckBtn?.addEventListener('click', async () => {
+      const url = (remoteUrlInput?.value || 'http://localhost:3000').trim().replace(/\/+$/, '');
+      try { localStorage.setItem('zcoer_codespace_remote_url', url); } catch {}
+      if (remoteOpenLink) remoteOpenLink.href = url;
+      if (remoteStatusEl) { remoteStatusEl.className = 'cmp-remote-status'; remoteStatusEl.textContent = `Probing ${url} ...`; }
+      try {
+        await fetch(url, { mode: 'no-cors', signal: AbortSignal.timeout(2500) });
+        if (remoteStatusEl) {
+          remoteStatusEl.className = 'cmp-remote-status is-ok';
+          remoteStatusEl.textContent = `Reachable! OpenVSCode / code-server responded at ${url} — click "Open Tab" to launch full Linux VS Code.`;
+        }
+      } catch {
+        if (remoteStatusEl) {
+          remoteStatusEl.className = 'cmp-remote-status is-err';
+          remoteStatusEl.textContent = `No server detected at ${url}. Start Docker with "codespace/start-codespace.bat" or keep using the 43-language browser IDE here.`;
+        }
+      }
+    });
+
     if (menubarEl) {
       const closeAllMenus = () => menubarEl.querySelectorAll('.cmp-menu-item.open').forEach((m) => m.classList.remove('open'));
       menubarEl.querySelectorAll('.cmp-menu-trigger').forEach((trig) => {
@@ -4993,6 +5118,8 @@ builtins.input = __zcoer_input
           else if (act === 'rename-active') startInlineRename({ kind: activeVfsPath ? 'file' : 'builtin', vPath: activeVfsPath || `~/${getLangMeta(activeLang).file}`, langId: activeVfsPath ? null : activeLang });
           else if (act === 'switch-ws') openPalette('workspaces');
           else if (act === 'new-ws-window') openNewWsWindow();
+          else if (act === 'all-langs') openLangModal();
+          else if (act === 'remote-ide') openRemoteModal();
           else if (act === 'save') { persistCurrentDraft(); downloadActiveFile(); }
           else if (act === 'clear-buf') clearCodeBtn?.click();
           else if (act === 'ws-export') exportWorkspaceJson();
@@ -5223,7 +5350,12 @@ builtins.input = __zcoer_input
         shortcutsModal?.classList.remove('open');
         paletteModal?.classList.remove('open');
         aiModal?.classList.remove('open');
+        langModal?.classList.remove('open');
+        remoteModal?.classList.remove('open');
         menubarEl?.querySelectorAll('.cmp-menu-item.open').forEach((m) => m.classList.remove('open'));
+      } else if (mod && e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'l') {
+        e.preventDefault();
+        openLangModal();
       } else if (e.key === 'F1' || (mod && e.shiftKey && String(e.key || '').toLowerCase() === 'p')) {
         e.preventDefault();
         openPalette('all');

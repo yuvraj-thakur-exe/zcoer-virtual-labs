@@ -1,0 +1,62 @@
+# ==============================================================================
+# ZCOER CodeSpace — Self-Hosted OpenVSCode Server / code-server / Piston Stack
+# Integrates upstream open-source projects with resource limits & safe isolation:
+#   - gitpod-io/openvscode-server (MIT) -> http://localhost:3000
+#   - coder/code-server           (MIT, optional profile) -> http://localhost:8443
+#   - engineer-man/piston         (MIT, optional profile) -> http://localhost:2000
+# For self-hosted Judge0 v1.13.1 (GPL-3.0), see codespace/README.md (requires
+# Linux cgroup v1/v2 + Redis + PostgreSQL bundle from judge0/judge0 releases).
+# ==============================================================================
+
+services:
+  zcoer-openvscode:
+    build:
+      context: .
+      dockerfile: Dockerfile.toolchain
+    image: zcoer-codespace-openvscode:local
+    container_name: zcoer_codespace_ide
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./workspace:/home/workspace:cached
+    cpus: "2.0"
+    mem_limit: "2g"
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - OPENVSCODE_SERVER_ROOT=/home/.openvscode-server
+
+  zcoer-code-server:
+    profiles: ["code-server"]
+    image: codercom/code-server:4.151.0
+    container_name: zcoer_codespace_coder
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8443:8080"
+    volumes:
+      - ./workspace:/home/coder/project
+    cpus: "2.0"
+    mem_limit: "2g"
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - PASSWORD=${CODE_SERVER_PASSWORD:-zcoer-lab-local}
+
+  zcoer-piston:
+    profiles: ["piston"]
+    image: ghcr.io/engineer-man/piston
+    container_name: zcoer_codespace_piston
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "127.0.0.1:2000:2000"
+    volumes:
+      - ./data/piston/packages:/piston/packages
+    tmpfs:
+      - /tmp:exec
+    cpus: "2.0"
+    mem_limit: "2g"

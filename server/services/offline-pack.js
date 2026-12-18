@@ -36,7 +36,7 @@ function buildOfflineManifest() {
   const files = [];
 
   // Core ZCOER shell routes & pages
-  ['/', '/labs', '/lab', '/simulation', '/sim-fullscreen', '/aim', '/theory', '/procedure', '/report', '/references', '/compiler',
+  ['/', '/labs', '/lab', '/simulation', '/sim-fullscreen', '/aim', '/theory', '/procedure', '/report', '/references', '/compiler', '/ide',
     '/zeal', '/zeal.html', '/index.html/zeal', '/404.html',
     '/index.html', '/labs.html', '/lab.html', '/simulation.html', '/sim-fullscreen.html', '/aim.html', '/theory.html',
     '/procedure.html', '/report.html', '/references.html', '/compiler.html',
@@ -81,7 +81,7 @@ function buildOfflineManifest() {
   }
 
   return {
-    version: 'zcoer-vlabs-pc-v61',
+    version: 'zcoer-vlabs-pc-v62',
     generatedAt: new Date().toISOString(),
     fileCount: unique.length,
     totalMB: Number((totalBytes / (1024 * 1024)).toFixed(2)),

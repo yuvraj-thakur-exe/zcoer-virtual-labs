@@ -132,7 +132,7 @@ test('POST /api/observations and /api/telemetry/launch persist and track activit
 });
 
 test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and block /server', async () => {
-  for (const route of ['/', '/labs', '/lab', '/simulation', '/sim-fullscreen', '/aim', '/theory', '/procedure', '/report', '/references', '/compiler', '/repos', '/mirrors']) {
+  for (const route of ['/', '/labs', '/lab', '/simulation', '/sim-fullscreen', '/aim', '/theory', '/procedure', '/report', '/references', '/compiler', '/ide', '/repos', '/mirrors']) {
     const res = await fetch(`${baseUrl}${route}`);
     assert.equal(res.status, 200, `Expected 200 for ${route}`);
     const text = await res.text();
@@ -412,6 +412,15 @@ test('IDE Workspace Redis/SQLite sync (MISS -> PUT -> HIT -> DELETE) and execute
   assert.equal(delRes.status, 200);
   const afterDel = await fetch(`${baseUrl}/api/ide/workspace/${wsId}`);
   assert.equal(afterDel.headers.get('x-cache'), 'MISS');
+
+  const langsRes = await fetch(`${baseUrl}/api/ide/languages`);
+  assert.equal(langsRes.status, 200);
+  const langsData = await langsRes.json();
+  assert.ok(langsData.count >= 40, `Expected >=40 IDE languages, got ${langsData.count}`);
+
+  const csRes = await fetch(`${baseUrl}/api/codespace/status`);
+  assert.equal(csRes.status, 200);
+  assert.equal((await csRes.json()).ok, true);
 
   const badExec = await fetch(`${baseUrl}/api/ide/execute`, {
     method: 'POST',

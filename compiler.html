@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
-  <title>Online Compiler &amp; VS Code Terminal — Zeal Virtual Labs (ZCOER)</title>
+  <title>ZCOER CodeSpace IDE — 43-Language Compiler &amp; OpenVSCode Bridge</title>
   <meta name="description"
-    content="Free zero-install VS Code browser compiler and live terminal by Zeal Virtual Labs (ZCOER Pune) — compile and run C, C++, Python 3, Java 21, JS, TypeScript, SQL &amp; HTML." />
+    content="Free zero-install ZCOER CodeSpace IDE &amp; Virtual Compiler — run C, C++, Python 3, Java, JS, TypeScript, SQLite WASM, Go, Rust, PHP, Kotlin, R, Assembly &amp; 43 languages." />
   <meta name="keywords" content="Zeal Virtual Labs Compiler, ZCOER Online Compiler, Free C C++ Compiler Online, Browser Python IDE, Java SQL VS Code Web, Student Coding Lab Zero Install" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://zcoer-virtual-labs.web.app/compiler.html" />
@@ -84,6 +84,8 @@
                   <hr />
                   <button type="button" data-act="switch-ws"><span>Switch Workspace Instance...</span><kbd>Alt+W</kbd></button>
                   <button type="button" data-act="new-ws-window"><span>New VS Code Window</span></button>
+                  <button type="button" data-act="all-langs"><span>Browse All Languages (43)...</span><kbd>Ctrl+Shift+L</kbd></button>
+                  <button type="button" data-act="remote-ide"><span>Connect OpenVSCode / code-server...</span></button>
                   <hr />
                   <button type="button" data-act="save"><span>Download File</span><kbd>Ctrl+S</kbd></button>
                   <button type="button" data-act="ws-export"><span>Export Workspace (.json)</span></button>
@@ -111,6 +113,9 @@
                   <button type="button" data-act="toggle-terminal"><span>Toggle Terminal</span><kbd>Ctrl+`</kbd></button>
                   <button type="button" data-act="toggle-dock"><span>Switch Dock (Bottom / Side)</span></button>
                   <button type="button" data-act="toggle-wrap"><span>Word Wrap</span><kbd>Alt+Z</kbd></button>
+                  <hr />
+                  <button type="button" data-act="all-langs"><span>All Languages (43)...</span><kbd>Ctrl+Shift+L</kbd></button>
+                  <button type="button" data-act="remote-ide"><span>OpenVSCode / code-server Bridge</span></button>
                 </div>
               </div>
               <div class="cmp-menu-item">
@@ -166,6 +171,7 @@
             <span id="cmpToast" class="badge badge-success" style="display:none; font-size:11px; padding:2px 8px;">Saved</span>
             <a id="cmpBackExpLink" href="labs.html" class="cmp-vsc-tbtn" style="display:none;">Workbench</a>
             <button id="cmpPyRuntimeBtn" type="button" class="cmp-vsc-tbtn" style="display:none;" title="Switch between Fast Cloud Python and Browser WASM (Pyodide)">Py: Fast Cloud</button>
+            <button id="cmpAllLangsBtn" type="button" class="cmp-vsc-tbtn" title="Open 43-Language Picker &amp; OpenVSCode Server Bridge (Ctrl+Shift+L)">43 Langs</button>
             <button id="cmpLayoutBtn" type="button" class="cmp-vsc-tbtn" title="Toggle Bottom Panel / Side Split">Dock: Bottom</button>
             <button id="cmpStopBtn" type="button" class="cmp-vsc-stopbtn" style="display:none;" title="Stop Running Program (Shift+F5)" aria-label="Stop Running Program">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
@@ -519,7 +525,56 @@
           <div class="cmp-shortcut-row"><span>Split Editor / Workspaces</span><span><kbd class="cmp-kbd">Ctrl+\</kbd> / <kbd class="cmp-kbd">Alt+W</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Move / Duplicate Line</span><span><kbd class="cmp-kbd">Alt+Up/Down</kbd> / <kbd class="cmp-kbd">Shift+Alt+Down</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Delete / Select Word / Line</span><span><kbd class="cmp-kbd">Ctrl+Shift+K</kbd> / <kbd class="cmp-kbd">Ctrl+D</kbd> / <kbd class="cmp-kbd">Ctrl+L</kbd></span></div>
+          <div class="cmp-shortcut-row"><span>All 43 Languages Picker</span><kbd class="cmp-kbd">Ctrl+Shift+L</kbd></div>
         </div>
+      </div>
+    </div>
+
+    <!-- Universal 43-Language Picker Modal (Judge0 CE + Local WASM/Workers) -->
+    <div id="cmpLangModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpLangModalTitle">
+      <div class="cmp-shortcuts-dialog cmp-lang-dialog">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <h2 id="cmpLangModalTitle" style="font-size:17px; font-weight:700;">All Languages — ZCOER CodeSpace (43 Runtimes)</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Instant browser WASM/Workers + Godbolt &amp; Judge0 CE sandboxed compilers.</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button id="cmpOpenRemoteFromLangBtn" type="button" class="btn btn-secondary btn-sm">OpenVSCode Bridge</button>
+            <button id="cmpLangCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:12px 0 10px;">
+          <input id="cmpLangSearch" type="search" class="input" style="flex:1; min-width:190px;" placeholder="Search Go, Rust, PHP, Kotlin, R, Assembly, COBOL, Prolog..." autocomplete="off" aria-label="Search programming languages" />
+        </div>
+        <div id="cmpLangCats" class="cmp-lang-cats"></div>
+        <div id="cmpLangGrid" class="cmp-lang-grid"></div>
+      </div>
+    </div>
+
+    <!-- Remote OpenVSCode Server / code-server Bridge Modal -->
+    <div id="cmpRemoteModal" class="cmp-shortcuts-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmpRemoteTitle">
+      <div class="cmp-shortcuts-dialog" style="width:min(700px, 100%);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <h2 id="cmpRemoteTitle" style="font-size:17px; font-weight:700;">OpenVSCode Server &amp; code-server Bridge</h2>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">Connect a full Linux VS Code container (<code>codespace/docker-compose.yml</code>) when running locally or on a campus server.</p>
+          </div>
+          <button id="cmpRemoteCloseBtn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <div class="cmp-remote-note">
+          Firebase Hosting serves the static 43-language CodeSpace IDE directly in the browser. For full Linux shell &amp; VS Code extensions, launch <code>codespace/start-codespace.bat</code> (or <code>docker compose up -d</code>) with Docker Desktop or on a Linux VPS.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <input id="cmpRemoteUrlInput" type="url" class="input" style="flex:1; min-width:220px;" placeholder="http://localhost:3000" value="http://localhost:3000" aria-label="OpenVSCode Server URL" />
+          <button id="cmpRemoteCheckBtn" type="button" class="btn btn-primary btn-sm">Check &amp; Connect</button>
+          <a id="cmpRemoteOpenLink" href="http://localhost:3000" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Tab &nearr;</a>
+        </div>
+        <div id="cmpRemoteStatus" class="cmp-remote-status">Not checked yet. Click "Check &amp; Connect" to probe your OpenVSCode Server / code-server endpoint.</div>
+        <pre class="cmp-remote-cmd">cd codespace
+cp .env.example .env
+docker compose up -d --build zcoer-openvscode
+# Optional profiles: --profile code-server | --profile piston</pre>
+        <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">Open-source credits: <code>gitpod-io/openvscode-server</code> (MIT), <code>coder/code-server</code> (MIT), <code>judge0/judge0</code> v1.13.1 (GPL-3.0), <code>engineer-man/piston</code> (MIT).</p>
       </div>
     </div>
 
@@ -591,6 +646,7 @@
   <script src="assets/vendor/codemirror/comment-fold.min.js"></script>
   <script src="assets/js/data/curriculum.js"></script>
   <script src="assets/js/data/snippets.js"></script>
+  <script src="assets/js/data/languages.js"></script>
   <script src="assets/js/core/motion.js"></script>
   <script src="assets/js/core/shell.js"></script>
   <script src="assets/js/pages/compiler.js"></script>

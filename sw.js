@@ -1,7 +1,7 @@
 /**
  * ZCOER Virtual Labs — Automatic PC-First Service Worker (Offline Ready)
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v61';
+const CACHE_NAME = 'zcoer-vlabs-pc-v62';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
@@ -19,6 +19,8 @@ const CORE_PRECACHE = [
   '/references.html',
   '/compiler',
   '/compiler.html',
+  '/ide',
+  '/ide.html',
   '/zeal',
   '/zeal.html',
   '/repos',
@@ -99,6 +101,7 @@ const CORE_PRECACHE = [
   '/assets/js/data/vlab-catalog.js',
   '/assets/js/data/vlab-lab-details.js',
   '/assets/js/data/snippets.js',
+  '/assets/js/data/languages.js',
   '/assets/js/pages/home.js',
   '/assets/js/pages/labs.js',
   '/assets/js/pages/lab.js',
