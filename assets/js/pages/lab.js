@@ -86,7 +86,6 @@
     },
     signalDsp: (t) => ({ mode: (t.includes('am ') || t.includes('fm ') || t.includes('bpsk') || t.includes('modulat') || t.includes('5g')) ? 'mod' : 'control' }),
     cryptoArch: (t) => ({ mode: (t.includes('ieee') || t.includes('float') || t.includes('binary') || t.includes('integer') || t.includes('architecture')) ? 'ieee' : 'rsa' }),
-    biotechKinetics: (t) => ({ mode: (t.includes('growth') || t.includes('bacter') || t.includes('microb') || t.includes('population')) ? 'growth' : 'enzyme' }),
     kirchhoffLab: (t) => {
       if (t.includes('wheatstone') || t.includes('bridge')) return { mode: 'wheatstone' };
       if (t.includes('thevenin') || t.includes('norton') || t.includes('maximum power') || t.includes('max power')) return { mode: 'thevenin' };
@@ -1491,7 +1490,7 @@
               <button id="jSimA" type="button" class="btn btn-secondary btn-sm">Skip to Simulation</button>
             </div>
           </div>
-          <h2>Experiment Aim</h2>
+          <h2>Lab Aim</h2>
           <div class="card" style="padding:16px; border-left:4px solid var(--primary); margin:10px 0 16px;">
             <p style="font-size:15px; color:var(--ink); margin:0; line-height:1.65;">${esc(exp.aim)}</p>
           </div>
@@ -2181,10 +2180,19 @@
       prevBtn.addEventListener('click', () => stepExp(-1));
       nextBtn.addEventListener('click', () => stepExp(1));
       document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          expSwitcher.focus();
+          return;
+        }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
         if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); stepExp(-1); }
         else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); stepExp(1); }
+        else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f' && activeSection === 'simulation' && !isFullscreen) {
+          e.preventDefault();
+          global.location.href = buildFullscreenHref();
+        }
       });
     }
 

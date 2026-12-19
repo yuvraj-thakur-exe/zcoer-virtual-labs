@@ -61,7 +61,27 @@
         </div>
         <div class="filter-pills" role="tablist" aria-label="Labs View">
           <button type="button" class="filter-pill active" data-tab="all">All Labs (2,469)</button>
+          <button type="button" class="filter-pill" data-tab="completed">Completed (0)</button>
           <button type="button" class="filter-pill" data-tab="bookmarks">Bookmarked (0)</button>
+        </div>
+      </div>
+
+      <div id="labsProgressStrip" class="card" style="padding:12px 18px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:220px;">
+          <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); white-space:nowrap;">Lab Progress</span>
+          <div style="flex:1; height:8px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:999px; overflow:hidden; min-width:100px;">
+            <div id="labsProgressFill" style="height:100%; width:0%; background:var(--primary); transition:width 240ms ease;"></div>
+          </div>
+          <span id="labsProgressLabel" class="mono tnum" style="font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap;">0 / 2,469 (0%)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted); flex-wrap:wrap;">
+          <span><strong style="color:var(--ink);">16</strong> Interactive</span>
+          <span>&middot;</span>
+          <span><strong style="color:var(--ink);">17</strong> Institute Sims</span>
+          <span>&middot;</span>
+          <span><strong style="color:var(--ink);">2,436</strong> Consortium Labs</span>
+          <span>&middot;</span>
+          <span class="mono" style="font-size:11px; padding:1px 6px; border:1px solid var(--border); border-radius:4px; color:var(--ink-2);">Ctrl+K Search</span>
         </div>
       </div>
 
@@ -114,6 +134,9 @@
               <option value="Amrita">Amrita Vishwa</option>
             </select>
             <span id="labsCountBadge" class="badge badge-primary">Loading...</span>
+            <button id="labsExpandAllBtn" type="button" class="btn btn-secondary btn-sm" title="Expand all visible lab groups">Expand All</button>
+            <button id="labsCollapseAllBtn" type="button" class="btn btn-ghost btn-sm" title="Collapse all visible lab groups">Collapse</button>
+            <button id="labsClearBtn" type="button" class="btn btn-ghost btn-sm" style="display:none;">Clear Filters</button>
             <a href="compiler.html" class="btn btn-secondary btn-sm" title="Open 57-Environment Web Compiler IDE">Open Web IDE</a>
             <div class="filter-pills" id="layoutSwitchWrap">
               <button type="button" class="filter-pill active" data-layout="cards">Grouped by Category</button>
@@ -123,6 +146,7 @@
         </div>
 
         <div id="deptPills" class="filter-pills"></div>
+        <div id="catQuickPills" class="filter-pills" style="display:none; padding-top:8px; border-top:1px solid var(--border);"></div>
       </div>
 
       <div id="labsOutputHost"></div>

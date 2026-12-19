@@ -17,7 +17,7 @@
 
     const params = new URLSearchParams(global.location.search);
     const srcParam = params.get('source') || '';
-    let activeTab = srcParam === 'bookmarks' ? 'bookmarks' : 'all';
+    let activeTab = srcParam === 'bookmarks' ? 'bookmarks' : (srcParam === 'completed' ? 'completed' : 'all');
     let activeType = params.get('type') || (srcParam === 'native' ? 'interactive' : (srcParam === 'local-repo' ? 'institute' : 'all'));
     let activeBranch = params.get('branch') || params.get('dept') || 'all';
     let activeDisc = params.get('disc') || 'all';
@@ -29,6 +29,7 @@
     let currentPage = 1;
 
     const deptPills = document.getElementById('deptPills');
+    const catQuickPills = document.getElementById('catQuickPills');
     const branchSelect = document.getElementById('branchFilterSelect');
     const catSelect = document.getElementById('catFilterSelect');
     const typeSelect = document.getElementById('typeFilterSelect');
@@ -40,6 +41,11 @@
     const descEl = document.getElementById('labsDesc');
     const crumbEl = document.getElementById('labsBreadcrumb');
     const layoutWrap = document.getElementById('layoutSwitchWrap');
+    const expandAllBtn = document.getElementById('labsExpandAllBtn');
+    const collapseAllBtn = document.getElementById('labsCollapseAllBtn');
+    const clearBtn = document.getElementById('labsClearBtn');
+    const progressFill = document.getElementById('labsProgressFill');
+    const progressLabel = document.getElementById('labsProgressLabel');
 
     if (searchTerm && searchInput) searchInput.value = searchTerm;
     if (branchSelect) branchSelect.value = activeBranch;
@@ -52,14 +58,37 @@
       if (descEl && descText) descEl.textContent = descText;
     }
 
+    function isItemDone(item) {
+      if (!ZCOER.storage) return false;
+      return Boolean(ZCOER.storage.isCompleted(item.id) || (item.expId && ZCOER.storage.isCompleted(item.expId)));
+    }
+
+    function countCompleted() {
+      if (!ZCOER.storage) return 0;
+      let done = 0;
+      for (const it of items) if (isItemDone(it)) done++;
+      return done;
+    }
+
     function updateTabLabels() {
       const bmCount = ZCOER.storage ? ZCOER.storage.getBookmarks().length : 0;
+      const doneCount = countCompleted();
       document.querySelectorAll('[data-tab]').forEach((btn) => {
         const t = btn.getAttribute('data-tab');
         btn.classList.toggle('active', t === activeTab);
         if (t === 'all') btn.textContent = `All Labs (${stats.totalLabs.toLocaleString()})`;
+        else if (t === 'completed') btn.textContent = `Completed (${doneCount})`;
         else if (t === 'bookmarks') btn.textContent = `Bookmarked (${bmCount})`;
       });
+      if (progressFill && progressLabel) {
+        const pct = stats.totalLabs ? Math.min(100, Math.round((doneCount / stats.totalLabs) * 1000) / 10) : 0;
+        progressFill.style.width = `${pct}%`;
+        progressLabel.textContent = `${doneCount.toLocaleString()} / ${stats.totalLabs.toLocaleString()} (${pct}%)`;
+      }
+      if (clearBtn) {
+        const dirty = activeTab === 'all' && (activeBranch !== 'all' || activeDisc !== 'all' || activeCat !== 'all' || activeType !== 'all' || activeInst !== 'all' || Boolean(searchTerm.trim()));
+        clearBtn.style.display = dirty ? 'inline-flex' : 'none';
+      }
     }
 
     function syncLayoutButtons() {
@@ -122,6 +151,27 @@
       catSelect.innerHTML = `<option value="all">All Categories (${total.toLocaleString()})</option>` +
         sorted.map(([cat, cnt]) => `<option value="${esc(cat)}">${esc(cat)} (${cnt})</option>`).join('');
       catSelect.value = activeCat;
+
+      if (catQuickPills) {
+        if (activeTab === 'all' && (activeBranch !== 'all' || activeDisc !== 'all') && sorted.length > 1 && sorted.length <= 14) {
+          catQuickPills.style.display = 'flex';
+          catQuickPills.innerHTML = `<button type="button" class="filter-pill ${activeCat === 'all' ? 'active' : ''}" data-qcat="all">All Categories</button>` +
+            sorted.map(([cat, cnt]) => `<button type="button" class="filter-pill ${activeCat === cat ? 'active' : ''}" data-qcat="${esc(cat)}">${esc(cat)} (${cnt})</button>`).join('');
+          catQuickPills.querySelectorAll('[data-qcat]').forEach((b) => {
+            b.addEventListener('click', () => {
+              activeCat = b.getAttribute('data-qcat');
+              catSelect.value = activeCat;
+              currentPage = 1;
+              renderFilterPills();
+              populateCategorySelect();
+              render();
+            });
+          });
+        } else {
+          catQuickPills.style.display = 'none';
+          catQuickPills.innerHTML = '';
+        }
+      }
     }
 
     function renderFilterPills() {
@@ -195,7 +245,8 @@
       const normUrl = String(item.officialUrl || '').trim().replace(/\/+$/, '').toLowerCase();
       const hasSummary = Boolean(normUrl && ZCOER.vlabExpDetails && ZCOER.vlabExpDetails[normUrl]);
       const badgeHtml = kindBadge(item);
-      const done = item.expId && ZCOER.storage && ZCOER.storage.isCompleted(item.expId);
+      const done = isItemDone(item);
+      const simHref = item.href.replace(/^aim\.html/, 'simulation.html');
       return `
         <div class="exp-row">
           <div style="min-width:0; flex:1;">
@@ -215,6 +266,7 @@
               data-pin-id="${esc(item.id)}" data-pin-title="${esc(item.name)}" data-pin-sub="${esc(item.groupName + ' · ' + item.pic)}" data-pin-href="${esc(item.href)}" title="Bookmark lab" aria-label="Bookmark lab">
               ${ZCOER.icon(pinned ? 'bookmarkFilled' : 'bookmark', 14)}
             </button>
+            <a href="${esc(simHref)}" class="btn btn-secondary btn-sm" title="Jump directly to interactive simulation">Sim</a>
             <a href="${esc(item.href)}" class="btn btn-primary btn-sm">Launch Lab ${ZCOER.icon('arrowRight', 13)}</a>
             ${item.officialUrl ? `<a href="${esc(item.officialUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" title="Official Lab Reference" aria-label="Official Lab Reference">${ZCOER.icon('externalLink', 13)}</a>` : ''}
           </div>
@@ -284,6 +336,19 @@
         heading.textContent = `All ${stats.totalLabs.toLocaleString()} Virtual Labs`;
         updateHeaderMeta('All Branches & Categories', `All interactive labs, institute simulators, and consortium labs combined in one section across ${stats.branchCount} branches and ${stats.categoryCount} categories.`);
       }
+    }
+
+    function renderCompleted() {
+      const doneItems = items.filter((it) => isItemDone(it));
+      heading.textContent = 'Completed Labs';
+      updateHeaderMeta('Completed', 'Labs marked completed on this device.');
+      countBadge.textContent = `${doneItems.length} completed`;
+      if (!doneItems.length) {
+        outputHost.innerHTML = '<div class="card" style="padding:28px; text-align:center; color:var(--muted);">No labs marked completed yet. Open any lab workbench and click <strong>Mark Completed</strong> to track your progress here.</div>';
+        return;
+      }
+      outputHost.innerHTML = `<div class="card" style="padding:10px 14px; display:flex; flex-direction:column; gap:6px;">${doneItems.map((it) => buildLabRowHtml(it, '')).join('')}</div>`;
+      wirePinButtons(outputHost);
     }
 
     function renderBookmarks() {
@@ -580,7 +645,17 @@
       if (instSelect) instSelect.style.display = showControls ? 'inline-block' : 'none';
       if (layoutWrap) layoutWrap.style.display = showControls ? 'flex' : 'none';
 
+      if (activeTab === 'all') {
+        if (expandAllBtn) expandAllBtn.style.display = layout === 'cards' ? 'inline-flex' : 'none';
+        if (collapseAllBtn) collapseAllBtn.style.display = layout === 'cards' ? 'inline-flex' : 'none';
+      } else {
+        if (expandAllBtn) expandAllBtn.style.display = 'none';
+        if (collapseAllBtn) collapseAllBtn.style.display = 'none';
+        if (catQuickPills) catQuickPills.style.display = 'none';
+      }
+
       if (activeTab === 'bookmarks') { renderBookmarks(); return; }
+      if (activeTab === 'completed') { renderCompleted(); return; }
       updateHeadingAndCrumb();
       if (layout === 'table') renderUnifiedTable();
       else renderUnifiedGrouped();
@@ -634,7 +709,45 @@
     searchInput?.addEventListener('input', (e) => {
       searchTerm = e.target.value;
       currentPage = 1;
+      updateTabLabels();
       render();
+    });
+    clearBtn?.addEventListener('click', resetAllFilters);
+
+    expandAllBtn?.addEventListener('click', () => {
+      outputHost.querySelectorAll('.lab-accordion').forEach((card) => {
+        const labId = card.getAttribute('data-lab-id');
+        const rec = groupRegistry.get(labId);
+        if (rec && !rec.rendered) {
+          const bodyEl = card.querySelector('.lab-acc-body');
+          bodyEl.innerHTML = buildGroupBodyHtml(rec.grp, rec.matchingLabs);
+          wirePinButtons(bodyEl);
+          rec.rendered = true;
+        }
+        card.classList.add('open');
+        card.querySelector('.lab-acc-head')?.setAttribute('aria-expanded', 'true');
+      });
+    });
+
+    collapseAllBtn?.addEventListener('click', () => {
+      outputHost.querySelectorAll('.lab-accordion').forEach((card) => {
+        card.classList.remove('open');
+        card.querySelector('.lab-acc-head')?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput?.focus();
+        searchInput?.select();
+      } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          e.preventDefault();
+          searchInput?.focus();
+        }
+      }
     });
 
     renderFilterPills();
