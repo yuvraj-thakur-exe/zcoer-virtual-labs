@@ -7,6 +7,7 @@
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
+  const ASSET_ROOT = (global.location && global.location.protocol !== 'file:') ? '/' : '';
   const DB_NAME = 'zcoer_vlabs_catalog_v3';
   const STORE_NAME = 'kv';
   const INDEX_CACHE_KEY = 'labs-index-v3';
@@ -118,8 +119,8 @@
         const seq = grp.labs.length + 1;
         const id = `${gid}__${seq}`;
         const href = localRepo
-          ? `lab.html?repo=${encodeURIComponent(localRepo)}`
-          : `lab.html?exp=${encodeURIComponent(simId || 'sorting-algo')}&refTitle=${encodeURIComponent(name)}&refLab=${encodeURIComponent(grp.name)}&refLabId=${encodeURIComponent(gid)}&refPic=${encodeURIComponent(grp.pic)}&refDisc=${encodeURIComponent(grp.discName)}&refUrl=${encodeURIComponent(officialUrl)}`;
+          ? `${ASSET_ROOT}lab.html?repo=${encodeURIComponent(localRepo)}`
+          : `${ASSET_ROOT}lab.html?exp=${encodeURIComponent(simId || 'sorting-algo')}&refTitle=${encodeURIComponent(name)}&refLab=${encodeURIComponent(grp.name)}&refLabId=${encodeURIComponent(gid)}&refPic=${encodeURIComponent(grp.pic)}&refDisc=${encodeURIComponent(grp.discName)}&refUrl=${encodeURIComponent(officialUrl)}`;
         const entry = {
           id,
           expId: localRepo || '',
@@ -152,8 +153,8 @@
       const kind = KIND_NAMES[kindCode] || 'consortium';
       const simId = sims[sIdx] || null;
       const href = kind === 'interactive'
-        ? `lab.html?exp=${encodeURIComponent(id.replace(/^native:/, ''))}`
-        : `lab.html?repo=${encodeURIComponent(localRepo)}`;
+        ? `${ASSET_ROOT}lab.html?exp=${encodeURIComponent(id.replace(/^native:/, ''))}`
+        : `${ASSET_ROOT}lab.html?repo=${encodeURIComponent(localRepo)}`;
       return {
         id,
         expId: kind === 'interactive' ? id.replace(/^native:/, '') : localRepo,
@@ -231,7 +232,7 @@
           cachedUnified = hydrated;
           const ageMs = Date.now() - (localRecord.savedAt || 0);
           if (ageMs > 12 * 3600 * 1000 && global.navigator && global.navigator.onLine !== false) {
-            fetch('assets/data/labs-index.json').then((r) => r.ok ? r.json() : null).then((fresh) => {
+            fetch(`${ASSET_ROOT}assets/data/labs-index.json`).then((r) => r.ok ? r.json() : null).then((fresh) => {
               if (fresh && fresh.v === 3) idbSet(INDEX_CACHE_KEY, { savedAt: Date.now(), payload: fresh });
             }).catch(() => {});
           }
@@ -239,7 +240,7 @@
         }
       }
 
-      const resp = await fetch('assets/data/labs-index.json');
+      const resp = await fetch(`${ASSET_ROOT}assets/data/labs-index.json`);
       if (!resp.ok) throw new Error(`Catalog index HTTP ${resp.status}`);
       const json = await resp.json();
       const hydrated = hydrateIndexPayload(json);
@@ -271,7 +272,7 @@
     const safeId = String(labId).replace(/[^a-zA-Z0-9_-]/g, '');
     if (!safeId) return null;
     try {
-      const resp = await fetch(`assets/data/experiments/${safeId}.json`);
+      const resp = await fetch(`${ASSET_ROOT}assets/data/experiments/${safeId}.json`);
       if (!resp.ok) return null;
       const data = await resp.json();
       memSuites.set(labId, data);

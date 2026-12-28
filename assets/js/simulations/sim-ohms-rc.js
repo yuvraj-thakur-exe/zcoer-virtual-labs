@@ -179,7 +179,7 @@
     }
 
     container.innerHTML = `
-      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
         ${SUBTOPICS.map((s) => `
           <button type="button" class="btn btn-sm ${s.id === mode ? 'btn-primary' : 'btn-secondary'}" data-elec-sub="${s.id}" style="font-size:12px; padding:5px 10px;">
             ${s.short}
@@ -189,12 +189,6 @@
 
       <div class="sim-shell">
         <div class="sim-controls">
-          <div class="sim-group">
-            <label class="sim-label-row" for="elecMode"><span>Experiment Sub-Topic</span></label>
-            <select id="elecMode" class="select">
-              ${SUBTOPICS.map((s) => `<option value="${s.id}" ${mode === s.id ? 'selected' : ''}>${s.short}</option>`).join('')}
-            </select>
-          </div>
           <div class="sim-group">
             <label class="sim-label-row" for="vsSlider"><span>Supply Voltage (V_s)</span><span id="vsVal" class="sim-pill">${vs} V</span></label>
             <input id="vsSlider" type="range" min="0" max="30" step="0.5" value="${vs}" />
@@ -236,7 +230,6 @@
             <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--muted);">Live Circuit Topology</div>
             <div id="elecCircuitSvg"></div>
           </div>
-          <button id="elecLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Add to Table &amp; Plot</button>
         </div>
 
         <div class="sim-stage">
@@ -267,7 +260,7 @@
                 <span class="badge"><span class="dot" style="color:#10b981"></span> Current I</span>
               </div>
             </div>
-            <canvas id="elecCanvas" class="sim-canvas" style="height:290px;"></canvas>
+            <canvas id="elecCanvas" class="sim-canvas" style="height:220px;"></canvas>
           </div>
         </div>
       </div>
@@ -596,7 +589,6 @@
         const active = btn.getAttribute('data-elec-sub') === mode;
         btn.className = `btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`;
       });
-      container.querySelector('#elecMode').value = mode;
 
       if (wireMode) {
         renderWireBoard();
@@ -775,7 +767,6 @@
     container.querySelectorAll('[data-elec-sub]').forEach((btn) => {
       btn.addEventListener('click', () => switchMode(btn.getAttribute('data-elec-sub')));
     });
-    container.querySelector('#elecMode').addEventListener('change', (e) => switchMode(e.target.value));
     container.querySelector('#vsSlider').addEventListener('input', (e) => { vs = Number(e.target.value); container.querySelector('#vsVal').textContent = `${vs} V`; draw(); });
     container.querySelector('#rSlider').addEventListener('input', (e) => { rOhm = Number(e.target.value); container.querySelector('#rVal').textContent = `${rOhm} Ohm`; draw(); });
     container.querySelector('#r2Slider').addEventListener('input', (e) => { r2Ohm = Number(e.target.value); container.querySelector('#r2Val').textContent = `${r2Ohm} Ohm`; draw(); });
@@ -811,23 +802,6 @@
       statusMsg = 'All jumper wires cleared. Click terminals to reconnect circuit.';
       statusKind = 'info';
       draw();
-    });
-
-    container.querySelector('#elecLogBtn').addEventListener('click', () => {
-      const m = computeMetrics();
-      if (isWireMode()) {
-        if (!circuitVerified) {
-          statusMsg = 'Connect the circuit and pass Check Connection before logging measurements.';
-          statusKind = 'err';
-          draw();
-          return;
-        }
-        plottedPoints.push({ v: vs, iMa: m.iMa });
-        addBenchRow(m);
-        draw();
-        return;
-      }
-      if (rcTrainer && !rcTrainer.takeReading()) rcTrainer.renderAll();
     });
 
     setupNonWireTrainer();

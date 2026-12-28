@@ -36,7 +36,7 @@
     let logVin = 0.42, logRfK = 100, logTempC = 27;
 
     container.innerHTML = `
-      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
         ${ANALOG_MODES.map((m) => `
           <button type="button" class="btn btn-sm ${m.id === mode ? 'btn-primary' : 'btn-secondary'}" data-ana-tab="${m.id}">${m.short}</button>
         `).join('')}
@@ -44,18 +44,6 @@
 
       <div class="sim-shell">
         <div class="sim-controls">
-          <div class="sim-group">
-            <label class="sim-label-row" for="anaMode"><span>Analog Circuit Module</span></label>
-            <select id="anaMode" class="select">
-              <option value="diode" ${mode === 'diode' ? 'selected' : ''}>PN Junction Diode Shockley V-I Curve</option>
-              <option value="rectifier" ${mode === 'rectifier' ? 'selected' : ''}>Half-Wave &amp; Full-Wave Bridge Rectifier</option>
-              <option value="zener" ${mode === 'zener' ? 'selected' : ''}>Zener Diode Voltage Regulator</option>
-              <option value="opamp" ${mode === 'opamp' ? 'selected' : ''}>Op-Amp IC 741 Amplifier &amp; CRO Scope</option>
-              <option value="antilog-wire" ${mode === 'antilog-wire' ? 'selected' : ''}>Anti-Log Amplifier (IC 741 + Voltmeters)</option>
-              <option value="log-wire" ${mode === 'log-wire' ? 'selected' : ''}>Logarithmic Amplifier (IC 741 + Voltmeters)</option>
-            </select>
-          </div>
-
           <div id="diodeCtrls" class="sim-group" style="gap:11px;">
             <div class="sim-group">
               <label class="sim-label-row" for="diodeMat"><span>Semiconductor Material</span></label>
@@ -123,9 +111,6 @@
               <input id="logTempSlider" type="range" min="15" max="65" step="2" value="${logTempC}" />
             </div>
           </div>
-
-          <p style="font-size:12px; color:var(--muted); line-height:1.45;">Click numbered circuit terminals <code class="mono">1..8</code> to connect power &amp; meters, click <strong>Check Connections</strong>, then <strong>Start</strong> &amp; <strong>Take Reading</strong>.</p>
-          <button id="anaLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Take Reading to Table</button>
         </div>
 
         <div class="sim-stage">
@@ -143,7 +128,7 @@
               <strong id="anaTitle" style="font-size:14px;">Characteristic Curve &amp; Oscilloscope</strong>
               <span id="anaBadge" class="badge badge-primary">Awaiting Start</span>
             </div>
-            <canvas id="anaCanvas" class="sim-canvas" style="height:260px;"></canvas>
+            <canvas id="anaCanvas" class="sim-canvas" style="height:215px;"></canvas>
           </div>
         </div>
       </div>
@@ -665,7 +650,6 @@
       container.querySelectorAll('[data-ana-tab]').forEach((b) => {
         b.className = `btn btn-sm ${b.getAttribute('data-ana-tab') === mode ? 'btn-primary' : 'btn-secondary'}`;
       });
-      container.querySelector('#anaMode').value = mode;
       container.querySelector('#diodeCtrls').style.display = mode === 'diode' ? 'flex' : 'none';
       container.querySelector('#rectCtrls').style.display = mode === 'rectifier' ? 'flex' : 'none';
       container.querySelector('#zenCtrls').style.display = mode === 'zener' ? 'flex' : 'none';
@@ -690,7 +674,6 @@
     }
 
     container.querySelectorAll('[data-ana-tab]').forEach((b) => b.addEventListener('click', () => switchMode(b.getAttribute('data-ana-tab'))));
-    container.querySelector('#anaMode').addEventListener('change', (e) => switchMode(e.target.value));
     container.querySelector('#diodeMat').addEventListener('change', (e) => { diodeType = e.target.value; draw(); });
     container.querySelector('#dVs').addEventListener('input', (e) => { vs = Number(e.target.value); container.querySelector('#dVsVal').textContent = `${vs.toFixed(2)} V`; draw(); });
     container.querySelector('#dR').addEventListener('input', (e) => { rLoad = Number(e.target.value); container.querySelector('#dRVal').textContent = `${rLoad} Ohm`; draw(); });
@@ -720,10 +703,6 @@
     });
     container.querySelector('#logRfSlider').addEventListener('input', (e) => { logRfK = Number(e.target.value); container.querySelector('#logRfVal').textContent = `${logRfK} kOhm`; draw(); });
     container.querySelector('#logTempSlider').addEventListener('input', (e) => { logTempC = Number(e.target.value); container.querySelector('#logTempVal').textContent = `${logTempC} °C`; draw(); });
-
-    container.querySelector('#anaLogBtn').addEventListener('click', () => {
-      if (trainer && !trainer.takeReading()) trainer.renderAll();
-    });
 
     switchMode(mode);
     return ZCOER.canvas.bindLifecycle(draw);

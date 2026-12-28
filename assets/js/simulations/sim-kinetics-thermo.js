@@ -64,7 +64,6 @@
             <div class="sim-group"><label class="sim-label-row" for="chRat"><span>[Base]/[Acid] Ratio</span><span id="chRatVal" class="sim-pill">${ratioSaltAcid.toFixed(2)}</span></label><input id="chRat" type="range" min="0.1" max="5.0" step="0.1" value="${ratioSaltAcid}" /></div>
             <div class="sim-group"><label class="sim-label-row" for="chAdd"><span>Strong Titrant Perturbation</span><span id="chAddVal" class="sim-pill">${addAcidMl} mL</span></label><input id="chAdd" type="range" min="-15" max="15" step="1" value="${addAcidMl}" /></div>
           </div>
-          <button id="chLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Thermal / Chem Reading</button>
         </div>
 
         <div class="sim-stage">
@@ -74,12 +73,13 @@
             <div class="tel-cell"><div id="chT3L" class="tel-label">Delta T</div><div id="chT3" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="chT4L" class="tel-label">Stopwatch t</div><div id="chT4" class="tel-val">0.0 s</div></div>
           </div>
-          <div id="chTrainerHost"></div>
 
           <div class="sim-card">
             <div class="sim-card-head"><strong id="chTitle" style="font-size:14px;">Thermal Profile / Reaction Decay Curve</strong><span id="chBadge" class="badge badge-primary">Live Plot</span></div>
-            <canvas id="chCanvas" class="sim-canvas" style="height:290px;"></canvas>
+            <canvas id="chCanvas" class="sim-canvas" style="height:280px;"></canvas>
           </div>
+
+          <div id="chTrainerHost"></div>
         </div>
       </div>
     `;
@@ -437,10 +437,6 @@
     container.querySelector('#chPka').addEventListener('input', (e) => { pKa = Number(e.target.value); container.querySelector('#chPkaVal').textContent = pKa.toFixed(2); render(); });
     container.querySelector('#chRat').addEventListener('input', (e) => { ratioSaltAcid = Number(e.target.value); container.querySelector('#chRatVal').textContent = ratioSaltAcid.toFixed(2); render(); });
     container.querySelector('#chAdd').addEventListener('input', (e) => { addAcidMl = Number(e.target.value); container.querySelector('#chAddVal').textContent = `${addAcidMl} mL`; render(); });
-
-    container.querySelector('#chLogBtn').addEventListener('click', () => {
-      if (!trainer.takeReading()) trainer.renderAll();
-    });
 
     buildChemTrainer();
     render();

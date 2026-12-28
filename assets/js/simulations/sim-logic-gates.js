@@ -90,7 +90,7 @@
     }
 
     container.innerHTML = `
-      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
         <button type="button" class="btn btn-sm btn-primary" data-dlg-mode="symbol">Logic Gates &amp; Instruments</button>
         <button type="button" class="btn btn-sm btn-secondary" data-dlg-mode="ic-trainer">74xx IC Breadboard Trainer</button>
         <button type="button" class="btn btn-sm btn-secondary" data-dlg-mode="combinational">2-Stage Gate Cascade</button>
@@ -153,7 +153,6 @@
             <div id="gateExpr" class="formula-box" style="margin:0; font-size:12.5px;"></div>
           </div>
 
-          <button id="gateLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Current State</button>
           <button id="gateLogAll" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('checkCircle', 14)} Log Complete Truth Table</button>
         </div>
 
@@ -190,7 +189,7 @@
 
           <div class="sim-card">
             <div class="sim-card-head"><strong style="font-size:14px;">Digital Logic Timing Oscilloscope</strong><span class="badge badge-success">State History</span></div>
-            <canvas id="gateWaveCanvas" class="sim-canvas" style="height:150px;"></canvas>
+            <canvas id="gateWaveCanvas" class="sim-canvas" style="height:130px;"></canvas>
           </div>
 
           <div id="gateReadingHost"></div>
@@ -687,16 +686,6 @@
     toggleA.addEventListener('click', () => { inA = inA ? 0 : 1; pushWave(); render(); });
     toggleB.addEventListener('click', () => { inB = inB ? 0 : 1; pushWave(); render(); });
     toggleC.addEventListener('click', () => { inC = inC ? 0 : 1; pushWave(); render(); });
-
-    container.querySelector('#gateLogBtn').addEventListener('click', () => {
-      if (benchMode === 'ic-trainer') {
-        if (!icVerified) return;
-        const m = buildGateReadingRow();
-        if (icReadingTbl) icReadingTbl.addRow(m.cells, m.log);
-        return;
-      }
-      if (symTrainer && !symTrainer.takeReading()) symTrainer.renderAll();
-    });
 
     container.querySelector('#gateLogAll').addEventListener('click', () => {
       const activeKey = benchMode === 'ic-trainer' ? IC_CHIPS[icId].gate : gateKey;

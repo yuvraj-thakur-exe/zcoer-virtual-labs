@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
   <title>Aim &amp; Objectives — ZCOER Virtual Labs</title>
-  <meta name="description" content="Unified zero-reload engineering workbench combining aim, governing equations, step checklists, interactive simulation, observation logs, and A4 PDF lab reports." />
+  <meta name="description" content="Full-width interactive engineering simulation workbench with step-by-step instructions, theory equations, observation logger, and A4 PDF lab report export." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zcoer-virtual-lab.web.app/aim.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,39 +22,48 @@
   <header id="site-header"></header>
 
   <main>
-    <div class="ws-band">
-      <div class="container ws-band-row">
-        <div style="min-width:0; flex:1 1 320px;">
-          <nav id="wsBreadcrumb" class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><a href="labs.html">Directory</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Workbench</span>
-          </nav>
-          <div style="font-size:11.5px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Unified Lab Workbench</div>
-          <h1 id="wsExpTitle" style="font-size:20px; font-weight:800; margin-top:2px;">Loading Lab...</h1>
-          <div id="wsExpMeta" style="font-size:13px; color:var(--muted); margin-top:2px;"></div>
+    <div class="wb-topbar">
+      <div class="container">
+        <div class="wb-header-row">
+          <div class="wb-title-wrap">
+            <nav id="wsBreadcrumb" class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:2px;">
+              <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><a href="labs.html">Directory</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Workbench</span>
+            </nav>
+            <h1 id="wsExpTitle" class="wb-title">Loading Lab...</h1>
+            <div id="wsExpMeta" class="wb-meta"></div>
+          </div>
+
+          <div class="wb-controls-row">
+            <span id="wsToast" class="badge badge-success" style="display:none;">Saved</span>
+            <select id="wsExpSelect" class="select" style="width:auto; max-width:250px; height:32px; font-size:12.5px;" aria-label="Switch Lab"></select>
+            <button id="wsPrevBtn" type="button" class="icon-btn" style="width:32px; height:32px;" title="Previous Lab (Alt + [)" aria-label="Previous Lab"></button>
+            <button id="wsNextBtn" type="button" class="icon-btn" style="width:32px; height:32px;" title="Next Lab (Alt + ])" aria-label="Next Lab"></button>
+            <button id="wbGuideToggleBtn" type="button" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="wbGuideDrawer" title="Show Experiment Instructions, Aim &amp; Formulas">Instructions</button>
+            <button id="wsFsToggleBtn" type="button" class="btn btn-primary btn-sm" title="Expand simulation cleanly to fullscreen (F)">Fullscreen</button>
+            <button id="wsBookmarkBtn" type="button" class="btn btn-secondary btn-sm">Bookmark</button>
+            <button id="wsCompleteBtn" type="button" class="btn btn-secondary btn-sm">Mark Completed</button>
+          </div>
         </div>
-        <div class="ws-actions-bar">
-          <span id="wsToast" class="badge badge-success" style="display:none;">Saved</span>
-          <button id="wsPrevBtn" type="button" class="icon-btn" title="Previous Lab (Alt + [)" aria-label="Previous Lab"></button>
-          <button id="wsNextBtn" type="button" class="icon-btn" title="Next Lab (Alt + ])" aria-label="Next Lab"></button>
-          <button id="wsFocusBtn" type="button" class="btn btn-secondary btn-sm" title="Expand workspace width">Wide View</button>
-          <button id="wsFsToggleBtn" type="button" class="btn btn-secondary btn-sm" title="Toggle distraction-free Fullscreen Workbench">Fullscreen</button>
-          <button id="wsBookmarkBtn" type="button" class="btn btn-secondary btn-sm">Bookmark</button>
-          <button id="wsCompleteBtn" type="button" class="btn btn-secondary btn-sm">Mark Completed</button>
-          <a href="labs.html" class="btn btn-ghost btn-sm">All Labs</a>
+
+        <div class="wb-subbar">
+          <nav id="wsNavList" class="ws-flow-bar" aria-label="Workbench Sections"></nav>
+          <div id="wsHeaderStats" style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);"></div>
         </div>
       </div>
     </div>
 
-    <div class="container ws-layout">
-      <aside class="ws-sidebar" aria-label="Workbench Sections">
-        <div>
-          <label for="wsExpSelect" style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">
-            Switch Lab
-          </label>
-          <select id="wsExpSelect" class="select"></select>
+    <div id="wbLayout" class="ws-layout">
+      <aside id="wbGuideDrawer" class="wb-guide-drawer" aria-label="Experiment Instructions &amp; Guide" hidden>
+        <div class="wb-guide-head">
+          <span>Lab Guide &amp; Instructions</span>
+          <button id="wbGuideCloseBtn" type="button" class="icon-btn" style="width:28px; height:28px;" aria-label="Close Lab Guide">&times;</button>
         </div>
-        <nav id="wsNavList" style="display:flex; flex-direction:column; gap:4px;" aria-label="Experiment Units"></nav>
-        <div id="wsSidebarStats" class="ws-sidebar-stats"></div>
+        <div class="wb-guide-tabs" role="tablist" aria-label="Guide sections">
+          <button type="button" class="filter-pill active" data-wbgtab="steps" role="tab" aria-selected="true">How To Run</button>
+          <button type="button" class="filter-pill" data-wbgtab="aim" role="tab" aria-selected="false">Aim</button>
+          <button type="button" class="filter-pill" data-wbgtab="theory" role="tab" aria-selected="false">Formulas</button>
+        </div>
+        <div id="wbGuideBody" class="wb-guide-body"></div>
       </aside>
 
       <section id="wsMain" class="ws-main" aria-live="polite"></section>

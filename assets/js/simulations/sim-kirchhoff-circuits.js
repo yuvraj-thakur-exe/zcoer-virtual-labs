@@ -16,22 +16,13 @@
     let thV = 12, thR = 150, thRl = 150;
 
     container.innerHTML = `
-      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+      <div class="sim-subtopics-strip" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
         <button type="button" class="btn btn-sm ${mode === 'kvl-kcl' ? 'btn-primary' : 'btn-secondary'}" data-kf-tab="kvl-kcl">KCL &amp; KVL Network (Wire)</button>
         <button type="button" class="btn btn-sm ${mode === 'wheatstone' ? 'btn-primary' : 'btn-secondary'}" data-kf-tab="wheatstone">Wheatstone Bridge Null (Wire)</button>
         <button type="button" class="btn btn-sm ${mode === 'thevenin' ? 'btn-primary' : 'btn-secondary'}" data-kf-tab="thevenin">Thevenin &amp; Max Power (Wire)</button>
       </div>
       <div class="sim-shell">
         <div class="sim-controls">
-          <div class="sim-group">
-            <label class="sim-label-row" for="kfMode"><span>Network Theorem Module</span></label>
-            <select id="kfMode" class="select">
-              <option value="kvl-kcl" ${mode === 'kvl-kcl' ? 'selected' : ''}>KVL &amp; KCL Dual-Loop Nodal Analyzer</option>
-              <option value="wheatstone" ${mode === 'wheatstone' ? 'selected' : ''}>Wheatstone Bridge Galvanometer Null</option>
-              <option value="thevenin" ${mode === 'thevenin' ? 'selected' : ''}>Thevenin Equivalent &amp; Max Power Transfer</option>
-            </select>
-          </div>
-
           <div id="kfLoopCtrls" class="sim-group" style="gap:10px;">
             <div class="sim-group"><label class="sim-label-row" for="kfV1"><span>Left Source (V_s1)</span><span id="kfV1Val" class="sim-pill">${vs1} V</span></label><input id="kfV1" type="range" min="2" max="24" step="1" value="${vs1}" /></div>
             <div class="sim-group"><label class="sim-label-row" for="kfV2"><span>Right Source (V_s2)</span><span id="kfV2Val" class="sim-pill">${vs2} V</span></label><input id="kfV2" type="range" min="0" max="24" step="1" value="${vs2}" /></div>
@@ -53,8 +44,6 @@
             <div class="sim-group"><label class="sim-label-row" for="thR"><span>Thevenin R_th</span><span id="thRVal" class="sim-pill">${thR} Ohm</span></label><input id="thR" type="range" min="50" max="500" step="10" value="${thR}" /></div>
             <div class="sim-group"><label class="sim-label-row" for="thRl"><span>Load Resistor R_L</span><span id="thRlVal" class="sim-pill">${thRl} Ohm</span></label><input id="thRl" type="range" min="10" max="600" step="10" value="${thRl}" /></div>
           </div>
-
-          <button id="kfLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Take Reading to Table</button>
         </div>
 
         <div class="sim-stage">
@@ -69,7 +58,7 @@
 
           <div class="sim-card">
             <div class="sim-card-head"><strong id="kfPlotTitle" style="font-size:14px;">Kirchhoff Balance Bar &amp; Law Proof</strong><span id="kfBadge" class="badge badge-primary">Real-Time Solve</span></div>
-            <canvas id="kfCanvas" class="sim-canvas" style="height:260px;"></canvas>
+            <canvas id="kfCanvas" class="sim-canvas" style="height:210px;"></canvas>
           </div>
 
           <div id="kfEqBox" class="formula-box" style="margin:0; font-size:12.5px;"></div>
@@ -389,7 +378,6 @@
       container.querySelectorAll('[data-kf-tab]').forEach((b) => {
         b.className = `btn btn-sm ${b.getAttribute('data-kf-tab') === mode ? 'btn-primary' : 'btn-secondary'}`;
       });
-      container.querySelector('#kfMode').value = mode;
       container.querySelector('#kfLoopCtrls').style.display = mode === 'kvl-kcl' ? 'flex' : 'none';
       container.querySelector('#kfWbCtrls').style.display = mode === 'wheatstone' ? 'flex' : 'none';
       container.querySelector('#kfThCtrls').style.display = mode === 'thevenin' ? 'flex' : 'none';
@@ -398,7 +386,6 @@
     };
 
     container.querySelectorAll('[data-kf-tab]').forEach((b) => b.addEventListener('click', () => { mode = b.getAttribute('data-kf-tab'); syncControls(); }));
-    container.querySelector('#kfMode').addEventListener('change', (e) => { mode = e.target.value; syncControls(); });
     container.querySelector('#kfV1').addEventListener('input', (e) => { vs1 = Number(e.target.value); container.querySelector('#kfV1Val').textContent = `${vs1} V`; draw(); });
     container.querySelector('#kfV2').addEventListener('input', (e) => { vs2 = Number(e.target.value); container.querySelector('#kfV2Val').textContent = `${vs2} V`; draw(); });
     container.querySelector('#kfR1').addEventListener('input', (e) => { r1 = Number(e.target.value); container.querySelector('#kfR1Val').textContent = `${r1} Ohm`; draw(); });
@@ -414,10 +401,6 @@
     container.querySelector('#thV').addEventListener('input', (e) => { thV = Number(e.target.value); container.querySelector('#thVVal').textContent = `${thV} V`; draw(); });
     container.querySelector('#thR').addEventListener('input', (e) => { thR = Number(e.target.value); container.querySelector('#thRVal').textContent = `${thR} Ohm`; draw(); });
     container.querySelector('#thRl').addEventListener('input', (e) => { thRl = Number(e.target.value); container.querySelector('#thRlVal').textContent = `${thRl} Ohm`; draw(); });
-
-    container.querySelector('#kfLogBtn').addEventListener('click', () => {
-      if (trainer && !trainer.takeReading()) trainer.renderAll();
-    });
 
     syncControls();
     return ZCOER.canvas.bindLifecycle(draw);

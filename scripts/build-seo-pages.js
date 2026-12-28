@@ -168,7 +168,7 @@ function layoutShell({ title, description, canonical, jsonLd, activeNav, bodyHtm
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer id="site-footer" class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -211,6 +211,18 @@ function layoutShell({ title, description, canonical, jsonLd, activeNav, bodyHtm
       </div>
     </div>
   </footer>
+  <script src="/assets/js/core/icons.js"></script>
+  <script src="/assets/js/data/platform-stats.js"></script>
+  <script src="/assets/js/core/storage.js"></script>
+  <script src="/assets/js/data/catalog-loader.js"></script>
+  <script src="/assets/js/core/shell.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.ZCOER_VL && window.ZCOER_VL.shell) {
+        window.ZCOER_VL.shell.init('${activeNav === 'virtual-labs' ? 'departments' : (activeNav || 'home')}');
+      }
+    });
+  </script>
 </body>
 </html>`;
 }

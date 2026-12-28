@@ -1,188 +1,103 @@
 /* ==========================================================================
-   ZCOER Virtual Labs — Unified Single-Page & Fullscreen Lab Workbench
-   Zero overlap, clean 3-region grid (Guide | Stage | Controls & Readings), responsive tabs
+   ZCOER Virtual Labs — Full-Width Studio Workbench & Simulation Stage
+   Zero wasted left sidebar, unified 1-line stage bar, slide-in Instructions Guide,
+   true edge-to-edge Fullscreen mode, zero overlapping controls.
    ========================================================================== */
 
-.ws-band {
+.wb-topbar {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 14px 0;
-}
-
-.ws-band .container {
-  max-width: 1480px;
-}
-
-.ws-band-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.ws-actions-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.ws-layout {
-  max-width: 1480px;
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 18px;
-  padding: 18px 24px 48px;
-  align-items: start;
-}
-
-.ws-layout.ws-focus {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.ws-layout.ws-focus .ws-sidebar {
-  display: none;
-}
-
-/* Unified True Fullscreen Workspace Mode on any workbench page */
-body.is-wb-fullscreen .site-header,
-body.is-wb-fullscreen .site-footer,
-body.is-wb-fullscreen .ws-sidebar,
-body.is-wb-fullscreen .ws-flow-bar,
-body.is-wb-fullscreen .ws-unit-pager {
-  display: none !important;
-}
-
-body.is-wb-fullscreen .ws-layout {
-  max-width: 100%;
-  grid-template-columns: minmax(0, 1fr);
-  padding: 12px 16px 24px;
-}
-
-body.is-wb-fullscreen .ws-band {
   padding: 10px 0;
 }
 
-body.is-wb-fullscreen .ws-main {
-  padding: 14px;
-  min-height: calc(100vh - 96px);
+.wb-topbar .container {
+  max-width: 1480px;
 }
 
-.ws-sidebar {
-  position: sticky;
-  top: calc(var(--header-h) + 16px);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 16px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
-
-.ws-nav-item {
-  width: 100%;
+.wb-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 9px 11px;
-  border-radius: var(--r-sm);
-  border: 1px solid transparent;
-  background: transparent;
-  text-decoration: none;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-2);
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.ws-nav-item:hover {
-  background: var(--bg-subtle);
+.wb-title-wrap {
+  min-width: 0;
+  flex: 1 1 340px;
+}
+
+.wb-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ws-nav-item.active {
-  background: var(--primary-soft);
-  color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
-  font-weight: 700;
+.wb-meta {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ws-nav-left {
-  display: inline-flex;
+.wb-controls-row {
+  display: flex;
   align-items: center;
   gap: 8px;
-  min-width: 0;
+  flex-wrap: wrap;
 }
 
-.ws-sidebar-stats {
-  padding-top: 12px;
+.wb-subbar {
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ws-side-row {
-  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--muted);
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.ws-main {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 22px;
-  min-height: 620px;
-  min-width: 0;
-  box-shadow: var(--shadow-sm);
-}
-
-/* 6-Step Top Workflow Bar */
+/* Unified 6-Stage Pill Bar */
 .ws-flow-bar {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-subtle);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  max-width: 100%;
 }
 
 .ws-flow-step {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 10px;
-  border-radius: var(--r-sm);
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 7px;
   border: 1px solid transparent;
   color: var(--muted);
   text-decoration: none;
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
+  flex-shrink: 0;
   cursor: pointer;
   background: transparent;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .ws-flow-step:hover {
   background: var(--surface);
   color: var(--ink);
-  border-color: var(--border);
 }
 
 .ws-flow-step.is-past {
@@ -192,7 +107,7 @@ body.is-wb-fullscreen .ws-main {
 .ws-flow-step.active {
   background: var(--surface);
   color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 32%, transparent);
   box-shadow: var(--shadow-xs);
 }
 
@@ -200,14 +115,13 @@ body.is-wb-fullscreen .ws-main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
   background: var(--border-strong);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
 }
 
@@ -221,6 +135,109 @@ body.is-wb-fullscreen .ws-main {
   color: #FFFFFF;
 }
 
+/* Full-Width Workspace Body + Optional Guide Drawer */
+.ws-layout {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 14px 24px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ws-layout.guide-open {
+  grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.wb-guide-drawer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: calc(var(--header-h) + 12px);
+  max-height: calc(100vh - var(--header-h) - 28px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.wb-guide-drawer[hidden] {
+  display: none;
+}
+
+.wb-guide-head {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.wb-guide-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.wb-guide-body {
+  padding: 14px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.ws-main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  min-height: 540px;
+  min-width: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Edge-to-edge Fullscreen Workbench Mode */
+body.is-wb-fullscreen .site-header,
+body.is-wb-fullscreen .site-footer,
+body.is-wb-fullscreen .ws-unit-pager,
+body.is-wb-fullscreen .wb-subbar,
+body.is-wb-fullscreen .breadcrumb {
+  display: none !important;
+}
+
+body.is-wb-fullscreen .wb-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  padding: 8px 0;
+}
+
+body.is-wb-fullscreen .ws-layout {
+  max-width: 100%;
+  padding: 10px 16px 20px;
+}
+
+body.is-wb-fullscreen .wb-guide-drawer {
+  top: 66px;
+  max-height: calc(100vh - 82px);
+}
+
+body.is-wb-fullscreen .ws-main {
+  padding: 14px;
+  min-height: calc(100vh - 86px);
+}
+
 .ws-prose {
   max-width: 100%;
   min-width: 0;
@@ -231,11 +248,11 @@ body.is-wb-fullscreen .ws-main {
   color: var(--ink-2);
   line-height: 1.68;
   margin-bottom: 8px;
-  max-width: 78ch;
+  max-width: 82ch;
 }
 
 .ws-prose h2 {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 10px;
@@ -245,7 +262,7 @@ body.is-wb-fullscreen .ws-main {
 .ws-prose h3 {
   font-size: 16px;
   font-weight: 700;
-  margin: 18px 0 8px;
+  margin: 16px 0 8px;
   color: var(--ink);
 }
 
@@ -254,11 +271,11 @@ body.is-wb-fullscreen .ws-main {
   margin-bottom: 12px;
 }
 
-/* Simulation Bench Grid */
+/* Simulation Bench Grid — Sleek Left Controls (268px) + Priority Stage */
 .sim-shell {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 14px;
   align-items: start;
 }
 
@@ -266,17 +283,17 @@ body.is-wb-fullscreen .ws-main {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 11px;
   min-width: 0;
 }
 
 .sim-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .sim-label-row {
@@ -284,7 +301,7 @@ body.is-wb-fullscreen .ws-main {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -292,9 +309,9 @@ body.is-wb-fullscreen .ws-main {
 .sim-pill {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
   border-radius: 5px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -310,46 +327,53 @@ input[type="range"] {
 .sim-stage {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
+/* Compact 1-Row Digital Telemetry Bar (saves vertical space!) */
 .sim-telemetry {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .tel-cell {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  padding: 10px 12px;
+  padding: 7px 10px;
   min-width: 0;
 }
 
 .tel-label {
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tel-val {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
-  margin-top: 3px;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sim-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  padding: 14px;
+  padding: 12px;
   min-width: 0;
 }
 
@@ -358,7 +382,7 @@ input[type="range"] {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   flex-wrap: wrap;
 }
 
@@ -369,39 +393,27 @@ input[type="range"] {
   border: 1px solid var(--border);
 }
 
-/* Workbench Guide Drawer & Simulation Mode Bar */
-.ws-guide-drawer {
-  margin-bottom: 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--bg-subtle);
-  overflow: hidden;
-}
-
-.ws-guide-drawer summary {
-  list-style: none;
-  padding: 10px 14px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  cursor: pointer;
+/* IITB-Style Instructions Help Banner inside Any Sim */
+.sim-inst-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-
-.ws-guide-drawer summary::-webkit-details-marker {
-  display: none;
-}
-
-.ws-guide-drawer-body {
-  padding: 12px 14px 14px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 13px;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+  background: var(--primary-soft);
+  font-size: 12.5px;
   color: var(--ink-2);
-  line-height: 1.6;
+}
+
+/* Side-by-side Dual Apparatus + Scope Grid on wide viewports */
+.sim-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
 }
 
 .sim-mode-bar {
@@ -410,8 +422,8 @@ input[type="range"] {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 8px 12px;
-  margin-bottom: 14px;
+  padding: 7px 12px;
+  margin-bottom: 12px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-subtle);
@@ -452,18 +464,18 @@ input[type="range"] {
   border-radius: var(--r-md);
   overflow: hidden;
   background: #FFFFFF;
-  min-height: 560px;
+  min-height: 580px;
 }
 
 .repo-iframe-stage {
   width: 100%;
-  min-height: 560px;
+  min-height: 580px;
   overflow: hidden;
 }
 
 .repo-sim-iframe {
   width: 100%;
-  min-height: 560px;
+  min-height: 580px;
   border: 0;
   display: block;
   background: #FFFFFF;
@@ -472,16 +484,16 @@ input[type="range"] {
 /* Checklists, Objectives & Viva FAQ */
 .ws-obj-grid, .ws-meta-grid, .ws-stat-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin: 12px 0 18px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
 }
 
 .ws-obj-card, .ws-meta-card {
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-subtle);
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 
 .ws-meta-label {
@@ -496,14 +508,14 @@ input[type="range"] {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 12px 0;
+  margin: 10px 0;
 }
 
 .ws-check-item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   background: var(--bg-subtle);
@@ -558,13 +570,13 @@ input[type="range"] {
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-subtle);
-  padding: 18px;
+  padding: 16px;
   margin-top: 12px;
 }
 
 .ws-unit-pager {
-  margin-top: 24px;
-  padding-top: 16px;
+  margin-top: 20px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -592,12 +604,12 @@ body.fs-page {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  min-height: 54px;
-  padding: 8px 18px;
+  min-height: 50px;
+  padding: 6px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   background: var(--header-bg);
   border-bottom: 1px solid var(--border);
@@ -606,23 +618,21 @@ body.fs-page {
 .fs-top-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
-  flex: 1 1 300px;
+  flex: 1 1 280px;
 }
 
-.fs-title-block {
-  min-width: 0;
-}
+.fs-title-block { min-width: 0; }
 
 .fs-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 480px;
+  max-width: 460px;
 }
 
 .fs-meta {
@@ -631,17 +641,10 @@ body.fs-page {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 480px;
+  max-width: 460px;
 }
 
-.fs-top-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.fs-dyn-ctrls {
+.fs-top-right, .fs-dyn-ctrls {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -664,7 +667,7 @@ body.fs-page {
 }
 
 .fs-shell.guide-open {
-  grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
 }
 
 .fs-guide {
@@ -674,15 +677,13 @@ body.fs-page {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  max-height: calc(100vh - 56px);
+  max-height: calc(100vh - 52px);
   position: sticky;
-  top: 56px;
+  top: 52px;
   overflow: hidden;
 }
 
-.fs-guide[hidden] {
-  display: none;
-}
+.fs-guide[hidden] { display: none; }
 
 .fs-guide-head {
   display: flex;
@@ -692,13 +693,12 @@ body.fs-page {
   border-bottom: 1px solid var(--border);
   font-size: 13px;
   font-weight: 700;
-  color: var(--ink);
 }
 
 .fs-guide-tabs {
   display: flex;
   gap: 6px;
-  padding: 10px 14px;
+  padding: 8px 14px;
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
@@ -712,24 +712,15 @@ body.fs-page {
   color: var(--ink-2);
 }
 
-.fs-guide-body h4 {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--primary);
-  margin: 0 0 8px;
-}
-
 .fs-viewport {
   flex: 1;
   min-width: 0;
   min-height: 0;
   width: 100%;
-  padding: 14px 18px 20px;
+  padding: 12px 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 /* ---------- Analog & Circuit Trainer Instrument Bar ---------- */
@@ -738,14 +729,14 @@ body.fs-page {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 14px;
+  padding: 8px 14px;
   border-radius: var(--r-sm) var(--r-sm) 0 0;
   background: linear-gradient(90deg, #0B1F3A, #1D4ED8);
   color: #FFFFFF;
 }
 
 .circuit-bench-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -793,7 +784,7 @@ body.fs-page {
 }
 
 .bk-reading-card .sim-card-head {
-  padding: 10px 14px;
+  padding: 9px 14px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -809,11 +800,24 @@ body.fs-page {
   background: linear-gradient(90deg, #1E1B4B, #312E81);
 }
 
+.bk-step-live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
 .bk-inst-dock {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 8px;
-  margin: 10px 12px 0;
+  margin: 8px 12px 0;
 }
 
 .bk-inst-pill {
@@ -821,16 +825,15 @@ body.fs-page {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 11px;
+  padding: 7px 10px;
   border-radius: 6px;
   border: 1.5px dashed var(--border-strong);
   background: var(--surface);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .bk-inst-pill:hover {
@@ -854,7 +857,7 @@ body.fs-page {
 
 .bk-inst-state {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 99px;
@@ -869,39 +872,32 @@ body.fs-page {
 }
 
 /* Responsive Tablet & Mobile Workbench */
-@media (max-width: 1040px) {
-  .ws-layout {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 14px 16px 36px;
-  }
-  .ws-sidebar {
-    position: static;
-  }
-  .sim-shell {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (max-width: 1120px) {
+  .ws-layout.guide-open,
   .fs-shell.guide-open {
     grid-template-columns: minmax(0, 1fr);
   }
+  .wb-guide-drawer,
   .fs-guide {
     position: static;
     max-height: 44vh;
     border-right: none;
-    border-bottom: 1px solid var(--border);
+  }
+  .sim-shell,
+  .sim-dual-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 720px) {
-  .ws-flow-bar {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .ws-flow-step {
-    flex-shrink: 0;
+  .ws-layout {
+    padding: 10px 14px 28px;
   }
   .ws-main {
-    padding: 14px;
+    padding: 12px;
+  }
+  .sim-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .fs-title, .fs-meta {
     max-width: 220px;

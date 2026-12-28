@@ -1,5 +1,5 @@
 /**
- * Simulation 16: Cryptography (RSA / Shift Cipher) & Computer Organization (IEEE-754 Bit Bench)
+ * Simulation 16: Cryptography (RSA Key-Pair) & Computer Organization (IEEE-754 Bit Bench)
  */
 (function (global) {
   'use strict';
@@ -67,82 +67,21 @@
               ${[-13.625, 0.15625, 3.14159, 42.0].map((v) => `<button type="button" class="btn btn-secondary btn-sm f-pre" data-v="${v}">${v}</button>`).join('')}
             </div>
           </div>
-          <button id="crLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Run</button>
         </div>
 
         <div class="sim-stage">
+          <div id="crGuideHost"></div>
           <div class="sim-telemetry">
             <div class="tel-cell"><div id="crT1L" class="tel-label">Modulus n = p*q</div><div id="crT1" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="crT2L" class="tel-label">Totient phi(n)</div><div id="crT2" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="crT3L" class="tel-label">Public (e) / Priv (d)</div><div id="crT3" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="crT4L" class="tel-label">Cipher C / Recovered</div><div id="crT4" class="tel-val">0</div></div>
           </div>
-          <div id="crTrainerHost"></div>
           <div id="crVisualCard" class="sim-card"></div>
+          <div id="crTableHost"></div>
         </div>
       </div>
     `;
-
-    const trainerHost = container.querySelector('#crTrainerHost');
-    let trainer = null;
-
-    function buildCrTrainer() {
-      const svg = ZCOER.bench.svg;
-      const isRsa = mode === 'rsa';
-      trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
-        title: isRsa ? 'RSA Key-Pair Modular Exponentiator & Round-Trip Inspector' : 'IEEE-754 32-Bit Floating-Point Encoder & Hex Bit Register',
-        tone: 'software',
-        viewBox: '0 0 820 198',
-        maxHeight: 205,
-        instructions: isRsa ? [
-          'Click "1. Lock Prime Pair (p, q)" & Plaintext M.',
-          'Click "2. Generate Public/Private Keys (e, d, n)".',
-          'Click "3. Arm Round-Trip Cipher Verifier", then Verify Instruments -> Start -> Take Reading.'
-        ] : [
-          'Click "1. Lock Decimal Float Input".',
-          'Click "2. Arm 32-Bit Bit-Field Packer (Sign/Exp/Mant)".',
-          'Click "3. Arm Hex Register Inspector", then Verify Instruments -> Start -> Take Reading.'
-        ],
-        instruments: isRsa ? [
-          { id: 'input', label: 'Lock Primes (p, q) & Plain M', hint: `p=${primeP}, q=${primeQ}, M=${msgM}` },
-          { id: 'engine', label: 'Compute Key-Pair (e, d, n)', hint: `n = ${primeP * primeQ}` },
-          { id: 'verify', label: 'Arm Decryption Verifier', hint: 'Check M == C^d mod n' }
-        ] : [
-          { id: 'input', label: 'Lock Decimal Float Input', hint: `x = ${floatNum}` },
-          { id: 'engine', label: 'Pack Sign | Exp | Mantissa', hint: 'IEEE-754 Single (32-bit)' },
-          { id: 'verify', label: 'Arm 32-Bit Hex Inspector', hint: 'Read IEEE hex word' }
-        ],
-        renderArt: (st) => {
-          const live = st.running;
-          const rsa = computeRsa();
-          const info = floatToIeee32(Number.isNaN(floatNum) ? 0 : floatNum);
-          const aI = st.armed.has('input'), aE = st.armed.has('engine'), aV = st.armed.has('verify');
-          return `
-            <g data-bk-inst-toggle="input">
-              ${svg.profilerUnit(46, 56, 212, isRsa ? 'PLAINTEXT & PRIMES' : 'DECIMAL FLOAT IN', isRsa ? `M = ${rsa.m}` : `${floatNum}`, isRsa ? `p=${primeP}, q=${primeQ}` : 'IEEE-754 Base-10', aI, live)}
-            </g>
-            <g data-bk-inst-toggle="engine">
-              ${svg.profilerUnit(288, 56, 238, isRsa ? 'RSA KEY ENGINE' : '32-BIT BIT PACKER', isRsa ? `n=${rsa.n}, e=${rsa.e}` : `Exp=${parseInt(info.exp, 2)}`, isRsa ? `Private d = ${rsa.d}` : `Sign=${info.sign}`, aE, live)}
-            </g>
-            <g data-bk-inst-toggle="verify">
-              ${svg.profilerUnit(556, 56, 218, isRsa ? 'CIPHER VERIFIER' : '32-BIT HEX WORD', live ? (isRsa ? `C = ${rsa.c}` : info.hex) : (aV ? 'READY TO RUN' : 'CLICK TO ARM'), isRsa ? `Recovered M = ${rsa.rec}` : 'IEEE-754 Register', aV, live)}
-            </g>
-          `;
-        },
-        tableTitle: isRsa ? 'RSA Encryption & Decryption Observation Table' : 'IEEE-754 Single-Precision Bit Observation Table',
-        columns: isRsa ? ['p / q', 'Mod n', 'Keys (e,d)', 'Plain M', 'Cipher C', 'Recovered'] : ['Float Value', 'Sign', 'Exp (bias 127)', '32-Bit Hex'],
-        readMeasurement: () => {
-          if (isRsa) {
-            const r = computeRsa();
-            return { cells: [`${primeP}/${primeQ}`, r.n, `${r.e},${r.d}`, r.m, r.c, r.rec], log: { Mode: 'RSA', p_q: `${primeP}/${primeQ}`, n: r.n, e_d: `${r.e}/${r.d}`, Plain: r.m, Cipher: r.c } };
-          }
-          const info = floatToIeee32(floatNum);
-          return { cells: [floatNum, info.sign, parseInt(info.exp, 2) - 127, info.hex], log: { Mode: 'IEEE-754', Value: floatNum, Hex: info.hex, Exp: parseInt(info.exp, 2) - 127 } };
-        },
-        onLog,
-        onStateChange: () => render()
-      });
-    }
 
     function computeRsa() {
       const n = primeP * primeQ;
@@ -155,6 +94,38 @@
       const rec = modPow(c, d, n);
       return { n, phi, e, d, m: safeM, c, rec };
     }
+
+    function updateGuide() {
+      if (!ZCOER.bench || !ZCOER.bench.attachGuideBar) return;
+      ZCOER.bench.attachGuideBar(container.querySelector('#crGuideHost'), {
+        title: mode === 'rsa' ? 'RSA Cryptosystem Guide' : 'IEEE-754 Bit Encoding Guide',
+        steps: mode === 'rsa' ? [
+          'Pick two distinct primes p and q to compute modulus n and Euler totient phi(n).',
+          'Adjust plaintext message M (< n) and inspect real-time modular encryption C = M^e mod n and decryption M = C^d mod n.',
+          'Click Take Reading below to record key-pairs and verified ciphertexts.'
+        ] : [
+          'Type any decimal floating-point number or pick a preset value.',
+          'Inspect Sign bit (1b), Biased Exponent (8b, bias 127), and Mantissa (23b) + 32-bit hex word.',
+          'Click Take Reading below to record decoded bit patterns.'
+        ]
+      });
+    }
+
+    const tableCtrl = ZCOER.bench.attachReadingTable(container.querySelector('#crTableHost'), {
+      title: 'Cryptography & Architecture Observation Table',
+      columns: ['Mode', 'Inputs', 'Primary Output', 'Verified Detail'],
+      canTake: () => true,
+      onTake: () => {
+        if (mode === 'rsa') {
+          const r = computeRsa();
+          tableCtrl.addRow(['RSA', `p=${primeP}, q=${primeQ}, M=${r.m}`, `C=${r.c} -> M=${r.rec}`, `n=${r.n}, e=${r.e}, d=${r.d}`], { Mode: 'RSA', n: r.n, e_d: `${r.e}/${r.d}`, Plain: r.m, Cipher: r.c });
+        } else {
+          const info = floatToIeee32(Number.isNaN(floatNum) ? 0 : floatNum);
+          tableCtrl.addRow(['IEEE-754', `x=${floatNum}`, info.hex, `S=${info.sign}, E-127=${parseInt(info.exp, 2) - 127}`], { Mode: 'IEEE-754', Value: floatNum, Hex: info.hex, Exp: parseInt(info.exp, 2) - 127 });
+        }
+      },
+      onLog
+    });
 
     function render() {
       const isRsa = mode === 'rsa';
@@ -194,20 +165,16 @@
           <div class="formula-box" style="margin-bottom:0;">Formula: (-1)^${info.sign} &times; 2^(${expVal} - 127) &times; (1 + mantissa) = ${floatNum}</div>
         `;
       }
-      if (trainer) trainer.updateArt();
     }
 
-    container.querySelector('#crMode').addEventListener('change', (e) => { mode = e.target.value; buildCrTrainer(); render(); });
+    container.querySelector('#crMode').addEventListener('change', (e) => { mode = e.target.value; updateGuide(); render(); });
     container.querySelector('#crP').addEventListener('change', (e) => { primeP = Number(e.target.value); render(); });
     container.querySelector('#crQ').addEventListener('change', (e) => { primeQ = Number(e.target.value); render(); });
     container.querySelector('#crM').addEventListener('input', (e) => { msgM = Number(e.target.value); container.querySelector('#crMVal').textContent = msgM; render(); });
     container.querySelector('#crFloat').addEventListener('input', (e) => { floatNum = parseFloat(e.target.value) || 0; render(); });
     container.querySelectorAll('.f-pre').forEach((b) => b.addEventListener('click', () => { floatNum = parseFloat(b.getAttribute('data-v')); container.querySelector('#crFloat').value = floatNum; render(); }));
-    container.querySelector('#crLogBtn').addEventListener('click', () => {
-      if (!trainer.takeReading()) trainer.renderAll();
-    });
 
-    buildCrTrainer();
+    updateGuide();
     render();
   };
 })(window);

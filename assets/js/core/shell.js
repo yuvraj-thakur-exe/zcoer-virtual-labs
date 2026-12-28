@@ -6,6 +6,7 @@
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
+  const ROOT = (global.location && global.location.protocol !== 'file:') ? '/' : '';
 
   const DEFAULT_BRANCHES = [
     { id: 'comp', short: 'COMP', name: 'Computer Engineering', icon: 'code' },
@@ -120,7 +121,7 @@
       }
 
       list.innerHTML = items.map((it) => `
-        <a href="${escapeHtml(safeUrl(it.href) || 'labs.html')}" class="cmd-item" role="option">
+        <a href="${escapeHtml(safeUrl(it.href) || `${ROOT}labs.html`)}" class="cmd-item" role="option">
           <div style="min-width:0;">
             <div style="font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.name)}</div>
             <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.groupName)} &middot; ${escapeHtml(it.category)}</div>
@@ -140,7 +141,7 @@
         if (firstLink) {
           global.location.href = firstLink.getAttribute('href');
         } else {
-          global.location.href = `labs.html?q=${encodeURIComponent(input.value.trim())}`;
+          global.location.href = `${ROOT}labs.html?q=${encodeURIComponent(input.value.trim())}`;
         }
       }
     });
@@ -178,8 +179,8 @@
       <div class="container header-inner">
         <a href="${homeHref}" class="brand-link" aria-label="ZCOER Virtual Labs Home">
           <span class="brand-crest-wrap">
-            <img src="assets/images/zes-logo.png" alt="Zeal Education Society Pune Crest" class="brand-crest-img" />
-            <img src="assets/images/vlabs-logo.png" alt="Virtual Labs MoE Logo" class="brand-crest-img" />
+            <img src="${ROOT}assets/images/zes-logo.png" alt="Zeal Education Society Pune Crest" class="brand-crest-img" />
+            <img src="${ROOT}assets/images/vlabs-logo.png" alt="Virtual Labs MoE Logo" class="brand-crest-img" />
           </span>
           <span class="brand-text">
             <span class="brand-title">ZCOER <span class="brand-title-extra">Virtual </span>Labs</span>
@@ -197,11 +198,14 @@
             <div class="nav-mega" role="menu" aria-label="ZCOER Engineering Departments">
               <div class="nav-mega-head">
                 <span>12 ZCOER Engineering Branches</span>
-                <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All <span data-stat="totalLabs">${totalCount.toLocaleString()}</span> Labs &rarr;</a>
+                <div style="display:flex; gap:12px; align-items:center;">
+                  ${!isFile ? `<a href="/virtual-labs/" style="color:var(--ink); font-weight:700;">Virtual Labs Hub</a>` : ''}
+                  <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All <span data-stat="totalLabs">${totalCount.toLocaleString()}</span> Labs &rarr;</a>
+                </div>
               </div>
               <div class="nav-mega-grid">
                 ${depts.map((d) => `
-                  <a href="labs.html?dept=${encodeURIComponent(d.id)}" class="nav-mega-item" role="menuitem">
+                  <a href="${ROOT}labs.html?dept=${encodeURIComponent(d.id)}" class="nav-mega-item" role="menuitem">
                     <span class="nav-mega-icon">${ZCOER.icon(d.icon, 15)}</span>
                     <div style="min-width:0;">
                       <div style="font-size:13px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.name)}</div>
@@ -300,7 +304,7 @@
           <div style="border-top:1px solid var(--border); padding-top:12px;">
             <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">12 Engineering Branches</div>
             <div style="display:flex; flex-direction:column; gap:2px;">
-              ${depts.map((d) => `<a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=${encodeURIComponent(d.id)}">${ZCOER.icon(d.icon, 14)}<span>${escapeHtml(d.name)}</span></a>`).join('')}
+              ${depts.map((d) => `<a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="${ROOT}labs.html?dept=${encodeURIComponent(d.id)}">${ZCOER.icon(d.icon, 14)}<span>${escapeHtml(d.name)}</span></a>`).join('')}
             </div>
           </div>
         </aside>
@@ -352,9 +356,9 @@
           <div>
             <div class="brand-link" style="margin-bottom: 12px;">
               <span class="brand-crest-wrap">
-                <img src="assets/images/zes-logo.png" alt="Zeal Education Society Pune Crest" class="brand-crest-img" />
-                <img src="assets/images/iitb/iitb-logo.png" alt="IIT Bombay Virtual Labs Logo" class="brand-crest-img" />
-                <img src="assets/images/iitb/vlabs-logo2.png" alt="MoE Virtual Labs Wordmark" class="brand-crest-img" />
+                <img src="${ROOT}assets/images/zes-logo.png" alt="Zeal Education Society Pune Crest" class="brand-crest-img" />
+                <img src="${ROOT}assets/images/iitb/iitb-logo.png" alt="IIT Bombay Virtual Labs Logo" class="brand-crest-img" />
+                <img src="${ROOT}assets/images/iitb/vlabs-logo2.png" alt="MoE Virtual Labs Wordmark" class="brand-crest-img" />
               </span>
               <span class="brand-text">
                 <span class="brand-title">ZCOER Virtual Labs</span>
@@ -369,31 +373,31 @@
           <div>
             <h4 class="footer-head">Portal Navigation</h4>
             <ul class="footer-links">
-              <li><a href="index.html">Portal Home</a></li>
-              <li><a href="labs.html">All <span data-stat="totalLabs">${ps.totalLabs.toLocaleString()}</span> Virtual Labs</a></li>
-              <li><a href="labs.html?source=native">Interactive Engines (<span data-stat="interactiveCount">${ps.interactiveCount}</span>)</a></li>
-              <li><a href="labs.html?source=local-repo">Institute Simulators (<span data-stat="instituteCount">${ps.instituteCount}</span>)</a></li>
-              <li><a href="compiler.html">Web Code IDE (<span data-stat="compilerEnvs">${ps.compilerEnvs || 57}</span> Environments)</a></li>
-              <li><a href="zeal.html?tab=formulas">Engineering Equations &amp; Reference</a></li>
-              <li><a href="lab.html">Lab Workbench</a></li>
+              <li><a href="${ROOT}index.html">Portal Home</a></li>
+              <li><a href="${ROOT}labs.html">All <span data-stat="totalLabs">${ps.totalLabs.toLocaleString()}</span> Virtual Labs</a></li>
+              <li><a href="${ROOT}labs.html?source=native">Interactive Engines (<span data-stat="interactiveCount">${ps.interactiveCount}</span>)</a></li>
+              <li><a href="${ROOT}labs.html?source=local-repo">Institute Simulators (<span data-stat="instituteCount">${ps.instituteCount}</span>)</a></li>
+              <li><a href="${ROOT}compiler.html">Web Code IDE (<span data-stat="compilerEnvs">${ps.compilerEnvs || 57}</span> Environments)</a></li>
+              <li><a href="${ROOT}zeal.html?tab=formulas">Engineering Equations &amp; Reference</a></li>
+              <li><a href="${ROOT}lab.html">Lab Workbench</a></li>
             </ul>
           </div>
           <div>
             <h4 class="footer-head">Departments</h4>
             <ul class="footer-links">
-              <li><a href="labs.html?dept=comp">Computer Engineering</a></li>
-              <li><a href="labs.html?dept=aids">AI &amp; Data Science / AI &amp; ML</a></li>
-              <li><a href="labs.html?dept=entc">E&amp;TC Engineering</a></li>
-              <li><a href="labs.html?dept=mech">Mechanical &amp; Robotics</a></li>
-              <li><a href="labs.html?dept=elec">Electrical Engineering</a></li>
-              <li><a href="labs.html?dept=civil">Civil &amp; Engineering Sciences</a></li>
+              <li><a href="${ROOT}labs.html?dept=comp">Computer Engineering</a></li>
+              <li><a href="${ROOT}labs.html?dept=aids">AI &amp; Data Science / AI &amp; ML</a></li>
+              <li><a href="${ROOT}labs.html?dept=entc">E&amp;TC Engineering</a></li>
+              <li><a href="${ROOT}labs.html?dept=mech">Mechanical &amp; Robotics</a></li>
+              <li><a href="${ROOT}labs.html?dept=elec">Electrical Engineering</a></li>
+              <li><a href="${ROOT}labs.html?dept=civil">Civil &amp; Engineering Sciences</a></li>
             </ul>
           </div>
           <div>
             <h4 class="footer-head">Consortium &amp; Open Source</h4>
             <ul class="footer-links">
-              <li><a href="labs.html?dept=fe">Engineering Sciences (FE)</a></li>
-              <li><a href="labs.html?disc=math">Mathematics Labs</a></li>
+              <li><a href="${ROOT}labs.html?dept=fe">Engineering Sciences (FE)</a></li>
+              <li><a href="${ROOT}labs.html?disc=math">Mathematics Labs</a></li>
               <li><a href="https://github.com/virtual-labs" target="_blank" rel="noopener">MoE Virtual Labs GitHub</a></li>
               <li><a href="https://iitb.vlabs.co.in/" target="_blank" rel="noopener">IIT Bombay Virtual Labs</a></li>
               <li><a href="https://zcoer.in/" target="_blank" rel="noopener">ZCOER Official Website</a></li>

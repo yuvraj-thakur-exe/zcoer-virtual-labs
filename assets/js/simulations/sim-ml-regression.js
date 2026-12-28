@@ -1,5 +1,6 @@
 /**
  * Simulation 6: Linear Regression & Batch Gradient Descent (HiDPI + R^2 Goodness-of-Fit)
+ * Direct interactive workspace with live scatter plot clicks, gradient stepping, and Observation Table.
  */
 (function (global) {
   'use strict';
@@ -35,89 +36,68 @@
             </select>
           </div>
           <div class="sim-group"><label class="sim-label-row" for="mlLr"><span>Learning Rate (&alpha;)</span><span id="mlLrVal" class="sim-pill">${lr.toFixed(2)}</span></label><input id="mlLr" type="range" min="0.01" max="1.20" step="0.01" value="${lr}" /></div>
-          <p style="font-size:12px; color:var(--muted); line-height:1.5;">Click inside the Scatter Plot to add custom training samples.</p>
+          <p style="font-size:12px; color:var(--muted); line-height:1.45;">Click inside the 2D Hypothesis plot to place custom data points.</p>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <button id="mlTrainBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('play', 14)} Train</button>
             <button id="mlStepBtn" type="button" class="btn btn-secondary btn-sm">+10 Epochs</button>
             <button id="mlResetBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 14)} Reset</button>
             <button id="mlClearPts" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('trash', 14)} Clear</button>
           </div>
-          <button id="mlLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Training Run</button>
         </div>
 
         <div class="sim-stage">
+          <div id="mlGuideHost"></div>
           <div class="sim-telemetry">
             <div class="tel-cell"><div class="tel-label">Epoch</div><div id="telEpoch" class="tel-val">0</div></div>
             <div class="tel-cell"><div class="tel-label">MSE Loss</div><div id="telMse" class="tel-val">0.0000</div></div>
             <div class="tel-cell"><div class="tel-label">R^2 Score</div><div id="telR2" class="tel-val">0.000</div></div>
             <div class="tel-cell"><div class="tel-label">Hypothesis</div><div id="telEq" class="tel-val">0.00x + 0.50</div></div>
           </div>
-          <div id="mlTrainerHost"></div>
 
-          <div class="grid-2" style="gap:14px;">
+          <div class="sim-dual-grid">
             <div class="sim-card">
-              <div class="sim-card-head"><strong style="font-size:14px;">2D Hypothesis Space</strong><span id="mlPtsCount" class="badge">18 pts</span></div>
-              <canvas id="mlScatter" class="sim-canvas" style="height:280px; cursor:crosshair;"></canvas>
+              <div class="sim-card-head"><strong style="font-size:13.5px;">2D Hypothesis Space</strong><span id="mlPtsCount" class="badge">18 pts</span></div>
+              <canvas id="mlScatter" class="sim-canvas" style="height:290px; cursor:crosshair;"></canvas>
             </div>
             <div class="sim-card">
-              <div class="sim-card-head"><strong style="font-size:14px;">MSE Loss History</strong><span class="badge badge-primary">J(w, b)</span></div>
-              <canvas id="mlLossCanvas" class="sim-canvas" style="height:280px;"></canvas>
+              <div class="sim-card-head"><strong style="font-size:13.5px;">MSE Loss History</strong><span class="badge badge-primary">J(w, b)</span></div>
+              <canvas id="mlLossCanvas" class="sim-canvas" style="height:290px;"></canvas>
             </div>
           </div>
+
+          <div id="mlTableHost"></div>
         </div>
       </div>
     `;
 
     const scatter = container.querySelector('#mlScatter');
     const lossCanvas = container.querySelector('#mlLossCanvas');
-    const trainerHost = container.querySelector('#mlTrainerHost');
-    const svg = ZCOER.bench.svg;
-
-    let trainer = null;
-    trainer = ZCOER.bench.createInstrumentSetup(trainerHost, {
-      title: 'ML Dataset Validator, Gradient Optimizer & MSE Loss Monitor',
-      tone: 'software',
-      viewBox: '0 0 820 198',
-      maxHeight: 205,
-      instructions: [
-        'Click "1. Validate Training Dataset (X, y)" to lock current scatter points.',
-        'Click "2. Initialize Hypothesis Weights (w, b)" and learning rate alpha.',
-        'Click "3. Arm MSE Loss & R^2 Monitor", then Verify Instruments -> Start -> Train & Take Reading.'
-      ],
-      instruments: [
-        { id: 'dataset', label: 'Validate Training Samples', hint: `${points.length} (X, y) samples` },
-        { id: 'weights', label: 'Initialize Weights (w, b)', hint: `alpha = ${lr.toFixed(2)}` },
-        { id: 'lossmeter', label: 'Arm MSE & R^2 Loss Meter', hint: 'Monitor epoch convergence' }
-      ],
-      renderArt: (st) => {
-        const m = metrics();
-        const live = st.running;
-        const aD = st.armed.has('dataset'), aW = st.armed.has('weights'), aM = st.armed.has('lossmeter');
-        return `
-          <g data-bk-inst-toggle="dataset">
-            ${svg.profilerUnit(46, 56, 215, 'DATASET (X, Y)', `${points.length} pts`, `lr = ${lr.toFixed(2)}`, aD, live)}
-          </g>
-          <g data-bk-inst-toggle="weights">
-            ${svg.profilerUnit(292, 56, 232, 'GRADIENT DESCENT', `Epoch ${epoch}`, `y = ${w.toFixed(2)}x + ${b.toFixed(2)}`, aW, live)}
-          </g>
-          <g data-bk-inst-toggle="lossmeter">
-            ${svg.profilerUnit(554, 56, 218, 'LOSS & FIT EVALUATOR', live ? `R² = ${m.r2.toFixed(3)}` : (aM ? 'METER ARMED' : 'CLICK TO ARM'), `MSE = ${m.mse.toFixed(4)}`, aM, live)}
-          </g>
-        `;
-      },
-      tableTitle: 'Gradient Descent Convergence Observation Table',
-      columns: ['Points', 'Alpha', 'Epochs', 'Slope w', 'Intercept b', 'R^2', 'MSE'],
-      readMeasurement: () => {
-        const m = metrics();
-        return {
-          cells: [points.length, lr.toFixed(2), epoch, w.toFixed(3), b.toFixed(3), m.r2.toFixed(3), m.mse.toFixed(4)],
-          log: { Points: points.length, Alpha: lr.toFixed(2), Epochs: epoch, Slope_w: w.toFixed(3), Intercept_b: b.toFixed(3), R2: m.r2.toFixed(3), MSE: m.mse.toFixed(4) }
-        };
-      },
-      onLog,
-      onStateChange: () => render()
-    });
     const trainBtn = container.querySelector('#mlTrainBtn');
+
+    if (ZCOER.bench && ZCOER.bench.attachGuideBar) {
+      ZCOER.bench.attachGuideBar(container.querySelector('#mlGuideHost'), {
+        title: 'Gradient Descent Instructions',
+        steps: [
+          'Select a dataset preset (or click directly on the 2D scatter canvas to add points).',
+          'Adjust learning rate alpha (0.01 to 1.20) and click Train or +10 Epochs.',
+          'Observe MSE loss convergence and click Take Reading below to record R^2 and learned weights.'
+        ]
+      });
+    }
+
+    const tableCtrl = ZCOER.bench.attachReadingTable(container.querySelector('#mlTableHost'), {
+      title: 'Gradient Descent Convergence Observation Table',
+      columns: ['Points', 'Alpha', 'Epochs', 'Slope w', 'Intercept b', 'R^2', 'MSE'],
+      canTake: () => true,
+      onTake: () => {
+        const m = metrics();
+        tableCtrl.addRow(
+          [points.length, lr.toFixed(2), epoch, w.toFixed(3), b.toFixed(3), m.r2.toFixed(3), m.mse.toFixed(4)],
+          { Points: points.length, Alpha: lr.toFixed(2), Epochs: epoch, Slope_w: w.toFixed(3), Intercept_b: b.toFixed(3), R2: m.r2.toFixed(3), MSE: m.mse.toFixed(4) }
+        );
+      },
+      onLog
+    });
 
     function metrics() {
       if (!points.length) return { mse: 0, r2: 0 };
@@ -157,7 +137,7 @@
       container.querySelector('#telEq').textContent = Number.isFinite(w) ? `${w.toFixed(2)}x + ${b.toFixed(2)}` : 'Diverged';
       container.querySelector('#mlPtsCount').textContent = `${points.length} pts`;
 
-      const sc = ZCOER.canvas.setup(scatter, 380, 280);
+      const sc = ZCOER.canvas.setup(scatter, 420, 290);
       const pal = ZCOER.canvas.palette(sc.isDark);
       const sCtx = sc.ctx;
       sCtx.fillStyle = pal.bg; sCtx.fillRect(0, 0, sc.W, sc.H);
@@ -179,7 +159,7 @@
         sCtx.beginPath(); sCtx.moveTo(0, (1 - b) * sc.H); sCtx.lineTo(sc.W, (1 - (w + b)) * sc.H); sCtx.stroke();
       }
 
-      const lc = ZCOER.canvas.setup(lossCanvas, 340, 280);
+      const lc = ZCOER.canvas.setup(lossCanvas, 420, 290);
       const lCtx = lc.ctx;
       lCtx.fillStyle = pal.bg; lCtx.fillRect(0, 0, lc.W, lc.H);
       const pad = 34, pw = lc.W - pad - 14, ph = lc.H - pad - 18;
@@ -197,7 +177,6 @@
       }
       lCtx.fillStyle = pal.muted; lCtx.font = '11px Cascadia Mono, monospace';
       lCtx.fillText('Epochs ->', pad + pw / 2 - 28, lc.H - 10);
-      if (trainer) trainer.updateArt();
     }
 
     function stopTrain() { if (timer) { clearInterval(timer); timer = null; } trainBtn.innerHTML = `${ZCOER.icon('play', 14)} Train`; }
@@ -219,9 +198,6 @@
     container.querySelector('#mlStepBtn').addEventListener('click', () => { stopTrain(); stepEpoch(10); });
     container.querySelector('#mlResetBtn').addEventListener('click', resetModel);
     container.querySelector('#mlClearPts').addEventListener('click', () => { points = []; resetModel(); });
-    container.querySelector('#mlLogBtn').addEventListener('click', () => {
-      if (!trainer.takeReading()) trainer.renderAll();
-    });
 
     lossHist = [metrics().mse];
     render();

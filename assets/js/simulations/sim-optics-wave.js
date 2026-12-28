@@ -47,7 +47,6 @@
             <div class="sim-group"><label class="sim-label-row" for="fourN"><span>Harmonics Included (N)</span><span id="fourNVal" class="sim-pill">${harmonicsN}</span></label><input id="fourN" type="range" min="1" max="11" step="1" value="${harmonicsN}" /></div>
             <div class="sim-group"><label class="sim-label-row" for="fourF"><span>Base Cycles</span><span id="fourFVal" class="sim-pill">${freqHz}</span></label><input id="fourF" type="range" min="1" max="4" step="1" value="${freqHz}" /></div>
           </div>
-          <button id="optLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Measurement</button>
         </div>
 
         <div class="sim-stage">
@@ -57,12 +56,13 @@
             <div class="tel-cell"><div id="optT3L" class="tel-label">Order (D/d)</div><div id="optT3" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="optT4L" class="tel-label">Visible Region</div><div id="optT4" class="tel-val">Green</div></div>
           </div>
-          <div id="optTrainerHost"></div>
 
           <div class="sim-card">
             <div class="sim-card-head"><strong id="optTitle" style="font-size:14px;">Interference Fringe Strip &amp; Intensity Profile I(y)</strong><span id="optBadge" class="badge badge-primary">Coherent Laser</span></div>
-            <canvas id="optCanvas" class="sim-canvas" style="height:290px;"></canvas>
+            <canvas id="optCanvas" class="sim-canvas" style="height:280px;"></canvas>
           </div>
+
+          <div id="optTrainerHost"></div>
         </div>
       </div>
     `;
@@ -239,9 +239,6 @@
     container.querySelector('#fourWave').addEventListener('change', (e) => { waveform = e.target.value; render(); });
     container.querySelector('#fourN').addEventListener('input', (e) => { harmonicsN = Number(e.target.value); container.querySelector('#fourNVal').textContent = harmonicsN; render(); });
     container.querySelector('#fourF').addEventListener('input', (e) => { freqHz = Number(e.target.value); container.querySelector('#fourFVal').textContent = freqHz; render(); });
-    container.querySelector('#optLogBtn').addEventListener('click', () => {
-      if (!trainer.takeReading()) trainer.renderAll();
-    });
 
     buildOptTrainer();
     render();

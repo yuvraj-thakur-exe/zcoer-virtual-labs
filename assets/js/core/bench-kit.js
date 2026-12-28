@@ -136,8 +136,9 @@
     hostEl.innerHTML = `
       <div class="sim-card bg-blueprint bk-trainer-card">
         <div class="circuit-bench-header" data-bk-header></div>
+        <div class="bk-step-live-bar" data-bk-stepbar></div>
         <div data-bk-inst-slot></div>
-        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px 6px; margin:10px 12px 0; overflow-x:auto;">
+        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px 6px; margin:8px 12px 0; overflow-x:auto;">
           <svg data-bk-svg viewBox="${spec.viewBox || '0 0 820 220'}" width="100%" style="min-width:580px; max-height:${spec.maxHeight || 228}px; display:block;"></svg>
         </div>
         <div data-bk-footer style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 12px 12px;"></div>
@@ -146,6 +147,7 @@
     `;
 
     const headEl = hostEl.querySelector('[data-bk-header]');
+    const stepBarEl = hostEl.querySelector('[data-bk-stepbar]');
     const instSlot = hostEl.querySelector('[data-bk-inst-slot]');
     const svgEl = hostEl.querySelector('[data-bk-svg]');
     const footEl = hostEl.querySelector('[data-bk-footer]');
@@ -256,6 +258,42 @@
         showInst = !showInst;
         renderAll();
       });
+
+      if (stepBarEl) {
+        const pairs = getPairsSet();
+        const reqs = Array.isArray(spec.autoWires) ? spec.autoWires : [];
+        let nextWireText = '';
+        if (running) {
+          nextWireText = '<strong>Live Power ON:</strong> Adjust parameters on the left and click <strong>Take Reading</strong> to record trials.';
+        } else if (checkedOk) {
+          nextWireText = '<strong>Connections Verified:</strong> Click <strong>Start</strong> (green button below) to power the circuit.';
+        } else if (reqs.length) {
+          const nextIdx = reqs.findIndex(([u, v]) => !pairs.has(edgeKey(u, v)));
+          if (nextIdx >= 0) {
+            const [u, v] = reqs[nextIdx];
+            nextWireText = `<strong>Next Step (${nextIdx + 1}/${reqs.length}):</strong> ${selectedPin ? `Now click terminal <strong>${v}</strong> to complete wire` : `Click terminal <strong>${u}</strong>, then terminal <strong>${v}</strong>`}.`;
+          } else {
+            nextWireText = '<strong>Wiring Complete:</strong> Click <strong>Check Connections</strong> (red button below) to verify.';
+          }
+        } else {
+          nextWireText = `<strong>Guide:</strong> Connect terminals or open <strong>Instructions</strong>.`;
+        }
+        stepBarEl.innerHTML = `<span>${nextWireText}</span>${!checkedOk && reqs.length ? `<button type="button" data-bk-quickwire class="btn btn-secondary btn-sm" style="height:26px; font-size:11.5px;">Auto-Wire</button>` : ''}`;
+        const qw = stepBarEl.querySelector('[data-bk-quickwire]');
+        if (qw) {
+          qw.addEventListener('click', () => {
+            wires = reqs.map(([a, b], i) => ({ a: String(a), b: String(b), color: WIRE_COLORS[i % WIRE_COLORS.length] }));
+            selectedPin = null;
+            const res = typeof spec.validate === 'function'
+              ? spec.validate(getPairsSet(), wires)
+              : validatePairs(getPairsSet(), spec.required || []);
+            checkedOk = res.ok;
+            statusMsg = res.msg;
+            statusKind = res.ok ? 'success' : 'danger';
+            renderAll();
+          });
+        }
+      }
 
       instSlot.innerHTML = showInst ? `
         <div class="card" style="padding:11px 14px; margin:10px 12px 0; border-left:4px solid #dc2626; background:var(--bg-subtle); font-size:12.5px;">
@@ -744,11 +782,39 @@
     }
   };
 
+  function attachGuideBar(hostEl, spec) {
+    if (!hostEl) return;
+    let open = false;
+    const steps = Array.isArray(spec.steps) ? spec.steps : [];
+    function render() {
+      hostEl.innerHTML = `
+        <div class="sim-inst-banner">
+          <span><strong>${spec.title || 'How to Perform'}:</strong> ${steps[0] || 'Adjust parameters below and log observations.'}</span>
+          <button type="button" data-gb-toggle class="btn btn-crimson btn-sm" style="height:28px; font-size:12px;">${open ? 'Hide Instructions' : 'Instructions'}</button>
+        </div>
+        ${open ? `
+          <div class="card" style="padding:11px 14px; margin-top:8px; border-left:4px solid var(--crimson); background:var(--bg-subtle); font-size:12.5px;">
+            <strong style="display:block; margin-bottom:5px;">Step-by-Step Simulation Instructions</strong>
+            <ol style="padding-left:18px; margin:0; line-height:1.6; color:var(--ink-2);">
+              ${steps.map((s) => `<li>${s}</li>`).join('')}
+            </ol>
+          </div>
+        ` : ''}
+      `;
+      hostEl.querySelector('[data-gb-toggle]')?.addEventListener('click', () => {
+        open = !open;
+        render();
+      });
+    }
+    render();
+  }
+
   ZCOER.bench = {
     edgeKey,
     hasPath,
     validatePairs,
     attachReadingTable,
+    attachGuideBar,
     createTrainer,
     createInstrumentSetup,
     svg: svgHelpers

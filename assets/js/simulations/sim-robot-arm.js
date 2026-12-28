@@ -50,10 +50,7 @@
             <button id="fbDriveBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('play', 14)} Drive Crank</button>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button id="robClearTrace" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 14)} Clear Path</button>
-            <button id="robLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log State</button>
-          </div>
+          <button id="robClearTrace" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 14)} Clear End-Effector Trace</button>
         </div>
 
         <div class="sim-stage">
@@ -63,12 +60,13 @@
             <div class="tel-cell"><div id="robT3L" class="tel-label">det(J)</div><div id="telDetJ" class="tel-val">0</div></div>
             <div class="tel-cell"><div id="robT4L" class="tel-label">Status</div><div id="telIK" class="tel-val">FK</div></div>
           </div>
-          <div id="robTrainerHost"></div>
 
           <div class="sim-card">
             <div class="sim-card-head"><strong id="robStageTitle" style="font-size:14px;">2-DOF Workspace &amp; Manipulator</strong><span id="robBadge" class="badge badge-primary">Reachable</span></div>
-            <canvas id="robCanvas" class="sim-canvas" style="height:310px; cursor:crosshair;"></canvas>
+            <canvas id="robCanvas" class="sim-canvas" style="height:290px; cursor:crosshair;"></canvas>
           </div>
+
+          <div id="robTrainerHost"></div>
         </div>
       </div>
     `;
@@ -356,9 +354,6 @@
     });
 
     container.querySelector('#robClearTrace').addEventListener('click', () => { trace = []; fourBarTrace = []; targetCrosshair = null; render(); });
-    container.querySelector('#robLogBtn').addEventListener('click', () => {
-      if (!trainer.takeReading()) trainer.renderAll();
-    });
 
     if (mechMode === 'fourbar') {
       container.querySelector('#armCtrls').style.display = 'none';

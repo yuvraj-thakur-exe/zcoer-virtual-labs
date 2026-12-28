@@ -21,8 +21,6 @@
           <div class="sim-group"><label class="sim-label-row" for="dcIf"><span>Field Current (I_f)</span><span id="dcIfVal" class="sim-pill">${ifAmp.toFixed(2)} A</span></label><input id="dcIf" type="range" min="0.5" max="1.4" step="0.05" value="${ifAmp}" /></div>
           <div class="sim-group"><label class="sim-label-row" for="dcTq"><span>Brake Load Torque (T_L)</span><span id="dcTqVal" class="sim-pill">${loadTorque.toFixed(1)} N.m</span></label><input id="dcTq" type="range" min="2" max="42" step="1" value="${loadTorque}" /></div>
           <div class="sim-group"><label class="sim-label-row" for="dcRa"><span>Armature Resistance (R_a)</span><span id="dcRaVal" class="sim-pill">${raOhm.toFixed(1)} Ohm</span></label><input id="dcRa" type="range" min="0.4" max="3.0" step="0.2" value="${raOhm}" /></div>
-          <p style="font-size:12px; color:var(--muted); line-height:1.45;">Wire the 3-Point Starter, Armature Ammeter (Ia), Field Ammeter (If), and Tachometer, then click Start and apply Brake Torque loads.</p>
-          <button id="dcLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Take Load Reading</button>
         </div>
 
         <div class="sim-stage">
@@ -43,7 +41,7 @@
                 <span class="badge"><span class="dot" style="color:#10b981"></span> Efficiency (%)</span>
               </div>
             </div>
-            <canvas id="dcCanvas" class="sim-canvas" style="height:290px;"></canvas>
+            <canvas id="dcCanvas" class="sim-canvas" style="height:220px;"></canvas>
           </div>
         </div>
       </div>
@@ -186,7 +184,6 @@
     container.querySelector('#dcIf').addEventListener('input', (e) => { ifAmp = Number(e.target.value); container.querySelector('#dcIfVal').textContent = `${ifAmp.toFixed(2)} A`; draw(); });
     container.querySelector('#dcTq').addEventListener('input', (e) => { loadTorque = Number(e.target.value); container.querySelector('#dcTqVal').textContent = `${loadTorque.toFixed(1)} N.m`; draw(); });
     container.querySelector('#dcRa').addEventListener('input', (e) => { raOhm = Number(e.target.value); container.querySelector('#dcRaVal').textContent = `${raOhm.toFixed(1)} Ohm`; draw(); });
-    container.querySelector('#dcLogBtn').addEventListener('click', () => { if (!trainer.takeReading()) trainer.renderAll(); });
 
     draw();
     return ZCOER.canvas.bindLifecycle(draw);

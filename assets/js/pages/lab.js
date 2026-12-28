@@ -1142,21 +1142,8 @@
       `;
     }
 
-    function renderStageStepperHtml(unitId) {
-      const activeIdx = SECTIONS.findIndex((s) => s.id === unitId);
-      return `
-        <nav class="ws-flow-bar" aria-label="Experiment Workflow Order">
-          ${SECTIONS.map((s, idx) => {
-            const cls = idx === activeIdx ? 'active' : (idx < activeIdx ? 'is-past' : '');
-            return `
-              <a href="${esc(buildUnitHref(s.id))}" data-unit-tab="${s.id}" class="ws-flow-step ${cls}" ${idx === activeIdx ? 'aria-current="step"' : ''}>
-                <span class="ws-flow-num">${esc(s.num)}</span>
-                <span style="overflow:hidden; text-overflow:ellipsis;">${esc(s.short)}</span>
-              </a>
-            `;
-          }).join('')}
-        </nav>
-      `;
+    function renderStageStepperHtml() {
+      return '';
     }
 
     function renderUnitPagerHtml(unitId) {
@@ -1465,17 +1452,20 @@
       const procSteps = (exp.procedure || []).length;
       const doneSteps = Object.keys(checks).filter((k) => k.startsWith('step:') && checks[k]).length;
       const isDone = ZCOER.storage.isCompleted(exp.id);
+      const activeIdx = SECTIONS.findIndex((s) => s.id === activeSection);
 
       navList.setAttribute('role', 'navigation');
-      navList.innerHTML = SECTIONS.map((s) => {
+      navList.innerHTML = SECTIONS.map((s, idx) => {
         let badge = '';
-        if (s.id === 'procedure' && obsLen) badge = `<span class="badge badge-primary">${obsLen}</span>`;
-        else if (s.id === 'procedure' && doneSteps > 0) badge = `<span class="badge badge-success">${doneSteps}/${procSteps}</span>`;
-        else if (s.id === 'report' && isDone) badge = `<span class="badge badge-success">Done</span>`;
+        if (s.id === 'procedure' && obsLen) badge = `<span class="badge badge-primary" style="padding:1px 6px; font-size:10.5px;">${obsLen}</span>`;
+        else if (s.id === 'procedure' && doneSteps > 0) badge = `<span class="badge badge-success" style="padding:1px 6px; font-size:10.5px;">${doneSteps}/${procSteps}</span>`;
+        else if (s.id === 'report' && isDone) badge = `<span class="badge badge-success" style="padding:1px 6px; font-size:10.5px;">Done</span>`;
         const isAct = activeSection === s.id;
+        const isPast = idx < activeIdx;
         return `
-          <a href="${esc(buildUnitHref(s.id))}" ${isAct ? 'aria-current="page"' : ''} class="ws-nav-item ${isAct ? 'active' : ''}" data-sec="${s.id}">
-            <span class="ws-nav-left">${ZCOER.icon(s.icon, 16)}<span>${esc(s.label)}</span></span>
+          <a href="${esc(buildUnitHref(s.id))}" ${isAct ? 'aria-current="page"' : ''} class="ws-flow-step ${isAct ? 'active' : (isPast ? 'is-past' : '')}" data-sec="${s.id}">
+            <span class="ws-flow-num">${esc(s.num)}</span>
+            <span>${esc(s.short)}</span>
             ${badge}
           </a>
         `;
@@ -1487,33 +1477,98 @@
         });
       });
 
-      if (sidebarStatsEl) {
-        sidebarStatsEl.innerHTML = `
-          <div class="ws-side-row">
-            <span>Observations Saved</span>
-            <strong class="mono">${obsLen} row${obsLen === 1 ? '' : 's'}</strong>
-          </div>
-          <div class="ws-side-row">
-            <span>Practical Status</span>
-            <span class="badge ${isDone ? 'badge-success' : ''}">${isDone ? 'Completed' : 'In Progress'}</span>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button id="wsSideCsvBtn" type="button" class="btn btn-secondary btn-sm" style="flex:1;" ${obsLen ? '' : 'disabled'}>${ZCOER.icon('download', 13)} CSV</button>
-            <button id="wsSideRepBtn" type="button" class="btn btn-primary btn-sm" style="flex:1;">${ZCOER.icon('fileText', 13)} Report</button>
-          </div>
-          <div style="font-size:12px; color:var(--muted); line-height:1.45;">
-            Stored locally on this device and synced directly into your Lab Report.
-          </div>
+      const headerStatsEl = document.getElementById('wsHeaderStats');
+      if (headerStatsEl) {
+        headerStatsEl.innerHTML = `
+          <span>Logged: <strong class="mono">${obsLen}</strong></span>
+          <button id="wsTopCsvBtn" type="button" class="btn btn-ghost btn-sm" style="height:28px; padding:0 8px;" ${obsLen ? '' : 'disabled'}>${ZCOER.icon('download', 13)} CSV</button>
         `;
-        const sideCsv = sidebarStatsEl.querySelector('#wsSideCsvBtn');
-        const sideRep = sidebarStatsEl.querySelector('#wsSideRepBtn');
-        if (sideCsv) sideCsv.addEventListener('click', () => {
-          ZCOER.report.downloadCsvObservations(exp.id, ZCOER.storage.getObservations(exp.id));
-          showToast('Observations exported to CSV');
+        const csvBtn = headerStatsEl.querySelector('#wsTopCsvBtn');
+        if (csvBtn) {
+          csvBtn.addEventListener('click', () => {
+            ZCOER.report.downloadCsvObservations(exp.id, ZCOER.storage.getObservations(exp.id));
+            showToast('Observations exported to CSV');
+          });
+        }
+      }
+      renderWbGuide(exp);
+    }
+
+    const wbLayout = document.getElementById('wbLayout');
+    const wbGuideDrawer = document.getElementById('wbGuideDrawer');
+    const wbGuideToggleBtn = document.getElementById('wbGuideToggleBtn');
+    const wbGuideCloseBtn = document.getElementById('wbGuideCloseBtn');
+    const wbGuideBody = document.getElementById('wbGuideBody');
+    let activeWbGuideTab = 'steps';
+
+    function renderWbGuide(exp) {
+      if (!wbGuideBody || !exp) return;
+      const checks = ZCOER.storage.getStepChecks(exp.id) || {};
+      if (activeWbGuideTab === 'steps') {
+        const steps = Array.isArray(exp.procedure) ? exp.procedure : [];
+        const objs = deriveObjectives(exp);
+        wbGuideBody.innerHTML = `
+          <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--primary); margin-bottom:8px;">Step-by-Step Instructions</h4>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Follow these steps inside the simulation stage to wire/adjust inputs, record readings, and verify results.</p>
+          <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+            ${steps.map((st, idx) => {
+              const k = `step:${idx}`;
+              const done = Boolean(checks[k]);
+              return `<label class="ws-check-item ${done ? 'is-done' : ''}" style="padding:7px 10px; font-size:12.5px;">
+                <input type="checkbox" data-wbg-chk="${k}" ${done ? 'checked' : ''} />
+                <span><strong>${idx + 1}.</strong> ${esc(st)}</span>
+              </label>`;
+            }).join('')}
+          </div>
+          <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Apparatus Checklist</h4>
+          <ul style="padding-left:18px; font-size:12.5px; margin:0 0 10px;">
+            ${deriveApparatus(exp).map((a) => `<li style="margin-bottom:4px;">${esc(a)}</li>`).join('')}
+          </ul>
+          ${objs.length ? `<h4 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Key Objectives</h4><ul style="padding-left:18px; font-size:12.5px; margin:0;">${objs.map((o) => `<li style="margin-bottom:4px;">${esc(o)}</li>`).join('')}</ul>` : ''}
+        `;
+        wbGuideBody.querySelectorAll('[data-wbg-chk]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            ZCOER.storage.toggleStepCheck(exp.id, cb.getAttribute('data-wbg-chk'));
+            cb.closest('.ws-check-item').classList.toggle('is-done', cb.checked);
+            renderSidebar();
+          });
         });
-        if (sideRep) sideRep.addEventListener('click', () => setTab('report'));
+      } else if (activeWbGuideTab === 'aim') {
+        wbGuideBody.innerHTML = `
+          <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--primary); margin-bottom:8px;">Experiment Aim</h4>
+          <p style="font-size:13px; color:var(--ink); line-height:1.65;">${esc(exp.aim)}</p>
+        `;
+      } else {
+        wbGuideBody.innerHTML = `
+          <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--primary); margin-bottom:8px;">Governing Equations &amp; Theory</h4>
+          <div class="ws-prose" style="font-size:12.5px;">${exp.theory || ''}</div>
+        `;
       }
     }
+
+    function setWbGuideOpen(open) {
+      if (!wbLayout || !wbGuideDrawer || !wbGuideToggleBtn) return;
+      wbGuideDrawer.hidden = !open;
+      wbLayout.classList.toggle('guide-open', open);
+      wbGuideToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      wbGuideToggleBtn.className = open ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      if (open && current && current.exp) renderWbGuide(current.exp);
+      setTimeout(() => global.dispatchEvent(new Event('resize')), 60);
+    }
+
+    if (wbGuideToggleBtn) wbGuideToggleBtn.addEventListener('click', () => setWbGuideOpen(wbGuideDrawer ? wbGuideDrawer.hidden : false));
+    if (wbGuideCloseBtn) wbGuideCloseBtn.addEventListener('click', () => setWbGuideOpen(false));
+    document.querySelectorAll('[data-wbgtab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeWbGuideTab = btn.getAttribute('data-wbgtab') || 'steps';
+        document.querySelectorAll('[data-wbgtab]').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (current && current.exp) renderWbGuide(current.exp);
+      });
+    });
 
     function buildVivaFaqHtml(expObj, escFn) {
       const steps = Array.isArray(expObj.procedure) ? expObj.procedure : [];
@@ -1660,22 +1715,16 @@
             `;
           }
           mainEl.innerHTML = `
-            ${isFullscreen ? '' : renderStageStepperHtml('simulation')}
-            ${isFullscreen ? '' : `<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
-              <div>
-                <span class="badge badge-accent" style="margin-bottom:6px;">Institute Simulator &middot; ${esc(exp.institute)}</span>
-                <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
-              </div>
+            ${isFullscreen ? '' : `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; padding-bottom:8px; border-bottom:1px solid var(--border);">
+              <span class="badge badge-accent">Institute Simulator &middot; ${esc(exp.institute)}</span>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale simulation cleanly to fit screen without horizontal clipping">Fit Screen: ON</button>
-                <button id="reloadRepoIframe" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload Frame</button>
+                <button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale simulation cleanly to fit screen">Fit Screen: ON</button>
+                <button id="reloadRepoIframe" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button>
                 ${compilerBtnHtml}
-                <a id="wsFsPageLink" href="${esc(buildFullscreenHref())}" class="btn btn-primary btn-sm">Fullscreen Page</a>
-                <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Raw Tab ${ZCOER.icon('externalLink', 13)}</a>
-                <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Source ${ZCOER.icon('externalLink', 13)}</a>
+                <a href="${esc(exp.localSimPath)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">New Tab ${ZCOER.icon('externalLink', 13)}</a>
+                <a href="${esc(exp.repoUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub ${ZCOER.icon('externalLink', 13)}</a>
               </div>
-            </div>
-            ${renderGuideDrawerHtml(exp)}`}
+            </div>`}
             <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage"><iframe id="wsRepoFrame" src="${esc(exp.localSimPath)}" class="repo-sim-iframe" title="${esc(exp.title)}" loading="eager"></iframe></div></div>
             ${isFullscreen ? '' : `${renderInlineRecorderHtml(observations, exp.id, 'Log parameters as you perform trials')}${renderUnitPagerHtml('simulation')}`}
           `;
@@ -1754,11 +1803,9 @@
 
           if (useOfficial) {
             mainEl.innerHTML = `
-              ${isFullscreen ? '' : renderStageStepperHtml('simulation')}
               ${refBanner}
               ${modeBar}
               ${subTopicBarHtml}
-              ${isFullscreen ? '' : `<p id="wsSimAimLead" style="font-size:13px; color:var(--muted); margin-bottom:10px;">${esc(exp.aim)}</p>${renderGuideDrawerHtml(exp)}`}
               <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage">
                 <iframe id="wsOfficialFrame" src="${esc(activeOfficialUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
               </div></div>
@@ -1794,24 +1841,21 @@
             if (!isFullscreen) bindInlineRecorder(exp);
           } else {
             mainEl.innerHTML = `
-              ${isFullscreen ? '' : renderStageStepperHtml('simulation')}
               ${refBanner}
               ${modeBar}
               ${!canShowOfficial && !isFullscreen ? `
-              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
-                <div>
-                  <span class="badge badge-accent" style="margin-bottom:6px;">HiDPI Interactive Bench (Offline Ready)</span>
-                  <p style="font-size:13px; color:var(--muted); max-width:740px;">${esc(exp.aim)}</p>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; padding-bottom:8px; border-bottom:1px solid var(--border);">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="badge badge-success"><span class="dot"></span> Interactive Engine Ready</span>
+                  <span style="font-size:12.5px; color:var(--muted);">${esc(exp.labName)}</span>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                   ${compilerBtnHtml}
-                  <a id="wsFsPageLink" href="${esc(buildFullscreenHref())}" class="btn btn-primary btn-sm">Fullscreen Page</a>
-                  <button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>
+                  <button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset</button>
                   <button id="viewObsBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('listChecks', 14)}<span>Observations (${observations.length})</span></button>
                 </div>
               </div>
               ` : ''}
-              ${isFullscreen ? '' : renderGuideDrawerHtml(exp)}
               <div id="simMount"></div>
               ${isFullscreen ? '' : renderUnitPagerHtml('simulation')}
             `;
@@ -2319,8 +2363,11 @@
     const wbFsToggleBtn = document.getElementById('wsFsToggleBtn');
     if (wbFsToggleBtn) {
       wbFsToggleBtn.addEventListener('click', () => {
+        if (activeSection !== 'simulation') {
+          setTab('simulation');
+        }
         const on = document.body.classList.toggle('is-wb-fullscreen');
-        wbFsToggleBtn.className = on ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+        wbFsToggleBtn.className = on ? 'btn btn-danger btn-sm' : 'btn btn-primary btn-sm';
         wbFsToggleBtn.textContent = on ? 'Exit Fullscreen' : 'Fullscreen';
         global.dispatchEvent(new Event('resize'));
       });

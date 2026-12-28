@@ -36,7 +36,6 @@
           <div class="sim-group"><label class="sim-label-row" for="beamP"><span>Point Load (P)</span><span id="beamPVal" class="sim-pill">${loadN} N</span></label><input id="beamP" type="range" min="200" max="10000" step="100" value="${loadN}" /></div>
           <div class="sim-group"><label class="sim-label-row" for="beamB"><span>Width (b)</span><span id="beamBVal" class="sim-pill">${bMm} mm</span></label><input id="beamB" type="range" min="20" max="150" step="5" value="${bMm}" /></div>
           <div class="sim-group"><label class="sim-label-row" for="beamD"><span>Depth (d)</span><span id="beamDVal" class="sim-pill">${dMm} mm</span></label><input id="beamD" type="range" min="20" max="200" step="5" value="${dMm}" /></div>
-          <button id="beamLogBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Log Structural Trial</button>
         </div>
 
         <div class="sim-stage">
@@ -46,12 +45,13 @@
             <div class="tel-cell"><div class="tel-label">Bending Stress</div><div id="telStress" class="tel-val">0 MPa</div></div>
             <div class="tel-cell"><div class="tel-label">Factor of Safety</div><div id="telFos" class="tel-val">0.00x</div></div>
           </div>
-          <div id="beamTrainerHost"></div>
 
           <div class="sim-card">
             <div class="sim-card-head"><strong style="font-size:14px;">Elastic Curve, Cross-Section, SFD &amp; BMD</strong><div style="display:flex; gap:6px; align-items:center;"><span id="telIxx" class="badge badge-primary">I = 0 cm^4</span><span id="beamSafeBadge" class="badge badge-success">SAFE</span></div></div>
-            <canvas id="beamCanvas" class="sim-canvas" style="height:310px;"></canvas>
+            <canvas id="beamCanvas" class="sim-canvas" style="height:280px;"></canvas>
           </div>
+
+          <div id="beamTrainerHost"></div>
         </div>
       </div>
     `;
@@ -276,9 +276,6 @@
     container.querySelector('#beamP').addEventListener('input', (e) => { loadN = Number(e.target.value); container.querySelector('#beamPVal').textContent = `${loadN} N`; draw(); if (trainer) trainer.updateArt(); });
     container.querySelector('#beamB').addEventListener('input', (e) => { bMm = Number(e.target.value); container.querySelector('#beamBVal').textContent = `${bMm} mm`; draw(); if (trainer) trainer.updateArt(); });
     container.querySelector('#beamD').addEventListener('input', (e) => { dMm = Number(e.target.value); container.querySelector('#beamDVal').textContent = `${dMm} mm`; draw(); if (trainer) trainer.updateArt(); });
-    container.querySelector('#beamLogBtn').addEventListener('click', () => {
-      if (!trainer.takeReading()) trainer.renderAll();
-    });
 
     draw();
     return ZCOER.canvas.bindLifecycle(draw);

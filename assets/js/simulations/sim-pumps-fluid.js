@@ -29,8 +29,7 @@
           <div class="sim-group"><label class="sim-label-row" for="flD2"><span>Throat Diameter (D2)</span><span id="flD2Val" class="sim-pill">${d2Mm} mm</span></label><input id="flD2" type="range" min="25" max="${d1Mm - 10}" step="5" value="${d2Mm}" /></div>
           <div class="sim-group"><label class="sim-label-row" for="flV1"><span>Inlet Velocity (v1)</span><span id="flV1Val" class="sim-pill">${v1.toFixed(1)} m/s</span></label><input id="flV1" type="range" min="0.2" max="5.0" step="0.1" value="${v1}" /></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="flPlayBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon(running ? 'pause' : 'play', 14)} ${running ? 'Pause Flow' : 'Resume Flow'}</button>
-            <button id="flLogBtn" type="button" class="btn btn-success btn-sm" style="flex:1;">${ZCOER.icon('plus', 14)} Log Fluid Reading</button>
+            <button id="flPlayBtn" type="button" class="btn btn-secondary btn-sm" style="flex:1;">${ZCOER.icon(running ? 'pause' : 'play', 14)} ${running ? 'Pause Flow' : 'Resume Flow'}</button>
           </div>
         </div>
 
@@ -41,15 +40,16 @@
             <div class="tel-cell"><div class="tel-label">Pressure Drop</div><div id="flTelDp" class="tel-val">0 kPa</div></div>
             <div class="tel-cell"><div class="tel-label">Reynolds (Re)</div><div id="flTelRe" class="tel-val">0</div></div>
           </div>
-          <div id="flTrainerHost"></div>
 
           <div class="sim-card">
             <div class="sim-card-head">
               <strong style="font-size:14px;">Venturi Meter &amp; Piezometric Head Columns</strong>
               <span id="flBadge" class="badge badge-primary">Turbulent</span>
             </div>
-            <canvas id="flCanvas" class="sim-canvas" style="height:290px;"></canvas>
+            <canvas id="flCanvas" class="sim-canvas" style="height:280px;"></canvas>
           </div>
+
+          <div id="flTrainerHost"></div>
         </div>
       </div>
     `;
@@ -233,9 +233,6 @@
       playBtn.innerHTML = `${ZCOER.icon(running ? 'pause' : 'play', 14)} ${running ? 'Pause Flow' : 'Resume Flow'}`;
       if (running) drawFrame();
       else if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    });
-    container.querySelector('#flLogBtn').addEventListener('click', () => {
-      if (!trainer.takeReading()) trainer.renderAll();
     });
 
     drawFrame();
