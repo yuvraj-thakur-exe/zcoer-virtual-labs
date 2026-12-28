@@ -393,7 +393,7 @@ function buildSeoPages() {
         </p>
       </div>
       <section style="margin-bottom:32px;">
-        <h2 style="font-size:20px; font-weight:800; margin-bottom:14px;">All 12 Engineering Departments</h2>
+        <h2 style="font-size:20px; font-weight:800; margin-bottom:14px;">All ${branches.length} Engineering Departments</h2>
         <div class="grid-3">${deptCardsHtml}</div>
       </section>
       <section style="margin-bottom:32px;">
@@ -410,7 +410,14 @@ function buildSeoPages() {
     `
   }));
 
-  // 2. 12 Crawlable Department Pages
+  // 2. Crawlable Department Pages (11 active ZCOER branches)
+  const expBranchLists = {};
+  (index.items || []).forEach((row) => {
+    if (row.length === 12) {
+      const expId = String(row[0] || '').replace(/^native:|^inst:/, '');
+      expBranchLists[expId] = Array.isArray(row[6]) ? row[6] : [];
+    }
+  });
   branches.forEach((b) => {
     const info = BRANCH_SEO[b.id] || { slug: slugify(b.name), focus: b.desc };
     const deptUrl = `${SITE_ORIGIN}/virtual-labs/${info.slug}/`;
@@ -418,7 +425,10 @@ function buildSeoPages() {
     const deptDir = path.join(vlabRoot, info.slug);
     fs.mkdirSync(deptDir, { recursive: true });
 
-    const directExps = expRecords.filter((e) => e.branchId === b.id);
+    const directExps = expRecords.filter((e) => {
+      const mapped = expBranchLists[e.id];
+      return Array.isArray(mapped) && mapped.length ? mapped.includes(b.id) : e.branchId === b.id;
+    });
     const fallbackExps = directExps.length ? directExps : expRecords.slice(0, 4);
     const deptSuites = groupIds
       .map((gid) => ({ id: gid, ...groups[gid] }))
@@ -510,7 +520,7 @@ function buildSeoPages() {
     fs.writeFileSync(path.join(deptDir, 'index.html'), pageHtml);
   });
 
-  // 3. 33 Crawlable Experiment Pages
+  // 3. Crawlable Experiment Pages (31 active native + institute labs)
   expRecords.forEach((ex) => {
     const branchInfo = BRANCH_SEO[ex.branchId] || { slug: 'computer-engineering' };
     const bObj = branches.find((b) => b.id === ex.branchId);

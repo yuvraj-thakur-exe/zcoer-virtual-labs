@@ -1735,19 +1735,6 @@
         } else {
           const canShowOfficial = !!(exp.officialSimUrl && (refMeta.title || exp.hasOfficialSim));
           const useOfficial = canShowOfficial && simMode === 'official';
-          const refBanner = (!isFullscreen && (refMeta.title || refMeta.lab)) ? `
-            <div class="card" style="padding:12px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:3px solid var(--primary);">
-              <div>
-                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Verified Subject Workbench &middot; ${esc(refMeta.pic || 'Virtual Labs')}${refMeta.disc ? ` &middot; ${esc(refMeta.disc)}` : ''}</div>
-                <div style="font-size:13.5px; font-weight:700; color:var(--ink);">${esc(refMeta.title || refMeta.lab)}</div>
-                ${refMeta.lab ? `<div style="font-size:12px; color:var(--muted);">Lab: ${esc(refMeta.lab)}${current.exp.matchedEngineTitle ? ` &middot; Interactive Engine: ${esc(current.exp.matchedEngineTitle)}` : ''}</div>` : ''}
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <span class="badge ${useOfficial ? 'badge-primary' : 'badge-success'}"><span class="dot"></span> ${useOfficial ? 'Official Simulation Live' : 'Interactive Bench Live'}</span>
-                ${refMeta.url ? `<a href="${esc(refMeta.url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Official Portal ${ZCOER.icon('externalLink', 13)}</a>` : ''}
-              </div>
-            </div>
-          ` : '';
 
           const subList = Array.isArray(exp.subSimulations) ? exp.subSimulations : [];
           const hasSubTopics = subList.length > 0;
@@ -1755,33 +1742,25 @@
           const activeOfficialUrl = validSubIdx >= 0
             ? subList[validSubIdx].url
             : (exp.officialSimUrl || (hasSubTopics ? subList[0].url : ''));
-          const subTopicBarHtml = (useOfficial && hasSubTopics) ? `
-            <div class="card" style="padding:10px 12px; margin-bottom:12px;">
-              <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;">
-                Simulation Sub-Topics (${subList.length} interactive modules)
-              </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;" id="wsSubTopicBar">
-                ${exp.officialSimUrl && !subList.some((s) => s.url === exp.officialSimUrl) ? `
-                  <button type="button" class="btn btn-sm ${validSubIdx === -1 ? 'btn-primary' : 'btn-secondary'}" data-sub-idx="-1">All Sub-Topics Menu</button>
-                ` : ''}
-                ${subList.map((s, idx) => `
-                  <button type="button" class="btn btn-sm ${validSubIdx === idx ? 'btn-primary' : 'btn-secondary'}" data-sub-idx="${idx}">${esc(s.title)}</button>
-                `).join('')}
-              </div>
-            </div>
+          const subTopicSelectHtml = (useOfficial && hasSubTopics) ? `
+            <select id="wsSubTopicSelect" class="select" style="width:auto; max-width:260px; height:32px; font-size:12px;" aria-label="Simulation sub-topic">
+              ${exp.officialSimUrl && !subList.some((s) => s.url === exp.officialSimUrl) ? `<option value="-1" ${validSubIdx === -1 ? 'selected' : ''}>All Sub-Topics (${subList.length})</option>` : ''}
+              ${subList.map((s, idx) => `<option value="${idx}" ${validSubIdx === idx ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}
+            </select>
           ` : '';
 
           const modeBar = canShowOfficial ? `
             <div class="sim-mode-bar" role="region" aria-label="Simulation engine selector" style="${isFullscreen ? 'margin-bottom:0; padding:6px 10px;' : ''}">
               <div class="sim-mode-tabs">
                 <button type="button" class="sim-mode-tab ${useOfficial ? 'active' : ''}" data-sim-mode="official">
-                  ${ZCOER.icon('sliders', 14)} Official Interactive Simulation
+                  ${ZCOER.icon('sliders', 14)} Official Simulation
                 </button>
                 <button type="button" class="sim-mode-tab ${!useOfficial ? 'active' : ''}" data-sim-mode="local">
-                  ${ZCOER.icon('cpu', 14)} Offline PC Bench (${esc(exp.matchedEngineTitle || exp.title)})
+                  ${ZCOER.icon('cpu', 14)} Offline Bench (${esc(exp.matchedEngineTitle || exp.title)})
                 </button>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                ${subTopicSelectHtml}
                 ${useOfficial ? `<button id="simScaleBtn" type="button" class="btn btn-primary btn-sm" title="Scale official desktop simulation cleanly to fit screen">Fit Screen: ON</button><button id="reloadOfficialFrame" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('refresh', 13)} Reload</button><a id="wsOfficialFsLink" href="${esc(activeOfficialUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Raw Tab ${ZCOER.icon('externalLink', 13)}</a>` : `<button id="wsResetSimBtn" type="button" class="btn btn-secondary btn-sm" title="Reset simulator parameters">${ZCOER.icon('refresh', 14)} Reset Bench</button>`}
                 ${!isFullscreen ? `<a id="wsFsPageLink" href="${esc(buildFullscreenHref())}" class="btn btn-primary btn-sm">Fullscreen Page</a>` : ''}
                 ${compilerBtnHtml}
@@ -1798,13 +1777,11 @@
 
           if (useOfficial) {
             mainEl.innerHTML = `
-              ${refBanner}
               ${modeBar}
-              ${subTopicBarHtml}
               <div id="simIframeWrap" class="repo-iframe-wrap"><div id="simIframeStage" class="repo-iframe-stage">
                 <iframe id="wsOfficialFrame" src="${esc(activeOfficialUrl)}" class="repo-sim-iframe" title="${esc(exp.title)} Official Virtual Lab Simulation" loading="eager"></iframe>
               </div></div>
-              ${isFullscreen ? '' : `${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline PC Bench above.')}${renderUnitPagerHtml('simulation')}`}
+              ${isFullscreen ? '' : `${renderInlineRecorderHtml(observations, exp.id, 'Offline or strict proxy? Switch to Offline Bench above.')}${renderUnitPagerHtml('simulation')}`}
             `;
             const relBtn = mainEl.querySelector('#reloadOfficialFrame');
             const fEl = mainEl.querySelector('#wsOfficialFrame');
@@ -1812,31 +1789,28 @@
             const fsPageLink = mainEl.querySelector('#wsFsPageLink');
             const wrapEl = mainEl.querySelector('#simIframeWrap');
             if (relBtn && fEl) relBtn.addEventListener('click', () => { fEl.src = fEl.src; showToast('Official simulation reloaded'); });
-            mainEl.querySelectorAll('[data-sub-idx]').forEach((btn) => {
-              btn.addEventListener('click', () => {
-                const nextIdx = Number(btn.getAttribute('data-sub-idx'));
+            const subSel = mainEl.querySelector('#wsSubTopicSelect');
+            if (subSel) {
+              subSel.addEventListener('change', () => {
+                const nextIdx = Number(subSel.value);
                 activeSubIdx = Number.isNaN(nextIdx) ? -1 : nextIdx;
                 const nextUrl = (activeSubIdx >= 0 && subList[activeSubIdx]) ? subList[activeSubIdx].url : exp.officialSimUrl;
                 if (fEl && nextUrl) fEl.src = nextUrl;
                 if (fsLink && nextUrl) fsLink.href = nextUrl;
                 if (fsPageLink) fsPageLink.href = buildFullscreenHref();
-                mainEl.querySelectorAll('[data-sub-idx]').forEach((b) => {
-                  b.className = `btn btn-sm ${Number(b.getAttribute('data-sub-idx')) === activeSubIdx ? 'btn-primary' : 'btn-secondary'}`;
-                });
                 const nextTarget = isFullscreen
                   ? buildFullscreenHref({ sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' })
                   : buildUnitHref('simulation', { sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' });
                 global.history.replaceState({}, '', nextTarget);
                 if (fsBackBtn && isFullscreen) fsBackBtn.href = buildUnitHref('simulation', { sim: simMode, sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' });
               });
-            });
+            }
             const cleanOverlay = wireFrameLoader(wrapEl, fEl, true);
             const cleanStage = attachIframeStage(wrapEl, mainEl.querySelector('#simIframeStage'), fEl, mainEl.querySelector('#simScaleBtn'), false);
             simCleanup = () => { if (cleanOverlay) cleanOverlay(); if (cleanStage) cleanStage(); };
             if (!isFullscreen) bindInlineRecorder(exp);
           } else {
             mainEl.innerHTML = `
-              ${refBanner}
               ${modeBar}
               ${!canShowOfficial && !isFullscreen ? `
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; padding-bottom:8px; border-bottom:1px solid var(--border);">

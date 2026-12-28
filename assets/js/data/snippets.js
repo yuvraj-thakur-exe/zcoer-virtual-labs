@@ -465,7 +465,7 @@ ORDER BY avg_score DESC;
       items: [
         { name: 'Cantilever End Deflection', eq: 'delta = (W * L^3) / (3 * E * I)   |   I = b * d^3 / 12', note: 'Uniform beam with concentrated end load W' },
         { name: 'U-Tube Manometer & Darcy', eq: 'Delta P = rho_m * g * delta_h   |   Q = Cd * A1 * A2 * sqrt(2gh / (A1^2 - A2^2))', note: 'Venturimeter discharge and differential head pressure' },
-        { name: 'First-Order Arrhenius Rate', eq: 'k = A * exp(-Ea / (R * T))   |   t_1/2 = ln(2) / k', note: 'Activation energy Ea in J/mol, R = 8.314 J/mol*K' }
+        { name: 'Flexural Stress & Rigidity', eq: 'sigma = (M * y) / I   |   M / I = sigma / y = E / R', note: 'Euler-Bernoulli bending equation for beams' }
       ]
     }
   ];
