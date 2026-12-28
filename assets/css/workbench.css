@@ -393,6 +393,66 @@ input[type="range"] {
   border: 1px solid var(--border);
 }
 
+/* Digital Logic Input Toggle Buttons & Truth Table Active Row */
+.logic-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 74px;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.logic-toggle:hover {
+  border-color: var(--primary);
+  background: var(--bg-subtle);
+}
+
+.logic-toggle.is-high {
+  background: #10b981;
+  border-color: #059669;
+  color: #FFFFFF;
+}
+
+.logic-toggle.is-high:hover {
+  background: #059669;
+  border-color: #047857;
+}
+
+.logic-vec-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#gateTruthTable tbody tr[data-tt-vec] {
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+#gateTruthTable tbody tr[data-tt-vec]:hover td {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+#gateTruthTable tbody tr.tt-row-active td {
+  background: color-mix(in srgb, #10b981 18%, transparent);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+#gateTruthTable tbody tr.tt-row-active td:first-child {
+  box-shadow: inset 3px 0 0 #10b981;
+}
+
 /* IITB-Style Instructions Help Banner inside Any Sim */
 .sim-inst-banner {
   display: flex;

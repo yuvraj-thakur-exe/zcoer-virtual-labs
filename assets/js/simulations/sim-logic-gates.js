@@ -67,7 +67,11 @@
     let icId = gateKey === 'OR' ? '7432' : (gateKey === 'NOT' ? '7404' : (gateKey === 'NAND' ? '7400' : (gateKey === 'NOR' ? '7402' : (gateKey === 'XOR' ? '7486' : '7408'))));
     let combG1 = 'OR', combG2 = 'NOT';
     let inA = 0, inB = 0, inC = 0;
+    const muxData = [0, 1, 1, 0];
     const history = [];
+    if (benchMode === 'ic-trainer') {
+      gateKey = IC_CHIPS[icId].gate;
+    }
 
     // 74xx Breadboard wiring state
     let icWires = [];
@@ -76,6 +80,16 @@
     let icStatus = 'Connect +5V (Pin 14), GND (Pin 7), Input Switches, and Output LED, then click Check Connection.';
     let icStatusKind = 'info';
 
+    function activeGateObj() {
+      const k = benchMode === 'ic-trainer' ? IC_CHIPS[icId].gate : gateKey;
+      return { key: k, g: GATES[k] };
+    }
+
+    function evalGate(g, a, b, c) {
+      if (g && g.isMux) return [muxData[(a << 1) | b]];
+      return g.fn(a, b, c);
+    }
+
     function pushWave() {
       if (benchMode === 'combinational') {
         const g1Out = GATES[combG1].fn(inA, inB, 0)[0];
@@ -83,11 +97,11 @@
         history.push({ a: inA, b: inB, c: g1Out, y, y2: 0 });
       } else if (benchMode === 'ic-trainer') {
         const chip = IC_CHIPS[icId], g = GATES[chip.gate];
-        const y = icVerified ? g.fn(inA, inB, 0)[0] : 0;
+        const y = icVerified ? evalGate(g, inA, inB, 0)[0] : 0;
         history.push({ a: inA, b: inB, c: 0, y, y2: 0 });
       } else {
         const g = GATES[gateKey];
-        const outs = g.fn(inA, inB, inC);
+        const outs = evalGate(g, inA, inB, inC);
         history.push({ a: inA, b: inB, c: inC, y: outs[0], y2: outs[1] || 0 });
       }
       if (history.length > 14) history.shift();
@@ -126,17 +140,35 @@
             <div class="sim-group">
               <label class="sim-label-row" for="combG2"><span>Stage 2 Gate / Output</span></label>
               <select id="combG2" class="select">
-                ${['NOT', 'AND', 'OR', 'NAND', 'NOR'].map((k) => `<option value="${k}" ${k === combG2 ? 'selected' : ''}>${GATES[k].label}</option>`).join('')}
+                ${['NOT', 'AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'].map((k) => `<option value="${k}" ${k === combG2 ? 'selected' : ''}>${GATES[k].label}</option>`).join('')}
               </select>
             </div>
           </div>
 
           <div class="sim-group">
-            <span class="sim-label-row"><span>Input Switch Deck (0V / +5V)</span></span>
+            <span class="sim-label-row"><span>Input Switch Deck (Click to Vary 0/1)</span></span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button id="toggleA" type="button" class="logic-toggle">A = 0</button>
               <button id="toggleB" type="button" class="logic-toggle">B = 0</button>
               <button id="toggleC" type="button" class="logic-toggle" style="display:none;">Cin = 0</button>
+            </div>
+          </div>
+
+          <div id="muxDataGroup" class="sim-group" style="display:none;">
+            <span class="sim-label-row"><span>MUX Data Inputs (D0..D3)</span></span>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px;">
+              <button id="toggleD0" type="button" class="logic-toggle" style="min-width:0;">D0 = 0</button>
+              <button id="toggleD1" type="button" class="logic-toggle is-high" style="min-width:0;">D1 = 1</button>
+              <button id="toggleD2" type="button" class="logic-toggle is-high" style="min-width:0;">D2 = 1</button>
+              <button id="toggleD3" type="button" class="logic-toggle" style="min-width:0;">D3 = 0</button>
+            </div>
+          </div>
+
+          <div class="sim-group">
+            <label class="sim-label-row" for="vecInput"><span>Enter Binary Input Vector</span><span class="sim-pill" id="vecFormatHint">A,B</span></label>
+            <div class="logic-vec-row">
+              <input id="vecInput" type="text" class="input mono" maxlength="4" value="00" placeholder="e.g. 01 or 101" aria-label="Binary input vector" style="height:34px; font-size:13px;" />
+              <button id="vecApplyBtn" type="button" class="btn btn-primary btn-sm" style="height:34px;">Set</button>
             </div>
           </div>
 
@@ -215,7 +247,7 @@
     function buildGateReadingRow() {
       if (benchMode === 'ic-trainer') {
         const chip = IC_CHIPS[icId], g = GATES[chip.gate];
-        const y = g.fn(inA, inB, 0)[0];
+        const y = evalGate(g, inA, inB, 0)[0];
         const log = { IC: chip.code, Gate: g.short, Inputs: g.inputs === 1 ? `A=${inA}` : `A=${inA}, B=${inB}`, Output_V: y ? '5.00 V (1)' : '0.00 V (0)' };
         return { cells: [chip.code, log.Inputs, String(y), y ? '5.00 V' : '0.00 V'], log };
       }
@@ -224,8 +256,8 @@
         const log = { Cascade: `${combG1}->${combG2}`, A_B: `${inA},${inB}`, Mid: mid, Output_Y: y };
         return { cells: [log.Cascade, `A=${inA}, B=${inB}`, `Mid=${mid}, Y=${y}`, y ? '5.00 V' : '0.00 V'], log };
       }
-      const g = GATES[gateKey], outs = g.fn(inA, inB, inC);
-      const inpStr = g.inputs === 1 ? `A=${inA}` : (g.inputs === 2 ? `A=${inA}, B=${inB}` : `A=${inA}, B=${inB}, Cin=${inC}`);
+      const g = GATES[gateKey], outs = evalGate(g, inA, inB, inC);
+      const inpStr = g.inputs === 1 ? `A=${inA}` : (g.inputs === 2 ? `${g.isMux ? `S1=${inA}, S0=${inB}, D=[${muxData.join('')}]` : `A=${inA}, B=${inB}`}` : `A=${inA}, B=${inB}, Cin=${inC}`);
       const outStr = g.outLabels.length > 1 ? `S=${outs[0]}, C=${outs[1]}` : String(outs[0]);
       return { cells: [gateKey, inpStr, outStr, outs[0] ? '5.00 V' : '0.00 V'], log: { Gate: gateKey, Inputs: inpStr, Output: outStr } };
     }
@@ -274,7 +306,7 @@
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
-      const g = GATES[gateKey];
+      const { g } = activeGateObj();
       const channels = benchMode === 'combinational'
         ? [
             { name: 'A', key: 'a', color: '#3b82f6' },
@@ -502,9 +534,10 @@
 
       if (isTrainer) {
         const chip = IC_CHIPS[icId];
+        gateKey = chip.gate;
         const g = GATES[chip.gate];
         activeInputs = g.inputs;
-        const outs = g.fn(inA, inB, 0);
+        const outs = evalGate(g, inA, inB, 0);
         y = icVerified ? outs[0] : 0;
         exprText = `${g.expr} (${chip.code})`;
         renderBreadboard();
@@ -519,14 +552,26 @@
       } else {
         const g = GATES[gateKey];
         activeInputs = g.inputs;
-        const outs = g.fn(inA, inB, inC);
+        const outs = evalGate(g, inA, inB, inC);
         y = outs[0]; carry = outs[1] || 0;
-        exprText = g.expr;
+        exprText = g.isMux ? `Y = S1'S0'D0 + S1'S0D1 + S1S0'D2 + S1S0D3 (D=[${muxData.join(',')}])` : g.expr;
         outLbl = g.outLabels[0];
         container.querySelector('#gateTitle').textContent = g.label;
       }
 
       const gObj = GATES[isTrainer ? IC_CHIPS[icId].gate : gateKey];
+      const isMuxMode = !isTrainer && !isComb && gObj.isMux;
+      container.querySelector('#muxDataGroup').style.display = isMuxMode ? 'flex' : 'none';
+      if (isMuxMode) {
+        [0, 1, 2, 3].forEach((idx) => {
+          const btn = container.querySelector(`#toggleD${idx}`);
+          if (btn) {
+            btn.textContent = `D${idx} = ${muxData[idx]}`;
+            btn.className = `logic-toggle ${muxData[idx] ? 'is-high' : ''}`;
+          }
+        });
+      }
+
       toggleA.textContent = `${gObj.isMux && !isComb ? 'S1' : 'A'} = ${inA}`;
       toggleA.className = `logic-toggle ${inA ? 'is-high' : ''}`;
       toggleB.textContent = `${gObj.isMux && !isComb ? 'S0' : 'B'} = ${inB}`;
@@ -535,6 +580,13 @@
       toggleC.textContent = `Cin = ${inC}`;
       toggleC.className = `logic-toggle ${inC ? 'is-high' : ''}`;
       toggleC.style.display = !isTrainer && !isComb && gObj.inputs === 3 ? 'inline-flex' : 'none';
+
+      const vecHint = container.querySelector('#vecFormatHint');
+      const vecEl = container.querySelector('#vecInput');
+      if (vecHint && vecEl && document.activeElement !== vecEl) {
+        vecHint.textContent = activeInputs === 1 ? 'A (0/1)' : (activeInputs === 3 ? 'A,B,Cin' : (isMuxMode ? 'S1,S0' : 'A,B'));
+        vecEl.value = activeInputs === 1 ? `${inA}` : (activeInputs === 3 ? `${inA}${inB}${inC}` : `${inA}${inB}`);
+      }
 
       container.querySelector('#gateExpr').textContent = exprText;
       container.querySelector('#telALabel').textContent = gObj.isMux && !isComb ? 'Select S1' : 'Input A';
@@ -553,25 +605,34 @@
         container.querySelector('#telOut2').textContent = isTrainer && !icVerified ? 'Check IC' : (y ? '5.00 V DC' : '0.00 V DC');
       }
 
-      // Draw ANSI/IEEE Circuit Schematic SVG
+      // Draw ANSI/IEEE Circuit Schematic SVG with flush connected wires, clickable inputs & explicit output labels
       const symHost = container.querySelector('#gateSvg');
       if (isComb) {
+        const outStartX = combG2 === 'NOT' ? 290 : (['NAND', 'NOR', 'XNOR'].includes(combG2) ? 298 : 291);
+        const s2TopInX = ['OR', 'NOR', 'XOR', 'XNOR'].includes(combG2) ? 228 : 220;
+        const s1OutX = ['NAND', 'NOR', 'XNOR'].includes(combG1) ? 174 : 168;
+        const s1InX = ['OR', 'NOR', 'XOR', 'XNOR'].includes(combG1) ? 105 : 98;
         symHost.innerHTML = `
           <svg viewBox="0 0 380 156" width="100%" height="156">
-            <line x1="20" y1="44" x2="96" y2="44" stroke="${wire(inA)}" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="6" y="48" fill="var(--ink)" font-size="11" font-weight="700">A=${inA}</text>
-            <line x1="20" y1="74" x2="96" y2="74" stroke="${wire(inB)}" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="6" y="78" fill="var(--ink)" font-size="11" font-weight="700">B=${inB}</text>
+            <g data-svg-tog="A" style="cursor:pointer;">
+              <line x1="20" y1="44" x2="${s1InX}" y2="44" stroke="${wire(inA)}" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="6" y="48" fill="var(--ink)" font-size="11" font-weight="800">A=${inA}</text>
+            </g>
+            <g data-svg-tog="B" style="cursor:pointer;">
+              <line x1="20" y1="74" x2="${s1InX}" y2="74" stroke="${wire(inB)}" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="6" y="78" fill="var(--ink)" font-size="11" font-weight="800">B=${inB}</text>
+            </g>
             <g transform="translate(88, 30)">${gateSymbolSvg(combG1, 'var(--primary)')}</g>
             <text x="122" y="102" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">${combG1}</text>
-            <line x1="160" y1="58" x2="220" y2="58" stroke="${wire(midVal)}" stroke-width="3.5"/>
-            <text x="190" y="48" text-anchor="middle" fill="var(--warning)" font-size="10" font-weight="700">M=${midVal}</text>
-            ${combG2 !== 'NOT' ? `<line x1="44" y1="74" x2="44" y2="112" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="44" y1="112" x2="210" y2="112" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="210" y1="112" x2="210" y2="80" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="210" y1="80" x2="220" y2="80" stroke="${wire(inB)}" stroke-width="2.6"/>` : ''}
+            <line x1="${s1OutX}" y1="58" x2="${combG2 === 'NOT' ? 224 : s2TopInX}" y2="${combG2 === 'NOT' ? 68 : 58}" stroke="${wire(midVal)}" stroke-width="3.5"/>
+            <text x="192" y="48" text-anchor="middle" fill="var(--warning)" font-size="10" font-weight="800">Mid=${midVal}</text>
+            ${combG2 !== 'NOT' ? `<line x1="44" y1="74" x2="44" y2="112" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="44" y1="112" x2="210" y2="112" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="210" y1="112" x2="210" y2="82" stroke="${wire(inB)}" stroke-width="2.6"/><line x1="210" y1="82" x2="${s2TopInX}" y2="82" stroke="${wire(inB)}" stroke-width="2.6"/>` : ''}
             <g transform="translate(212, 40)">${gateSymbolSvg(combG2, 'var(--accent)')}</g>
             <text x="246" y="114" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">${combG2}</text>
-            <line x1="286" y1="68" x2="334" y2="68" stroke="${wire(y)}" stroke-width="3.5"/>
-            <circle cx="350" cy="68" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
-            <text x="350" y="72" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
+            <line x1="${outStartX}" y1="68" x2="328" y2="68" stroke="${wire(y)}" stroke-width="3.5"/>
+            <circle cx="344" cy="68" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
+            <text x="344" y="72" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
+            <text x="344" y="96" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="800">Y=${y}</text>
           </svg>
         `;
       } else {
@@ -580,48 +641,115 @@
         const showBoxFallback = activeKey === 'HALF_ADDER' || activeKey === 'FULL_ADDER';
         const isMux = activeKey === 'MUX_4TO1';
         const muxSel = (inA << 1) | inB;
-        const muxData = gShow.dataVec || [0, 1, 1, 0];
-        symHost.innerHTML = isMux
-          ? `
+        if (isMux) {
+          symHost.innerHTML = `
             <svg viewBox="0 0 360 156" width="100%" height="156">
               ${muxData.map((dv, idx) => {
                 const yy = 46 + idx * 17;
                 const activeLine = idx === muxSel;
                 const col = activeLine ? (dv ? '#10b981' : '#2563eb') : 'var(--border-strong)';
                 return `
-                  <line x1="54" y1="${yy}" x2="142" y2="${yy}" stroke="${col}" stroke-width="${activeLine ? 3.5 : 2}" stroke-linecap="round"/>
-                  <text x="14" y="${yy + 4}" fill="${activeLine ? 'var(--primary)' : 'var(--muted)'}" font-size="10.5" font-weight="800">D${idx}=${dv}</text>
+                  <g data-svg-muxd="${idx}" style="cursor:pointer;" title="Click to toggle D${idx}">
+                    <rect x="6" y="${yy - 10}" width="54" height="15" rx="3" fill="transparent"/>
+                    <line x1="56" y1="${yy}" x2="142" y2="${yy}" stroke="${col}" stroke-width="${activeLine ? 3.5 : 2}" stroke-linecap="round"/>
+                    <text x="10" y="${yy + 4}" fill="${activeLine ? 'var(--primary)' : 'var(--ink)'}" font-size="10.5" font-weight="800">D${idx}=${dv}</text>
+                  </g>
                 `;
               }).join('')}
               <g transform="translate(130, 38) scale(1.22)">${gateSymbolSvg('MUX_4TO1', 'var(--primary)')}</g>
-              <line x1="162" y1="138" x2="162" y2="96" stroke="${wire(inA)}" stroke-width="2.6"/>
-              <text x="146" y="148" fill="var(--ink)" font-size="10.5" font-weight="700">S1=${inA}</text>
-              <line x1="186" y1="138" x2="186" y2="93" stroke="${wire(inB)}" stroke-width="2.6"/>
-              <text x="180" y="148" fill="var(--ink)" font-size="10.5" font-weight="700">S0=${inB}</text>
-              <line x1="208" y1="72" x2="298" y2="72" stroke="${wire(y)}" stroke-width="3.8" stroke-linecap="round"/>
-              <circle cx="316" cy="72" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
-              <text x="316" y="76" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
-            </svg>
-          `
-          : `
-            <svg viewBox="0 0 360 156" width="100%" height="156">
-              <line x1="36" y1="54" x2="136" y2="54" stroke="${wire(inA)}" stroke-width="3.8" stroke-linecap="round"/>
-              <text x="12" y="58" fill="var(--ink)" font-size="11.5" font-weight="700">A=${inA}</text>
-              ${gShow.inputs >= 2 ? `<line x1="36" y1="84" x2="136" y2="84" stroke="${wire(inB)}" stroke-width="3.8" stroke-linecap="round"/><text x="12" y="88" fill="var(--ink)" font-size="11.5" font-weight="700">B=${inB}</text>` : ''}
-              ${gShow.inputs === 3 ? `<line x1="36" y1="112" x2="136" y2="112" stroke="${wire(inC)}" stroke-width="3.8" stroke-linecap="round"/><text x="8" y="116" fill="var(--ink)" font-size="11.5" font-weight="700">Cin=${inC}</text>` : ''}
-              ${showBoxFallback
-                ? `<rect x="132" y="34" width="96" height="90" rx="10" fill="var(--surface-solid)" stroke="var(--primary)" stroke-width="2.5"/><text x="180" y="76" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="800">${gShow.short}</text><text x="180" y="95" text-anchor="middle" fill="var(--muted)" font-size="10">Combinational</text>`
-                : `<g transform="translate(130, 42) scale(1.22)">${gateSymbolSvg(activeKey, 'var(--primary)')}</g>`}
-              <text x="176" y="142" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700">${gShow.short} Schematic</text>
-              <line x1="222" y1="76" x2="298" y2="76" stroke="${wire(y)}" stroke-width="3.8" stroke-linecap="round"/>
-              <circle cx="316" cy="76" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
-              <text x="316" y="80" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
-              ${gShow.outLabels.length > 1 ? `<line x1="222" y1="108" x2="298" y2="108" stroke="${wire(carry)}" stroke-width="3.8" stroke-linecap="round"/><circle cx="316" cy="108" r="14" fill="${carry ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(carry)}" stroke-width="2.5"/><text x="316" y="112" text-anchor="middle" fill="${carry ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${carry}</text>` : ''}
+              <g data-svg-tog="A" style="cursor:pointer;">
+                <line x1="162" y1="132" x2="162" y2="99" stroke="${wire(inA)}" stroke-width="2.8"/>
+                <text x="148" y="146" fill="var(--ink)" font-size="10.5" font-weight="800">S1=${inA}</text>
+              </g>
+              <g data-svg-tog="B" style="cursor:pointer;">
+                <line x1="186" y1="132" x2="186" y2="94" stroke="${wire(inB)}" stroke-width="2.8"/>
+                <text x="184" y="146" fill="var(--ink)" font-size="10.5" font-weight="800">S0=${inB}</text>
+              </g>
+              <line x1="208" y1="72" x2="294" y2="72" stroke="${wire(y)}" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="312" cy="72" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
+              <text x="312" y="76" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
+              <text x="312" y="100" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="800">Y = ${y}</text>
             </svg>
           `;
+        } else if (showBoxFallback) {
+          symHost.innerHTML = `
+            <svg viewBox="0 0 360 156" width="100%" height="156">
+              <g data-svg-tog="A" style="cursor:pointer;">
+                <line x1="48" y1="52" x2="128" y2="52" stroke="${wire(inA)}" stroke-width="3.8" stroke-linecap="round"/>
+                <text x="10" y="56" fill="var(--ink)" font-size="11.5" font-weight="800">A=${inA}</text>
+              </g>
+              <g data-svg-tog="B" style="cursor:pointer;">
+                <line x1="48" y1="79" x2="128" y2="79" stroke="${wire(inB)}" stroke-width="3.8" stroke-linecap="round"/>
+                <text x="10" y="83" fill="var(--ink)" font-size="11.5" font-weight="800">B=${inB}</text>
+              </g>
+              ${gShow.inputs === 3 ? `
+                <g data-svg-tog="C" style="cursor:pointer;">
+                  <line x1="48" y1="106" x2="128" y2="106" stroke="${wire(inC)}" stroke-width="3.8" stroke-linecap="round"/>
+                  <text x="6" y="110" fill="var(--ink)" font-size="11" font-weight="800">Cin=${inC}</text>
+                </g>` : ''}
+              <rect x="128" y="34" width="100" height="90" rx="10" fill="var(--surface-solid)" stroke="var(--primary)" stroke-width="2.5"/>
+              <text x="178" y="75" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="800">${gShow.short}</text>
+              <text x="178" y="93" text-anchor="middle" fill="var(--muted)" font-size="10">Combinational</text>
+              <line x1="228" y1="60" x2="292" y2="60" stroke="${wire(y)}" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="308" cy="60" r="13" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
+              <text x="308" y="64" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
+              <text x="328" y="64" fill="var(--ink)" font-size="10.5" font-weight="800">S</text>
+              <line x1="228" y1="98" x2="292" y2="98" stroke="${wire(carry)}" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="308" cy="98" r="13" fill="${carry ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(carry)}" stroke-width="2.5"/>
+              <text x="308" y="102" text-anchor="middle" fill="${carry ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${carry}</text>
+              <text x="328" y="102" fill="var(--ink)" font-size="10.5" font-weight="800">${activeKey === 'HALF_ADDER' ? 'C' : 'Cout'}</text>
+            </svg>
+          `;
+        } else {
+          const isCurvedIn = ['OR', 'NOR', 'XOR', 'XNOR'].includes(activeKey);
+          const isHasBubble = ['NAND', 'NOR', 'XNOR', 'NOT'].includes(activeKey);
+          const inX2 = activeKey === 'NOT' ? 142 : (isCurvedIn ? (activeKey.startsWith('X') ? 136 : 148) : 140);
+          const outX1 = activeKey === 'NOT' ? 214 : (isHasBubble ? 222 : 208);
+          symHost.innerHTML = `
+            <svg viewBox="0 0 360 156" width="100%" height="156">
+              ${activeKey === 'NOT'
+                ? `<g data-svg-tog="A" style="cursor:pointer;"><line x1="48" y1="76" x2="${inX2}" y2="76" stroke="${wire(inA)}" stroke-width="3.8" stroke-linecap="round"/><text x="10" y="80" fill="var(--ink)" font-size="11.5" font-weight="800">A=${inA}</text></g>`
+                : `
+                  <g data-svg-tog="A" style="cursor:pointer;">
+                    <line x1="48" y1="60" x2="${inX2}" y2="60" stroke="${wire(inA)}" stroke-width="3.8" stroke-linecap="round"/>
+                    <text x="10" y="64" fill="var(--ink)" font-size="11.5" font-weight="800">A=${inA}</text>
+                  </g>
+                  <g data-svg-tog="B" style="cursor:pointer;">
+                    <line x1="48" y1="92" x2="${inX2}" y2="92" stroke="${wire(inB)}" stroke-width="3.8" stroke-linecap="round"/>
+                    <text x="10" y="96" fill="var(--ink)" font-size="11.5" font-weight="800">B=${inB}</text>
+                  </g>
+                `}
+              <g transform="translate(130, 42) scale(1.22)">${gateSymbolSvg(activeKey, 'var(--primary)')}</g>
+              <text x="176" y="138" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700">${gShow.short} Schematic</text>
+              <line x1="${outX1}" y1="76" x2="294" y2="76" stroke="${wire(y)}" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="312" cy="76" r="14" fill="${y ? '#10b981' : 'var(--bg-subtle)'}" stroke="${wire(y)}" stroke-width="2.5"/>
+              <text x="312" y="80" text-anchor="middle" fill="${y ? '#ffffff' : 'var(--muted)'}" font-size="12" font-weight="800">${y}</text>
+              <text x="312" y="104" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="800">${isTrainer && !icVerified ? 'Locked' : `Y = ${y}`}</text>
+            </svg>
+          `;
+        }
       }
 
-      // Live Truth Table
+      symHost.querySelectorAll('[data-svg-tog]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const which = el.getAttribute('data-svg-tog');
+          if (which === 'A') inA = inA ? 0 : 1;
+          else if (which === 'B') inB = inB ? 0 : 1;
+          else if (which === 'C') inC = inC ? 0 : 1;
+          pushWave();
+          render();
+        });
+      });
+      symHost.querySelectorAll('[data-svg-muxd]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = Number(el.getAttribute('data-svg-muxd'));
+          muxData[idx] = muxData[idx] ? 0 : 1;
+          pushWave();
+          render();
+        });
+      });
+
+      // Live Clickable Truth Table
       const combos = activeInputs === 1 ? [[0], [1]] : (activeInputs === 2 ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]]);
       container.querySelector('#gateTruthTable').innerHTML = `
         <div class="table-wrap">
@@ -638,13 +766,14 @@
               ${combos.map((vec) => {
                 const a = vec[0], b = vec[1] || 0, c = vec[2] || 0;
                 const match = a === inA && (activeInputs < 2 || b === inB) && (activeInputs !== 3 || c === inC);
+                const vecAttr = `${a},${b},${c}`;
                 if (isComb) {
                   const m1 = GATES[combG1].fn(a, b, 0)[0];
                   const yy = GATES[combG2].fn(m1, b, 0)[0];
-                  return `<tr class="${match ? 'tt-row-active' : ''}"><td>${a}</td><td>${b}</td><td>${m1}</td><td>${yy}</td></tr>`;
+                  return `<tr data-tt-vec="${vecAttr}" class="${match ? 'tt-row-active' : ''}" title="Click to apply A=${a}, B=${b}"><td>${a}</td><td>${b}</td><td>${m1}</td><td>${yy}</td></tr>`;
                 }
-                const res = gObj.fn(a, b, c);
-                return `<tr class="${match ? 'tt-row-active' : ''}">
+                const res = evalGate(gObj, a, b, c);
+                return `<tr data-tt-vec="${vecAttr}" class="${match ? 'tt-row-active' : ''}" title="Click to apply input vector">
                   <td>${a}</td>
                   ${activeInputs >= 2 ? `<td>${b}</td>` : ''}
                   ${!isTrainer && gObj.inputs === 3 ? `<td>${c}</td>` : ''}
@@ -656,6 +785,15 @@
           </table>
         </div>
       `;
+
+      container.querySelectorAll('#gateTruthTable tbody tr[data-tt-vec]').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const [va, vb, vc] = tr.getAttribute('data-tt-vec').split(',').map(Number);
+          inA = va ? 1 : 0; inB = vb ? 1 : 0; inC = vc ? 1 : 0;
+          pushWave();
+          render();
+        });
+      });
 
       drawTimingWaveform();
       if (symTrainer) symTrainer.updateArt();
@@ -677,7 +815,7 @@
       gateKey = e.target.value; inA = 0; inB = 0; inC = 0; history.length = 0; pushWave(); render();
     });
     container.querySelector('#icChipSelect').addEventListener('change', (e) => {
-      icId = e.target.value; icWires = []; selectedPin = null; icVerified = false;
+      icId = e.target.value; gateKey = IC_CHIPS[icId].gate; icWires = []; selectedPin = null; icVerified = false;
       icStatus = 'Connect +5V (Pin 14), GND (Pin 7), Input Switches, and Output LED, then click Check Connection.';
       icStatusKind = 'info'; history.length = 0; pushWave(); setupDigitalTrainer(); render();
     });
@@ -712,12 +850,31 @@
     toggleB.addEventListener('click', () => { inB = inB ? 0 : 1; pushWave(); render(); });
     toggleC.addEventListener('click', () => { inC = inC ? 0 : 1; pushWave(); render(); });
 
+    [0, 1, 2, 3].forEach((idx) => {
+      const btn = container.querySelector(`#toggleD${idx}`);
+      if (btn) btn.addEventListener('click', () => { muxData[idx] = muxData[idx] ? 0 : 1; pushWave(); render(); });
+    });
+
+    const applyVectorInput = () => {
+      const raw = (container.querySelector('#vecInput')?.value || '').replace(/[^01]/g, '');
+      if (!raw) return;
+      inA = raw[0] === '1' ? 1 : 0;
+      if (raw.length >= 2) inB = raw[1] === '1' ? 1 : 0;
+      if (raw.length >= 3) inC = raw[2] === '1' ? 1 : 0;
+      pushWave();
+      render();
+    };
+    container.querySelector('#vecApplyBtn')?.addEventListener('click', applyVectorInput);
+    container.querySelector('#vecInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); applyVectorInput(); }
+    });
+
     container.querySelector('#gateLogAll').addEventListener('click', () => {
       const activeKey = benchMode === 'ic-trainer' ? IC_CHIPS[icId].gate : gateKey;
       const g = GATES[activeKey];
       const combos = g.inputs === 1 ? [[0], [1]] : (g.inputs === 2 ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]]);
       combos.forEach((v) => {
-        const res = g.fn(v[0], v[1] || 0, v[2] || 0);
+        const res = evalGate(g, v[0], v[1] || 0, v[2] || 0);
         if (onLog) onLog({ Gate: benchMode === 'ic-trainer' ? IC_CHIPS[icId].code : activeKey, Inputs: v.join(','), Output: res.join(', C=') });
       });
     });
