@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <title>Linear Regression via Batch Gradient Descent — AI &amp; Data Science Virtual Lab | ZCOER Pune</title>
+  <meta name="description" content="To minimize Mean Squared Error (MSE) via Gradient Descent on interactive 2D datasets, tracking R^2 fit quality and learning rate stability. Interactive simula" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://zcoer-virtual-lab.web.app/experiments/linear-regression-ml/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zeal Virtual Labs (ZCOER)" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Linear Regression via Batch Gradient Descent — AI &amp; Data Science Virtual Lab | ZCOER Pune" />
+  <meta property="og:description" content="To minimize Mean Squared Error (MSE) via Gradient Descent on interactive 2D datasets, tracking R^2 fit quality and learning rate stability. Interactive simula" />
+  <meta property="og:url" content="https://zcoer-virtual-lab.web.app/experiments/linear-regression-ml/" />
+  <meta property="og:image" content="https://zcoer-virtual-lab.web.app/assets/images/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Linear Regression via Batch Gradient Descent — AI &amp; Data Science Virtual Lab | ZCOER Pune" />
+  <meta name="twitter:description" content="To minimize Mean Squared Error (MSE) via Gradient Descent on interactive 2D datasets, tracking R^2 fit quality and learning rate stability. Interactive simula" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Linear Regression via Batch Gradient Descent","description":"To minimize Mean Squared Error (MSE) via Gradient Descent on interactive 2D datasets, tracking R^2 fit quality and learning rate stability.","url":"https://zcoer-virtual-lab.web.app/experiments/linear-regression-ml/","learningResourceType":"Virtual Laboratory Experiment","educationalLevel":"Undergraduate Engineering","provider":{"@id":"https://zcoer-virtual-lab.web.app/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zcoer-virtual-lab.web.app/"},{"@type":"ListItem","position":2,"name":"AI & Data Science","item":"https://zcoer-virtual-lab.web.app/virtual-labs/ai-and-data-science/"},{"@type":"ListItem","position":3,"name":"Linear Regression via Batch Gradient Descent","item":"https://zcoer-virtual-lab.web.app/experiments/linear-regression-ml/"}]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="icon" type="image/png" href="/assets/images/zes-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/images/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+  <script src="/assets/js/core/theme.js"></script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="Zeal Virtual Labs Home">
+        <span class="brand-crest-wrap">
+          <img src="/assets/images/zes-logo.png" alt="Zeal Education Society Pune Crest" class="brand-crest-img" />
+          <img src="/assets/images/vlabs-logo.png" alt="MoE Virtual Labs Logo" class="brand-crest-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">ZCOER <span class="brand-title-extra">Virtual </span>Labs</span>
+          <span class="brand-subtitle">Zeal College of Engineering &amp; Research, Pune</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link " href="/">Home</a>
+        <a class="nav-link active" href="/virtual-labs/">Virtual Labs</a>
+        <a class="nav-link" href="/labs.html">All Labs Directory</a>
+        <a class="nav-link" href="/compiler.html">Compiler IDE</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/labs.html" class="btn btn-primary btn-sm">Launch Workbench</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width:1080px;">
+      
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span class="breadcrumb-sep">/</span>
+          <a href="/virtual-labs/">Virtual Labs</a><span class="breadcrumb-sep">/</span>
+          <a href="/virtual-labs/ai-and-data-science/">AI &amp; Data Science</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Linear Regression via Batch Gradient Descent</span>
+        </nav>
+
+        <div class="card" style="padding:24px; margin-bottom:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:8px;">Machine Learning &amp; Optimization Lab (AIL-302)</span>
+              <h1 class="section-title" style="font-size:clamp(22px, 2.8vw, 30px);">Linear Regression via Batch Gradient Descent</h1>
+              <div style="font-size:13px; color:var(--muted); margin-top:6px;">Department: <strong style="color:var(--ink);">AI &amp; Data Science</strong> &middot; Est. Time: <strong style="color:var(--ink);">30 mins</strong></div>
+            </div>
+            <a href="/lab.html?exp=linear-regression-ml&amp;unit=simulation" class="btn btn-primary btn-lg">Launch Interactive Simulation &rarr;</a>
+          </div>
+        </div>
+
+        <article class="card" style="padding:24px; margin-bottom:22px;">
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">1. Experiment Objective &amp; Aim</h2>
+          <p style="font-size:14.5px; color:var(--ink-2); margin-bottom:18px;">To minimize Mean Squared Error (MSE) via Gradient Descent on interactive 2D datasets, tracking R^2 fit quality and learning rate stability.</p>
+
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">2. Theory &amp; Governing Equations</h2>
+          <div style="font-size:14px; color:var(--ink-2); line-height:1.7; margin-bottom:18px;">
+        <h3>MSE & Parameter Updates</h3>
+        <div class="formula-box">
+          J(w, b) = (1/N) &Sigma; (w&middot;x_i + b - y_i)^2<br/>
+          w := w - &alpha;(&part;J/&part;w), &nbsp;&nbsp; b := b - &alpha;(&part;J/&part;b)
+        </div>
+      </div>
+
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">3. Required Virtual Apparatus &amp; Setup</h2>
+          <ul style="padding-left:20px; margin-bottom:18px; font-size:14px; color:var(--ink-2);">
+            <li style="margin-bottom:5px;">Browser-based interactive simulation module (Machine Learning &amp; Optimization Lab (AIL-302))</li><li style="margin-bottom:5px;">Calibrated parameter controls &amp; real-time graphical readout plot</li><li style="margin-bottom:5px;">Local observation table logger and printable HTML/PDF lab report</li>
+          </ul>
+
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">4. Step-by-Step Procedure</h2>
+          <ol style="padding-left:20px; margin-bottom:18px; font-size:14px; color:var(--ink-2);">
+            <li style="margin-bottom:6px;">Pick a preset or click directly on the Scatter Plot to add custom data samples.</li><li style="margin-bottom:6px;">Adjust learning rate alpha and run training to watch MSE decay and R^2 rise.</li><li style="margin-bottom:6px;">Test large alpha (&gt; 0.9) to observe divergence, then log runs.</li>
+          </ol>
+
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">5. Observations, Results &amp; Learning Outcomes</h2>
+          <p style="font-size:14px; color:var(--ink-2); margin-bottom:18px;">
+            Vary the control inputs methodically inside the simulation workspace, verify live instrument telemetry against the governing equations above, log multiple trials cleanly, and export your A4 lab report.
+          </p>
+
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:10px;">6. Frequently Asked Questions</h2>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+            
+              <div style="padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--bg-subtle);">
+                <h3 style="font-size:14px; font-weight:700; margin-bottom:4px;">What is the objective of the Linear Regression via Batch Gradient Descent experiment?</h3>
+                <p style="font-size:13.5px; color:var(--ink-2);">To minimize Mean Squared Error (MSE) via Gradient Descent on interactive 2D datasets, tracking R^2 fit quality and learning rate stability.</p>
+              </div>
+            
+              <div style="padding:12px 14px; border:1px solid var(--border); border-radius:var(--r-sm); background:var(--bg-subtle);">
+                <h3 style="font-size:14px; font-weight:700; margin-bottom:4px;">How do students record observations for Linear Regression via Batch Gradient Descent?</h3>
+                <p style="font-size:13.5px; color:var(--ink-2);">After adjusting apparatus parameters inside the simulation workbench, students log measured trials directly into the built-in observation table and export printable HTML/PDF lab reports.</p>
+              </div>
+            
+          </div>
+
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">7. References</h2>
+          <ul style="padding-left:20px; font-size:13.5px; color:var(--muted);">
+            <li style="margin-bottom:4px;">Christopher M. Bishop — Pattern Recognition and Machine Learning.</li><li style="margin-bottom:4px;">SPPU TE AI&amp;DS / AI&amp;ML Practical Curriculum.</li>
+          </ul>
+        </article>
+
+        
+          <section>
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:12px;">Related AI &amp; Data Science Experiments</h2>
+            <div class="grid-2">
+              
+                <a href="/experiments/construction-bayesian-network-iiith/" class="card card-hover" style="padding:14px;">
+                  <strong style="font-size:14.5px; color:var(--ink);">Construction of Bayesian Network (AI Lab)</strong>
+                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">IIIT Hyderabad Consortium Simulator &rarr;</div>
+                </a>
+              
+            </div>
+          </section>
+        
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size:15px;">Zeal Virtual Labs — ZCOER Pune</strong>
+          <p style="font-size:13px; color:var(--muted); margin-top:6px;">
+            Zeal College of Engineering &amp; Research, Survey No. 39, Narhe, Pune 411041, Maharashtra, India.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-head">Engineering Departments</h4>
+          <ul class="footer-links">
+            <li><a href="/virtual-labs/computer-engineering/">Computer Engineering</a></li>
+            <li><a href="/virtual-labs/civil-engineering/">Civil Engineering</a></li>
+            <li><a href="/virtual-labs/mechanical-engineering/">Mechanical Engineering</a></li>
+            <li><a href="/virtual-labs/electrical-engineering/">Electrical Engineering</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-head">Specialized Tracks</h4>
+          <ul class="footer-links">
+            <li><a href="/virtual-labs/electronics-and-telecommunication/">E&amp;TC Engineering</a></li>
+            <li><a href="/virtual-labs/robotics-and-automation/">Robotics &amp; Automation</a></li>
+            <li><a href="/virtual-labs/ai-and-data-science/">AI &amp; Data Science</a></li>
+            <li><a href="/virtual-labs/engineering-sciences/">Engineering Sciences (FE)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-head">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="/virtual-labs/">Virtual Labs Overview</a></li>
+            <li><a href="/labs.html">Full Searchable Directory</a></li>
+            <li><a href="/compiler.html">Online Web Compiler IDE</a></li>
+            <li><a href="https://zcoer.in/" target="_blank" rel="noopener">Official ZCOER Website</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Zeal College of Engineering &amp; Research (ZCOER), Pune</span>
+        <span>Updated 2026-12-28 &middot; Open Access Virtual Laboratories</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

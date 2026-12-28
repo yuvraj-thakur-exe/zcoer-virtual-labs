@@ -7,7 +7,7 @@ const cache = require('./services/redis');
 
 const app = createApp();
 
-const server = app.listen(config.port, () => {
+const server = app.listen(config.port, '0.0.0.0', 2048, () => {
   console.log(`ZCOER Virtual Labs listening on http://localhost:${config.port}`);
   console.log(`PC-First Offline Storage: SQLite + Automatic Service Worker Cache`);
 });

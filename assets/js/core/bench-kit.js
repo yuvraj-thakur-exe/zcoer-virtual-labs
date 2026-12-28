@@ -188,7 +188,7 @@
       const pinsSvg = pins.map((p) => {
         const isSel = String(selectedPin) === String(p.id);
         return `
-          <g data-bk-pin="${p.id}" style="cursor:pointer;">
+          <g data-bk-pin="${p.id}" tabindex="0" role="button" aria-label="Wire terminal ${p.id}" aria-pressed="${isSel}" style="cursor:pointer; outline:none;">
             <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 12 : 9}" fill="transparent" />
             <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 7.5 : 6}" fill="${isSel ? '#3b82f6' : (p.color || '#dc2626')}" stroke="#ffffff" stroke-width="1.8" />
             <text x="${p.lx !== undefined ? p.lx : p.x}" y="${p.ly !== undefined ? p.ly : p.y - 11}" text-anchor="${p.anchor || 'middle'}" fill="#0284c7" font-size="11.5" font-weight="800">${p.id}</text>
@@ -200,7 +200,7 @@
       svgEl.innerHTML = `${artMarkup}${wiresSvg}${pinsSvg}`;
 
       svgEl.querySelectorAll('[data-bk-pin]').forEach((el) => {
-        el.addEventListener('click', () => {
+        const handlePinSelect = () => {
           const pinId = el.getAttribute('data-bk-pin');
           if (!selectedPin) {
             selectedPin = pinId;
@@ -220,6 +220,13 @@
             statusMsg = `${wires.length} wire(s) placed. Click Check Connections when ready.`;
           }
           renderAll();
+        };
+        el.addEventListener('click', handlePinSelect);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handlePinSelect();
+          }
         });
       });
 

@@ -1,8 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /virtual-labs/
+Allow: /experiments/
+Allow: /assets/
 Disallow: /api/
 Disallow: /server/
 Disallow: /data/
+Disallow: /tests/
+Disallow: /node_modules/
 
 User-agent: Googlebot
 Allow: /

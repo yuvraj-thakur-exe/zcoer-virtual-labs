@@ -293,10 +293,14 @@ function createApp() {
     }
   });
 
-  // Rate limit middleware for write endpoints (per-account + per-IP for shared campus Wi-Fi)
+  // Campus-safe rate limit middleware (allows 180-900 concurrent NAT-shared campus students)
   async function writeLimiter(req, res, next) {
-    const actor = req.zprnUser ? `user:${req.zprnUser.zprn}` : `ip:${req.ip || req.socket.remoteAddress || 'local'}`;
-    const limit = req.zprnUser ? 120 : 90;
+    const clientTag = String(req.headers['x-client-id'] || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+    const ip = req.ip || req.socket.remoteAddress || 'local';
+    const actor = req.zprnUser
+      ? `user:${req.zprnUser.zprn}`
+      : (clientTag ? `cid:${ip}:${clientTag}` : `ip:${ip}`);
+    const limit = req.zprnUser ? 1200 : (clientTag ? 300 : 900);
     const check = await cache.checkRateLimit(actor, limit, 60);
     res.setHeader('X-RateLimit-Remaining', String(check.remaining));
     if (!check.allowed) {
@@ -579,7 +583,7 @@ function createApp() {
     };
 
     try {
-      const result = await runHedged();
+      const result = await cache.coalesce(cacheKey, () => cache.runQueued('compiler', 6, runHedged));
       if (!isInfraCrashText(result.stderr)) await cache.set(cacheKey, result, 1800);
       res.setHeader('X-Cache', 'MISS');
       return res.json({ ...result, cached: false, cacheSource: cache.getStatus().mode });
@@ -675,6 +679,62 @@ function createApp() {
 
   app.get('/api/cache/stats', (_req, res) => {
     res.json(cache.getStatus());
+  });
+
+  app.get('/api/stats', async (_req, res) => {
+    const cached = await cache.get('platform:stats:v1');
+    if (cached) {
+      res.setHeader('X-Cache', 'HIT');
+      return res.json({ ...cached, cache: cache.getStatus() });
+    }
+    let stats = { totalLabs: 2469, interactiveCount: 16, instituteCount: 17, consortiumCount: 2436, suiteCount: 271, branchCount: 12, categoryCount: 43 };
+    try {
+      const idxPath = path.join(config.rootDir, 'assets', 'data', 'labs-index.json');
+      if (fs.existsSync(idxPath)) {
+        const parsed = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
+        if (parsed && parsed.stats) stats = parsed.stats;
+      }
+    } catch {}
+    const payload = { ok: true, zeroLogin: true, stats };
+    await cache.set('platform:stats:v1', payload, 600);
+    res.setHeader('X-Cache', 'MISS');
+    return res.json({ ...payload, cache: cache.getStatus() });
+  });
+
+  // Redis/RAM cached JSON delivery for compact index & per-suite experiment metadata
+  app.get('/assets/data/labs-index.json', async (_req, res) => {
+    let payload = await cache.get('data:labs-index:v3');
+    if (payload) {
+      res.setHeader('X-Cache', 'HIT');
+      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      return res.json(payload);
+    }
+    const diskPath = path.join(config.rootDir, 'assets', 'data', 'labs-index.json');
+    if (!fs.existsSync(diskPath)) return res.status(404).json({ error: 'Index not built' });
+    payload = JSON.parse(fs.readFileSync(diskPath, 'utf8'));
+    await cache.set('data:labs-index:v3', payload, 600);
+    res.setHeader('X-Cache', 'MISS');
+    res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+    return res.json(payload);
+  });
+
+  app.get('/assets/data/experiments/:suiteFile', async (req, res, next) => {
+    const cleanFile = String(req.params.suiteFile || '').replace(/[^a-zA-Z0-9_.-]/g, '');
+    if (!cleanFile.endsWith('.json')) return next();
+    const cacheKey = `data:suite:${cleanFile}`;
+    let payload = await cache.get(cacheKey);
+    if (payload) {
+      res.setHeader('X-Cache', 'HIT');
+      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      return res.json(payload);
+    }
+    const diskPath = path.join(config.rootDir, 'assets', 'data', 'experiments', cleanFile);
+    if (!fs.existsSync(diskPath)) return res.status(404).json({ error: 'Suite metadata not found' });
+    payload = JSON.parse(fs.readFileSync(diskPath, 'utf8'));
+    await cache.set(cacheKey, payload, 600);
+    res.setHeader('X-Cache', 'MISS');
+    res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+    return res.json(payload);
   });
 
   app.post('/api/telemetry/launch', writeLimiter, async (req, res) => {
@@ -855,7 +915,9 @@ function createApp() {
     return next();
   });
 
-  app.use(express.static(config.rootDir, { extensions: ['html'] }));
+  app.use('/assets', express.static(path.join(config.rootDir, 'assets'), { maxAge: '1h', etag: true }));
+  app.use('/repos', express.static(path.join(config.rootDir, 'repos'), { maxAge: '1h', etag: true }));
+  app.use(express.static(config.rootDir, { extensions: ['html'], etag: true }));
 
   return app;
 }

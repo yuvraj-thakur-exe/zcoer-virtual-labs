@@ -32,6 +32,7 @@ class LocalDatabase {
       fs.mkdirSync(config.dataDir, { recursive: true });
     }
     this.db = new DatabaseSync(DB_PATH);
+    this.db.exec('PRAGMA busy_timeout = 5000;');
     this._initSchema();
     this._seedDefaultZprnAccounts();
   }

@@ -141,6 +141,15 @@
         ]
       },
       {
+        "source": "/assets/data/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
         "source": "/google6fe900e7443f16a1.html",
         "headers": [
           {

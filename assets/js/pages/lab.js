@@ -17,6 +17,49 @@
   ];
   const UNIT_PAGE_MAP = Object.fromEntries(SECTIONS.map((s) => [s.id, s.file]));
 
+  const SIM_SCRIPTS = {
+    sorting: 'assets/js/simulations/sim-sorting.js',
+    bstGraph: 'assets/js/simulations/sim-bst-graph.js',
+    logicGates: 'assets/js/simulations/sim-logic-gates.js',
+    diodeOpamp: 'assets/js/simulations/sim-diode-opamp.js',
+    ohmsRc: 'assets/js/simulations/sim-ohms-rc.js',
+    dcMotor: 'assets/js/simulations/sim-dc-motor.js',
+    cantilever: 'assets/js/simulations/sim-cantilever.js',
+    mlRegression: 'assets/js/simulations/sim-ml-regression.js',
+    robotArm: 'assets/js/simulations/sim-robot-arm.js',
+    fluidBernoulli: 'assets/js/simulations/sim-pumps-fluid.js',
+    opticsWave: 'assets/js/simulations/sim-optics-wave.js',
+    linearAlgebra: 'assets/js/simulations/sim-linear-algebra.js',
+    kineticsThermo: 'assets/js/simulations/sim-kinetics-thermo.js',
+    signalDsp: 'assets/js/simulations/sim-signal-dsp.js',
+    cryptoArch: 'assets/js/simulations/sim-crypto-arch.js',
+    kirchhoffLab: 'assets/js/simulations/sim-kirchhoff-circuits.js'
+  };
+  const simLoadPromises = new Map();
+
+  function loadSimulatorModule(modName) {
+    if (!modName) return Promise.resolve(null);
+    if (ZCOER.simulations && typeof ZCOER.simulations[modName] === 'function') {
+      return Promise.resolve(ZCOER.simulations[modName]);
+    }
+    if (simLoadPromises.has(modName)) return simLoadPromises.get(modName);
+    const src = SIM_SCRIPTS[modName];
+    if (!src) return Promise.resolve(null);
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve(ZCOER.simulations && ZCOER.simulations[modName]);
+      s.onerror = () => {
+        simLoadPromises.delete(modName);
+        reject(new Error(`Failed to load simulator engine ${src}`));
+      };
+      document.head.appendChild(s);
+    });
+    simLoadPromises.set(modName, p);
+    return p;
+  }
+
   const SIM_PRESETS = {
     sorting: (t) => {
       if (t.includes('merge')) return { algo: 'merge' };
@@ -483,13 +526,6 @@
   function findLabDetails(refMeta) {
     const detailsMap = ZCOER.vlabLabDetails || {};
     if (refMeta.labId && detailsMap[refMeta.labId]) return detailsMap[refMeta.labId];
-    if (refMeta.lab && Array.isArray(ZCOER.vlabCatalog)) {
-      const target = refMeta.lab.toLowerCase();
-      for (const d of ZCOER.vlabCatalog) {
-        const found = (d.labs || []).find((l) => l.name.toLowerCase() === target);
-        if (found && detailsMap[found.id]) return detailsMap[found.id];
-      }
-    }
     return null;
   }
 
@@ -527,26 +563,36 @@
     if (!refMeta || (!refMeta.labId && !refMeta.lab && !refMeta.url)) return null;
     const normUrl = String(refMeta.url || '').trim().replace(/\/+$/, '').toLowerCase();
     const labNameLower = String(refMeta.lab || '').trim().toLowerCase();
-    const catalog = Array.isArray(ZCOER.vlabCatalog) ? ZCOER.vlabCatalog : [];
-    for (const d of catalog) {
-      for (const lab of (d.labs || [])) {
-        const hitById = refMeta.labId && lab.id === refMeta.labId;
-        const hitByName = labNameLower && String(lab.name || '').trim().toLowerCase() === labNameLower;
-        const hitUrlIdx = normUrl ? (lab.experiments || []).findIndex((e) => String(e.url || '').trim().replace(/\/+$/, '').toLowerCase() === normUrl) : -1;
-        if (hitById || hitByName || hitUrlIdx >= 0) {
-          const normTitle = String(refMeta.title || '').trim().toLowerCase();
-          let expIdx = hitUrlIdx;
-          if (expIdx < 0 && normTitle) {
-            expIdx = (lab.experiments || []).findIndex((e) => String(e.name || '').trim().toLowerCase() === normTitle);
-          }
-          return { disc: d, lab, expIdx };
+    const u = typeof ZCOER.getUnifiedLabs === 'function' ? ZCOER.getUnifiedLabs() : null;
+    const groupsList = (u && Array.isArray(u.groups)) ? u.groups : [];
+    for (const grp of groupsList) {
+      const hitById = refMeta.labId && grp.id === refMeta.labId;
+      const hitByName = labNameLower && String(grp.name || '').trim().toLowerCase() === labNameLower;
+      const exps = grp.labs || [];
+      const hitUrlIdx = normUrl ? exps.findIndex((e) => String(e.officialUrl || '').trim().replace(/\/+$/, '').toLowerCase() === normUrl) : -1;
+      if (hitById || hitByName || hitUrlIdx >= 0) {
+        const normTitle = String(refMeta.title || '').trim().toLowerCase();
+        let expIdx = hitUrlIdx;
+        if (expIdx < 0 && normTitle) {
+          expIdx = exps.findIndex((e) => String(e.name || '').trim().toLowerCase() === normTitle);
         }
+        const disc = (u && u.discMeta && u.discMeta[grp.discId]) || { id: grp.discId, short: grp.discShort, name: grp.discName };
+        const lab = {
+          id: grp.id,
+          name: grp.name,
+          pic: grp.pic,
+          labUrl: grp.labUrl,
+          defaultSim: grp.defaultSim,
+          experiments: exps.map((e) => ({ name: e.name, url: e.officialUrl, simId: e.simId }))
+        };
+        return { disc, lab, expIdx };
       }
     }
     return null;
   }
 
   function findLabIdByRef(refMeta) {
+    if (refMeta && refMeta.labId) return refMeta.labId;
     const ctx = findCatalogContext(refMeta);
     return ctx && ctx.lab ? ctx.lab.id : '';
   }
@@ -679,13 +725,14 @@
   }
 
   async function loadMirroredExpDetails(refMeta, targetExp, escFn, onHydrated) {
-    if (!targetExp || targetExp.isLocalRepo || (!refMeta.title && !refMeta.lab && !refMeta.url)) return;
+    if (!targetExp || targetExp.isLocalRepo || (!refMeta.title && !refMeta.lab && !refMeta.url && !refMeta.labId)) return;
     const lid = findLabIdByRef(refMeta);
     if (!lid) return;
     try {
-      const res = await fetch(`/assets/data/experiments/${encodeURIComponent(lid)}.json`);
-      if (!res.ok) return;
-      const data = await res.json();
+      const data = ZCOER.fetchSuiteDetails
+        ? await ZCOER.fetchSuiteDetails(lid)
+        : await fetch(`assets/data/experiments/${encodeURIComponent(lid)}.json`).then((r) => r.ok ? r.json() : null);
+      if (!data) return;
       const exps = Array.isArray(data.experiments) ? data.experiments : [];
       if (!exps.length) return;
       const normUrl = String(refMeta.url || '').trim().replace(/\/+$/, '').toLowerCase();
@@ -698,6 +745,12 @@
       const prevSimUrl = targetExp.officialSimUrl;
       const hadOfficial = !!targetExp.hasOfficialSim;
       const prevSubCount = Array.isArray(targetExp.subSimulations) ? targetExp.subSimulations.length : 0;
+      if (data.objective && targetExp.theoryOpts && !targetExp.theoryOpts.labObjective) {
+        targetExp.theoryOpts.labObjective = data.objective;
+      }
+      if (data.intro && targetExp.theoryOpts && !targetExp.theoryOpts.labIntro) {
+        targetExp.theoryOpts.labIntro = data.intro;
+      }
       if (hit.aim && hit.aim.length >= 30) {
         const cleanAim = stripLeadingBreadcrumb(hit.aim, targetExp.title, refMeta.lab, refMeta.disc);
         targetExp.mirroredAim = cleanAim;
@@ -926,7 +979,7 @@
     let current = initResolved;
     let activeSection = isFullscreen
       ? 'simulation'
-      : (UNIT_PAGE_MAP[pageUnitAttr] ? pageUnitAttr : (params.get('tab') || 'aim'));
+      : ((UNIT_PAGE_MAP[pageUnitAttr] && pageUnitAttr !== 'auto') ? pageUnitAttr : (params.get('unit') || params.get('tab') || 'aim'));
     if (!isFullscreen && !SECTIONS.some((s) => s.id === activeSection)) activeSection = 'aim';
     const simParam = params.get('sim');
     let simMode = (simParam === 'local' || simParam === 'official')
@@ -952,9 +1005,10 @@
     const fsReportLink = document.getElementById('fsReportLink');
 
     function buildUnitHref(unitId, extraParams) {
-      const targetFile = UNIT_PAGE_MAP[unitId] || 'aim.html';
+      const targetFile = pageUnitAttr === 'auto' ? 'lab.html' : (UNIT_PAGE_MAP[unitId] || 'lab.html');
       const q = new URLSearchParams(global.location.search);
       q.delete('tab');
+      q.set('unit', unitId);
       if (extraParams && typeof extraParams === 'object') {
         Object.entries(extraParams).forEach(([k, v]) => {
           if (v === null || v === undefined || v === '') q.delete(k);
@@ -981,14 +1035,35 @@
       return qs ? `sim-fullscreen.html?${qs}` : 'sim-fullscreen.html';
     }
 
-    function setTab(nextTab) {
+    function setTab(nextTab, skipPush) {
       if (!UNIT_PAGE_MAP[nextTab]) return;
-      if (nextTab !== activeSection || pageUnitAttr === 'auto') {
-        global.location.href = buildUnitHref(nextTab);
-        return;
+      activeSection = nextTab;
+      if (!skipPush) {
+        try {
+          global.history.pushState({ unit: nextTab }, '', buildUnitHref(nextTab));
+        } catch {}
       }
       renderSidebar();
       renderSection();
+      global.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    global.addEventListener('popstate', () => {
+      const sp = new URLSearchParams(global.location.search);
+      const u = sp.get('unit') || sp.get('tab');
+      if (u && UNIT_PAGE_MAP[u] && u !== activeSection) {
+        setTab(u, true);
+      }
+    });
+
+    if (mainEl) {
+      mainEl.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('[data-unit-tab]') : null;
+        if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+          e.preventDefault();
+          setTab(link.getAttribute('data-unit-tab'));
+        }
+      });
     }
 
     function updateBookmarkBtn() {
@@ -1074,7 +1149,7 @@
           ${SECTIONS.map((s, idx) => {
             const cls = idx === activeIdx ? 'active' : (idx < activeIdx ? 'is-past' : '');
             return `
-              <a href="${esc(buildUnitHref(s.id))}" class="ws-flow-step ${cls}" ${idx === activeIdx ? 'aria-current="step"' : ''}>
+              <a href="${esc(buildUnitHref(s.id))}" data-unit-tab="${s.id}" class="ws-flow-step ${cls}" ${idx === activeIdx ? 'aria-current="step"' : ''}>
                 <span class="ws-flow-num">${esc(s.num)}</span>
                 <span style="overflow:hidden; text-overflow:ellipsis;">${esc(s.short)}</span>
               </a>
@@ -1091,11 +1166,11 @@
       return `
         <nav class="ws-unit-pager" aria-label="Unit page navigation">
           <div>
-            ${prev ? `<a href="${esc(buildUnitHref(prev.id))}" class="btn btn-secondary btn-sm">${ZCOER.icon('chevronLeft', 14)} Prev: ${esc(prev.label)}</a>` : '<span></span>'}
+            ${prev ? `<a href="${esc(buildUnitHref(prev.id))}" data-unit-tab="${prev.id}" class="btn btn-secondary btn-sm">${ZCOER.icon('chevronLeft', 14)} Prev: ${esc(prev.label)}</a>` : '<span></span>'}
           </div>
           <span class="ws-unit-pager-meta">Step ${idx + 1} of ${SECTIONS.length} &middot; ${esc(SECTIONS[idx] ? SECTIONS[idx].short : '')}</span>
           <div>
-            ${next ? `<a href="${esc(buildUnitHref(next.id))}" class="btn btn-primary btn-sm">Next: ${esc(next.label)} ${ZCOER.icon('chevronRight', 14)}</a>` : '<span></span>'}
+            ${next ? `<a href="${esc(buildUnitHref(next.id))}" data-unit-tab="${next.id}" class="btn btn-primary btn-sm">Next: ${esc(next.label)} ${ZCOER.icon('chevronRight', 14)}</a>` : '<span></span>'}
           </div>
         </nav>
       `;
@@ -1405,6 +1480,12 @@
           </a>
         `;
       }).join('');
+      navList.querySelectorAll('[data-sec]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          setTab(el.getAttribute('data-sec'));
+        });
+      });
 
       if (sidebarStatsEl) {
         sidebarStatsEl.innerHTML = `
@@ -1508,11 +1589,11 @@
             <p style="font-size:15px; color:var(--ink); margin:0; line-height:1.65;">${esc(exp.aim)}</p>
           </div>
 
-          <div class="ws-meta-cards">
-            <div class="ws-meta-card"><div class="ws-meta-label">Department</div><div class="ws-meta-val">${esc(exp.department)}</div></div>
-            <div class="ws-meta-card"><div class="ws-meta-label">Delivery Mode</div><div class="ws-meta-val">${esc(modeLabel)}</div></div>
-            <div class="ws-meta-card"><div class="ws-meta-label">Estimated Time</div><div class="ws-meta-val">${esc(exp.duration)}</div></div>
-            <div class="ws-meta-card"><div class="ws-meta-label">Logged Readings</div><div class="ws-meta-val">${observations.length} Trial Row${observations.length === 1 ? '' : 's'}</div></div>
+          <div class="ws-meta-grid">
+            <div class="ws-meta-card"><div class="ws-meta-label">Department</div><div style="font-size:13.5px; font-weight:700; margin-top:4px;">${esc(exp.department)}</div></div>
+            <div class="ws-meta-card"><div class="ws-meta-label">Delivery Mode</div><div style="font-size:13.5px; font-weight:700; margin-top:4px;">${esc(modeLabel)}</div></div>
+            <div class="ws-meta-card"><div class="ws-meta-label">Estimated Time</div><div style="font-size:13.5px; font-weight:700; margin-top:4px;">${esc(exp.duration)}</div></div>
+            <div class="ws-meta-card"><div class="ws-meta-label">Logged Readings</div><div style="font-size:13.5px; font-weight:700; margin-top:4px;">${observations.length} Trial Row${observations.length === 1 ? '' : 's'}</div></div>
           </div>
 
           <h3>Learning Objectives Checklist</h3>
@@ -1737,17 +1818,35 @@
             const resetScope = (isFullscreen && fsDynCtrls && !canShowOfficial) ? fsDynCtrls : mainEl;
             const resetBtn = resetScope.querySelector('#wsResetSimBtn');
             if (resetBtn) resetBtn.addEventListener('click', () => { renderSection(); showToast('Workbench parameters reset'); });
-            const fn = ZCOER.simulations && ZCOER.simulations[exp.simModule];
-            if (typeof fn === 'function') {
-              simCleanup = fn(mainEl.querySelector('#simMount'), (row) => {
-                const updated = ZCOER.storage.addObservation(exp.id, row);
-                if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
-                if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
-                renderSidebar();
-                const sp = mainEl.querySelector('#viewObsBtn span');
-                if (sp) sp.textContent = `Observations (${updated.length})`;
-                showToast(`Observation #${updated.length} saved on PC`);
-              }, current.preset || {});
+            const mountTarget = mainEl.querySelector('#simMount');
+            if (mountTarget && exp.simModule) {
+              const mountToken = Symbol('mount');
+              mountTarget._mountToken = mountToken;
+              if (!ZCOER.simulations || typeof ZCOER.simulations[exp.simModule] !== 'function') {
+                mountTarget.innerHTML = `<div class="card" style="padding:28px; text-align:center; color:var(--muted);">Loading simulator engine (<span class="mono">${esc(exp.simModule)}</span>)...</div>`;
+              }
+              loadSimulatorModule(exp.simModule).then((fn) => {
+                if (!mountTarget.isConnected || mountTarget._mountToken !== mountToken) return;
+                if (typeof fn === 'function') {
+                  mountTarget.innerHTML = '';
+                  simCleanup = fn(mountTarget, (row) => {
+                    const updated = ZCOER.storage.addObservation(exp.id, row);
+                    if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+                    if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
+                    renderSidebar();
+                    const sp = mainEl.querySelector('#viewObsBtn span');
+                    if (sp) sp.textContent = `Observations (${updated.length})`;
+                    showToast(`Observation #${updated.length} saved on PC`);
+                  }, current.preset || {});
+                }
+              }).catch(() => {
+                if (!mountTarget.isConnected || mountTarget._mountToken !== mountToken) return;
+                mountTarget.innerHTML = `<div class="card" style="padding:24px; text-align:center;">
+                  <p style="font-size:13.5px; color:var(--danger); margin-bottom:10px;">Failed to load simulator module (${esc(exp.simModule)}).</p>
+                  <button type="button" class="btn btn-primary btn-sm" id="retrySimLoadBtn">Try Again</button>
+                </div>`;
+                mountTarget.querySelector('#retrySimLoadBtn')?.addEventListener('click', () => renderSection());
+              });
             }
           }
 
@@ -2077,7 +2176,13 @@
       }
     }
 
-    function triggerAsyncHydration() {
+    async function triggerAsyncHydration() {
+      if (ZCOER.ensureCatalog && (!ZCOER.getUnifiedLabs || !ZCOER.getUnifiedLabs())) {
+        try {
+          await ZCOER.ensureCatalog();
+          populateSwitcher();
+        } catch {}
+      }
       if (current.exp.isLocalRepo) {
         loadRepoDocs(current.exp, esc, (hydratedRepo) => {
           if (hydratedRepo !== current.exp) return;
@@ -2193,19 +2298,31 @@
       prevBtn.addEventListener('click', () => stepExp(-1));
       nextBtn.addEventListener('click', () => stepExp(1));
       document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          expSwitcher.focus();
-          return;
-        }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
         if (e.altKey && e.key === '[') { e.preventDefault(); stepExp(-1); }
         else if (e.altKey && e.key === ']') { e.preventDefault(); stepExp(1); }
-        else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f' && activeSection === 'simulation' && !isFullscreen) {
+        else if (e.key === 'Escape' && document.body.classList.contains('is-wb-fullscreen')) {
+          document.body.classList.remove('is-wb-fullscreen');
+          const fsBtn = document.getElementById('wsFsToggleBtn');
+          if (fsBtn) { fsBtn.textContent = 'Fullscreen'; fsBtn.className = 'btn btn-secondary btn-sm'; }
+          global.dispatchEvent(new Event('resize'));
+        } else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f' && activeSection === 'simulation' && !isFullscreen) {
           e.preventDefault();
-          global.location.href = buildFullscreenHref();
+          const fsBtn = document.getElementById('wsFsToggleBtn');
+          if (fsBtn) fsBtn.click();
+          else global.location.href = buildFullscreenHref();
         }
+      });
+    }
+
+    const wbFsToggleBtn = document.getElementById('wsFsToggleBtn');
+    if (wbFsToggleBtn) {
+      wbFsToggleBtn.addEventListener('click', () => {
+        const on = document.body.classList.toggle('is-wb-fullscreen');
+        wbFsToggleBtn.className = on ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+        wbFsToggleBtn.textContent = on ? 'Exit Fullscreen' : 'Fullscreen';
+        global.dispatchEvent(new Event('resize'));
       });
     }
 

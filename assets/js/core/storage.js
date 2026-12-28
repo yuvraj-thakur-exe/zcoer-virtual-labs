@@ -1,12 +1,15 @@
 /**
- * ZCOER Virtual Labs — Per-ZPRN Isolated Persistent Student Storage
- * Scopes Observations, Notes, Completion Progress, Bookmarks & Recent by logged-in ZPRN No.
+ * ZCOER Virtual Labs — Zero-Login Local-First Persistent Student Storage
+ * Stores Observations, Notes, Step Checklists, Completion, Bookmarks & Recent locally on device
+ * with in-memory fast reads, cross-tab sync, bounded history, and quota-warning banner.
  */
 (function (global) {
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
-  const GUEST_KEY = 'zcoer_vl_student_state_v1';
+  const STATE_KEY = 'zcoer_vl_student_state_v1';
+  const MAX_RECENT = 25;
+  const MAX_OBS_PER_LAB = 250;
 
   const DEFAULT_STATE = {
     profile: { name: '', prn: '', department: 'Computer Engineering', division: '' },
@@ -20,32 +23,45 @@
     recent: []
   };
 
-  function getActiveUser() {
-    return ZCOER.auth ? ZCOER.auth.getUser() : null;
+  let memState = null;
+
+  function cloneEmpty() {
+    return {
+      profile: Object.assign({}, DEFAULT_STATE.profile),
+      completed: {},
+      observations: {},
+      notes: {},
+      results: {},
+      stepChecks: {},
+      feedback: [],
+      bookmarks: {},
+      recent: []
+    };
   }
 
-  function stateKey() {
-    const u = getActiveUser();
-    return u && u.zprn ? `zcoer_vl_state_${u.zprn}` : GUEST_KEY;
+  function showQuotaWarning() {
+    if (global.__zcoerQuotaWarned || typeof document === 'undefined' || !document.body) return;
+    global.__zcoerQuotaWarned = true;
+    const bar = document.createElement('div');
+    bar.role = 'alert';
+    bar.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:200;max-width:360px;padding:12px 16px;border-radius:10px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.16);display:flex;gap:10px;align-items:center;';
+    bar.innerHTML = '<span>Browser storage is nearly full. Export a backup (.json) from the Report tab to avoid losing observations.</span>';
+    const cls = document.createElement('button');
+    cls.type = 'button';
+    cls.textContent = 'Dismiss';
+    cls.style.cssText = 'border:1px solid #D97706;background:#FFFBEB;color:#92400E;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;';
+    cls.onclick = () => bar.remove();
+    bar.appendChild(cls);
+    document.body.appendChild(bar);
   }
 
-  function mergeUserProfile(profile) {
-    const u = getActiveUser();
-    if (!u) return profile;
-    return Object.assign({}, profile, {
-      name: u.fullName || profile.name,
-      prn: u.zprn || profile.prn,
-      department: u.department || profile.department,
-      division: u.division || profile.division
-    });
-  }
-
-  function load() {
+  function load(forceRead) {
+    if (memState && !forceRead) return memState;
     try {
-      const raw = localStorage.getItem(stateKey());
+      const raw = localStorage.getItem(STATE_KEY);
       const p = raw ? JSON.parse(raw) : {};
-      return {
-        profile: mergeUserProfile(Object.assign({}, DEFAULT_STATE.profile, p.profile || {})),
+      memState = {
+        profile: Object.assign({}, DEFAULT_STATE.profile, p.profile || {}),
         completed: p.completed || {},
         observations: p.observations || {},
         notes: p.notes || {},
@@ -55,20 +71,33 @@
         bookmarks: p.bookmarks || {},
         recent: Array.isArray(p.recent) ? p.recent : []
       };
-    } catch (e) {
-      return {
-        profile: mergeUserProfile(Object.assign({}, DEFAULT_STATE.profile)),
-        completed: {}, observations: {}, notes: {}, results: {}, stepChecks: {}, feedback: [], bookmarks: {}, recent: []
-      };
+      return memState;
+    } catch {
+      memState = cloneEmpty();
+      return memState;
     }
   }
 
   function save(state) {
-    try { localStorage.setItem(stateKey(), JSON.stringify(state)); } catch (e) {}
+    memState = state;
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    } catch {
+      showQuotaWarning();
+    }
+  }
+
+  if (global.addEventListener) {
+    global.addEventListener('storage', (e) => {
+      if (e.key === STATE_KEY) {
+        load(true);
+        global.dispatchEvent(new CustomEvent('zcoer-storage-sync'));
+      }
+    });
   }
 
   ZCOER.storage = {
-    getState: load,
+    getState: () => load(false),
     setProfile: function (profile) {
       const s = load();
       s.profile = Object.assign({}, s.profile, profile);
@@ -79,6 +108,9 @@
     addObservation: function (expId, row) {
       const s = load();
       if (!s.observations[expId]) s.observations[expId] = [];
+      if (s.observations[expId].length >= MAX_OBS_PER_LAB) {
+        s.observations[expId].shift();
+      }
       s.observations[expId].push(Object.assign({ recordedAt: new Date().toLocaleTimeString() }, row));
       save(s);
       return s.observations[expId];
@@ -150,13 +182,14 @@
       const s = load();
       s.recent = [Object.assign({ openedAt: new Date().toISOString() }, item)].concat(
         (s.recent || []).filter((r) => r.id !== item.id)
-      ).slice(0, 8);
+      ).slice(0, MAX_RECENT);
       save(s);
     },
     getRecent: function () { return load().recent || []; },
     addFeedback: function (entry) {
       const s = load();
       s.feedback.push(Object.assign({ createdAt: new Date().toISOString() }, entry));
+      if (s.feedback.length > 50) s.feedback.shift();
       save(s);
       return s.feedback;
     },
@@ -166,7 +199,7 @@
     importState: function (nextState) {
       if (!nextState || typeof nextState !== 'object') return;
       save({
-        profile: mergeUserProfile(Object.assign({}, DEFAULT_STATE.profile, nextState.profile || {})),
+        profile: Object.assign({}, DEFAULT_STATE.profile, nextState.profile || {}),
         completed: nextState.completed || {},
         observations: nextState.observations || {},
         notes: nextState.notes || {},
@@ -174,7 +207,7 @@
         stepChecks: nextState.stepChecks || {},
         feedback: Array.isArray(nextState.feedback) ? nextState.feedback : [],
         bookmarks: nextState.bookmarks || {},
-        recent: Array.isArray(nextState.recent) ? nextState.recent : []
+        recent: Array.isArray(nextState.recent) ? nextState.recent.slice(0, MAX_RECENT) : []
       });
     }
   };

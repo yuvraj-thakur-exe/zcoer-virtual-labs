@@ -4,17 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
-  <title>References &amp; Viva Guide — ZCOER Virtual Labs</title>
-  <meta name="description" content="Review recommended textbooks, SPPU curriculum references, upstream MoE repositories, and Viva Q&amp;A guides at ZCOER Virtual Labs." />
+  <title>References &amp; Upstream — ZCOER Virtual Labs</title>
+  <meta name="description" content="Unified zero-reload engineering workbench combining aim, governing equations, step checklists, interactive simulation, observation logs, and A4 PDF lab reports." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zcoer-virtual-lab.web.app/references.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="ZCOER Virtual Labs" />
-  <meta property="og:title" content="References &amp; Viva Preparation — ZCOER Virtual Labs" />
-  <meta property="og:description" content="Curated textbook references, upstream virtual lab documentation, and oral viva Q&amp;A preparation." />
-  <meta property="og:url" content="https://zcoer-virtual-lab.web.app/references.html" />
-  <meta property="og:image" content="https://zcoer-virtual-lab.web.app/assets/images/icon-512.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"References & Viva Guide — ZCOER Virtual Labs","url":"https://zcoer-virtual-lab.web.app/references.html"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -30,20 +23,21 @@
 
   <main>
     <div class="ws-band">
-      <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
-        <div>
+      <div class="container ws-band-row">
+        <div style="min-width:0; flex:1 1 320px;">
           <nav id="wsBreadcrumb" class="breadcrumb" aria-label="Breadcrumb">
             <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><a href="labs.html">Directory</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Workbench</span>
           </nav>
-          <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Phase-3 Studio Workbench</div>
-          <h1 id="wsExpTitle" style="font-size:21px; font-weight:700; margin-top:2px;">Loading Lab...</h1>
+          <div style="font-size:11.5px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Unified Lab Workbench</div>
+          <h1 id="wsExpTitle" style="font-size:20px; font-weight:800; margin-top:2px;">Loading Lab...</h1>
           <div id="wsExpMeta" style="font-size:13px; color:var(--muted); margin-top:2px;"></div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="ws-actions-bar">
           <span id="wsToast" class="badge badge-success" style="display:none;">Saved</span>
-          <button id="wsPrevBtn" type="button" class="icon-btn" title="Previous Lab (Alt + Left)" aria-label="Previous Lab"></button>
-          <button id="wsNextBtn" type="button" class="icon-btn" title="Next Lab (Alt + Right)" aria-label="Next Lab"></button>
-          <button id="wsFocusBtn" type="button" class="btn btn-secondary btn-sm" title="Expand workspace canvas to full width">Wide View</button>
+          <button id="wsPrevBtn" type="button" class="icon-btn" title="Previous Lab (Alt + [)" aria-label="Previous Lab"></button>
+          <button id="wsNextBtn" type="button" class="icon-btn" title="Next Lab (Alt + ])" aria-label="Next Lab"></button>
+          <button id="wsFocusBtn" type="button" class="btn btn-secondary btn-sm" title="Expand workspace width">Wide View</button>
+          <button id="wsFsToggleBtn" type="button" class="btn btn-secondary btn-sm" title="Toggle distraction-free Fullscreen Workbench">Fullscreen</button>
           <button id="wsBookmarkBtn" type="button" class="btn btn-secondary btn-sm">Bookmark</button>
           <button id="wsCompleteBtn" type="button" class="btn btn-secondary btn-sm">Mark Completed</button>
           <a href="labs.html" class="btn btn-ghost btn-sm">All Labs</a>
@@ -54,7 +48,7 @@
     <div class="container ws-layout">
       <aside class="ws-sidebar" aria-label="Workbench Sections">
         <div>
-          <label for="wsExpSelect" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">
+          <label for="wsExpSelect" style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:6px;">
             Switch Lab
           </label>
           <select id="wsExpSelect" class="select"></select>
@@ -63,25 +57,24 @@
         <div id="wsSidebarStats" class="ws-sidebar-stats"></div>
       </aside>
 
-      <section id="wsMain" class="ws-main"></section>
+      <section id="wsMain" class="ws-main" aria-live="polite"></section>
     </div>
   </main>
 
   <footer id="site-footer"></footer>
 
   <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/motion.js"></script>
+  <script src="assets/js/data/platform-stats.js"></script>
   <script src="assets/js/core/canvas.js"></script>
   <script src="assets/js/core/bench-kit.js"></script>
-  <script src="assets/js/core/auth.js"></script>
   <script src="assets/js/core/storage.js"></script>
   <script src="assets/js/core/cloud-sync.js"></script>
   <script src="assets/js/core/offline-pc.js"></script>
   <script src="assets/js/core/report-export.js"></script>
   <script src="assets/js/data/curriculum.js"></script>
   <script src="assets/js/data/experiments.js"></script>
-  <script src="assets/js/data/vlab-catalog.js"></script>
-  <script src="assets/js/data/vlab-lab-details.js"></script>
-  <script src="assets/js/core/motion.js"></script>
+  <script src="assets/js/data/catalog-loader.js"></script>
   <script src="assets/js/core/shell.js"></script>
   <script src="assets/js/pages/lab.js"></script>
 </body>

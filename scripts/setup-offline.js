@@ -16,6 +16,10 @@ if (!fs.existsSync(envPath) && fs.existsSync(envExample)) {
   console.log('[OK] Created default .env from .env.example (PC-First offline mode)');
 }
 
+// Build compact precomputed search index and programmatic SEO pages
+require('./build-indexes').buildLabsIndex();
+require('./build-seo-pages').buildSeoPages();
+
 // Initialize SQLite database & verify schema validator + offline pack manifest
 const localDb = require('../server/services/local-db');
 const { validateDescriptor } = require('../server/services/repo-inspector');

@@ -1,10 +1,26 @@
 /**
- * ZCOER Virtual Labs — Unified Navigation Shell, Departments Mega-Menu, Mobile Drawer, Command Search & Footer
+ * ZCOER Virtual Labs — Unified Navigation Shell, 12-Branch Mega-Menu, Mobile Drawer,
+ * Global Ctrl+K Command Palette & Live Network Status Badge (Zero Login Required)
  */
 (function (global) {
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
+
+  const DEFAULT_BRANCHES = [
+    { id: 'comp', short: 'COMP', name: 'Computer Engineering', icon: 'code' },
+    { id: 'it', short: 'IT', name: 'Information Technology', icon: 'network' },
+    { id: 'aids', short: 'AI&DS', name: 'AI & Data Science', icon: 'brain' },
+    { id: 'aiml', short: 'AI&ML', name: 'AI & Machine Learning', icon: 'activity' },
+    { id: 'entc', short: 'E&TC', name: 'E&TC Engineering', icon: 'radio' },
+    { id: 'ece', short: 'E&CE', name: 'Electronics & Computer', icon: 'cpu' },
+    { id: 'elec', short: 'ELEC', name: 'Electrical Engineering', icon: 'zap' },
+    { id: 'mech', short: 'MECH', name: 'Mechanical Engineering', icon: 'cog' },
+    { id: 'robo', short: 'ROBO', name: 'Robotics & Automation', icon: 'bot' },
+    { id: 'civil', short: 'CIVIL', name: 'Civil Engineering', icon: 'building' },
+    { id: 'chem', short: 'CHEM', name: 'Chemical Engineering', icon: 'flask' },
+    { id: 'fe', short: 'FE', name: 'Engineering Sciences (FE)', icon: 'atom' }
+  ];
 
   function escapeHtml(str) {
     return String(str || '')
@@ -25,6 +41,125 @@
     return '';
   }
 
+  function getBranches() {
+    if (Array.isArray(ZCOER.branches) && ZCOER.branches.length >= 10) return ZCOER.branches;
+    const base = ZCOER.departments || [];
+    const seen = new Set(base.map((b) => b.id));
+    return base.concat(DEFAULT_BRANCHES.filter((b) => !seen.has(b.id)));
+  }
+
+  function mountCommandPalette() {
+    if (document.getElementById('cmdPaletteBackdrop')) return;
+    const backdrop = document.createElement('div');
+    backdrop.id = 'cmdPaletteBackdrop';
+    backdrop.className = 'cmd-backdrop';
+    backdrop.innerHTML = `
+      <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Search Labs &amp; Compiler">
+        <div class="cmd-head">
+          <span style="color:var(--muted); display:inline-flex;">${ZCOER.icon('search', 17)}</span>
+          <input id="cmdSearchInput" class="cmd-input" type="text" placeholder="Search 2,469 labs, simulations, or compiler languages (e.g. KCL, Sorting, C++)..." autocomplete="off" aria-label="Quick search input" />
+          <button id="cmdCloseBtn" type="button" class="icon-btn" style="width:28px; height:28px;" aria-label="Close search">${ZCOER.icon('close', 14)}</button>
+        </div>
+        <div id="cmdResultsList" class="cmd-list" role="listbox"></div>
+        <div class="cmd-foot">
+          <span>Type to search across all 12 branches &amp; interactive engines (IndexedDB offline ready)</span>
+          <span class="mono">ESC to close</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const input = document.getElementById('cmdSearchInput');
+    const list = document.getElementById('cmdResultsList');
+    const closeBtn = document.getElementById('cmdCloseBtn');
+    let searchTimer = null;
+
+    function openPalette() {
+      backdrop.classList.add('open');
+      input.value = '';
+      renderMatches('');
+      setTimeout(() => input.focus(), 20);
+      if (ZCOER.ensureCatalog) {
+        ZCOER.ensureCatalog().then(() => {
+          if (backdrop.classList.contains('open')) renderMatches(input.value);
+        }).catch(() => {});
+      }
+    }
+
+    function closePalette() {
+      backdrop.classList.remove('open');
+    }
+
+    async function renderMatches(query) {
+      const q = String(query || '').trim().toLowerCase();
+      let items = [];
+      try {
+        const unified = ZCOER.getUnifiedLabs ? ZCOER.getUnifiedLabs() : (ZCOER.ensureCatalog ? await ZCOER.ensureCatalog() : null);
+        if (unified && Array.isArray(unified.items)) {
+          if (!q) {
+            items = unified.items.filter((it) => it.kind === 'interactive').slice(0, 8)
+              .concat(unified.items.filter((it) => it.kind === 'institute').slice(0, 4));
+          } else {
+            const matched = [];
+            for (const it of unified.items) {
+              const hay = `${it.name} ${it.groupName} ${it.category} ${it.pic} ${it.discName}`.toLowerCase();
+              if (hay.includes(q)) {
+                matched.push(it);
+                if (matched.length >= 24) break;
+              }
+            }
+            matched.sort((a, b) => (a.kind === 'interactive' ? -1 : 1) - (b.kind === 'interactive' ? -1 : 1));
+            items = matched.slice(0, 14);
+          }
+        }
+      } catch {}
+
+      if (!items.length) {
+        list.innerHTML = `<div style="padding:20px; text-align:center; font-size:13px; color:var(--muted);">${q ? `No labs matched "${escapeHtml(q)}". Press Enter to search full directory.` : 'Loading 2,469 unified labs index...'}</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((it) => `
+        <a href="${escapeHtml(safeUrl(it.href) || 'labs.html')}" class="cmd-item" role="option">
+          <div style="min-width:0;">
+            <div style="font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.name)}</div>
+            <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.groupName)} &middot; ${escapeHtml(it.category)}</div>
+          </div>
+          <span class="badge ${it.kind === 'interactive' ? 'badge-primary' : (it.kind === 'institute' ? 'badge-accent' : '')}">${escapeHtml(it.badge || 'Lab')}</span>
+        </a>
+      `).join('');
+    }
+
+    input.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => renderMatches(input.value), 80);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.trim()) {
+        const firstLink = list.querySelector('a.cmd-item');
+        if (firstLink) {
+          global.location.href = firstLink.getAttribute('href');
+        } else {
+          global.location.href = `labs.html?q=${encodeURIComponent(input.value.trim())}`;
+        }
+      }
+    });
+    closeBtn.addEventListener('click', closePalette);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closePalette(); });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closePalette();
+        else openPalette();
+      } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+        closePalette();
+      }
+    });
+
+    ZCOER.openSearchPalette = openPalette;
+  }
+
   function renderHeader(activePage) {
     const headerEl = document.getElementById('site-header');
     if (!headerEl) return;
@@ -33,8 +168,10 @@
     const homeHref = isFile ? 'index.html' : '/';
     const labsHref = isFile ? 'labs.html' : '/labs';
     const cmpHref = isFile ? 'compiler.html' : '/compiler';
+    const refHref = isFile ? 'zeal.html?tab=formulas' : '/zeal?tab=formulas';
     const aboutHref = `${homeHref}#about`;
-    const depts = ZCOER.departments || [];
+    const depts = getBranches();
+    const totalCount = (ZCOER.platformStats && ZCOER.platformStats.totalLabs) || 2469;
 
     headerEl.className = 'site-header';
     headerEl.innerHTML = `
@@ -59,8 +196,8 @@
             </button>
             <div class="nav-mega" role="menu" aria-label="ZCOER Engineering Departments">
               <div class="nav-mega-head">
-                <span>ZCOER Academic Departments</span>
-                <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All 2,469 Labs &rarr;</a>
+                <span>12 ZCOER Engineering Branches</span>
+                <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All <span data-stat="totalLabs">${totalCount.toLocaleString()}</span> Labs &rarr;</a>
               </div>
               <div class="nav-mega-grid">
                 ${depts.map((d) => `
@@ -72,36 +209,51 @@
                     </div>
                   </a>
                 `).join('')}
-                <a href="labs.html?dept=chem" class="nav-mega-item" role="menuitem">
-                  <span class="nav-mega-icon">${ZCOER.icon('flask', 15)}</span>
-                  <div style="min-width:0;">
-                    <div style="font-size:13px; font-weight:700; color:var(--ink);">Chemical Engineering</div>
-                    <div style="font-size:11.5px; color:var(--muted);">Process &amp; Thermal Labs</div>
-                  </div>
-                </a>
-                <a href="labs.html?dept=fe" class="nav-mega-item" role="menuitem">
-                  <span class="nav-mega-icon">${ZCOER.icon('atom', 15)}</span>
-                  <div style="min-width:0;">
-                    <div style="font-size:13px; font-weight:700; color:var(--ink);">Engineering Sciences (FE)</div>
-                    <div style="font-size:11.5px; color:var(--muted);">Physics, Chem &amp; Math</div>
-                  </div>
-                </a>
               </div>
             </div>
           </div>
           <a class="nav-link ${activePage === 'labs' ? 'active' : ''}" href="${labsHref}">${ZCOER.icon('layers', 15)}<span>All Labs</span></a>
-          <a class="nav-link ${activePage === 'compiler' ? 'active' : ''}" href="${cmpHref}">${ZCOER.icon('code', 15)}<span>Compiler</span></a>
+          <a class="nav-link ${activePage === 'compiler' ? 'active' : ''}" href="${cmpHref}">${ZCOER.icon('code', 15)}<span>Compiler IDE</span></a>
+          <a class="nav-link ${activePage === 'zeal' ? 'active' : ''}" href="${refHref}">${ZCOER.icon('bookOpen', 15)}<span>Reference</span></a>
           <a class="nav-link" href="${aboutHref}"><span>About</span></a>
         </nav>
 
         <div class="header-actions">
+          <button id="cmdTriggerBtn" type="button" class="cmd-trigger-btn" title="Quick Search Labs (Ctrl+K)" aria-label="Search labs">
+            ${ZCOER.icon('search', 14)}
+            <span class="cmd-trigger-label">Search labs...</span>
+            <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
+          </button>
+          <span id="netStatusPill" class="net-status-pill" title="Browser local cache &amp; network status">
+            <span class="net-status-dot"></span>
+            <span class="net-status-text">Local Ready</span>
+          </span>
           <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle theme"></button>
           <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
-            ${ZCOER.icon('menu', 17)}
+            ${ZCOER.icon('menu', 18)}
           </button>
         </div>
       </div>
     `;
+
+    mountCommandPalette();
+
+    const cmdBtn = document.getElementById('cmdTriggerBtn');
+    if (cmdBtn && ZCOER.openSearchPalette) {
+      cmdBtn.addEventListener('click', () => ZCOER.openSearchPalette());
+    }
+
+    const netPill = document.getElementById('netStatusPill');
+    function syncNetPill() {
+      if (!netPill) return;
+      const online = !global.navigator || global.navigator.onLine !== false;
+      netPill.classList.toggle('is-offline', !online);
+      const txtEl = netPill.querySelector('.net-status-text');
+      if (txtEl) txtEl.textContent = online ? 'Online · Cached' : 'Offline Mode';
+    }
+    syncNetPill();
+    global.addEventListener('online', syncNetPill);
+    global.addEventListener('offline', syncNetPill);
 
     // Mega-Menu toggling
     const deptDropdown = document.getElementById('navDeptDropdown');
@@ -126,7 +278,7 @@
       });
     }
 
-    // Slide-Over Mobile Drawer
+    // Slide-Over Mobile Drawer (no duplicate branches)
     let drawerBackdrop = document.getElementById('mobileDrawerBackdrop');
     if (!drawerBackdrop) {
       drawerBackdrop = document.createElement('div');
@@ -142,15 +294,13 @@
             <a class="mobile-drawer-link ${activePage === 'home' ? 'active' : ''}" href="${homeHref}">${ZCOER.icon('compass', 16)}<span>Home</span></a>
             <a class="mobile-drawer-link ${activePage === 'labs' ? 'active' : ''}" href="${labsHref}">${ZCOER.icon('layers', 16)}<span>All Labs Directory</span></a>
             <a class="mobile-drawer-link ${activePage === 'compiler' ? 'active' : ''}" href="${cmpHref}">${ZCOER.icon('code', 16)}<span>Virtual Compiler IDE</span></a>
-            <a class="mobile-drawer-link ${activePage === 'zeal' ? 'active' : ''}" href="${isFile ? 'zeal.html?tab=formulas' : '/zeal?tab=formulas'}">${ZCOER.icon('bookOpen', 16)}<span>Formulas &amp; Reference</span></a>
+            <a class="mobile-drawer-link ${activePage === 'zeal' ? 'active' : ''}" href="${refHref}">${ZCOER.icon('bookOpen', 16)}<span>Formulas &amp; Reference</span></a>
             <a class="mobile-drawer-link" href="${aboutHref}">${ZCOER.icon('award', 16)}<span>About Consortium</span></a>
           </nav>
           <div style="border-top:1px solid var(--border); padding-top:12px;">
-            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">Departments</div>
+            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">12 Engineering Branches</div>
             <div style="display:flex; flex-direction:column; gap:2px;">
               ${depts.map((d) => `<a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=${encodeURIComponent(d.id)}">${ZCOER.icon(d.icon, 14)}<span>${escapeHtml(d.name)}</span></a>`).join('')}
-              <a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=chem">${ZCOER.icon('flask', 14)}<span>Chemical Engineering</span></a>
-              <a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="labs.html?dept=fe">${ZCOER.icon('atom', 14)}<span>Engineering Sciences (FE)</span></a>
             </div>
           </div>
         </aside>
@@ -186,14 +336,14 @@
     ZCOER.theme.init();
     if (ZCOER.motion) ZCOER.motion.init();
     if (ZCOER.offlinePc) ZCOER.offlinePc.init();
+    if (ZCOER.applyCanonicalStats) ZCOER.applyCanonicalStats(headerEl);
   }
 
   function renderFooter() {
     const footerEl = document.getElementById('site-footer');
     if (!footerEl) return;
 
-    const stats = ZCOER.vlabStats || { disciplineCount: 10, labCount: 271, experimentCount: 2436 };
-    const simCount = Object.keys(ZCOER.experiments || {}).length || 16;
+    const ps = ZCOER.platformStats || { totalLabs: 2469, interactiveCount: 16, instituteCount: 17, branchCount: 12 };
 
     footerEl.className = 'site-footer';
     footerEl.innerHTML = `
@@ -213,19 +363,19 @@
             </div>
             <p style="font-size:13px; color:var(--muted); max-width:350px; line-height:1.65;">
               Zeal Education Society's Zeal College of Engineering &amp; Research, Survey No. 39,
-              Narhe-Dhayari Road, Narhe, Pune 411041, Maharashtra, India.
+              Narhe-Dhayari Road, Narhe, Pune 411041, Maharashtra, India. Open access, zero login required.
             </p>
           </div>
           <div>
             <h4 class="footer-head">Portal Navigation</h4>
             <ul class="footer-links">
               <li><a href="index.html">Portal Home</a></li>
-              <li><a href="labs.html">All 2,469 Virtual Labs</a></li>
-              <li><a href="labs.html?source=native">Interactive Labs (${simCount})</a></li>
-              <li><a href="labs.html?source=local-repo">Institute Simulators (17)</a></li>
-              <li><a href="compiler.html">Web Code IDE (57 Environments)</a></li>
-              <li><a href="zeal.html?tab=formulas">Engineering Formulas &amp; Reference</a></li>
-              <li><a href="aim.html">Lab Workbench</a></li>
+              <li><a href="labs.html">All <span data-stat="totalLabs">${ps.totalLabs.toLocaleString()}</span> Virtual Labs</a></li>
+              <li><a href="labs.html?source=native">Interactive Engines (<span data-stat="interactiveCount">${ps.interactiveCount}</span>)</a></li>
+              <li><a href="labs.html?source=local-repo">Institute Simulators (<span data-stat="instituteCount">${ps.instituteCount}</span>)</a></li>
+              <li><a href="compiler.html">Web Code IDE (<span data-stat="compilerEnvs">${ps.compilerEnvs || 57}</span> Environments)</a></li>
+              <li><a href="zeal.html?tab=formulas">Engineering Equations &amp; Reference</a></li>
+              <li><a href="lab.html">Lab Workbench</a></li>
             </ul>
           </div>
           <div>
@@ -235,13 +385,13 @@
               <li><a href="labs.html?dept=aids">AI &amp; Data Science / AI &amp; ML</a></li>
               <li><a href="labs.html?dept=entc">E&amp;TC Engineering</a></li>
               <li><a href="labs.html?dept=mech">Mechanical &amp; Robotics</a></li>
-              <li><a href="labs.html?dept=civil">Civil &amp; Electrical Engg.</a></li>
+              <li><a href="labs.html?dept=elec">Electrical Engineering</a></li>
+              <li><a href="labs.html?dept=civil">Civil &amp; Engineering Sciences</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="footer-head">Consortium &amp; Resources</h4>
+            <h4 class="footer-head">Consortium &amp; Open Source</h4>
             <ul class="footer-links">
-              <li><a href="labs.html?source=local-repo">Institute Simulators</a></li>
               <li><a href="labs.html?dept=fe">Engineering Sciences (FE)</a></li>
               <li><a href="labs.html?disc=math">Mathematics Labs</a></li>
               <li><a href="https://github.com/virtual-labs" target="_blank" rel="noopener">MoE Virtual Labs GitHub</a></li>
@@ -252,10 +402,11 @@
         </div>
         <div class="footer-bottom">
           <span>&copy; 2026 Zeal College of Engineering &amp; Research (ZCOER), Pune &mdash; Open Engineering Laboratories</span>
-          <span>2,469 Virtual Labs &middot; Aligned with MoE Virtual Labs Phase-3</span>
+          <span><span data-stat="totalLabs">${ps.totalLabs.toLocaleString()}</span> Unified Labs &middot; <span data-stat="branchCount">${ps.branchCount}</span> Branches &middot; Zero-Login Offline Ready</span>
         </div>
       </div>
     `;
+    if (ZCOER.applyCanonicalStats) ZCOER.applyCanonicalStats(footerEl);
   }
 
   ZCOER.escapeHtml = escapeHtml;

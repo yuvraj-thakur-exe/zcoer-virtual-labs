@@ -1,10 +1,13 @@
 /**
- * Phase 2: PC-First Cache Service (Memory + Local SQLite Persistence + Optional Redis)
- * Runs entirely on the PC by default; attaches to Redis only if REDIS_URL is configured.
+ * ZCOER Virtual Labs — Local-First + Redis Scale Cache, Coalescing & Rate-Limiting Service
+ * Supports 180-900 concurrent classroom users via Redis (with bounded RAM LRU + SQLite fallback),
+ * in-flight request coalescing for identical compiler/catalog requests, and bounded semaphores.
  */
 const Redis = require('ioredis');
 const config = require('../config');
 const localDb = require('./local-db');
+
+const MAX_MEM_KEYS = 2000;
 
 class CacheService {
   constructor() {
@@ -12,11 +15,15 @@ class CacheService {
     this.client = null;
     this.lastError = null;
     this.memoryStore = new Map();
+    this.inflight = new Map();
+    this.semaphores = new Map();
     this.stats = {
       hits: 0,
       misses: 0,
       sets: 0,
-      flushes: 0
+      flushes: 0,
+      coalesced: 0,
+      queuedRuns: 0
     };
     this.activity = [];
     this.rateBuckets = new Map();
@@ -31,9 +38,9 @@ class CacheService {
       this.client = new Redis(url, {
         keyPrefix: config.redis.prefix,
         lazyConnect: true,
-        maxRetriesPerRequest: 1,
+        maxRetriesPerRequest: 2,
         enableOfflineQueue: false,
-        retryStrategy: () => null
+        retryStrategy: (times) => (times <= 3 ? Math.min(times * 200, 1000) : null)
       });
 
       this.client.on('ready', () => {
@@ -52,6 +59,18 @@ class CacheService {
     } catch (err) {
       this.mode = 'pc-local-cache';
       this.lastError = err.message;
+    }
+  }
+
+  _setMem(key, value, ttlSeconds) {
+    if (this.memoryStore.has(key)) this.memoryStore.delete(key);
+    this.memoryStore.set(key, {
+      value,
+      expiresAt: Date.now() + ttlSeconds * 1000
+    });
+    while (this.memoryStore.size > MAX_MEM_KEYS) {
+      const oldestKey = this.memoryStore.keys().next().value;
+      this.memoryStore.delete(oldestKey);
     }
   }
 
@@ -75,13 +94,9 @@ class CacheService {
     }
     if (mem) this.memoryStore.delete(key);
 
-    // Check PC SQLite persistent cache before reporting miss
     const persisted = localDb.getCache(key);
     if (persisted !== null) {
-      this.memoryStore.set(key, {
-        value: persisted,
-        expiresAt: Date.now() + config.redis.defaultTtlSeconds * 1000
-      });
+      this._setMem(key, persisted, config.redis.defaultTtlSeconds);
       this.stats.hits++;
       return persisted;
     }
@@ -92,10 +107,7 @@ class CacheService {
 
   async set(key, value, ttlSeconds = config.redis.defaultTtlSeconds) {
     this.stats.sets++;
-    this.memoryStore.set(key, {
-      value,
-      expiresAt: Date.now() + ttlSeconds * 1000
-    });
+    this._setMem(key, value, ttlSeconds);
     localDb.setCache(key, value, ttlSeconds);
 
     if (this.client && this.mode === 'redis-connected') {
@@ -139,6 +151,42 @@ class CacheService {
     return { flushed: true, timestamp: new Date().toISOString() };
   }
 
+  async coalesce(key, workFn) {
+    if (this.inflight.has(key)) {
+      this.stats.coalesced++;
+      return this.inflight.get(key);
+    }
+    const p = Promise.resolve().then(() => workFn());
+    this.inflight.set(key, p);
+    try {
+      return await p;
+    } finally {
+      this.inflight.delete(key);
+    }
+  }
+
+  async runQueued(poolName, maxConcurrent, workFn) {
+    let pool = this.semaphores.get(poolName);
+    if (!pool) {
+      pool = { active: 0, waitQueue: [] };
+      this.semaphores.set(poolName, pool);
+    }
+    if (pool.active >= maxConcurrent) {
+      this.stats.queuedRuns++;
+      await new Promise((resolve) => pool.waitQueue.push(resolve));
+    }
+    pool.active++;
+    try {
+      return await workFn();
+    } finally {
+      pool.active--;
+      if (pool.waitQueue.length) {
+        const next = pool.waitQueue.shift();
+        next();
+      }
+    }
+  }
+
   async trackLaunch(expId, label) {
     const key = `launches:${expId}`;
     let count = localDb.incrementCounter(key);
@@ -161,12 +209,19 @@ class CacheService {
     return count;
   }
 
-  async checkRateLimit(ip, limit = 120, windowSeconds = 60) {
-    const key = `rl:${ip}`;
+  async checkRateLimit(actorKey, limit = 600, windowSeconds = 60) {
+    const key = `rl:${actorKey}`;
     if (this.client && this.mode === 'redis-connected') {
       try {
-        const count = await this.client.incr(key);
-        if (count === 1) await this.client.expire(key, windowSeconds);
+        const multi = this.client.multi();
+        multi.incr(key);
+        multi.ttl(key);
+        const results = await multi.exec();
+        const count = Number(results && results[0] && results[0][1]) || 1;
+        const ttl = Number(results && results[1] && results[1][1]);
+        if (count === 1 || ttl < 0) {
+          await this.client.expire(key, windowSeconds);
+        }
         return { allowed: count <= limit, remaining: Math.max(0, limit - count) };
       } catch (err) {
         this.lastError = err.message;
@@ -177,6 +232,11 @@ class CacheService {
     const bucket = this.rateBuckets.get(key);
     if (!bucket || bucket.resetAt <= now) {
       this.rateBuckets.set(key, { count: 1, resetAt: now + windowSeconds * 1000 });
+      if (this.rateBuckets.size > 5000) {
+        for (const [bk, bv] of this.rateBuckets.entries()) {
+          if (bv.resetAt <= now) this.rateBuckets.delete(bk);
+        }
+      }
       return { allowed: true, remaining: limit - 1 };
     }
     bucket.count++;
@@ -191,9 +251,12 @@ class CacheService {
       prefix: config.redis.prefix,
       ttlSeconds: config.redis.defaultTtlSeconds,
       memoryKeys: this.memoryStore.size,
+      inflightKeys: this.inflight.size,
       sqliteCachedKeys: localDb.getCounts().cacheKeys,
       hits: this.stats.hits,
       misses: this.stats.misses,
+      coalesced: this.stats.coalesced,
+      queuedRuns: this.stats.queuedRuns,
       hitRatio: total ? `${((this.stats.hits / total) * 100).toFixed(1)}%` : '0.0%',
       flushes: this.stats.flushes,
       recentActivity: this.activity.slice(0, 10),
@@ -203,7 +266,11 @@ class CacheService {
 
   async close() {
     if (this.client) {
-      try { await this.client.quit(); } catch (e) {}
+      try {
+        await this.client.quit();
+      } catch {
+        this.client.disconnect();
+      }
     }
   }
 }
