@@ -1,16 +1,43 @@
 # ZCOER Virtual Labs
 
-Offline-ready Engineering & Science Virtual Laboratories platform (Installable PWA + Local PC Suite) for **Zeal College of Engineering & Research (ZCOER), Pune**, integrating **306 complete laboratories and 2,788 experiments across 11 disciplines** alongside **17 specialized interactive simulation benches** and **16 locally cloned MoE `github.com/virtual-labs` repositories**.
+Production-ready Engineering & Science Virtual Laboratories platform (Installable PWA + Local PC Suite + Hybrid Express/Redis/SQLite Backend) for **Zeal College of Engineering & Research (ZCOER), Pune**, unifying **2,469 labs** across **12 engineering branches**, **10 disciplines**, and **43 subject categories**:
 
-**Live Web Portal (Firebase Hosting CDN):** **https://zcoer-virtual-labs.web.app**
+- **16** Interactive HiDPI Simulation Benches (zero-install, offline-ready)
+- **17** Institute Simulator Modules (IIT Bombay, IIIT Hyderabad, IIT Delhi, IIT Kanpur, COEP Pune, NITK Surathkal, DEI Agra)
+- **2,436** National Consortium Labs across **271** lab suites (aligned with MoE Virtual Labs Phase-3)
+- **57-Environment Web Compiler IDE** (`/compiler` & `/ide`)
 
-## Deploy on Firebase Hosting
+**Live Public Portal (Firebase Hosting CDN):** **https://zcoer-virtual-lab.web.app**
+
+---
+
+## Hybrid Architecture (Designed for 80–180 Concurrent Students)
+
+```
+Students & Faculty (80–180 concurrent browsers / tablets)
+   │
+   ├── Static Assets, Catalog, Workbench & 16 HiDPI Sims ──► Firebase Hosting CDN (global edge cache)
+   │                                                          + Service Worker (offline-first PWA)
+   │
+   └── Dynamic APIs (Auth, Attendance, Observations, Sync) ─► Express Backend (Node.js 20+)
+                                                              ├── Redis (sessions, rate limiting, hot cache)
+                                                              ├── SQLite (local PC / offline lab mode)
+                                                              └── Optional Supabase / Firestore sync
+```
+
+- **Graceful degradation**: If the backend or network is temporarily unreachable during a lab session, students continue browsing labs, running simulations, recording observations, and exporting HTML/PDF reports from `localStorage` + Service Worker cache. Progress indicators clearly separate local-only vs. synced state.
+- **Directory performance**: Labs directory paginates the unified 2,469-lab catalog (`10`/`25`/`50`/`100` per page), debounces live search, keeps filter state shareable in the URL (`?dept=aids&cat=...&type=...&q=...`), and only loads heavy simulation scripts when a student opens the workbench.
+
+---
+
+## Deploy Publicly on Firebase Hosting
+
 ```bash
 npm run build:firebase
 firebase deploy --only hosting
 ```
 
-## One-Line Install & Run Offline
+## One-Line Local / Offline Lab Setup
 
 ### Windows (PowerShell)
 ```powershell
@@ -22,48 +49,55 @@ irm https://raw.githubusercontent.com/yuvraj-thakur-exe/zcoer-virtual-labs/main/
 curl -fsSL https://raw.githubusercontent.com/yuvraj-thakur-exe/zcoer-virtual-labs/main/scripts/install.sh | bash
 ```
 
-### Manual Clone & One-Command Setup
+### Manual Clone & Start
 ```bash
 git clone --depth 1 https://github.com/yuvraj-thakur-exe/zcoer-virtual-labs.git
 cd zcoer-virtual-labs
 npm install --omit=dev && npm run setup && npm start
 ```
-On Windows, double-click **`Start-ZCOER-Virtual-Labs.bat`** to start locally anytime, run **`Scrape-Browser-All-Pages.bat`** (`npm run crawl:iitb`) to crawl every navigation & DataTable page of `https://iitb.vlabs.co.in/` in real Chrome/Edge link-by-link, or run **`Sync-IITB-And-Launch.bat`** (`npm run sync:iitb`) for instant JSON sync.
+On Windows, double-click **`Start-ZCOER-Virtual-Labs.bat`** to start locally at `http://localhost:8780`.
 
-## Key Features
-- **Automatic Local PC Caching (`sw.js` + `node:sqlite`)**: Every page, simulation bench, vendor asset, cloned MoE experiment, and the complete `2,788`-experiment directory caches silently on the first launch so labs load reliably offline on the PC.
-- **306 Labs & 2,788 Experiments Across 11 Disciplines**:
-  - Electronics & Communications (`34` labs / `329` exps)
-  - Computer Science & Engineering (`46` labs / `421` exps)
-  - Electrical Engineering (`33` labs / `333` exps)
-  - Mechanical Engineering (`30` labs / `293` exps)
-  - Civil Engineering (`27` labs / `222` exps)
-  - Chemical Engineering (`50` labs / `382` exps)
-  - Biotechnology & Biomedical Engineering (`34` labs / `325` exps)
-  - Physical Sciences (`28` labs / `257` exps)
-  - Chemical Sciences (`16` labs / `152` exps)
-  - Mathematics (`3` labs / `30` exps)
-  - Design Engineering & Interdisciplinary (`5` labs / `44` exps)
-- **17 Specialized HiDPI Simulation Benches**:
-  1. Kirchhoff's Laws (KCL & KVL), Wheatstone Bridge Galvanometer Null & Thevenin Maximum Power Transfer
-  2. Sorting Algorithms (Pseudocode Trace + Empirical 5-Algo Benchmark)
-  3. BST & Weighted Graph Pathfinding (BFS, DFS, Dijkstra, Binary Search Tree)
-  4. RSA Cryptography & IEEE-754 32-Bit Floating-Point Inspector
-  5. Linear Regression via Batch Gradient Descent
-  6. Digital Logic Gates, Half/Full Adders, 4:1 MUX & Timing Waveform Scope
-  7. PN Junction Diode Shockley V-I Curve & IC 741 Op-Amp Clipping Scope
-  8. 2nd-Order Control Systems Step Response & AM/FM/BPSK Modulation
-  9. Ohm's Law, RC Step Transients & Series RLC AC Resonance Analyzer
-  10. Separately Excited DC Motor Load & Speed-Torque Bench
-  11. Cantilever & Simply Supported Beam SFD, BMD & Deflection
-  12. 2-DOF Planar Robotic Arm & Grashof 4-Bar Linkage Mechanism
-  13. Bernoulli Venturi Meter & Reynolds Pipe Flow Analyzer
-  14. Young's Double-Slit Interference & Fourier Harmonic Synthesizer
-  15. 2x2 Matrix Transformations, Determinant & Eigenvalues
-  16. Arrhenius Chemical Kinetics & Henderson-Hasselbalch Buffer Equilibrium
-  17. Michaelis-Menten Enzyme Kinetics & Microbial Logistic Growth
-- **Self-Service Student ZPRN Login, Gated Teacher Portal & Admin Confirmation (`/login`, `/zeal`, `/index.html/zeal`)**:
-  - **Direct Student ZPRN Sign-In**: Any student signs in directly using their College ZPRN Number & Password (`ZPRN2024CS001`..`ME004` pre-seeded with `Zcoer@2024`, or any new College ZPRN activates automatically on first login — no manual student creation needed).
-  - **Teacher Registration & Admin Confirmation (`/index.html/zeal`)**: Faculty/Teachers register on `/login` (`Register Teacher`) and wait for confirmation from Admin at **`https://zcoer-virtual-labs.web.app/index.html/zeal`** (`ZCOER-ADMIN` / `ZealAdmin@2026`, configurable via `ZCOER_ADMIN_PASS`).
-  - **Lab Lecture & Student Presenty Reports**: Approved teachers conduct Lab Lectures, review student attendance (`Present`/`Absent` + completed experiments/readings), toggle roll call, and export printable HTML/PDF & CSV Attendance Reports.
-- **Observation Tables, Bookmarks & HTML/PDF Reports**: Streamlined Phase-3 practical workbench (quiz-free) with per-ZPRN progress isolation and JSON PC backup/restore inside the Lab Report Export tab.
+---
+
+## Unified Lab Catalog Breakdown
+
+| Metric | Count |
+| --- | --- |
+| Total Unified Labs | **2,469** |
+| Consortium Lab Suites | **271** |
+| Interactive HiDPI Benches | **16** |
+| Institute Simulator Modules | **17** |
+| ZCOER Branches Covered | **12** (`COMP`, `IT`, `AI&DS`, `AI&ML`, `E&TC`, `E&CE`, `ELEC`, `MECH`, `ROBO`, `CIVIL`, `CHEM`, `FE`) |
+| Active Disciplines | **10** |
+| Subject Categories | **43** |
+| Web Compiler Environments | **57** |
+
+---
+
+## Security & Environment Configuration
+
+Never commit credentials or default admin passwords to source control. Configure secrets via environment variables (see `.env.example`):
+
+- `ZCOER_ADMIN_PASS` — Required in production (`NODE_ENV=production`) for the Admin Teacher-Approval Console (`/zeal` / `/index.html/zeal`).
+- `REDIS_URL` — Optional Redis connection string for session caching, rate limiting, and hot catalog cache.
+- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — Optional cloud Postgres sync.
+- `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` — Optional Firebase Admin SDK integration.
+
+### Authentication & Faculty Workflows
+- **Student ZPRN Login**: Students sign in using their College ZPRN and password (rate-limited API with scrypt password hashing).
+- **Teacher Registration & Approval**: Faculty register and remain pending until approved by an authenticated admin in `/zeal`.
+- **Lab Lectures & Attendance**: Approved teachers manage lab lectures, record Present/Absent status, and export CSV/HTML/PDF reports.
+
+---
+
+## Verification & Quality Scripts
+
+```bash
+npm test                  # Automated API, auth, cache, and route tests (10/10)
+npm run validate:descriptor  # Validate lab-descriptor.json against official ph3-lab-mgmt schema
+npm run build:firebase    # Stage clean static bundle into dist/
+```
+
+## License
+
+AGPL-3.0 — Maintained for engineering education at Zeal College of Engineering & Research (ZCOER), Pune.

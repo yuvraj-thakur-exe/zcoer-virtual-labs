@@ -170,7 +170,11 @@ class LocalDatabase {
       stmt.run(a.zprn, a.fullName, a.department, a.division, a.role, hashPassword(a.pass), now);
     }
 
-    const adminPass = process.env.ZCOER_ADMIN_PASS || 'ZealAdmin@2026';
+    const envAdminPass = process.env.ZCOER_ADMIN_PASS || '';
+    if (!envAdminPass && process.env.NODE_ENV === 'production') {
+      console.warn('[SECURITY] ZCOER_ADMIN_PASS is not set in production. Set a strong secret in environment variables before exposing admin endpoints.');
+    }
+    const adminPass = envAdminPass || 'ZealAdmin@2026';
     this.db.prepare('INSERT OR IGNORE INTO admin_config (admin_id, pass_hash, updated_at) VALUES (?, ?, ?)').run('ZCOER-ADMIN', hashPassword(adminPass), now);
 
     const lecCount = this.db.prepare('SELECT COUNT(*) AS c FROM lab_lectures').get().c;

@@ -654,11 +654,27 @@
         if (catQuickPills) catQuickPills.style.display = 'none';
       }
 
-      if (activeTab === 'bookmarks') { renderBookmarks(); return; }
-      if (activeTab === 'completed') { renderCompleted(); return; }
+      if (activeTab === 'bookmarks') { renderBookmarks(); syncUrl(); return; }
+      if (activeTab === 'completed') { renderCompleted(); syncUrl(); return; }
       updateHeadingAndCrumb();
       if (layout === 'table') renderUnifiedTable();
       else renderUnifiedGrouped();
+      syncUrl();
+    }
+
+    function syncUrl() {
+      if (!global.history || !global.history.replaceState) return;
+      const u = new URL(global.location.href);
+      u.search = '';
+      if (activeTab !== 'all') u.searchParams.set('source', activeTab);
+      if (activeBranch !== 'all') u.searchParams.set('dept', activeBranch);
+      if (activeDisc !== 'all') u.searchParams.set('disc', activeDisc);
+      if (activeCat !== 'all') u.searchParams.set('cat', activeCat);
+      if (activeType !== 'all') u.searchParams.set('type', activeType);
+      if (activeInst !== 'all') u.searchParams.set('inst', activeInst);
+      if (layout === 'table') u.searchParams.set('layout', 'table');
+      if (searchTerm.trim()) u.searchParams.set('q', searchTerm.trim());
+      global.history.replaceState({}, '', u.pathname + u.search);
     }
 
     document.querySelectorAll('[data-tab]').forEach((btn) => {
@@ -706,11 +722,15 @@
       populateCategorySelect();
       render();
     });
+    let searchDebounceTimer = null;
     searchInput?.addEventListener('input', (e) => {
       searchTerm = e.target.value;
       currentPage = 1;
-      updateTabLabels();
-      render();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        updateTabLabels();
+        render();
+      }, 120);
     });
     clearBtn?.addEventListener('click', resetAllFilters);
 
