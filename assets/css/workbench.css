@@ -627,13 +627,74 @@ body.fs-page {
   font-size: 12.5px;
   padding: 4px 10px;
 }
+.fs-shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.fs-shell.guide-open {
+  grid-template-columns: 330px minmax(0, 1fr);
+}
+.fs-guide {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100vh - 56px);
+  position: sticky;
+  top: 56px;
+  overflow: hidden;
+}
+.fs-guide[hidden] {
+  display: none;
+}
+.fs-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.fs-guide-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.fs-guide-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.fs-guide-body h4 {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin: 0 0 8px;
+}
 .fs-viewport {
   flex: 1;
+  min-width: 0;
+  min-height: 0;
   width: 100%;
   padding: 14px 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overflow-x: hidden;
 }
 .fs-viewport .sim-shell {
   min-height: calc(100vh - 150px);
@@ -643,6 +704,21 @@ body.fs-page {
 }
 .fs-viewport .repo-sim-iframe {
   min-height: calc(100vh - 165px);
+}
+@media (max-width: 960px) {
+  .fs-shell.guide-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fs-guide {
+    position: relative;
+    top: 0;
+    max-height: 46vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .fs-title, .fs-meta {
+    max-width: 240px;
+  }
 }
 
 /* ---------- Analog & Circuit Trainer Instrument Bar ---------- */

@@ -1462,6 +1462,7 @@
       if (isFullscreen) {
         if (fsBackBtn) fsBackBtn.href = buildUnitHref('simulation', { sim: simMode, sub: activeSubIdx >= 0 ? String(activeSubIdx) : '' });
         if (fsReportLink) fsReportLink.href = buildUnitHref('report');
+        renderFullscreenGuide(exp);
       }
       const wsCrumb = document.getElementById('wsBreadcrumb');
       if (wsCrumb) {
@@ -2203,6 +2204,109 @@
         const isWide = layoutEl.classList.toggle('ws-focus');
         focusBtn.className = isWide ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
         focusBtn.textContent = isWide ? 'Show Sidebar' : 'Wide View';
+        global.dispatchEvent(new Event('resize'));
+      });
+    }
+
+    // ---------- Unified Fullscreen Simulation Guide & Browser Fullscreen API ----------
+    const fsShell = document.getElementById('fsWorkspaceShell');
+    const fsGuidePanel = document.getElementById('fsGuidePanel');
+    const fsGuideBody = document.getElementById('fsGuideBody');
+    const fsGuideToggle = document.getElementById('fsGuideToggle');
+    const fsGuideClose = document.getElementById('fsGuideClose');
+    const fsNativeBtn = document.getElementById('fsNativeBtn');
+    let activeGuideTab = 'aim';
+
+    function renderFullscreenGuide(exp) {
+      if (!fsGuideBody || !exp) return;
+      const checks = ZCOER.storage.getStepChecks(exp.id) || {};
+      if (activeGuideTab === 'aim') {
+        const objs = deriveObjectives(exp);
+        fsGuideBody.innerHTML = `
+          <h4>Lab Aim</h4>
+          <p style="margin:0 0 14px; color:var(--ink);">${esc(exp.aim || 'Perform the interactive simulation and record observations.')}</p>
+          <h4>Objectives</h4>
+          <ul style="padding-left:18px; margin:0 0 14px;">${objs.map((o) => `<li style="margin-bottom:6px;">${esc(o)}</li>`).join('')}</ul>
+          <h4>Virtual Apparatus</h4>
+          <ul style="padding-left:18px; margin:0;">${deriveApparatus(exp).map((a) => `<li style="margin-bottom:4px;">${esc(a)}</li>`).join('')}</ul>
+        `;
+      } else if (activeGuideTab === 'steps') {
+        const steps = Array.isArray(exp.procedure) ? exp.procedure : [];
+        fsGuideBody.innerHTML = `
+          <h4>Guided Procedure (${steps.length} Steps)</h4>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${steps.length ? steps.map((st, idx) => {
+              const k = `proc:${idx}`;
+              const done = Boolean(checks[k]);
+              return `<label class="ws-check-item ${done ? 'is-done' : ''}" style="padding:8px 10px; font-size:12.5px;">
+                <input type="checkbox" data-fg-chk="${k}" ${done ? 'checked' : ''} />
+                <span><strong>${idx + 1}.</strong> ${esc(st)}</span>
+              </label>`;
+            }).join('') : '<p>Follow the on-screen simulation controls, vary parameters systematically, and log readings in your Lab Report.</p>'}
+          </div>
+        `;
+        fsGuideBody.querySelectorAll('[data-fg-chk]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            ZCOER.storage.toggleStepCheck(exp.id, cb.getAttribute('data-fg-chk'));
+            cb.closest('.ws-check-item').classList.toggle('is-done', cb.checked);
+          });
+        });
+      } else if (activeGuideTab === 'theory') {
+        fsGuideBody.innerHTML = `<h4>Theory &amp; Equations</h4><div class="ws-prose" style="font-size:12.5px;">${exp.theory || '<p>Review the complete equations inside the Theory page.</p>'}</div>`;
+      } else {
+        fsGuideBody.innerHTML = `
+          <h4>Troubleshooting &amp; Controls</h4>
+          <ul style="padding-left:18px; margin:0 0 12px;">
+            <li style="margin-bottom:6px;">Use <strong>Reset</strong> inside the simulation toolbar if readings freeze or parameters go out of range.</li>
+            <li style="margin-bottom:6px;">Use <strong>Guide</strong> to collapse this panel for maximum canvas width.</li>
+            <li style="margin-bottom:6px;">Press <strong>Ctrl+K</strong> to switch labs quickly.</li>
+            <li style="margin-bottom:6px;">Use <strong>Lab Report</strong> to print or export your recorded observations as PDF/HTML.</li>
+          </ul>
+          <a href="${esc(buildUnitHref('references'))}" class="btn btn-secondary btn-sm">Open References</a>
+        `;
+      }
+    }
+
+    function setGuideOpen(open) {
+      if (!fsShell || !fsGuidePanel || !fsGuideToggle) return;
+      fsGuidePanel.hidden = !open;
+      fsShell.classList.toggle('guide-open', open);
+      fsGuideToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fsGuideToggle.className = open ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      if (open && current && current.exp) renderFullscreenGuide(current.exp);
+      setTimeout(() => global.dispatchEvent(new Event('resize')), 60);
+    }
+
+    if (fsGuideToggle) fsGuideToggle.addEventListener('click', () => setGuideOpen(fsGuidePanel ? fsGuidePanel.hidden : false));
+    if (fsGuideClose) fsGuideClose.addEventListener('click', () => setGuideOpen(false));
+    document.querySelectorAll('[data-fgtab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGuideTab = btn.getAttribute('data-fgtab') || 'aim';
+        document.querySelectorAll('[data-fgtab]').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (current && current.exp) renderFullscreenGuide(current.exp);
+      });
+    });
+
+    if (fsNativeBtn) {
+      fsNativeBtn.addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+            fsNativeBtn.textContent = 'Exit Fullscreen';
+          } else {
+            await document.exitFullscreen();
+            fsNativeBtn.textContent = 'Fullscreen';
+          }
+        } catch (_err) {
+          showToast('Browser fullscreen unavailable — using maximized view');
+        }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        fsNativeBtn.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
         global.dispatchEvent(new Event('resize'));
       });
     }

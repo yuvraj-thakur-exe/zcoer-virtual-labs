@@ -32,14 +32,34 @@
 
     <div class="fs-top-right">
       <span id="wsToast" class="badge badge-success" style="display:none;">Saved</span>
+      <button id="fsGuideToggle" type="button" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="fsGuidePanel" title="Toggle Experiment Guide (Aim, Theory &amp; Procedure)">Guide</button>
       <select id="wsExpSelect" class="select fs-select" aria-label="Switch Lab"></select>
       <div id="fsDynamicCtrls" class="fs-dyn-ctrls"></div>
+      <button id="fsNativeBtn" type="button" class="btn btn-secondary btn-sm" title="Toggle Browser Fullscreen">Fullscreen</button>
       <a id="fsReportLink" href="report.html" class="btn btn-secondary btn-sm">Lab Report</a>
       <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle color theme"></button>
     </div>
   </header>
 
-  <main id="wsMain" class="fs-viewport" aria-live="polite"></main>
+  <div id="fsWorkspaceShell" class="fs-shell">
+    <aside id="fsGuidePanel" class="fs-guide" aria-label="Experiment Guide" hidden>
+      <div class="fs-guide-head">
+        <span>Experiment Guide</span>
+        <button id="fsGuideClose" type="button" class="icon-btn" aria-label="Close Experiment Guide">&times;</button>
+      </div>
+      <div class="fs-guide-tabs" role="tablist" aria-label="Guide sections">
+        <button type="button" class="filter-pill active" data-fgtab="aim" role="tab" aria-selected="true">Aim</button>
+        <button type="button" class="filter-pill" data-fgtab="steps" role="tab" aria-selected="false">Steps</button>
+        <button type="button" class="filter-pill" data-fgtab="theory" role="tab" aria-selected="false">Theory</button>
+        <button type="button" class="filter-pill" data-fgtab="help" role="tab" aria-selected="false">Help</button>
+      </div>
+      <div id="fsGuideBody" class="fs-guide-body">
+        <p style="font-size:13px; color:var(--muted);">Loading experiment guide...</p>
+      </div>
+    </aside>
+
+    <main id="wsMain" class="fs-viewport" aria-live="polite"></main>
+  </div>
 
   <script src="assets/js/core/icons.js"></script>
   <script src="assets/js/core/canvas.js"></script>
