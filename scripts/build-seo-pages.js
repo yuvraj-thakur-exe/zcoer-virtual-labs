@@ -486,21 +486,23 @@ function buildSeoPages() {
         </section>
 
         <section style="margin-bottom:28px;">
-          <h2 style="font-size:19px; font-weight:800; margin-bottom:10px;">Consortium Laboratory Suites (${deptSuites.length})</h2>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Laboratory Name</th><th>Category</th><th>Institute</th><th>Action</th></tr></thead>
-              <tbody>
-                ${deptSuites.slice(0, 30).map((s) => `
-                  <tr>
-                    <td><strong>${esc(s.n)}</strong></td>
-                    <td>${esc(cats[s.c] || 'Engineering')}</td>
-                    <td>${esc(s.p)}</td>
-                    <td><a href="/labs.html?dept=${encodeURIComponent(b.id)}&amp;q=${encodeURIComponent(s.n)}" style="color:var(--primary); font-weight:600;">View Modules &rarr;</a></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <h2 style="font-size:19px; font-weight:800; margin:0;">Featured Laboratory Suites (${deptSuites.length})</h2>
+            <a href="/labs.html?dept=${encodeURIComponent(b.id)}" class="btn btn-secondary btn-sm">Browse All ${deptSuites.length} Suites &rarr;</a>
+          </div>
+          <div class="grid-3">
+            ${deptSuites.slice(0, 12).map((s) => `
+              <a href="/labs.html?dept=${encodeURIComponent(b.id)}&amp;suite=${encodeURIComponent(s.id)}" class="card card-hover suite-tile">
+                <div>
+                  <span class="badge badge-primary">${esc(cats[s.c] || 'Engineering')}</span>
+                  <h3 style="font-size:14.5px; font-weight:700; color:var(--ink); margin-top:8px; line-height:1.35;">${esc(s.n)}</h3>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
+                  <strong>${esc(s.p)}</strong>
+                  <span style="color:var(--primary); font-weight:600;">Open Suite &rarr;</span>
+                </div>
+              </a>
+            `).join('')}
           </div>
         </section>
       `

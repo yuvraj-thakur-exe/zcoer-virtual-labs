@@ -184,7 +184,7 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
     // Featured Interactive Workbenches (from preloaded experiments.js)
     const featuredGrid = document.getElementById('featuredBenchesGrid');
     if (featuredGrid && ZCOER.experiments) {
-      const picks = ['kirchhoff-kcl-kvl', 'sorting-algo', 'logic-gates', 'cantilever-beam', 'linear-regression-ml', 'dc-motor-load', 'planar-2dof-robot', 'crypto-arch']
+      const picks = ['kirchhoff-kcl-kvl', 'sorting-algo', 'logic-gates', 'cantilever-beam', 'linear-regression-ml', 'planar-2dof-robot']
         .map((id) => ZCOER.experiments[id])
         .filter(Boolean);
       featuredGrid.innerHTML = picks.map((e) => `
@@ -205,10 +205,10 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
       `).join('');
     }
 
-    // Render 12 Engineering Branches asynchronously from compact IndexedDB-cached index
+    // Render 11 Engineering Branches asynchronously from compact IndexedDB-cached index
     const discGrid = document.getElementById('disciplinesGrid');
     if (discGrid) {
-      discGrid.innerHTML = '<div style="grid-column:1/-1; padding:18px; text-align:center; color:var(--muted); font-size:13.5px;">Loading 12 engineering branches from local index...</div>';
+      discGrid.innerHTML = '<div style="grid-column:1/-1; padding:18px; text-align:center; color:var(--muted); font-size:13.5px;">Loading 11 engineering branches from local index...</div>';
       try {
         const u = await ZCOER.ensureCatalog();
         if (ZCOER.applyCanonicalStats) ZCOER.applyCanonicalStats(document, u.stats);
@@ -244,7 +244,7 @@ Enter two integers: <span style="color:#FBBF24;">17 25</span>
     const aboutCopy = {
       overview: 'ZCOER Virtual Labs delivers interactive physical modeling, browser code execution, and structured practical workflows directly on student workstations without login walls or lab bottlenecks.',
       features: 'Powered by an IndexedDB-cached local search index, dynamic on-demand simulator modules, Service Worker asset caching, and Redis-deduplicated compiler execution for 180+ simultaneous classroom users.',
-      objectives: 'Provide unified access across 12 engineering branches and 43 categories with consistent aim, equations, checklists, calibrated instruments, and printable PDF reports.'
+      objectives: 'Provide unified access across 11 engineering branches and 38 categories with consistent aim, equations, checklists, calibrated instruments, and printable PDF reports.'
     };
     const aboutBody = document.getElementById('aboutTabBody');
     document.querySelectorAll('#aboutTabBar [data-about]').forEach((btn) => {
