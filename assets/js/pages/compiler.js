@@ -1147,6 +1147,8 @@ builtins.input = __zcoer_input
     const breadcrumbFileEl = document.getElementById('cmpBreadcrumbFile');
     const statusLangPillEl = document.getElementById('cmpStatusLangPill');
     const layoutBtn = document.getElementById('cmpLayoutBtn');
+    const fullscreenBtn = document.getElementById('cmpFullscreenBtn');
+    const fsBackBtn = document.getElementById('cmpFsBackBtn');
     const actFindBtn = document.getElementById('cmpActFindBtn');
     const actSnipBtn = document.getElementById('cmpActSnipBtn');
     const actAiBtn = document.getElementById('cmpActAiBtn');
@@ -1948,8 +1950,7 @@ builtins.input = __zcoer_input
       if (!rows.length) {
         rows.push(`
           <div style="padding:14px 10px; text-align:center; font-size:12px; color:var(--vsc-muted);">
-            <div>Workspace has no files.</div>
-            <button type="button" id="cmpRestoreDefaultsBtn" class="cmp-empty-link" style="margin-top:6px;">Restore Starter Files</button>
+            <div>No files in workspace. Click New File above to create one.</div>
           </div>
         `);
       }
@@ -1979,14 +1980,6 @@ builtins.input = __zcoer_input
         renameInput.addEventListener('blur', commit);
         return;
       }
-
-      explorerTreeEl.querySelector('#cmpRestoreDefaultsBtn')?.addEventListener('click', () => {
-        vfs.hiddenBuiltins = {};
-        persistWorkspace();
-        renderExplorerTree();
-        loadActiveContent();
-        showToast('Restored starter files');
-      });
 
       explorerTreeEl.querySelectorAll('[data-tree-dir]').forEach((el) => {
         const dp = el.getAttribute('data-tree-dir');
@@ -4079,11 +4072,17 @@ builtins.input = __zcoer_input
           const rawVal = termInputEl.value;
           const parts = rawVal.split(/\s+/);
           const last = parts[parts.length - 1] || '';
-          const lastLower = last.toLowerCase();
-          if (!lastLower) return;
-          const dirEntries = (listDirEntries(sess.cwd, sess.cwd) || []).map((x) => x.name.replace(/\*$/, ''));
-          const pool = parts.length <= 1 ? SHELL_CMDS.concat(dirEntries) : dirEntries.concat(SHELL_CMDS);
-          const hit = pool.find((m) => m.toLowerCase().startsWith(lastLower));
+          if (!last) return;
+          let searchDir = sess.cwd;
+          let prefixPath = '';
+          const slashIdx = last.lastIndexOf('/');
+          if (slashIdx >= 0) {
+            prefixPath = last.slice(0, slashIdx + 1);
+            searchDir = normalizeVfsPath(prefixPath.replace(/\/+$/, '') || (last.startsWith('~') ? '~' : '.'), sess.cwd);
+          }
+          const dirEntries = (listDirEntries(searchDir, sess.cwd) || []).map((x) => prefixPath + x.name.replace(/\*$/, ''));
+          const pool = parts.length <= 1 ? [...SHELL_CMDS, ...dirEntries] : [...dirEntries, ...SHELL_CMDS];
+          const hit = pool.find((m) => m.toLowerCase().startsWith(last.toLowerCase()));
           if (hit) {
             parts[parts.length - 1] = hit;
             termInputEl.value = parts.join(' ') + (hit.endsWith('/') ? '' : ' ');
@@ -4234,9 +4233,7 @@ builtins.input = __zcoer_input
         openContextMenu(e.clientX, e.clientY, [
           { label: 'New File...', run: () => openInlineCreate('file', '~') },
           { label: 'New Folder...', run: () => openInlineCreate('dir', '~') },
-          { label: 'Collapse All Folders', run: () => collapseAllBtn?.click() },
-          'sep',
-          { label: 'Restore Starter Files', run: () => { vfs.hiddenBuiltins = {}; persistWorkspace(); renderExplorerTree(); loadActiveContent(); showToast('Restored starter files'); } }
+          { label: 'Collapse All Folders', run: () => collapseAllBtn?.click() }
         ]);
       }
     });
@@ -4963,6 +4960,7 @@ builtins.input = __zcoer_input
         { kind: 'Command', title: 'Format Document', hint: 'Alt+Shift+F', run: formatDocument },
         { kind: 'Command', title: 'Go to Line Number', hint: 'Ctrl+G', run: () => openGoto() },
         { kind: 'Command', title: 'Toggle Word Wrap', hint: 'Alt+Z', run: () => toggleWordWrap() },
+        { kind: 'Command', title: 'Toggle Full Screen Mode (Back)', hint: 'F11', run: () => setIdeFullscreen(!isIdeFullscreen) },
         { kind: 'Command', title: 'Search Across All Files', hint: 'Ctrl+Shift+F', run: () => setSidebarView('search', false) },
         { kind: 'Command', title: 'Trigger Autocomplete Hints', hint: 'Ctrl+Space', run: () => triggerEditorAutocomplete() },
         { kind: 'Command', title: 'Toggle Integrated Terminal', hint: 'Ctrl+`', run: toggleTerminalPanel },
@@ -5022,23 +5020,172 @@ builtins.input = __zcoer_input
       paletteSearch?.focus();
     };
 
-    const triggerEditorAutocomplete = () => {
-      if (!cm || typeof global.CodeMirror !== 'function' || typeof global.CodeMirror.showHint !== 'function') return;
+    let isIdeFullscreen = false;
+    const setIdeFullscreen = (nextState) => {
+      isIdeFullscreen = Boolean(nextState);
+      document.body.classList.toggle('is-ide-fullscreen', isIdeFullscreen);
+      if (fullscreenBtn) {
+        fullscreenBtn.classList.toggle('is-active', isIdeFullscreen);
+        const lbl = fullscreenBtn.querySelector('span');
+        if (lbl) lbl.textContent = isIdeFullscreen ? 'Exit Full Screen' : 'Full Screen';
+        fullscreenBtn.setAttribute('aria-pressed', isIdeFullscreen ? 'true' : 'false');
+      }
+      if (fsBackBtn) {
+        fsBackBtn.style.display = isIdeFullscreen ? 'inline-flex' : 'none';
+      }
+      if (isIdeFullscreen) {
+        if (editorWrapEl) { editorWrapEl.style.minHeight = ''; editorWrapEl.style.maxHeight = ''; }
+        const cmEl = editorWrapEl?.querySelector('.CodeMirror');
+        if (cmEl) { cmEl.style.minHeight = ''; cmEl.style.maxHeight = ''; }
+      }
+      if (cm) setTimeout(() => cm.refresh(), 60);
+    };
+    fullscreenBtn?.addEventListener('click', () => setIdeFullscreen(!isIdeFullscreen));
+    fsBackBtn?.addEventListener('click', () => setIdeFullscreen(false));
+
+    const LANG_SNIPPET_HINTS = {
+      c: [
+        { label: 'printf', insert: 'printf("");', cursorBack: 3, kind: 'fn', detail: 'stdio.h' },
+        { label: 'scanf', insert: 'scanf("%d", &);', cursorBack: 2, kind: 'fn', detail: 'stdio.h' },
+        { label: 'main', insert: 'int main() {\n    \n    return 0;\n}', cursorBack: 15, kind: 'snip', detail: 'C entry point' },
+        { label: 'for', insert: 'for (int i = 0; i < n; i++) {\n    \n}', cursorBack: 2, kind: 'snip', detail: 'for loop' },
+        { label: 'while', insert: 'while () {\n    \n}', cursorBack: 9, kind: 'snip', detail: 'while loop' },
+        { label: 'if', insert: 'if () {\n    \n}', cursorBack: 9, kind: 'snip', detail: 'if block' }
+      ],
+      cpp: [
+        { label: 'std::cout', insert: 'std::cout <<  << std::endl;', cursorBack: 14, kind: 'fn', detail: 'iostream' },
+        { label: 'std::cin', insert: 'std::cin >> ;', cursorBack: 1, kind: 'fn', detail: 'iostream' },
+        { label: 'cout', insert: 'cout <<  << endl;', cursorBack: 9, kind: 'fn', detail: 'iostream' },
+        { label: 'cin', insert: 'cin >> ;', cursorBack: 1, kind: 'fn', detail: 'iostream' },
+        { label: 'main', insert: 'int main() {\n    \n    return 0;\n}', cursorBack: 15, kind: 'snip', detail: 'C++ main' },
+        { label: 'for', insert: 'for (int i = 0; i < n; i++) {\n    \n}', cursorBack: 2, kind: 'snip', detail: 'for loop' },
+        { label: 'std::vector', insert: 'std::vector<int> ', cursorBack: 0, kind: 'type', detail: 'STL vector' }
+      ],
+      python: [
+        { label: 'print', insert: 'print()', cursorBack: 1, kind: 'fn', detail: 'builtin' },
+        { label: 'input', insert: 'input("")', cursorBack: 2, kind: 'fn', detail: 'stdin' },
+        { label: 'def', insert: 'def ():', cursorBack: 3, kind: 'snip', detail: 'function' },
+        { label: 'for', insert: 'for i in range():', cursorBack: 2, kind: 'snip', detail: 'range loop' },
+        { label: 'ifmain', insert: 'if __name__ == "__main__":\n    ', cursorBack: 0, kind: 'snip', detail: 'entry guard' }
+      ],
+      java: [
+        { label: 'System.out.println', insert: 'System.out.println();', cursorBack: 2, kind: 'fn', detail: 'stdout' },
+        { label: 'Scanner', insert: 'Scanner sc = new Scanner(System.in);', cursorBack: 0, kind: 'type', detail: 'java.util' },
+        { label: 'psvm', insert: 'public static void main(String[] args) {\n    \n}', cursorBack: 2, kind: 'snip', detail: 'Java main' },
+        { label: 'for', insert: 'for (int i = 0; i < n; i++) {\n    \n}', cursorBack: 2, kind: 'snip', detail: 'for loop' }
+      ],
+      javascript: [
+        { label: 'console.log', insert: 'console.log();', cursorBack: 2, kind: 'fn', detail: 'console' },
+        { label: 'function', insert: 'function () {\n    \n}', cursorBack: 9, kind: 'snip', detail: 'function' },
+        { label: 'for', insert: 'for (let i = 0; i < arr.length; i++) {\n    \n}', cursorBack: 2, kind: 'snip', detail: 'for loop' },
+        { label: 'document.querySelector', insert: 'document.querySelector("")', cursorBack: 2, kind: 'fn', detail: 'DOM API' },
+        { label: 'addEventListener', insert: 'addEventListener("", () => {\n    \n});', cursorBack: 17, kind: 'fn', detail: 'EventTarget' }
+      ],
+      typescript: [
+        { label: 'console.log', insert: 'console.log();', cursorBack: 2, kind: 'fn', detail: 'console' },
+        { label: 'interface', insert: 'interface  {\n    \n}', cursorBack: 8, kind: 'snip', detail: 'TS type' },
+        { label: 'function', insert: 'function (): void {\n    \n}', cursorBack: 15, kind: 'snip', detail: 'function' }
+      ],
+      web: [
+        { label: 'html5', insert: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <title>Page</title>\n</head>\n<body>\n  \n</body>\n</html>', cursorBack: 17, kind: 'snip', detail: 'HTML5 doc' },
+        { label: 'script', insert: '<script>\n  \n</script>', cursorBack: 10, kind: 'snip', detail: 'JS tag' },
+        { label: 'style', insert: '<style>\n  \n</style>', cursorBack: 9, kind: 'snip', detail: 'CSS tag' },
+        { label: 'console.log', insert: 'console.log();', cursorBack: 2, kind: 'fn', detail: 'console' },
+        { label: 'document.getElementById', insert: 'document.getElementById("")', cursorBack: 2, kind: 'fn', detail: 'DOM' }
+      ],
+      sql: [
+        { label: 'SELECT', insert: 'SELECT * FROM ;', cursorBack: 1, kind: 'kw', detail: 'SQL query' },
+        { label: 'CREATE TABLE', insert: 'CREATE TABLE  (\n  id INTEGER PRIMARY KEY\n);', cursorBack: 32, kind: 'snip', detail: 'DDL' }
+      ]
+    };
+
+    const collectVsCodeHints = (editor, cur, tok) => {
       const extras = ZCOER.compilerExtras;
-      const words = (extras && extras.HINTS && extras.HINTS[activeLang]) || [];
+      const langBase = activeLang === 'clang' ? 'c' : (activeLang === 'py314' || activeLang === 'python2' ? 'python' : activeLang);
+      const rawLineBefore = editor.getLine(cur.line).slice(0, cur.ch);
+      const prefixMatch = rawLineBefore.match(/([A-Za-z_#][A-Za-z0-9_:.]*)$/);
+      const prefix = prefixMatch ? prefixMatch[1] : (tok.string || '').replace(/[^A-Za-z0-9_:#.]/g, '');
+      const fromCol = prefixMatch ? cur.ch - prefix.length : tok.start;
+      const q = prefix.toLowerCase();
+
+      const seen = new Set();
+      const items = [];
+      const pushItem = (label, insertText, kind, detail, cursorBack = 0) => {
+        const cleanKey = `${kind}:${label}`;
+        if (!label || seen.has(cleanKey)) return;
+        seen.add(cleanKey);
+        items.push({
+          text: insertText || label,
+          displayText: label,
+          _kind: kind,
+          _detail: detail || '',
+          _cursorBack: cursorBack,
+          render: (elt, _data, item) => {
+            const kCls = item._kind === 'snip' ? 'is-snip' : (item._kind === 'var' ? 'is-var' : '');
+            elt.innerHTML = `<span class="cm-hint-row"><span class="cm-hint-left"><span class="cm-hint-kind ${kCls}">${esc(item._kind)}</span><span>${esc(item.displayText)}</span></span><span class="cm-hint-detail">${esc(item._detail)}</span></span>`;
+          },
+          hint: (cmInst, data, item) => {
+            cmInst.replaceRange(item.text, data.from, data.to);
+            if (item._cursorBack > 0) {
+              const endPos = cmInst.getCursor();
+              const idx = cmInst.indexFromPos(endPos) - item._cursorBack;
+              if (idx >= 0) cmInst.setCursor(cmInst.posFromIndex(idx));
+            }
+          }
+        });
+      };
+
+      const snips = LANG_SNIPPET_HINTS[langBase] || [];
+      snips.forEach((s) => pushItem(s.label, s.insert, s.kind, s.detail, s.cursorBack));
+
+      const staticWords = (extras && extras.HINTS && (extras.HINTS[activeLang] || extras.HINTS[langBase])) || [];
+      staticWords.forEach((w) => {
+        const clean = String(w || '').trim();
+        const isCall = clean.endsWith('(');
+        pushItem(clean, isCall ? clean + ')' : clean, isCall ? 'fn' : 'kw', langBase.toUpperCase(), isCall ? 1 : 0);
+      });
+
+      const docText = editor.getValue();
+      const identMatches = docText.match(/\b[A-Za-z_][A-Za-z0-9_]{1,36}\b/g) || [];
+      const curTokPlain = prefix.split(/[.:]/).pop();
+      for (let i = 0; i < identMatches.length && items.length < 120; i++) {
+        const id = identMatches[i];
+        if (id === curTokPlain) continue;
+        pushItem(id, id, 'var', 'local', 0);
+      }
+
+      const filtered = q
+        ? items
+            .filter((it) => it.displayText.toLowerCase().includes(q))
+            .sort((a, b) => {
+              const as = a.displayText.toLowerCase().startsWith(q) ? 0 : 1;
+              const bs = b.displayText.toLowerCase().startsWith(q) ? 0 : 1;
+              return as - bs || a.displayText.length - b.displayText.length;
+            })
+        : items;
+
+      return {
+        list: filtered.slice(0, 32),
+        from: global.CodeMirror.Pos(cur.line, fromCol),
+        to: global.CodeMirror.Pos(cur.line, cur.ch)
+      };
+    };
+
+    const triggerEditorAutocomplete = (autoTriggered = false) => {
+      if (!cm || typeof global.CodeMirror !== 'function' || typeof global.CodeMirror.showHint !== 'function') return;
       cm.showHint({
-        completeSingle: false,
+        completeSingle: !autoTriggered,
+        alignWithWord: true,
+        closeOnUnfocus: true,
         hint: (editor) => {
           const cur = editor.getCursor();
           const tok = editor.getTokenAt(cur);
-          const curWord = tok.string.replace(/[^A-Za-z0-9_:#.]/g, '').toLowerCase();
-          const matches = words.filter((w) => !curWord || w.toLowerCase().includes(curWord));
-          const list = matches.length ? matches : words;
-          return {
-            list,
-            from: global.CodeMirror.Pos(cur.line, tok.start),
-            to: global.CodeMirror.Pos(cur.line, cur.ch)
-          };
+          if (autoTriggered && tok && tok.type && /\b(comment|string)\b/.test(tok.type) && !tok.string.startsWith('#')) {
+            return { list: [], from: cur, to: cur };
+          }
+          const res = collectVsCodeHints(editor, cur, tok);
+          if (autoTriggered && !res.list.length) return { list: [], from: cur, to: cur };
+          return res;
         }
       });
     };
@@ -5279,6 +5426,7 @@ builtins.input = __zcoer_input
           else if (act === 'toggle-terminal') toggleTerminalPanel();
           else if (act === 'toggle-dock') layoutBtn?.click();
           else if (act === 'toggle-wrap') toggleWordWrap();
+          else if (act === 'toggle-fullscreen') setIdeFullscreen(!isIdeFullscreen);
           else if (act === 'goto-line') openGoto();
           else if (act === 'show-problems') { ensureTerminalVisible(); setTermView('problems'); }
           else if (act === 'open-dev') { global.location.href = 'zeal.html?tab=developer'; }
@@ -5467,7 +5615,7 @@ builtins.input = __zcoer_input
           renderLangControls();
           loadActiveContent();
           renderExplorerTree();
-          showToast('Workspace restored cleanly');
+          showToast('Workspace loaded');
         } catch { showToast('Invalid workspace JSON file'); }
       };
       reader.readAsText(f);
@@ -5488,7 +5636,21 @@ builtins.input = __zcoer_input
         stopActiveExecution();
         return;
       }
+      if (e.key === 'F11') {
+        e.preventDefault();
+        setIdeFullscreen(!isIdeFullscreen);
+        return;
+      }
       if (e.key === 'Escape') {
+        const hadPopupOpen = (
+          shortcutsModal?.classList.contains('open') ||
+          paletteModal?.classList.contains('open') ||
+          aiModal?.classList.contains('open') ||
+          langModal?.classList.contains('open') ||
+          remoteModal?.classList.contains('open') ||
+          Boolean(document.querySelector('.CodeMirror-hints')) ||
+          Boolean(ctxMenuEl && ctxMenuEl.style.display !== 'none')
+        );
         closeContextMenu();
         shortcutsModal?.classList.remove('open');
         paletteModal?.classList.remove('open');
@@ -5496,6 +5658,9 @@ builtins.input = __zcoer_input
         langModal?.classList.remove('open');
         remoteModal?.classList.remove('open');
         menubarEl?.querySelectorAll('.cmp-menu-item.open').forEach((m) => m.classList.remove('open'));
+        if (!hadPopupOpen && isIdeFullscreen) {
+          setIdeFullscreen(false);
+        }
       } else if (mod && e.shiftKey && !e.altKey && String(e.key || '').toLowerCase() === 'l') {
         e.preventDefault();
         openLangModal();
@@ -5677,13 +5842,27 @@ builtins.input = __zcoer_input
       });
       if (editorWrapEl) editorWrapEl.classList.add('has-cm');
       try { const cmInp = cm.getInputField(); if (cmInp && !cmInp.id && !cmInp.name) cmInp.setAttribute('name', 'cm-source-input'); } catch {}
-      cm.on('change', () => {
+      let autoHintTimer = null;
+      cm.on('change', (editor, change) => {
         if (isSyncingCm) return;
         userEditedLocally = true;
         codeEl.value = cm.getValue();
         updateEmptyOverlay();
         updateCursorPos();
         persistCurrentDraft();
+        if (change && change.origin === '+input' && change.text && change.text[0] && /^[A-Za-z_#.]+$/.test(change.text[0])) {
+          if (!editor.state || !editor.state.completionActive) {
+            clearTimeout(autoHintTimer);
+            autoHintTimer = setTimeout(() => {
+              const cur = editor.getCursor();
+              const lineBefore = editor.getLine(cur.line).slice(0, cur.ch);
+              const m = lineBefore.match(/([A-Za-z_#][A-Za-z0-9_:.]*)$/);
+              if (m && (m[1].length >= 2 || m[1].endsWith('.') || m[1].endsWith('::') || m[1].startsWith('#'))) {
+                triggerEditorAutocomplete(true);
+              }
+            }, 60);
+          }
+        }
         if (splitActive && splitTargetKey) {
           const curK = activeVfsPath ? `vfs:${activeVfsPath}` : `lang:${activeLang}`;
           if (splitTargetKey === curK && splitCodeEl && splitCodeEl.value !== codeEl.value) {

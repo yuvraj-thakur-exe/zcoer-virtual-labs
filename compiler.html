@@ -113,6 +113,7 @@
                   <button type="button" data-act="toggle-terminal"><span>Toggle Terminal</span><kbd>Ctrl+`</kbd></button>
                   <button type="button" data-act="toggle-dock"><span>Switch Dock (Bottom / Side)</span></button>
                   <button type="button" data-act="toggle-wrap"><span>Word Wrap</span><kbd>Alt+Z</kbd></button>
+                  <button type="button" data-act="toggle-fullscreen"><span>Full Screen Mode</span><kbd>F11</kbd></button>
                   <hr />
                   <button type="button" data-act="all-langs"><span>All Languages &amp; Kits (57)...</span><kbd>Ctrl+Shift+L</kbd></button>
                   <button type="button" data-act="test-runner"><span>Test Case Checker (Run &amp; Diff)</span><kbd>Alt+T</kbd></button>
@@ -169,12 +170,20 @@
           <!-- Right Compact Window Actions -->
           <div class="cmp-vsc-toolbar">
             <span id="cmpToast" class="badge badge-success" style="display:none; font-size:11px; padding:2px 8px;">Saved</span>
-            <a id="cmpBackExpLink" href="labs.html" class="cmp-vsc-tbtn" style="display:none;">Workbench</a>
+            <button id="cmpFsBackBtn" type="button" class="cmp-vsc-tbtn cmp-fs-backbtn" style="display:none;" title="Exit Full Screen and Go Back (Esc / F11)" aria-label="Back from Full Screen">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><line x1="9" y1="12" x2="21" y2="12"/></svg>
+              <span>Back</span>
+            </button>
+            <a id="cmpBackExpLink" href="labs.html" class="cmp-vsc-tbtn" style="display:none;">Back</a>
             <button id="cmpPyRuntimeBtn" type="button" class="cmp-vsc-tbtn" style="display:none;" title="Switch between Fast Cloud Python and Browser WASM (Pyodide)">Py: Fast Cloud</button>
             <button id="cmpAllLangsBtn" type="button" class="cmp-vsc-tbtn" title="Open 57-Environment Picker (Languages, React/Vue/Tailwind, SQLite, Dev Tools)">57 Langs</button>
             <button id="cmpTestBtn" type="button" class="cmp-vsc-tbtn" title="Run &amp; Verify Expected Output Test Case (Alt+T)">Test</button>
             <button id="cmpShareBtn" type="button" class="cmp-vsc-tbtn" title="Copy Shareable Code Link (#code=...)">Share</button>
             <button id="cmpLayoutBtn" type="button" class="cmp-vsc-tbtn" title="Toggle Bottom Panel / Side Split">Dock: Bottom</button>
+            <button id="cmpFullscreenBtn" type="button" class="cmp-vsc-tbtn cmp-fs-toggle" title="Toggle Full Screen VS Code (F11)" aria-label="Toggle Full Screen">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <span>Full Screen</span>
+            </button>
             <button id="cmpStopBtn" type="button" class="cmp-vsc-stopbtn" style="display:none;" title="Stop Running Program (Shift+F5)" aria-label="Stop Running Program">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
               <span>Stop</span>
@@ -214,20 +223,24 @@
             <div class="cmp-side-panel active" data-side-panel="explorer">
               <div class="cmp-explorer-head">
                 <span>EXPLORER</span>
-                <div style="display:flex; gap:3px; align-items:center;">
-                  <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn" title="New File">+ File</button>
-                  <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn" title="New Folder">+ Dir</button>
-                  <button id="cmpCollapseAllBtn" type="button" class="cmp-term-icon-btn" title="Collapse All Folders" aria-label="Collapse All Folders"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg></button>
-                </div>
               </div>
               <div id="cmpExplorerRootHeader" class="cmp-explorer-root">
                 <button id="cmpWsSwitchBtn" type="button" class="cmp-ws-switch-btn" title="Switch, Create, Rename or Delete Workspace Instances">
+                  <span style="opacity:0.75;">&#9662;</span>
                   <span id="cmpWsNameLabel">PRACTICAL-WORKSPACE</span>
-                  <span style="opacity:0.7;">&#9662;</span>
                 </button>
-                <span style="display:inline-flex; gap:3px; flex-shrink:0;">
-                  <button id="cmpWsExportBtn" type="button" class="cmp-term-icon-btn" title="Export full workspace JSON">Export</button>
-                  <label class="cmp-term-icon-btn" title="Import workspace JSON" style="cursor:pointer;">Import<input id="cmpWsImportInput" name="ws-import" type="file" accept="application/json" style="display:none;" /></label>
+                <span class="cmp-explorer-root-actions">
+                  <button id="cmpNewFileBtn" type="button" class="cmp-term-icon-btn cmp-vsc-iconbtn" title="New File..." aria-label="New File">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                  </button>
+                  <button id="cmpNewDirBtn" type="button" class="cmp-term-icon-btn cmp-vsc-iconbtn" title="New Folder..." aria-label="New Folder">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+                  </button>
+                  <button id="cmpCollapseAllBtn" type="button" class="cmp-term-icon-btn cmp-vsc-iconbtn" title="Collapse Folders in Explorer" aria-label="Collapse All Folders">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+                  </button>
+                  <button id="cmpWsExportBtn" type="button" style="display:none;" aria-hidden="true">Export</button>
+                  <input id="cmpWsImportInput" name="ws-import" type="file" accept="application/json" style="display:none;" />
                 </span>
               </div>
               <div id="cmpInlineCreateRow" class="cmp-inline-create" style="display:none;">
@@ -528,6 +541,7 @@
           <div class="cmp-shortcut-row"><span>Move / Duplicate Line</span><span><kbd class="cmp-kbd">Alt+Up/Down</kbd> / <kbd class="cmp-kbd">Shift+Alt+Down</kbd></span></div>
           <div class="cmp-shortcut-row"><span>Delete / Select Word / Line</span><span><kbd class="cmp-kbd">Ctrl+Shift+K</kbd> / <kbd class="cmp-kbd">Ctrl+D</kbd> / <kbd class="cmp-kbd">Ctrl+L</kbd></span></div>
           <div class="cmp-shortcut-row"><span>All 57 Languages &amp; Kits Picker</span><kbd class="cmp-kbd">Ctrl+Shift+L</kbd></div>
+          <div class="cmp-shortcut-row"><span>Full Screen / Exit Full Screen</span><kbd class="cmp-kbd">F11</kbd></div>
         </div>
       </div>
     </div>

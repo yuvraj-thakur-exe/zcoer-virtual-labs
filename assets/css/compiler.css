@@ -5,35 +5,35 @@
    ========================================================================== */
 
 :root {
-  --vsc-bg: rgba(255, 255, 255, 0.88);
-  --vsc-sidebar: rgba(243, 246, 252, 0.76);
-  --vsc-activity: rgba(235, 240, 248, 0.82);
-  --vsc-tabbar: rgba(238, 242, 248, 0.82);
-  --vsc-border: rgba(15, 23, 42, 0.14);
+  --vsc-bg: #FFFFFF;
+  --vsc-sidebar: #F3F3F3;
+  --vsc-activity: #ECECEC;
+  --vsc-tabbar: #ECECEC;
+  --vsc-border: #E1E4E8;
   --vsc-ink: #1F2328;
-  --vsc-muted: #57606A;
-  --vsc-accent: #0066B8;
-  --vsc-status-bg: linear-gradient(90deg, #0066B8, #1D4ED8);
+  --vsc-muted: #6E7681;
+  --vsc-accent: #007ACC;
+  --vsc-status-bg: #007ACC;
   --vsc-status-fg: #FFFFFF;
-  --vsc-tree-hover: rgba(37, 99, 235, 0.09);
-  --vsc-tree-active: rgba(37, 99, 235, 0.16);
-  --vsc-menu-bg: rgba(255, 255, 255, 0.92);
+  --vsc-tree-hover: #E8E8E8;
+  --vsc-tree-active: #D6EBFF;
+  --vsc-menu-bg: #FFFFFF;
 }
 
 [data-theme="dark"] {
-  --vsc-bg: rgba(24, 27, 36, 0.88);
-  --vsc-sidebar: rgba(29, 33, 44, 0.78);
-  --vsc-activity: rgba(22, 26, 35, 0.84);
-  --vsc-tabbar: rgba(34, 38, 50, 0.82);
-  --vsc-border: rgba(148, 163, 184, 0.18);
-  --vsc-ink: #E2E8F0;
-  --vsc-muted: #94A3B8;
-  --vsc-accent: #38BDF8;
-  --vsc-status-bg: linear-gradient(90deg, #0B4F8C, #1D4ED8);
+  --vsc-bg: #1E1E1E;
+  --vsc-sidebar: #252526;
+  --vsc-activity: #333333;
+  --vsc-tabbar: #2D2D2D;
+  --vsc-border: #3C3C3C;
+  --vsc-ink: #CCCCCC;
+  --vsc-muted: #858585;
+  --vsc-accent: #007ACC;
+  --vsc-status-bg: #007ACC;
   --vsc-status-fg: #FFFFFF;
-  --vsc-tree-hover: rgba(56, 189, 248, 0.1);
-  --vsc-tree-active: rgba(56, 189, 248, 0.18);
-  --vsc-menu-bg: rgba(22, 26, 38, 0.92);
+  --vsc-tree-hover: #2A2D2E;
+  --vsc-tree-active: #04395E;
+  --vsc-menu-bg: #252526;
 }
 
 .cmp-wrap {
@@ -947,11 +947,203 @@
   min-height: 520px;
   max-height: 620px;
 }
+.cmp-fs-backbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-color: var(--vsc-accent) !important;
+  background: var(--vsc-accent) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+.cmp-fs-backbtn:hover {
+  filter: brightness(1.08);
+}
+.cmp-fs-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cmp-fs-toggle.is-active {
+  border-color: var(--vsc-accent);
+  background: color-mix(in srgb, var(--vsc-accent) 16%, transparent);
+  color: var(--vsc-ink);
+}
+.cmp-explorer-root-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.cmp-vsc-iconbtn {
+  padding: 2px 4px !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--vsc-muted) !important;
+}
+.cmp-vsc-iconbtn:hover {
+  background: var(--vsc-tree-hover) !important;
+  color: var(--vsc-ink) !important;
+}
+
+/* Full-Screen VS Code Workspace (Edge-to-Edge 100vw x 100vh) */
+body.is-ide-fullscreen {
+  overflow: hidden !important;
+}
+body.is-ide-fullscreen #site-header,
+body.is-ide-fullscreen #site-footer {
+  display: none !important;
+}
+body.is-ide-fullscreen .cmp-wrap {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body.is-ide-fullscreen .cmp-vsc-window {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9500;
+  border-radius: 0;
+  border: none;
+}
+body.is-ide-fullscreen .cmp-shell {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+body.is-ide-fullscreen .cmp-workbench-split {
+  min-height: 0;
+  height: 100%;
+}
+body.is-ide-fullscreen .cmp-editor-pane {
+  flex: 1 1 60%;
+  min-height: 0;
+}
+body.is-ide-fullscreen .cmp-editors-row {
+  flex: 1;
+  min-height: 0;
+}
+body.is-ide-fullscreen .cmp-editor-wrap,
+body.is-ide-fullscreen .cmp-editor-wrap .CodeMirror {
+  flex: 1;
+  min-height: 180px;
+  max-height: none;
+  height: 100%;
+}
+body.is-ide-fullscreen .cmp-term-panel {
+  flex: 0 0 245px;
+  max-height: 48vh;
+}
+body.is-ide-fullscreen .cmp-shell.cmp-dock-side .cmp-workbench-split {
+  height: 100%;
+}
+body.is-ide-fullscreen .cmp-shell.cmp-dock-side .cmp-term-panel {
+  flex: none;
+  max-height: none;
+  height: 100%;
+}
+body.is-ide-fullscreen #cmpFsBackBtn {
+  display: inline-flex !important;
+}
+body.is-ide-fullscreen .cmp-shortcuts-backdrop {
+  z-index: 10020;
+}
+
 .CodeMirror-hints {
-  z-index: 160 !important;
+  z-index: 10060 !important;
+  min-width: 260px;
+  max-width: 440px;
+  max-height: 250px;
+  padding: 4px;
   font-family: var(--font-mono);
   font-size: 12.5px;
   border-radius: 6px;
+  border: 1px solid #C8C8C8;
+  background: #F8F8F8;
+  color: #1F2328;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+[data-theme="dark"] .CodeMirror-hints {
+  border-color: #454545;
+  background: #252526;
+  color: #CCCCCC;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+.CodeMirror-hint {
+  padding: 3px 8px !important;
+  border-radius: 4px;
+  color: inherit !important;
+  line-height: 1.45;
+}
+.cm-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.cm-hint-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cm-hint-kind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: lowercase;
+  background: rgba(0, 122, 204, 0.14);
+  color: #0066B8;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .cm-hint-kind {
+  background: rgba(56, 189, 248, 0.18);
+  color: #75BEFF;
+}
+.cm-hint-kind.is-snip {
+  background: rgba(168, 85, 247, 0.16);
+  color: #9333EA;
+}
+[data-theme="dark"] .cm-hint-kind.is-snip {
+  color: #D8B4FE;
+}
+.cm-hint-kind.is-var {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+}
+[data-theme="dark"] .cm-hint-kind.is-var {
+  color: #6EE7B7;
+}
+.cm-hint-detail {
+  font-size: 10.5px;
+  opacity: 0.65;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+li.CodeMirror-hint-active {
+  background: #0060C0 !important;
+  color: #FFFFFF !important;
+}
+[data-theme="dark"] li.CodeMirror-hint-active {
+  background: #04395E !important;
+  color: #FFFFFF !important;
+}
+li.CodeMirror-hint-active .cm-hint-kind,
+li.CodeMirror-hint-active .cm-hint-detail {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+  opacity: 0.95;
 }
 .CodeMirror .cm-error-line {
   background: rgba(239, 68, 68, 0.16) !important;
