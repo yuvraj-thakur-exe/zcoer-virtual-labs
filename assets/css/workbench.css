@@ -208,34 +208,70 @@
 }
 
 /* Edge-to-edge Fullscreen Workbench Mode */
+body.is-wb-fullscreen {
+  overflow-x: hidden;
+  background: var(--bg);
+}
+body.is-wb-fullscreen #site-header,
 body.is-wb-fullscreen .site-header,
+body.is-wb-fullscreen #site-footer,
 body.is-wb-fullscreen .site-footer,
 body.is-wb-fullscreen .ws-unit-pager,
 body.is-wb-fullscreen .wb-subbar,
-body.is-wb-fullscreen .breadcrumb {
+body.is-wb-fullscreen .breadcrumb,
+body.is-wb-fullscreen .ws-inline-recorder,
+body.is-wb-fullscreen #wsExpSelect,
+body.is-wb-fullscreen #wsPrevBtn,
+body.is-wb-fullscreen #wsNextBtn,
+body.is-wb-fullscreen #wsBookmarkBtn,
+body.is-wb-fullscreen #wsCompleteBtn,
+body.is-wb-fullscreen #wsFsPageLink {
   display: none !important;
+}
+
+body.is-wb-fullscreen #wsFsBackBtn {
+  display: inline-flex !important;
 }
 
 body.is-wb-fullscreen .wb-topbar {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  padding: 8px 0;
+  padding: 7px 0;
+}
+
+body.is-wb-fullscreen .wb-topbar .container {
+  max-width: 100%;
+  padding: 0 16px;
 }
 
 body.is-wb-fullscreen .ws-layout {
   max-width: 100%;
-  padding: 10px 16px 20px;
+  padding: 8px 14px 12px;
 }
 
 body.is-wb-fullscreen .wb-guide-drawer {
-  top: 66px;
-  max-height: calc(100vh - 82px);
+  top: 56px;
+  max-height: calc(100vh - 68px);
 }
 
 body.is-wb-fullscreen .ws-main {
-  padding: 14px;
-  min-height: calc(100vh - 86px);
+  padding: 12px 14px;
+  min-height: calc(100vh - 68px);
+  border-radius: 10px;
+}
+
+body.is-wb-fullscreen .repo-iframe-stage,
+body.is-wb-fullscreen .repo-sim-iframe {
+  min-height: calc(100vh - 150px);
+  height: calc(100vh - 150px);
+}
+
+.ws-fs-backbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
 }
 
 .ws-prose {

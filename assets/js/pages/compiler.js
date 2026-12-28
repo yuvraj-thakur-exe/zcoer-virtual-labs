@@ -121,6 +121,20 @@
     return pyodideReadyPromise;
   }
 
+  function cleanTerminalAnsi(rawText, replaceFile = '') {
+    let s = String(rawText || '')
+      .replace(/\r/g, '')
+      .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, '')
+      .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, '')
+      .replace(/\x1b./g, '')
+      .replace(/\[(?:\d{1,3}(?:;\d{1,3})*)?m(?:\[K)?/g, '')
+      .replace(/\[[0-9;]*K/g, '');
+    if (replaceFile) {
+      s = s.replace(/(?:<source>|\/app\/example\.[A-Za-z0-9]+|\/home\/wandbox\/prog\.[A-Za-z0-9]+|\/tmp\/[^:\s]+\.[A-Za-z0-9]+):/g, `${replaceFile}:`);
+    }
+    return s;
+  }
+
   function isInfraCrashText(text) {
     return /OCI runtime error|crun:\s*clone:|Resource temporarily unavailable/i.test(String(text || ''));
   }
@@ -827,8 +841,8 @@ builtins.input = __zcoer_input
         ? d.buildResult.stderr.map((x) => x.text).join('\n')
         : '';
       const runErr = Array.isArray(d.stderr) ? d.stderr.map((x) => x.text).join('\n') : '';
-      const stdout = Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '';
-      const stderr = [buildErr, runErr].filter(Boolean).join('\n').trim();
+      const stdout = cleanTerminalAnsi(Array.isArray(d.stdout) ? d.stdout.map((x) => x.text).join('\n') : '');
+      const stderr = cleanTerminalAnsi([buildErr, runErr].filter(Boolean).join('\n').trim());
       if (isInfraCrashText(stderr)) {
         markProviderFail('godbolt');
         throw new Error('Godbolt sandbox busy');
@@ -868,7 +882,7 @@ builtins.input = __zcoer_input
       });
       if (!res.ok) throw new Error(`Judge0 HTTP ${res.status}`);
       const d = await res.json();
-      const stderr = [d.compile_output, d.stderr, d.message].filter(Boolean).join('\n').trim();
+      const stderr = cleanTerminalAnsi([d.compile_output, d.stderr, d.message].filter(Boolean).join('\n').trim());
       if (isInfraCrashText(stderr) || (d.status && d.status.id === 13)) {
         markProviderFail('judge0');
         throw new Error(d.status?.description || 'Judge0 internal error');
@@ -879,7 +893,7 @@ builtins.input = __zcoer_input
         engine: `Cloud Judge0-${label}`,
         exitCode: ok ? 0 : (Number(d.exit_code) || 1),
         elapsedMs: Math.round(performance.now() - t0),
-        stdout: d.stdout || '',
+        stdout: cleanTerminalAnsi(d.stdout || ''),
         stderr
       };
     } catch (err) {
@@ -1077,8 +1091,9 @@ builtins.input = __zcoer_input
   }
 
   function parseCompilerProblems(errStr, fileLabel) {
+    const cleanedErr = cleanTerminalAnsi(errStr, fileLabel);
     const out = [];
-    const lines = String(errStr || '').split('\n');
+    const lines = cleanedErr.split('\n');
     const cStyleRe = /(?:^|[\w./-]+):(\d+):(?:\d+:)?\s*(?:fatal\s+)?(error|warning|note):\s*(.+)$/i;
     const pyLineRe = /line\s+(\d+)/i;
     const jsLineRe = /Line\s+(\d+):\s*(.+)|(?:<anonymous>|\((\d+),(\d+)\)):\s*(.+)/i;
@@ -2307,11 +2322,37 @@ builtins.input = __zcoer_input
         .join('\n');
     };
 
+    function formatTerminalDiagHtml(raw) {
+      const lines = String(raw || '').split('\n');
+      return lines.map((line) => {
+        const escaped = esc(line);
+        if (/^\s*\d*\s*\|/.test(line)) {
+          if (/\^[~^]*/.test(line)) {
+            return escaped.replace(/(\^[~^]*)/g, '<span class="cmp-t-caret">$1</span>');
+          }
+          return escaped.replace(/^(\s*\d+\s*\|)/, '<span class="cmp-t-lineno">$1</span>');
+        }
+        return escaped
+          .replace(/^([^:\s]+):(\d+)(?::(\d+))?:/, (_m, f, ln, col) =>
+            `<button type="button" class="cmp-t-loc" data-jump-line="${ln}" title="Click to jump to line ${ln}">${f}:${ln}${col ? ':' + col : ''}:</button>`)
+          .replace(/\b(fatal error|error):/gi, '<span class="cmp-t-err">$1:</span>')
+          .replace(/\b(warning|note):/gi, '<span class="cmp-t-warn">$1:</span>');
+      }).join('\n');
+    }
+
     function appendToSession(sess, text, cls = '') {
       if (!sess || !sess.logEl) return;
+      const clean = cleanTerminalAnsi(text, getActiveFileName().split('/').pop());
       const d = document.createElement('div');
       if (cls) d.className = cls;
-      d.textContent = text;
+      if (cls === 'cmp-terminal-err') {
+        d.innerHTML = formatTerminalDiagHtml(clean);
+        d.querySelectorAll('[data-jump-line]').forEach((btn) => {
+          btn.addEventListener('click', () => jumpEditorToLine(Number(btn.getAttribute('data-jump-line') || 1)));
+        });
+      } else {
+        d.textContent = clean;
+      }
       sess.logEl.appendChild(d);
       if (termViewport) termViewport.scrollTop = termViewport.scrollHeight;
       if (sess.id === activeSessId) lastOutputText = getSessionText(sess);
@@ -5020,6 +5061,7 @@ builtins.input = __zcoer_input
     };
 
     let isIdeFullscreen = false;
+    let ideEnteredNativeFs = false;
     const setIdeFullscreen = (nextState) => {
       isIdeFullscreen = Boolean(nextState);
       document.body.classList.toggle('is-ide-fullscreen', isIdeFullscreen);
@@ -5036,9 +5078,24 @@ builtins.input = __zcoer_input
         if (editorWrapEl) { editorWrapEl.style.minHeight = ''; editorWrapEl.style.maxHeight = ''; }
         const cmEl = editorWrapEl?.querySelector('.CodeMirror');
         if (cmEl) { cmEl.style.minHeight = ''; cmEl.style.maxHeight = ''; }
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().then(() => { ideEnteredNativeFs = true; }).catch(() => { ideEnteredNativeFs = false; });
+        }
+      } else {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          ideEnteredNativeFs = false;
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+      if (cm) setTimeout(() => cm.refresh(), 80);
+    };
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && ideEnteredNativeFs) {
+        ideEnteredNativeFs = false;
+        if (isIdeFullscreen) setIdeFullscreen(false);
       }
       if (cm) setTimeout(() => cm.refresh(), 60);
-    };
+    });
     fullscreenBtn?.addEventListener('click', () => setIdeFullscreen(!isIdeFullscreen));
     fsBackBtn?.addEventListener('click', () => setIdeFullscreen(false));
 
@@ -5098,6 +5155,14 @@ builtins.input = __zcoer_input
       ]
     };
 
+    const HINT_SVGS = {
+      fn: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z"/><path d="M2.5 4.7L8 8L13.5 4.7M8 8V14.5"/></svg>',
+      snip: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5H13V10.5H3V2.5Z"/><path d="M2 13.5H5M6.5 13.5H9.5M11 13.5H14"/></svg>',
+      var: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="12" height="8" rx="1.5"/><path d="M5.5 6.5L10.5 9.5M10.5 6.5L5.5 9.5"/></svg>',
+      kw: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5H13.5M2.5 6.8H9.5M2.5 10.1H12M2.5 13.4H8"/></svg>',
+      type: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3"/><path d="M8.5 8H13.5M12 6.2V9.8"/></svg>'
+    };
+
     const collectVsCodeHints = (editor, cur, tok) => {
       const extras = ZCOER.compilerExtras;
       const langBase = activeLang === 'clang' ? 'c' : (activeLang === 'py314' || activeLang === 'python2' ? 'python' : activeLang);
@@ -5110,18 +5175,21 @@ builtins.input = __zcoer_input
       const seen = new Set();
       const items = [];
       const pushItem = (label, insertText, kind, detail, cursorBack = 0) => {
-        const cleanKey = `${kind}:${label}`;
-        if (!label || seen.has(cleanKey)) return;
-        seen.add(cleanKey);
+        const cleanLabel = String(label || '').trim();
+        const dedupeKey = cleanLabel.toLowerCase();
+        if (!cleanLabel || seen.has(dedupeKey)) return;
+        seen.add(dedupeKey);
         items.push({
-          text: insertText || label,
-          displayText: label,
-          _kind: kind,
+          text: insertText || cleanLabel,
+          displayText: cleanLabel,
+          _kind: kind || 'kw',
           _detail: detail || '',
           _cursorBack: cursorBack,
           render: (elt, _data, item) => {
-            const kCls = item._kind === 'snip' ? 'is-snip' : (item._kind === 'var' ? 'is-var' : '');
-            elt.innerHTML = `<span class="cm-hint-row"><span class="cm-hint-left"><span class="cm-hint-kind ${kCls}">${esc(item._kind)}</span><span>${esc(item.displayText)}</span></span><span class="cm-hint-detail">${esc(item._detail)}</span></span>`;
+            const k = item._kind in HINT_SVGS ? item._kind : 'kw';
+            const icon = HINT_SVGS[k];
+            const detHtml = item._detail ? `<span class="cm-hint-detail">${esc(item._detail)}</span>` : '';
+            elt.innerHTML = `<span class="cm-hint-row"><span class="cm-hint-left"><span class="cm-hint-icon is-${k}">${icon}</span><span class="cm-hint-label">${esc(item.displayText)}</span></span>${detHtml}</span>`;
           },
           hint: (cmInst, data, item) => {
             cmInst.replaceRange(item.text, data.from, data.to);
@@ -5141,7 +5209,8 @@ builtins.input = __zcoer_input
       staticWords.forEach((w) => {
         const clean = String(w || '').trim();
         const isCall = clean.endsWith('(');
-        pushItem(clean, isCall ? clean + ')' : clean, isCall ? 'fn' : 'kw', langBase.toUpperCase(), isCall ? 1 : 0);
+        const label = isCall ? clean.slice(0, -1) : clean;
+        pushItem(label, isCall ? clean + ')' : clean, isCall ? 'fn' : 'kw', '', isCall ? 1 : 0);
       });
 
       const docText = editor.getValue();
@@ -5150,7 +5219,7 @@ builtins.input = __zcoer_input
       for (let i = 0; i < identMatches.length && items.length < 120; i++) {
         const id = identMatches[i];
         if (id === curTokPlain) continue;
-        pushItem(id, id, 'var', 'local', 0);
+        pushItem(id, id, 'var', '', 0);
       }
 
       const filtered = q

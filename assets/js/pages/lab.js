@@ -2432,11 +2432,8 @@
         if (e.altKey && e.key === '[') { e.preventDefault(); stepExp(-1); }
         else if (e.altKey && e.key === ']') { e.preventDefault(); stepExp(1); }
         else if (e.key === 'Escape' && document.body.classList.contains('is-wb-fullscreen')) {
-          document.body.classList.remove('is-wb-fullscreen');
-          const fsBtn = document.getElementById('wsFsToggleBtn');
-          if (fsBtn) { fsBtn.textContent = 'Fullscreen'; fsBtn.className = 'btn btn-secondary btn-sm'; }
-          global.dispatchEvent(new Event('resize'));
-        } else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f' && activeSection === 'simulation' && !isFullscreen) {
+          setWbFullscreen(false);
+        } else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f' && !isFullscreen) {
           e.preventDefault();
           const fsBtn = document.getElementById('wsFsToggleBtn');
           if (fsBtn) fsBtn.click();
@@ -2446,16 +2443,48 @@
     }
 
     const wbFsToggleBtn = document.getElementById('wsFsToggleBtn');
-    if (wbFsToggleBtn) {
-      wbFsToggleBtn.addEventListener('click', () => {
-        if (activeSection !== 'simulation') {
-          setTab('simulation');
-        }
-        const on = document.body.classList.toggle('is-wb-fullscreen');
+    const wbFsBackBtn = document.getElementById('wsFsBackBtn');
+    let wbEnteredNativeFs = false;
+
+    const setWbFullscreen = (nextOn) => {
+      const on = Boolean(nextOn);
+      document.body.classList.toggle('is-wb-fullscreen', on);
+      if (wbFsToggleBtn) {
         wbFsToggleBtn.className = on ? 'btn btn-danger btn-sm' : 'btn btn-primary btn-sm';
         wbFsToggleBtn.textContent = on ? 'Exit Fullscreen' : 'Fullscreen';
-        global.dispatchEvent(new Event('resize'));
+      }
+      if (wbFsBackBtn) {
+        wbFsBackBtn.style.display = on ? 'inline-flex' : 'none';
+      }
+      if (on) {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().then(() => { wbEnteredNativeFs = true; }).catch(() => { wbEnteredNativeFs = false; });
+        }
+      } else {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          wbEnteredNativeFs = false;
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+      setTimeout(() => global.dispatchEvent(new Event('resize')), 60);
+    };
+
+    if (!isFullscreen) {
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && wbEnteredNativeFs) {
+          wbEnteredNativeFs = false;
+          if (document.body.classList.contains('is-wb-fullscreen')) setWbFullscreen(false);
+        }
       });
+    }
+
+    if (wbFsToggleBtn) {
+      wbFsToggleBtn.addEventListener('click', () => {
+        setWbFullscreen(!document.body.classList.contains('is-wb-fullscreen'));
+      });
+    }
+    if (wbFsBackBtn) {
+      wbFsBackBtn.addEventListener('click', () => setWbFullscreen(false));
     }
 
     const focusBtn = document.getElementById('wsFocusBtn');
