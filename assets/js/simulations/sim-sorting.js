@@ -297,7 +297,7 @@
         if (s.swapping.includes(idx)) cls += ' swapping';
         else if (s.comparing.includes(idx)) cls += ' comparing';
         else if (s.sorted.includes(idx)) cls += ' sorted';
-        return `<div class="${cls}" style="height:${Math.max(16, Math.round((v / maxVal) * 224))}px">${showNums ? v : ''}</div>`;
+        return `<div class="${cls}" style="height:${Math.max(16, Math.round((v / maxVal) * 176))}px">${showNums ? v : ''}</div>`;
       }).join('');
       container.querySelector('#telAlgo').textContent = algo.charAt(0).toUpperCase() + algo.slice(1);
       container.querySelector('#telComp').textContent = s.comparisons;

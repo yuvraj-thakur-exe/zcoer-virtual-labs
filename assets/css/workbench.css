@@ -311,7 +311,7 @@ body.is-wb-fullscreen .repo-sim-iframe {
 .sim-shell {
   display: grid;
   grid-template-columns: 268px minmax(0, 1fr);
-  gap: 14px;
+  gap: 12px;
   align-items: start;
 }
 
@@ -319,11 +319,21 @@ body.is-wb-fullscreen .repo-sim-iframe {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  padding: 14px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 9px;
   min-width: 0;
+}
+
+@media (min-width: 1121px) {
+  .sim-controls {
+    position: sticky;
+    top: 10px;
+    max-height: calc(100vh - 86px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 }
 
 .sim-group {
@@ -363,7 +373,7 @@ input[type="range"] {
 .sim-stage {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -427,6 +437,167 @@ input[type="range"] {
   display: block;
   border-radius: var(--r-sm);
   border: 1px solid var(--border);
+}
+
+/* Sorting Visualizer Bars & Pseudocode Trace (Compact Single-Screen Stage) */
+.sort-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 205px;
+  padding: 12px 10px 6px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.sort-bar {
+  flex: 1 1 0;
+  min-width: 8px;
+  max-width: 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  border-radius: 5px 5px 2px 2px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  transition: height 130ms ease, background-color 130ms ease;
+}
+
+.sort-bar.comparing {
+  background: #F59E0B;
+  color: #111827;
+}
+
+.sort-bar.swapping {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+.sort-bar.sorted {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.trace-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  max-height: 155px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.trace-line {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+  color: var(--ink-2);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trace-line.active {
+  background: var(--primary-soft);
+  border-left-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+#sortBenchBox {
+  max-height: 155px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+.sim-subtopics-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.f-pre {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.math-tex {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--primary);
+}
+
+.ws-theory-img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  margin: 10px auto;
+  object-fit: contain;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+}
+
+.ws-aim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+.ws-theory-scroll {
+  max-height: 58vh;
+  overflow-y: auto;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-subtle);
+  scrollbar-width: thin;
+}
+
+@media (max-width: 960px) {
+  .ws-aim-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bk-reading-card .table-wrap,
+.ws-inline-recorder .table-wrap,
+.ws-prose .table-wrap {
+  max-height: 215px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.obs-del-btn {
+  padding: 2px 8px;
+  font-size: 11px;
 }
 
 /* Digital Logic Input Toggle Buttons & Truth Table Active Row */

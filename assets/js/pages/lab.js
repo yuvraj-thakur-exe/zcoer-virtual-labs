@@ -1655,22 +1655,28 @@
             <div class="ws-meta-card"><div class="ws-meta-label">Logged Readings</div><div style="font-size:13.5px; font-weight:700; margin-top:4px;">${observations.length} Trial Row${observations.length === 1 ? '' : 's'}</div></div>
           </div>
 
-          <h3>Learning Objectives Checklist</h3>
-          <div class="ws-check-list">
-            ${objectives.map((obj, idx) => {
-              const key = `obj:${idx}`;
-              const checked = !!stepChecks[key];
-              return `
-                <label class="ws-check-item ${checked ? 'is-done' : ''}">
-                  <input type="checkbox" data-chk-key="${key}" ${checked ? 'checked' : ''} />
-                  <span>${esc(obj)}</span>
-                </label>
-              `;
-            }).join('')}
-          </div>
+          <div class="ws-aim-grid">
+            <div class="card" style="padding:14px;">
+              <h3 style="margin-top:0;">Learning Objectives Checklist</h3>
+              <div class="ws-check-list" style="max-height:240px; overflow-y:auto; padding-right:4px;">
+                ${objectives.map((obj, idx) => {
+                  const key = `obj:${idx}`;
+                  const checked = !!stepChecks[key];
+                  return `
+                    <label class="ws-check-item ${checked ? 'is-done' : ''}">
+                      <input type="checkbox" data-chk-key="${key}" ${checked ? 'checked' : ''} />
+                      <span>${esc(obj)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
 
-          <h3>Virtual Apparatus &amp; Pre-Lab Setup</h3>
-          <ul>${apparatus.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+            <div class="card" style="padding:14px;">
+              <h3 style="margin-top:0;">Virtual Apparatus &amp; Pre-Lab Setup</h3>
+              <ul style="max-height:240px; overflow-y:auto; margin:0;">${apparatus.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+            </div>
+          </div>
           ${renderUnitPagerHtml('aim')}
         </div>`;
 
@@ -1693,7 +1699,7 @@
             </div>
           </div>
           <h2>Theoretical Background &amp; Governing Equations</h2>
-          ${exp.theory}
+          <div class="ws-theory-scroll">${exp.theory}</div>
           ${renderUnitPagerHtml('theory')}
         </div>`;
         mainEl.querySelector('#jSimT').addEventListener('click', () => setTab('simulation'));
@@ -1912,7 +1918,7 @@
             </div>
           </div>
           <h2>Experimental Process &amp; Step-by-Step Procedure</h2>
-          <div class="ws-check-list">
+          <div class="ws-check-list" style="max-height:250px; overflow-y:auto; padding-right:4px;">
             ${steps.map((s, idx) => {
               const k = `step:${idx}`;
               const checked = !!stepChecks[k];
