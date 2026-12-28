@@ -1,0 +1,247 @@
+{
+  "labId": "ee-real-time-embedded-systems-lab",
+  "name": "Real Time Embedded Systems Lab",
+  "pic": "IIT Kharagpur",
+  "experiments": [
+    {
+      "id": "ee-real-time-embedded-systems-lab__1",
+      "name": "DF-Part1: Digital FIR filter design and simulation",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp1/index.html",
+      "extractedTitle": "DF-Part1: Digital FIR filter design and simulation",
+      "aim": "To study, configure, and experimentally verify DF-Part1: Digital FIR filter design and simulation under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>DF-Part1: Digital FIR filter design and simulation</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze DF-Part1: Digital FIR filter design and simulation using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__2",
+      "name": "DF-Part2: Fixed point Implementation of Digital FIR Filter",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp2/index.html",
+      "extractedTitle": "DF-Part2: Fixed point Implementation of Digital FIR Filter",
+      "aim": "To study, configure, and experimentally verify DF-Part2: Fixed point Implementation of Digital FIR Filter under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>DF-Part2: Fixed point Implementation of Digital FIR Filter</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze DF-Part2: Fixed point Implementation of Digital FIR Filter using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__3",
+      "name": "DF-Part3: MCU-DAC interfacing and generation of ramp wave",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp3/index.html",
+      "extractedTitle": "DF-Part3: MCU-DAC interfacing and generation of ramp wave",
+      "aim": "To study, configure, and experimentally verify DF-Part3: MCU-DAC interfacing and generation of ramp wave under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>DF-Part3: MCU-DAC interfacing and generation of ramp wave</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze DF-Part3: MCU-DAC interfacing and generation of ramp wave using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__4",
+      "name": "DF-Part4: Interfacing of ADC and data trasnfer by software polling, study of aliasing",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp4/index.html",
+      "extractedTitle": "DF-Part4: Interfacing of ADC and data trasnfer by software polling, study of aliasing",
+      "aim": "To study, configure, and experimentally verify DF-Part4: Interfacing of ADC and data trasnfer by software polling, study of aliasing under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>DF-Part4: Interfacing of ADC and data trasnfer by software polling, study of aliasing</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze DF-Part4: Interfacing of ADC and data trasnfer by software polling, study of aliasing using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__5",
+      "name": "DF-Part5: ADC triggering through timer(On Chip Timer)",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp5/index.html",
+      "extractedTitle": "DF-Part5: ADC triggering through timer(On Chip Timer)",
+      "aim": "To study, configure, and experimentally verify DF-Part5: ADC triggering through timer(On Chip Timer) under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>DF-Part5: ADC triggering through timer(On Chip Timer)</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze DF-Part5: ADC triggering through timer(On Chip Timer) using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__6",
+      "name": "DF-Part6: Interrupt driven data transfer from ADC",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp6/index.html",
+      "extractedTitle": "DF-Part6: Interrupt driven data transfer from ADC",
+      "aim": "To study, configure, and experimentally verify DF-Part6: Interrupt driven data transfer from ADC under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>DF-Part6: Interrupt driven data transfer from ADC</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze DF-Part6: Interrupt driven data transfer from ADC using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__7",
+      "name": "DF-Part7 Implementation of Digital FIR Filter on 8051 Microcontroller",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp7/index.html",
+      "extractedTitle": "DF-Part7 Implementation of Digital FIR Filter on 8051 Microcontroller",
+      "aim": "To study, configure, and experimentally verify DF-Part7 Implementation of Digital FIR Filter on 8051 Microcontroller under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>DF-Part7 Implementation of Digital FIR Filter on 8051 Microcontroller</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze DF-Part7 Implementation of Digital FIR Filter on 8051 Microcontroller using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__8",
+      "name": "SM-Part1: LCD - MCU interfacing and displaying a string",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp8/index.html",
+      "extractedTitle": "SM-Part1: LCD - MCU interfacing and displaying a string",
+      "aim": "To study, configure, and experimentally verify SM-Part1: LCD - MCU interfacing and displaying a string under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>SM-Part1: LCD - MCU interfacing and displaying a string</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze SM-Part1: LCD - MCU interfacing and displaying a string using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__9",
+      "name": "SM-Part2 Keyboard-MCU interfacing take a input from keypad and display on LCD",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp9/index.html",
+      "extractedTitle": "SM-Part2 Keyboard-MCU interfacing take a input from keypad and display on LCD",
+      "aim": "To study, configure, and experimentally verify SM-Part2 Keyboard-MCU interfacing take a input from keypad and display on LCD under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>SM-Part2 Keyboard-MCU interfacing take a input from keypad and display on LCD</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze SM-Part2 Keyboard-MCU interfacing take a input from keypad and display on LCD using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__10",
+      "name": "SM-Part3: Stepper Motor Control Using ATMEGA-16 Microcontroller",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp10/index.html",
+      "extractedTitle": "SM-Part3: Stepper Motor Control Using ATMEGA-16 Microcontroller",
+      "aim": "To study, configure, and experimentally verify SM-Part3: Stepper Motor Control Using ATMEGA-16 Microcontroller under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>SM-Part3: Stepper Motor Control Using ATMEGA-16 Microcontroller</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze SM-Part3: Stepper Motor Control Using ATMEGA-16 Microcontroller using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__11",
+      "name": "HN-Part1: Interface a LED matrix and display a number on the matrix.",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp11/index.html",
+      "extractedTitle": "HN-Part1: Interface a LED matrix and display a number on the matrix.",
+      "aim": "To study, configure, and experimentally verify HN-Part1: Interface a LED matrix and display a number on the matrix. under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>HN-Part1: Interface a LED matrix and display a number on the matrix.</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze HN-Part1: Interface a LED matrix and display a number on the matrix. using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__12",
+      "name": "HN-Part2: Interfacing 4x4 switch matrix with the microcontroller",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp12/index.html",
+      "extractedTitle": "HN-Part2: Interfacing 4x4 switch matrix with the microcontroller",
+      "aim": "To study, configure, and experimentally verify HN-Part2: Interfacing 4x4 switch matrix with the microcontroller under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>HN-Part2: Interfacing 4x4 switch matrix with the microcontroller</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze HN-Part2: Interfacing 4x4 switch matrix with the microcontroller using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__13",
+      "name": "HN-Part3: Implementation of Hopfield network in C to recognize a simple ASCII character.",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp13/index.html",
+      "extractedTitle": "HN-Part3: Implementation of Hopfield network in C to recognize a simple ASCII character.",
+      "aim": "To study, configure, and experimentally verify HN-Part3: Implementation of Hopfield network in C to recognize a simple ASCII character. under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>HN-Part3: Implementation of Hopfield network in C to recognize a simple ASCII character.</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze HN-Part3: Implementation of Hopfield network in C to recognize a simple ASCII character. using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__14",
+      "name": "HN-Part4: Implementation of Hopfield Network on ATMEGA-16 microcontroller",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp14/index.html",
+      "extractedTitle": "HN-Part4: Implementation of Hopfield Network on ATMEGA-16 microcontroller",
+      "aim": "To study, configure, and experimentally verify HN-Part4: Implementation of Hopfield Network on ATMEGA-16 microcontroller under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>HN-Part4: Implementation of Hopfield Network on ATMEGA-16 microcontroller</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze HN-Part4: Implementation of Hopfield Network on ATMEGA-16 microcontroller using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__15",
+      "name": "SC: Serial Communication between micro controller and PC",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp15/index.html",
+      "extractedTitle": "SC: Serial Communication between micro controller and PC",
+      "aim": "To study, configure, and experimentally verify SC: Serial Communication between micro controller and PC under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>SC: Serial Communication between micro controller and PC</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze SC: Serial Communication between micro controller and PC using the Real Time Embedded Systems Lab virtual workbench."
+    },
+    {
+      "id": "ee-real-time-embedded-systems-lab__16",
+      "name": "TC: Temperature control using ATmega16",
+      "url": "http://vlabs.iitkgp.ac.in/rtes/exp16/index.html",
+      "extractedTitle": "TC: Temperature control using ATmega16",
+      "aim": "To study, configure, and experimentally verify TC: Temperature control using ATmega16 under Real Time Embedded Systems Lab (IIT Kharagpur).",
+      "theory": "<p>This practical investigates <strong>TC: Temperature control using ATmega16</strong> in the context of <strong>Real Time Embedded Systems Lab</strong> (IIT Kharagpur). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze TC: Temperature control using ATmega16 using the Real Time Embedded Systems Lab virtual workbench."
+    }
+  ]
+}

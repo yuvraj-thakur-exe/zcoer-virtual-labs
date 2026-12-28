@@ -129,6 +129,13 @@
           renderArt: (st) => {
             const s = solveKclKvl();
             const live = st.running;
+            const arrows = live
+              ? `
+                <text x="270" y="76" fill="${s.i1 >= 0 ? '#059669' : '#dc2626'}" font-size="11" font-weight="800">${s.i1 >= 0 ? 'I1 →' : '← I1'}</text>
+                <text x="488" y="106" fill="#059669" font-size="11" font-weight="800">I2 ↓</text>
+                <text x="614" y="76" fill="${s.i3 >= 0 ? '#059669' : '#dc2626'}" font-size="11" font-weight="800">${s.i3 >= 0 ? '← I3' : 'I3 →'}</text>
+              `
+              : '';
             return `
               ${svg.dmm(20, 46, 'Ammeter I1', live ? `${(s.i1 * 1000).toFixed(1)}mA` : '--- mA', 50, 128, 82, 128).replace(/<line[\s\S]*$/m, '')}
               ${svg.dcSource(134, 134, '')}
@@ -137,15 +144,19 @@
               <line x1="134" y1="84" x2="134" y2="119" stroke="#111827" stroke-width="2.2"/>
               <line x1="134" y1="149" x2="134" y2="186" stroke="#111827" stroke-width="2.2"/>
               <line x1="134" y1="186" x2="408" y2="186" stroke="#111827" stroke-width="2.2"/>
-              <line x1="214" y1="84" x2="408" y2="84" stroke="#111827" stroke-width="2.2"/>
+              <line x1="214" y1="84" x2="282" y2="84" stroke="#111827" stroke-width="2.2"/>
+              <line x1="342" y1="84" x2="526" y2="84" stroke="#111827" stroke-width="2.2"/>
+              <line x1="586" y1="84" x2="604" y2="84" stroke="#111827" stroke-width="2.2"/>
               ${svg.resistorH(312, 84, `R1=${r1}Ω`, 'Left Arm')}
               <circle cx="408" cy="84" r="5" fill="#1d4ed8"/><text x="422" y="76" fill="#1d4ed8" font-size="11" font-weight="800">Node A</text>
               ${svg.dmm(238, 120, 'Node VA', live ? `${s.va.toFixed(2)} V` : '--- V', 266, 186, 298, 186).replace(/<line[\s\S]*$/m, '')}
               <line x1="330" y1="148" x2="356" y2="148" stroke="#dc2626" stroke-width="2"/>
-              <line x1="504" y1="84" x2="504" y2="186" stroke="#111827" stroke-width="2.2"/>
+              <circle cx="504" cy="84" r="4" fill="#111827"/>
+              <line x1="504" y1="84" x2="504" y2="114" stroke="#111827" stroke-width="2.2"/>
+              <line x1="504" y1="138" x2="504" y2="186" stroke="#111827" stroke-width="2.2"/>
               <rect x="472" y="114" width="64" height="24" rx="4" fill="#e6cfa3" stroke="#b49a6a"/><text x="504" y="130" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">R2=${r2}Ω</text>
               ${svg.resistorH(556, 84, `R3=${r3}Ω`, 'Right Arm')}
-              <line x1="408" y1="84" x2="604" y2="84" stroke="#111827" stroke-width="2.2"/>
+              ${arrows}
               ${svg.dcSource(686, 134, '')}
               <text x="665" y="138" text-anchor="end" fill="#1d4ed8" font-size="10.5" font-weight="700">Vs2=${vs2}V</text>
               <line x1="672" y1="84" x2="686" y2="84" stroke="#111827" stroke-width="2.2"/>
@@ -201,10 +212,14 @@
               <line x1="122" y1="127" x2="122" y2="188" stroke="#111827" stroke-width="2.2"/>
               <line x1="122" y1="188" x2="410" y2="188" stroke="#111827" stroke-width="2.2"/>
               <polygon points="410,36 530,112 410,188 290,112" fill="none" stroke="#1e293b" stroke-width="2.4"/>
-              <text x="334" y="68" fill="#1d4ed8" font-size="11" font-weight="800">R1=${wbR1}Ω</text>
-              <text x="486" y="68" fill="#1d4ed8" font-size="11" font-weight="800">R2=${wbR2}Ω</text>
-              <text x="328" y="166" fill="#0369a1" font-size="11" font-weight="800">R3=${wbR3}Ω</text>
-              <text x="486" y="166" fill="#059669" font-size="11" font-weight="800">Rx=${wbRx}Ω</text>
+              <g transform="translate(350,74) rotate(-32)"><rect x="-18" y="-7" width="36" height="14" rx="4" fill="#e6cfa3" stroke="#b49a6a" stroke-width="1.4"/></g>
+              <g transform="translate(470,74) rotate(32)"><rect x="-18" y="-7" width="36" height="14" rx="4" fill="#e6cfa3" stroke="#b49a6a" stroke-width="1.4"/></g>
+              <g transform="translate(350,150) rotate(32)"><rect x="-18" y="-7" width="36" height="14" rx="4" fill="#e6cfa3" stroke="#b49a6a" stroke-width="1.4"/></g>
+              <g transform="translate(470,150) rotate(-32)"><rect x="-18" y="-7" width="36" height="14" rx="4" fill="#e6cfa3" stroke="#b49a6a" stroke-width="1.4"/></g>
+              <text x="326" y="64" text-anchor="end" fill="#1d4ed8" font-size="11" font-weight="800">R1=${wbR1}Ω</text>
+              <text x="494" y="64" text-anchor="start" fill="#1d4ed8" font-size="11" font-weight="800">R2=${wbR2}Ω</text>
+              <text x="326" y="168" text-anchor="end" fill="#0369a1" font-size="11" font-weight="800">R3=${wbR3}Ω</text>
+              <text x="494" y="168" text-anchor="start" fill="#059669" font-size="11" font-weight="800">Rx=${wbRx}Ω</text>
               ${svg.dmm(364, 82, 'Galvanometer (G)', live ? `${w.igMa.toFixed(2)}mA` : '--- mA', 380, 146, 440, 146).replace(/<line[\s\S]*$/m, '')}
               ${svg.dmm(620, 82, 'Bridge Volt Vg', live ? `${w.vg.toFixed(3)} V` : '--- V', 650, 146, 682, 146).replace(/<line[\s\S]*$/m, '')}
             `;
@@ -249,13 +264,15 @@
           const live = st.running;
           return `
             ${svg.dcSource(146, 125, `Vth=${thV}V`)}
-            <line x1="146" y1="74" x2="332" y2="74" stroke="#111827" stroke-width="2.2"/>
+            <line x1="146" y1="74" x2="218" y2="74" stroke="#111827" stroke-width="2.2"/>
+            <line x1="278" y1="74" x2="332" y2="74" stroke="#111827" stroke-width="2.2"/>
             <line x1="146" y1="74" x2="146" y2="110" stroke="#111827" stroke-width="2.2"/>
             <line x1="146" y1="140" x2="146" y2="176" stroke="#111827" stroke-width="2.2"/>
             <line x1="146" y1="176" x2="556" y2="176" stroke="#111827" stroke-width="2.2"/>
             ${svg.resistorH(248, 74, `Rth=${thR}Ω`, 'Thevenin R')}
-            ${svg.dmm(392, 46, 'Load Ammeter', live ? `${(t.il * 1000).toFixed(1)}mA` : '--- mA', 392, 108, 484, 108).replace(/<line[\s\S]*$/m, '')}
-            <line x1="556" y1="74" x2="556" y2="176" stroke="#111827" stroke-width="2.2"/>
+            ${svg.dmm(392, 12, 'Load Ammeter', live ? `${(t.il * 1000).toFixed(1)}mA` : '--- mA', 392, 74, 484, 74)}
+            <line x1="556" y1="74" x2="556" y2="102" stroke="#111827" stroke-width="2.2"/>
+            <line x1="556" y1="146" x2="556" y2="176" stroke="#111827" stroke-width="2.2"/>
             <rect x="524" y="102" width="64" height="44" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
             <text x="556" y="128" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">RL=${thRl}Ω</text>
             ${svg.dmm(582, 82, 'Load Voltmeter', live ? `${t.vl.toFixed(2)} V` : '--- V', 610, 152, 642, 152)}
@@ -306,17 +323,21 @@
         const maxAbs = Math.max(24, ...bars.map((b) => Math.abs(b.val)));
         const zeroY = H * 0.72, scale = (H * 0.52) / maxAbs;
         ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(40, zeroY); ctx.lineTo(W - 40, zeroY); ctx.stroke();
-        bars.forEach((b, idx) => {
-          const bw = 72, bx = 64 + idx * 124;
-          const bh = Math.abs(b.val) * scale;
-          const by = b.val >= 0 ? zeroY - bh : zeroY;
-          ctx.fillStyle = live ? b.col : '#94a3b8'; ctx.fillRect(bx, by, bw, Math.max(4, bh));
-          ctx.fillStyle = pal.fg; ctx.font = '700 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-          ctx.fillText(live ? `${b.val.toFixed(1)}V` : '---', bx + bw / 2, by - 6);
-          ctx.fillStyle = pal.muted; ctx.font = '600 11px Plus Jakarta Sans, sans-serif';
-          ctx.fillText(b.lbl, bx + bw / 2, H - 14);
-        });
-        ctx.textAlign = 'left';
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'Circuit Open (0 Connections / OFF)', 'Follow Step 1..4 above (1↔2, 3↔4, 5↔6, 7↔8), click Check Connections & Start.');
+        } else {
+          bars.forEach((b, idx) => {
+            const bw = 72, bx = 64 + idx * 124;
+            const bh = Math.abs(b.val) * scale;
+            const by = b.val >= 0 ? zeroY - bh : zeroY;
+            ctx.fillStyle = b.col; ctx.fillRect(bx, by, bw, Math.max(4, bh));
+            ctx.fillStyle = pal.fg; ctx.font = '700 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+            ctx.fillText(`${b.val.toFixed(1)}V`, bx + bw / 2, by - 6);
+            ctx.fillStyle = pal.muted; ctx.font = '600 11px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(b.lbl, bx + bw / 2, H - 14);
+          });
+          ctx.textAlign = 'left';
+        }
         container.querySelector('#kfEqBox').innerHTML = live
           ? `KCL @ Node A: (${(s.i1 * 1000).toFixed(2)} mA) + (${(s.i3 * 1000).toFixed(2)} mA) - (${(s.i2 * 1000).toFixed(2)} mA) = <strong>0.000 mA</strong> | Loop 1: +${vs1}V - ${(s.i1 * r1).toFixed(2)}V - ${s.va.toFixed(2)}V = <strong>0.000 V</strong>`
           : 'Complete all 4 connections (1-2, 3-4, 5-6, 7-8) -> Click <strong>Check Connections</strong> -> Click <strong>Start</strong>.';
@@ -355,15 +376,17 @@
         const pad = { l: 54, r: 24, t: 22, b: 34 };
         const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
         ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.l, pad.t + plotH); ctx.lineTo(pad.l + plotW, pad.t + plotH); ctx.stroke();
-        ctx.strokeStyle = live ? '#10b981' : '#94a3b8'; ctx.lineWidth = 2.8; ctx.beginPath();
-        for (let i = 0; i <= 120; i++) {
-          const rl = 5 + (i / 120) * 595;
-          const pow = Math.pow(thV / (thR + rl), 2) * rl;
-          const px = pad.l + (rl / 600) * plotW, py = pad.t + plotH - (pow / t.pMax) * (plotH * 0.9);
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-        if (live) {
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'Thevenin Load Bench Unpowered', 'Follow Step 1..4 above (1↔2, 3↔4, 5↔4, 6↔7), click Check Connections & Start.');
+        } else {
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.8; ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const rl = 5 + (i / 120) * 595;
+            const pow = Math.pow(thV / (thR + rl), 2) * rl;
+            const px = pad.l + (rl / 600) * plotW, py = pad.t + plotH - (pow / t.pMax) * (plotH * 0.9);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
           const curX = pad.l + (thRl / 600) * plotW, curY = pad.t + plotH - (t.pL / t.pMax) * (plotH * 0.9);
           ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
         }

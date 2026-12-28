@@ -39,6 +39,7 @@
 
   function loadSimulatorModule(modName) {
     if (!modName) return Promise.resolve(null);
+    if (modName === 'kineticsThermo') modName = 'signalDsp';
     if (ZCOER.simulations && typeof ZCOER.simulations[modName] === 'function') {
       return Promise.resolve(ZCOER.simulations[modName]);
     }
@@ -75,16 +76,23 @@
       return { mode: 'graph', graphAlgo: 'dijkstra' };
     },
     logicGates: (t) => {
+      const wantIc = t.includes('familiarisation') || t.includes('breadboard') || /\bic[-\s]?74\d{2,3}/.test(t);
+      const icMode = wantIc ? { benchMode: 'ic-trainer' } : {};
       if (t.includes('mux') || t.includes('multiplex')) return { gate: 'MUX_4TO1' };
       if (t.includes('half adder')) return { gate: 'HALF_ADDER' };
       if (t.includes('full adder')) return { gate: 'FULL_ADDER' };
+      if (t.includes('and, or, not') || t.includes('basic logic')) return { gate: 'AND' };
       if (t.includes('xnor') || t.includes('74266')) return { gate: 'XNOR' };
-      if (t.includes('xor') || t.includes('7486')) return { gate: 'XOR' };
-      if (t.includes('nand') || t.includes('7400')) return { gate: 'NAND' };
-      if (t.includes('nor') || t.includes('7402')) return { gate: 'NOR' };
-      if (t.includes('not gate') || t.includes('invert') || t.includes('7404')) return { gate: 'NOT' };
-      if (t.includes('or gate') || /\bor\b/.test(t) || t.includes('7432')) return { gate: 'OR' };
-      if (t.includes('and gate') || /\band\b/.test(t) || t.includes('7408')) return { gate: 'AND' };
+      if (t.includes('xor') || t.includes('7486') || t.includes('parity')) return { gate: 'XOR', ...icMode };
+      if (t.includes('nand') || t.includes('7400')) return { gate: 'NAND', ...icMode };
+      if (t.includes('nor') || t.includes('7402')) return { gate: 'NOR', ...icMode };
+      if (t.includes('not gate') || t.includes('invert') || t.includes('7404')) return { gate: 'NOT', ...icMode };
+      if (t.includes('or gate') || /\bor\b/.test(t) || t.includes('7432')) return { gate: 'OR', ...icMode };
+      if (t.includes('and gate') || /\band\b/.test(t) || t.includes('7408')) return { gate: 'AND', ...icMode };
+      if (wantIc) return { gate: 'AND', benchMode: 'ic-trainer' };
+      if (t.includes('decoder') || t.includes('encoder') || t.includes('comparator') || t.includes('counter') || t.includes('register') || t.includes('flip') || t.includes('gray') || t.includes('ladder') || t.includes('fsm')) {
+        return { benchMode: 'combinational', gate: 'XOR' };
+      }
       return { gate: 'FULL_ADDER' };
     },
     diodeOpamp: (t) => {
@@ -94,23 +102,24 @@
       if (/\blog\b/.test(t) || t.includes('log amp')) {
         return { mode: 'log-wire' };
       }
-      if (t.includes('rectif') || t.includes('bridge')) {
+      if (t.includes('rectif') || t.includes('bridge rectif')) {
         return { mode: 'rectifier', rectType: t.includes('half') ? 'half' : 'full' };
       }
-      if (t.includes('zener') || t.includes('regulator')) {
+      if (t.includes('zener') || t.includes('voltage regulator')) {
         return { mode: 'zener' };
       }
-      if (t.includes('op-amp') || t.includes('op amp') || t.includes('amplifier') || t.includes('comparator') || t.includes('oscillator') || t.includes('sawtooth') || t.includes('wien')) {
+      if (t.includes('op-amp') || t.includes('op amp') || t.includes('operational amplifier') || t.includes('amplifier') || t.includes('comparator') || t.includes('oscillator') || t.includes('sawtooth') || t.includes('wien') || t.includes('schmitt') || t.includes('multivibrator') || t.includes('integrator') || t.includes('differentiator') || t.includes('active filter')) {
         return { mode: 'opamp', opTopo: t.includes('non-inv') ? 'noninv' : 'inverting' };
       }
       return { mode: 'diode', diodeType: t.includes('germanium') ? 'ge' : 'si' };
     },
     ohmsRc: (t) => {
-      if (t.includes('series') && t.includes('ohm')) return { mode: 'ohms-series-wire' };
-      if (t.includes('parallel') && t.includes('ohm')) return { mode: 'ohms-parallel-wire' };
-      if (t.includes('ohm')) return { mode: 'ohms-series-wire' };
+      if ((t.includes('series') && (t.includes('resis') || t.includes('ohm')))) return { mode: 'ohms-series-wire' };
+      if ((t.includes('parallel') && (t.includes('resis') || t.includes('ohm')))) return { mode: 'ohms-parallel-wire' };
+      if (t.includes('ohm') || t.includes('resistor')) return { mode: 'ohms-wire' };
+      if (t.includes('rlc') || t.includes('resonan') || t.includes('inductor') || t.includes('frequency response') || t.includes('ac series') || t.includes('power factor')) return { mode: 'rlc-series' };
       if (t.includes('discharg')) return { mode: 'rc-discharge' };
-      if (t.includes('charg') || t.includes('rc ')) return { mode: 'rc-charge' };
+      if (t.includes('charg') || t.includes('rc ') || t.includes('rc-') || t.includes('capacitor') || t.includes('differentiat') || t.includes('integrat') || t.includes('c-v')) return { mode: 'rc-charge' };
       return { mode: 'rlc-series' };
     },
     cantilever: (t) => ({ support: t.includes('simply') ? 'simply' : 'cantilever' }),
@@ -127,7 +136,7 @@
       if (t.includes('heat') || t.includes('thermal') || t.includes('conduc') || t.includes('convect') || t.includes('emissiv') || t.includes('stefan') || t.includes('calorim') || t.includes('exchanger') || t.includes('cool') || t.includes('boiler')) return { mode: 'heat' };
       return { mode: 'kinetics' };
     },
-    signalDsp: (t) => ({ mode: (t.includes('am ') || t.includes('fm ') || t.includes('bpsk') || t.includes('modulat') || t.includes('5g')) ? 'mod' : 'control' }),
+    signalDsp: (t) => ({ mode: (t.includes('am ') || t.includes('fm ') || t.includes('bpsk') || t.includes('ask') || t.includes('fsk') || t.includes('psk') || t.includes('qam') || t.includes('modulat') || t.includes('5g') || t.includes('mimo') || t.includes('ofdm') || t.includes('antenna') || t.includes('wireless') || t.includes('communication') || t.includes('microwave')) ? 'mod' : 'control' }),
     cryptoArch: (t) => ({ mode: (t.includes('ieee') || t.includes('float') || t.includes('binary') || t.includes('integer') || t.includes('architecture')) ? 'ieee' : 'rsa' }),
     kirchhoffLab: (t) => {
       if (t.includes('wheatstone') || t.includes('bridge')) return { mode: 'wheatstone' };
@@ -1842,15 +1851,24 @@
                 if (!mountTarget.isConnected || mountTarget._mountToken !== mountToken) return;
                 if (typeof fn === 'function') {
                   mountTarget.innerHTML = '';
-                  simCleanup = fn(mountTarget, (row) => {
+                  const baseCleanup = fn(mountTarget, (row) => {
                     const updated = ZCOER.storage.addObservation(exp.id, row);
                     if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
                     if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
+                    if (ZCOER.report && ZCOER.report.captureSimulationSnapshot) {
+                      ZCOER.report.captureSimulationSnapshot(exp.id, mountTarget, exp.title);
+                    }
                     renderSidebar();
                     const sp = mainEl.querySelector('#viewObsBtn span');
                     if (sp) sp.textContent = `Observations (${updated.length})`;
                     showToast(`Observation #${updated.length} saved on PC`);
                   }, current.preset || {});
+                  simCleanup = () => {
+                    if (ZCOER.report && ZCOER.report.captureSimulationSnapshot) {
+                      ZCOER.report.captureSimulationSnapshot(exp.id, mountTarget, exp.title);
+                    }
+                    if (typeof baseCleanup === 'function') baseCleanup();
+                  };
                 }
               }).catch(() => {
                 if (!mountTarget.isConnected || mountTarget._mountToken !== mountToken) return;
@@ -1993,50 +2011,97 @@
             </button>
           </div>
           <h2>Lab Report Generator</h2>
-          <div style="margin:10px 0 14px; padding:10px 14px; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--bg-subtle); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            <span style="font-size:13px; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;">${ZCOER.icon('shieldCheck', 14)} Pre-fill Student Identity, Result Summary, and Conclusion — exports directly to print-ready HTML/PDF.</span>
+          <div class="ws-report-controls">
+            <div style="margin:10px 0 14px; padding:10px 14px; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--bg-subtle); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:13px; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;">${ZCOER.icon('shieldCheck', 14)} Pre-fill Student Identity, add observations/experiment image, and export to print-ready PDF or HTML.</span>
+            </div>
+            <div class="grid-2" style="gap:12px; margin:14px 0;">
+              <div><label for="repName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
+              <div><label for="repPrn" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">ZPRN No.</label><input id="repPrn" class="input mono" type="text" value="${esc(st.profile.prn)}" placeholder="e.g. ZPRN2025CS104" /></div>
+              <div><label for="repDept" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="repDept" class="input" type="text" value="${esc(st.profile.department || exp.department)}" /></div>
+              <div><label for="repDiv" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. SE-A / B1" /></div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label for="repResult" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Calculated Result / Key Findings</label>
+              <input id="repResult" class="input" type="text" value="${esc(resultSummary)}" placeholder="e.g. Verified Kirchhoff voltage loop sum = 0 V within 0.1% across all trials" />
+            </div>
+            <div style="margin-bottom:12px;">
+              <label for="repNote" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Conclusion &amp; Inference</label>
+              <textarea id="repNote" class="textarea" rows="3" placeholder="Write your experimental conclusion...">${esc(note)}</textarea>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2); margin-bottom:14px; cursor:pointer;">
+              <input id="repIncludeDetails" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--primary);" />
+              <span>Include Learning Objectives, Procedure Steps &amp; Numeric Statistics in downloaded report</span>
+            </label>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; align-items:center;">
+              <button id="dlRepBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('download', 14)} Download HTML Report</button>
+              <button id="prRepBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('printer', 14)} Print / Save PDF</button>
+              <label for="repImgUploadInput" class="btn btn-secondary btn-sm" style="cursor:pointer;"><span>${ZCOER.icon('image', 14)} Attach Experiment Image</span><input id="repImgUploadInput" type="file" accept="image/*" style="display:none;" /></label>
+              <button id="repImgResetBtn" type="button" class="btn btn-secondary btn-sm" title="Use automatically captured simulation diagram">Reset Auto-Image</button>
+              <button id="pcBackupExportBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup Records (.json)</button>
+              <label for="pcBackupImportInput" class="btn btn-secondary btn-sm" style="cursor:pointer;"><span>Restore Backup</span><input id="pcBackupImportInput" type="file" accept="application/json" aria-label="Restore local PC backup JSON" style="display:none;" /></label>
+            </div>
           </div>
-          <div class="grid-2" style="gap:12px; margin:14px 0;">
-            <div><label for="repName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Student Name</label><input id="repName" class="input" type="text" value="${esc(st.profile.name)}" placeholder="Full Name" /></div>
-            <div><label for="repPrn" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">ZPRN No.</label><input id="repPrn" class="input mono" type="text" value="${esc(st.profile.prn)}" placeholder="e.g. ZPRN2025CS104" /></div>
-            <div><label for="repDept" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Department</label><input id="repDept" class="input" type="text" value="${esc(st.profile.department || exp.department)}" /></div>
-            <div><label for="repDiv" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Division / Batch</label><input id="repDiv" class="input" type="text" value="${esc(st.profile.division)}" placeholder="e.g. SE-A / B1" /></div>
-          </div>
-          <div style="margin-bottom:12px;">
-            <label for="repResult" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Calculated Result / Key Findings</label>
-            <input id="repResult" class="input" type="text" value="${esc(resultSummary)}" placeholder="e.g. Verified Kirchhoff voltage loop sum = 0 V within 0.1% across all trials" />
-          </div>
-          <div style="margin-bottom:12px;">
-            <label for="repNote" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Conclusion &amp; Inference</label>
-            <textarea id="repNote" class="textarea" rows="3" placeholder="Write your experimental conclusion...">${esc(note)}</textarea>
-          </div>
-          <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2); margin-bottom:14px; cursor:pointer;">
-            <input id="repIncludeDetails" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--primary);" />
-            <span>Include Learning Objectives, Procedure Steps &amp; Numeric Statistics in downloaded report</span>
-          </label>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center;">
-            <button id="dlRepBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('download', 14)} Download HTML Report</button>
-            <button id="prRepBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('printer', 14)} Print / Save PDF</button>
-            <button id="dlRepCsvBtn" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('download', 14)} Export CSV</button>
-            <button id="pcBackupExportBtn" type="button" class="btn btn-secondary btn-sm">${ZCOER.icon('download', 14)} Backup Records (.json)</button>
-            <label for="pcBackupImportInput" class="btn btn-secondary btn-sm" style="cursor:pointer;"><span>Restore Backup</span><input id="pcBackupImportInput" type="file" accept="application/json" aria-label="Restore local PC backup JSON" style="display:none;" /></label>
+
+          <div class="card ws-report-obs-editor" style="padding:14px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <strong style="font-size:14.5px;">Observation Table &amp; Statistical Analyzer (${observations.length} row${observations.length === 1 ? '' : 's'})</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="dlRepCsvBtn" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('download', 14)} Export CSV</button>
+                <button id="repPrepareBtn" type="button" class="btn btn-primary btn-sm">${ZCOER.icon('fileText', 14)} Prepare Report</button>
+                <button id="repClrObsBtn" type="button" class="btn btn-secondary btn-sm" ${observations.length ? '' : 'disabled'}>${ZCOER.icon('trash', 14)} Clear All</button>
+              </div>
+            </div>
+            ${numericStats.length ? `
+              <div class="ws-stat-strip" style="margin-bottom:12px;">
+                ${numericStats.map((stat) => `
+                  <div class="ws-meta-card">
+                    <div class="ws-meta-label">${esc(formatCol(stat.col))} (${stat.count})</div>
+                    <div class="mono" style="font-size:13px; font-weight:700; color:var(--ink); margin-top:4px;">Mean ${esc(stat.mean)}</div>
+                    <div class="mono" style="font-size:12px; color:var(--muted); margin-top:2px;">Min ${esc(stat.min)} &middot; Max ${esc(stat.max)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+            ${renderObsTable(observations, true)}
+            <div class="card" style="padding:12px; margin-top:12px; background:var(--bg-subtle);">
+              <strong style="font-size:12.5px; display:block; margin-bottom:6px;">Add Observation Row Directly to Report</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="repObsParam" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Input / Trial Parameter (e.g. Vs = 10 V)" />
+                <input id="repObsVal" class="input" style="flex:1; min-width:150px;" type="text" placeholder="Measured Output / Reading (e.g. I = 45.4 mA)" />
+                <button id="repObsAddBtn" type="button" class="btn btn-success btn-sm">${ZCOER.icon('plus', 14)} Add Row</button>
+              </div>
+            </div>
           </div>
 
           <div id="wsReportPreview" class="ws-report-preview">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:12px;">
               <div>
-                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Live Journal Preview</div>
-                <strong style="font-size:15px; color:var(--ink);">${esc(exp.title)}</strong>
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">Zeal College of Engineering &amp; Research (ZCOER), Pune &mdash; Practical Journal</div>
+                <strong style="font-size:15.5px; color:var(--ink);">${esc(exp.title)}</strong>
               </div>
-              <span class="badge ${isDone ? 'badge-success' : 'badge-primary'}">${isDone ? 'Completed' : 'Draft Preview'}</span>
+              <span class="badge ${isDone ? 'badge-success' : 'badge-primary'}">${isDone ? 'Completed' : 'Practical Report'}</span>
             </div>
-            <p style="font-size:13px; margin-bottom:10px;"><strong>Aim:</strong> ${esc(exp.aim)}</p>
             <p id="repPreviewAuthor" style="font-size:12.5px; color:var(--ink-2); margin-bottom:8px;${(st.profile.name || st.profile.prn) ? '' : ' display:none;'}"></p>
-            <p id="repPreviewResult" style="font-size:12.5px; color:var(--ink-2); margin-bottom:8px;${resultSummary ? '' : ' display:none;'}"></p>
+            <p style="font-size:13px; margin-bottom:10px;"><strong>1. Aim &amp; Objective:</strong> ${esc(exp.aim)}</p>
+            <div>
+              <strong style="font-size:13px; display:block; margin-bottom:4px;">2. Experiment Setup &amp; Circuit / Simulation Image:</strong>
+              ${ZCOER.report && ZCOER.report.buildExperimentFigureHtml ? ZCOER.report.buildExperimentFigureHtml(exp) : ''}
+            </div>
+            <div style="margin-top:12px;">
+              <strong style="font-size:13px; display:block; margin-bottom:6px;">3. Observation Table &amp; Statistical Analysis:</strong>
+              ${numericStats.length ? `<p style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;"><strong>Statistics:</strong> ${numericStats.map((s) => `${esc(formatCol(s.col))}: Mean ${esc(s.mean)} (Min ${esc(s.min)}, Max ${esc(s.max)})`).join(' &middot; ')}</p>` : ''}
+              ${ZCOER.report && ZCOER.report.buildObservationPlotSvg ? ZCOER.report.buildObservationPlotSvg(observations) : ''}
+              ${renderObsTable(observations, false)}
+            </div>
+            <p id="repPreviewResult" style="font-size:12.5px; color:var(--ink-2); margin-top:12px; margin-bottom:8px;${resultSummary ? '' : ' display:none;'}"></p>
             <p id="repPreviewNote" style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;${note ? '' : ' display:none;'}"></p>
-            ${numericStats.length ? `<p style="font-size:12.5px; color:var(--ink-2); margin-bottom:10px;"><strong>Statistics:</strong> ${numericStats.map((s) => `${esc(formatCol(s.col))}: Mean ${esc(s.mean)} (Min ${esc(s.min)}, Max ${esc(s.max)})`).join(' &middot; ')}</p>` : ''}
-            ${ZCOER.report && ZCOER.report.buildObservationPlotSvg ? ZCOER.report.buildObservationPlotSvg(observations) : ''}
-            ${renderObsTable(observations, false)}
+            <div class="ws-print-only" style="display:none; margin-top:34px; border-top:1px solid #cbd5e1; padding-top:14px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; font-size:12px; color:#475569;">
+                <div style="border-top:1px dashed #94a3b8; padding-top:4px; margin-top:26px;">Student Signature (${esc(st.profile.prn || 'ZPRN')})</div>
+                <div style="border-top:1px dashed #94a3b8; padding-top:4px; margin-top:26px;">Practical Lab In-Charge / Faculty</div>
+              </div>
+            </div>
           </div>
           ${renderUnitPagerHtml('report')}
         </div>`;
@@ -2108,6 +2173,57 @@
         });
         mainEl.querySelector('#prRepBtn').addEventListener('click', () => { saveProf(); global.print(); });
         mainEl.querySelector('#dlRepCsvBtn').addEventListener('click', () => ZCOER.report.downloadCsvObservations(exp.id, observations));
+        mainEl.querySelector('#repPrepareBtn')?.addEventListener('click', () => {
+          saveProf();
+          renderSection();
+          mainEl.querySelector('#wsReportPreview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('Report preview prepared with latest observations & diagram');
+        });
+        mainEl.querySelector('#repClrObsBtn')?.addEventListener('click', () => {
+          ZCOER.storage.clearObservations(exp.id);
+          renderSidebar(); renderSection();
+          showToast('All observations cleared');
+        });
+        mainEl.querySelectorAll('.ws-report-obs-editor [data-obs-del]').forEach((b) => {
+          b.addEventListener('click', () => {
+            ZCOER.storage.removeObservation(exp.id, Number(b.getAttribute('data-obs-del')));
+            renderSidebar(); renderSection();
+            showToast('Observation row removed');
+          });
+        });
+        mainEl.querySelector('#repObsAddBtn')?.addEventListener('click', () => {
+          const p = (mainEl.querySelector('#repObsParam')?.value || '').trim();
+          const v = (mainEl.querySelector('#repObsVal')?.value || '').trim();
+          if (!p && !v) return;
+          const row = { Parameter: p || '-', ObservedValue: v || '-' };
+          const updated = ZCOER.storage.addObservation(exp.id, row);
+          if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
+          showToast(`Observation #${updated.length} added to report`);
+          renderSidebar(); renderSection();
+        });
+        mainEl.querySelector('#repImgUploadInput')?.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f || !ZCOER.report) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string') {
+              const prev = ZCOER.report.getExperimentSnapshot(exp.id) || {};
+              ZCOER.report.saveExperimentSnapshot(exp.id, { ...prev, customImageDataUrl: reader.result, capturedAt: new Date().toISOString() });
+              renderSection();
+              showToast('Custom experiment image attached to report');
+            }
+          };
+          reader.readAsDataURL(f);
+        });
+        mainEl.querySelector('#repImgResetBtn')?.addEventListener('click', () => {
+          if (!ZCOER.report) return;
+          const prev = ZCOER.report.getExperimentSnapshot(exp.id) || {};
+          if (prev.customImageDataUrl) {
+            ZCOER.report.saveExperimentSnapshot(exp.id, { ...prev, customImageDataUrl: '' });
+            renderSection();
+            showToast('Reverted to auto-captured simulation visual');
+          }
+        });
         const bkExp = mainEl.querySelector('#pcBackupExportBtn');
         const bkImp = mainEl.querySelector('#pcBackupImportInput');
         if (bkExp && ZCOER.offlinePc) bkExp.addEventListener('click', () => { ZCOER.offlinePc.exportBackup(); showToast('Backup exported'); });

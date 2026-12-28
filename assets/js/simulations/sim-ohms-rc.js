@@ -165,12 +165,17 @@
         const supplyFeed = hasDirectOrTransitive(edgeList, [], 'L1', 'L3');
         const branchLeft = hasDirectOrTransitive(edgeList, [], 'L4', 'L5') && hasDirectOrTransitive(edgeList, [], 'L4', 'L7');
         const branchReturn = hasDirectOrTransitive(edgeList, [], 'L6', 'L2') && hasDirectOrTransitive(edgeList, [], 'L8', 'L2');
-        const voltOk = hasDirectOrTransitive(edgeList, [], 'L9', 'L5') && hasDirectOrTransitive(edgeList, [], 'L10', 'L6');
+        const voltAcrossR1 =
+          (hasDirectOrTransitive(edgeList, [], 'L9', 'L5') && hasDirectOrTransitive(edgeList, [], 'L10', 'L6')) ||
+          (hasDirectOrTransitive(edgeList, [], 'L9', 'L6') && hasDirectOrTransitive(edgeList, [], 'L10', 'L5'));
+        const voltAcrossR2 =
+          (hasDirectOrTransitive(edgeList, [], 'L9', 'L7') && hasDirectOrTransitive(edgeList, [], 'L10', 'L8')) ||
+          (hasDirectOrTransitive(edgeList, [], 'L9', 'L8') && hasDirectOrTransitive(edgeList, [], 'L10', 'L7'));
         if (!supplyFeed || !branchLeft || !branchReturn) {
           return { ok: false, msg: 'Parallel branches incomplete: wire L1->L3, branch L4->L5 & L4->L7, return L6->L2 & L8->L2.' };
         }
-        if (!voltOk) {
-          return { ok: false, msg: 'Connect Voltmeter across parallel rails (L5->L9 and L6->L10).' };
+        if (!voltAcrossR1 && !voltAcrossR2) {
+          return { ok: false, msg: 'Connect Voltmeter across parallel rails (L5->L9 and L6->L10, or across R2 L7/L8).' };
         }
         return { ok: true, msg: 'Right Parallel Connections! Circuit energized. Observe current divider I = I1 + I2.' };
       }
@@ -245,7 +250,8 @@
               <strong id="wireTitle" style="font-size:14px;">Interactive Circuit Board (Click Terminals to Wire)</strong>
               <span id="wireBadge" class="badge badge-warn">Not Connected</span>
             </div>
-            <div id="wireStatusBanner" style="margin:10px 14px 0; padding:8px 12px; border-radius:8px; font-size:12.5px; border:1px solid var(--border); background:var(--bg-subtle);"></div>
+            <div id="wireGuideBannerHost" style="margin:10px 14px 0;"></div>
+            <div id="wireStatusBanner" style="margin:8px 14px 0; padding:8px 12px; border-radius:8px; font-size:12.5px; border:1px solid var(--border); background:var(--bg-subtle);"></div>
             <div id="wireBoardSvg" style="padding:10px 12px;"></div>
           </div>
 
@@ -294,6 +300,15 @@
         rcTrainerHost.style.display = 'none';
         rcTrainerHost.innerHTML = '';
         readingHost.style.display = 'block';
+        const topo = TOPOLOGIES[mode];
+        ZCOER.bench.attachGuideBar(container.querySelector('#wireGuideBannerHost'), {
+          title: 'Circuit Patching',
+          steps: [
+            topo ? topo.guideText : 'Click numbered terminals to draw wires.',
+            'Click Check Connection to verify continuity & short-circuit safety before recording values.',
+            'Vary DC Supply Voltage (Vs) or Resistance and click Take Reading to build your V-I Observation Table.'
+          ]
+        });
         const cols = mode === 'ohms-series-wire'
           ? ['Vs (V)', 'R1 (Ohm)', 'R2 (Ohm)', 'V1 (V)', 'V2 (V)', 'I (mA)']
           : (mode === 'ohms-parallel-wire' ? ['Vs (V)', 'R1', 'R2', 'Req', 'I1 (mA)', 'I2 (mA)', 'I tot (mA)'] : ['Vs (V)', 'R (Ohm)', 'Volt V', 'Ammeter I (mA)']);
@@ -343,17 +358,24 @@
           const z = Math.sqrt(rOhm * rOhm + Math.pow(w * L - 1 / (w * C), 2));
           const iMa = isRlc ? (vs / z) * 1000 : (vs / rOhm) * 1000;
           const live = st.running;
+          const lCoil = isRlc
+            ? `<path d="M 358 74 q 7 -14 14 0 q 7 -14 14 0 q 7 -14 14 0 q 7 -14 14 0" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/><text x="386" y="54" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="800">L=${lMh}mH</text>`
+            : `<line x1="358" y1="74" x2="414" y2="74" stroke="#111827" stroke-width="2.2"/>`;
+          const rightBranch = (isRc || isRlc)
+            ? `<line x1="472" y1="74" x2="472" y2="117" stroke="#111827" stroke-width="2.2"/><line x1="454" y1="117" x2="490" y2="117" stroke="#059669" stroke-width="3"/><line x1="454" y1="127" x2="490" y2="127" stroke="#059669" stroke-width="3"/><line x1="472" y1="127" x2="472" y2="176" stroke="#111827" stroke-width="2.2"/><text x="512" y="126" fill="#047857" font-size="10" font-weight="800">C=${cUf}uF</text>`
+            : `<line x1="472" y1="74" x2="472" y2="104" stroke="#111827" stroke-width="2.2"/><rect x="444" y="104" width="56" height="42" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><text x="472" y="129" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">RL=${rOhm}Ω</text><line x1="472" y1="146" x2="472" y2="176" stroke="#111827" stroke-width="2.2"/>`;
           return `
             ${svg.dcSource(128, 125, isRlc ? `${vs}V~ ${freqHz}Hz` : `${vs}V`)}
             <line x1="128" y1="74" x2="146" y2="74" stroke="#111827" stroke-width="2.2"/>
             <line x1="128" y1="74" x2="128" y2="110" stroke="#111827" stroke-width="2.2"/>
             <line x1="128" y1="140" x2="128" y2="176" stroke="#111827" stroke-width="2.2"/>
             <line x1="128" y1="176" x2="472" y2="176" stroke="#111827" stroke-width="2.2"/>
-            <line x1="214" y1="74" x2="472" y2="74" stroke="#111827" stroke-width="2.2"/>
+            <line x1="214" y1="74" x2="266" y2="74" stroke="#111827" stroke-width="2.2"/>
+            <line x1="326" y1="74" x2="358" y2="74" stroke="#111827" stroke-width="2.2"/>
+            <line x1="414" y1="74" x2="472" y2="74" stroke="#111827" stroke-width="2.2"/>
             ${svg.resistorH(296, 74, `R=${rOhm}Ω`, '')}
-            ${isRlc ? `<rect x="364" y="61" width="66" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7"/><text x="397" y="78" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="800">L=${lMh}mH</text>` : ''}
-            <line x1="472" y1="74" x2="472" y2="176" stroke="#111827" stroke-width="2.2"/>
-            ${(isRc || isRlc) ? `<rect x="442" y="106" width="60" height="30" rx="4" fill="#f0fdf4" stroke="#10b981"/><text x="472" y="125" text-anchor="middle" fill="#047857" font-size="10" font-weight="800">C=${cUf}uF</text>` : ''}
+            ${lCoil}
+            ${rightBranch}
             ${svg.dmm(582, 86, isRlc ? 'Ammeter |I|' : 'CRO Probe Vc', live ? (isRlc ? `${iMa.toFixed(1)}mA` : `${vs.toFixed(1)} V`) : '---', 610, 152, 642, 152)}
           `;
         },
@@ -409,7 +431,22 @@
       const guideEl = container.querySelector('#wireGuideBox');
 
       guideEl.textContent = topo.guideText;
-      statusEl.textContent = statusMsg;
+      const edgeSet = new Set(wires.map((w) => edgeKey(w.a, w.b)));
+      const missing = !circuitVerified ? (topo.canonical || []).find(([a, b]) => !edgeSet.has(edgeKey(a, b))) : null;
+      const stepsHtml = (topo.canonical || []).map(([u, v], idx) => {
+        const done = edgeSet.has(edgeKey(u, v));
+        const isCurr = !circuitVerified && !done && missing && missing[0] === u && missing[1] === v;
+        const stStyle = done
+          ? 'background:color-mix(in srgb, #10b981 14%, transparent); border-color:#10b981; color:#047857;'
+          : (isCurr ? 'background:color-mix(in srgb, #2563eb 12%, transparent); border-color:#2563eb; color:var(--primary); font-weight:700;' : 'background:var(--surface-solid); border-color:var(--border); color:var(--muted);');
+        return `<span style="font-size:11px; padding:2px 8px; border-radius:99px; border:1px solid; ${stStyle}">${idx + 1}. Connect ${u} &harr; ${v}${done ? ' ✓' : ''}</span>`;
+      }).join('');
+      let nextStep = '';
+      if (!circuitVerified && statusKind === 'info' && !selectedPin) {
+        if (missing) nextStep = ` Next Step: Connect ${missing[0]} with ${missing[1]}.`;
+        else nextStep = ' All wires look ready — click Check Connection.';
+      }
+      statusEl.innerHTML = `<div>${statusMsg}${nextStep}</div><div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">${stepsHtml}</div>`;
       statusEl.style.borderColor = statusKind === 'ok' ? 'var(--success)' : (statusKind === 'err' ? 'var(--danger)' : 'var(--border)');
       statusEl.style.color = statusKind === 'ok' ? 'var(--success)' : (statusKind === 'err' ? 'var(--danger)' : 'var(--ink)');
       badgeEl.textContent = circuitVerified ? 'Circuit Energized' : `${wires.length} Wire(s) Drawn`;
@@ -497,11 +534,14 @@
 
       const pinNodes = topo.pins.map((p) => {
         const active = selectedPin === p.id;
+        const isNextTarget = !active && !circuitVerified && missing && (missing[0] === p.id || missing[1] === p.id);
+        const halo = isNextTarget ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,2" />` : '';
         const tx = p.lx !== undefined ? p.lx : p.x;
         const ty = p.ly !== undefined ? p.ly : (p.y - 11);
         const ta = p.anchor || 'middle';
         return `
           <g class="sim-wire-pin" data-pin="${p.id}" style="cursor:pointer;">
+            ${halo}
             <circle cx="${p.x}" cy="${p.y}" r="${active ? 9.5 : 7}" fill="${active ? '#f59e0b' : 'var(--surface-solid)'}" stroke="${active ? '#b45309' : 'var(--primary)'}" stroke-width="2.5" />
             <text x="${tx}" y="${ty}" text-anchor="${ta}" fill="var(--ink)" font-size="9.5" font-weight="800" style="pointer-events:none;">${p.id}</text>
           </g>
@@ -612,19 +652,19 @@
         container.querySelector('#tel2L').textContent = 'Impedance |Z|';
         container.querySelector('#tel2').textContent = live ? `${z.toFixed(1)} Ohm` : '---';
         container.querySelector('#tel3L').textContent = 'Resonance f0';
-        container.querySelector('#tel3').textContent = `${f0.toFixed(1)} Hz`;
+        container.querySelector('#tel3').textContent = live ? `${f0.toFixed(1)} Hz` : '---';
         container.querySelector('#tel4L').textContent = 'Phase / Q';
-        container.querySelector('#tel4').textContent = live ? `${phiDeg.toFixed(1)} deg | Q=${Q.toFixed(2)}` : 'Wire Probes';
+        container.querySelector('#tel4').textContent = live ? `${phiDeg.toFixed(1)} deg | Q=${Q.toFixed(2)}` : 'Wire & Start';
       } else {
         const live = rcTrainer ? rcTrainer.isRunning() : false;
         container.querySelector('#tel1L').textContent = 'Peak Current';
         container.querySelector('#tel1').textContent = live ? `${m.iMa.toFixed(2)} mA` : '---';
         container.querySelector('#tel2L').textContent = 'Time Constant (tau)';
-        container.querySelector('#tel2').textContent = `${(tau * 1000).toFixed(1)} ms`;
+        container.querySelector('#tel2').textContent = live ? `${(tau * 1000).toFixed(1)} ms` : '---';
         container.querySelector('#tel3L').textContent = '5-tau Settling';
-        container.querySelector('#tel3').textContent = `${(tau * 5000).toFixed(1)} ms`;
+        container.querySelector('#tel3').textContent = live ? `${(tau * 5000).toFixed(1)} ms` : '---';
         container.querySelector('#tel4L').textContent = 'Peak Power';
-        container.querySelector('#tel4').textContent = `${(((vs * vs) / rOhm) * 1000).toFixed(1)} mW`;
+        container.querySelector('#tel4').textContent = live ? `${(((vs * vs) / rOhm) * 1000).toFixed(1)} mW` : '---';
       }
 
       if (!wireMode) {
@@ -666,87 +706,104 @@
       container.querySelector('#elecTitle').textContent = activeSub ? activeSub.title : 'Circuit Characteristics';
 
       if (mode === 'rlc-series') {
+        const live = rcTrainer ? rcTrainer.isRunning() : false;
         const fMin = 40, fMax = 1200;
         const iMaxRes = Math.max(1, (vs / rOhm) * 1000);
-        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.8; ctx.beginPath();
-        for (let k = 0; k <= 180; k++) {
-          const fk = fMin + (k / 180) * (fMax - fMin);
-          const wk = 2 * Math.PI * fk;
-          const zk = Math.sqrt(rOhm * rOhm + Math.pow(wk * L - 1 / (wk * C), 2));
-          const ikMa = (vs / zk) * 1000;
-          const x = pad.l + (k / 180) * plotW;
-          const y = pad.t + plotH - (ikMa / (iMaxRes * 1.12)) * plotH;
-          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'RLC Resonance Circuit Open (0 Connections / OFF)', 'Follow Step 1..3 above (1↔2, 3↔4, 5↔6), Check Connections & Start to plot.');
+        } else {
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.8; ctx.beginPath();
+          for (let k = 0; k <= 180; k++) {
+            const fk = fMin + (k / 180) * (fMax - fMin);
+            const wk = 2 * Math.PI * fk;
+            const zk = Math.sqrt(rOhm * rOhm + Math.pow(wk * L - 1 / (wk * C), 2));
+            const ikMa = (vs / zk) * 1000;
+            const x = pad.l + (k / 180) * plotW;
+            const y = pad.t + plotH - (ikMa / (iMaxRes * 1.12)) * plotH;
+            if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
 
-        if (f0 >= fMin && f0 <= fMax) {
-          const x0 = pad.l + ((f0 - fMin) / (fMax - fMin)) * plotW;
-          ctx.setLineDash([5, 4]); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, pad.t + plotH); ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = '#38bdf8'; ctx.font = '700 11px JetBrains Mono, monospace';
-          ctx.fillText(`f0=${f0.toFixed(1)}Hz`, Math.min(x0 + 6, W - 95), pad.t + 16);
+          if (f0 >= fMin && f0 <= fMax) {
+            const x0 = pad.l + ((f0 - fMin) / (fMax - fMin)) * plotW;
+            ctx.setLineDash([5, 4]); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, pad.t + plotH); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#38bdf8'; ctx.font = '700 11px JetBrains Mono, monospace';
+            ctx.fillText(`f0=${f0.toFixed(1)}Hz`, Math.min(x0 + 6, W - 95), pad.t + 16);
+          }
+          const curX = pad.l + ((freqHz - fMin) / (fMax - fMin)) * plotW;
+          const curY = pad.t + plotH - (iRmsMa / (iMaxRes * 1.12)) * plotH;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
         }
-
-        const curX = pad.l + ((freqHz - fMin) / (fMax - fMin)) * plotW;
-        const curY = pad.t + plotH - (iRmsMa / (iMaxRes * 1.12)) * plotH;
-        ctx.fillStyle = '#f59e0b';
-        ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = pal.muted; ctx.font = '12px Plus Jakarta Sans, sans-serif';
-        ctx.fillText('Frequency f (40 Hz -> 1200 Hz)', pad.l, H - 10);
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px JetBrains Mono, monospace';
+        ctx.fillText('40Hz', pad.l, pad.t + plotH + 14);
+        ctx.fillText('1200Hz', pad.l + plotW - 42, pad.t + plotH + 14);
+        ctx.font = '12px Plus Jakarta Sans, sans-serif';
+        ctx.fillText('Frequency f (40 Hz -> 1200 Hz)', pad.l + 60, H - 8);
       } else if (wireMode || mode === 'ohms-dc') {
+        const livePlot = wireMode ? circuitVerified : (rcTrainer ? rcTrainer.isRunning() : false);
         const maxI = Math.max(10, (30 / m.rEq) * 1000 * 1.15);
         const endI = (vs / m.rEq) * 1000;
         const x1 = pad.l, y1 = pad.t + plotH;
         const x2 = pad.l + plotW * (vs / 30);
         const y2 = pad.t + plotH - (endI / maxI) * plotH;
 
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, Math.max(pad.t, y2)); ctx.stroke();
-
-        if (!wireMode || circuitVerified) {
+        if (!livePlot) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'V-I Curve Locked (0 Connections / Circuit Open)', 'Follow Step 1..N above to connect all terminals & click Check Connection to plot.');
+        } else {
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, Math.max(pad.t, y2)); ctx.stroke();
           ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x2, Math.max(pad.t, y2), 6, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = pal.fg; ctx.font = '600 12px JetBrains Mono, monospace';
           ctx.fillText(`(${vs} V, ${endI.toFixed(2)} mA)`, Math.min(x2 + 10, W - 150), Math.max(pad.t + 18, y2));
-        } else {
-          ctx.fillStyle = pal.muted; ctx.font = '600 12px Plus Jakarta Sans, sans-serif';
-          ctx.fillText('Wire circuit and press Check Connection to energize live V-I point', pad.l + 10, pad.t + 20);
+
+          plottedPoints.forEach((pt) => {
+            const px = pad.l + plotW * (pt.v / 30);
+            const py = pad.t + plotH - (pt.iMa / maxI) * plotH;
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath(); ctx.arc(px, Math.max(pad.t, py), 5, 0, Math.PI * 2); ctx.fill();
+          });
         }
 
-        plottedPoints.forEach((pt) => {
-          const px = pad.l + plotW * (pt.v / 30);
-          const py = pad.t + plotH - (pt.iMa / maxI) * plotH;
-          ctx.fillStyle = '#f59e0b';
-          ctx.beginPath(); ctx.arc(px, Math.max(pad.t, py), 5, 0, Math.PI * 2); ctx.fill();
-        });
-
-        ctx.fillStyle = pal.muted; ctx.font = '12px Plus Jakarta Sans, sans-serif';
-        ctx.fillText(`DC Supply Sweep V_s (0 -> 30 V) | R_eq = ${m.rEq.toFixed(1)} Ohm`, pad.l, H - 10);
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px JetBrains Mono, monospace';
+        ctx.fillText('0V', pad.l, pad.t + plotH + 14);
+        ctx.fillText('15V', pad.l + plotW * 0.5 - 10, pad.t + plotH + 14);
+        ctx.fillText('30V', pad.l + plotW - 22, pad.t + plotH + 14);
+        ctx.fillText(`${maxI.toFixed(0)}mA`, 4, pad.t + 10);
+        ctx.font = '12px Plus Jakarta Sans, sans-serif';
+        ctx.fillText(`DC Supply Sweep V_s (0 -> 30 V) | R_eq = ${m.rEq.toFixed(1)} Ohm`, pad.l + 55, H - 8);
       } else {
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
-        for (let k = 0; k <= 120; k++) {
-          const u = (k / 120) * 5;
-          const vRatio = mode === 'rc-charge' ? 1 - Math.exp(-u) : Math.exp(-u);
-          const x = pad.l + (k / 120) * plotW, y = pad.t + plotH - vRatio * plotH;
-          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+        const live = rcTrainer ? rcTrainer.isRunning() : false;
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'RC Transient Scope Unpowered', 'Follow Step 1..3 above (1↔2, 3↔4, 5↔6), Check Connections & Start to plot.');
+        } else {
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let k = 0; k <= 120; k++) {
+            const u = (k / 120) * 5;
+            const vRatio = mode === 'rc-charge' ? 1 - Math.exp(-u) : Math.exp(-u);
+            const x = pad.l + (k / 120) * plotW, y = pad.t + plotH - vRatio * plotH;
+            if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
 
-        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let k = 0; k <= 120; k++) {
-          const u = (k / 120) * 5;
-          const iRatio = Math.exp(-u);
-          const x = pad.l + (k / 120) * plotW, y = pad.t + plotH - iRatio * plotH;
-          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; ctx.beginPath();
+          for (let k = 0; k <= 120; k++) {
+            const u = (k / 120) * 5;
+            const iRatio = Math.exp(-u);
+            const x = pad.l + (k / 120) * plotW, y = pad.t + plotH - iRatio * plotH;
+            if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          const xTau = pad.l + 0.2 * plotW;
+          ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.muted;
+          ctx.beginPath(); ctx.moveTo(xTau, pad.t); ctx.lineTo(xTau, pad.t + plotH); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = pal.muted; ctx.font = '12px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('1 tau (63.2%)', xTau + 6, pad.t + 16);
         }
-        ctx.stroke();
-        const xTau = pad.l + 0.2 * plotW;
-        ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.muted;
-        ctx.beginPath(); ctx.moveTo(xTau, pad.t); ctx.lineTo(xTau, pad.t + plotH); ctx.stroke();
-        ctx.setLineDash([]);
         ctx.fillStyle = pal.muted; ctx.font = '12px Plus Jakarta Sans, sans-serif';
-        ctx.fillText('1 tau (63.2%)', xTau + 6, pad.t + 16);
         ctx.fillText('Time t (0 -> 5 tau)', pad.l, H - 10);
       }
       if (rcTrainer) rcTrainer.updateArt();

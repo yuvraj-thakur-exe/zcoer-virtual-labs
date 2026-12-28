@@ -141,42 +141,55 @@
 
       const pad = { l: 56, r: 54, t: 24, b: 36 };
       const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+      const maxTq = 44, maxRpm = 2600;
       ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
       for (let i = 0; i <= 5; i++) {
         const y = pad.t + (i / 5) * plotH;
         ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + plotW, y); ctx.stroke();
+        const rpmTick = Math.round(maxRpm * (1 - i / 5));
+        const effTick = Math.round(100 * (1 - i / 5));
+        ctx.fillStyle = '#38bdf8'; ctx.font = '10px JetBrains Mono, monospace';
+        ctx.textAlign = 'right'; ctx.fillText(`${rpmTick}`, pad.l - 6, y + 3);
+        ctx.fillStyle = '#10b981'; ctx.textAlign = 'left'; ctx.fillText(`${effTick}%`, pad.l + plotW + 6, y + 3);
       }
-
-      const maxTq = 44, maxRpm = 2600;
-      ctx.strokeStyle = live ? '#38bdf8' : '#94a3b8'; ctx.lineWidth = 2.8; ctx.beginPath();
-      for (let k = 0; k <= 80; k++) {
-        const tq = 1 + (k / 80) * (maxTq - 1);
-        const pt = calcPoint(tq);
-        const x = pad.l + (tq / maxTq) * plotW, y = pad.t + plotH - Math.min(1, pt.rpm / maxRpm) * plotH;
-        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      for (let tx = 0; tx <= 40; tx += 10) {
+        const xp = pad.l + (tx / maxTq) * plotW;
+        ctx.fillStyle = pal.muted; ctx.font = '10px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`${tx}`, xp, pad.t + plotH + 13);
       }
-      ctx.stroke();
+      ctx.textAlign = 'left';
 
-      ctx.strokeStyle = live ? '#10b981' : '#cbd5e1'; ctx.lineWidth = 2.6; ctx.beginPath();
-      for (let k = 0; k <= 80; k++) {
-        const tq = 1 + (k / 80) * (maxTq - 1);
-        const pt = calcPoint(tq);
-        const x = pad.l + (tq / maxTq) * plotW, y = pad.t + plotH - (pt.eff / 100) * plotH;
-        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+      if (!live) {
+        ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'DC Starter OFF (0 Connections / Unpowered)', 'Connect 1↔2, 3↔4, 5↔6, Check Connections & Start to plot Speed-Torque.');
+      } else {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8; ctx.beginPath();
+        for (let k = 0; k <= 80; k++) {
+          const tq = 1 + (k / 80) * (maxTq - 1);
+          const pt = calcPoint(tq);
+          const x = pad.l + (tq / maxTq) * plotW, y = pad.t + plotH - Math.min(1, pt.rpm / maxRpm) * plotH;
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
 
-      if (live) {
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let k = 0; k <= 80; k++) {
+          const tq = 1 + (k / 80) * (maxTq - 1);
+          const pt = calcPoint(tq);
+          const x = pad.l + (tq / maxTq) * plotW, y = pad.t + plotH - (pt.eff / 100) * plotH;
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
         const curX = pad.l + (loadTorque / maxTq) * plotW;
         const yN = pad.t + plotH - Math.min(1, op.rpm / maxRpm) * plotH;
         const yEff = pad.t + plotH - (op.eff / 100) * plotH;
         ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(curX, yN, 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(curX, yEff, 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = pal.fg; ctx.font = '700 11px JetBrains Mono, monospace';
-        ctx.fillText(`N=${op.rpm.toFixed(0)}rpm | eta=${op.eff.toFixed(1)}%`, Math.min(curX + 8, W - 180), Math.max(pad.t + 16, yN - 8));
+        ctx.fillText(`N=${op.rpm.toFixed(0)}rpm | Pout=${op.pOut.toFixed(0)}W | eta=${op.eff.toFixed(1)}%`, Math.min(curX + 8, W - 220), Math.max(pad.t + 16, yN - 8));
       }
-      ctx.fillStyle = pal.muted; ctx.font = '11.5px Plus Jakarta Sans, sans-serif';
-      ctx.fillText('Mechanical Shaft Torque T_L (2 -> 42 N.m)', pad.l, H - 10);
+      ctx.fillStyle = pal.muted; ctx.font = '11px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('Mechanical Shaft Torque T_L (N.m) | Left: Speed (RPM) | Right: Efficiency (%)', pad.l, H - 6);
       if (trainer) trainer.updateArt();
     }
 

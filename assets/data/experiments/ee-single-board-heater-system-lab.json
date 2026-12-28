@@ -1,0 +1,127 @@
+{
+  "labId": "ee-single-board-heater-system-lab",
+  "name": "Single Board Heater System Lab",
+  "pic": "IIT Bombay",
+  "experiments": [
+    {
+      "id": "ee-single-board-heater-system-lab__1",
+      "name": "Conducting Step Test simulation",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp1/index.html",
+      "extractedTitle": "Conducting Step Test simulation",
+      "aim": "To study, configure, and experimentally verify Conducting Step Test simulation under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>Conducting Step Test simulation</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze Conducting Step Test simulation using the Single Board Heater System Lab virtual workbench."
+    },
+    {
+      "id": "ee-single-board-heater-system-lab__2",
+      "name": "Identifying First Order Transfer Function using step response data",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp2/index.html",
+      "extractedTitle": "Identifying First Order Transfer Function using step response data",
+      "aim": "To study, configure, and experimentally verify Identifying First Order Transfer Function using step response data under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>Identifying First Order Transfer Function using step response data</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze Identifying First Order Transfer Function using step response data using the Single Board Heater System Lab virtual workbench."
+    },
+    {
+      "id": "ee-single-board-heater-system-lab__3",
+      "name": "Identifying Second Order Transfer Function using step response data",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp3/index.html",
+      "extractedTitle": "Identifying Second Order Transfer Function using step response data",
+      "aim": "To study, configure, and experimentally verify Identifying Second Order Transfer Function using step response data under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>Identifying Second Order Transfer Function using step response data</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze Identifying Second Order Transfer Function using step response data using the Single Board Heater System Lab virtual workbench."
+    },
+    {
+      "id": "ee-single-board-heater-system-lab__4",
+      "name": "Conducting Ramp Test simulation",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp4/index.html",
+      "extractedTitle": "Conducting Ramp Test simulation",
+      "aim": "To study, configure, and experimentally verify Conducting Ramp Test simulation under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>Conducting Ramp Test simulation</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze Conducting Ramp Test simulation using the Single Board Heater System Lab virtual workbench."
+    },
+    {
+      "id": "ee-single-board-heater-system-lab__5",
+      "name": "Identifying First Order Transfer Function using ramp response data",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp5/index.html",
+      "extractedTitle": "Identifying First Order Transfer Function using ramp response data",
+      "aim": "To study, configure, and experimentally verify Identifying First Order Transfer Function using ramp response data under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>Identifying First Order Transfer Function using ramp response data</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze Identifying First Order Transfer Function using ramp response data using the Single Board Heater System Lab virtual workbench."
+    },
+    {
+      "id": "ee-single-board-heater-system-lab__6",
+      "name": "Conducting Sine Test simulation",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp6/index.html",
+      "extractedTitle": "Conducting Sine Test simulation",
+      "aim": "To study, configure, and experimentally verify Conducting Sine Test simulation under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>Conducting Sine Test simulation</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze Conducting Sine Test simulation using the Single Board Heater System Lab virtual workbench."
+    },
+    {
+      "id": "ee-single-board-heater-system-lab__7",
+      "name": "Frequency Analysis of sine test data",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp7/index.html",
+      "extractedTitle": "Frequency Analysis of sine test data",
+      "aim": "To study, configure, and experimentally verify Frequency Analysis of sine test data under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>Frequency Analysis of sine test data</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze Frequency Analysis of sine test data using the Single Board Heater System Lab virtual workbench."
+    },
+    {
+      "id": "ee-single-board-heater-system-lab__8",
+      "name": "PI Controller using Trapezoidal Approximation",
+      "url": "https://ee32-iitb.vlabs.ac.in/exp8/index.html",
+      "extractedTitle": "PI Controller using Trapezoidal Approximation",
+      "aim": "To study, configure, and experimentally verify PI Controller using Trapezoidal Approximation under Single Board Heater System Lab (IIT Bombay).",
+      "theory": "<p>This practical investigates <strong>PI Controller using Trapezoidal Approximation</strong> in the context of <strong>Single Board Heater System Lab</strong> (IIT Bombay). Key engineering relationships include input-output transfer response, steady-state &amp; transient time constants, parameter sensitivity, and error bounds observed on the interactive workbench.</p>",
+      "procedure": [
+        "Open the Theory & Equations tab and inspect circuit/system parameters and operating ratings.",
+        "Switch to the Interactive Simulation bench, complete any required terminal wiring or sub-topic preset, and energize the rig.",
+        "Sweep primary control inputs across at least 4 discrete setpoints and record readings into the Observation Table.",
+        "Verify theoretical predictions against observed values and export your signed Lab Report."
+      ],
+      "summary": "To design, simulate, and analyze PI Controller using Trapezoidal Approximation using the Single Board Heater System Lab virtual workbench."
+    }
+  ]
+}

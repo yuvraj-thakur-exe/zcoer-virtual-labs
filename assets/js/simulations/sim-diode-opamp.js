@@ -280,6 +280,36 @@
           renderArt: (st) => {
             const r = solveRectifier();
             const live = st.running;
+            const bridgeSvg = r.isFull
+              ? `
+                <polygon points="300,44 352,92 300,140 248,92" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                <line x1="224" y1="78" x2="248" y2="92" stroke="#111827" stroke-width="2"/>
+                <line x1="352" y1="92" x2="376" y2="78" stroke="#111827" stroke-width="2"/>
+                <circle cx="248" cy="92" r="3" fill="#1d4ed8"/><circle cx="352" cy="92" r="3" fill="#dc2626"/>
+                <polygon points="270,63 279,72 282,57" fill="#1f2937"/>
+                <polygon points="322,63 331,72 318,74" fill="#1f2937"/>
+                <polygon points="270,120 279,111 282,126" fill="#1f2937"/>
+                <polygon points="322,120 331,111 318,109" fill="#1f2937"/>
+                <text x="300" y="96" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">4-D Bridge</text>
+                <text x="300" y="156" text-anchor="middle" fill="#64748b" font-size="9.5">1N4007 x 4 (1.4V drop)</text>
+              `
+              : `
+                <line x1="224" y1="78" x2="376" y2="78" stroke="#111827" stroke-width="2.2"/>
+                <polygon points="286,65 286,91 314,78" fill="#1f2937"/>
+                <line x1="314" y1="63" x2="314" y2="93" stroke="#1f2937" stroke-width="3.2"/>
+                <text x="300" y="108" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">1N4007 Diode (0.7V)</text>
+              `;
+            const capSvg = recC > 0
+              ? `
+                <line x1="528" y1="78" x2="528" y2="118" stroke="#111827" stroke-width="2"/>
+                <line x1="514" y1="118" x2="542" y2="118" stroke="#059669" stroke-width="3"/>
+                <line x1="514" y1="128" x2="542" y2="128" stroke="#059669" stroke-width="3"/>
+                <line x1="528" y1="128" x2="528" y2="184" stroke="#111827" stroke-width="2"/>
+                <line x1="468" y1="78" x2="528" y2="78" stroke="#111827" stroke-width="2"/>
+                <line x1="468" y1="184" x2="528" y2="184" stroke="#111827" stroke-width="2"/>
+                <text x="528" y="108" text-anchor="middle" fill="#059669" font-size="10" font-weight="800">C=${recC}uF</text>
+              `
+              : `<text x="528" y="128" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">No Filter</text>`;
             return `
               <circle cx="114" cy="116" r="24" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
               <text x="114" y="114" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">${recVp}V~</text>
@@ -288,14 +318,12 @@
               <line x1="114" y1="78" x2="114" y2="92" stroke="#111827" stroke-width="2.2"/>
               <line x1="114" y1="140" x2="114" y2="184" stroke="#111827" stroke-width="2.2"/>
               <line x1="114" y1="184" x2="468" y2="184" stroke="#111827" stroke-width="2.2"/>
-              <rect x="224" y="54" width="152" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-              <text x="300" y="86" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">${r.isFull ? '4-DIODE BRIDGE' : '1N4007 DIODE'}</text>
-              <text x="300" y="106" text-anchor="middle" fill="#64748b" font-size="9.5">${r.isFull ? 'Full-Wave 1.4V Drop' : 'Half-Wave 0.7V Drop'}</text>
+              ${bridgeSvg}
               <rect x="442" y="104" width="52" height="44" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
               <text x="468" y="130" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">RL=${recRL}Ω</text>
               <line x1="468" y1="78" x2="468" y2="104" stroke="#111827" stroke-width="2.2"/>
               <line x1="468" y1="148" x2="468" y2="184" stroke="#111827" stroke-width="2.2"/>
-              <text x="530" y="128" fill="#059669" font-size="11" font-weight="800">${recC > 0 ? `C=${recC}uF` : 'No Filter'}</text>
+              ${capSvg}
               ${svg.dmm(580, 104, 'DC Voltmeter', live ? `${r.vDc.toFixed(2)} V` : '--- V', 610, 158, 642, 158)}
             `;
           },
@@ -370,12 +398,15 @@
       }
 
       if (mode === 'opamp') {
+        const isInv = opTopo === 'inverting';
         return {
-          title: `IC 741 ${opTopo === 'inverting' ? 'Inverting' : 'Non-Inverting'} Amplifier & CRO Patch Bench`,
-          viewBox: '0 0 820 220',
-          maxHeight: 228,
+          title: `IC 741 ${isInv ? 'Inverting' : 'Non-Inverting'} Amplifier & CRO Patch Bench`,
+          viewBox: '0 0 820 228',
+          maxHeight: 236,
           instructions: [
-            'Connect Input Voltmeter Red (Pin 1) to Function Gen Pin 3 and Black (Pin 2) to GND Pin 4.',
+            isInv
+              ? 'Inverting: Connect Input Voltmeter Red (Pin 1) to Vin->Rin (Pin 3) and Black (Pin 2) to GND Pin 4.'
+              : 'Non-Inverting: Connect Input Voltmeter Red (Pin 1) to (+) Input Pin 3 and Black (Pin 2) to GND Pin 4.',
             'Connect CRO Probe CH-2 Red (Pin 5) to IC 741 Output Pin 7 and Black (Pin 6) to GND Pin 8.'
           ],
           autoWires: [['1', '3'], ['2', '4'], ['5', '7'], ['6', '8']],
@@ -389,8 +420,8 @@
           pins: [
             { id: '1', x: 146, y: 174, color: '#dc2626', lx: 159, ly: 168 },
             { id: '2', x: 114, y: 174, color: '#0f172a', lx: 101, ly: 168 },
-            { id: '3', x: 244, y: 122, color: '#dc2626', lx: 256, ly: 142 },
-            { id: '4', x: 424, y: 152, color: '#0f172a', lx: 436, ly: 166 },
+            { id: '3', x: 244, y: 122, color: '#dc2626', lx: 256, ly: 140 },
+            { id: '4', x: isInv ? 424 : 284, y: 152, color: '#0f172a', lx: isInv ? 436 : 296, ly: 166 },
             { id: '5', x: 740, y: 164, color: '#dc2626', lx: 754, ly: 156 },
             { id: '6', x: 708, y: 164, color: '#0f172a', lx: 694, ly: 156 },
             { id: '7', x: 616, y: 122, color: '#dc2626', lx: 594, ly: 154 },
@@ -399,19 +430,36 @@
           renderArt: (st) => {
             const op = solveOpAmp();
             const live = st.running;
+            const ampWiring = isInv
+              ? `
+                <line x1="244" y1="122" x2="466" y2="122" stroke="#111827" stroke-width="2.2"/>
+                ${svg.resistorH(336, 122, `Rin=${rinK}k`, 'Input R')}
+                <path d="M 386 122 V 40 H 558 V 136" fill="none" stroke="#111827" stroke-width="2.2"/>
+                ${svg.resistorH(472, 40, `Rf=${rfK}k`, 'Feedback R')}
+                <polygon points="466,96 466,176 550,136" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+                <text x="476" y="128" fill="#111827" font-size="14" font-weight="800">-</text>
+                <text x="476" y="156" fill="#111827" font-size="14" font-weight="800">+</text>
+                <line x1="424" y1="152" x2="466" y2="152" stroke="#111827" stroke-width="2.2"/>
+                ${svg.ground(424, 152, 'GND')}
+              `
+              : `
+                <line x1="244" y1="122" x2="466" y2="122" stroke="#111827" stroke-width="2.2"/>
+                <text x="272" y="112" fill="#1d4ed8" font-size="10" font-weight="700">Vin -> (+)</text>
+                <line x1="284" y1="152" x2="466" y2="152" stroke="#111827" stroke-width="2.2"/>
+                ${svg.resistorH(358, 152, `Rin=${rinK}k`, 'Ground R')}
+                ${svg.ground(284, 152, 'GND')}
+                <path d="M 420 152 V 198 H 560 V 136" fill="none" stroke="#111827" stroke-width="2.2"/>
+                ${svg.resistorH(492, 198, `Rf=${rfK}k`, '')}
+                <text x="492" y="218" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Feedback R</text>
+                <polygon points="466,96 466,176 550,136" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+                <text x="476" y="128" fill="#111827" font-size="14" font-weight="800">+</text>
+                <text x="476" y="156" fill="#111827" font-size="14" font-weight="800">-</text>
+              `;
             return `
               ${svg.dmm(82, 102, 'Input Vpk', live ? `${vinAmp.toFixed(1)} V~` : '--- V', 114, 174, 146, 174)}
               ${svg.dmm(676, 92, 'CRO Output Vpk', live ? `${op.voutPeak.toFixed(1)} V` : '--- V', 708, 164, 740, 164)}
-              <line x1="244" y1="122" x2="466" y2="122" stroke="#111827" stroke-width="2.2"/>
-              ${svg.resistorH(336, 122, `Rin=${rinK}k`, 'Input')}
-              <path d="M 386 122 V 40 H 558 V 136" fill="none" stroke="#111827" stroke-width="2.2"/>
-              ${svg.resistorH(472, 40, `Rf=${rfK}k`, 'Feedback')}
-              <polygon points="466,96 466,176 550,136" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
-              <text x="476" y="128" fill="#111827" font-size="14" font-weight="800">${opTopo === 'inverting' ? '-' : '+'}</text>
-              <text x="476" y="156" fill="#111827" font-size="14" font-weight="800">${opTopo === 'inverting' ? '+' : '-'}</text>
+              ${ampWiring}
               <text x="512" y="140" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800">IC 741</text>
-              <line x1="424" y1="152" x2="466" y2="152" stroke="#111827" stroke-width="2.2"/>
-              ${svg.ground(424, 152, 'GND')}
               ${svg.ground(616, 178, 'GND')}
               <line x1="550" y1="136" x2="616" y2="136" stroke="#111827" stroke-width="2.2"/>
               <line x1="616" y1="122" x2="616" y2="136" stroke="#111827" stroke-width="2.2"/>
@@ -436,8 +484,9 @@
       const diodeArt = (x, y) => `
         <line x1="${x - 28}" y1="${y}" x2="${x + 28}" y2="${y}" stroke="#64748b" stroke-width="2.4"/>
         <rect x="${x - 16}" y="${y - 9}" width="32" height="18" rx="3" fill="#1f2937" stroke="#111827"/>
-        <rect x="${x - 11}" y="${y - 9}" width="5" height="18" fill="#cbd5e1"/>
-        <text x="${x}" y="${y - 14}" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">1N4007</text>
+        <rect x="${x + 6}" y="${y - 9}" width="5" height="18" fill="#cbd5e1"/>
+        <polygon points="${x - 6},${y - 5} ${x - 6},${y + 5} ${x + 3},${y}" fill="#94a3b8"/>
+        <text x="${x}" y="${y - 14}" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">1N4007 (+ to -)</text>
         <text x="${x}" y="${y + 22}" text-anchor="middle" fill="#0f172a" font-size="11.5" font-family="Georgia, serif">Diode</text>
       `;
 
@@ -539,19 +588,29 @@
         const xScale = plotW / 2.2, yScale = plotH / 55;
         ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.l, originY); ctx.lineTo(pad.l + plotW, originY); ctx.moveTo(originX, pad.t); ctx.lineTo(originX, pad.t + plotH); ctx.stroke();
 
-        const d = DIODES[diodeType];
-        ctx.strokeStyle = live ? '#38bdf8' : '#94a3b8'; ctx.lineWidth = 2.6; ctx.beginPath();
-        for (let i = 0; i <= 140; i++) {
-          const v = -0.6 + (i / 140) * 1.6;
-          const idMa = Math.min(50, Math.max(-2, d.is * (Math.exp(Math.min(40, v / (d.n * q.vt))) - 1) * 1000));
-          const px = originX + v * xScale, py = originY - idMa * yScale;
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-        if (live) {
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px JetBrains Mono, monospace';
+        ctx.fillText('0V', originX + 4, originY + 13);
+        ctx.fillText('+0.7V', originX + 0.7 * xScale - 14, originY + 13);
+        ctx.fillText('I_D (mA)', pad.l + 4, pad.t + 12);
+        ctx.fillText('V_D (Volts)', W - 82, H - 8);
+
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'Diode Test Rig Unpowered (0 Connections / OFF)', 'Connect pins 1↔2, 3↔4, 5↔4, 6↔7 above -> Check Connections -> Start to plot V-I.');
+        } else {
+          const d = DIODES[diodeType];
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let i = 0; i <= 140; i++) {
+            const v = -0.6 + (i / 140) * 1.6;
+            const idMa = Math.min(50, Math.max(-2, d.is * (Math.exp(Math.min(40, v / (d.n * q.vt))) - 1) * 1000));
+            const px = originX + v * xScale, py = originY - idMa * yScale;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
           const qx = originX + Math.min(1.0, Math.max(-0.6, q.vd)) * xScale;
           const qy = originY - Math.min(48, Math.max(-2, q.idMa)) * yScale;
           ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(qx, qy, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.fg; ctx.font = '700 10.5px JetBrains Mono, monospace';
+          ctx.fillText(`(${q.vd.toFixed(2)}V, ${q.idMa.toFixed(1)}mA)`, Math.min(qx + 8, W - 130), Math.max(pad.t + 14, qy - 8));
         }
       } else if (mode === 'rectifier') {
         const r = solveRectifier();
@@ -564,17 +623,21 @@
         const pad = { l: 54, r: 24, t: 22, b: 28 };
         const plotW = W - pad.l - pad.r, midY = H * 0.56, yScale = (H * 0.42) / Math.max(12, recVp);
         ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.l, midY); ctx.lineTo(pad.l + plotW, midY); ctx.stroke();
-        ctx.strokeStyle = live ? '#10b981' : '#94a3b8'; ctx.lineWidth = 2.6; ctx.beginPath();
-        let capV = 0; const tau = Math.max(1e-4, recRL * (recC * 1e-6));
-        for (let i = 0; i <= 200; i++) {
-          const ang = (i / 200) * Math.PI * 4, s = Math.sin(ang);
-          const raw = r.isFull ? Math.max(0, Math.abs(recVp * s) - r.drop) : Math.max(0, recVp * s - r.drop);
-          let vOut = raw;
-          if (recC > 0) { capV = Math.max(raw, capV * Math.exp(-0.0002 / tau)); vOut = capV; }
-          const x = pad.l + (i / 200) * plotW, y = midY - vOut * yScale;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'Rectifier CRO Unpowered', 'Connect 1↔2, 3↔4, 5↔4, 6↔7 above -> Check Connections -> Start to view waveform.');
+        } else {
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.6; ctx.beginPath();
+          let capV = 0; const tau = Math.max(1e-4, recRL * (recC * 1e-6));
+          for (let i = 0; i <= 200; i++) {
+            const ang = (i / 200) * Math.PI * 4, s = Math.sin(ang);
+            const raw = r.isFull ? Math.max(0, Math.abs(recVp * s) - r.drop) : Math.max(0, recVp * s - r.drop);
+            let vOut = raw;
+            if (recC > 0) { capV = Math.max(raw, capV * Math.exp(-0.0002 / tau)); vOut = capV; }
+            const x = pad.l + (i / 200) * plotW, y = midY - vOut * yScale;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
       } else if (mode === 'zener') {
         const z = solveZener();
         container.querySelector('#anaT1L').textContent = 'Output V_L'; container.querySelector('#anaT1').textContent = live ? `${z.vl.toFixed(2)} V` : '---';
@@ -586,14 +649,16 @@
         const pad = { l: 54, r: 24, t: 22, b: 30 };
         const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
         ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.l, pad.t + plotH); ctx.lineTo(pad.l + plotW, pad.t + plotH); ctx.stroke();
-        ctx.strokeStyle = live ? '#10b981' : '#94a3b8'; ctx.lineWidth = 2.6; ctx.beginPath();
-        for (let i = 0; i <= 100; i++) {
-          const vin = 2 + (i / 100) * 18, vo = Math.min(zenVz, vin * (zenRL / (zenRs + zenRL)));
-          const x = pad.l + ((vin - 2) / 18) * plotW, y = pad.t + plotH - (vo / 12) * plotH;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        if (live) {
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'Zener Regulator Rig Unpowered', 'Connect pins 1↔2, 3↔4, 5↔4, 6↔7 above -> Check Connections -> Start to plot.');
+        } else {
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const vin = 2 + (i / 100) * 18, vo = Math.min(zenVz, vin * (zenRL / (zenRs + zenRL)));
+            const x = pad.l + ((vin - 2) / 18) * plotW, y = pad.t + plotH - (vo / 12) * plotH;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
           const curX = pad.l + ((zenVs - 2) / 18) * plotW, curY = pad.t + plotH - (z.vl / 12) * plotH;
           ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
         }
@@ -607,36 +672,42 @@
 
         const pad = { l: 54, r: 24, t: 20, b: 26 }, plotW = W - pad.l - pad.r, midY = H / 2, yScale = (H - pad.t - pad.b) / 34;
         ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.l, midY); ctx.lineTo(pad.l + plotW, midY); ctx.stroke();
-        ctx.strokeStyle = live ? '#10b981' : '#94a3b8'; ctx.lineWidth = 2.6; ctx.beginPath();
-        for (let i = 0; i <= 180; i++) {
-          const ang = (i / 180) * Math.PI * 4, val = Math.max(-vsat, Math.min(vsat, op.gain * vinAmp * Math.sin(ang)));
-          const x = pad.l + (i / 180) * plotW, y = midY - val * yScale;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, 'Op-Amp CRO Probes Disconnected', 'Connect 1↔3, 2↔4, 5↔7, 6↔8 above -> Check Connections -> Start to display wave.');
+        } else {
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let i = 0; i <= 180; i++) {
+            const ang = (i / 180) * Math.PI * 4, val = Math.max(-vsat, Math.min(vsat, op.gain * vinAmp * Math.sin(ang)));
+            const x = pad.l + (i / 180) * plotW, y = midY - val * yScale;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
       } else {
         const isAnti = mode === 'antilog-wire';
         const sol = solveLogFamily();
-        container.querySelector('#anaT1L').textContent = 'Input Voltmeter'; container.querySelector('#anaT1').textContent = live ? `${sol.vin.toFixed(2)} V` : 'Unpowered';
-        container.querySelector('#anaT2L').textContent = 'Output Voltmeter'; container.querySelector('#anaT2').textContent = live ? `${sol.vOut.toFixed(3)} V` : 'Wire First';
-        container.querySelector('#anaT3L').textContent = 'Diode Current I_d'; container.querySelector('#anaT3').textContent = live ? `${sol.iMa.toFixed(3)} mA` : '0.000 mA';
-        container.querySelector('#anaT4L').textContent = 'Bench State'; container.querySelector('#anaT4').textContent = live ? (sol.saturated ? 'Saturated Rail' : 'Running Active') : 'Wiring Mode';
+        container.querySelector('#anaT1L').textContent = 'Input Voltmeter'; container.querySelector('#anaT1').textContent = live ? `${sol.vin.toFixed(2)} V` : '---';
+        container.querySelector('#anaT2L').textContent = 'Output Voltmeter'; container.querySelector('#anaT2').textContent = live ? `${sol.vOut.toFixed(3)} V` : '---';
+        container.querySelector('#anaT3L').textContent = 'Diode Current I_d'; container.querySelector('#anaT3').textContent = live ? `${sol.iMa.toFixed(3)} mA` : '---';
+        container.querySelector('#anaT4L').textContent = 'Bench State'; container.querySelector('#anaT4').textContent = live ? (sol.saturated ? 'Saturated Rail' : 'Running Active') : 'Wire Circuit';
         container.querySelector('#anaBadge').textContent = isAnti ? 'Exponential Transfer' : 'Logarithmic Transfer';
 
         const pad = { l: 56, r: 24, t: 22, b: 32 }, plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
         ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.l, pad.t + plotH); ctx.lineTo(pad.l + plotW, pad.t + plotH); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + plotH); ctx.stroke();
-        const vt = (1.380649e-23 * (logTempC + 273.15)) / 1.602176e-19, n = 1.65, Is = 1.2e-9, rfOhm = logRfK * 1000;
-        ctx.strokeStyle = live ? '#10b981' : '#94a3b8'; ctx.lineWidth = 2.6; ctx.beginPath();
-        for (let i = 0; i <= 120; i++) {
-          const xFrac = i / 120, vinV = isAnti ? (0.05 + xFrac * 0.70) : (0.1 + xFrac * 7.4);
-          const voAbs = isAnti
-            ? Math.min(13.5, Is * (Math.exp(Math.min(28, vinV / (n * vt))) - 1) * rfOhm)
-            : Math.min(13.5, Math.max(0, n * vt * Math.log(Math.max(1.01, (vinV / rfOhm) / Is))));
-          const px = pad.l + xFrac * plotW, py = pad.t + plotH - (voAbs / 14) * plotH;
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-        if (live) {
+        if (!live) {
+          ZCOER.bench.drawLockedPlot(ctx, W, H, pal, `${isAnti ? 'Anti-Log' : 'Log'} IC 741 Bench Unpowered`, 'Connect pins 1↔3, 2↔4, 5↔7, 6↔8 -> Check Connections -> Start to plot.');
+        } else {
+          const vt = (1.380649e-23 * (logTempC + 273.15)) / 1.602176e-19, n = 1.65, Is = 1.2e-9, rfOhm = logRfK * 1000;
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const xFrac = i / 120, vinV = isAnti ? (0.05 + xFrac * 0.70) : (0.1 + xFrac * 7.4);
+            const voAbs = isAnti
+              ? Math.min(13.5, Is * (Math.exp(Math.min(28, vinV / (n * vt))) - 1) * rfOhm)
+              : Math.min(13.5, Math.max(0, n * vt * Math.log(Math.max(1.01, (vinV / rfOhm) / Is))));
+            const px = pad.l + xFrac * plotW, py = pad.t + plotH - (voAbs / 14) * plotH;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
           const curFrac = isAnti ? (sol.vin - 0.05) / 0.70 : (sol.vin - 0.1) / 7.4;
           const qx = pad.l + Math.max(0, Math.min(1, curFrac)) * plotW, qy = pad.t + plotH - (Math.abs(sol.vOut) / 14) * plotH;
           ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(qx, qy, 6, 0, Math.PI * 2); ctx.fill();
@@ -689,7 +760,7 @@
     container.querySelector('#zenRs').addEventListener('input', (e) => { zenRs = Number(e.target.value); container.querySelector('#zenRsVal').textContent = `${zenRs} Ohm`; draw(); });
     container.querySelector('#zenRL').addEventListener('input', (e) => { zenRL = Number(e.target.value); container.querySelector('#zenRLVal').textContent = `${zenRL} Ohm`; draw(); });
 
-    container.querySelector('#opTopo').addEventListener('change', (e) => { opTopo = e.target.value; draw(); });
+    container.querySelector('#opTopo').addEventListener('change', (e) => { opTopo = e.target.value; initTrainer(); draw(); });
     container.querySelector('#opRf').addEventListener('input', (e) => { rfK = Number(e.target.value); container.querySelector('#opRfVal').textContent = `${rfK} kOhm`; draw(); });
     container.querySelector('#opRin').addEventListener('input', (e) => { rinK = Number(e.target.value); container.querySelector('#opRinVal').textContent = `${rinK} kOhm`; draw(); });
     container.querySelector('#opVin').addEventListener('input', (e) => { vinAmp = Number(e.target.value); container.querySelector('#opVinVal').textContent = `${vinAmp.toFixed(1)} V`; draw(); });

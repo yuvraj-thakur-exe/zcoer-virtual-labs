@@ -187,11 +187,19 @@
         return `<path data-bk-wire="${idx}" d="M ${p1.x} ${p1.y} Q ${mx} ${cy} ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="3" stroke-linecap="round" style="cursor:pointer;"><title>Click wire ${w.a}-${w.b} to disconnect</title></path>`;
       }).join('');
 
+      const nextPair = (!checkedOk && Array.isArray(spec.autoWires))
+        ? spec.autoWires.find(([u, v]) => !getPairsSet().has(edgeKey(u, v)))
+        : null;
       const pinsSvg = pins.map((p) => {
         const isSel = String(selectedPin) === String(p.id);
+        const isNextTarget = !isSel && nextPair && (String(nextPair[0]) === String(p.id) || String(nextPair[1]) === String(p.id));
+        const halo = isSel
+          ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="#f59e0b" stroke-width="2" />`
+          : (isNextTarget ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,2" />` : '');
         return `
           <g data-bk-pin="${p.id}" tabindex="0" role="button" aria-label="Wire terminal ${p.id}" aria-pressed="${isSel}" style="cursor:pointer; outline:none;">
             <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 12 : 9}" fill="transparent" />
+            ${halo}
             <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 7.5 : 6}" fill="${isSel ? '#3b82f6' : (p.color || '#dc2626')}" stroke="#ffffff" stroke-width="1.8" />
             <text x="${p.lx !== undefined ? p.lx : p.x}" y="${p.ly !== undefined ? p.ly : p.y - 11}" text-anchor="${p.anchor || 'middle'}" fill="#0284c7" font-size="11.5" font-weight="800">${p.id}</text>
           </g>
@@ -264,21 +272,31 @@
         const reqs = Array.isArray(spec.autoWires) ? spec.autoWires : [];
         let nextWireText = '';
         if (running) {
-          nextWireText = '<strong>Live Power ON:</strong> Adjust parameters on the left and click <strong>Take Reading</strong> to record trials.';
+          nextWireText = '<strong>Live Power ON:</strong> Adjust dials on the left, observe live meter &amp; plotted curve, and click <strong>Take Reading</strong>.';
         } else if (checkedOk) {
-          nextWireText = '<strong>Connections Verified:</strong> Click <strong>Start</strong> (green button below) to power the circuit.';
+          nextWireText = '<strong>All Connections Verified:</strong> Click <strong>Start</strong> (green button below) to power the circuit &amp; enable plotting.';
         } else if (reqs.length) {
           const nextIdx = reqs.findIndex(([u, v]) => !pairs.has(edgeKey(u, v)));
           if (nextIdx >= 0) {
             const [u, v] = reqs[nextIdx];
-            nextWireText = `<strong>Next Step (${nextIdx + 1}/${reqs.length}):</strong> ${selectedPin ? `Now click terminal <strong>${v}</strong> to complete wire` : `Click terminal <strong>${u}</strong>, then terminal <strong>${v}</strong>`}.`;
+            nextWireText = `<strong>Step ${nextIdx + 1} of ${reqs.length}:</strong> ${selectedPin ? `Now click highlighted terminal <strong>${v}</strong> to complete connection (${u} &harr; ${v})` : `Connect terminal <strong>${u}</strong> with terminal <strong>${v}</strong>`}.`;
           } else {
-            nextWireText = '<strong>Wiring Complete:</strong> Click <strong>Check Connections</strong> (red button below) to verify.';
+            nextWireText = '<strong>All Wires Placed:</strong> Click <strong>Check Connections</strong> (red button below) to verify circuit.';
           }
         } else {
           nextWireText = `<strong>Guide:</strong> Connect terminals or open <strong>Instructions</strong>.`;
         }
-        stepBarEl.innerHTML = `<span>${nextWireText}</span>${!checkedOk && reqs.length ? `<button type="button" data-bk-quickwire class="btn btn-secondary btn-sm" style="height:26px; font-size:11.5px;">Auto-Wire</button>` : ''}`;
+        const checklistHtml = reqs.length
+          ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; width:100%;">${reqs.map(([u, v], idx) => {
+              const done = pairs.has(edgeKey(u, v));
+              const isCurr = !checkedOk && !done && reqs.findIndex(([a, b]) => !pairs.has(edgeKey(a, b))) === idx;
+              const style = done
+                ? 'background:color-mix(in srgb, #10b981 14%, transparent); border-color:#10b981; color:#047857;'
+                : (isCurr ? 'background:color-mix(in srgb, #2563eb 12%, transparent); border-color:#2563eb; color:var(--primary); font-weight:700;' : 'background:var(--surface-solid); border-color:var(--border); color:var(--muted);');
+              return `<span style="font-size:11px; padding:2px 8px; border-radius:99px; border:1px solid; ${style}">${idx + 1}. Connect ${u} &harr; ${v}${done ? ' ✓' : ''}</span>`;
+            }).join('')}</div>`
+          : '';
+        stepBarEl.innerHTML = `<div style="flex:1; min-width:240px;"><div>${nextWireText}</div>${checklistHtml}</div>${!checkedOk && reqs.length ? `<button type="button" data-bk-quickwire class="btn btn-secondary btn-sm" style="height:26px; font-size:11.5px; align-self:flex-start;">Auto-Wire</button>` : ''}`;
         const qw = stepBarEl.querySelector('[data-bk-quickwire]');
         if (qw) {
           qw.addEventListener('click', () => {
@@ -809,12 +827,25 @@
     render();
   }
 
+  function drawLockedPlot(ctx, W, H, pal, headline, subtitle) {
+    ctx.save();
+    ctx.fillStyle = pal.fg;
+    ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(headline || 'Circuit Unpowered (0 Connections)', W / 2, H / 2 - 8);
+    ctx.fillStyle = pal.muted;
+    ctx.font = '600 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(subtitle || 'Follow Step 1..N to connect wires above, click Check Connections & Start to plot.', W / 2, H / 2 + 14);
+    ctx.restore();
+  }
+
   ZCOER.bench = {
     edgeKey,
     hasPath,
     validatePairs,
     attachReadingTable,
     attachGuideBar,
+    drawLockedPlot,
     createTrainer,
     createInstrumentSetup,
     svg: svgHelpers

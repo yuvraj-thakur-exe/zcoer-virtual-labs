@@ -903,3 +903,46 @@ body.fs-page {
     max-width: 220px;
   }
 }
+
+/* ---------- Clean Print / PDF Export Styles for Lab Report ---------- */
+@media print {
+  #site-header,
+  .site-header,
+  #site-footer,
+  .ws-sidebar,
+  .ws-topbar,
+  .ws-stage-stepper,
+  .ws-unit-pager,
+  .ws-guide-drawer,
+  .ws-report-controls,
+  .ws-report-obs-editor,
+  .toast {
+    display: none !important;
+  }
+  body, html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .ws-layout, .ws-main {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+  }
+  .ws-report-preview {
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 18px !important;
+    margin: 0 !important;
+  }
+  .ws-print-only {
+    display: block !important;
+  }
+  .rep-figure-card, .data-table tr, .ws-stat-strip {
+    page-break-inside: avoid;
+  }
+}

@@ -10,6 +10,158 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  const SNAP_PREFIX = 'zcoer_exp_snap_';
+
+  function inlineCssVarsForPrint(markup) {
+    return String(markup || '')
+      .replace(/var\(--ink-2\)/g, '#334155')
+      .replace(/var\(--ink\)/g, '#0f172a')
+      .replace(/var\(--muted\)/g, '#475569')
+      .replace(/var\(--primary\)/g, '#1d4ed8')
+      .replace(/var\(--accent\)/g, '#2563eb')
+      .replace(/var\(--crimson\)/g, '#be123c')
+      .replace(/var\(--success\)/g, '#059669')
+      .replace(/var\(--warning\)/g, '#d97706')
+      .replace(/var\(--danger\)/g, '#dc2626')
+      .replace(/var\(--surface-solid\)/g, '#ffffff')
+      .replace(/var\(--surface\)/g, '#ffffff')
+      .replace(/var\(--bg-subtle\)/g, '#f1f5f9')
+      .replace(/var\(--bg\)/g, '#f8fafc')
+      .replace(/var\(--border-strong\)/g, '#94a3b8')
+      .replace(/var\(--border\)/g, '#cbd5e1')
+      .replace(/var\(--grid-line\)/g, '#e2e8f0');
+  }
+
+  function getExperimentSnapshot(expId) {
+    if (!expId) return null;
+    try {
+      const raw = localStorage.getItem(SNAP_PREFIX + expId);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveExperimentSnapshot(expId, data) {
+    if (!expId || !data) return false;
+    try {
+      localStorage.setItem(SNAP_PREFIX + expId, JSON.stringify(data));
+      return true;
+    } catch {
+      try {
+        const slim = { ...data, canvasPng: '' };
+        localStorage.setItem(SNAP_PREFIX + expId, JSON.stringify(slim));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+  }
+
+  function clearExperimentSnapshot(expId) {
+    if (!expId) return;
+    try { localStorage.removeItem(SNAP_PREFIX + expId); } catch {}
+  }
+
+  function captureSimulationSnapshot(expId, mountEl, expTitle) {
+    if (!expId || !mountEl) return false;
+    const prev = getExperimentSnapshot(expId) || {};
+    let svgMarkup = '';
+    const svgs = Array.from(mountEl.querySelectorAll('svg'));
+    const primarySvg = svgs.find((s) => s.closest('.bk-trainer-card, #wireBoardSvg, #icBoardSvg, #gateSvg')) || svgs[0];
+    if (primarySvg) {
+      try {
+        const clone = primarySvg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        clone.removeAttribute('data-bk-svg');
+        const ser = new XMLSerializer().serializeToString(clone);
+        if (ser.length < 180000) svgMarkup = inlineCssVarsForPrint(ser);
+      } catch {}
+    }
+
+    let canvasPng = '';
+    const cv = mountEl.querySelector('canvas.sim-canvas') || mountEl.querySelector('canvas');
+    if (cv && cv.width > 0 && cv.height > 0) {
+      try {
+        canvasPng = cv.toDataURL('image/png');
+      } catch {}
+    }
+
+    if (!svgMarkup && !canvasPng) return false;
+    return saveExperimentSnapshot(expId, {
+      ...prev,
+      svgMarkup: svgMarkup || prev.svgMarkup || '',
+      canvasPng: canvasPng || prev.canvasPng || '',
+      label: expTitle || prev.label || 'Experiment Simulation',
+      capturedAt: new Date().toISOString()
+    });
+  }
+
+  function buildFallbackDiagramSvg(exp) {
+    const mod = String((exp && (exp.simModule || exp.id)) || '').toLowerCase();
+    const title = esc((exp && exp.title) || 'Virtual Laboratory Experiment');
+    const dept = esc((exp && exp.department) || 'Engineering');
+    const isCircuit = /(diode|opamp|ohm|kirch|motor|logic|signal)/.test(mod);
+    const blockSvg = isCircuit
+      ? `
+        <rect x="40" y="34" width="110" height="62" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="95" y="61" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">Source / Input</text>
+        <text x="95" y="79" text-anchor="middle" fill="#475569" font-size="10">Excitation Bench</text>
+        <line x1="150" y1="65" x2="215" y2="65" stroke="#0f172a" stroke-width="2.2"/>
+        <rect x="215" y="28" width="150" height="74" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <text x="290" y="60" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Test Circuit / DUT</text>
+        <text x="290" y="78" text-anchor="middle" fill="#475569" font-size="9.5">${title.slice(0, 26)}</text>
+        <line x1="365" y1="65" x2="430" y2="65" stroke="#0f172a" stroke-width="2.2"/>
+        <rect x="430" y="34" width="110" height="62" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="485" y="61" text-anchor="middle" fill="#059669" font-size="11" font-weight="700">Meter / Scope</text>
+        <text x="485" y="79" text-anchor="middle" fill="#475569" font-size="10">Observed Output</text>
+      `
+      : `
+        <rect x="52" y="32" width="128" height="64" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="116" y="60" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">Parameters</text>
+        <text x="116" y="78" text-anchor="middle" fill="#475569" font-size="10">Controlled Inputs</text>
+        <line x1="180" y1="64" x2="225" y2="64" stroke="#0f172a" stroke-width="2.2"/>
+        <rect x="225" y="26" width="140" height="76" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <text x="295" y="59" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">${dept.slice(0, 22)}</text>
+        <text x="295" y="78" text-anchor="middle" fill="#475569" font-size="9.5">Apparatus Engine</text>
+        <line x1="365" y1="64" x2="410" y2="64" stroke="#0f172a" stroke-width="2.2"/>
+        <rect x="410" y="32" width="128" height="64" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="474" y="60" text-anchor="middle" fill="#059669" font-size="11" font-weight="700">Telemetry</text>
+        <text x="474" y="78" text-anchor="middle" fill="#475569" font-size="10">Logged Readings</text>
+      `;
+    return `<svg viewBox="0 0 580 124" width="100%" style="max-height:140px; display:block; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px;">${blockSvg}</svg>`;
+  }
+
+  function buildExperimentFigureHtml(exp) {
+    const snap = getExperimentSnapshot(exp && exp.id);
+    if (snap && snap.customImageDataUrl) {
+      return `
+        <div class="rep-figure-card" style="margin:12px 0; padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; page-break-inside:avoid;">
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#475569; margin-bottom:8px;">Experiment Setup &amp; Attached Visual</div>
+          <img src="${snap.customImageDataUrl}" alt="Experiment snapshot for ${esc(exp && exp.title)}" style="max-width:100%; max-height:360px; display:block; margin:0 auto; border-radius:6px; border:1px solid #e2e8f0;" />
+        </div>
+      `;
+    }
+    if (snap && (snap.svgMarkup || snap.canvasPng)) {
+      return `
+        <div class="rep-figure-card" style="margin:12px 0; padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; page-break-inside:avoid;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#475569;">Experiment Circuit / Apparatus &amp; Simulation Capture</span>
+            ${snap.capturedAt ? `<span style="font-size:11px; color:#64748b;">Captured ${esc(new Date(snap.capturedAt).toLocaleTimeString())}</span>` : ''}
+          </div>
+          ${snap.svgMarkup ? `<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:6px; overflow:hidden; margin-bottom:${snap.canvasPng ? '10px' : '0'};">${snap.svgMarkup}</div>` : ''}
+          ${snap.canvasPng ? `<img src="${snap.canvasPng}" alt="Simulation graph for ${esc(exp && exp.title)}" style="max-width:100%; max-height:240px; display:block; margin:0 auto; border-radius:6px; border:1px solid #e2e8f0;" />` : ''}
+        </div>
+      `;
+    }
+    return `
+      <div class="rep-figure-card" style="margin:12px 0; padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; page-break-inside:avoid;">
+        <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#475569; margin-bottom:8px;">Experiment Block Schematic (${esc((exp && exp.title) || 'Practical')})</div>
+        ${buildFallbackDiagramSvg(exp)}
+      </div>
+    `;
+  }
+
   function buildObservationPlotSvg(observations) {
     if (!Array.isArray(observations) || observations.length < 2) return '';
     const keys = Object.keys(observations[0]).filter((k) => k !== 'recordedAt');
@@ -49,6 +201,11 @@
 
   ZCOER.report = {
     buildObservationPlotSvg,
+    getExperimentSnapshot,
+    saveExperimentSnapshot,
+    clearExperimentSnapshot,
+    captureSimulationSnapshot,
+    buildExperimentFigureHtml,
     downloadHtmlReport: function (exp, profile, observations, conclusionNote, isCompleted, extraOpts) {
       const opts = extraOpts || {};
       const includeDetails = opts.includeDetails !== false;
@@ -66,6 +223,7 @@
         ? `<h2>${objHtml ? '3' : '2'}. Procedure Followed</h2><ol>${exp.procedure.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`
         : '';
       const nextIdx = (objHtml ? 1 : 0) + (procHtml ? 1 : 0) + 2;
+      const figureHtml = buildExperimentFigureHtml(exp);
       const statsRows = Array.isArray(opts.numericStats) && opts.numericStats.length
         ? `<div style="margin:12px 0;"><strong>Observed Reading Statistics:</strong><table style="margin-top:6px;"><thead><tr><th>Parameter</th><th>Samples</th><th>Min</th><th>Max</th><th>Mean</th></tr></thead><tbody>${opts.numericStats.map((st) => `<tr><td>${esc(fmtHdr(st.col))}</td><td>${st.count}</td><td>${esc(st.min)}</td><td>${esc(st.max)}</td><td>${esc(st.mean)}</td></tr>`).join('')}</tbody></table></div>`
         : '';
@@ -127,8 +285,9 @@
   <h2>1. Aim &amp; Objective</h2><p>${esc(exp.aim)}</p>
   ${objHtml}
   ${procHtml}
-  <h2>${nextIdx}. Simulation Observations</h2>${statsRows}${buildObservationPlotSvg(observations)}${tableHtml}
-  <h2>${nextIdx + 1}. Result, Inference &amp; Conclusion</h2>${resultHtml}<p>${esc(conclusionNote || 'Experiment completed and verified using ZCOER Virtual Labs workbench.')}</p>
+  <h2>${nextIdx}. Experiment Diagram / Simulation Visual</h2>${figureHtml}
+  <h2>${nextIdx + 1}. Simulation Observations &amp; Statistical Analysis</h2>${statsRows}${buildObservationPlotSvg(observations)}${tableHtml}
+  <h2>${nextIdx + 2}. Result, Inference &amp; Conclusion</h2>${resultHtml}<p>${esc(conclusionNote || 'Experiment completed and verified using ZCOER Virtual Labs workbench.')}</p>
   <div class="sign-grid">
     <div><div class="sign-line">Student Signature (${esc(profile.prn || 'ZPRN')})</div></div>
     <div><div class="sign-line">Practical Lab In-Charge / Faculty Coordinator</div></div>
