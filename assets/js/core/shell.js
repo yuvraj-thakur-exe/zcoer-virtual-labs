@@ -19,7 +19,7 @@
     { id: 'mech', short: 'MECH', name: 'Mechanical Engineering', icon: 'cog' },
     { id: 'robo', short: 'ROBO', name: 'Robotics & Automation', icon: 'bot' },
     { id: 'civil', short: 'CIVIL', name: 'Civil Engineering', icon: 'building' },
-    { id: 'chem', short: 'CHEM', name: 'Chemical Engineering', icon: 'flask' },
+    // [Deferred Chemistry Lab] { id: 'chem', short: 'CHEM', name: 'Chemical Engineering', icon: 'flask' },
     { id: 'fe', short: 'FE', name: 'Engineering Sciences (FE)', icon: 'atom' }
   ];
 
@@ -58,7 +58,7 @@
       <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Search Labs &amp; Compiler">
         <div class="cmd-head">
           <span style="color:var(--muted); display:inline-flex;">${ZCOER.icon('search', 17)}</span>
-          <input id="cmdSearchInput" class="cmd-input" type="text" placeholder="Search 2,469 labs, simulations, or compiler languages (e.g. KCL, Sorting, C++)..." autocomplete="off" aria-label="Quick search input" />
+          <input id="cmdSearchInput" class="cmd-input" type="text" placeholder="Search 2,216 labs, simulations, or compiler languages (e.g. KCL, Sorting, C++)..." autocomplete="off" aria-label="Quick search input" />
           <button id="cmdCloseBtn" type="button" class="icon-btn" style="width:28px; height:28px;" aria-label="Close search">${ZCOER.icon('close', 14)}</button>
         </div>
         <div id="cmdResultsList" class="cmd-list" role="listbox"></div>
@@ -116,7 +116,7 @@
       } catch {}
 
       if (!items.length) {
-        list.innerHTML = `<div style="padding:20px; text-align:center; font-size:13px; color:var(--muted);">${q ? `No labs matched "${escapeHtml(q)}". Press Enter to search full directory.` : 'Loading 2,469 unified labs index...'}</div>`;
+        list.innerHTML = `<div style="padding:20px; text-align:center; font-size:13px; color:var(--muted);">${q ? `No labs matched "${escapeHtml(q)}". Press Enter to search full directory.` : 'Loading 2,216 unified labs index...'}</div>`;
         return;
       }
 
@@ -172,7 +172,7 @@
     const refHref = isFile ? 'zeal.html?tab=formulas' : '/zeal?tab=formulas';
     const aboutHref = `${homeHref}#about`;
     const depts = getBranches();
-    const totalCount = (ZCOER.platformStats && ZCOER.platformStats.totalLabs) || 2469;
+    const totalCount = (ZCOER.platformStats && ZCOER.platformStats.totalLabs) || 2216;
 
     headerEl.className = 'site-header';
     headerEl.innerHTML = `
@@ -197,7 +197,7 @@
             </button>
             <div class="nav-mega" role="menu" aria-label="ZCOER Engineering Departments">
               <div class="nav-mega-head">
-                <span>12 ZCOER Engineering Branches</span>
+                <span>11 ZCOER Engineering Branches</span>
                 <div style="display:flex; gap:12px; align-items:center;">
                   ${!isFile ? `<a href="/virtual-labs/" style="color:var(--ink); font-weight:700;">Virtual Labs Hub</a>` : ''}
                   <a href="${labsHref}" style="color:var(--primary); font-weight:700;">All <span data-stat="totalLabs">${totalCount.toLocaleString()}</span> Labs &rarr;</a>
@@ -302,7 +302,7 @@
             <a class="mobile-drawer-link" href="${aboutHref}">${ZCOER.icon('award', 16)}<span>About Consortium</span></a>
           </nav>
           <div style="border-top:1px solid var(--border); padding-top:12px;">
-            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">12 Engineering Branches</div>
+            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">11 Engineering Branches</div>
             <div style="display:flex; flex-direction:column; gap:2px;">
               ${depts.map((d) => `<a class="mobile-drawer-link" style="font-size:13px; padding:7px 10px;" href="${ROOT}labs.html?dept=${encodeURIComponent(d.id)}">${ZCOER.icon(d.icon, 14)}<span>${escapeHtml(d.name)}</span></a>`).join('')}
             </div>
@@ -347,7 +347,7 @@
     const footerEl = document.getElementById('site-footer');
     if (!footerEl) return;
 
-    const ps = ZCOER.platformStats || { totalLabs: 2469, interactiveCount: 16, instituteCount: 17, branchCount: 12 };
+    const ps = ZCOER.platformStats || { totalLabs: 2216, interactiveCount: 15, instituteCount: 16, branchCount: 11 };
 
     footerEl.className = 'site-footer';
     footerEl.innerHTML = `

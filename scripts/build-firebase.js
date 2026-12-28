@@ -48,7 +48,11 @@ for (const file of ROOT_PUBLIC_FILES) {
   }
 }
 
-const EXCLUDED_NAMES = new Set(['.git', 'node_modules', 'svc-rating', 'tool-performance']);
+const EXCLUDED_NAMES = new Set([
+  '.git', 'node_modules', 'svc-rating', 'tool-performance',
+  // [Deferred Chemistry Labs — keep in repo backend only, omit from deployed site]
+  'exp-phosphate-carbonate-bicarbonate-dei', 'sim-kinetics-thermo.js'
+]);
 function copyDirClean(srcDir, destDir) {
   if (!fs.existsSync(srcDir)) return;
   fs.mkdirSync(destDir, { recursive: true });

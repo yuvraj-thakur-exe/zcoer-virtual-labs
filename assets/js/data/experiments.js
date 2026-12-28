@@ -294,7 +294,7 @@
       id: 'fluid-bernoulli',
       title: "Bernoulli's Venturi Meter & Reynolds Pipe Flow Analyzer",
       deptId: 'mech',
-      department: 'Mechanical / Civil / Chemical Engineering',
+      department: 'Mechanical / Civil Engineering',
       labName: 'Fluid Mechanics & Hydraulics Lab',
       simModule: 'fluidBernoulli',
       difficulty: 'Intermediate',
@@ -356,7 +356,7 @@
       id: 'linear-algebra',
       title: '2x2 Matrix Linear Transformations, Determinant & Eigenvalues',
       deptId: 'comp',
-      department: 'Mathematics / CSE / Chemical Sciences',
+      department: 'Mathematics / CSE',
       labName: 'Applied Mathematics & Linear Algebra Lab',
       simModule: 'linearAlgebra',
       difficulty: 'Beginner to Intermediate',
@@ -383,6 +383,7 @@
         { name: 'ZCOER Virtual Labs Team', role: 'Geometric Transform Canvas', institute: 'ZCOER Pune' }
       ]
     },
+    /* [Deferred Chemistry Lab — kept in repo backend only]
     'kinetics-thermo': {
       id: 'kinetics-thermo',
       title: 'Heat Transfer Conduction, Chemical Kinetics & Buffer Equilibrium',
@@ -413,6 +414,7 @@
         { name: 'Chemical Engg. & Sciences Consortium', role: 'Kinetics & Thermodynamics', institute: 'ZCOER Pune' }
       ]
     },
+    */
     'signal-dsp': {
       id: 'signal-dsp',
       title: '2nd-Order Control System Step Response & AM/FM/BPSK Modulation',

@@ -1,7 +1,7 @@
 {
   "name": "ZCOER Virtual Labs — Engineering & Science Workbench",
   "short_name": "ZCOER VLabs",
-  "description": "Virtual Laboratories for Zeal College of Engineering & Research, Pune — 2,469 unified labs across 12 branches & 43 categories, 16 HiDPI simulators, 17 institute sims, and 57-environment Web IDE.",
+  "description": "Virtual Laboratories for Zeal College of Engineering & Research, Pune — 2,216 unified labs across 11 branches & 38 categories, 15 HiDPI simulators, 16 institute sims, and 57-environment Web IDE.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -25,7 +25,7 @@
   ],
   "shortcuts": [
     {
-      "name": "All 2,469 Virtual Labs",
+      "name": "All 2,216 Virtual Labs",
       "short_name": "All Labs",
       "url": "/labs.html",
       "icons": [{ "src": "/assets/images/icon-192.png", "sizes": "192x192" }]

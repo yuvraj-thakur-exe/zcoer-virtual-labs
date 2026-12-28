@@ -57,7 +57,7 @@ function buildOfflineManifest() {
   const expRoot = path.join(config.reposDir, 'experiments');
   if (fs.existsSync(expRoot)) {
     for (const ent of fs.readdirSync(expRoot, { withFileTypes: true })) {
-      if (!ent.isDirectory()) continue;
+      if (!ent.isDirectory() || ent.name === 'exp-phosphate-carbonate-bicarbonate-dei') continue;
       const simDir = path.join(expRoot, ent.name, 'simulation');
       if (fs.existsSync(simDir)) {
         walkAssets(simDir, `/repos/experiments/${ent.name}/simulation`, files);

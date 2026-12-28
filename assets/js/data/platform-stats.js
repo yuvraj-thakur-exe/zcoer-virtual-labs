@@ -8,14 +8,14 @@
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
 
   ZCOER.platformStats = {
-    totalLabs: 2469,
-    interactiveCount: 16,
-    instituteCount: 17,
-    consortiumCount: 2436,
-    suiteCount: 271,
-    disciplineCount: 10,
-    branchCount: 12,
-    categoryCount: 43,
+    totalLabs: 2216,
+    interactiveCount: 15,
+    instituteCount: 16,
+    consortiumCount: 2185,
+    suiteCount: 241,
+    disciplineCount: 8,
+    branchCount: 11,
+    categoryCount: 38,
     compilerEnvs: 57,
     localCompilerEnvs: 5,
     liveUrl: 'https://zcoer-virtual-lab.web.app'

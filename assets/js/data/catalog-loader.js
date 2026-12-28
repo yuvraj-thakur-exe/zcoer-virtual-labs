@@ -10,7 +10,7 @@
   const ASSET_ROOT = (global.location && global.location.protocol !== 'file:') ? '/' : '';
   const DB_NAME = 'zcoer_vlabs_catalog_v3';
   const STORE_NAME = 'kv';
-  const INDEX_CACHE_KEY = 'labs-index-v3';
+  const INDEX_CACHE_KEY = 'labs-index-v4';
 
   let inflightCatalog = null;
   const memSuites = new Map();

@@ -30,7 +30,7 @@
     fluidBernoulli: 'assets/js/simulations/sim-pumps-fluid.js',
     opticsWave: 'assets/js/simulations/sim-optics-wave.js',
     linearAlgebra: 'assets/js/simulations/sim-linear-algebra.js',
-    kineticsThermo: 'assets/js/simulations/sim-kinetics-thermo.js',
+    // [Deferred Chemistry Lab] kineticsThermo: 'assets/js/simulations/sim-kinetics-thermo.js',
     signalDsp: 'assets/js/simulations/sim-signal-dsp.js',
     cryptoArch: 'assets/js/simulations/sim-crypto-arch.js',
     kirchhoffLab: 'assets/js/simulations/sim-kirchhoff-circuits.js'
@@ -175,10 +175,8 @@
       'Electrical Engineering',
       'Mechanical Engineering',
       'Civil Engineering',
-      'Chemical Engineering',
       'Biotechnology and Biomedical Engineering',
-      'Physical Sciences',
-      'Chemical Sciences'
+      'Physical Sciences'
     ];
     const candidates = [...rawDiscs, labName, expTitle]
       .filter(Boolean)
@@ -546,15 +544,12 @@
     elec: ['elec', 'ece', 'entc'],
     ee: ['elec', 'ece', 'entc'],
     mech: ['mech', 'robo', 'civil'],
-    me: ['mech', 'robo', 'civil', 'chemeng'],
+    me: ['mech', 'robo', 'civil'],
     robo: ['robo', 'mech'],
     civil: ['civil', 'mech'],
     ce: ['civil', 'mech'],
-    chemeng: ['chemeng', 'chem', 'bio'],
-    chem: ['chem', 'chemeng', 'bio'],
-    chemsci: ['chem', 'chemeng', 'bio'],
-    bio: ['bio', 'chem', 'chemeng'],
-    biotech: ['bio', 'chem', 'chemeng'],
+    bio: ['bio'],
+    biotech: ['bio'],
     phys: ['entc', 'ece', 'mech'],
     aero: ['mech', 'robo']
   };
@@ -2493,9 +2488,9 @@
       mainEl.innerHTML = `<div class="card" style="padding:28px; max-width:680px; margin:20px auto;">
         <span class="badge badge-crimson" style="margin-bottom:10px;">Invalid Lab Identifier</span>
         <h2 style="margin:0 0 8px;">Lab "${esc(unknownReqId)}" could not be resolved</h2>
-        <p style="color:var(--muted); margin-bottom:16px;">Check the link or browse all 2,469 verified labs and simulators in the directory instead of silently substituting an unrelated module.</p>
+        <p style="color:var(--muted); margin-bottom:16px;">Check the link or browse all 2,216 verified labs and simulators in the directory instead of silently substituting an unrelated module.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="labs.html" class="btn btn-primary btn-sm">Browse All 2,469 Labs</a>
+          <a href="labs.html" class="btn btn-primary btn-sm">Browse All 2,216 Labs</a>
           <a href="aim.html?exp=${encodeURIComponent(nativeExps[0].id)}" class="btn btn-secondary btn-sm">Open Default Circuit Bench</a>
         </div>
       </div>`;

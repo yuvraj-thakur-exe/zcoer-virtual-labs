@@ -37,7 +37,7 @@ test.after(async () => {
 test('All sitemap.xml URLs return HTTP 200 with unique title/description, 1 H1, valid canonical & JSON-LD', async () => {
   const sitemapXml = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
   const locs = Array.from(sitemapXml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)).map((m) => m[1]);
-  assert.ok(locs.length >= 48, `Expected >= 48 canonical URLs in sitemap, got ${locs.length}`);
+  assert.ok(locs.length >= 45, `Expected >= 45 canonical URLs in sitemap, got ${locs.length}`);
 
   const titles = new Set();
   const descs = new Set();

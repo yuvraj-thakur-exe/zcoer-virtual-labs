@@ -2,8 +2,8 @@
  * ZCOER Virtual Labs — Programmatic Technical SEO, GEO, SGO & AEO Static Generator
  * Pre-renders crawlable HTML landing pages from verified curriculum & experiment data:
  *   - /virtual-labs/ (Central Portal Hub)
- *   - /virtual-labs/<branch-slug>/ (12 Verified ZCOER Engineering Department Pages)
- *   - /experiments/<exp-slug>/ (33 Verified Native Interactive & Institute Experiments)
+ *   - /virtual-labs/<branch-slug>/ (11 Verified ZCOER Engineering Department Pages)
+ *   - /experiments/<exp-slug>/ (31 Verified Native Interactive & Institute Experiments)
  *   - /sitemap.xml (Only canonical indexable URLs)
  */
 const fs = require('fs');
@@ -55,13 +55,14 @@ const BRANCH_SEO = {
     slug: 'civil-engineering',
     focus: 'Structural mechanics, direct stiffness matrix analysis, Hardy Cross moment distribution, beam bending, and Venturi pipe hydraulics.'
   },
-  chem: {
-    slug: 'chemical-engineering',
-    focus: 'First-order chemical reaction kinetics, pH Henderson-Hasselbalch buffer titration, thermal conduction/heat transfer, and carbonate water analysis.'
-  },
+  // [Deferred Chemistry Lab — kept in repo backend only]
+  // chem: {
+  //   slug: 'chemical-engineering',
+  //   focus: 'First-order chemical reaction kinetics, pH Henderson-Hasselbalch buffer titration, thermal conduction/heat transfer, and carbonate water analysis.'
+  // },
   fe: {
     slug: 'engineering-sciences',
-    focus: 'First-Year Engineering (FE) foundation experiments covering double-slit wave optics, compound pendulum gravity, basic electrical circuits, and engineering chemistry.'
+    focus: 'First-Year Engineering (FE) foundation experiments covering double-slit wave optics, compound pendulum gravity, basic electrical circuits, and applied mechanics.'
   }
 };
 
@@ -332,7 +333,7 @@ function buildSeoPages() {
   const hubFaqs = [
     {
       q: 'What is Zeal Virtual Labs (ZCOER Virtual Labs)?',
-      a: 'Zeal Virtual Labs is the browser-based engineering laboratory platform for Zeal College of Engineering & Research (ZCOER), Pune, unifying 16 interactive simulators, 17 institute modules, and 2,436 national Virtual Labs consortium experiments across 12 engineering branches.'
+      a: 'Zeal Virtual Labs is the browser-based engineering laboratory platform for Zeal College of Engineering & Research (ZCOER), Pune, unifying 15 interactive simulators, 16 institute modules, and 2,185 national Virtual Labs consortium experiments across 11 engineering branches.'
     },
     {
       q: 'How can ZCOER students access online engineering experiments?',
@@ -340,7 +341,7 @@ function buildSeoPages() {
     },
     {
       q: 'Which engineering departments are supported?',
-      a: 'The platform covers Computer Engineering, Information Technology, AI & Data Science, AI & Machine Learning, Electronics & Telecommunication (E&TC), Electronics & Computer, Electrical Engineering, Mechanical Engineering, Robotics & Automation, Civil Engineering, Chemical Engineering, and First-Year Engineering Sciences.'
+      a: 'The platform covers Computer Engineering, Information Technology, AI & Data Science, AI & Machine Learning, Electronics & Telecommunication (E&TC), Electronics & Computer, Electrical Engineering, Mechanical Engineering, Robotics & Automation, Civil Engineering, and First-Year Engineering Sciences.'
     },
     {
       q: 'Do students need to install compilers or special lab software?',
@@ -355,7 +356,7 @@ function buildSeoPages() {
         '@type': 'CollectionPage',
         name: 'Zeal Virtual Labs — ZCOER Engineering Departments & Laboratories',
         url: `${SITE_ORIGIN}/virtual-labs/`,
-        description: 'Central Zeal Virtual Labs portal connecting all 12 ZCOER engineering departments, interactive experiments, and consortium lab suites.',
+        description: 'Central Zeal Virtual Labs portal connecting all 11 ZCOER engineering departments, interactive experiments, and consortium lab suites.',
         publisher: { '@id': `${SITE_ORIGIN}/#org` }
       },
       {

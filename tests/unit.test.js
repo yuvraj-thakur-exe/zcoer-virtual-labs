@@ -14,21 +14,21 @@ test.after(async () => {
   await cache.close();
 });
 
-test('labs-index.json & platform-stats.js match exact 2,469 unified labs and 12 branches', () => {
+test('labs-index.json & platform-stats.js match exact 2,216 unified labs and 11 branches', () => {
   const index = JSON.parse(fs.readFileSync(path.join(rootDir, 'assets', 'data', 'labs-index.json'), 'utf8'));
   assert.equal(index.v, 3);
-  assert.equal(index.items.length, 2469);
-  assert.equal(index.groupIds.length, 271);
-  assert.equal(index.branches.length, 12);
-  assert.equal(index.stats.interactiveCount, 16);
-  assert.equal(index.stats.instituteCount, 17);
-  assert.equal(index.stats.consortiumCount, 2436);
+  assert.equal(index.items.length, 2216);
+  assert.equal(index.groupIds.length, 241);
+  assert.equal(index.branches.length, 11);
+  assert.equal(index.stats.interactiveCount, 15);
+  assert.equal(index.stats.instituteCount, 16);
+  assert.equal(index.stats.consortiumCount, 2185);
 
   const sb = { window: {}, document: { querySelectorAll: () => [] } };
   sb.window = sb;
   vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'assets', 'js', 'data', 'platform-stats.js'), 'utf8'), sb);
-  assert.equal(sb.ZCOER_VL.platformStats.totalLabs, 2469);
-  assert.equal(sb.ZCOER_VL.platformStats.branchCount, 12);
+  assert.equal(sb.ZCOER_VL.platformStats.totalLabs, 2216);
+  assert.equal(sb.ZCOER_VL.platformStats.branchCount, 11);
 });
 
 test('escapeHtml & safeUrl sanitize XSS vectors and dangerous URI schemes', () => {
@@ -90,7 +90,7 @@ test('All 16 simulator engines parse cleanly and mount without throwing in a san
     ['sim-pumps-fluid.js', 'fluidBernoulli'],
     ['sim-optics-wave.js', 'opticsWave'],
     ['sim-linear-algebra.js', 'linearAlgebra'],
-    ['sim-kinetics-thermo.js', 'kineticsThermo'],
+    // [Deferred Chemistry Lab] ['sim-kinetics-thermo.js', 'kineticsThermo'],
     ['sim-signal-dsp.js', 'signalDsp'],
     ['sim-crypto-arch.js', 'cryptoArch'],
     ['sim-kirchhoff-circuits.js', 'kirchhoffLab']

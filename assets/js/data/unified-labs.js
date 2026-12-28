@@ -19,8 +19,8 @@
     { id: 'mech', short: 'MECH', name: 'Mechanical Engineering', icon: 'cog', desc: 'Mechanics, vibrations, CAD/CAM, fluid mechanics, thermodynamics, manufacturing & metallurgy labs.' },
     { id: 'robo', short: 'ROBO', name: 'Robotics & Automation', icon: 'bot', desc: 'Kinematics, dynamics, control systems, sensors, PLCs, mechatronics, drones & automation labs.' },
     { id: 'civil', short: 'CIVIL', name: 'Civil Engineering', icon: 'building', desc: 'Structural analysis, concrete, geotechnical, surveying, GIS, hydraulics, environmental & transport labs.' },
-    { id: 'chem', short: 'CHEM', name: 'Chemical Engineering', icon: 'flask', desc: 'Process control, mass & heat transfer, thermodynamics, fluid mechanics & applied chemistry labs.' },
-    { id: 'fe', short: 'FE', name: 'Engineering Sciences (FE)', icon: 'atom', desc: 'First-year foundation labs covering Engineering Physics, Mathematics, Optics, Solid State & Applied Chemistry.' }
+    // [Deferred Chemistry Lab] { id: 'chem', short: 'CHEM', name: 'Chemical Engineering', icon: 'flask', desc: 'Process control, mass & heat transfer, thermodynamics, fluid mechanics & applied chemistry labs.' },
+    { id: 'fe', short: 'FE', name: 'Engineering Sciences (FE)', icon: 'atom', desc: 'First-year foundation labs covering Engineering Physics, Mathematics, Optics, Basic Electronics & Electrical Engineering.' }
   ];
 
   const BRANCH_META = Object.fromEntries(BRANCH_LIST.map((b) => [b.id, b]));
@@ -38,8 +38,8 @@
     'dc-motor-load': { disc: 'ee', cat: 'Electrical Machines & Drives', branches: ['elec', 'mech', 'robo'] },
     'cantilever-beam': { disc: 'civil', cat: 'Structural & Concrete Engineering', branches: ['mech', 'civil', 'fe'] },
     'planar-2dof-robot': { disc: 'me', cat: 'Robotics, Mechatronics & Automation', branches: ['robo', 'mech', 'elec'] },
-    'fluid-bernoulli': { disc: 'me', cat: 'Fluid Mechanics & Hydraulics', branches: ['mech', 'civil', 'chem'] },
-    'kinetics-thermo': { disc: 'chemeng', cat: 'Thermal Engineering & Heat Transfer', branches: ['chem', 'mech', 'fe'] },
+    'fluid-bernoulli': { disc: 'me', cat: 'Fluid Mechanics & Hydraulics', branches: ['mech', 'civil'] },
+    // [Deferred Chemistry Lab] 'kinetics-thermo': { disc: 'chemeng', cat: 'Thermal Engineering & Heat Transfer', branches: ['chem', 'mech', 'fe'] },
     'optics-wave': { disc: 'phys', cat: 'Optics, Waves & Quantum', branches: ['fe', 'entc', 'mech'] },
     'linear-algebra': { disc: 'math', cat: 'Discrete & Pure Mathematics', branches: ['aids', 'aiml', 'comp', 'fe'] }
   };
@@ -60,13 +60,16 @@
     'exp-compound-pendulum-iitk': { disc: 'phys', cat: 'Classical Mechanics', branches: ['fe', 'mech', 'civil'] },
     'exp-simulation-of-delta-machine-dei': { disc: 'me', cat: 'Robotics, Mechatronics & Automation', branches: ['robo', 'mech'] },
     'exp-direct-stiffness-method-iitd': { disc: 'civil', cat: 'Structural & Concrete Engineering', branches: ['civil', 'mech'] },
-    'exp-moment-distribution-i-iitd': { disc: 'civil', cat: 'Structural & Concrete Engineering', branches: ['civil', 'mech'] },
-    'exp-phosphate-carbonate-bicarbonate-dei': { disc: 'chemsci', cat: 'Physical, Organic & Analytical Chemistry', branches: ['chem', 'fe'] }
+    'exp-moment-distribution-i-iitd': { disc: 'civil', cat: 'Structural & Concrete Engineering', branches: ['civil', 'mech'] }
+    // [Deferred Chemistry Lab] 'exp-phosphate-carbonate-bicarbonate-dei': { disc: 'chemsci', cat: 'Physical, Organic & Analytical Chemistry', branches: ['chem', 'fe'] }
   };
+
+  const DEFERRED_DISCS = new Set(['chemeng', 'chemsci']); // [Deferred Chemistry Labs — keep in vlab-catalog.js/repo only]
 
   function buildDiscMetaMap() {
     const map = {};
     (ZCOER.vlabCatalog || []).forEach((d) => {
+      if (DEFERRED_DISCS.has(d.id)) return;
       map[d.id] = { id: d.id, short: d.short, name: d.name, icon: d.icon, url: d.url, desc: d.desc };
     });
     const fallback = {
@@ -75,9 +78,9 @@
       ee: { id: 'ee', short: 'ELECTRICAL', name: 'Electrical Engineering', icon: 'zap', url: 'https://www.vlab.co.in/broad-area-electrical-engineering' },
       me: { id: 'me', short: 'MECHANICAL', name: 'Mechanical Engineering', icon: 'cog', url: 'https://www.vlab.co.in/broad-area-mechanical-engineering' },
       civil: { id: 'civil', short: 'CIVIL', name: 'Civil Engineering', icon: 'building', url: 'https://www.vlab.co.in/broad-area-civil-engineering' },
-      chemeng: { id: 'chemeng', short: 'CHEM ENGG', name: 'Chemical Engineering', icon: 'flask', url: 'https://www.vlab.co.in/broad-area-chemical-engineering' },
+      // [Deferred Chemistry Lab] chemeng: { id: 'chemeng', short: 'CHEM ENGG', name: 'Chemical Engineering', icon: 'flask', url: 'https://www.vlab.co.in/broad-area-chemical-engineering' },
       phys: { id: 'phys', short: 'PHYSICS', name: 'Physical Sciences', icon: 'atom', url: 'https://www.vlab.co.in/broad-area-physical-sciences' },
-      chemsci: { id: 'chemsci', short: 'CHEM SCI', name: 'Chemical Sciences', icon: 'flask', url: 'https://www.vlab.co.in/broad-area-chemical-sciences' },
+      // [Deferred Chemistry Lab] chemsci: { id: 'chemsci', short: 'CHEM SCI', name: 'Chemical Sciences', icon: 'flask', url: 'https://www.vlab.co.in/broad-area-chemical-sciences' },
       math: { id: 'math', short: 'MATHS', name: 'Mathematics & Numerical', icon: 'sigma', url: 'https://www.vlab.co.in/broad-area-mathematics' },
       design: { id: 'design', short: 'DESIGN', name: 'Design, VR & Interdisciplinary', icon: 'compass', url: 'https://www.vlab.co.in/broad-area-design-engineering-and-interdisciplinary' }
     };
@@ -155,13 +158,15 @@
       });
     });
 
-    // 3. National Consortium Lab Suites & Individual Labs (271 groups / 2,436 labs)
+    // 3. National Consortium Lab Suites & Individual Labs (excluding deferred chemistry disciplines)
     (ZCOER.vlabCatalog || []).forEach((disc) => {
+      if (DEFERRED_DISCS.has(disc.id)) return;
       const d = discMeta[disc.id] || disc;
       (disc.labs || []).forEach((lab) => {
         const cat = lab.category || 'General';
         categoriesSet.add(cat);
-        const branches = Array.isArray(lab.branches) && lab.branches.length ? lab.branches.slice() : ['fe'];
+        const filteredBranches = Array.isArray(lab.branches) ? lab.branches.filter((b) => b !== 'chem') : [];
+        const branches = filteredBranches.length ? filteredBranches : ['fe'];
         const labEntries = (lab.experiments || []).map((ex) => {
           consortiumCount++;
           const href = ex.localRepo

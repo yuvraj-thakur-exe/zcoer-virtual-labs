@@ -62,7 +62,7 @@
     const progressLabel = document.getElementById('labsProgressLabel');
 
     if (branchSelect) {
-      branchSelect.innerHTML = '<option value="all">All 12 Branches</option>' +
+      branchSelect.innerHTML = '<option value="all">All 11 Branches</option>' +
         branches.map((b) => `<option value="${esc(b.id)}">${esc(b.short)} (${esc(b.name)})</option>`).join('');
       branchSelect.value = activeBranch;
     }

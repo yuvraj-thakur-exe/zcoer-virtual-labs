@@ -1,7 +1,7 @@
 {
   "name": "zcoer-virtual-labs",
   "version": "1.0.0",
-  "description": "ZCOER Virtual Labs — 2,469 Unified Engineering Labs (16 Interactive Benches, 17 Institute Sims, 2,436 Consortium Labs across 12 Branches & 43 Categories)",
+  "description": "ZCOER Virtual Labs — 2,216 Unified Engineering Labs (15 Interactive Benches, 16 Institute Sims, 2,185 Consortium Labs across 11 Branches & 38 Categories)",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
