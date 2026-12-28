@@ -848,9 +848,10 @@ builtins.input = __zcoer_input
         throw new Error('Godbolt sandbox busy');
       }
       markProviderOk('godbolt');
+      const rawCode = Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0);
       return {
         engine: `Cloud CE-${compilerId}`,
-        exitCode: Number(d.code ?? (d.buildResult && d.buildResult.code) ?? 0),
+        exitCode: rawCode < 0 ? 1 : rawCode,
         elapsedMs: Math.round(performance.now() - t0),
         stdout,
         stderr
@@ -996,7 +997,7 @@ builtins.input = __zcoer_input
           (sig) => runGodbolt('python312', code, stdin, '', sig),
           'judge0',
           (sig) => runJudge0(109, 'Py3.13', code, stdin, '', sig),
-          1800,
+          450,
           userSignal
         );
       } catch (err) {
@@ -1011,7 +1012,7 @@ builtins.input = __zcoer_input
         (sig) => runGodbolt('cg142', code, stdin, '-O0 -lm', sig),
         'judge0',
         (sig) => runJudge0(103, 'GCC14', code, stdin, '-O0 -lm', sig),
-        1800,
+        450,
         userSignal
       );
     }
@@ -1022,7 +1023,7 @@ builtins.input = __zcoer_input
         (sig) => runGodbolt('g142', code, stdin, '-O0 -std=c++17', sig),
         'judge0',
         (sig) => runJudge0(105, 'G++14', code, stdin, '-O0 -std=c++17', sig),
-        1800,
+        450,
         userSignal
       );
     }
@@ -1034,7 +1035,7 @@ builtins.input = __zcoer_input
         (sig) => runJudge0(91, 'JDK17', code, stdin, '', sig),
         'godbolt',
         (sig) => runGodbolt('java2100', cleanJava, stdin, '', sig),
-        2000,
+        600,
         userSignal
       );
     }
@@ -2281,9 +2282,9 @@ builtins.input = __zcoer_input
         if (termQuickbarEl) termQuickbarEl.style.display = 'none';
       } else if (sess.stdinPending) {
         termPromptEl.classList.add('is-stdin');
-        const pLabel = sess.stdinPending.currentPrompt !== undefined ? sess.stdinPending.currentPrompt : 'stdin>';
-        termPromptEl.textContent = pLabel ? `[stdin] ${pLabel}` : '[stdin]';
-        if (termInputEl) termInputEl.placeholder = sess.stdinPending.hasLoop ? 'Enter input line (blank line or Ctrl+D to run)...' : 'Type input value(s) and press Enter...';
+        const pLabel = sess.stdinPending.currentPrompt !== undefined ? sess.stdinPending.currentPrompt : 'Input:';
+        termPromptEl.textContent = (pLabel && pLabel !== 'stdin>') ? pLabel : 'Input:';
+        if (termInputEl) termInputEl.placeholder = sess.stdinPending.hasLoop ? 'Type input line (blank Enter skips/runs)...' : 'Type input value & press Enter (blank Enter skips)...';
         if (termQuickbarEl) termQuickbarEl.style.display = 'none';
       } else if (sess.replMode === 'python') {
         termPromptEl.classList.add('is-repl');
@@ -3417,8 +3418,8 @@ builtins.input = __zcoer_input
           '  Interactive Languages & REPLs:\n' +
           '    python | python3            Start interactive Python REPL (>>>) or run python <file.py>\n' +
           '    node                        Start interactive JavaScript REPL (>) or run node <file.js>\n' +
-          '    gcc [file.c] [-o bin]       Compile C; chain && ./bin (supports interactive scanf!)\n' +
-          '    g++ [file.cpp] [-o bin]     Compile C++17; chain && ./bin\n' +
+          '    gcc [file.c] [-o bin]       Compile C -> a.exe; run ./a.exe (or ./bin / ./a.out)\n' +
+          '    g++ [file.cpp] [-o bin]     Compile C++17 -> a.exe; run ./a.exe\n' +
           '    javac / java / tsc / sqlite3 / run [file]\n' +
           '  Engineering & POSIX Shell Tools (~ = /home/zcoer/practical-workspace):\n' +
           '    calc <expr>                 Scientific math (e.g. calc sqrt(3^2 + 4^2), sin(pi/6))\n' +
@@ -3729,7 +3730,7 @@ builtins.input = __zcoer_input
       } else if (bin === 'gcc' || bin === 'cc' || bin === 'g++') {
         const isCpp = bin === 'g++';
         const langId = isCpp ? 'cpp' : 'c';
-        let outName = 'a.out';
+        let outName = 'a.exe';
         let srcFile = isCpp ? 'main.cpp' : 'main.c';
         let explicitCompile = false;
         for (let i = 0; i < args.length; i++) {
@@ -3753,7 +3754,8 @@ builtins.input = __zcoer_input
             vfs.bins[binVPath] = { langId, srcFile, baseDir: fileDir, code: rf.content, updatedAt: Date.now() };
             saveVfs();
             renderExplorerTree();
-            if (explicitCompile) outText = `Compiled ${srcFile} -> ${outName} (${res.elapsedMs || 0} ms) · run ./${outName.replace(/^\.\//, '')}`;
+            const runAlias = `./${outName.replace(/^[.\\/]+/, '')}`;
+            if (explicitCompile) outText = `Compiled ${srcFile} -> ${outName} (${res.elapsedMs || 0} ms) · run ${runAlias}`;
             else outText = res.stdout || '';
             if (res.stderr) errText = res.stderr;
           }
@@ -3855,24 +3857,30 @@ builtins.input = __zcoer_input
             }
           }
         }
-      } else if (binRaw.startsWith('./') || binRaw.startsWith('~/') || bin === 'a.out') {
-        const normTarget = normalizeVfsPath(binRaw.startsWith('./') ? binRaw.slice(2) : binRaw, sess.cwd);
-        const compiled = vfs.bins[normTarget];
+      } else if (binRaw.startsWith('./') || binRaw.startsWith('.\\') || binRaw.startsWith('~/') || /^(?:a\.exe|a\.out)$/i.test(bin) || /\.exe$/i.test(bin)) {
+        const cleanExeArg = binRaw.replace(/\\/g, '/').replace(/^\.\//, '');
+        const normTarget = normalizeVfsPath(cleanExeArg, sess.cwd);
+        const dirOfTarget = splitParentBase(normTarget).parent;
+        const baseName = splitParentBase(normTarget).name;
+        const compiled = vfs.bins[normTarget]
+          || vfs.bins[`${normTarget}.exe`]
+          || vfs.bins[normTarget.replace(/\.exe$/i, '')]
+          || ((baseName === 'a.out' || baseName === 'a.exe') ? (vfs.bins[`${dirOfTarget}/a.exe`] || vfs.bins[`${dirOfTarget}/a.out`]) : null);
         const liveSrc = getEditorCode();
         if (compiled) {
           const binDir = compiled.baseDir || sess.cwd;
           if (maybePromptInteractiveStdin(sess, compiled.langId, compiled.code, stdinOverride, null, binDir)) return 0;
           const res = await runDirectCodeAndReport(sess, compiled.langId, compiled.code, stdinOverride, binDir);
           outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
-        } else if (bin === './a.out' || bin === 'a.out') {
-          if (!liveSrc.trim()) { errText = 'bash: ./a.out: No binary found & editor is empty.'; exitCode = 127; }
+        } else if (/^(?:a\.exe|a\.out)$/i.test(cleanExeArg)) {
+          if (!liveSrc.trim()) { errText = `bash: ${binRaw}: No binary found & editor is empty.`; exitCode = 127; }
           else if (maybePromptInteractiveStdin(sess, activeLang, liveSrc, stdinOverride, null, sess.cwd)) return 0;
           else {
             const res = await runDirectCodeAndReport(sess, activeLang, liveSrc, stdinOverride, sess.cwd);
             outText = res.stdout || ''; errText = res.stderr || ''; exitCode = Number(res.exitCode ?? 0);
           }
         } else {
-          errText = `bash: ${binRaw}: No such executable in workspace. Compile with gcc/g++ -o first.`;
+          errText = `bash: ${binRaw}: No such executable in workspace. Compile with gcc/g++ first.`;
           exitCode = 127;
         }
       } else {
@@ -3944,41 +3952,47 @@ builtins.input = __zcoer_input
             }
           };
 
-          if (rawLine.trim() === '' && sp.collectedLines.length > 0) {
+          if (rawLine.trim() === '') {
             await finishInteractiveRun();
             return;
           }
 
-          appendToSession(sess, `${sp.currentPrompt ? sp.currentPrompt + ' ' : ''}${rawLine}`, 'cmp-term-echo');
-          sp.collectedLines.push(rawLine);
-
-          if (!sp.hasLoop && sp.steps && sp.steps.length) {
-            const curStep = sp.steps[sp.stepIdx];
-            const addedTokens = rawLine.trim() ? rawLine.trim().split(/\s+/).length : 0;
-            sp.stepTokens += addedTokens;
-            const stepSatisfied = curStep.takeLine
-              ? rawLine.length > 0
-              : (sp.stepTokens >= curStep.expectedTokens);
-
-            if (stepSatisfied) {
-              sp.stepIdx += 1;
-              sp.stepTokens = 0;
-              if (sp.stepIdx >= sp.steps.length) {
-                await finishInteractiveRun();
-                return;
-              }
-              const nextStep = sp.steps[sp.stepIdx];
-              if (nextStep.precedingBlock && nextStep.precedingBlock.trim()) {
-                appendToSession(sess, nextStep.precedingBlock.replace(/\n$/, ''), 'cmp-term-echo');
-              }
-              if (nextStep.rawShown) sp.shownPrompts.push(nextStep.rawShown);
-              sp.currentPrompt = (nextStep.prompt || 'stdin>').trimEnd() || 'stdin>';
-            } else {
-              sp.currentPrompt = '';
-            }
+          if (sp.collectedLines.length === 0 && /^(?:\.\/|\.\\|run\s+|gcc\b|g\+\+\b|python\b|python3\b|node\b|clear\b|cls\b|exit\b|ls\b|help\b)/i.test(rawLine.trim())) {
+            sess.stdinPending = null;
             updatePromptLabel(sess);
+            appendToSession(sess, '^C (cancelled input prompt)', 'cmp-term-sys');
+          } else {
+            appendToSession(sess, `${sp.currentPrompt && sp.currentPrompt !== 'stdin>' ? sp.currentPrompt : 'Input:'} ${rawLine}`, 'cmp-term-echo');
+            sp.collectedLines.push(rawLine);
+
+            if (!sp.hasLoop && sp.steps && sp.steps.length) {
+              const curStep = sp.steps[sp.stepIdx];
+              const addedTokens = rawLine.trim() ? rawLine.trim().split(/\s+/).length : 0;
+              sp.stepTokens += addedTokens;
+              const stepSatisfied = curStep.takeLine
+                ? rawLine.length > 0
+                : (sp.stepTokens >= curStep.expectedTokens);
+
+              if (stepSatisfied) {
+                sp.stepIdx += 1;
+                sp.stepTokens = 0;
+                if (sp.stepIdx >= sp.steps.length) {
+                  await finishInteractiveRun();
+                  return;
+                }
+                const nextStep = sp.steps[sp.stepIdx];
+                if (nextStep.precedingBlock && nextStep.precedingBlock.trim()) {
+                  appendToSession(sess, nextStep.precedingBlock.replace(/\n$/, ''), 'cmp-term-echo');
+                }
+                if (nextStep.rawShown) sp.shownPrompts.push(nextStep.rawShown);
+                sp.currentPrompt = (nextStep.prompt && nextStep.prompt !== 'stdin>') ? nextStep.prompt.trimEnd() : 'Input:';
+              } else {
+                sp.currentPrompt = '';
+              }
+              updatePromptLabel(sess);
+            }
+            return;
           }
-          return;
         }
 
         if (sess.replMode) {
@@ -6003,5 +6017,11 @@ builtins.input = __zcoer_input
         }
       });
     }
+
+    // Idle pre-warm for local offline engines (SQLite WASM & TypeScript)
+    setTimeout(() => {
+      if (activeLang === 'sql') ensureSqlWasm().catch(() => {});
+      else if (activeLang === 'typescript') preloadTsCompiler();
+    }, 800);
   });
 })(window);
