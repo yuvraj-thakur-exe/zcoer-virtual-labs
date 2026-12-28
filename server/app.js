@@ -45,8 +45,31 @@ function createApp() {
     next();
   });
 
+  function isAdmin(u) {
+    return Boolean(u && u.role === 'admin');
+  }
+
   function isFacultyOrTeacher(u) {
     return Boolean(u && (u.role === 'admin' || ((u.role === 'faculty' || u.role === 'teacher') && u.approvalStatus === 'approved')));
+  }
+
+  function requireAuth(req, res, next) {
+    if (!req.zprnUser && !req.authUser) {
+      return res.status(401).json({ ok: false, error: 'Authentication required.' });
+    }
+    return next();
+  }
+
+  function requireAdmin(req, res, next) {
+    if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Admin sign-in required.' });
+    if (!isAdmin(req.zprnUser)) return res.status(403).json({ ok: false, error: 'Administrator permission required.' });
+    return next();
+  }
+
+  function requireFaculty(req, res, next) {
+    if (!req.zprnUser) return res.status(401).json({ ok: false, error: 'Approved faculty sign-in required.' });
+    if (!isFacultyOrTeacher(req.zprnUser)) return res.status(403).json({ ok: false, error: 'Approved faculty or administrator permission required.' });
+    return next();
   }
 
   // ---------- College ZPRN, Student Self-Login & Teacher Approval Routes ----------
@@ -171,11 +194,11 @@ function createApp() {
     return res.json({ ok: true, ...authRes });
   });
 
-  app.get('/api/admin/overview', (_req, res) => {
+  app.get('/api/admin/overview', requireAdmin, (_req, res) => {
     return res.json({ ok: true, ...localDb.getAdminOverview() });
   });
 
-  app.post('/api/admin/teachers/:zprn/status', writeLimiter, (req, res) => {
+  app.post('/api/admin/teachers/:zprn/status', writeLimiter, requireAdmin, (req, res) => {
     try {
       const status = String((req.body && req.body.status) || 'approved').toLowerCase();
       const updated = localDb.setTeacherApprovalStatus(req.params.zprn, status);
@@ -185,10 +208,7 @@ function createApp() {
     }
   });
 
-  app.post('/api/admin/change-passcode', writeLimiter, (req, res) => {
-    if (!req.zprnUser || req.zprnUser.role !== 'admin') {
-      return res.status(403).json({ ok: false, error: 'ZCOER Admin login required.' });
-    }
+  app.post('/api/admin/change-passcode', writeLimiter, requireAdmin, (req, res) => {
     try {
       const { oldPasscode, newPasscode } = req.body || {};
       const ok = localDb.changeAdminPasscode(req.zprnUser.zprn, oldPasscode, newPasscode);
@@ -212,15 +232,13 @@ function createApp() {
     return res.json({ ok: true, lectures, myPresenty });
   });
 
-  app.post('/api/lectures', writeLimiter, (req, res) => {
+  app.post('/api/lectures', writeLimiter, requireFaculty, (req, res) => {
     try {
       const body = req.body || {};
-      const actorZprn = (req.zprnUser && req.zprnUser.zprn) || body.teacherZprn || 'FAC-ZCOER-01';
-      const actorName = (req.zprnUser && req.zprnUser.fullName) || body.teacherName || 'ZCOER Faculty';
       const lecture = localDb.createLabLecture({
         ...body,
-        teacherZprn: actorZprn,
-        teacherName: actorName
+        teacherZprn: req.zprnUser.zprn,
+        teacherName: req.zprnUser.fullName || 'ZCOER Faculty'
       });
       return res.status(201).json({ ok: true, lecture });
     } catch (err) {
@@ -228,42 +246,45 @@ function createApp() {
     }
   });
 
-  app.get('/api/lectures/:id/report', (req, res) => {
+  app.get('/api/lectures/:id/report', requireFaculty, (req, res) => {
     const report = localDb.getLecturePresentyReport(req.params.id);
     if (!report) return res.status(404).json({ ok: false, error: 'Lecture session not found.' });
     return res.json({ ok: true, ...report });
   });
 
-  app.post('/api/lectures/:id/presenty/bulk', writeLimiter, (req, res) => {
+  app.post('/api/lectures/:id/presenty/bulk', writeLimiter, requireFaculty, (req, res) => {
     try {
       const status = (req.body && req.body.status) === 'Absent' ? 'Absent' : 'Present';
-      const count = localDb.bulkMarkStudentPresenty(req.params.id, status, 'Faculty Roll Call');
+      const count = localDb.bulkMarkStudentPresenty(req.params.id, status, `Faculty Roll Call (${req.zprnUser.zprn})`);
       return res.json({ ok: true, count, status });
     } catch (err) {
       return res.status(400).json({ ok: false, error: err.message });
     }
   });
 
-  app.delete('/api/lectures/:id', writeLimiter, (req, res) => {
+  app.delete('/api/lectures/:id', writeLimiter, requireFaculty, (req, res) => {
     const deleted = localDb.deleteLabLecture(req.params.id);
     return res.json({ ok: true, deleted });
   });
 
-  app.post('/api/lectures/:id/presenty', writeLimiter, (req, res) => {
+  app.post('/api/lectures/:id/presenty', writeLimiter, requireAuth, (req, res) => {
     try {
       const body = req.body || {};
-      const u = req.zprnUser || {};
-      const studentZprn = body.studentZprn || u.zprn || 'GUEST-STUDENT';
+      const u = req.zprnUser;
+      if (!u) return res.status(401).json({ ok: false, error: 'ZPRN session required.' });
+      const faculty = isFacultyOrTeacher(u);
+      const studentZprn = faculty && body.studentZprn ? String(body.studentZprn).trim().toUpperCase() : u.zprn;
+      const status = faculty ? (body.status === 'Absent' ? 'Absent' : 'Present') : 'Present';
       const result = localDb.markStudentPresenty({
         lectureId: req.params.id,
         studentZprn,
-        studentName: body.studentName || u.fullName || 'Student',
-        department: body.department || u.department || 'General',
-        division: body.division || u.division || 'SE-A',
-        status: body.status || 'Present',
-        experimentsCompleted: body.experimentsCompleted || 0,
-        observationsLogged: body.observationsLogged || 0,
-        markedVia: body.markedVia || 'Open Workbench'
+        studentName: faculty ? (body.studentName || 'Student') : (u.fullName || 'Student'),
+        department: faculty ? (body.department || u.department || 'General') : (u.department || 'General'),
+        division: faculty ? (body.division || u.division || 'SE-A') : (u.division || 'SE-A'),
+        status,
+        experimentsCompleted: Number(body.experimentsCompleted) || 0,
+        observationsLogged: Number(body.observationsLogged) || 0,
+        markedVia: faculty ? `Faculty (${u.zprn})` : 'Verified Student Session'
       });
       return res.json({ ok: true, record: result });
     } catch (err) {
@@ -271,12 +292,14 @@ function createApp() {
     }
   });
 
-  // Rate limit middleware for write endpoints
+  // Rate limit middleware for write endpoints (per-account + per-IP for shared campus Wi-Fi)
   async function writeLimiter(req, res, next) {
-    const ip = req.ip || req.socket.remoteAddress || 'local';
-    const check = await cache.checkRateLimit(ip, 90, 60);
+    const actor = req.zprnUser ? `user:${req.zprnUser.zprn}` : `ip:${req.ip || req.socket.remoteAddress || 'local'}`;
+    const limit = req.zprnUser ? 120 : 90;
+    const check = await cache.checkRateLimit(actor, limit, 60);
     res.setHeader('X-RateLimit-Remaining', String(check.remaining));
     if (!check.allowed) {
+      res.setHeader('Retry-After', '60');
       return res.status(429).json({ error: 'Rate limit exceeded. Try again shortly.' });
     }
     return next();

@@ -159,9 +159,15 @@
         mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     }
-    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+    if (drawerClose) drawerClose.addEventListener('click', () => { closeDrawer(); if (mobileBtn) mobileBtn.focus(); });
     drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) closeDrawer(); });
     drawerBackdrop.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawerBackdrop.classList.contains('open')) {
+        closeDrawer();
+        if (mobileBtn) mobileBtn.focus();
+      }
+    });
 
     const themeBtn = document.getElementById('themeToggleBtn');
     if (themeBtn) themeBtn.addEventListener('click', () => ZCOER.theme.toggle());
