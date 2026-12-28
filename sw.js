@@ -2,7 +2,7 @@
  * ZCOER Virtual Labs — Lightweight App-Shell Service Worker (Stale-While-Revalidate Data)
  * Precaches only lightweight shell assets (< 1.5 MB); large data/IDE assets are cached on demand.
  */
-const CACHE_NAME = 'zcoer-vlabs-pc-v84';
+const CACHE_NAME = 'zcoer-vlabs-pc-v85';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
