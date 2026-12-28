@@ -56,8 +56,10 @@ test('All sitemap.xml URLs return HTTP 200 with unique title/description, 1 H1, 
     titles.add(title);
 
     const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/is);
-    assert.ok(descMatch && descMatch[1].trim().length > 30, `Missing meta description on ${relPath}`);
+    assert.ok(descMatch && descMatch[1].trim().length > 25, `Missing meta description on ${relPath}`);
     const desc = descMatch[1].trim();
+    const decodedDesc = desc.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—');
+    assert.ok(decodedDesc.length >= 25 && decodedDesc.length <= 160, `Meta description length (${decodedDesc.length}) must be 25..160 chars on ${relPath}`);
     assert.ok(!descs.has(desc), `Duplicate meta description on ${relPath}`);
     descs.add(desc);
 

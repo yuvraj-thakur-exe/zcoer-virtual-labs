@@ -105,6 +105,10 @@ function loadPlatformData() {
 }
 
 function layoutShell({ title, description, canonical, jsonLd, activeNav, bodyHtml }) {
+  let cleanDesc = String(description || '').replace(/\s+/g, ' ').trim();
+  if (cleanDesc.length > 155) {
+    cleanDesc = cleanDesc.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,;:\-]+$/, '') + '.';
+  }
   const schemaScript = jsonLd
     ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : '';
@@ -115,7 +119,7 @@ function layoutShell({ title, description, canonical, jsonLd, activeNav, bodyHtm
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}" />
+  <meta name="description" content="${esc(cleanDesc)}" />
   <meta name="geo.region" content="IN-MH" />
   <meta name="geo.placename" content="Narhe, Pune, Maharashtra" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -385,7 +389,7 @@ function buildSeoPages() {
 
   fs.writeFileSync(path.join(vlabRoot, 'index.html'), layoutShell({
     title: 'Zeal Virtual Labs | All Engineering Departments & Practicals — ZCOER Pune',
-    description: 'Explore Zeal Virtual Labs across Computer, Civil, Mechanical, Electrical, E&TC, Robotics, AI & Engineering Sciences at Zeal College of Engineering & Research, Pune.',
+    description: 'Explore Zeal Virtual Labs across Computer, Civil, Mechanical, Electrical, E&TC, Robotics, AI & Engineering Sciences at ZCOER Pune.',
     canonical: `${SITE_ORIGIN}/virtual-labs/`,
     activeNav: 'virtual-labs',
     jsonLd: hubJsonLd,
@@ -573,7 +577,7 @@ function buildSeoPages() {
 
     const expHtml = layoutShell({
       title: `${ex.title} — ${branchName} Virtual Lab | ZCOER Pune`,
-      description: `${stripTags(ex.aim)} Interactive simulation, theory equations, procedure, and observation guide at Zeal Virtual Labs (ZCOER).`.slice(0, 158),
+      description: `${stripTags(ex.aim)} Interactive simulation, theory, procedure & observation lab at Zeal Virtual Labs (ZCOER).`,
       canonical: expUrl,
       activeNav: 'virtual-labs',
       jsonLd: expJsonLd,
