@@ -169,7 +169,6 @@
     const homeHref = isFile ? 'index.html' : '/';
     const labsHref = isFile ? 'labs.html' : '/labs';
     const cmpHref = isFile ? 'compiler.html' : '/compiler';
-    const refHref = isFile ? 'zeal.html?tab=formulas' : '/zeal?tab=formulas';
     const aboutHref = `${homeHref}#about`;
     const depts = getBranches();
     const totalCount = (ZCOER.platformStats && ZCOER.platformStats.totalLabs) || 2216;
@@ -218,7 +217,6 @@
           </div>
           <a class="nav-link ${activePage === 'labs' ? 'active' : ''}" href="${labsHref}">${ZCOER.icon('layers', 15)}<span>All Labs</span></a>
           <a class="nav-link ${activePage === 'compiler' ? 'active' : ''}" href="${cmpHref}">${ZCOER.icon('code', 15)}<span>Compiler IDE</span></a>
-          <a class="nav-link ${activePage === 'zeal' ? 'active' : ''}" href="${refHref}">${ZCOER.icon('bookOpen', 15)}<span>Reference</span></a>
           <a class="nav-link" href="${aboutHref}"><span>About</span></a>
         </nav>
 
@@ -298,7 +296,6 @@
             <a class="mobile-drawer-link ${activePage === 'home' ? 'active' : ''}" href="${homeHref}">${ZCOER.icon('compass', 16)}<span>Home</span></a>
             <a class="mobile-drawer-link ${activePage === 'labs' ? 'active' : ''}" href="${labsHref}">${ZCOER.icon('layers', 16)}<span>All Labs Directory</span></a>
             <a class="mobile-drawer-link ${activePage === 'compiler' ? 'active' : ''}" href="${cmpHref}">${ZCOER.icon('code', 16)}<span>Virtual Compiler IDE</span></a>
-            <a class="mobile-drawer-link ${activePage === 'zeal' ? 'active' : ''}" href="${refHref}">${ZCOER.icon('bookOpen', 16)}<span>Formulas &amp; Reference</span></a>
             <a class="mobile-drawer-link" href="${aboutHref}">${ZCOER.icon('award', 16)}<span>About Consortium</span></a>
           </nav>
           <div style="border-top:1px solid var(--border); padding-top:12px;">
@@ -378,7 +375,6 @@
               <li><a href="${ROOT}labs.html?source=native">Interactive Engines (<span data-stat="interactiveCount">${ps.interactiveCount}</span>)</a></li>
               <li><a href="${ROOT}labs.html?source=local-repo">Institute Simulators (<span data-stat="instituteCount">${ps.instituteCount}</span>)</a></li>
               <li><a href="${ROOT}compiler.html">Web Code IDE (<span data-stat="compilerEnvs">${ps.compilerEnvs || 57}</span> Environments)</a></li>
-              <li><a href="${ROOT}zeal.html?tab=formulas">Engineering Equations &amp; Reference</a></li>
               <li><a href="${ROOT}lab.html">Lab Workbench</a></li>
             </ul>
           </div>

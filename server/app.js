@@ -892,7 +892,7 @@ function createApp() {
   });
 
   app.get(['/developer', '/developer.html'], (_req, res) => {
-    res.redirect(301, '/zeal?tab=developer');
+    res.redirect(301, '/zeal');
   });
   app.get(['/nodal', '/nodal-outreach.html'], (_req, res) => {
     res.redirect(301, '/');

@@ -1,6 +1,6 @@
 /**
- * ZCOER Virtual Labs — Faculty Lecture Attendance & Engineering Formula Reference (/zeal & /developer)
- * Zero repository/cache debug clutter, clean open-access faculty presenty sheet and multi-branch equation sheet.
+ * ZCOER Virtual Labs — Faculty Lecture Attendance Console (/zeal)
+ * Clean open-access faculty presenty sheet and lecture roll-call manager.
  */
 (function (global) {
   'use strict';
@@ -11,27 +11,13 @@
     ZCOER.shell.init('zeal');
     const esc = ZCOER.escapeHtml;
     const host = document.getElementById('zealAdminHost');
-    const params = new URLSearchParams(global.location.search);
-    const rawTab = String(params.get('tab') || '').toLowerCase();
-    let activeTab = (rawTab === 'developer' || rawTab === 'platform' || rawTab === 'formulas') ? 'formulas' : 'lectures';
     let selectedLectureId = null;
-    let formulaFilter = '';
-
-    function setActiveTab(nextTab) {
-      activeTab = nextTab === 'formulas' ? 'formulas' : 'lectures';
-      try {
-        const u = new URL(global.location.href);
-        u.searchParams.set('tab', activeTab === 'formulas' ? 'developer' : 'lectures');
-        global.history.replaceState({}, '', u.toString());
-      } catch {}
-      renderConsole();
-    }
 
     function renderTabHeader(badgeText, title, subtitle) {
       return `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--border);">
           <div style="display:flex; align-items:center; gap:12px;">
-            <div class="disc-icon" style="width:48px; height:48px;">${ZCOER.icon(activeTab === 'formulas' ? 'bookOpen' : 'users', 22)}</div>
+            <div class="disc-icon" style="width:48px; height:48px;">${ZCOER.icon('users', 22)}</div>
             <div>
               <span class="badge badge-success"><span class="dot"></span> ${esc(badgeText)}</span>
               <h1 style="font-size:22px; font-weight:800; margin-top:4px;">${esc(title)}</h1>
@@ -39,8 +25,6 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn ${activeTab === 'lectures' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-zeal-tab="lectures">Faculty Presenty</button>
-            <button type="button" class="btn ${activeTab === 'formulas' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-zeal-tab="formulas">Formulas &amp; Reference</button>
             <a href="compiler.html" class="btn btn-secondary btn-sm">Virtual Compiler</a>
             <a href="labs.html" class="btn btn-secondary btn-sm">All Labs</a>
           </div>
@@ -48,76 +32,7 @@
       `;
     }
 
-    function wireTabButtons() {
-      host.querySelectorAll('[data-zeal-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-zeal-tab')));
-      });
-    }
-
-    function renderFormulasReference() {
-      const formulas = (ZCOER.compilerExtras && ZCOER.compilerExtras.ENGINEERING_FORMULAS) || [];
-      const q = formulaFilter.trim().toLowerCase();
-      const filteredGroups = formulas.map((g) => ({
-        branch: g.branch,
-        items: g.items.filter((it) => !q || it.name.toLowerCase().includes(q) || it.eq.toLowerCase().includes(q) || it.note.toLowerCase().includes(q) || g.branch.toLowerCase().includes(q))
-      })).filter((g) => g.items.length > 0);
-
-      host.innerHTML = `
-        <div style="display:flex; flex-direction:column; gap:20px;">
-          <section class="card" style="padding:24px;">
-            ${renderTabHeader(
-              'Student & Faculty Quick Reference',
-              'Engineering Equations & Lab Reference',
-              'Clean multi-branch equation guide and IDE shortcuts for viva preparation, practical calculations, and programming labs.'
-            )}
-
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:18px; margin-bottom:14px;">
-              <div>
-                <h2 style="font-size:18px; font-weight:800;">Universal Engineering Equations</h2>
-                <p style="font-size:13px; color:var(--muted);">Instant offline reference across ECE, Electrical, Computer Science, Mechanical &amp; Fluid Mechanics.</p>
-              </div>
-              <input id="devFormulaSearch" type="search" class="input" style="max-width:300px;" placeholder="Filter formulas (e.g. KVL, Sorting, Beam)..." value="${esc(formulaFilter)}" aria-label="Filter engineering formulas" />
-            </div>
-
-            <div class="grid-3" style="gap:14px;">
-              ${filteredGroups.length ? filteredGroups.map((g) => `
-                <article class="card" style="padding:16px; background:var(--bg-subtle);">
-                  <div style="font-size:12px; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">${esc(g.branch)}</div>
-                  <div style="display:flex; flex-direction:column; gap:10px;">
-                    ${g.items.map((it) => `
-                      <div style="padding:10px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm);">
-                        <div style="font-size:13px; font-weight:700;">${esc(it.name)}</div>
-                        <div class="mono" style="font-size:12px; color:var(--primary); margin:4px 0;">${esc(it.eq)}</div>
-                        <div style="font-size:11.5px; color:var(--muted);">${esc(it.note)}</div>
-                      </div>
-                    `).join('')}
-                  </div>
-                </article>
-              `).join('') : '<div style="font-size:13px; color:var(--muted);">No equations matched your filter.</div>'}
-            </div>
-          </section>
-        </div>
-      `;
-
-      wireTabButtons();
-
-      const fSearch = host.querySelector('#devFormulaSearch');
-      if (fSearch) {
-        fSearch.addEventListener('input', () => {
-          formulaFilter = fSearch.value;
-          const pos = fSearch.selectionStart || formulaFilter.length;
-          renderFormulasReference();
-          const nextInp = host.querySelector('#devFormulaSearch');
-          if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
-        });
-      }
-    }
-
     async function renderConsole() {
-      if (activeTab === 'formulas') {
-        renderFormulasReference();
-        return;
-      }
 
       const ov = ZCOER.auth && ZCOER.auth.getAdminOverview
         ? await ZCOER.auth.getAdminOverview()
@@ -242,8 +157,6 @@
           ` : ''}
         </div>
       `;
-
-      wireTabButtons();
 
       host.querySelectorAll('[data-view-lec]').forEach((b) => {
         b.addEventListener('click', () => {

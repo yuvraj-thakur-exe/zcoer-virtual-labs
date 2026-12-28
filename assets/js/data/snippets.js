@@ -442,38 +442,9 @@ ORDER BY avg_score DESC;
     ].join('\n');
   }
 
-  const ENGINEERING_FORMULAS = [
-    {
-      branch: 'ECE & Electrical',
-      items: [
-        { name: "Ohm's Law & DC Power", eq: 'V = I * R   |   P = V * I = I^2 * R = V^2 / R', note: 'SI units: Volts (V), Amperes (A), Ohms, Watts (W)' },
-        { name: 'Kirchhoff KCL & KVL', eq: 'Sum(I_node) = 0   |   Sum(V_loop) = 0', note: 'Current conservation at nodes; energy around closed meshes' },
-        { name: 'Inverting Op-Amp Gain', eq: 'V_out = -(Rf / R1) * V_in   |   Non-inv: 1 + Rf / R1', note: 'IC 741 linear unsaturated swing within +/- Vcc' },
-        { name: 'RC Time Constant', eq: 'tau = R * C   |   Vc(t) = Vs * (1 - e^(-t / tau))', note: 'Reaches 63.2% of step input in 1 tau' }
-      ]
-    },
-    {
-      branch: 'CSE & Algorithms',
-      items: [
-        { name: 'Sorting Time Complexities', eq: 'Merge / Heap: O(n log n) | Quick avg: O(n log n) | Bubble: O(n^2)', note: 'Quick Sort worst-case pivot occurs on already-sorted input' },
-        { name: 'BST & Graph Traversals', eq: 'BST Search balanced: O(log n) | BFS / DFS: O(V + E)', note: 'BFS uses queue (shortest unweighted path); DFS uses stack' },
-        { name: 'Affine / Caesar Cipher', eq: 'E(x) = (a*x + b) mod 26   |   D(y) = a^(-1) * (y - b) mod 26', note: 'gcd(a, 26) must equal 1 for modular inverse' }
-      ]
-    },
-    {
-      branch: 'Mechanical, Fluid & Civil',
-      items: [
-        { name: 'Cantilever End Deflection', eq: 'delta = (W * L^3) / (3 * E * I)   |   I = b * d^3 / 12', note: 'Uniform beam with concentrated end load W' },
-        { name: 'U-Tube Manometer & Darcy', eq: 'Delta P = rho_m * g * delta_h   |   Q = Cd * A1 * A2 * sqrt(2gh / (A1^2 - A2^2))', note: 'Venturimeter discharge and differential head pressure' },
-        { name: 'Flexural Stress & Rigidity', eq: 'sigma = (M * y) / I   |   M / I = sigma / y = E / R', note: 'Euler-Bernoulli bending equation for beams' }
-      ]
-    }
-  ];
-
   ZCOER.compilerExtras = {
     SNIPPETS,
     HINTS,
-    buildAiPrompt,
-    ENGINEERING_FORMULAS
+    buildAiPrompt
   };
 })(window);

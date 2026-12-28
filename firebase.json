@@ -11,12 +11,12 @@
     "redirects": [
       {
         "source": "/developer",
-        "destination": "/zeal.html?tab=platform",
+        "destination": "/zeal.html",
         "type": 301
       },
       {
         "source": "/developer.html",
-        "destination": "/zeal.html?tab=platform",
+        "destination": "/zeal.html",
         "type": 301
       }
     ],

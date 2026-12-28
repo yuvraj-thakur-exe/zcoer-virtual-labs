@@ -4971,8 +4971,7 @@ builtins.input = __zcoer_input
         { kind: 'Command', title: 'Open AI Study / Debug Prompt', hint: 'AI Tool', run: () => openAiModal(currentProblems.length ? 'debug' : 'explain') },
         { kind: 'Command', title: 'Clear Compile Result Cache', hint: 'LocalStorage', run: () => { store?.clearExec(); if (statusCachePill) statusCachePill.textContent = 'Cache: 0 saved'; showToast('Cleared compile result cache'); } },
         { kind: 'Command', title: 'Export Workspace Backup (.json)', hint: 'Backup', run: () => exportWorkspaceJson() },
-        { kind: 'Command', title: 'Switch Light / Dark IDE Theme', hint: 'Theme', run: () => document.getElementById('themeToggleBtn')?.click() },
-        { kind: 'Command', title: 'Open Engineering Formulas & Reference', hint: 'Reference', run: () => { global.location.href = 'zeal.html?tab=developer'; } }
+        { kind: 'Command', title: 'Switch Light / Dark IDE Theme', hint: 'Theme', run: () => document.getElementById('themeToggleBtn')?.click() }
       ];
       const snippetItems = (paletteFilterMode === 'snippet' || isCommandQuery)
         ? langSnippets.map((sn) => ({
@@ -5429,7 +5428,6 @@ builtins.input = __zcoer_input
           else if (act === 'toggle-fullscreen') setIdeFullscreen(!isIdeFullscreen);
           else if (act === 'goto-line') openGoto();
           else if (act === 'show-problems') { ensureTerminalVisible(); setTermView('problems'); }
-          else if (act === 'open-dev') { global.location.href = 'zeal.html?tab=developer'; }
           else if (act === 'run') handleRun(false);
           else if (act === 'run-fresh') handleRun(true);
           else if (act === 'clear-cache') { store?.clearExec(); if (statusCachePill) statusCachePill.textContent = 'Cache: 0 saved'; showToast('Cleared compile cache'); }
