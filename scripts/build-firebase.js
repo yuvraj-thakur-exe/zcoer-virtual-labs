@@ -33,6 +33,8 @@ const ROOT_PUBLIC_FILES = [
   '404.html',
   'favicon.ico',
   'google6fe900e7443f16a1.html',
+  '7f3c8e4b91a2460d85e3c1b7a94f20d6.txt',
+  'llms.txt',
   'robots.txt',
   'sitemap.xml',
   'sw.js',

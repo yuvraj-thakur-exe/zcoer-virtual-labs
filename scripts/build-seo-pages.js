@@ -116,8 +116,13 @@ function layoutShell({ title, description, canonical, jsonLd, activeNav, bodyHtm
   <meta name="theme-color" content="#0B1F3A" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
+  <meta name="geo.region" content="IN-MH" />
+  <meta name="geo.placename" content="Narhe, Pune, Maharashtra" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="alternate" hreflang="en-in" href="${esc(canonical)}" />
+  <link rel="alternate" hreflang="x-default" href="${esc(canonical)}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Zeal Virtual Labs (ZCOER)" />
   <meta property="og:locale" content="en_IN" />
@@ -128,6 +133,7 @@ function layoutShell({ title, description, canonical, jsonLd, activeNav, bodyHtm
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${SITE_ORIGIN}/assets/images/icon-512.png" />
   ${schemaScript}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

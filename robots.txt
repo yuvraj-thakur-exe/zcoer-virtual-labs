@@ -3,6 +3,7 @@ Allow: /
 Allow: /virtual-labs/
 Allow: /experiments/
 Allow: /assets/
+Allow: /llms.txt
 Disallow: /api/
 Disallow: /server/
 Disallow: /data/

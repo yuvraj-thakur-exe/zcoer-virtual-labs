@@ -77,11 +77,21 @@ test('All sitemap.xml URLs return HTTP 200 with unique title/description, 1 H1, 
   }
 });
 
-test('robots.txt, internal noindex controls, and crawlable department/experiment links are valid', async () => {
+test('robots.txt, llms.txt, IndexNow verification key, noindex controls, and crawlable links are valid', async () => {
   const robotsTxt = fs.readFileSync(path.join(rootDir, 'robots.txt'), 'utf8');
   assert.ok(robotsTxt.includes('Sitemap: https://zcoer-virtual-lab.web.app/sitemap.xml'));
   assert.ok(robotsTxt.includes('Disallow: /api/'));
   assert.ok(robotsTxt.includes('Allow: /virtual-labs/'));
+  assert.ok(robotsTxt.includes('Allow: /llms.txt'));
+
+  const llmsRes = await fetch(`${baseUrl}/llms.txt`);
+  assert.equal(llmsRes.status, 200);
+  const llmsBody = await llmsRes.text();
+  assert.ok(llmsBody.includes('https://zcoer-virtual-lab.web.app/'));
+
+  const inowRes = await fetch(`${baseUrl}/7f3c8e4b91a2460d85e3c1b7a94f20d6.txt`);
+  assert.equal(inowRes.status, 200);
+  assert.equal((await inowRes.text()).trim(), '7f3c8e4b91a2460d85e3c1b7a94f20d6');
 
   for (const utilPath of ['/zeal.html', '/sim-fullscreen.html', '/404.html']) {
     const res = await fetch(`${baseUrl}${utilPath}`);

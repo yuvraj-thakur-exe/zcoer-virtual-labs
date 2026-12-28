@@ -1,0 +1,43 @@
+# Zeal Virtual Labs (ZCOER Virtual Labs)
+
+> Official open-access interactive virtual engineering laboratories and browser IDE of Zeal College of Engineering & Research (ZCOER), Narhe, Pune, Maharashtra, India (Autonomous, NAAC A+, affiliated to Savitribai Phule Pune University - SPPU).
+
+## Overview
+- Platform URL: https://zcoer-virtual-lab.web.app/
+- Unified Labs Catalog: 2,216 unified virtual experiments across 11 engineering branches (15 native browser simulation engines, 16 cloned institute simulator modules, and 2,185 consortium virtual lab modules).
+- Access Model: 100% open-access, zero login required, local workstation observation logging, and offline-ready PWA caching.
+- Web CodeSpace IDE: 57 programming & UI environments (C, C++ 17, Python 3, Java 17/21, JavaScript ES23, TypeScript 5.6, SQLite 3 WASM, HTML/CSS/JS, Go, Rust, etc.) with integrated terminal and auto language detection.
+
+## Core Entry Pages
+- [Home Portal](https://zcoer-virtual-lab.web.app/): Central gateway with department directory, search palette, and quick-launch simulation benches.
+- [All 2,216 Virtual Labs Directory](https://zcoer-virtual-lab.web.app/labs.html): Branch-organized and subject-filtered directory of all 2,216 labs.
+- [Virtual Labs Hub](https://zcoer-virtual-lab.web.app/virtual-labs/): Indexable hub linking all 11 ZCOER engineering departments and 31 flagship experiments.
+- [Browser VS Code Compiler & Terminal](https://zcoer-virtual-lab.web.app/compiler.html): Zero-install compiler, IntelliSense editor, and interactive bash/Python/Node terminal.
+- [XML Sitemap](https://zcoer-virtual-lab.web.app/sitemap.xml): Canonical URL index for Search Engines & Answer Engines.
+
+## Engineering Departments
+- [Computer Engineering Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/computer-engineering/)
+- [Information Technology Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/information-technology/)
+- [AI & Data Science Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/ai-and-data-science/)
+- [AI & Machine Learning Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/ai-and-machine-learning/)
+- [Electronics & Telecommunication (E&TC) Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/electronics-and-telecommunication/)
+- [Electronics & Computer Engineering Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/electronics-and-computer-engineering/)
+- [Electrical Engineering Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/electrical-engineering/)
+- [Mechanical Engineering Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/mechanical-engineering/)
+- [Robotics & Automation Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/robotics-and-automation/)
+- [Civil Engineering Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/civil-engineering/)
+- [First-Year Engineering Sciences (FE) Virtual Labs](https://zcoer-virtual-lab.web.app/virtual-labs/engineering-sciences/)
+
+## Key Interactive Experiment Pages
+- [Kirchhoff's Laws (KCL & KVL), Wheatstone Bridge & Thevenin Lab](https://zcoer-virtual-lab.web.app/experiments/kirchhoff-kcl-kvl/)
+- [Ohm's Law, RC Transients & Series RLC Resonance](https://zcoer-virtual-lab.web.app/experiments/ohms-rc-circuit/)
+- [Digital Logic Gates, Combinational Adders & 74xx IC Breadboard](https://zcoer-virtual-lab.web.app/experiments/logic-gates/)
+- [Analog Electronics: PN Diode Shockley Curve & IC 741 Op-Amp](https://zcoer-virtual-lab.web.app/experiments/diode-opamp/)
+- [Comparative Analysis of Sorting Algorithms](https://zcoer-virtual-lab.web.app/experiments/sorting-algo/)
+- [Cantilever & Simply Supported Beam Bending (SFD & BMD)](https://zcoer-virtual-lab.web.app/experiments/cantilever-beam/)
+- [2-DOF Planar Robotic Arm Inverse Kinematics](https://zcoer-virtual-lab.web.app/experiments/planar-2dof-robot/)
+- [Linear Regression & Gradient Descent Optimizer](https://zcoer-virtual-lab.web.app/experiments/linear-regression-ml/)
+
+## Institutional Verification & Contact
+- Institution: Zeal Education Society's Zeal College of Engineering & Research (ZCOER), Survey No. 39, Narhe-Dhayari Road, Narhe, Pune 411041, Maharashtra, India.
+- Official College Portal: https://zcoer.in/
