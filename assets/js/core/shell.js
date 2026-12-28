@@ -11,7 +11,18 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(raw) {
+    const u = String(raw || '').trim();
+    if (!u) return '';
+    if (/^(javascript|data|vbscript):/i.test(u.replace(/\s+/g, ''))) return '';
+    if (/^https?:\/\//i.test(u) || u.startsWith('/') || (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u) && !u.startsWith('//'))) {
+      return u;
+    }
+    return '';
   }
 
   function renderHeader(activePage) {
@@ -248,8 +259,6 @@
   }
 
   ZCOER.escapeHtml = escapeHtml;
+  ZCOER.safeUrl = safeUrl;
   ZCOER.shell = { init: (activePage) => { renderHeader(activePage); renderFooter(); } };
-  if (global.addEventListener) {
-    // Graceful support when pages don't bundle motion.js
-  }
 })(window);

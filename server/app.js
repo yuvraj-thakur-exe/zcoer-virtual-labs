@@ -20,6 +20,7 @@ const { buildOfflineManifest } = require('./services/offline-pack');
 
 function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({
@@ -601,13 +602,13 @@ function createApp() {
     return res.json(manifest);
   });
 
-  app.get('/api/pc/backup', (_req, res) => {
+  app.get('/api/pc/backup', requireAdmin, (_req, res) => {
     const data = localDb.exportBackup();
     res.setHeader('Content-Disposition', 'attachment; filename="zcoer-vlabs-pc-backup.json"');
     res.json(data);
   });
 
-  app.post('/api/pc/restore', writeLimiter, (req, res) => {
+  app.post('/api/pc/restore', writeLimiter, requireAdmin, (req, res) => {
     try {
       const result = localDb.importBackup(req.body);
       res.json({ ok: true, ...result });
@@ -797,7 +798,7 @@ function createApp() {
     return res.json(scaffold);
   });
 
-  app.post('/api/developer/cache/flush', async (_req, res) => {
+  app.post('/api/developer/cache/flush', requireAdmin, async (_req, res) => {
     const result = await cache.flush();
     res.json(result);
   });

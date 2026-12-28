@@ -1,13 +1,13 @@
 {
   "name": "ZCOER Virtual Labs — Engineering & Science Workbench",
   "short_name": "ZCOER VLabs",
-  "description": "Offline-first Virtual Laboratories for Zeal College of Engineering & Research, Pune — 306 labs, 2,788 experiments, 17 HiDPI simulators & 17 cloned MoE repos (open access).",
-  "start_url": "/index.html",
+  "description": "Virtual Laboratories for Zeal College of Engineering & Research, Pune — 2,469 unified labs across 12 branches & 43 categories, 16 HiDPI simulators, 17 institute sims, and 57-environment Web IDE.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0B0F17",
-  "theme_color": "#1D4ED8",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
   "categories": ["education", "utilities", "science"],
   "icons": [
     {
@@ -25,20 +25,20 @@
   ],
   "shortcuts": [
     {
-      "name": "306 Labs Directory",
-      "short_name": "Labs",
+      "name": "All 2,469 Virtual Labs",
+      "short_name": "All Labs",
       "url": "/labs.html",
       "icons": [{ "src": "/assets/images/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "KCL, KVL & Circuits Lab",
       "short_name": "KCL/KVL",
-      "url": "/lab.html?exp=kirchhoff-kcl-kvl",
+      "url": "/aim.html?exp=kirchhoff-kcl-kvl",
       "icons": [{ "src": "/assets/images/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Cloned MoE Repos & Offline Mirror",
-      "short_name": "Repos & Mirror",
+      "name": "Resources & Admin Portal",
+      "short_name": "Portal",
       "url": "/zeal.html",
       "icons": [{ "src": "/assets/images/icon-192.png", "sizes": "192x192" }]
     }

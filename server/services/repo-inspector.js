@@ -102,7 +102,7 @@ function getRepoTree(group, repoName, maxEntries = 180) {
     const entries = fs.readdirSync(curr, { withFileTypes: true });
     for (const ent of entries) {
       if (items.length >= maxEntries) break;
-      if (ent.name === 'node_modules' || ent.name === '.git') continue;
+      if (ent.name === 'node_modules' || ent.name === '.git' || ent.name.startsWith('.') || /^credentials.*\.json$/i.test(ent.name)) continue;
       const full = path.join(curr, ent.name);
       const rel = path.relative(repoRoot, full).replace(/\\/g, '/');
       items.push({
@@ -119,6 +119,12 @@ function getRepoTree(group, repoName, maxEntries = 180) {
 }
 
 function readRepoFile(group, repoName, relPath) {
+  const cleanRel = String(relPath || '').replace(/\\/g, '/');
+  if (/(^|\/)\.|^credentials.*\.json$/i.test(cleanRel) || /\/credentials[^/]*\.json$/i.test(cleanRel)) {
+    const err = new Error('Access to sensitive or hidden files is forbidden.');
+    err.statusCode = 403;
+    throw err;
+  }
   const { target } = resolveSafeRepoPath(group, repoName, relPath);
   if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
     const err = new Error('File not found.');

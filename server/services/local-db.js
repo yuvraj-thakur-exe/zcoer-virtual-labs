@@ -333,11 +333,12 @@ class LocalDatabase {
   }
 
   changeAdminPasscode(adminId, oldPasscode, newPasscode) {
-    if (!newPasscode || String(newPasscode).length < 6) throw new Error('New admin passcode must be at least 6 characters.');
+    if (!newPasscode || String(newPasscode).length < 8) throw new Error('New admin passcode must be at least 8 characters.');
     const cleanId = String(adminId || 'ZCOER-ADMIN').trim().toUpperCase();
     const row = this.db.prepare('SELECT * FROM admin_config WHERE admin_id = ?').get(cleanId);
     if (!row || !verifyPassword(oldPasscode, row.pass_hash)) return false;
-    this.db.prepare('UPDATE admin_config SET pass_hash = ?, updated_at = ?').run(hashPassword(newPasscode), new Date().toISOString(), cleanId);
+    this.db.prepare('UPDATE admin_config SET pass_hash = ?, updated_at = ? WHERE admin_id = ?').run(hashPassword(newPasscode), new Date().toISOString(), cleanId);
+    this.db.prepare('DELETE FROM zprn_sessions WHERE zprn = ?').run(`ADMIN:${cleanId}`);
     return true;
   }
 

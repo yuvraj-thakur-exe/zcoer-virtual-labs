@@ -49,7 +49,18 @@ test('GET /api/offline/manifest, /api/pc/backup, and /api/sim-telemetry support 
   assert.ok(manifest.files.includes('/index.html'));
   assert.ok(manifest.files.some((f) => f.startsWith('/repos/experiments/')));
 
-  const bkRes = await fetch(`${baseUrl}/api/pc/backup`);
+  const unauthBk = await fetch(`${baseUrl}/api/pc/backup`);
+  assert.equal(unauthBk.status, 401);
+
+  const adminLogin = await fetch(`${baseUrl}/api/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ adminId: 'ZCOER-ADMIN', passcode: process.env.ZCOER_ADMIN_PASS || 'ZealAdmin@2026' })
+  });
+  const adminSess = await adminLogin.json();
+  const bkRes = await fetch(`${baseUrl}/api/pc/backup`, {
+    headers: { Authorization: `Bearer ${adminSess.token}` }
+  });
   assert.equal(bkRes.status, 200);
   const bk = await bkRes.json();
   assert.equal(bk.app, 'zcoer-virtual-labs');
@@ -60,7 +71,17 @@ test('GET /api/offline/manifest, /api/pc/backup, and /api/sim-telemetry support 
 });
 
 test('GET /api/labs populates Redis cache on first request and hits on second', async () => {
-  await fetch(`${baseUrl}/api/developer/cache/flush`, { method: 'POST' });
+  const adminLogin = await fetch(`${baseUrl}/api/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ adminId: 'ZCOER-ADMIN', passcode: process.env.ZCOER_ADMIN_PASS || 'ZealAdmin@2026' })
+  });
+  const adminSess = await adminLogin.json();
+  const flushRes = await fetch(`${baseUrl}/api/developer/cache/flush`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${adminSess.token}` }
+  });
+  assert.equal(flushRes.status, 200);
 
   const r1 = await fetch(`${baseUrl}/api/labs`);
   assert.equal(r1.status, 200);
@@ -168,7 +189,7 @@ test('Clean extensionless HTML routes return HTTP 200, /developer redirects, and
 
   const robotsRes = await fetch(`${baseUrl}/robots.txt`);
   assert.equal(robotsRes.status, 200);
-  assert.ok((await robotsRes.text()).includes('Sitemap: https://zcoer-virtual-labs.web.app/sitemap.xml'));
+  assert.ok((await robotsRes.text()).includes('Sitemap: https://zcoer-virtual-lab.web.app/sitemap.xml'));
 
   const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
   assert.equal(sitemapRes.status, 200);
@@ -413,7 +434,7 @@ test('RBAC security: /api/admin/* and /api/lectures/* enforce admin, faculty & s
     method: 'DELETE', headers: facHdr
   })).status, 200);
 
-  // Admin login succeeds for /api/admin/overview
+  // Admin login succeeds for /api/admin/overview, PC backup/restore & developer cache flush
   const adminLogin = await fetch(`${baseUrl}/api/admin/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -421,9 +442,12 @@ test('RBAC security: /api/admin/* and /api/lectures/* enforce admin, faculty & s
   });
   assert.equal(adminLogin.status, 200);
   const adminSession = await adminLogin.json();
-  assert.equal((await fetch(`${baseUrl}/api/admin/overview`, {
-    headers: { Authorization: `Bearer ${adminSession.token}` }
-  })).status, 200);
+  const adminHdr = { Authorization: `Bearer ${adminSession.token}` };
+  assert.equal((await fetch(`${baseUrl}/api/admin/overview`, { headers: adminHdr })).status, 200);
+  assert.equal((await fetch(`${baseUrl}/api/pc/backup`)).status, 401);
+  assert.equal((await fetch(`${baseUrl}/api/pc/backup`, { headers: stuHdr })).status, 403);
+  assert.equal((await fetch(`${baseUrl}/api/pc/backup`, { headers: adminHdr })).status, 200);
+  assert.equal((await fetch(`${baseUrl}/api/developer/cache/flush`, { method: 'POST', headers: stuHdr })).status, 403);
 });
 
 test('IDE Workspace Redis/SQLite sync (MISS -> PUT -> HIT -> DELETE) and execute validation', async () => {

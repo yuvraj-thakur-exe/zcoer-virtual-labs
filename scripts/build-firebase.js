@@ -48,11 +48,12 @@ for (const file of ROOT_PUBLIC_FILES) {
   }
 }
 
+const EXCLUDED_NAMES = new Set(['.git', 'node_modules', 'svc-rating', 'tool-performance']);
 function copyDirClean(srcDir, destDir) {
   if (!fs.existsSync(srcDir)) return;
   fs.mkdirSync(destDir, { recursive: true });
   for (const ent of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    if (ent.name === '.git' || ent.name === 'node_modules' || ent.name.startsWith('.')) continue;
+    if (EXCLUDED_NAMES.has(ent.name) || ent.name.startsWith('.') || /^credentials.*\.json$/i.test(ent.name)) continue;
     const s = path.join(srcDir, ent.name);
     const d = path.join(destDir, ent.name);
     if (ent.isDirectory()) copyDirClean(s, d);

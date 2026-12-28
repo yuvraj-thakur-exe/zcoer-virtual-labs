@@ -1,15 +1,17 @@
 /**
- * ZCOER Virtual Labs — Silent Automatic PC Cache, IndexedDB & Local Backup Engine
- * Automatically caches the complete lab suite + cloned simulations on the PC without UI buttons or prompts.
+ * ZCOER Virtual Labs — Opt-In Offline Pack Manager, IndexedDB & Local Backup Engine
+ * Registers the Service Worker without silent 48 MB background downloads.
+ * Full lab-pack caching is triggered explicitly via downloadFullPack() and respects Save-Data.
  */
 (function (global) {
   'use strict';
 
   const ZCOER = (global.ZCOER_VL = global.ZCOER_VL || {});
-  const CACHE_NAME = 'zcoer-vlabs-pc-v70';
+  const CACHE_NAME = 'zcoer-vlabs-pc-v71';
   const PACK_KEY = 'zcoer_pc_pack_version';
   const IDB_NAME = 'zcoer_vlabs_pc_db';
   const IDB_STORE = 'lab_packs';
+  let abortController = null;
 
   function openIdb() {
     return new Promise((resolve) => {
@@ -35,7 +37,7 @@
     } catch (e) {}
   }
 
-  async function autoPreloadAllLabsToPC() {
+  async function registerServiceWorkerOnly() {
     if (global.location.protocol === 'file:') return;
     if ('serviceWorker' in navigator) {
       try {
@@ -43,38 +45,40 @@
         if (reg && reg.update) reg.update().catch(() => {});
       } catch (e) {}
     }
+  }
 
-    // Keep /ide & /compiler snappy by letting sw.js precache only core IDE assets instead of 995 unrelated lab files
-    const p = String((global.location && global.location.pathname) || '').toLowerCase();
-    if (p === '/ide' || p === '/ide.html' || p === '/compiler' || p === '/compiler.html') return;
-
-    // Already warmed up on this PC for current version -> skip redundant manifest work
-    try {
-      if (localStorage.getItem(PACK_KEY) === CACHE_NAME && global.caches) {
-        const cache = await caches.open(CACHE_NAME);
-        if ((await cache.keys()).length >= 25) return;
-      }
-    } catch (e) {}
+  async function downloadFullPack(onProgress) {
+    if (global.location.protocol === 'file:') return { ok: false, reason: 'file-protocol' };
+    if (navigator.connection && navigator.connection.saveData) {
+      return { ok: false, reason: 'save-data-enabled' };
+    }
+    abortController = new AbortController();
+    const signal = abortController.signal;
 
     try {
       const isStatic = ZCOER.isStaticHosting && ZCOER.isStaticHosting();
-      let resp = await fetch(isStatic ? '/offline-manifest.json' : '/api/offline/manifest');
-      if (!resp.ok && !isStatic) resp = await fetch('/offline-manifest.json');
-      if (!resp.ok) return;
+      let resp = await fetch(isStatic ? '/offline-manifest.json' : '/api/offline/manifest', { signal });
+      if (!resp.ok && !isStatic) resp = await fetch('/offline-manifest.json', { signal });
+      if (!resp.ok) return { ok: false, reason: 'manifest-unavailable' };
+
       const manifest = await resp.json();
-      const urls = manifest.files || [];
+      const rawUrls = manifest.files || [];
+      // Deduplicate canonical URLs so we don't fetch duplicate HTML copies
+      const urls = Array.from(new Set(rawUrls.filter((u) => !u.includes('/index.html/zeal'))));
       const cache = global.caches ? await caches.open(CACHE_NAME) : null;
-      if (!cache) return;
+      if (!cache) return { ok: false, reason: 'cache-api-unavailable' };
 
       let done = 0;
-      for (let i = 0; i < urls.length; i += 16) {
-        const slice = urls.slice(i, i + 16);
+      for (let i = 0; i < urls.length; i += 8) {
+        if (signal.aborted) return { ok: false, reason: 'cancelled', done, total: urls.length };
+        const slice = urls.slice(i, i + 8);
         await Promise.all(
           slice.map(async (u) => {
+            if (signal.aborted) return;
             try {
               const existing = await cache.match(u);
               if (existing && !existing.redirected) { done++; return; }
-              const r = await fetch(u, { cache: 'reload' });
+              const r = await fetch(u, { cache: 'reload', signal });
               if (r.ok) {
                 const toCache = r.redirected
                   ? new Response(await r.arrayBuffer(), { status: r.status, statusText: r.statusText, headers: new Headers(r.headers) })
@@ -85,15 +89,27 @@
             } catch (e) {}
           })
         );
+        if (onProgress) onProgress({ done, total: urls.length, totalMB: manifest.totalMB });
       }
 
-      await savePackMeta({
+      const meta = {
         version: CACHE_NAME,
         cachedAt: new Date().toISOString(),
         fileCount: done,
+        expectedCount: urls.length,
         totalMB: manifest.totalMB
-      });
-    } catch (e) {}
+      };
+      await savePackMeta(meta);
+      return { ok: true, ...meta };
+    } catch (e) {
+      return { ok: false, reason: e.name === 'AbortError' ? 'cancelled' : 'error' };
+    } finally {
+      abortController = null;
+    }
+  }
+
+  function cancelFullPackDownload() {
+    if (abortController) abortController.abort();
   }
 
   function exportAllPcBackup() {
@@ -148,10 +164,11 @@
 
   ZCOER.offlinePc = {
     init: function () {
-      const start = () => { autoPreloadAllLabsToPC(); };
-      if (typeof global.requestIdleCallback === 'function') global.requestIdleCallback(start, { timeout: 1500 });
-      else setTimeout(start, 350);
+      if (typeof global.requestIdleCallback === 'function') global.requestIdleCallback(registerServiceWorkerOnly, { timeout: 1500 });
+      else setTimeout(registerServiceWorkerOnly, 350);
     },
+    downloadFullPack,
+    cancelDownload: cancelFullPackDownload,
     exportBackup: exportAllPcBackup,
     restoreBackup: restorePcBackup
   };

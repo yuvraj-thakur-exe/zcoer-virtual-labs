@@ -895,6 +895,13 @@
     const repoMap = {};
     (ZCOER.upstreamExperiments || []).forEach((u) => { repoMap[u.repo] = buildRepoExp(u); });
 
+    const unknownReqId = (() => {
+      const r = params.get('repo'), e = params.get('exp');
+      if (r && !repoMap[r]) return r;
+      if (e && !ZCOER.experiments[e]) return e;
+      return '';
+    })();
+
     function resolveInitial() {
       const r = params.get('repo'), e = params.get('exp');
       if (r && repoMap[r]) return { key: `repo:${r}`, exp: repoMap[r] };
@@ -902,13 +909,14 @@
       return { key: `exp:${nativeExps[0].id}`, exp: nativeExps[0] };
     }
 
+    const safeUrl = ZCOER.safeUrl || ((u) => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : ''));
     const refMeta = {
       title: params.get('refTitle') || '',
       lab: params.get('refLab') || '',
       labId: params.get('refLabId') || '',
       pic: params.get('refPic') || '',
       disc: params.get('refDisc') || '',
-      url: params.get('refUrl') || ''
+      url: safeUrl(params.get('refUrl') || '')
     };
 
     const rawResolved = resolveInitial();
@@ -1267,8 +1275,12 @@
         const updated = ZCOER.storage.addObservation(exp.id, row);
         if (ZCOER.cloud) ZCOER.cloud.syncObservation(exp.id, row, ZCOER.storage.getState().profile);
         if (ZCOER.lectures) ZCOER.lectures.autoCheckInFromWorkbench(exp.id);
-        showToast(`Trial #${updated.length} logged on PC`);
-        renderSidebar(); renderSection();
+        showToast(`Trial #${updated.length} logged`);
+        renderSidebar();
+        if (viewBtn) viewBtn.textContent = `View Observations (${updated.length})`;
+        if (pEl) pEl.value = '';
+        if (vEl) vEl.value = '';
+        if (activeSection !== 'simulation') renderSection();
       };
       if (addBtn) addBtn.addEventListener('click', submitRow);
       [pEl, vEl].forEach((inp) => {
@@ -2188,8 +2200,8 @@
         }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-        if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); stepExp(-1); }
-        else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); stepExp(1); }
+        if (e.altKey && e.key === '[') { e.preventDefault(); stepExp(-1); }
+        else if (e.altKey && e.key === ']') { e.preventDefault(); stepExp(1); }
         else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f' && activeSection === 'simulation' && !isFullscreen) {
           e.preventDefault();
           global.location.href = buildFullscreenHref();
@@ -2311,11 +2323,25 @@
       });
     }
 
-    populateSwitcher();
-    renderSidebar();
-    renderSection();
-    recordVisit();
-    triggerAsyncHydration();
-    if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
+    if (unknownReqId && mainEl) {
+      if (titleEl) titleEl.textContent = 'Requested Lab Not Found';
+      if (metaEl) metaEl.textContent = `ID: ${unknownReqId}`;
+      mainEl.innerHTML = `<div class="card" style="padding:28px; max-width:680px; margin:20px auto;">
+        <span class="badge badge-crimson" style="margin-bottom:10px;">Invalid Lab Identifier</span>
+        <h2 style="margin:0 0 8px;">Lab "${esc(unknownReqId)}" could not be resolved</h2>
+        <p style="color:var(--muted); margin-bottom:16px;">Check the link or browse all 2,469 verified labs and simulators in the directory instead of silently substituting an unrelated module.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="labs.html" class="btn btn-primary btn-sm">Browse All 2,469 Labs</a>
+          <a href="aim.html?exp=${encodeURIComponent(nativeExps[0].id)}" class="btn btn-secondary btn-sm">Open Default Circuit Bench</a>
+        </div>
+      </div>`;
+    } else {
+      populateSwitcher();
+      renderSidebar();
+      renderSection();
+      recordVisit();
+      triggerAsyncHydration();
+      if (ZCOER.cloud) ZCOER.cloud.trackLaunch(current.exp.id, current.exp.title);
+    }
   });
 })(window);
